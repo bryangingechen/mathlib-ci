@@ -1,0 +1,285 @@
+/-
+Copyright (c) 2026 Bryan Gin-ge Chen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Lean
+import Mathlib.Tactic.ToDual
+import Mathlib.Tactic.ToAdditive
+
+/-!
+# PROTOTYPE: dump an "API fingerprint" of a Lean environment
+
+For every non-internal, non-private constant under the given module roots, emit one JSON
+line recording what a *purely mechanical* refactor — replacing hand-written duplicates by
+`to_additive` / `to_dual` tags — is supposed to leave invariant.
+
+Two such dumps (merge base and PR head) are compared by `compareApi.py`.
+
+## Output fields
+
+| key | meaning |
+|-----|---------|
+| `n` | declaration name |
+| `k` | kind: `thm` / `def` / `ax` / `ind` / `ctor` / `rec` / `opaq` / `quot` |
+| `t` | hash of the type, normalised up to binder names, universe-param names and `mdata` |
+| `v` | hash of the value; `null` for theorems (any proof that typechecks is as good) |
+| `d` | hash of the docstring; `null` if undocumented |
+| `a` | sorted list of load-bearing attributes (see `probeAttrs`) |
+| `p` | `protected`? |
+| `x` | translation provenance: the declaration this one is a translation of, if any |
+| `g` | looks attribute-generated (see `generatedHeuristic`) |
+| `m` | defining module |
+| `s` | pretty-printed type — only with `--pp`; screens out instance-path-only differences |
+
+## Usage
+
+```
+lake env lean --run apiFingerprint.lean [--out FILE] [--attrs-out FILE] [--pp] ROOT [ROOT ...]
+```
+
+`--pp` pretty-prints every type. That is fine for one module but has not been measured on
+all of `Mathlib`; see the handoff notes.
+
+## Known gaps
+
+* `probeAttrs` is a curated list — Lean has no generic attribute read-back. `--attrs-out`
+  writes every registered attribute the list does not cover, for triage.
+* `g` has false negatives (notably `@[to_dual (attr := simp)]`). Wants first-class
+  provenance in `Mathlib/Tactic/Translate/Core.lean`.
+* No `sorryAx` / axiom-dependency check yet.
+-/
+
+open Lean Meta
+
+/-! ## Normalised structural hashing
+
+Deliberately *not* rename-invariant across declarations: each declaration is compared
+against its own past self, so constant names are significant. Binder names,
+universe-parameter names and `mdata` are noise and are erased.
+
+This is a naive recursive hasher with no memoisation. It is cheap on types and on the
+values of ordinary definitions (Lean lifts nested proofs out into `foo._proof_n`
+theorems, which appear here as plain constant references). It would need
+sharing-awareness — or the `semantic_hash` package, which already has it — to hash
+whole proof terms. -/
+
+private def hashBI : BinderInfo → UInt64
+  | .default => 101 | .implicit => 103 | .strictImplicit => 107 | .instImplicit => 109
+
+private partial def hashLvl (lp : List Name) : Level → UInt64
+  | .zero => 13
+  | .succ l => mixHash 17 (hashLvl lp l)
+  | .max a b => mixHash 19 (mixHash (hashLvl lp a) (hashLvl lp b))
+  | .imax a b => mixHash 23 (mixHash (hashLvl lp a) (hashLvl lp b))
+  -- canonical position, so `u`/`v` and `u_1`/`u_2` hash alike
+  | .param n => mixHash 29 (hash ((lp.findIdx? (· == n)).getD 9999))
+  | .mvar _ => 31
+
+private partial def hashE (lp : List Name) : Expr → UInt64
+  | .bvar i => mixHash 2 (hash i)
+  | .fvar _ => 3
+  | .mvar _ => 5
+  | .sort l => mixHash 7 (hashLvl lp l)
+  | .const n us =>
+    mixHash 11 (mixHash (hash n) (us.foldl (init := 0) fun h u => mixHash h (hashLvl lp u)))
+  | .app f a => mixHash 13 (mixHash (hashE lp f) (hashE lp a))
+  | .lam _ d b bi => mixHash 41 (mixHash (hashE lp d) (mixHash (hashE lp b) (hashBI bi)))
+  | .forallE _ d b bi => mixHash 43 (mixHash (hashE lp d) (mixHash (hashE lp b) (hashBI bi)))
+  | .letE _ t v b _ => mixHash 47 (mixHash (hashE lp t) (mixHash (hashE lp v) (hashE lp b)))
+  | .lit l => mixHash 53 (hash l)
+  | .mdata _ e => hashE lp e
+  | .proj s i e => mixHash 59 (mixHash (hash s) (mixHash (hash i) (hashE lp e)))
+
+/-! ## Attribute read-back
+
+`AttributeImpl` carries `add` and `erase` and nothing else, so there is no generic way to
+ask "which attributes does `n` have?". Each one must be probed through its own extension.
+Attributes probed here are listed in `coveredAttrs`; `--attrs-out` reports the rest. -/
+
+/-- Attributes that `probeAttrs` actually inspects. Everything else registered in the
+environment is unchecked, and a real gate should fail when an unchecked attribute appears
+that has not been explicitly classified as irrelevant. -/
+def coveredAttrs : Array Name :=
+  #[`simp, `instance, `reducible, `irreducible, `semireducible, `implicit_reducible,
+    `instance_reducible, `deprecated, `ext]
+
+/-- Probe the curated attribute list. Parameters that are part of the API (instance
+priority, deprecation target, reducibility level) are folded into the tag. -/
+def probeAttrs (n : Name) : CoreM (Array String) := do
+  let env ← getEnv
+  let mut out : Array String := #[]
+  let simpThms ← Meta.simpExtension.getTheorems
+  if simpThms.isLemma (.decl n) then out := out.push "simp"
+  if simpThms.toUnfold.contains n then out := out.push "simp-unfold"
+  if let some prio ← Meta.getInstancePriority? n then out := out.push s!"instance:{prio}"
+  match ← getReducibilityStatus n with
+  | .semireducible => pure ()
+  | s => out := out.push s!"reducibility:{s.toAttrString}"
+  if let some d := Linter.deprecatedAttr.getParam? env n then
+    out := out.push s!"deprecated:{d.newName?.getD .anonymous}"
+  let extSt := Meta.Ext.extExtension.getState env
+  if !extSt.erased.contains n && extSt.tree.values.any (·.declName == n) then
+    out := out.push "ext"
+  return out.qsort (· < ·)
+
+/-- Registered attributes `probeAttrs` does not look at. -/
+def unclassifiedAttrs (env : Environment) : Array Name :=
+  (getAttributeNames env).toArray.filter (!coveredAttrs.contains ·) |>.qsort (·.lt ·)
+
+/-! ## Provenance -/
+
+/-- A *hand-written* declaration's `selectionRange` (its `declId`) sits strictly inside its
+`range`, which starts at the docstring or attributes. An attribute-*generated* declaration
+is registered with `addDeclarationRangesFromSyntax tgt ref`, using the attribute's own
+syntax, so its `range` and `selectionRange` coincide.
+
+False negatives: fails for `@[to_dual (attr := simp)]`, where the attribute's reference
+syntax differs from the surrounding one. -/
+def generatedHeuristic (env : Environment) (n : Name) : Bool :=
+  match declRangeExt.find? env n with
+  | some r => r.range.pos == r.selectionRange.pos && r.range.endPos == r.selectionRange.endPos
+  | none => false
+
+/-- Target ↦ source, over both translation attributes. `to_dual` is symmetric and records
+both directions, so this does not by itself identify which side was generated — combine
+with `generatedHeuristic`. -/
+def translationSources (env : Environment) : NameMap Name := Id.run do
+  let mut back : NameMap Name := {}
+  for t in [Mathlib.Tactic.ToAdditive.data, Mathlib.Tactic.ToDual.data] do
+    for (src, info) in (t.translations.getState env).get do
+      unless back.contains info.translation do
+        back := back.insert info.translation src
+  return back
+
+/-! ## Collection -/
+
+structure Fingerprint where
+  kind       : String
+  typeHash   : UInt64
+  valHash    : Option UInt64
+  docHash    : Option UInt64
+  attrs      : Array String
+  isProt     : Bool
+  translFrom : Option Name
+  generated  : Bool
+  module     : Name
+  ppType     : Option String
+
+def declKind : ConstantInfo → String
+  | .axiomInfo _ => "ax" | .defnInfo _ => "def" | .thmInfo _ => "thm"
+  | .opaqueInfo _ => "opaq" | .quotInfo _ => "quot"
+  | .inductInfo _ => "ind" | .ctorInfo _ => "ctor" | .recInfo _ => "rec"
+
+/-- Matches `dumpReasonableDecls.lean`'s notion of a "reasonable" declaration. -/
+def isReasonable (n : Name) (ci : ConstantInfo) : Bool :=
+  !n.isInternalDetail && !isPrivateName n && !ci.isUnsafe
+
+def sourceModule? (env : Environment) (n : Name) : Option Name := do
+  let idx ← env.getModuleIdxFor? n
+  env.allImportedModuleNames[idx.toNat]?
+
+def inAnyRoot (env : Environment) (roots : Array Name) (n : Name) : Bool :=
+  match sourceModule? env n with
+  | none => roots.isEmpty
+  | some m => roots.isEmpty || roots.any (·.isPrefixOf m)
+
+def collect (roots : Array Name) (withPP : Bool) : MetaM (Array (Name × Fingerprint)) := do
+  let env ← getEnv
+  let back := translationSources env
+  let mut out : Array (Name × Fingerprint) := #[]
+  for (n, ci) in env.constants.toList do
+    unless isReasonable n ci && inAnyRoot env roots n do continue
+    let lp := ci.levelParams
+    let ppType ← if withPP then (some ∘ toString) <$> ppExpr ci.type else pure none
+    out := out.push (n, {
+      kind := declKind ci
+      typeHash := hashE lp ci.type
+      valHash := if ci.isTheorem then none else ci.value?.map (hashE lp)
+      docHash := (← findDocString? env n).map hash
+      attrs := ← probeAttrs n
+      isProt := isProtected env n
+      translFrom := back.find? n
+      generated := generatedHeuristic env n
+      module := (sourceModule? env n).getD .anonymous
+      ppType })
+  return out.qsort (fun a b => a.1.toString < b.1.toString)
+
+def render (n : Name) (f : Fingerprint) : String :=
+  let optStr : Option String → Json | some s => toJson s | none => Json.null
+  Json.mkObj [
+    ("n", toJson n.toString),
+    ("k", toJson f.kind),
+    ("t", toJson (toString f.typeHash)),
+    ("v", optStr (f.valHash.map toString)),
+    ("d", optStr (f.docHash.map toString)),
+    ("a", toJson f.attrs),
+    ("p", toJson f.isProt),
+    ("x", optStr (f.translFrom.map toString)),
+    ("g", toJson f.generated),
+    ("m", toJson f.module.toString),
+    ("s", optStr f.ppType)] |>.compress
+
+/-! ## Driver -/
+
+structure DumpConfig where
+  out       : System.FilePath := "api.jsonl"
+  attrsOut  : Option System.FilePath := none
+  withPP    : Bool := false
+  roots     : Array Name := #[]
+
+def helpText : String :=
+"Dump an API fingerprint of a Lean environment (one JSON object per declaration).
+
+Usage:
+  lake env lean --run apiFingerprint.lean [OPTIONS] ROOT [ROOT ...]
+
+Options:
+  -o, --out FILE        fingerprint output (default: api.jsonl)
+      --attrs-out FILE  write registered attributes that are NOT checked, one per line
+      --pp              also record the pretty-printed type of every declaration
+  -h, --help            show this message
+
+Each ROOT is a module name (e.g. Mathlib.Order.Bounds.Basic, or Mathlib). It is imported,
+and the output is restricted to declarations whose defining module is under some ROOT.
+"
+
+partial def parseArgs : List String → DumpConfig → IO DumpConfig
+  | [], cfg => pure cfg
+  | "-h" :: _, _ | "--help" :: _, _ => do IO.println helpText; IO.Process.exit 0
+  | "--pp" :: r, cfg => parseArgs r { cfg with withPP := true }
+  | "-o" :: f :: r, cfg | "--out" :: f :: r, cfg => parseArgs r { cfg with out := f }
+  | "--attrs-out" :: f :: r, cfg => parseArgs r { cfg with attrsOut := some f }
+  | a :: r, cfg =>
+    -- an option that reached here is unknown, or was given without its argument
+    if a.startsWith "-" then throw <| IO.userError s!"unknown or incomplete option: {a}"
+    else parseArgs r { cfg with roots := cfg.roots.push a.toName }
+
+unsafe def run (cfg : DumpConfig) : IO Unit := do
+  initSearchPath (← findSysroot)
+  enableInitializersExecution
+  -- `Lean.withImportModules` hard-codes `loadExts := false` (it frees the compacted
+  -- regions afterwards, which would dangle extension states). Under that setting the simp
+  -- set, the instance table and EVERY `NameMapExtension` — including `to_additive`'s and
+  -- `to_dual`'s translation maps — silently read as empty. So: `importModules` with
+  -- `loadExts := true`, and no `freeRegions`.
+  let env ← importModules (cfg.roots.map ({ module := · })) {} (trustLevel := 1024)
+    (loadExts := true)
+  let (rows, _) ← ((collect cfg.roots cfg.withPP).run' {} {}).toIO
+    { fileName := "<apiFingerprint>", fileMap := default } { env }
+  IO.FS.withFile cfg.out .write fun h =>
+    rows.forM fun (n, f) => h.putStrLn (render n f)
+  IO.eprintln s!"wrote {rows.size} declarations to {cfg.out}"
+  let un := unclassifiedAttrs env
+  IO.eprintln s!"registered attributes NOT checked by probeAttrs: {un.size}"
+  if let some p := cfg.attrsOut then
+    IO.FS.withFile p .write fun h => un.forM fun a => h.putStrLn a.toString
+    IO.eprintln s!"wrote the unchecked-attribute list to {p}"
+
+def main (args : List String) : IO UInt32 := do
+  let cfg ← parseArgs args {}
+  if cfg.roots.isEmpty then
+    IO.eprintln "error: at least one ROOT module is required\n"
+    IO.eprintln helpText
+    return 1
+  unsafe run cfg
+  return 0
