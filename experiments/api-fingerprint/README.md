@@ -30,10 +30,13 @@ reasons (see Findings). With a tier ladder, both pass.
 | `compareApi.py` | the comparator. Diffs two dumps, classifies statement differences into tiers T1–T4, prints a report, exits non-zero unless the delta is a pure de-duplication. |
 | `probeExtensions.lean` | reproduces the two implementation gotchas below (`loadExts`, declaration ranges). Run it first if anything looks empty. |
 | `importProbe.lean` | times `loadExts := false` against `true` on a whole environment — the one cost the fingerprint dump adds to the existing CI step. |
+| `sweep.sh` | runs a list of commits end to end through one worktree: checkout, `cache get`, build, dump both sides, compare. One TSV row per commit. |
+| `summarize.py` | folds a directory of `compareApi.py` reports into one row per commit. |
 | `classifyDiffs.py` | a **negative result**: line-level classification of `git diff` output. Kept so nobody re-derives it. |
 | `data/*.jsonl` | dumps for both sides of the two commits tested. |
 | `data/unchecked-attrs.txt` | the 352 registered attributes `probeAttrs` does *not* check, over all of `Mathlib`. |
 | `data/candidate-commits.txt` | 60 historical "use `to_dual` / `to_additive`" commits, for a larger run. |
+| `data/sweep-433/` | the 8 of those that run on v4.33.0-rc2, swept end to end: per-commit reports and a summary table. |
 
 If this becomes production code, `apiFingerprint.lean` belongs next to
 `dumpReasonableDecls.lean` in `scripts/pr_summary/` — ideally merged into it, since both
@@ -119,6 +122,51 @@ Three things follow:
   42 declarations of 352,230 exceeded 250 ms (48 with `--pp`), worst
   `SheafOfModules.Presentation.map_relations_I` at 4.65 s. The naive un-memoised hasher is therefore *not* a scaling problem in practice,
   contrary to what its own caveat suggests.
+
+## The sweep: 8 commits, 2 pass
+
+`data/sweep-433/` holds the 8 candidate commits that run on v4.33.0-rc2, each dumped and
+compared on both sides. Columns are declaration counts from `summarize.py`.
+
+| commit | verdict | decls | rm | add | T2 | T3 | T4 | val | attrs | doc→ | →gen |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `7bd8067d23d8` #42362 | **pass** | 273 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 0 | 10 |
+| `d390e9b73ccc` #40040 | **pass** | 273 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 3 |
+| `f7442295c4cd` #41559 | fail | 111 | 0 | 0 | 25 | 0 | 1 | 2 | 0 | 0 | 18 |
+| `2b34bbd75b57` #41558 | fail | 208 | 0 | 1 | 27 | 4 | 0 | 2 | 0 | 0 | 15 |
+| `5ff60493b53f` #41775 | fail | 178 | 0 | 3 | 12 | 0 | 7 | 1 | 5 | 3 | 8 |
+| `985d97018f12` #37751 | fail | 512 | 0 | 1 | 0 | 0 | 47 | 0 | 0 | 0 | 6 |
+| `06db9b26510b` #41015 | fail | 602 | 2 | 20 | 2 | 6 | 10 | 6 | 12 | 13 | 12 |
+| `b8d43c430c6b` #41792 | fail | 1331 | 47 | 12 | 2 | 0 | 39 | 35 | 12 | 5 | 11 |
+
+**A 25% pass rate, and the failures are real.** Of 104 T4s across the eight commits, folding
+`≥`/`>` onto `≤`/`<` explains 4 and a consistent renaming of bound variables explains 1; the
+other **100 are genuine statement changes**. So the low yield is not tool noise — it is what
+the README's *Reality check on yield* predicted, now measured.
+
+**T2 is the dominant benign class, as finding 2 argued.** 69 instance-path differences
+across the eight, concentrated in the two lattice commits (27 and 25 in commits touching two
+and three modules). A defeq fallback is not optional.
+
+Four difference classes the two original commits did not show:
+
+1. **A dual statement under a surviving name.** In #41015,
+   `equivHomsetRightOfNatIso` went from `{G G' : Functor D C} → (X ⟶ G.obj Y) ≃ …` to
+   `{F F' : Functor C D} → (Y ⟶ F.obj X) ≃ …`. Not a binder permutation — a different
+   theorem under the same name. Finding 1's failure mode, escalated: invisible to the
+   name-only diff *and* out of reach of the T3 screen. The best argument for the check.
+2. **Definition bodies rebuilt through the dual.** #41558's only blockers are
+   `WithBot.WithTop.completeLattice` and `instCompleteLatticeWithBot`: statements identical,
+   bodies different. For a structure instance rebuilt by `to_dual` that is typically defeq
+   and harmless; for a `def` it can matter. Currently it blocks. Whether it should is a
+   maintainer call, like the docstring question.
+3. **`≥`/`>` rewritten as `≤`/`<` with swapped arguments** — e.g. `x1 ≥ x2` becoming
+   `x2 ≤ x1`. Benign and invisible to every current tier, but rarer than expected: 4 of 104.
+4. **Cosmetic differences that defeat the T2 screen.** One statement in #37751 differs only
+   by an instance path *and* a binder renamed `u` → `l`. Either alone is handled; together
+   they fall through to T4, because T2 demands exact pretty-print equality. The screen is
+   fragile to any cosmetic difference occurring alongside the one it targets — an argument
+   for the re-elaboration route over more textual normalisation.
 
 ## Findings
 
@@ -264,7 +312,7 @@ source" check.
 
 ## Reality check on yield
 
-Fewer PRs will pass than the commit titles suggest. Real "use `to_dual`" PRs routinely bundle
+Measured at 2 of 8 — see *The sweep*. Fewer PRs will pass than the commit titles suggest. Real "use `to_dual`" PRs routinely bundle
 unrelated refactoring: #41792 touches ten files, deletes five public declarations outright
 (`Opens.frameMinimalAxioms`, `Closeds.coframeMinimalAxioms`,
 `Subgraph.completelyDistribLatticeMinimalAxioms`, and two more) and removes six arguments from
@@ -304,14 +352,20 @@ unchanged; it says nothing about whether a new dictionary entry is a good idea.
    *Cost at library scale*. The architecture holds: ~8 min and a 9.7 MB artifact, or ~13 min
    and 20.3 MB with `--pp`, against 169 s today. Pretty-printed types do **not** need to be
    fetched on demand.
-2. **Run the comparison over the 60 commits in `data/candidate-commits.txt`** to get a real
-   pass rate and, more usefully, a real catalogue of difference classes. Two commits produced
-   two distinct classes; there are certainly more. Note the toolchain spread: the 60 commits
+2. **Continue the sweep past v4.33.0-rc2.** The 8 commits on that toolchain are done (*The
+   sweep*): 2 pass, and four new difference classes came out of the six failures. The next
+   8 need `v4.30.0-rc2` and `v4.29.0`, both installed, but **the dumper has never been
+   compiled against either** — Lean core API drift (`importModules`, `getAttributeNames`,
+   `declRangeExt`, `Meta.Ext.extExtension`) is the risk, and finding out costs one worktree
+   and one run. The remaining 44 need 12 more toolchains at ~2 GB each. Note the spread: the 60 commits
    span **15 distinct toolchains** (11 on v4.30.0-rc1, 10 on v4.29.0-rc6, 8 on v4.33.0-rc2),
    so a full sweep means 15 toolchain installs and 120 builds. The 12 commits on 4.33.x are
    the cheap first slice. The `Mathlib/Tactic/Translate/*` layout is stable across all 60,
    so only Lean core API drift threatens the dumper.
-3. **Pick the T2/T3 mechanism.** Ship pretty-print screening and escalate only the residue to
+3. **Pick the T2/T3 mechanism.** The sweep sharpened this: T2 carries 69 of the 93 benign
+   differences, and class 4 above shows the pretty-print screen breaks as soon as any other
+   cosmetic difference co-occurs. That argues for re-elaboration as the primary mechanism
+   rather than the escalation path. Ship pretty-print screening and escalate the residue to
    re-elaboration. The cost measurement settles the part that was in doubt: `--pp` fits in the
    artifact at 20.3 MB gzipped, so both sides of a comparison have pretty-printed types
    without re-running the base build.
@@ -325,6 +379,29 @@ unchanged; it says nothing about whether a new dictionary entry is a good idea.
 7. **Ship as a comment first, not a gate.** Trigger on a label or a PR-body marker; let it run
    over live traffic for a few weeks before deciding which shapes are trustworthy enough to
    gate on.
+
+## Picking this up fresh
+
+State as of 2026-08-31, after `dc5d7f5`, `ccf67db` and `a386e9c` on
+`prototype/api-fingerprint`:
+
+* **Done.** Step 1 (cost at library scale) and the v4.33.0-rc2 slice of step 2 (*The sweep*).
+  `compareApi.py` has 26 tests in `tests/api_fingerprint/` and a CI workflow; the two recorded
+  commits are regression fixtures there.
+* **Environment.** `~/.elan` has v4.29.0, v4.30.0-rc2, v4.32.2, v4.33.0-rc2, v4.34.0-rc1,
+  v4.34.0-rc2. The worktree `mathlib4/.worktrees/dedup-probe` is left
+  detached at `f7442295c4cd` on v4.33.0-rc2, holding 1.8 GB of build output for the eight
+  swept commits' cones — `sweep.sh` reuses it, and `git worktree remove --force` reclaims it. The main
+  mathlib4 checkout is on master with a full `cache get` for `1055fdaf3aa`.
+* **The obvious next move** is step 2's next slice: point `sweep.sh` at a v4.30.0-rc2 worktree
+  with the 7 commits on that toolchain (plus 1 on v4.29.0). The first thing it will tell you is
+  whether `apiFingerprint.lean` compiles on an older core, which nothing has tested.
+* **Not yet done and cheap:** the ~46 s prologue in `collect` (almost certainly
+  `env.constants.toList` materialising ~500k pairs — about 10% of the walk), and an axiom /
+  `sorryAx` column (step 6).
+* **Watch out for** the two silent failures in finding 5 after any toolchain change, and do not
+  pipe the dumper's progress output through `grep` — it block-buffers to a non-terminal and a
+  working run looks hung.
 
 ## Session context worth keeping
 

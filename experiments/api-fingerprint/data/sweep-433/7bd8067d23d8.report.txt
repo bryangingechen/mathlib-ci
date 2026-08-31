@@ -1,0 +1,54 @@
+base /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/7bd8067d23d8.base.jsonl: 273 declarations
+head /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/7bd8067d23d8.head.jsonl: 273 declarations
+
+REMOVED with no counterpart: 0
+
+ADDED with no counterpart: 0
+
+renamed (matched by type hash): 0
+
+T2 statement differs, pretty-prints the same: 0
+
+T3 statement differs by a binder permutation: 14
+    bddAbove_Ioc  [binders a/b swap roles]
+    bddBelow_Icc  [binders a/b swap roles]
+    bddBelow_Ioc  [binders a/b swap roles]
+    bddBelow_Ioo  [binders a/b swap roles]
+    isGLB_Icc  [binders a/b swap roles]
+    isGLB_Ico  [binders a/b swap roles]
+    isLUB_Ico  [binders a/b swap roles]
+    isLUB_Ioo  [binders a/b swap roles]
+    isLeast_Icc  [binders a/b swap roles]
+    isLeast_Ico  [binders a/b swap roles]
+    ... and 4 more (--verbose to list)
+
+T4 statement really changed: 0
+
+value changed (non-theorems): 0
+
+attributes changed: 0
+
+docstring LOST: 0
+
+docstring reworded: 0
+
+hand-written -> attribute-generated: 10
+    isGLB_Icc
+    isGLB_Ico
+    isLUB_Ico
+    isLUB_Ioo
+    isLeast_Icc
+    isLeast_Ico
+    lowerBounds_Icc
+    lowerBounds_Ico
+    upperBounds_Ico
+    upperBounds_Ioo
+
+attribute-generated -> hand-written: 0
+
+======================================================================
+VERDICT: pure de-duplication
+    10 declarations became attribute-generated;
+    no name, statement, value, attribute or docstring was lost.
+    NOTE: 14 statements had binders permuted -- named-argument and
+          @-explicit uses of those lemmas change meaning.

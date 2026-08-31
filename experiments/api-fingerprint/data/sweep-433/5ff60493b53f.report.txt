@@ -1,0 +1,81 @@
+base /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/5ff60493b53f.base.jsonl: 178 declarations
+head /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/5ff60493b53f.head.jsonl: 181 declarations
+
+REMOVED with no counterpart: 0
+
+ADDED with no counterpart: 3
+    bihimp_compl_self
+    le_bihimp_inf_left
+    le_bihimp_inf_right
+
+renamed (matched by type hash): 0
+
+T2 statement differs, pretty-prints the same: 12
+    Codisjoint.bihimp_eq_inf  [pretty-prints identically (instance-path difference)]
+    IsCompl.bihimp_eq_bot  [pretty-prints identically (instance-path difference)]
+    bihimp_bot  [pretty-prints identically (instance-path difference)]
+    bihimp_eq_top  [pretty-prints identically (instance-path difference)]
+    bihimp_hnot_self  [pretty-prints identically (instance-path difference)]
+    bihimp_self  [pretty-prints identically (instance-path difference)]
+    ... and 6 more (--verbose to list)
+
+T3 statement differs by a binder permutation: 0
+
+T4 statement really changed: 7
+    bihimp_of_ge
+        ∀ {α : Type u_2} [inst : GeneralizedHeytingAlgebra α] {a b : α}, b ≤ a → bihimp a b = a ⇨ b
+        -> ∀ {α : Type u_2} [inst : GeneralizedHeytingAlgebra α] {a b : α}, a ≤ b → bihimp a b = b ⇨ a
+    bihimp_of_le
+        ∀ {α : Type u_2} [inst : GeneralizedHeytingAlgebra α] {a b : α}, a ≤ b → bihimp a b = b ⇨ a
+        -> ∀ {α : Type u_2} [inst : GeneralizedHeytingAlgebra α] {a b : α}, b ≤ a → bihimp a b = a ⇨ b
+    himp_bihimp
+        ∀ {α : Type u_2} [inst : GeneralizedHeytingAlgebra α] (a b c : α), a ⇨ bihimp b c = (a ⊓ c ⇨ b) ⊓ (a ⊓ b ⇨ c)
+        -> ∀ {α : Type u_2} [inst : GeneralizedHeytingAlgebra α] (a b c : α), c ⇨ bihimp a b = (b ⊓ c ⇨ a) ⊓ (a ⊓ c ⇨ b)
+    le_bihimp
+        ∀ {α : Type u_2} [inst : GeneralizedHeytingAlgebra α] {a b c : α}, a ⊓ b ≤ c → a ⊓ c ≤ b → a ≤ bihimp b c
+        -> ∀ {α : Type u_2} [inst : GeneralizedHeytingAlgebra α] {a b c : α}, b ⊓ c ≤ a → a ⊓ c ≤ b → c ≤ bihimp a b
+    le_bihimp_iff
+        ∀ {α : Type u_2} [inst : GeneralizedHeytingAlgebra α] {a b c : α}, a ≤ bihimp b c ↔ a ⊓ b ≤ c ∧ a ⊓ c ≤ b
+        -> ∀ {α : Type u_2} [inst : GeneralizedHeytingAlgebra α] {a b c : α}, c ≤ bihimp a b ↔ b ⊓ c ≤ a ∧ a ⊓ c ≤ b
+    symmDiff_top
+        ∀ {α : Type u_2} [inst : BooleanAlgebra α] (a : α), symmDiff a ⊤ = aᶜ
+        -> ∀ {α : Type u_2} [inst : CoheytingAlgebra α] (a : α), symmDiff a ⊤ = ￢a
+    top_symmDiff
+        ∀ {α : Type u_2} [inst : BooleanAlgebra α] (a : α), symmDiff ⊤ a = aᶜ
+        -> ∀ {α : Type u_2} [inst : CoheytingAlgebra α] (a : α), symmDiff ⊤ a = ￢a
+
+value changed (non-theorems): 1
+    Mathlib.Tactic.ToDual.abbreviationDict
+
+attributes changed: 5
+    bihimp_hnot_self: ['simp'] -> ['deprecated:bihimp_compl_self']
+    symmDiff_top: [] -> ['simp']
+    symmDiff_top': ['simp'] -> ['deprecated:symmDiff_top']
+    top_symmDiff: [] -> ['simp']
+    top_symmDiff': ['simp'] -> ['deprecated:top_symmDiff']
+
+docstring LOST: 0
+
+docstring reworded: 3
+    bihimp_hnot_self
+    symmDiff_top'
+    top_symmDiff'
+
+hand-written -> attribute-generated: 8
+    Codisjoint.bihimp_eq_inf
+    IsCompl.bihimp_eq_bot
+    bihimp_comm
+    bihimp_def
+    bihimp_isCommutative
+    bihimp_of_ge
+    bihimp_of_le
+    bihimp_triangle
+
+attribute-generated -> hand-written: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        3  declarations added
+        7  statements changed (T4)
+        1  values changed
+        5  attributes changed

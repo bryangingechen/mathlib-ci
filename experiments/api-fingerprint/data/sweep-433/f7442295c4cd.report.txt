@@ -1,0 +1,56 @@
+base /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/f7442295c4cd.base.jsonl: 111 declarations
+head /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/f7442295c4cd.head.jsonl: 111 declarations
+
+REMOVED with no counterpart: 0
+
+ADDED with no counterpart: 0
+
+renamed (matched by type hash): 0
+
+T2 statement differs, pretty-prints the same: 25
+    List.Perm.minimum_eq  [pretty-prints identically (instance-path difference)]
+    List.argmin_cons  [pretty-prints identically (instance-path difference)]
+    List.argmin_eq_some_iff  [pretty-prints identically (instance-path difference)]
+    List.coe_minimum_of_length_pos  [pretty-prints identically (instance-path difference)]
+    List.foldr_min_of_ne_nil  [pretty-prints identically (instance-path difference)]
+    List.getD_min?_eq_untopD_minimum  [pretty-prints identically (instance-path difference)]
+    ... and 19 more (--verbose to list)
+
+T3 statement differs by a binder permutation: 0
+
+T4 statement really changed: 1
+    List.min_le_of_le
+        ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : OrderTop α] (l : List α) (a : α) {x : α},
+  x ∈ l → x ≤ a → List.foldr min ⊤ l ≤ a
+        -> ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : OrderTop α] {l : List α} {a x : α},
+  x ∈ l → x ≤ a → List.foldr min ⊤ l ≤ a
+
+value changed (non-theorems): 2
+    List.minimum_of_length_pos
+    Mathlib.Tactic.ToDual.nameDict
+
+attributes changed: 0
+
+docstring LOST: 0
+
+docstring reworded: 0
+
+hand-written -> attribute-generated: 18
+    List.Perm.minimum_eq
+    List.argmin_concat
+    List.argmin_cons
+    List.argmin_eq_some_iff
+    List.argmin_mem
+    List.getD_min?_eq_untopD_minimum
+    List.index_of_argmin
+    List.le_of_mem_argmin
+    List.mem_argmin_iff
+    List.minimum_append
+    ... and 8 more (--verbose to list)
+
+attribute-generated -> hand-written: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  statements changed (T4)
+        2  values changed

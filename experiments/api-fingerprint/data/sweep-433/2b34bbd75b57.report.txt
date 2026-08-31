@@ -1,0 +1,56 @@
+base /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/2b34bbd75b57.base.jsonl: 208 declarations
+head /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/2b34bbd75b57.head.jsonl: 209 declarations
+
+REMOVED with no counterpart: 0
+
+ADDED with no counterpart: 1
+    le_csInf_union
+
+renamed (matched by type hash): 0
+
+T2 statement differs, pretty-prints the same: 27
+    Monotone.map_csInf_le_csInf_image  [pretty-prints identically (instance-path difference)]
+    MonotoneOn.csSup_eq_of_subset_of_forall_exists_le  [pretty-prints identically (instance-path difference)]
+    ciInf_eq_univ_of_not_bddBelow  [pretty-prints identically (instance-path difference)]
+    ciInf_of_not_bddBelow  [pretty-prints identically (instance-path difference)]
+    csInf_Ioi  [pretty-prints identically (instance-path difference)]
+    csInf_eq_bot_of_bot_mem  [pretty-prints identically (instance-path difference)]
+    ... and 21 more (--verbose to list)
+
+T3 statement differs by a binder permutation: 4
+    AntitoneOn.sSup_image_Icc  [binders a/b swap roles]
+    MonotoneOn.sSup_image_Icc  [binders a/b swap roles]
+    csInf_Ioc  [binders a/b swap roles]
+    csInf_Ioo  [binders a/b swap roles]
+
+T4 statement really changed: 0
+
+value changed (non-theorems): 2
+    WithBot.WithTop.completeLattice
+    instCompleteLatticeWithBot
+
+attributes changed: 0
+
+docstring LOST: 0
+
+docstring reworded: 0
+
+hand-written -> attribute-generated: 15
+    AntitoneOn.sSup_image_Icc
+    MonotoneOn.csSup_eq_of_subset_of_forall_exists_le
+    MonotoneOn.sSup_image_Icc
+    ciInf_eq_univ_of_not_bddBelow
+    csInf_eq_bot_of_bot_mem
+    csInf_eq_univ_of_not_bddBelow
+    csInf_image2_eq_csInf_csInf
+    csInf_image2_eq_csInf_csSup
+    csInf_image2_eq_csSup_csInf
+    csInf_image2_eq_csSup_csSup
+    ... and 5 more (--verbose to list)
+
+attribute-generated -> hand-written: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  declarations added
+        2  values changed

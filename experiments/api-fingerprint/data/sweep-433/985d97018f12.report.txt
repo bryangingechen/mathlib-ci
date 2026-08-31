@@ -1,0 +1,345 @@
+base /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/985d97018f12.base.jsonl: 512 declarations
+head /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/985d97018f12.head.jsonl: 513 declarations
+
+REMOVED with no counterpart: 0
+
+ADDED with no counterpart: 1
+    Filter.bddBelow_range_of_tendsto_atBot_atTop
+
+renamed (matched by type hash): 0
+
+T2 statement differs, pretty-prints the same: 0
+
+T3 statement differs by a binder permutation: 0
+
+T4 statement really changed: 47
+    Antitone.frequently_ge_map_of_frequently_le
+        ∀ {R : Type u_5} {S : Type u_6} {F : Filter R} [inst : LinearOrder R] [inst_1 : LinearOrder S] {f : R → S},
+  Antitone f → ∀ {u : R}, (∃ᶠ (x : R) in F, x ≤ u) → ∃ᶠ (y : S) in Filter.map f F, f u ≤ y
+        -> ∀ {R : Type u_5} {S : Type u_6} {F : Filter R} [inst : LinearOrder R] [inst_1 : LinearOrder S] {f : R → S},
+  Antitone f → ∀ {l : R}, (∃ᶠ (x : R) in F, x ≤ l) → ∃ᶠ (y : S) in Filter.map f F, f l ≤ y
+    Antitone.isBoundedUnder_ge_comp
+        ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Preorder α] [inst_1 : Preorder β] {l : Filter γ} {u : γ → α}
+  {v : α → β},
+  Antitone v → Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) l u → Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l (v ∘ u)
+        -> ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Preorder α] [inst_1 : Preorder β] {l : Filter γ} {u : γ → α}
+  {v : α → β},
+  Antitone v → Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) l u → Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l (v ∘ u)
+    Antitone.isBoundedUnder_ge_comp_iff
+        ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [Nonempty β] [inst : LinearOrder β] [inst_1 : Preorder γ] [NoMinOrder γ]
+  {g : β → γ} {f : α → β} {l : Filter α},
+  Antitone g →
+    Filter.Tendsto g Filter.atTop Filter.atBot →
+      (Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l (g ∘ f) ↔ Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) l f)
+        -> ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [Nonempty β] [inst : LinearOrder β] [inst_1 : Preorder γ] [NoMinOrder γ]
+  {g : β → γ} {f : α → β} {l : Filter α},
+  Antitone g →
+    Filter.Tendsto g Filter.atTop Filter.atBot →
+      (Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l (g ∘ f) ↔ Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) l f)
+    Antitone.isBoundedUnder_le_comp
+        ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Preorder α] [inst_1 : Preorder β] {l : Filter γ} {u : γ → α}
+  {v : α → β},
+  Antitone v → Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l u → Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) l (v ∘ u)
+        -> ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Preorder α] [inst_1 : Preorder β] {l : Filter γ} {u : γ → α}
+  {v : α → β},
+  Antitone v → Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l u → Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) l (v ∘ u)
+    Antitone.isBoundedUnder_le_comp_iff
+        ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [Nonempty β] [inst : LinearOrder β] [inst_1 : Preorder γ] [NoMaxOrder γ]
+  {g : β → γ} {f : α → β} {l : Filter α},
+  Antitone g →
+    Filter.Tendsto g Filter.atBot Filter.atTop →
+      (Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) l (g ∘ f) ↔ Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l f)
+        -> ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [Nonempty β] [inst : LinearOrder β] [inst_1 : Preorder γ] [NoMaxOrder γ]
+  {g : β → γ} {f : α → β} {l : Filter α},
+  Antitone g →
+    Filter.Tendsto g Filter.atBot Filter.atTop →
+      (Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) l (g ∘ f) ↔ Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l f)
+    Antitone.isCoboundedUnder_ge_of_isCobounded
+        ∀ {R : Type u_5} {S : Type u_6} {F : Filter R} [inst : LinearOrder R] [inst_1 : LinearOrder S] {f : R → S},
+  Antitone f →
+    ∀ [F.NeBot], Filter.IsCobounded (fun x1 x2 => x1 ≤ x2) F → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) F f
+        -> ∀ {R : Type u_5} {S : Type u_6} {F : Filter R} [inst : LinearOrder R] [inst_1 : LinearOrder S] {f : R → S},
+  Antitone f →
+    ∀ [F.NeBot], Filter.IsCobounded (fun x1 x2 => x1 ≤ x2) F → Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) F f
+    Antitone.isCoboundedUnder_le_of_isCobounded
+        ∀ {R : Type u_5} {S : Type u_6} {F : Filter R} [inst : LinearOrder R] [inst_1 : LinearOrder S] {f : R → S},
+  Antitone f →
+    ∀ [F.NeBot], Filter.IsCobounded (fun x1 x2 => x1 ≥ x2) F → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≤ x2) F f
+        -> ∀ {R : Type u_5} {S : Type u_6} {F : Filter R} [inst : LinearOrder R] [inst_1 : LinearOrder S] {f : R → S},
+  Antitone f →
+    ∀ [F.NeBot], Filter.IsCobounded (fun x1 x2 => x2 ≤ x1) F → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≤ x2) F f
+    BddBelow.isBoundedUnder
+        ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] {f : Filter β} {u : β → α} {s : Set β},
+  s ∈ f → BddBelow (u '' s) → Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] {f : Filter β} {u : β → α} {s : Set β},
+  s ∈ f → BddBelow (u '' s) → Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u
+    BddBelow.isBoundedUnder_of_range
+        ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] {f : Filter β} {u : β → α},
+  BddBelow (Set.range u) → Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] {f : Filter β} {u : β → α},
+  BddBelow (Set.range u) → Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u
+    Filter.IsBounded.isCobounded_ge
+        ∀ {α : Type u_1} {f : Filter α} [inst : Preorder α] [f.NeBot],
+  Filter.IsBounded (fun x1 x2 => x1 ≤ x2) f → Filter.IsCobounded (fun x1 x2 => x1 ≥ x2) f
+        -> ∀ {α : Type u_1} {f : Filter α} [inst : Preorder α] [f.NeBot],
+  Filter.IsBounded (fun x1 x2 => x1 ≤ x2) f → Filter.IsCobounded (fun x1 x2 => x2 ≤ x1) f
+    Filter.IsBounded.isCobounded_le
+        ∀ {α : Type u_1} {f : Filter α} [inst : Preorder α] [f.NeBot],
+  Filter.IsBounded (fun x1 x2 => x1 ≥ x2) f → Filter.IsCobounded (fun x1 x2 => x1 ≤ x2) f
+        -> ∀ {α : Type u_1} {f : Filter α} [inst : Preorder α] [f.NeBot],
+  Filter.IsBounded (fun x1 x2 => x2 ≤ x1) f → Filter.IsCobounded (fun x1 x2 => x1 ≤ x2) f
+    Filter.IsBoundedUnder.bddBelow_range
+        ∀ {β : Type u_2} [inst : Preorder β] [IsCodirectedOrder β] {f : ℕ → β},
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) Filter.atTop f → BddBelow (Set.range f)
+        -> ∀ {β : Type u_2} [inst : Preorder β] [IsCodirectedOrder β] {f : ℕ → β},
+  Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) Filter.atTop f → BddBelow (Set.range f)
+    Filter.IsBoundedUnder.bddBelow_range_of_cofinite
+        ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder β] [IsCodirectedOrder β] {f : α → β},
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) Filter.cofinite f → BddBelow (Set.range f)
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder β] [IsCodirectedOrder β] {f : α → β},
+  Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) Filter.cofinite f → BddBelow (Set.range f)
+    Filter.IsBoundedUnder.eventually_ge
+        ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] {f : Filter β} {u : β → α},
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u → ∃ a, ∀ᶠ (x : β) in f, a ≤ u x
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] {f : Filter β} {u : β → α},
+  Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u → ∃ a, ∀ᶠ (x : β) in f, a ≤ u x
+    Filter.IsBoundedUnder.ge_of_finite
+        ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] [Nonempty α] [IsCodirectedOrder α] [Finite β] {f : Filter β}
+  {u : β → α}, Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] [Nonempty α] [IsCodirectedOrder α] [Finite β] {f : Filter β}
+  {u : β → α}, Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u
+    Filter.IsBoundedUnder.inf
+        ∀ {α : Type u_1} {β : Type u_2} [inst : SemilatticeInf α] {f : Filter β} {u v : β → α},
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u →
+    Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f v → Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f fun a => u a ⊓ v a
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : SemilatticeInf α] {f : Filter β} {u v : β → α},
+  Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u →
+    Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f v → Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f fun a => u a ⊓ v a
+    Filter.IsBoundedUnder.isCoboundedUnder_ge
+        ∀ {α : Type u_1} {γ : Type u_3} {u : γ → α} {l : Filter γ} [inst : Preorder α] [l.NeBot],
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) l u → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) l u
+        -> ∀ {α : Type u_1} {γ : Type u_3} {u : γ → α} {l : Filter γ} [inst : Preorder α] [l.NeBot],
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) l u → Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) l u
+    Filter.IsBoundedUnder.isCoboundedUnder_le
+        ∀ {α : Type u_1} {γ : Type u_3} {u : γ → α} {l : Filter γ} [inst : Preorder α] [l.NeBot],
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l u → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≤ x2) l u
+        -> ∀ {α : Type u_1} {γ : Type u_3} {u : γ → α} {l : Filter γ} [inst : Preorder α] [l.NeBot],
+  Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l u → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≤ x2) l u
+    Filter.IsBoundedUnder.mono_ge
+        ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder β] {l : Filter α} {u v : α → β},
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l u → u ≤ᶠ[l] v → Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l v
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder β] {l : Filter α} {u v : α → β},
+  Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l u → u ≤ᶠ[l] v → Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l v
+    Filter.IsCobounded.frequently_le
+        ∀ {α : Type u_1} {f : Filter α} [inst : LinearOrder α] [f.NeBot],
+  Filter.IsCobounded (fun x1 x2 => x1 ≥ x2) f → ∃ u, ∃ᶠ (x : α) in f, x ≤ u
+        -> ∀ {α : Type u_1} {f : Filter α} [inst : LinearOrder α] [f.NeBot],
+  Filter.IsCobounded (fun x1 x2 => x2 ≤ x1) f → ∃ l, ∃ᶠ (x : α) in f, x ≤ l
+    Filter.IsCobounded.of_frequently_le
+        ∀ {α : Type u_1} {f : Filter α} [inst : LinearOrder α] {u : α},
+  (∃ᶠ (r : α) in f, r ≤ u) → Filter.IsCobounded (fun x1 x2 => x1 ≥ x2) f
+        -> ∀ {α : Type u_1} {f : Filter α} [inst : LinearOrder α] {l : α},
+  (∃ᶠ (x : α) in f, x ≤ l) → Filter.IsCobounded (fun x1 x2 => x2 ≤ x1) f
+    Filter.IsCoboundedUnder.frequently_le
+        ∀ {α : Type u_1} {ι : Type u_4} [inst : LinearOrder α] {f : Filter ι} [f.NeBot] {u : ι → α},
+  Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) f u → ∃ a, ∃ᶠ (x : ι) in f, u x ≤ a
+        -> ∀ {α : Type u_1} {ι : Type u_4} [inst : LinearOrder α] {f : Filter ι} [f.NeBot] {u : ι → α},
+  Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) f u → ∃ a, ∃ᶠ (x : ι) in f, u x ≤ a
+    Filter.IsCoboundedUnder.of_frequently_le
+        ∀ {α : Type u_1} {ι : Type u_4} [inst : LinearOrder α] {f : Filter ι} {u : ι → α} {a : α},
+  (∃ᶠ (x : ι) in f, u x ≤ a) → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) f u
+        -> ∀ {α : Type u_1} {ι : Type u_4} [inst : LinearOrder α] {f : Filter ι} {u : ι → α} {a : α},
+  (∃ᶠ (x : ι) in f, u x ≤ a) → Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) f u
+    Filter.Tendsto.isBoundedUnder_ge_atTop
+        ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] [Nonempty α] {f : Filter β} {u : β → α},
+  Filter.Tendsto u f Filter.atTop → Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] [Nonempty α] {f : Filter β} {u : β → α},
+  Filter.Tendsto u f Filter.atTop → Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u
+    Filter.isBoundedUnder_ge_add
+        ∀ {α : Type u_5} {f : Filter α} {R : Type u_6} [inst : Preorder R] [inst_1 : Add R] [AddLeftMono R] [AddRightMono R]
+  {u v : α → R},
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u →
+    Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f v → Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f (u + v)
+        -> ∀ {α : Type u_5} {f : Filter α} {R : Type u_6} [inst : Preorder R] [inst_1 : Add R] [AddLeftMono R] [AddRightMono R]
+  {u v : α → R},
+  Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u →
+    Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f v → Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f (u + v)
+    Filter.isBoundedUnder_ge_inf
+        ∀ {α : Type u_1} {β : Type u_2} [inst : SemilatticeInf α] {f : Filter β} {u v : β → α},
+  (Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f fun a => u a ⊓ v a) ↔
+    Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u ∧ Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f v
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : SemilatticeInf α] {f : Filter β} {u v : β → α},
+  (Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f fun a => u a ⊓ v a) ↔
+    Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u ∧ Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f v
+    Filter.isBoundedUnder_ge_sum
+        ∀ {α : Type u_5} {f : Filter α} {R : Type u_6} [inst : Preorder R] {κ : Type u_7} [inst_1 : AddCommMonoid R]
+  [AddLeftMono R] [AddRightMono R] {u : κ → α → R} (s : Finset κ),
+  (∀ k ∈ s, Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f (u k)) →
+    Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f (∑ k ∈ s, u k)
+        -> ∀ {α : Type u_5} {f : Filter α} {R : Type u_6} [inst : Preorder R] {κ : Type u_7} [inst_1 : AddCommMonoid R]
+  [AddLeftMono R] [AddRightMono R] {u : κ → α → R} (s : Finset κ),
+  (∀ k ∈ s, Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f (u k)) →
+    Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f (∑ k ∈ s, u k)
+    Filter.isBoundedUnder_iff_eventually_bddBelow
+        ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] {f : Filter β} {u : β → α},
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u ↔ ∃ s, BddBelow (u '' s) ∧ ∀ᶠ (x : β) in f, x ∈ s
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] {f : Filter β} {u : β → α},
+  Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u ↔ ∃ s, BddBelow (u '' s) ∧ ∀ᶠ (x : β) in f, x ∈ s
+    Filter.isBoundedUnder_le_abs
+        ∀ {α : Type u_1} {β : Type u_2} [inst : AddCommGroup α] [inst_1 : LinearOrder α] [IsOrderedAddMonoid α] {f : Filter β}
+  {u : β → α},
+  (Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) f fun a => |u a|) ↔
+    Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) f u ∧ Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : AddCommGroup α] [inst_1 : LinearOrder α] [IsOrderedAddMonoid α] {f : Filter β}
+  {u : β → α},
+  (Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) f fun a => |u a|) ↔
+    Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) f u ∧ Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u
+    Filter.isBoundedUnder_of_eventually_ge
+        ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] {f : Filter β} {u : β → α} {a : α},
+  (∀ᶠ (x : β) in f, a ≤ u x) → Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder α] {f : Filter β} {u : β → α} {a : α},
+  (∀ᶠ (x : β) in f, a ≤ u x) → Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u
+    Filter.isBounded_ge_atTop
+        ∀ {α : Type u_1} [inst : Preorder α] [Nonempty α], Filter.IsBounded (fun x1 x2 => x1 ≥ x2) Filter.atTop
+        -> ∀ {α : Type u_1} [inst : Preorder α] [Nonempty α], Filter.IsBounded (fun x1 x2 => x2 ≤ x1) Filter.atTop
+    Filter.isBounded_ge_of_bot
+        ∀ {α : Type u_1} [inst : LE α] [OrderBot α] {f : Filter α}, Filter.IsBounded (fun x1 x2 => x1 ≥ x2) f
+        -> ∀ {α : Type u_1} [inst : LE α] [OrderBot α] {f : Filter α}, Filter.IsBounded (fun x1 x2 => x2 ≤ x1) f
+    Filter.isCoboundedUnder_ge_add
+        ∀ {α : Type u_5} {R : Type u_6} [inst : LinearOrder R] [inst_1 : Add R] {f : Filter α} [f.NeBot] [AddLeftMono R]
+  [AddRightMono R] {u v : α → R},
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) f u →
+    Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) f v → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) f (u + v)
+        -> ∀ {α : Type u_5} {R : Type u_6} [inst : LinearOrder R] [inst_1 : Add R] {f : Filter α} [f.NeBot] [AddLeftMono R]
+  [AddRightMono R] {u v : α → R},
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) f u →
+    Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) f v → Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) f (u + v)
+    Filter.isCoboundedUnder_ge_mul_of_nonneg
+        ∀ {α : Type u_1} {ι : Type u_4} [inst : LinearOrder α] [inst_1 : Mul α] [inst_2 : Zero α] [PosMulMono α] [MulPosMono α]
+  {f : Filter ι} [f.NeBot] {u v : ι → α},
+  0 ≤ᶠ[f] u →
+    Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) f u →
+      0 ≤ᶠ[f] v →
+        Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) f v → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) f (u * v)
+        -> ∀ {α : Type u_1} {ι : Type u_4} [inst : LinearOrder α] [inst_1 : Mul α] [inst_2 : Zero α] [PosMulMono α] [MulPosMono α]
+  {f : Filter ι} [f.NeBot] {u v : ι → α},
+  0 ≤ᶠ[f] u →
+    Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) f u →
+      0 ≤ᶠ[f] v →
+        Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) f v → Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) f (u * v)
+    Filter.isCoboundedUnder_ge_of_eventually_le
+        ∀ {α : Type u_1} {ι : Type u_4} [inst : Preorder α] (l : Filter ι) [l.NeBot] {f : ι → α} {x : α},
+  (∀ᶠ (i : ι) in l, f i ≤ x) → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) l f
+        -> ∀ {α : Type u_1} {ι : Type u_4} [inst : Preorder α] (l : Filter ι) [l.NeBot] {f : ι → α} {x : α},
+  (∀ᶠ (i : ι) in l, f i ≤ x) → Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) l f
+    Filter.isCoboundedUnder_ge_of_le
+        ∀ {α : Type u_1} {ι : Type u_4} [inst : Preorder α] (l : Filter ι) [l.NeBot] {f : ι → α} {x : α},
+  (∀ (i : ι), f i ≤ x) → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) l f
+        -> ∀ {α : Type u_1} {ι : Type u_4} [inst : Preorder α] (l : Filter ι) [l.NeBot] {f : ι → α} {x : α},
+  (∀ (i : ι), f i ≤ x) → Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) l f
+    Filter.isCoboundedUnder_le_add
+        ∀ {α : Type u_5} {R : Type u_6} [inst : LinearOrder R] [inst_1 : Add R] {f : Filter α} [f.NeBot] [AddLeftMono R]
+  [AddRightMono R] {u v : α → R},
+  Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f u →
+    Filter.IsCoboundedUnder (fun x1 x2 => x1 ≤ x2) f v → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≤ x2) f (u + v)
+        -> ∀ {α : Type u_5} {R : Type u_6} [inst : LinearOrder R] [inst_1 : Add R] {f : Filter α} [f.NeBot] [AddLeftMono R]
+  [AddRightMono R] {u v : α → R},
+  Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f u →
+    Filter.IsCoboundedUnder (fun x1 x2 => x1 ≤ x2) f v → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≤ x2) f (u + v)
+    Filter.isCobounded_ge_of_top
+        ∀ {α : Type u_1} [inst : LE α] [OrderTop α] {f : Filter α}, Filter.IsCobounded (fun x1 x2 => x1 ≥ x2) f
+        -> ∀ {α : Type u_1} [inst : LE α] [OrderTop α] {f : Filter α}, Filter.IsCobounded (fun x1 x2 => x2 ≤ x1) f
+    Filter.not_isBoundedUnder_of_tendsto_atBot
+        ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder β] [NoMinOrder β] {f : α → β} {l : Filter α} [l.NeBot],
+  Filter.Tendsto f l Filter.atBot → ¬Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l f
+        -> ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder β] [NoMinOrder β] {f : α → β} {l : Filter α} [l.NeBot],
+  Filter.Tendsto f l Filter.atBot → ¬Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l f
+    Monotone.frequently_le_map_of_frequently_le
+        ∀ {R : Type u_5} {S : Type u_6} {F : Filter R} [inst : LinearOrder R] [inst_1 : LinearOrder S] {f : R → S},
+  Monotone f → ∀ {u : R}, (∃ᶠ (x : R) in F, x ≤ u) → ∃ᶠ (y : S) in Filter.map f F, y ≤ f u
+        -> ∀ {R : Type u_5} {S : Type u_6} {F : Filter R} [inst : LinearOrder R] [inst_1 : LinearOrder S] {f : R → S},
+  Monotone f → ∀ {l : R}, (∃ᶠ (x : R) in F, x ≤ l) → ∃ᶠ (x' : S) in Filter.map f F, x' ≤ f l
+    Monotone.isBoundedUnder_ge_comp
+        ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Preorder α] [inst_1 : Preorder β] {l : Filter γ} {u : γ → α}
+  {v : α → β},
+  Monotone v → Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l u → Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l (v ∘ u)
+        -> ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Preorder α] [inst_1 : Preorder β] {l : Filter γ} {u : γ → α}
+  {v : α → β},
+  Monotone v → Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l u → Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l (v ∘ u)
+    Monotone.isBoundedUnder_ge_comp_iff
+        ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [Nonempty β] [inst : LinearOrder β] [inst_1 : Preorder γ] [NoMinOrder γ]
+  {g : β → γ} {f : α → β} {l : Filter α},
+  Monotone g →
+    Filter.Tendsto g Filter.atBot Filter.atBot →
+      (Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l (g ∘ f) ↔ Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l f)
+        -> ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [Nonempty β] [inst : LinearOrder β] [inst_1 : Preorder γ] [NoMinOrder γ]
+  {g : β → γ} {f : α → β} {l : Filter α},
+  Monotone g →
+    Filter.Tendsto g Filter.atBot Filter.atBot →
+      (Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l (g ∘ f) ↔ Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l f)
+    Monotone.isCoboundedUnder_ge_of_isCobounded
+        ∀ {R : Type u_5} {S : Type u_6} {F : Filter R} [inst : LinearOrder R] [inst_1 : LinearOrder S] {f : R → S},
+  Monotone f →
+    ∀ [F.NeBot], Filter.IsCobounded (fun x1 x2 => x1 ≥ x2) F → Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) F f
+        -> ∀ {R : Type u_5} {S : Type u_6} {F : Filter R} [inst : LinearOrder R] [inst_1 : LinearOrder S] {f : R → S},
+  Monotone f →
+    ∀ [F.NeBot], Filter.IsCobounded (fun x1 x2 => x2 ≤ x1) F → Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) F f
+    OrderIso.isBoundedUnder_ge_comp
+        ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : LE α] [inst_1 : LE β] (e : α ≃o β) {l : Filter γ} {u : γ → α},
+  (Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l fun x => e (u x)) ↔ Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) l u
+        -> ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : LE α] [inst_1 : LE β] (e : α ≃o β) {l : Filter γ} {u : γ → α},
+  (Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l fun x => e (u x)) ↔ Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) l u
+    isBoundedUnder_ge_finset_inf
+        ∀ {α : Type u_1} {β : Type u_2} {ι : Type u_4} [inst : LinearOrder β] [inst_1 : OrderTop β] {f : Filter α}
+  {F : ι → α → β} {s : Finset ι},
+  (∀ i ∈ s, Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f (F i)) →
+    Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f fun a => s.inf fun i => F i a
+        -> ∀ {α : Type u_1} {β : Type u_2} {ι : Type u_4} [inst : LinearOrder β] [inst_1 : OrderTop β] {f : Filter α}
+  {F : ι → α → β} {s : Finset ι},
+  (∀ i ∈ s, Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f (F i)) →
+    Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f fun a => s.inf fun i => F i a
+    isBoundedUnder_ge_finset_inf'
+        ∀ {α : Type u_1} {β : Type u_2} {ι : Type u_4} [inst : LinearOrder β] [Nonempty β] {f : Filter α} {F : ι → α → β}
+  {s : Finset ι} (hs : s.Nonempty),
+  (∀ i ∈ s, Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f (F i)) →
+    Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) f fun a => s.inf' hs fun i => F i a
+        -> ∀ {α : Type u_1} {β : Type u_2} {ι : Type u_4} [inst : LinearOrder β] [Nonempty β] {f : Filter α} {F : ι → α → β}
+  {s : Finset ι} (hs : s.Nonempty),
+  (∀ i ∈ s, Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f (F i)) →
+    Filter.IsBoundedUnder (fun x1 x2 => x2 ≤ x1) f fun a => s.inf' hs fun i => F i a
+    isCoboundedUnder_ge_finset_inf'
+        ∀ {α : Type u_1} {β : Type u_2} {ι : Type u_4} [inst : LinearOrder β] {f : Filter α} {F : ι → α → β} {s : Finset ι}
+  (hs : s.Nonempty),
+  (∃ i ∈ s, Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) f (F i)) →
+    Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) f fun a => s.inf' hs fun i => F i a
+        -> ∀ {α : Type u_1} {β : Type u_2} {ι : Type u_4} [inst : LinearOrder β] {f : Filter α} {F : ι → α → β} {s : Finset ι}
+  (hs : s.Nonempty),
+  (∃ i ∈ s, Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) f (F i)) →
+    Filter.IsCoboundedUnder (fun x1 x2 => x2 ≤ x1) f fun a => s.inf' hs fun i => F i a
+
+value changed (non-theorems): 0
+
+attributes changed: 0
+
+docstring LOST: 0
+
+docstring reworded: 0
+
+hand-written -> attribute-generated: 6
+    BddBelow.isBoundedUnder
+    Filter.IsBoundedUnder.bddBelow_range
+    Filter.IsBoundedUnder.bddBelow_range_of_cofinite
+    Filter.IsBoundedUnder.inf
+    Filter.isBoundedUnder_iff_eventually_bddBelow
+    Filter.not_isBoundedUnder_of_tendsto_atBot
+
+attribute-generated -> hand-written: 3
+    add_le_add_three
+    add_lt_add_of_le_of_lt
+    add_lt_add_of_lt_of_le
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  declarations added
+       47  statements changed (T4)
+        3  generated -> hand-written

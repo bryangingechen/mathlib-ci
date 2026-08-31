@@ -1,0 +1,214 @@
+base /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/06db9b26510b.base.jsonl: 602 declarations
+head /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/06db9b26510b.head.jsonl: 620 declarations
+
+REMOVED with no counterpart: 2
+    CategoryTheory.CommSq.instHasLift_1
+    CategoryTheory.SplitMono.mk.congr_simp
+
+ADDED with no counterpart: 20
+    CategoryTheory.Adjunction.homEquiv'
+    CategoryTheory.Adjunction.instMonoCoeEquivHomObjHomEquivOfReflectsEpimorphisms
+    CategoryTheory.Adjunction.strongMono_map_of_isEquivalence
+    CategoryTheory.Adjunction.strongMono_map_of_strongMono
+    CategoryTheory.CommSq.instHasLiftLeftAdjoin
+    CategoryTheory.Equivalence.toAdjunction'
+    CategoryTheory.Functor.PreservesEpimorphisms.iso_iff
+    CategoryTheory.Functor.PreservesEpimorphisms.ofRetract
+    CategoryTheory.Functor.PreservesEpimorphisms.of_iso
+    CategoryTheory.Functor.PreservesEpimorphisms.of_natTrans
+    CategoryTheory.Functor.PreservesMonomorphisms.iso_iff
+    CategoryTheory.Functor.PreservesMonomorphisms.ofRetract
+    CategoryTheory.Functor.PreservesMonomorphisms.of_iso
+    CategoryTheory.Functor.PreservesMonomorphisms.of_natTrans
+    CategoryTheory.Functor.ReflectsEpimorphisms.iso_iff
+    CategoryTheory.Functor.ReflectsEpimorphisms.of_iso
+    CategoryTheory.Functor.ReflectsMonomorphisms.iso_iff
+    CategoryTheory.Functor.ReflectsMonomorphisms.of_iso
+    CategoryTheory.Functor.splitMonoCategoryImpOfIsEquivalence
+    CategoryTheory.Functor.strongMono_map_iff_strongMono_of_isEquivalence
+
+renamed (matched by type hash): 1
+    CategoryTheory.CommSq.instHasLift -> CategoryTheory.CommSq.instHasLiftRightAdjoin
+
+T2 statement differs, pretty-prints the same: 2
+    CategoryTheory.Adjunction.homEquiv_ofNatIsoRight_apply  [pretty-prints identically (instance-path difference)]
+    CategoryTheory.Adjunction.homEquiv_ofNatIsoRight_symm_apply  [pretty-prints identically (instance-path difference)]
+
+T3 statement differs by a binder permutation: 6
+    CategoryTheory.Functor.instIsSplitMonoApp  [binders F/G swap roles]
+    CategoryTheory.Functor.isSplitMono_iff  [binders X/Y swap roles]
+    CategoryTheory.Functor.map_mono  [binders X/Y swap roles]
+    CategoryTheory.Functor.mono_map_iff_mono  [binders X/Y swap roles]
+    CategoryTheory.Functor.mono_of_mono_map  [binders X/Y swap roles]
+    CategoryTheory.Functor.splitMonoEquiv  [binders X/Y swap roles]
+
+T4 statement really changed: 10
+    CategoryTheory.Adjunction.equivHomsetRightOfNatIso
+        {C : Type u₁} →
+  [inst : CategoryTheory.Category.{v₁, u₁} C] →
+    {D : Type u₂} →
+      [inst_1 : CategoryTheory.Category.{v₂, u₂} D] →
+        {G G' : CategoryTheory.Functor D C} → (G ≅ G') → {X : C} → {Y : D} → (X ⟶ G.obj Y) ≃ (X ⟶ G'.obj Y)
+        -> {C : Type u₁} →
+  [inst : CategoryTheory.Category.{v₁, u₁} C] →
+    {D : Type u₂} →
+      [inst_1 : CategoryTheory.Category.{v₂, u₂} D] →
+        {F F' : CategoryTheory.Functor C D} → (F ≅ F') → {X : C} → {Y : D} → (Y ⟶ F.obj X) ≃ (Y ⟶ F'.obj X)
+    CategoryTheory.Adjunction.equivHomsetRightOfNatIso_apply
+        ∀ {C : Type u₁} [inst : CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : CategoryTheory.Category.{v₂, u₂} D]
+  {G G' : CategoryTheory.Functor D C} (iso : G ≅ G') {X : C} {Y : D} (f : X ⟶ G.obj Y),
+  (CategoryTheory.Adjunction.equivHomsetRightOfNatIso iso) f = CategoryTheory.CategoryStruct.comp f (iso.hom.app Y)
+        -> ∀ {C : Type u₁} [inst : CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : CategoryTheory.Category.{v₂, u₂} D]
+  {F F' : CategoryTheory.Functor C D} (iso : F ≅ F') {X : C} {Y : D} (f : Y ⟶ F.obj X),
+  (CategoryTheory.Adjunction.equivHomsetRightOfNatIso iso) f = CategoryTheory.CategoryStruct.comp f (iso.hom.app X)
+    CategoryTheory.Adjunction.equivHomsetRightOfNatIso_symm_apply
+        ∀ {C : Type u₁} [inst : CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : CategoryTheory.Category.{v₂, u₂} D]
+  {G G' : CategoryTheory.Functor D C} (iso : G ≅ G') {X : C} {Y : D} (g : X ⟶ G'.obj Y),
+  (CategoryTheory.Adjunction.equivHomsetRightOfNatIso iso).symm g = CategoryTheory.CategoryStruct.comp g (iso.inv.app Y)
+        -> ∀ {C : Type u₁} [inst : CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : CategoryTheory.Category.{v₂, u₂} D]
+  {F F' : CategoryTheory.Functor C D} (iso : F ≅ F') {X : C} {Y : D} (g : Y ⟶ F'.obj X),
+  (CategoryTheory.Adjunction.equivHomsetRightOfNatIso iso).symm g = CategoryTheory.CategoryStruct.comp g (iso.inv.app X)
+    CategoryTheory.Adjunction.ofNatIsoRight
+        {C : Type u₁} →
+  [inst : CategoryTheory.Category.{v₁, u₁} C] →
+    {D : Type u₂} →
+      [inst_1 : CategoryTheory.Category.{v₂, u₂} D] →
+        {F : CategoryTheory.Functor C D} → {G H : CategoryTheory.Functor D C} → (F ⊣ G) → (G ≅ H) → (F ⊣ H)
+        -> {C : Type u₁} →
+  [inst : CategoryTheory.Category.{v₁, u₁} C] →
+    {D : Type u₂} →
+      [inst_1 : CategoryTheory.Category.{v₂, u₂} D] →
+        {F G : CategoryTheory.Functor C D} → {H : CategoryTheory.Functor D C} → (H ⊣ F) → (F ≅ G) → (H ⊣ G)
+    CategoryTheory.Adjunction.ofNatIsoRight_counit
+        ∀ {C : Type u₁} [inst : CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : CategoryTheory.Category.{v₂, u₂} D]
+  {F : CategoryTheory.Functor C D} {G H : CategoryTheory.Functor D C} (adj : F ⊣ G) (iso : G ≅ H),
+  (adj.ofNatIsoRight iso).counit =
+    CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.whiskerRight iso.inv F) adj.counit
+        -> ∀ {C : Type u₁} [inst : CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : CategoryTheory.Category.{v₂, u₂} D]
+  {F G : CategoryTheory.Functor C D} {H : CategoryTheory.Functor D C} (adj : H ⊣ F) (iso : F ≅ G),
+  (adj.ofNatIsoRight iso).counit =
+    CategoryTheory.CategoryStruct.comp (CategoryTheory.Functor.whiskerRight iso.inv H) adj.counit
+    CategoryTheory.Adjunction.ofNatIsoRight_unit
+        ∀ {C : Type u₁} [inst : CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : CategoryTheory.Category.{v₂, u₂} D]
+  {F : CategoryTheory.Functor C D} {G H : CategoryTheory.Functor D C} (adj : F ⊣ G) (iso : G ≅ H),
+  (adj.ofNatIsoRight iso).unit = CategoryTheory.CategoryStruct.comp adj.unit (F.whiskerLeft iso.hom)
+        -> ∀ {C : Type u₁} [inst : CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : CategoryTheory.Category.{v₂, u₂} D]
+  {F G : CategoryTheory.Functor C D} {H : CategoryTheory.Functor D C} (adj : H ⊣ F) (iso : F ≅ G),
+  (adj.ofNatIsoRight iso).unit = CategoryTheory.CategoryStruct.comp adj.unit (H.whiskerLeft iso.hom)
+    CategoryTheory.CommSq.leftAdjointLiftStructEquiv
+        {C : Type u_1} →
+  {D : Type u_2} →
+    [inst : CategoryTheory.Category.{v_1, u_1} C] →
+      [inst_1 : CategoryTheory.Category.{v_2, u_2} D] →
+        {G : CategoryTheory.Functor C D} →
+          {F : CategoryTheory.Functor D C} →
+            {A B : C} →
+              {X Y : D} →
+                {i : A ⟶ B} →
+                  {p : X ⟶ Y} →
+                    {u : A ⟶ F.obj X} →
+                      {v : B ⟶ F.obj Y} →
+                        (sq : CategoryTheory.CommSq u i (F.map p) v) → (adj : G ⊣ F) → sq.LiftStruct ≃ ⋯.LiftStruct
+        -> {C : Type u_1} →
+  {D : Type u_2} →
+    [inst : CategoryTheory.Category.{v_1, u_1} C] →
+      [inst_1 : CategoryTheory.Category.{v_2, u_2} D] →
+        {G : CategoryTheory.Functor C D} →
+          {F : CategoryTheory.Functor D C} →
+            {A B : C} →
+              {X Y : D} →
+                {i : B ⟶ A} →
+                  {p : Y ⟶ X} →
+                    {u : X ⟶ G.obj A} →
+                      {v : Y ⟶ G.obj B} →
+                        (sq : CategoryTheory.CommSq v p (G.map i) u) → (adj : F ⊣ G) → sq.LiftStruct ≃ ⋯.LiftStruct
+    CategoryTheory.CommSq.left_adjoint
+        ∀ {C : Type u_1} {D : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C]
+  [inst_1 : CategoryTheory.Category.{v_2, u_2} D] {G : CategoryTheory.Functor C D} {F : CategoryTheory.Functor D C}
+  {A B : C} {X Y : D} {i : A ⟶ B} {p : X ⟶ Y} {u : A ⟶ F.obj X} {v : B ⟶ F.obj Y},
+  CategoryTheory.CommSq u i (F.map p) v →
+    ∀ (adj : G ⊣ F), CategoryTheory.CommSq ((adj.homEquiv A X).symm u) (G.map i) p ((adj.homEquiv B Y).symm v)
+        -> ∀ {C : Type u_1} {D : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C]
+  [inst_1 : CategoryTheory.Category.{v_2, u_2} D] {G : CategoryTheory.Functor C D} {F : CategoryTheory.Functor D C}
+  {A B : C} {X Y : D} {i : B ⟶ A} {p : Y ⟶ X} {u : X ⟶ G.obj A} {v : Y ⟶ G.obj B},
+  CategoryTheory.CommSq v p (G.map i) u →
+    ∀ (adj : F ⊣ G), CategoryTheory.CommSq ((adj.homEquiv' B Y) v) (F.map p) i ((adj.homEquiv' A X) u)
+    CategoryTheory.CommSq.left_adjoint_hasLift_iff
+        ∀ {C : Type u_1} {D : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C]
+  [inst_1 : CategoryTheory.Category.{v_2, u_2} D] {G : CategoryTheory.Functor C D} {F : CategoryTheory.Functor D C}
+  {A B : C} {X Y : D} {i : A ⟶ B} {p : X ⟶ Y} {u : A ⟶ F.obj X} {v : B ⟶ F.obj Y}
+  (sq : CategoryTheory.CommSq u i (F.map p) v) (adj : G ⊣ F), ⋯.HasLift ↔ sq.HasLift
+        -> ∀ {C : Type u_1} {D : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C]
+  [inst_1 : CategoryTheory.Category.{v_2, u_2} D] {G : CategoryTheory.Functor C D} {F : CategoryTheory.Functor D C}
+  {A B : C} {X Y : D} {i : B ⟶ A} {p : Y ⟶ X} {u : X ⟶ G.obj A} {v : Y ⟶ G.obj B}
+  (sq : CategoryTheory.CommSq v p (G.map i) u) (adj : F ⊣ G), ⋯.HasLift ↔ sq.HasLift
+    CategoryTheory.Functor.preservesMonomorphisms_of_adjunction
+        ∀ {C : Type u₁} [inst : CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : CategoryTheory.Category.{v₂, u₂} D]
+  {F : CategoryTheory.Functor C D} {G : CategoryTheory.Functor D C} (adj : F ⊣ G), G.PreservesMonomorphisms
+        -> ∀ {C : Type u₁} [inst : CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : CategoryTheory.Category.{v₂, u₂} D]
+  {F : CategoryTheory.Functor C D} {G : CategoryTheory.Functor D C} (adj : G ⊣ F), F.PreservesMonomorphisms
+
+value changed (non-theorems): 6
+    CategoryTheory.Adjunction.equivHomsetRightOfNatIso
+    CategoryTheory.Adjunction.ofNatIsoRight
+    CategoryTheory.CommSq.leftAdjointLiftStructEquiv
+    CategoryTheory.Functor.preimageIso
+    CategoryTheory.Functor.splitMonoEquiv
+    Mathlib.Tactic.ToDual.nameDict
+
+attributes changed: 12
+    CategoryTheory.Functor.preservesEpimorphisms.iso_iff: [] -> ['deprecated:CategoryTheory.Functor.PreservesEpimorphisms.iso_iff']
+    CategoryTheory.Functor.preservesEpimorphisms.ofRetract: [] -> ['deprecated:CategoryTheory.Functor.PreservesEpimorphisms.ofRetract']
+    CategoryTheory.Functor.preservesEpimorphisms.of_iso: [] -> ['deprecated:CategoryTheory.Functor.PreservesEpimorphisms.of_iso']
+    CategoryTheory.Functor.preservesEpimorphisms.of_natTrans: [] -> ['deprecated:CategoryTheory.Functor.PreservesEpimorphisms.of_natTrans']
+    CategoryTheory.Functor.preservesMonomorphisms.iso_iff: [] -> ['deprecated:CategoryTheory.Functor.PreservesMonomorphisms.iso_iff']
+    CategoryTheory.Functor.preservesMonomorphisms.ofRetract: [] -> ['deprecated:CategoryTheory.Functor.PreservesMonomorphisms.ofRetract']
+    CategoryTheory.Functor.preservesMonomorphisms.of_iso: [] -> ['deprecated:CategoryTheory.Functor.PreservesMonomorphisms.of_iso']
+    CategoryTheory.Functor.preservesMonomorphisms.of_natTrans: [] -> ['deprecated:CategoryTheory.Functor.PreservesMonomorphisms.of_natTrans']
+    CategoryTheory.Functor.reflectsEpimorphisms.iso_iff: [] -> ['deprecated:CategoryTheory.Functor.ReflectsEpimorphisms.iso_iff']
+    CategoryTheory.Functor.reflectsEpimorphisms.of_iso: [] -> ['deprecated:CategoryTheory.Functor.ReflectsEpimorphisms.of_iso']
+    CategoryTheory.Functor.reflectsMonomorphisms.iso_iff: [] -> ['deprecated:CategoryTheory.Functor.ReflectsMonomorphisms.iso_iff']
+    CategoryTheory.Functor.reflectsMonomorphisms.of_iso: [] -> ['deprecated:CategoryTheory.Functor.ReflectsMonomorphisms.of_iso']
+
+docstring LOST: 0
+
+docstring reworded: 13
+    CategoryTheory.CommSq.right_adjoint_hasLift_iff
+    CategoryTheory.Functor.preservesEpimorphisms.iso_iff
+    CategoryTheory.Functor.preservesEpimorphisms.ofRetract
+    CategoryTheory.Functor.preservesEpimorphisms.of_iso
+    CategoryTheory.Functor.preservesEpimorphisms.of_natTrans
+    CategoryTheory.Functor.preservesMonomorphisms.iso_iff
+    CategoryTheory.Functor.preservesMonomorphisms.ofRetract
+    CategoryTheory.Functor.preservesMonomorphisms.of_iso
+    CategoryTheory.Functor.preservesMonomorphisms.of_natTrans
+    CategoryTheory.Functor.reflectsEpimorphisms.iso_iff
+    CategoryTheory.Functor.reflectsEpimorphisms.of_iso
+    CategoryTheory.Functor.reflectsMonomorphisms.iso_iff
+    CategoryTheory.Functor.reflectsMonomorphisms.of_iso
+
+hand-written -> attribute-generated: 12
+    CategoryTheory.Equivalence.isLeftAdjoint_inverse
+    CategoryTheory.Equivalence.isRightAdjoint_functor
+    CategoryTheory.Functor.instIsSplitMonoApp
+    CategoryTheory.Functor.map_mono
+    CategoryTheory.Functor.mono_of_mono_map
+    CategoryTheory.Functor.preservesEpimorphisms_comp
+    CategoryTheory.Functor.preservesMonomorphisms_of_adjunction
+    CategoryTheory.Functor.preservesMonomorphisms_of_isRightAdjoint
+    CategoryTheory.Functor.preservesMonomorphisms_of_preserves_of_reflects
+    CategoryTheory.Functor.reflectsEpimorphisms_comp
+    ... and 2 more (--verbose to list)
+
+attribute-generated -> hand-written: 2
+    CategoryTheory.Equivalence.toAdjunction_counit
+    CategoryTheory.Equivalence.toAdjunction_unit
+
+======================================================================
+VERDICT: not a pure de-duplication
+        2  declarations removed
+       20  declarations added
+       10  statements changed (T4)
+        6  values changed
+       12  attributes changed
+        2  generated -> hand-written

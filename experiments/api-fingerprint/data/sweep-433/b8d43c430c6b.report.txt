@@ -1,0 +1,551 @@
+base /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/b8d43c430c6b.base.jsonl: 1331 declarations
+head /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/9f542334-e6ad-4706-958f-85a15c0dcfd7/scratchpad/sweep/b8d43c430c6b.head.jsonl: 1296 declarations
+
+REMOVED with no counterpart: 47
+    CompleteDistribLattice.MinimalAxioms.ctorIdx
+    CompleteDistribLattice.MinimalAxioms.iInf_sup_le_sup_sInf
+    CompleteDistribLattice.MinimalAxioms.inf_sSup_le_iSup_inf
+    CompleteDistribLattice.MinimalAxioms.mk.inj
+    CompleteDistribLattice.MinimalAxioms.mk.injEq
+    CompleteDistribLattice.MinimalAxioms.mk.noConfusion
+    CompleteDistribLattice.MinimalAxioms.mk.sizeOf_spec
+    CompleteDistribLattice.MinimalAxioms.noConfusion
+    CompleteDistribLattice.MinimalAxioms.noConfusionType
+    CompleteDistribLattice.MinimalAxioms.toCoframeMinimalAxioms
+    CompleteDistribLattice.MinimalAxioms.toCompleteLattice
+    CompleteDistribLattice.MinimalAxioms.toFrameMinimalAxioms
+    CompletelyDistribLattice.MinimalAxioms.ctorIdx
+    CompletelyDistribLattice.MinimalAxioms.iInf_iSup_eq'
+    CompletelyDistribLattice.MinimalAxioms.iSup_iInf_eq
+    CompletelyDistribLattice.MinimalAxioms.mk.inj
+    CompletelyDistribLattice.MinimalAxioms.mk.injEq
+    CompletelyDistribLattice.MinimalAxioms.mk.noConfusion
+    CompletelyDistribLattice.MinimalAxioms.mk.sizeOf_spec
+    CompletelyDistribLattice.MinimalAxioms.noConfusion
+    CompletelyDistribLattice.MinimalAxioms.noConfusionType
+    CompletelyDistribLattice.MinimalAxioms.toCompleteLattice
+    Nucleus.range.instFrameMinimalAxioms
+    Order.Coframe.MinimalAxioms.ctorIdx
+    Order.Coframe.MinimalAxioms.iInf_sup_eq
+    Order.Coframe.MinimalAxioms.mk.noConfusion
+    Order.Coframe.MinimalAxioms.noConfusion
+    Order.Coframe.MinimalAxioms.noConfusionType
+    Order.Coframe.MinimalAxioms.sInf_sup_eq
+    Order.Coframe.MinimalAxioms.sup_iInf_eq
+    Order.Coframe.MinimalAxioms.sup_iInf₂_eq
+    Order.Coframe.MinimalAxioms.sup_sInf_eq
+    Order.Coframe.MinimalAxioms.toCompleteLattice
+    Order.Frame.MinimalAxioms.ctorIdx
+    Order.Frame.MinimalAxioms.iSup_inf_eq
+    Order.Frame.MinimalAxioms.inf_iSup_eq
+    Order.Frame.MinimalAxioms.inf_iSup₂_eq
+    Order.Frame.MinimalAxioms.inf_sSup_eq
+    Order.Frame.MinimalAxioms.mk.noConfusion
+    Order.Frame.MinimalAxioms.noConfusion
+    Order.Frame.MinimalAxioms.noConfusionType
+    Order.Frame.MinimalAxioms.sSup_inf_eq
+    Order.Frame.MinimalAxioms.toCompleteLattice
+    SimpleGraph.Subgraph.completelyDistribLatticeMinimalAxioms
+    Sublocale.instCoframeMinimalAxioms
+    TopologicalSpace.Closeds.coframeMinimalAxioms
+    TopologicalSpace.Opens.frameMinimalAxioms
+
+ADDED with no counterpart: 12
+    Function.coframeMinimalAxioms
+    Function.completeDistribLatticeMinimalAxioms
+    Function.frameMinimalAxioms
+    SimpleGraph.Subgraph.instCompleteLattice
+    biInf_inter_of_pairwise_codisjoint
+    codisjoint_iInf_iff
+    codisjoint_iInf₂_iff
+    codisjoint_sInf_iff
+    iInf_codisjoint_iff
+    iInf₂_codisjoint_iff
+    sInf_codisjoint_iff
+    sdiff_iInf_eq
+
+renamed (matched by type hash): 2
+    Coframe.toDistribLattice -> Order.Coframe.toDistribLattice
+    Frame.toDistribLattice -> Order.Frame.toDistribLattice
+
+T2 statement differs, pretty-prints the same: 2
+    iInf_sup_of_antitone  [pretty-prints identically (instance-path difference)]
+    iInf_sup_of_monotone  [pretty-prints identically (instance-path difference)]
+
+T3 statement differs by a binder permutation: 0
+
+T4 statement really changed: 39
+    CompleteDistribLattice.MinimalAxioms
+        Type u → Type u
+        -> (α : Type u) → [CompleteLattice α] → Prop
+    CompleteDistribLattice.MinimalAxioms.casesOn
+        {α : Type u} →
+  {motive : CompleteDistribLattice.MinimalAxioms α → Sort u_1} →
+    (t : CompleteDistribLattice.MinimalAxioms α) →
+      ((toCompleteLattice : CompleteLattice α) →
+          (inf_sSup_le_iSup_inf : ∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) →
+            (iInf_sup_le_sup_sInf : ∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) →
+              motive
+                { toCompleteLattice := toCompleteLattice, inf_sSup_le_iSup_inf := inf_sSup_le_iSup_inf,
+                  iInf_sup_le_sup_sInf := iInf_sup_le_sup_sInf }) →
+        motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : CompleteDistribLattice.MinimalAxioms α → Sort u_1} →
+      (t : CompleteDistribLattice.MinimalAxioms α) →
+        ((toFrame : Order.Frame.MinimalAxioms α) → (toCoframe : Order.Coframe.MinimalAxioms α) → motive ⋯) → motive t
+    CompleteDistribLattice.MinimalAxioms.mk
+        {α : Type u} →
+  (toCompleteLattice : CompleteLattice α) →
+    (∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) →
+      (∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) → CompleteDistribLattice.MinimalAxioms α
+        -> ∀ {α : Type u} [inst : CompleteLattice α],
+  Order.Frame.MinimalAxioms α → Order.Coframe.MinimalAxioms α → CompleteDistribLattice.MinimalAxioms α
+    CompleteDistribLattice.MinimalAxioms.of
+        {α : Type u} → [CompleteDistribLattice α] → CompleteDistribLattice.MinimalAxioms α
+        -> ∀ {α : Type u} [inst : CompleteDistribLattice α], CompleteDistribLattice.MinimalAxioms α
+    CompleteDistribLattice.MinimalAxioms.rec
+        {α : Type u} →
+  {motive : CompleteDistribLattice.MinimalAxioms α → Sort u_1} →
+    ((toCompleteLattice : CompleteLattice α) →
+        (inf_sSup_le_iSup_inf : ∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) →
+          (iInf_sup_le_sup_sInf : ∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) →
+            motive
+              { toCompleteLattice := toCompleteLattice, inf_sSup_le_iSup_inf := inf_sSup_le_iSup_inf,
+                iInf_sup_le_sup_sInf := iInf_sup_le_sup_sInf }) →
+      (t : CompleteDistribLattice.MinimalAxioms α) → motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : CompleteDistribLattice.MinimalAxioms α → Sort u_1} →
+      ((toFrame : Order.Frame.MinimalAxioms α) → (toCoframe : Order.Coframe.MinimalAxioms α) → motive ⋯) →
+        (t : CompleteDistribLattice.MinimalAxioms α) → motive t
+    CompleteDistribLattice.MinimalAxioms.recOn
+        {α : Type u} →
+  {motive : CompleteDistribLattice.MinimalAxioms α → Sort u_1} →
+    (t : CompleteDistribLattice.MinimalAxioms α) →
+      ((toCompleteLattice : CompleteLattice α) →
+          (inf_sSup_le_iSup_inf : ∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) →
+            (iInf_sup_le_sup_sInf : ∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) →
+              motive
+                { toCompleteLattice := toCompleteLattice, inf_sSup_le_iSup_inf := inf_sSup_le_iSup_inf,
+                  iInf_sup_le_sup_sInf := iInf_sup_le_sup_sInf }) →
+        motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : CompleteDistribLattice.MinimalAxioms α → Sort u_1} →
+      (t : CompleteDistribLattice.MinimalAxioms α) →
+        ((toFrame : Order.Frame.MinimalAxioms α) → (toCoframe : Order.Coframe.MinimalAxioms α) → motive ⋯) → motive t
+    CompleteDistribLattice.MinimalAxioms.toCoframe
+        {α : Type u} → CompleteDistribLattice.MinimalAxioms α → Order.Coframe.MinimalAxioms α
+        -> ∀ {α : Type u} [inst : CompleteLattice α], CompleteDistribLattice.MinimalAxioms α → Order.Coframe.MinimalAxioms α
+    CompleteDistribLattice.MinimalAxioms.toFrame
+        {α : Type u} → CompleteDistribLattice.MinimalAxioms α → Order.Frame.MinimalAxioms α
+        -> ∀ {α : Type u} [inst : CompleteLattice α], CompleteDistribLattice.MinimalAxioms α → Order.Frame.MinimalAxioms α
+    CompleteDistribLattice.ofMinimalAxioms
+        {α : Type u} → CompleteDistribLattice.MinimalAxioms α → CompleteDistribLattice α
+        -> {α : Type u} → [inst : CompleteLattice α] → CompleteDistribLattice.MinimalAxioms α → CompleteDistribLattice α
+    CompletelyDistribLattice.MinimalAxioms
+        Type u → Type u
+        -> (α : Type u) → [CompleteLattice α] → Prop
+    CompletelyDistribLattice.MinimalAxioms.casesOn
+        {α : Type u} →
+  {motive : CompletelyDistribLattice.MinimalAxioms α → Sort u_1} →
+    (t : CompletelyDistribLattice.MinimalAxioms α) →
+      ((toCompleteLattice : CompleteLattice α) →
+          (iInf_iSup_eq :
+              ∀ {ι : Type u} {κ : ι → Type u} (f : (a : ι) → κ a → α), ⨅ a, ⨆ b, f a b = ⨆ g, ⨅ a, f a (g a)) →
+            motive { toCompleteLattice := toCompleteLattice, iInf_iSup_eq := iInf_iSup_eq }) →
+        motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : CompletelyDistribLattice.MinimalAxioms α → Sort u_1} →
+      (t : CompletelyDistribLattice.MinimalAxioms α) →
+        ((iInf_iSup_eq :
+              ∀ {ι : Type u} {κ : ι → Type u} (f : (a : ι) → κ a → α), ⨅ a, ⨆ b, f a b = ⨆ g, ⨅ a, f a (g a)) →
+            motive ⋯) →
+          motive t
+    CompletelyDistribLattice.MinimalAxioms.iInf_iSup_eq
+        ∀ {α : Type u} (self : CompletelyDistribLattice.MinimalAxioms α) {ι : Type u} {κ : ι → Type u} (f : (a : ι) → κ a → α),
+  ⨅ a, ⨆ b, f a b = ⨆ g, ⨅ a, f a (g a)
+        -> ∀ {α : Type u} [inst : CompleteLattice α],
+  CompletelyDistribLattice.MinimalAxioms α →
+    ∀ {ι : Type u} {κ : ι → Type u} (f : (a : ι) → κ a → α), ⨅ a, ⨆ b, f a b = ⨆ g, ⨅ a, f a (g a)
+    CompletelyDistribLattice.MinimalAxioms.mk
+        {α : Type u} →
+  (toCompleteLattice : CompleteLattice α) →
+    (∀ {ι : Type u} {κ : ι → Type u} (f : (a : ι) → κ a → α), ⨅ a, ⨆ b, f a b = ⨆ g, ⨅ a, f a (g a)) →
+      CompletelyDistribLattice.MinimalAxioms α
+        -> ∀ {α : Type u} [inst : CompleteLattice α],
+  (∀ {ι : Type u} {κ : ι → Type u} (f : (a : ι) → κ a → α), ⨅ a, ⨆ b, f a b = ⨆ g, ⨅ a, f a (g a)) →
+    CompletelyDistribLattice.MinimalAxioms α
+    CompletelyDistribLattice.MinimalAxioms.of
+        {α : Type u} → [CompletelyDistribLattice α] → CompletelyDistribLattice.MinimalAxioms α
+        -> ∀ {α : Type u} [inst : CompletelyDistribLattice α], CompletelyDistribLattice.MinimalAxioms α
+    CompletelyDistribLattice.MinimalAxioms.rec
+        {α : Type u} →
+  {motive : CompletelyDistribLattice.MinimalAxioms α → Sort u_1} →
+    ((toCompleteLattice : CompleteLattice α) →
+        (iInf_iSup_eq :
+            ∀ {ι : Type u} {κ : ι → Type u} (f : (a : ι) → κ a → α), ⨅ a, ⨆ b, f a b = ⨆ g, ⨅ a, f a (g a)) →
+          motive { toCompleteLattice := toCompleteLattice, iInf_iSup_eq := iInf_iSup_eq }) →
+      (t : CompletelyDistribLattice.MinimalAxioms α) → motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : CompletelyDistribLattice.MinimalAxioms α → Sort u_1} →
+      ((iInf_iSup_eq : ∀ {ι : Type u} {κ : ι → Type u} (f : (a : ι) → κ a → α), ⨅ a, ⨆ b, f a b = ⨆ g, ⨅ a, f a (g a)) →
+          motive ⋯) →
+        (t : CompletelyDistribLattice.MinimalAxioms α) → motive t
+    CompletelyDistribLattice.MinimalAxioms.recOn
+        {α : Type u} →
+  {motive : CompletelyDistribLattice.MinimalAxioms α → Sort u_1} →
+    (t : CompletelyDistribLattice.MinimalAxioms α) →
+      ((toCompleteLattice : CompleteLattice α) →
+          (iInf_iSup_eq :
+              ∀ {ι : Type u} {κ : ι → Type u} (f : (a : ι) → κ a → α), ⨅ a, ⨆ b, f a b = ⨆ g, ⨅ a, f a (g a)) →
+            motive { toCompleteLattice := toCompleteLattice, iInf_iSup_eq := iInf_iSup_eq }) →
+        motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : CompletelyDistribLattice.MinimalAxioms α → Sort u_1} →
+      (t : CompletelyDistribLattice.MinimalAxioms α) →
+        ((iInf_iSup_eq :
+              ∀ {ι : Type u} {κ : ι → Type u} (f : (a : ι) → κ a → α), ⨅ a, ⨆ b, f a b = ⨆ g, ⨅ a, f a (g a)) →
+            motive ⋯) →
+          motive t
+    CompletelyDistribLattice.MinimalAxioms.toCompleteDistribLattice
+        {α : Type u} → CompletelyDistribLattice.MinimalAxioms α → CompleteDistribLattice.MinimalAxioms α
+        -> ∀ {α : Type u} [inst : CompleteLattice α],
+  CompletelyDistribLattice.MinimalAxioms α → CompleteDistribLattice.MinimalAxioms α
+    CompletelyDistribLattice.ofMinimalAxioms
+        {α : Type u} → CompletelyDistribLattice.MinimalAxioms α → CompletelyDistribLattice α
+        -> {α : Type u} → [inst : CompleteLattice α] → CompletelyDistribLattice.MinimalAxioms α → CompletelyDistribLattice α
+    Fintype.toCompleteDistribLatticeMinimalAxioms
+        (α : Type u_2) → [Fintype α] → [inst : DistribLattice α] → [BoundedOrder α] → CompleteDistribLattice.MinimalAxioms α
+        -> ∀ (α : Type u_2) [inst : Fintype α] [inst_1 : DistribLattice α] [inst_2 : BoundedOrder α],
+  CompleteDistribLattice.MinimalAxioms α
+    Function.Injective.coframeMinimalAxioms
+        {α : Type u} →
+  {β : Type v} →
+    [inst : Max α] →
+      [inst_1 : Min α] →
+        [inst_2 : LE α] →
+          [inst_3 : LT α] →
+            [inst_4 : SupSet α] →
+              [inst_5 : InfSet α] →
+                [inst_6 : Top α] →
+                  [inst_7 : Bot α] →
+                    (minAx : Order.Coframe.MinimalAxioms β) →
+                      (f : α → β) →
+                        Function.Injective f →
+                          (∀ {x y : α}, f x ≤ f y ↔ x ≤ y) →
+                            (∀ {x y : α}, f x < f y ↔ x < y) →
+                              (∀ (a b : α), f (a ⊔ b) = f a ⊔ f b) →
+                                (∀ (a b : α), f (a ⊓ b) = f a ⊓ f b) →
+                                  (∀ (s : Set α), f (sSup s) = ⨆ a ∈ s, f a) →
+                                    (∀ (s : Set α), f (sInf s) = ⨅ a ∈ s, f a) →
+                                      f ⊤ = ⊤ → f ⊥ = ⊥ → Order.Coframe.MinimalAxioms α
+        -> ∀ {α : Type u} {β : Type v} [inst : CompleteLattice α] [inst_1 : CompleteLattice β],
+  Order.Coframe.MinimalAxioms β →
+    ∀ (f : α → β),
+      (∀ {x y : α}, f y ≤ f x ↔ y ≤ x) →
+        (∀ (a b : α), f (a ⊔ b) = f a ⊔ f b) →
+          (∀ (s : Set α), f (sInf s) = ⨅ a ∈ s, f a) → Order.Coframe.MinimalAxioms α
+    Function.Injective.completeDistribLatticeMinimalAxioms
+        {α : Type u} →
+  {β : Type v} →
+    [inst : Max α] →
+      [inst_1 : Min α] →
+        [inst_2 : LE α] →
+          [inst_3 : LT α] →
+            [inst_4 : SupSet α] →
+              [inst_5 : InfSet α] →
+                [inst_6 : Top α] →
+                  [inst_7 : Bot α] →
+                    (minAx : CompleteDistribLattice.MinimalAxioms β) →
+                      (f : α → β) →
+                        Function.Injective f →
+                          (have x := minAx.toCompleteLattice;
+                            ∀ {x_1 y : α}, f x_1 ≤ f y ↔ x_1 ≤ y) →
+                            (have x := minAx.toCompleteLattice;
+                              ∀ {x_1 y : α}, f x_1 < f y ↔ x_1 < y) →
+                              (have x := minAx.toCompleteLattice;
+                                ∀ (a b : α), f (a ⊔ b) = f a ⊔ f b) →
+                                (have x := minAx.toCompleteLattice;
+                                  ∀ (a b : α), f (a ⊓ b) = f a ⊓ f b) →
+                                  (have x := minAx.toCompleteLattice;
+                                    ∀ (s : Set α), f (sSup s) = ⨆ a ∈ s, f a) →
+                                    (have x := minAx.toCompleteLattice;
+                                      ∀ (s : Set α), f (sInf s) = ⨅ a ∈ s, f a) →
+                                      (have x := minAx.toCompleteLattice;
+                                        f ⊤ = ⊤) →
+                                        (have x := minAx.toCompleteLattice;
+                                          f ⊥ = ⊥) →
+                                          CompleteDistribLattice.MinimalAxioms α
+        -> ∀ {α : Type u} {β : Type v} [inst : CompleteLattice α] [inst_1 : CompleteLattice β],
+  CompleteDistribLattice.MinimalAxioms β →
+    ∀ (f : α → β),
+      (∀ {x y : α}, f x ≤ f y ↔ x ≤ y) →
+        (∀ (a b : α), f (a ⊔ b) = f a ⊔ f b) →
+          (∀ (a b : α), f (a ⊓ b) = f a ⊓ f b) →
+            (∀ (s : Set α), f (sSup s) = ⨆ a ∈ s, f a) →
+              (∀ (s : Set α), f (sInf s) = ⨅ a ∈ s, f a) → CompleteDistribLattice.MinimalAxioms α
+    Function.Injective.completelyDistribLatticeMinimalAxioms
+        {α : Type u} →
+  {β : Type v} →
+    [inst : Max α] →
+      [inst_1 : Min α] →
+        [inst_2 : LE α] →
+          [inst_3 : LT α] →
+            [inst_4 : SupSet α] →
+              [inst_5 : InfSet α] →
+                [inst_6 : Top α] →
+                  [inst_7 : Bot α] →
+                    (minAx : CompletelyDistribLattice.MinimalAxioms β) →
+                      (f : α → β) →
+                        Function.Injective f →
+                          (have x := minAx.toCompleteLattice;
+                            ∀ {x_1 y : α}, f x_1 ≤ f y ↔ x_1 ≤ y) →
+                            (have x := minAx.toCompleteLattice;
+                              ∀ {x_1 y : α}, f x_1 < f y ↔ x_1 < y) →
+                              (have x := minAx.toCompleteLattice;
+                                ∀ (a b : α), f (a ⊔ b) = f a ⊔ f b) →
+                                (have x := minAx.toCompleteLattice;
+                                  ∀ (a b : α), f (a ⊓ b) = f a ⊓ f b) →
+                                  (have x := minAx.toCompleteLattice;
+                                    ∀ (s : Set α), f (sSup s) = ⨆ a ∈ s, f a) →
+                                    (have x := minAx.toCompleteLattice;
+                                      ∀ (s : Set α), f (sInf s) = ⨅ a ∈ s, f a) →
+                                      (have x := minAx.toCompleteLattice;
+                                        f ⊤ = ⊤) →
+                                        (have x := minAx.toCompleteLattice;
+                                          f ⊥ = ⊥) →
+                                          CompletelyDistribLattice.MinimalAxioms α
+        -> ∀ {α : Type u} {β : Type v} [inst : CompleteLattice α] [inst_1 : CompleteLattice β],
+  CompletelyDistribLattice.MinimalAxioms β →
+    ∀ (f : α → β),
+      Function.Injective f →
+        (∀ (s : Set α), f (sSup s) = ⨆ a ∈ s, f a) →
+          (∀ (s : Set α), f (sInf s) = ⨅ a ∈ s, f a) → CompletelyDistribLattice.MinimalAxioms α
+    Function.Injective.frameMinimalAxioms
+        {α : Type u} →
+  {β : Type v} →
+    [inst : Max α] →
+      [inst_1 : Min α] →
+        [inst_2 : LE α] →
+          [inst_3 : LT α] →
+            [inst_4 : SupSet α] →
+              [inst_5 : InfSet α] →
+                [inst_6 : Top α] →
+                  [inst_7 : Bot α] →
+                    (minAx : Order.Frame.MinimalAxioms β) →
+                      (f : α → β) →
+                        Function.Injective f →
+                          (∀ {x y : α}, f x ≤ f y ↔ x ≤ y) →
+                            (∀ {x y : α}, f x < f y ↔ x < y) →
+                              (∀ (a b : α), f (a ⊔ b) = f a ⊔ f b) →
+                                (∀ (a b : α), f (a ⊓ b) = f a ⊓ f b) →
+                                  (∀ (s : Set α), f (sSup s) = ⨆ a ∈ s, f a) →
+                                    (∀ (s : Set α), f (sInf s) = ⨅ a ∈ s, f a) →
+                                      f ⊤ = ⊤ → f ⊥ = ⊥ → Order.Frame.MinimalAxioms α
+        -> ∀ {α : Type u} {β : Type v} [inst : CompleteLattice α] [inst_1 : CompleteLattice β],
+  Order.Frame.MinimalAxioms β →
+    ∀ (f : α → β),
+      (∀ {x y : α}, f x ≤ f y ↔ x ≤ y) →
+        (∀ (a b : α), f (a ⊓ b) = f a ⊓ f b) → (∀ (s : Set α), f (sSup s) = ⨆ a ∈ s, f a) → Order.Frame.MinimalAxioms α
+    Order.Coframe.MinimalAxioms
+        Type u → Type u
+        -> (α : Type u) → [CompleteLattice α] → Prop
+    Order.Coframe.MinimalAxioms.casesOn
+        {α : Type u} →
+  {motive : Order.Coframe.MinimalAxioms α → Sort u_1} →
+    (t : Order.Coframe.MinimalAxioms α) →
+      ([toCompleteLattice : CompleteLattice α] →
+          (iInf_sup_le_sup_sInf : ∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) →
+            motive { toCompleteLattice := toCompleteLattice, iInf_sup_le_sup_sInf := iInf_sup_le_sup_sInf }) →
+        motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : Order.Coframe.MinimalAxioms α → Sort u_1} →
+      (t : Order.Coframe.MinimalAxioms α) →
+        ((iInf_sup_le_sup_sInf : ∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) → motive ⋯) → motive t
+    Order.Coframe.MinimalAxioms.iInf_sup_le_sup_sInf
+        ∀ {α : Type u} [self : Order.Coframe.MinimalAxioms α] (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s
+        -> ∀ {α : Type u} [inst : CompleteLattice α],
+  Order.Coframe.MinimalAxioms α → ∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s
+    Order.Coframe.MinimalAxioms.mk
+        {α : Type u} →
+  [toCompleteLattice : CompleteLattice α] →
+    (∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) → Order.Coframe.MinimalAxioms α
+        -> ∀ {α : Type u} [inst : CompleteLattice α],
+  (∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) → Order.Coframe.MinimalAxioms α
+    Order.Coframe.MinimalAxioms.of
+        {α : Type u} → [Order.Coframe α] → Order.Coframe.MinimalAxioms α
+        -> ∀ {α : Type u} [inst : Order.Coframe α], Order.Coframe.MinimalAxioms α
+    Order.Coframe.MinimalAxioms.rec
+        {α : Type u} →
+  {motive : Order.Coframe.MinimalAxioms α → Sort u_1} →
+    ([toCompleteLattice : CompleteLattice α] →
+        (iInf_sup_le_sup_sInf : ∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) →
+          motive { toCompleteLattice := toCompleteLattice, iInf_sup_le_sup_sInf := iInf_sup_le_sup_sInf }) →
+      (t : Order.Coframe.MinimalAxioms α) → motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : Order.Coframe.MinimalAxioms α → Sort u_1} →
+      ((iInf_sup_le_sup_sInf : ∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) → motive ⋯) →
+        (t : Order.Coframe.MinimalAxioms α) → motive t
+    Order.Coframe.MinimalAxioms.recOn
+        {α : Type u} →
+  {motive : Order.Coframe.MinimalAxioms α → Sort u_1} →
+    (t : Order.Coframe.MinimalAxioms α) →
+      ([toCompleteLattice : CompleteLattice α] →
+          (iInf_sup_le_sup_sInf : ∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) →
+            motive { toCompleteLattice := toCompleteLattice, iInf_sup_le_sup_sInf := iInf_sup_le_sup_sInf }) →
+        motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : Order.Coframe.MinimalAxioms α → Sort u_1} →
+      (t : Order.Coframe.MinimalAxioms α) →
+        ((iInf_sup_le_sup_sInf : ∀ (a : α) (s : Set α), ⨅ b ∈ s, a ⊔ b ≤ a ⊔ sInf s) → motive ⋯) → motive t
+    Order.Coframe.ofMinimalAxioms
+        {α : Type u} → Order.Coframe.MinimalAxioms α → Order.Coframe α
+        -> {α : Type u} → [inst : CompleteLattice α] → Order.Coframe.MinimalAxioms α → Order.Coframe α
+    Order.Frame.MinimalAxioms
+        Type u → Type u
+        -> (α : Type u) → [CompleteLattice α] → Prop
+    Order.Frame.MinimalAxioms.casesOn
+        {α : Type u} →
+  {motive : Order.Frame.MinimalAxioms α → Sort u_1} →
+    (t : Order.Frame.MinimalAxioms α) →
+      ([toCompleteLattice : CompleteLattice α] →
+          (inf_sSup_le_iSup_inf : ∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) →
+            motive { toCompleteLattice := toCompleteLattice, inf_sSup_le_iSup_inf := inf_sSup_le_iSup_inf }) →
+        motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : Order.Frame.MinimalAxioms α → Sort u_1} →
+      (t : Order.Frame.MinimalAxioms α) →
+        ((inf_sSup_le_iSup_inf : ∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) → motive ⋯) → motive t
+    Order.Frame.MinimalAxioms.inf_sSup_le_iSup_inf
+        ∀ {α : Type u} [self : Order.Frame.MinimalAxioms α] (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b
+        -> ∀ {α : Type u} [inst : CompleteLattice α],
+  Order.Frame.MinimalAxioms α → ∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b
+    Order.Frame.MinimalAxioms.mk
+        {α : Type u} →
+  [toCompleteLattice : CompleteLattice α] →
+    (∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) → Order.Frame.MinimalAxioms α
+        -> ∀ {α : Type u} [inst : CompleteLattice α],
+  (∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) → Order.Frame.MinimalAxioms α
+    Order.Frame.MinimalAxioms.of
+        {α : Type u} → [Order.Frame α] → Order.Frame.MinimalAxioms α
+        -> ∀ {α : Type u} [inst : Order.Frame α], Order.Frame.MinimalAxioms α
+    Order.Frame.MinimalAxioms.rec
+        {α : Type u} →
+  {motive : Order.Frame.MinimalAxioms α → Sort u_1} →
+    ([toCompleteLattice : CompleteLattice α] →
+        (inf_sSup_le_iSup_inf : ∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) →
+          motive { toCompleteLattice := toCompleteLattice, inf_sSup_le_iSup_inf := inf_sSup_le_iSup_inf }) →
+      (t : Order.Frame.MinimalAxioms α) → motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : Order.Frame.MinimalAxioms α → Sort u_1} →
+      ((inf_sSup_le_iSup_inf : ∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) → motive ⋯) →
+        (t : Order.Frame.MinimalAxioms α) → motive t
+    Order.Frame.MinimalAxioms.recOn
+        {α : Type u} →
+  {motive : Order.Frame.MinimalAxioms α → Sort u_1} →
+    (t : Order.Frame.MinimalAxioms α) →
+      ([toCompleteLattice : CompleteLattice α] →
+          (inf_sSup_le_iSup_inf : ∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) →
+            motive { toCompleteLattice := toCompleteLattice, inf_sSup_le_iSup_inf := inf_sSup_le_iSup_inf }) →
+        motive t
+        -> {α : Type u} →
+  [inst : CompleteLattice α] →
+    {motive : Order.Frame.MinimalAxioms α → Sort u_1} →
+      (t : Order.Frame.MinimalAxioms α) →
+        ((inf_sSup_le_iSup_inf : ∀ (a : α) (s : Set α), a ⊓ sSup s ≤ ⨆ b ∈ s, a ⊓ b) → motive ⋯) → motive t
+    Order.Frame.ofMinimalAxioms
+        {α : Type u} → Order.Frame.MinimalAxioms α → Order.Frame α
+        -> {α : Type u} → [inst : CompleteLattice α] → Order.Frame.MinimalAxioms α → Order.Frame α
+
+value changed (non-theorems): 35
+    CompleteDistribLattice.MinimalAxioms.casesOn
+    CompleteDistribLattice.MinimalAxioms.of
+    CompleteDistribLattice.MinimalAxioms.recOn
+    CompleteDistribLattice.MinimalAxioms.toCoframe
+    CompleteDistribLattice.MinimalAxioms.toFrame
+    CompleteDistribLattice.ofMinimalAxioms
+    CompletelyDistribLattice.MinimalAxioms.casesOn
+    CompletelyDistribLattice.MinimalAxioms.of
+    CompletelyDistribLattice.MinimalAxioms.recOn
+    CompletelyDistribLattice.MinimalAxioms.toCompleteDistribLattice
+    CompletelyDistribLattice.ofMinimalAxioms
+    Fintype.toCompleteDistribLattice
+    Fintype.toCompleteDistribLatticeMinimalAxioms
+    Function.Injective.coframe
+    Function.Injective.coframeMinimalAxioms
+    Function.Injective.completeDistribLatticeMinimalAxioms
+    Function.Injective.completelyDistribLatticeMinimalAxioms
+    Function.Injective.frame
+    Function.Injective.frameMinimalAxioms
+    LowerSet.completelyDistribLattice
+    Mathlib.Tactic.ToDual.abbreviationDict
+    Nucleus.instFrameElemRangeCoe
+    Order.Coframe.MinimalAxioms.casesOn
+    Order.Coframe.MinimalAxioms.of
+    Order.Coframe.MinimalAxioms.recOn
+    Order.Coframe.ofMinimalAxioms
+    Order.Frame.MinimalAxioms.casesOn
+    Order.Frame.MinimalAxioms.of
+    Order.Frame.MinimalAxioms.recOn
+    Order.Frame.ofMinimalAxioms
+    SimpleGraph.Subgraph.instCompletelyDistribLattice
+    Sublocale.instCoframe
+    TopologicalSpace.Closeds.instCoframe
+    TopologicalSpace.Opens.instFrame
+    UpperSet.completelyDistribLattice
+
+attributes changed: 12
+    CompleteDistribLattice.MinimalAxioms.of: ['reducibility:[instance_reducible]'] -> []
+    CompleteDistribLattice.MinimalAxioms.toCoframe: ['reducibility:[reducible]'] -> []
+    CompleteDistribLattice.MinimalAxioms.toFrame: ['reducibility:[reducible]'] -> []
+    CompletelyDistribLattice.MinimalAxioms.of: ['reducibility:[instance_reducible]'] -> []
+    CompletelyDistribLattice.MinimalAxioms.toCompleteDistribLattice: ['reducibility:[reducible]'] -> []
+    Function.Injective.coframeMinimalAxioms: ['reducibility:[reducible]'] -> ['deprecated:Function.coframeMinimalAxioms']
+    Function.Injective.completeDistribLatticeMinimalAxioms: ['reducibility:[reducible]'] -> ['deprecated:Function.completeDistribLatticeMinimalAxioms']
+    Function.Injective.completelyDistribLatticeMinimalAxioms: ['reducibility:[reducible]'] -> []
+    Function.Injective.frameMinimalAxioms: ['reducibility:[reducible]'] -> ['deprecated:Function.frameMinimalAxioms']
+    Order.Coframe.MinimalAxioms.of: ['reducibility:[instance_reducible]'] -> []
+    Order.Frame.MinimalAxioms.of: ['reducibility:[instance_reducible]'] -> []
+    sdiff_iSup_eq: [] -> ['deprecated:sdiff_iInf_eq']
+
+docstring LOST: 0
+
+docstring reworded: 5
+    Function.Injective.coframeMinimalAxioms
+    Function.Injective.completeDistribLatticeMinimalAxioms
+    Function.Injective.frameMinimalAxioms
+    SimpleGraph.Subgraph.instCompletelyDistribLattice
+    sdiff_iSup_eq
+
+hand-written -> attribute-generated: 11
+    biInf_sup_biInf
+    iInf_sup_eq
+    iInf_sup_iInf
+    iInf_sup_of_antitone
+    iInf_sup_of_monotone
+    iInf₂_sup_eq
+    iSup_iInf_eq
+    sInf_sup_eq
+    sInf_sup_sInf
+    sup_iInf_eq
+    ... and 1 more (--verbose to list)
+
+attribute-generated -> hand-written: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+       47  declarations removed
+       12  declarations added
+       39  statements changed (T4)
+       35  values changed
+       12  attributes changed
