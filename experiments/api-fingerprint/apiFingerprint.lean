@@ -104,11 +104,15 @@ def coveredAttrs : Array Name :=
     `instance_reducible, `deprecated, `ext]
 
 /-- Probe the curated attribute list. Parameters that are part of the API (instance
-priority, deprecation target, reducibility level) are folded into the tag. -/
-def probeAttrs (n : Name) : CoreM (Array String) := do
+priority, deprecation target, reducibility level) are folded into the tag.
+
+The simp set and the `@[ext]` name set are passed in rather than read here: both are
+O(library) to obtain, and reading them per declaration is quadratic over a whole
+library — invisible on one module, ruinous on `Mathlib`. See `collect`. -/
+def probeAttrs (simpThms : Meta.SimpTheorems) (extNms : NameSet) (n : Name) :
+    CoreM (Array String) := do
   let env ← getEnv
   let mut out : Array String := #[]
-  let simpThms ← Meta.simpExtension.getTheorems
   if simpThms.isLemma (.decl n) then out := out.push "simp"
   if simpThms.toUnfold.contains n then out := out.push "simp-unfold"
   if let some prio ← Meta.getInstancePriority? n then out := out.push s!"instance:{prio}"
@@ -117,10 +121,16 @@ def probeAttrs (n : Name) : CoreM (Array String) := do
   | s => out := out.push s!"reducibility:{s.toAttrString}"
   if let some d := Linter.deprecatedAttr.getParam? env n then
     out := out.push s!"deprecated:{d.newName?.getD .anonymous}"
-  let extSt := Meta.Ext.extExtension.getState env
-  if !extSt.erased.contains n && extSt.tree.values.any (·.declName == n) then
-    out := out.push "ext"
+  if extNms.contains n then out := out.push "ext"
   return out.qsort (· < ·)
+
+/-- Declarations tagged `@[ext]`, flattened once. The `ext` extension exposes only a
+`DiscrTree`, so there is no per-name lookup: scanning it inside the declaration loop is
+quadratic. -/
+def extNames (env : Environment) : NameSet :=
+  let st := Meta.Ext.extExtension.getState env
+  st.tree.values.foldl (init := {}) fun s e =>
+    if st.erased.contains e.declName then s else s.insert e.declName
 
 /-- Registered attributes `probeAttrs` does not look at. -/
 def unclassifiedAttrs (env : Environment) : Array Name :=
@@ -186,6 +196,13 @@ def inAnyRoot (env : Environment) (roots : Array Name) (n : Name) : Bool :=
 def collect (roots : Array Name) (withPP : Bool) : MetaM (Array (Name × Fingerprint)) := do
   let env ← getEnv
   let back := translationSources env
+  -- Hoisted: both are O(library), and reading them per declaration is quadratic.
+  let simpThms ← Meta.simpExtension.getTheorems
+  let extNms := extNames env
+  -- A full-`Mathlib` walk takes minutes and writes nothing until it ends; without this
+  -- there is no way to tell a slow run from a hung one.
+  let t0 ← IO.monoMsNow
+  let mut seen := 0
   let mut out : Array (Name × Fingerprint) := #[]
   for (n, ci) in env.constants.toList do
     unless isReasonable n ci && inAnyRoot env roots n do continue
@@ -196,12 +213,15 @@ def collect (roots : Array Name) (withPP : Bool) : MetaM (Array (Name × Fingerp
       typeHash := hashE lp ci.type
       valHash := if ci.isTheorem then none else ci.value?.map (hashE lp)
       docHash := (← findDocString? env n).map hash
-      attrs := ← probeAttrs n
+      attrs := ← probeAttrs simpThms extNms n
       isProt := isProtected env n
       translFrom := back.find? n
       generated := generatedHeuristic env n
       module := (sourceModule? env n).getD .anonymous
       ppType })
+    seen := seen + 1
+    if seen % 25000 == 0 then
+      IO.eprintln s!"  … {seen} declarations in {(← IO.monoMsNow) - t0} ms"
   return out.qsort (fun a b => a.1.toString < b.1.toString)
 
 def render (n : Name) (f : Fingerprint) : String :=

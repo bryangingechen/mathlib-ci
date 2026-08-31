@@ -15,7 +15,8 @@ Feasible, and the expensive part is already built. Every mathlib master build ru
 artifact with 90-day retention; `decls-diff.yml` already locates the merge-base's artifact
 and patches the PR-summary comment. Widening that dump from *names* to a per-declaration
 **API fingerprint** turns the question into a comparison of two files — no second build and
-no new plumbing.
+no new plumbing. Measured on all of `Mathlib`, that widening costs about 3x the current
+dump step and yields a 20 MB artifact; see *Cost at library scale*.
 
 What needs deciding is not the pipeline but **when two statements count as the same**.
 Structural hashing alone fails on both commits tested, for two different and entirely benign
@@ -28,9 +29,10 @@ reasons (see Findings). With a tier ladder, both pass.
 | `apiFingerprint.lean` | the dumper. Emits one JSON line per declaration: kind, normalised type hash, value hash, docstring hash, curated attribute set, `protected`, translation provenance, generated-flag, module, and optionally the pretty-printed type. |
 | `compareApi.py` | the comparator. Diffs two dumps, classifies statement differences into tiers T1–T4, prints a report, exits non-zero unless the delta is a pure de-duplication. |
 | `probeExtensions.lean` | reproduces the two implementation gotchas below (`loadExts`, declaration ranges). Run it first if anything looks empty. |
+| `importProbe.lean` | times `loadExts := false` against `true` on a whole environment — the one cost the fingerprint dump adds to the existing CI step. |
 | `classifyDiffs.py` | a **negative result**: line-level classification of `git diff` output. Kept so nobody re-derives it. |
 | `data/*.jsonl` | dumps for both sides of the two commits tested. |
-| `data/unchecked-attrs.txt` | the 292 registered attributes `probeAttrs` does *not* check. |
+| `data/unchecked-attrs.txt` | the 352 registered attributes `probeAttrs` does *not* check, over all of `Mathlib`. |
 | `data/candidate-commits.txt` | 60 historical "use `to_dual` / `to_additive`" commits, for a larger run. |
 
 If this becomes production code, `apiFingerprint.lean` belongs next to
@@ -81,6 +83,42 @@ and compared end to end. `data/` holds all four fingerprints.
 
 In #42362 the module went from 59 to 69 attribute-generated declarations while its public
 surface stayed the same size — the fingerprint of a successful de-duplication.
+
+## Cost at library scale
+
+Measured 2026-08-31 on `Mathlib` at `1055fdaf3aa` (v4.34.0-rc2, 8,446 modules, 10,658
+including dependencies), M-series laptop, 10 cores, warm olean cache. `dumpReasonableDecls`
+is the step CI runs today; both fingerprint runs are `apiFingerprint.lean` after the
+hoist described in finding 5.
+
+| | `dumpReasonableDecls` | fingerprint | fingerprint `--pp` |
+|---|---|---|---|
+| import | 39 s (`loadExts := false`) | 95 s (`loadExts := true`) | 95 s |
+| walk | — | 388 s | 688 s |
+| **total** | **169 s** | **~8 min** | **~13 min** |
+| peak RSS | 2.9 GB | 3.5 GB | 3.5 GB |
+| artifact, raw | 11.6 MB | 68.5 MB | 159.4 MB |
+| **artifact, gzipped** | **1.7 MB** | **9.7 MB** | **20.3 MB** |
+
+Both dumps emit **352,230 declarations**, an exact match — a free cross-check that
+`isReasonable` agrees between the two implementations. Two independent full runs (one with
+`--pp`, one without) agree on every shared field for every declaration, so the dump is
+deterministic at this scale.
+
+Three things follow:
+
+* **`loadExts := true` is not free but is affordable** — +55 s and +350 MB on the import,
+  about 2.4x. It buys the extension state without which the translation maps, the simp set
+  and the instance table all read as empty (finding 5).
+* **`--pp` can ship in the artifact.** This was the doubt: pretty-printed types were
+  expected to force a fetch-on-demand design. They cost 2.3x the raw bytes but only
+  **20.3 MB gzipped**, and pretty-printing merely doubles the walk instead of dominating it.
+  That matters because the T2 screen needs pretty-printed types on *both* sides, so having
+  them in the artifact removes the need to re-run the base side at all.
+* **The walk is ~1.1 ms per declaration** (2.0 ms with `--pp`), with no pathological tail:
+  42 declarations of 352,230 exceeded 250 ms (48 with `--pp`), worst
+  `SheafOfModules.Presentation.map_relations_I` at 4.65 s. The naive un-memoised hasher is therefore *not* a scaling problem in practice,
+  contrary to what its own caveat suggests.
 
 ## Findings
 
@@ -160,13 +198,19 @@ A curated list is the only option; `probeAttrs` in `apiFingerprint.lean` is the 
 
 Close the gap generically rather than by hoping: `getAttributeNames env` enumerates every
 registered attribute, so the check can fail when one appears that is neither probed nor
-explicitly classified as irrelevant. `--attrs-out` writes that list — **292 attributes** are
-currently unchecked, even in the small import cone used here. Triaging
+explicitly classified as irrelevant. `--attrs-out` writes that list — **352 attributes** are
+currently unchecked over all of `Mathlib` (292 in the small import cone this prototype was
+first run on, which is what earlier drafts of this file recorded). Triaging
 `data/unchecked-attrs.txt` into "matters for the API" / "doesn't" is a well-scoped next task.
 
-### 5. Two implementation traps
+The set also drifts on its own: the v4.33.0-rc2 to v4.34.0-rc2 bump removed
+`bv_normalize_proc` and `bvNormalizeProcBuiltinAttr` and added `package_code_quality_check`.
+Three changes across one toolchain bump argues for the meta-check warning by default rather
+than failing the build.
 
-Both reproduced by `probeExtensions.lean`:
+### 5. Three implementation traps
+
+The first two are reproduced by `probeExtensions.lean`; the third by any full-library run:
 
 - **`withImportModules` hard-codes `loadExts := false`.** It frees the compacted regions on
   exit, so extension states would dangle. Under that setting the simp set, the instance table
@@ -174,6 +218,13 @@ Both reproduced by `probeExtensions.lean`:
   error. Worse, the accessors that consult module data directly keep working (declaration
   ranges, `deprecated`, reducibility), so a half-broken dump looks plausible. Use
   `importModules … (loadExts := true)` and forgo `freeRegions`.
+- **Attribute probes are O(library) each.** `simpExtension.getTheorems` rebuilds the simp
+  set and the `@[ext]` extension exposes only a `DiscrTree` with no per-name lookup, so a
+  `probeAttrs` that reads either one is quadratic when called per declaration. On a
+  273-declaration module that is 13 seconds and looks fine; on `Mathlib` it is fatal. Hoist
+  both out of the walk — `getTheorems` once, the `ext` tree flattened once into a `NameSet`
+  — which is what `collect` now does, verified to leave the dump byte-identical. Any further
+  attribute added to `probeAttrs` needs the same treatment.
 - **Provenance works by coincidence.** `Translate/Core.lean` registers a generated declaration
   with `addDeclarationRangesFromSyntax tgt (← getRef) cfg.ref`, from the attribute's own
   syntax, so its `range` and `selectionRange` coincide; a hand-written declaration's
@@ -249,16 +300,21 @@ unchanged; it says nothing about whether a new dictionary entry is a good idea.
 
 ## Next steps, roughly in order
 
-1. **Measure `loadExts := true` on the full `Mathlib` environment.** The one number that could
-   invalidate "no extra build cost". Measure the artifact size too — ~500k declarations × ~6
-   fields is tens of megabytes before compression, and the `--pp` field makes it much worse, so
-   pretty-printed types may have to be fetched on demand rather than dumped.
+1. ~~**Measure `loadExts := true` on the full `Mathlib` environment.**~~ Done 2026-08-31; see
+   *Cost at library scale*. The architecture holds: ~8 min and a 9.7 MB artifact, or ~13 min
+   and 20.3 MB with `--pp`, against 169 s today. Pretty-printed types do **not** need to be
+   fetched on demand.
 2. **Run the comparison over the 60 commits in `data/candidate-commits.txt`** to get a real
    pass rate and, more usefully, a real catalogue of difference classes. Two commits produced
-   two distinct classes; there are certainly more. Note the toolchain spread — older commits
-   need older toolchains installed.
-3. **Pick the T2/T3 mechanism.** Probably ship pretty-print screening and escalate only the
-   residue to re-elaboration.
+   two distinct classes; there are certainly more. Note the toolchain spread: the 60 commits
+   span **15 distinct toolchains** (11 on v4.30.0-rc1, 10 on v4.29.0-rc6, 8 on v4.33.0-rc2),
+   so a full sweep means 15 toolchain installs and 120 builds. The 12 commits on 4.33.x are
+   the cheap first slice. The `Mathlib/Tactic/Translate/*` layout is stable across all 60,
+   so only Lean core API drift threatens the dumper.
+3. **Pick the T2/T3 mechanism.** Ship pretty-print screening and escalate only the residue to
+   re-elaboration. The cost measurement settles the part that was in doubt: `--pp` fits in the
+   artifact at 20.3 MB gzipped, so both sides of a comparison have pretty-printed types
+   without re-running the base build.
 4. **Triage `data/unchecked-attrs.txt`** into API-relevant and irrelevant, and add the
    meta-check that fails on unclassified new attributes.
 5. **Land first-class provenance in mathlib** (a `generatedBy` extension in
@@ -282,3 +338,12 @@ unchanged; it says nothing about whether a new dictionary entry is a good idea.
   `.github/actions/decls-diff/action.yml` here.
 - `@[to_dual none]` and `@[to_dual self (reorder := …)]` add no declaration at all — they are
   pure metadata, and the API delta correctly ignores them.
+- Re-validated 2026-08-31 on v4.34.0-rc2: the dumper runs unmodified, and re-running it on
+  v4.33.0-rc2 reproduces `data/42362-head.jsonl` byte for byte. Both are worth repeating after
+  a toolchain bump, since the two things most likely to break — `loadExts` and the declaration
+  ranges behind `generatedHeuristic` — fail *silently*, as an empty translation map and an
+  all-`false` generated flag rather than an error.
+- The dump writes nothing until it finishes, so `collect` logs progress every 25k
+  declarations to stderr. Do not pipe that through `grep` when watching a run: grep
+  block-buffers to a non-terminal and the progress disappears, which makes a working run
+  look hung.
