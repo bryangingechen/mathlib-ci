@@ -1,0 +1,63 @@
+#!/bin/bash
+# Fingerprint both sides of one mathlib commit and compare them.
+#
+#   runPR.sh WORKTREE OUTDIR SHA [LABEL]
+#
+# WORKTREE is a detached mathlib4 worktree whose toolchain matches SHA; it is checked out
+# at SHA^ and then SHA. The roots dumped on each side are the `Mathlib/` modules the commit
+# touches that exist on that side -- modified and deleted ones on the base side, modified
+# and added ones on the head side -- so a deleted deprecated module still gets its record.
+# CI would dump all of `Mathlib` instead; restricting to the touched modules keeps a
+# fixture to a few minutes and loses nothing a name-level comparison needs, but see the
+# README for what it can miss.
+#
+# Writes OUTDIR/LABEL.{base,head}.jsonl, LABEL.report.txt, LABEL.md and LABEL.log, where
+# LABEL defaults to the short SHA. If SEMHASH names a built `semhash` executable (see
+# `semhash/`), each side also gets LABEL.{base,head}.sem.jsonl, and the comparison uses them.
+set -uo pipefail
+export PATH="$HOME/.elan/bin:$PATH"
+WT=$1; OUT=$2; SHA=$3; LABEL=${4:-${SHA:0:12}}
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+FP=$HERE/apiFingerprint.lean; CMP=$HERE/compareApi.py
+mkdir -p "$OUT"; LOG=$OUT/$LABEL.log; : >"$LOG"
+
+# `--no-renames`: a moved file is a deletion plus an addition, which is what each side sees.
+changed=$(git -C "$WT" diff --no-renames --name-status "$SHA^" "$SHA" -- 'Mathlib/**.lean')
+mods_for () {  # status letters to keep -> module names
+  awk -v keep="$1" 'index(keep, $1) { f = $2; sub(/\.lean$/, "", f); gsub("/", ".", f); print f }' \
+    <<<"$changed"
+}
+read -ra base_mods <<<"$(mods_for MD | tr '\n' ' ')"
+read -ra head_mods <<<"$(mods_for MA | tr '\n' ' ')"
+
+dump_side () {  # side ref mods...
+  local side=$1 ref=$2; shift 2
+  local mods=("$@") files=()
+  [ ${#mods[@]} -eq 0 ] && { : >"$OUT/$LABEL.$side.jsonl"; return 0; }
+  for m in "${mods[@]}"; do files+=("${m//.//}.lean"); done
+  echo "== $side at $ref: ${#mods[@]} modules" >>"$LOG"
+  git -C "$WT" checkout --detach -q "$ref" 2>>"$LOG" || { echo "checkout"; return 1; }
+  ( cd "$WT" && lake exe cache get "${files[@]}" ) >>"$LOG" 2>&1
+  ( cd "$WT" && lake build "${mods[@]}" ) >>"$LOG" 2>&1 || { echo "build"; return 1; }
+  ( cd "$WT" && lake env lean --run "$FP" --out "$OUT/$LABEL.$side.jsonl" --pp "${mods[@]}" ) \
+    >>"$LOG" 2>&1 || { echo "dump"; return 1; }
+  if [ -n "${SEMHASH:-}" ]; then
+    "$SEMHASH" --dir "$WT" --out "$OUT/$LABEL.$side.sem.jsonl" "${mods[@]}" >>"$LOG" 2>&1 \
+      || { echo "semhash"; return 1; }
+  fi
+}
+
+t0=$(date +%s)
+if ! err=$(dump_side base "$SHA^" "${base_mods[@]}") || \
+   ! err=$(dump_side head "$SHA" "${head_mods[@]}"); then
+  printf '%s\tERR\t%s failed (see %s)\n' "$LABEL" "$err" "$LOG"
+  exit 1
+fi
+sem=()
+[ -s "$OUT/$LABEL.base.sem.jsonl" ] && sem=(--sem "$OUT/$LABEL.base.sem.jsonl" "$OUT/$LABEL.head.sem.jsonl")
+python3 "$CMP" "$OUT/$LABEL.base.jsonl" "$OUT/$LABEL.head.jsonl" ${sem[@]+"${sem[@]}"} \
+  --markdown "$OUT/$LABEL.md" --json "$OUT/$LABEL.json" --sha "$(git -C "$WT" rev-parse "$SHA")" \
+  --date "$(git -C "$WT" log -1 --format=%cs "$SHA")" >"$OUT/$LABEL.report.txt" 2>&1
+printf '%s\t%s\t%ds\t%s/%s modules\n' "$LABEL" \
+  "$(grep -m1 '^SHAPE' "$OUT/$LABEL.report.txt" | sed 's/^SHAPE: //')" \
+  "$(( $(date +%s) - t0 ))" "${#base_mods[@]}" "${#head_mods[@]}"

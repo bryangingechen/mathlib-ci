@@ -1,51 +1,103 @@
 #!/usr/bin/env python3
 """PROTOTYPE: compare two API fingerprints (see apiFingerprint.lean) and classify the delta.
 
-A "pure de-duplication" PR -- one that only replaces hand-written additive/dual copies with
-`@[to_additive]` / `@[to_dual]` tags on their originals -- should leave the public surface
-untouched:
-
-  * identical name sets,
-  * identical statements, up to the tiers below,
-  * identical values for every non-theorem (a theorem's proof is free),
-  * identical attribute sets,
-  * identical docstrings,
-  * and some declarations flipped from hand-written to attribute-generated.
+Every difference between the public API at a PR's merge base and at its head goes into one
+*class*: removed while deprecated, renamed without a deprecated alias, statement changed
+under the same name, moved to another module, and so on (`CLASSES`). The classes present
+make up the PR's *shape*: "deprecation removal", "deprecations", "additions", "moves",
+"de-duplication", or a mix of these. Some classes are policy problems whatever the shape --
+a declaration removed without a deprecation, a deprecated alias whose statement differs
+from the declaration it replaces -- and are flagged for attention.
 
 Statement comparison is a ladder, not a boolean, because two differences show up constantly
 in real `to_dual` work and neither is an API change worth failing on:
 
   T1  same normalised type hash                 -> silent pass
+  T1s same rename-invariant hash (`--sem`)       -> silent pass (only dependencies renamed)
   T2  pretty-prints identically, hash differs   -> silent pass (instance-path difference)
   T3  differs only by a permutation of the       -> pass, but list them: named arguments
       binder telescope                              and `@`-explicit uses are affected
-  T4  anything else                             -> fail
+  T4  anything else                             -> a real statement change
 
-T2 is a screen, not a proof; see the handoff notes for the exact (defeq) alternatives.
+T2 is a screen, not a proof; see the README for the exact (defeq) alternatives.
 T3 is detected textually here -- the pretty-printed types agree after swapping two
 single-letter variable names and re-sorting each binder group -- which is adequate for a
 prototype and not for a gate.
 
 Usage:
-  compareApi.py BASE.jsonl HEAD.jsonl [--verbose]
-Exit status is 0 when the delta is a pure de-duplication, 1 otherwise.
+  compareApi.py BASE.jsonl HEAD.jsonl [--sem BASE.sem.jsonl HEAD.sem.jsonl]
+                [--markdown OUT.md] [--json OUT.json] [--sha SHA] [--date YYYY-MM-DD]
+                [--cutoff YYYY-MM-DD] [--expect SHAPE[,SHAPE...]] [--verbose]
+
+`--date` is the PR's date, for checking `since` dates of new deprecations; `--cutoff` flags
+removed deprecations dated after it. With `--expect`, the exit status is 0 iff the shape is
+one of those listed (by key: see `COMPONENTS`). Without it, the original contract holds:
+0 iff the delta is a pure de-duplication.
 """
 from __future__ import annotations
 
+import argparse
+import datetime
 import itertools
 import json
 import re
 import sys
 from collections import defaultdict
+from dataclasses import dataclass, field
 
 IDENT = re.compile(r"\b[a-zA-Z]\b")
 # a binder group such as `{a b : α}` / `(h₁ h₂ : p)`; only single-letter names are handled
 BINDER_GROUP = re.compile(r"([{(\[])([a-zA-Z](?:\s+[a-zA-Z])*)(\s*:\s)")
 
+# A deprecation dated more than this many days before the PR is worth a note: the removal
+# clock starts at `since`, so a stale date shortens the deprecation period.
+STALE_SINCE_DAYS = 30
+
+
+# ---------------------------------------------------------------------------- loading
+
+
+def normalise(row: dict) -> dict:
+    """Older dumps recorded deprecation as a `deprecated:NEW` attribute; newer ones as `dep`.
+    Either way, keep it out of `a` so that a deprecation is never an "attribute change"."""
+    attrs = []
+    for a in row.get("a", []):
+        if a.startswith("deprecated:"):
+            to = a[len("deprecated:"):]
+            row.setdefault("dep", {"to": None if to == "[anonymous]" else to,
+                                   "since": None, "text": None})
+        else:
+            attrs.append(a)
+    row["a"] = attrs
+    return row
+
 
 def load(path):
+    """Declaration rows keyed by name, and module rows keyed by module."""
+    decls, mods = {}, {}
     with open(path) as fh:
-        return {r["n"]: r for r in (json.loads(l) for l in fh if l.strip())}
+        for line in fh:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if "mod" in r:
+                mods[r["mod"]] = r
+            else:
+                decls[r["n"]] = normalise(r)
+    return decls, mods
+
+
+def attach_sem(decls: dict, path: str) -> None:
+    """Join rename-invariant hashes (see `semhash/`) onto the fingerprint rows."""
+    with open(path) as fh:
+        for line in fh:
+            if line.strip():
+                r = json.loads(line)
+                if r["n"] in decls:
+                    decls[r["n"]]["sem"] = r
+
+
+# ---------------------------------------------------------------- statement tiers
 
 
 def swap_vars(text, x, y):
@@ -84,86 +136,453 @@ def classify_statement(b, h):
     return "T4", f"{bp}\n        -> {hp}"
 
 
-def main(argv):
-    args = [a for a in argv if not a.startswith("--")]
-    verbose = "--verbose" in argv
-    if len(args) != 2:
-        print(__doc__)
-        return 2
-    base, head = load(args[0]), load(args[1])
+def sem_of(row: dict, key: str):
+    return (row.get("sem") or {}).get(key)
+
+
+def statement_tier(b: dict, h: dict) -> tuple[str, str]:
+    """The full ladder, including the two tiers `classify_statement` is not asked about."""
+    if b["t"] == h["t"]:
+        return "T1", ""
+    if sem_of(b, "st") is not None and sem_of(b, "st") == sem_of(h, "st"):
+        return "T1s", "same statement up to renamed dependencies"
+    return classify_statement(b, h)
+
+
+# ------------------------------------------------------------------- the delta
+
+
+@dataclass
+class Item:
+    name: str
+    note: str = ""
+    warn: str = ""   # non-empty: a reviewer should look at this whatever the shape
+    detail: str = ""  # long text (a statement diff), shown in reports but not one-liners
+    tier: str = ""
+    since: str = ""   # the deprecation date, where one is involved
+    refs: list = field(default_factory=list)  # names mentioned in `note` / `warn`
+
+
+# key -> (heading, shape component). A component of None marks noise: listed, never shaped.
+CLASSES = {
+    "removed":         ("removed without deprecation", "removals"),
+    "renamed":         ("renamed without a deprecated alias", "removals"),
+    "mod-removed":     ("modules deleted without `deprecated_module`", "removals"),
+    "statement":       ("statements changed under the same name", "statement changes"),
+    "permuted":        ("binders permuted under the same name (T3)", "binder permutations"),
+    "value":           ("definition bodies changed", "statement changes"),
+    "undedup":         ("attribute-generated -> hand-written", "statement changes"),
+    "deprecated":      ("newly deprecated", "deprecations"),
+    "undeprecated":    ("deprecation withdrawn", "deprecations"),
+    "mod-deprecated":  ("modules newly deprecated", "deprecations"),
+    "dep-removed":     ("removed, were deprecated", "deprecation removal"),
+    "mod-dep-removed": ("deprecated modules deleted", "deprecation removal"),
+    "added":           ("new declarations", "additions"),
+    "mod-added":       ("new modules", "additions"),
+    "moved":           ("moved to another module", "moves"),
+    "attrs":           ("attributes changed", "attribute changes"),
+    "doc":             ("docstrings changed", "docstring changes"),
+    "mod-doc":         ("module docstrings changed", "docstring changes"),
+    "visibility":      ("`protected` changed", "visibility changes"),
+    "dedup":           ("hand-written -> attribute-generated", "de-duplication"),
+    "inst-renamed":    ("auto-named instances renamed", None),
+    "noise-stmt":      ("statements differing only in instance paths (T2)", None),
+    "aux":             ("auxiliary declarations realised on demand", None),
+}
+
+# Shape components, in the order the shape line names them, with their `--expect` keys.
+COMPONENTS = {
+    "removals": "removals-without-deprecation",
+    "statement changes": "statement-changes",
+    "binder permutations": "binder-permutations",
+    "deprecations": "deprecations",
+    "deprecation removal": "deprecation-removal",
+    "additions": "additions",
+    "moves": "moves",
+    "attribute changes": "attribute-changes",
+    "docstring changes": "docstring-changes",
+    "visibility changes": "visibility-changes",
+    "de-duplication": "de-duplication",
+}
+
+
+@dataclass
+class Delta:
+    base: dict
+    head: dict
+    items: dict = field(default_factory=lambda: defaultdict(list))
+    tiers: dict = field(default_factory=lambda: defaultdict(list))
+    folded: dict = field(default_factory=dict)  # parent name -> names folded under it
+
+    def add(self, cls: str, item: Item) -> None:
+        self.items[cls].append(item)
+
+    def count(self, *classes: str) -> int:
+        return sum(len(self.items.get(c, [])) for c in classes)
+
+    def warnings(self) -> list[tuple[str, Item]]:
+        return [(c, it) for c in CLASSES for it in self.items.get(c, []) if it.warn]
+
+    def components(self) -> list[str]:
+        present = {CLASSES[c][1] for c, its in self.items.items() if its and CLASSES[c][1]}
+        return [c for c in COMPONENTS if c in present]
+
+    def shape(self) -> str:
+        comps = self.components()
+        # A generated dual binds its variables in swapped roles (finding 1), so permutations
+        # are part of what a de-duplication looks like rather than a second kind of change.
+        if set(comps) == {"de-duplication", "binder permutations"}:
+            return "de-duplication"
+        if not comps:
+            return "no API change"
+        return comps[0] if len(comps) == 1 else "mixed: " + " + ".join(comps)
+
+    def shape_key(self) -> str:
+        s = self.shape()
+        if s == "no API change":
+            return "none"
+        return COMPONENTS.get(s, "mixed")
+
+
+def parse_date(s: str | None) -> datetime.date | None:
+    try:
+        return datetime.date.fromisoformat(s) if s else None
+    except ValueError:
+        return None
+
+
+def ancestor_in(name: str, names: set) -> str | None:
+    """The nearest proper prefix of `name` that is in `names`: `Foo.mk` belongs to `Foo`."""
+    p = name
+    while "." in p:
+        p = p.rsplit(".", 1)[0]
+        if p in names:
+            return p
+    return None
+
+
+def is_auto_instance(row: dict) -> bool:
+    return (any(a.startswith("instance:") for a in row["a"])
+            and row["n"].rsplit(".", 1)[-1].startswith("inst"))
+
+
+def translation_partners(decls: dict) -> dict:
+    """name -> names related to it by `to_additive` / `to_dual`, in either direction."""
+    out = defaultdict(set)
+    for n, r in decls.items():
+        if r.get("x"):
+            out[n].add(r["x"])
+            out[r["x"]].add(n)
+    return out
+
+
+def check_since(dep: dict, date: datetime.date | None, item: Item) -> None:
+    since = dep.get("since")
+    if not since:
+        item.warn = item.warn or "no `since` date"
+        return
+    d = parse_date(since)
+    if d is None:
+        item.warn = item.warn or f"malformed `since` date {since!r}"
+        return
+    if date is None:
+        return
+    if d > date:
+        item.warn = item.warn or f"`since` {since} is after the PR's date {date}"
+    elif (date - d).days > STALE_SINCE_DAYS:
+        item.note += f"; `since` is {(date - d).days} days before the PR"
+
+
+def compare(base: dict, head: dict, bmods: dict, hmods: dict,
+            date: datetime.date | None = None, cutoff: datetime.date | None = None) -> Delta:
+    delta = Delta(base, head)
     bn, hn = set(base), set(head)
+    removed, added = bn - hn, hn - bn
+    partners = translation_partners(base)
 
-    # An unpaired removal that shares a type hash with an unpaired addition is a rename,
-    # not a loss. A real implementation should use rename-invariant hashes (semantic_hash)
-    # so that renamed *dependencies* do not defeat the match.
-    added_by_type = defaultdict(list)
-    for n in sorted(hn - bn):
-        added_by_type[head[n]["t"]].append(n)
-    renames, removed = [], []
-    for n in sorted(bn - hn):
-        cand = added_by_type.get(base[n]["t"])
-        if cand:
-            renames.append((n, cand.pop(0)))
+    # -- deprecations first: they explain both removals (none) and additions (the targets)
+    accounted: set = set()  # added names explained as a new deprecation's target
+    newly_deprecated = sorted(n for n in bn & hn if not base[n].get("dep") and head[n].get("dep"))
+    for n in newly_deprecated:
+        b, h = base[n], head[n]
+        dep, al = h["dep"], h.get("al")
+        target = (al or {}).get("of") or dep.get("to")
+        it = Item(n, since=dep.get("since") or "", refs=[target] if target else [])
+        if al:
+            arrow = {"plain": "→", "forward": "→ (.mp)", "reverse": "→ (.mpr)"}[al["k"]]
+            it.note = f"alias {arrow} {target}"
+        elif target:
+            it.note = f"in favour of {target}; keeps its own proof"
         else:
-            removed.append(n)
-    added = [n for lst in added_by_type.values() for n in lst]
+            it.note = "no replacement" + (f": {dep['text']}" if dep.get("text") else "")
+        if target and target in added:
+            it.note += " (new name)"
+            accounted.add(target)
+        elif target and target in hn:
+            it.note += " (existing name)"
+        # Backwards compatibility: the old name must still mean what it meant.
+        tier, detail = statement_tier(b, h)
+        it.tier = tier
+        if tier == "T3":
+            it.warn = f"statement under the old name has {detail}"
+        elif tier == "T4":
+            it.warn = "statement under the old name changed"
+            it.detail = detail
+        if target in head and al and al["k"] == "plain":
+            t = head[target]
+            lost = set(b["a"]) - set(t["a"]) - set(h["a"])
+            if lost:
+                it.warn = it.warn or f"attributes not carried over to {target}: {sorted(lost)}"
+            if b["d"] and not t["d"]:
+                it.warn = it.warn or f"docstring not carried over to {target}"
+        check_since(dep, date, it)
+        delta.add("deprecated", it)
+    # Translations and sub-declarations of a new name come with it.
+    for a in sorted(added):
+        r = head[a]
+        if r.get("x") in accounted or ancestor_in(a, accounted):
+            accounted.add(a)
 
-    tiers = defaultdict(list)
-    val_changed, attr_changed, doc_lost, doc_changed = [], [], [], []
-    to_generated, to_handwritten = [], []
+    # -- removals
+    rest_removed = []
+    for n in sorted(removed):
+        r = base[n]
+        if r.get("rs"):
+            delta.add("aux", Item(n, "removed"))
+        elif r.get("dep"):
+            d = r["dep"]
+            it = Item(n, f"deprecated {d.get('since') or '(no date)'}"
+                         + (f" → {d['to']}" if d.get("to") else ""), since=d.get("since") or "",
+                      refs=[d["to"]] if d.get("to") else [])
+            since = parse_date(d.get("since"))
+            if cutoff and since and since > cutoff:
+                it.warn = f"deprecated {d['since']}, after the cutoff {cutoff}"
+            delta.add("dep-removed", it)
+        else:
+            rest_removed.append(n)
+
+    # Sub-declarations of a removed declaration go with it (`Foo.mk` with `Foo`).
+    removed_parents = set(removed)
+    kept = []
+    for n in rest_removed:
+        p = ancestor_in(n, removed_parents)
+        if p:
+            delta.folded.setdefault(p, []).append(n)
+        else:
+            kept.append(n)
+
+    # An unpaired removal matching an unpaired addition is a rename. Match by rename-invariant
+    # hash when there is one, then by structural hash, then by pretty-printed statement.
+    cands = sorted(a for a in added if a not in accounted and not head[a].get("rs"))
+    unmatched = set(cands)
+    for key in (lambda r: sem_of(r, "st"), lambda r: r["t"], lambda r: r.get("s")):
+        by_key = defaultdict(list)
+        for a in sorted(unmatched):
+            k = key(head[a])
+            if k is not None:
+                by_key[(head[a]["k"], k)].append(a)
+        still = []
+        for n in kept:
+            k = key(base[n])
+            lst = by_key.get((base[n]["k"], k)) if k is not None else None
+            if lst:
+                a = lst.pop(0)
+                unmatched.discard(a)
+                if is_auto_instance(base[n]) and is_auto_instance(head[a]):
+                    delta.add("inst-renamed", Item(n, f"→ {a}", refs=[a]))
+                else:
+                    delta.add("renamed", Item(n, f"→ {a}", refs=[a], warn=f"renamed to {a} "
+                                              "with no deprecated alias left behind"))
+            else:
+                still.append(n)
+        kept = still
+    for n in kept:
+        it = Item(n, "", warn="removed without a deprecation")
+        dep_partners = sorted(p for p in partners.get(n, ()) if head.get(p, {}).get("dep"))
+        if dep_partners:
+            it.warn += f" (its translation {dep_partners[0]} did get one)"
+            it.refs = dep_partners[:1]
+        delta.add("removed", it)
+
+    # -- additions
+    added_parents = set(unmatched)
+    for a in sorted(unmatched):
+        r = head[a]
+        p = ancestor_in(a, added_parents)
+        if p:
+            delta.folded.setdefault(p, []).append(a)
+            continue
+        gen = r.get("x") and r.get("g")
+        delta.add("added", Item(a, f"generated from {r['x']}" if gen else "",
+                                refs=[r["x"]] if gen else []))
+    for a in sorted(added - unmatched - accounted):
+        if head[a].get("rs"):
+            delta.add("aux", Item(a, "added"))
+
+    # -- names on both sides
     for n in sorted(bn & hn):
         b, h = base[n], head[n]
-        if b["t"] != h["t"]:
-            tier, detail = classify_statement(b, h)
-            tiers[tier].append((n, detail))
-        if b["v"] != h["v"]:
-            val_changed.append(n)
+        bd, hd = b.get("dep"), h.get("dep")
+        if n in newly_deprecated:
+            continue  # everything about it is reported on its deprecation
+        if bd and not hd:
+            delta.add("undeprecated", Item(n, f"was deprecated {bd.get('since')}",
+                                           warn="deprecation withdrawn"))
+        tier, detail = statement_tier(b, h)
+        if tier != "T1":
+            delta.tiers[tier].append((n, detail))
+        if tier == "T2":
+            delta.add("noise-stmt", Item(n, detail, tier=tier))
+        elif tier == "T3":
+            delta.add("permuted", Item(n, detail, tier=tier))
+        elif tier == "T4":
+            delta.add("statement", Item(n, "", detail=detail, tier=tier))
+        if b["v"] != h["v"] and not (sem_of(b, "pi") and sem_of(b, "pi") == sem_of(h, "pi")):
+            delta.add("value", Item(n))
         if b["a"] != h["a"]:
-            attr_changed.append((n, b["a"], h["a"]))
+            plus = sorted(set(h["a"]) - set(b["a"]))
+            minus = sorted(set(b["a"]) - set(h["a"]))
+            delta.add("attrs", Item(n, " ".join([f"+{a}" for a in plus] + [f"−{a}" for a in minus])))
         if b["d"] != h["d"]:
-            (doc_lost if h["d"] is None else doc_changed).append(n)
+            if h["d"] is None:
+                delta.add("doc", Item(n, "lost", warn="docstring lost"))
+            else:
+                delta.add("doc", Item(n, "added" if b["d"] is None else "reworded"))
         if not b["g"] and h["g"]:
-            to_generated.append(n)
+            delta.add("dedup", Item(n))
         if b["g"] and not h["g"]:
-            to_handwritten.append(n)
+            delta.add("undedup", Item(n))
+        if b["p"] != h["p"]:
+            delta.add("visibility", Item(n, "now protected" if h["p"] else "no longer protected"))
+        if b["m"] != h["m"]:
+            delta.add("moved", Item(n, f"{b['m']} → {h['m']}", refs=[b["m"], h["m"]]))
 
-    def sec(title, items, fmt=str, limit=None):
+    # -- modules
+    for m in sorted(set(bmods) - set(hmods)):
+        dm = bmods[m].get("dm")
+        if dm:
+            delta.add("mod-dep-removed", Item(m, f"deprecated {dm.get('since') or '(no date)'}",
+                                              since=dm.get("since") or ""))
+        else:
+            delta.add("mod-removed", Item(m, "", warn="module deleted with no `deprecated_module`"))
+    for m in sorted(set(hmods) - set(bmods)):
+        delta.add("mod-added", Item(m))
+    for m in sorted(set(bmods) & set(hmods)):
+        bdm, hdm = bmods[m].get("dm"), hmods[m].get("dm")
+        if hdm and not bdm:
+            imp = hmods[m].get("imp", [])
+            it = Item(m, "now imports " + ", ".join(imp) if imp else "", since=hdm.get("since") or "",
+                      refs=imp)
+            check_since(hdm, date, it)
+            delta.add("mod-deprecated", it)
+        if bmods[m].get("md") != hmods[m].get("md"):
+            delta.add("mod-doc", Item(m, "lost" if hmods[m].get("md") is None else "changed"))
+    return delta
+
+
+# ----------------------------------------------------------------- summaries
+
+
+def since_range(items: list[Item]) -> tuple[str, str] | None:
+    ds = sorted(it.since for it in items if it.since)
+    return (ds[0], ds[-1]) if ds else None
+
+
+def span(r: tuple[str, str] | None) -> str:
+    return "" if not r else (f" on {r[0]}" if r[0] == r[1] else f" between {r[0]} and {r[1]}")
+
+
+def headline(delta: Delta) -> str:
+    """One sentence describing the shape, for the top of the comment."""
+    shape = delta.shape()
+    if shape == "no API change":
+        return ("No declaration, statement, attribute or docstring changed "
+                "(theorem proofs are not compared).")
+    if shape == "deprecation removal":
+        n, m = delta.count("dep-removed"), delta.count("mod-dep-removed")
+        what = f"{n} declaration{'s' * (n != 1)}" if n else ""
+        if m:
+            what += (" and " if what else "") + f"{m} module{'s' * (m != 1)}"
+        r = since_range(delta.items["dep-removed"] + delta.items["mod-dep-removed"])
+        return f"{what} removed, all deprecated{span(r)}."
+    if shape == "deprecations":
+        its = delta.items["deprecated"]
+        new = sum("(new name)" in it.note for it in its)
+        old = sum("(existing name)" in it.note for it in its)
+        bare = len(its) - new - old
+        parts = [f"{k} renamed" for k in [new] if k] + [f"{k} in favour of existing names"
+                                                         for k in [old] if k]
+        parts += [f"{k} without a replacement" for k in [bare] if k]
+        md = delta.count("mod-deprecated")
+        tail = f", and {md} module{'s' * (md != 1)}" if md else ""
+        return (f"{len(its)} declaration{'s' * (len(its) != 1)} deprecated"
+                + (f" ({', '.join(parts)})" if parts else "") + tail
+                + "; nothing else changed.")
+    if shape == "additions":
+        return f"{delta.count('added')} new declarations; nothing existing changed."
+    if shape == "moves":
+        return f"{delta.count('moved')} declarations moved between modules, otherwise unchanged."
+    if shape == "de-duplication":
+        return (f"{delta.count('dedup')} declarations are now generated by a translation "
+                "attribute; no name, statement, attribute or docstring was lost.")
+    counts = [f"{len(its)} {CLASSES[c][0]}" for c, its in delta.items.items()
+              if its and CLASSES[c][1]]
+    return "Several kinds of change: " + "; ".join(counts) + "."
+
+
+# ------------------------------------------------------------------ text report
+
+
+def report(delta: Delta, args) -> None:
+    print(f"base {args.base}: {len(delta.base)} declarations")
+    print(f"head {args.head}: {len(delta.head)} declarations")
+    print(f"SHAPE: {delta.shape()}")
+    print(f"       {headline(delta)}")
+    warns = delta.warnings()
+    if warns:
+        print(f"\nNEEDS ATTENTION: {len(warns)}")
+        for _, it in warns:
+            print(f"    !! {it.name}: {it.warn}")
+    for cls, (title, _) in CLASSES.items():
+        items = delta.items.get(cls, [])
+        if not items:
+            continue
         print(f"\n{title}: {len(items)}")
-        shown = items if (verbose or limit is None) else items[:limit]
-        for it in shown:
-            print("    " + fmt(it))
-        if len(shown) < len(items):
-            print(f"    ... and {len(items) - len(shown)} more (--verbose to list)")
+        limit = None if args.verbose or cls not in ("aux", "noise-stmt", "dedup") else 10
+        for it in items[:limit]:
+            extra = f"  [{it.note}]" if it.note else ""
+            folded = delta.folded.get(it.name)
+            if folded:
+                extra += f"  (+{len(folded)} under it)"
+            print(f"    {it.name}{extra}")
+            if it.detail:
+                print(f"        {it.detail}")
+        if limit and len(items) > limit:
+            print(f"    ... and {len(items) - limit} more (--verbose to list)")
 
-    print(f"base {args[0]}: {len(bn)} declarations")
-    print(f"head {args[1]}: {len(hn)} declarations")
+    print("\nstatement tiers:")
+    print(f"T2 statement differs, pretty-prints the same: {len(delta.tiers['T2'])}")
+    print(f"T3 statement differs by a binder permutation: {len(delta.tiers['T3'])}")
+    print(f"T4 statement really changed: {len(delta.tiers['T4'])}")
+    if delta.tiers["T1s"]:
+        print(f"T1s same up to renamed dependencies: {len(delta.tiers['T1s'])}")
+    print(f"hand-written -> attribute-generated: {delta.count('dedup')}")
 
-    sec("REMOVED with no counterpart", removed)
-    sec("ADDED with no counterpart", added)
-    sec("renamed (matched by type hash)", renames, lambda p: f"{p[0]} -> {p[1]}")
-    sec("T2 statement differs, pretty-prints the same", tiers["T2"],
-        lambda t: f"{t[0]}  [{t[1]}]", limit=6)
-    sec("T3 statement differs by a binder permutation", tiers["T3"],
-        lambda t: f"{t[0]}  [{t[1]}]", limit=10)
-    sec("T4 statement really changed", tiers["T4"], lambda t: f"{t[0]}\n        {t[1]}")
-    sec("value changed (non-theorems)", val_changed)
-    sec("attributes changed", attr_changed, lambda t: f"{t[0]}: {t[1]} -> {t[2]}")
-    sec("docstring LOST", doc_lost)
-    sec("docstring reworded", doc_changed)
-    sec("hand-written -> attribute-generated", to_generated, limit=10)
-    sec("attribute-generated -> hand-written", to_handwritten)
 
+def dedup_verdict(delta: Delta) -> int:
+    """The original check: is this a pure de-duplication? Prints the verdict, returns 0/1."""
     blocking = {
-        "declarations removed": len(removed),
-        "declarations added": len(added),
-        "statements changed (T4)": len(tiers["T4"]),
-        "values changed": len(val_changed),
-        "attributes changed": len(attr_changed),
-        "docstrings lost": len(doc_lost),
-        "generated -> hand-written": len(to_handwritten),
+        "declarations removed": delta.count("removed", "dep-removed"),
+        "declarations renamed": delta.count("renamed"),
+        "declarations added": delta.count("added"),
+        "statements changed (T4)": len(delta.tiers["T4"]),
+        "values changed": delta.count("value"),
+        "attributes changed": delta.count("attrs"),
+        "docstrings lost": sum(it.warn == "docstring lost" for it in delta.items["doc"]),
+        "generated -> hand-written": delta.count("undedup"),
+        "deprecations changed": delta.count("deprecated", "undeprecated"),
     }
     total = sum(blocking.values())
-
     print("\n" + "=" * 70)
     if total:
         print("VERDICT: not a pure de-duplication")
@@ -171,23 +590,75 @@ def main(argv):
             if v:
                 print(f"    {v:5d}  {k}")
         return 1
-    if not to_generated:
+    if not delta.count("dedup"):
         print("VERDICT: API-preserving, but nothing became attribute-generated")
         print("         (a no-op for this check -- not a de-duplication)")
         return 1
     print("VERDICT: pure de-duplication")
-    print(f"    {len(to_generated)} declarations became attribute-generated;")
+    print(f"    {delta.count('dedup')} declarations became attribute-generated;")
     print("    no name, statement, value, attribute or docstring was lost.")
-    if tiers["T3"]:
-        n3 = len(tiers["T3"])
+    n3, n2 = len(delta.tiers["T3"]), len(delta.tiers["T2"])
+    if n3:
         print(f"    NOTE: {n3} statement{'' if n3 == 1 else 's'} had binders permuted -- "
               "named-argument and")
         print("          @-explicit uses of those lemmas change meaning.")
-    if tiers["T2"]:
-        n2 = len(tiers["T2"])
+    if n2:
         print(f"    NOTE: {n2} statement{'' if n2 == 1 else 's'} "
               f"{'differs' if n2 == 1 else 'differ'} only in instance paths.")
     return 0
+
+
+# ----------------------------------------------------------------------- JSON
+
+
+def to_json(delta: Delta, sha: str | None) -> dict:
+    return {
+        "sha": sha,
+        "shape": delta.shape(),
+        "shape_key": delta.shape_key(),
+        "headline": headline(delta),
+        "declarations": {"base": len(delta.base), "head": len(delta.head)},
+        "classes": {c: [{k: v for k, v in vars(it).items() if v}
+                        | ({"folded": delta.folded[it.name]} if it.name in delta.folded else {})
+                        for it in its]
+                    for c, its in delta.items.items() if its},
+    }
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="compareApi.py",
+                                description=__doc__.strip().splitlines()[0])
+    p.add_argument("base")
+    p.add_argument("head")
+    p.add_argument("--sem", nargs=2, metavar=("BASE_SEM", "HEAD_SEM"))
+    p.add_argument("--markdown", metavar="OUT")
+    p.add_argument("--json", metavar="OUT")
+    p.add_argument("--sha")
+    p.add_argument("--date", type=parse_date)
+    p.add_argument("--cutoff", type=parse_date)
+    p.add_argument("--expect")
+    p.add_argument("--verbose", action="store_true")
+    args = p.parse_args(argv)
+
+    base, bmods = load(args.base)
+    head, hmods = load(args.head)
+    if args.sem:
+        attach_sem(base, args.sem[0])
+        attach_sem(head, args.sem[1])
+    delta = compare(base, head, bmods, hmods, args.date, args.cutoff)
+
+    report(delta, args)
+    rc = dedup_verdict(delta)
+    if args.markdown:
+        from renderDelta import render_markdown
+        with open(args.markdown, "w") as fh:
+            fh.write(render_markdown(delta, headline(delta), args.sha))
+    if args.json:
+        with open(args.json, "w") as fh:
+            json.dump(to_json(delta, args.sha), fh, indent=1, ensure_ascii=False)
+    if args.expect:
+        return 0 if delta.shape_key() in args.expect.split(",") else 1
+    return rc
 
 
 if __name__ == "__main__":

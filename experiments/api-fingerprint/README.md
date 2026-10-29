@@ -1,9 +1,16 @@
-# API fingerprints: can CI verify that a PR only replaced duplication with `@[to_dual]`?
+# API fingerprints: classifying what a mathlib PR changes in the API
 
-Prototype + findings from a feasibility session (2026-08-13). **Nothing here is production
-code.** The goal was to establish whether a CI check could mechanically confirm that a PR
-does nothing but delete hand-written additive/dual duplicates and add `@[to_additive]` /
-`@[to_dual]` tags to their originals — and, if so, what the architecture should be.
+Prototype + findings. **Nothing here is production code.** Two phases so far:
+
+1. **The `to_dual` question** (2026-08-13 to 08-31): could a CI check mechanically confirm that
+   a PR does nothing but delete hand-written additive/dual duplicates and add
+   `@[to_additive]` / `@[to_dual]` tags to their originals — and, if so, what should the
+   architecture be? Everything from *Answer* to *The generalisation* is this phase.
+2. **Shapes beyond `to_dual`** (from 2026-10-29): use the same comparison to enrich the
+   declarations diff in mathlib's PR-summary comment for *every* PR — label each change, name
+   the PR's overall shape ("deprecation removal", "deprecations", "moves", …), and flag
+   policy problems such as a declaration removed without a deprecation. See
+   *Phase 2: shapes beyond `to_dual`*.
 
 Written-up version of these findings, with the reasoning:
 <https://claude.ai/code/artifact/c2d166a8-6284-4f76-930a-1675145e2677>
@@ -26,8 +33,10 @@ reasons (see Findings). With a tier ladder, both pass.
 
 | file | what it is |
 |---|---|
-| `apiFingerprint.lean` | the dumper. Emits one JSON line per declaration: kind, normalised type hash, value hash, docstring hash, curated attribute set, `protected`, translation provenance, generated-flag, module, and optionally the pretty-printed type. |
-| `compareApi.py` | the comparator. Diffs two dumps, classifies statement differences into tiers T1–T4, prints a report, exits non-zero unless the delta is a pure de-duplication. |
+| `apiFingerprint.lean` | the dumper. Emits one JSON line per declaration: kind, normalised type hash, value hash, docstring hash, curated attribute set, `protected`, translation provenance, generated-flag, module, deprecation entry, alias target, reserved-name flag, and optionally the pretty-printed type; then one line per module (`deprecated_module` status, module-doc hash). |
+| `compareApi.py` | the comparator. Puts every difference between two dumps into a change class, names the PR's shape, flags changes that need a reviewer, and prints a report. Statement differences go through the tier ladder T1–T4. Still prints the original de-duplication verdict, and by default still exits non-zero unless the delta is a pure de-duplication (`--expect` changes that). |
+| `renderDelta.py` | renders the classified delta as the Markdown body of the PR-summary comment's `#### Declarations diff (Lean)` section. |
+| `runPR.sh` | one merged commit end to end: works out the touched modules on each side, `cache get`, build, dump both sides, compare, render. |
 | `probeExtensions.lean` | reproduces the two implementation gotchas below (`loadExts`, declaration ranges). Run it first if anything looks empty. |
 | `importProbe.lean` | times `loadExts := false` against `true` on a whole environment — the one cost the fingerprint dump adds to the existing CI step. |
 | `sweep.sh` | runs a list of commits end to end through one worktree: checkout, `cache get`, build, dump both sides, compare. One TSV row per commit. |
@@ -37,6 +46,7 @@ reasons (see Findings). With a tier ladder, both pass.
 | `data/unchecked-attrs.txt` | the 352 registered attributes `probeAttrs` does *not* check, over all of `Mathlib`. |
 | `data/candidate-commits.txt` | 60 historical "use `to_dual` / `to_additive`" commits, for a larger run. |
 | `data/sweep-433/` | the 8 of those that run on v4.33.0-rc2, swept end to end: per-commit reports and a summary table. |
+| `data/fixtures/` | phase 2: real PRs run through `runPR.sh` — both dumps, the report, the rendered Markdown and the JSON delta for each. |
 
 If this becomes production code, `apiFingerprint.lean` belongs next to
 `dumpReasonableDecls.lean` in `scripts/pr_summary/` — ideally merged into it, since both
@@ -345,6 +355,82 @@ One thing that should never be automatic: additions to the name-guessing diction
 `Mathlib/Tactic/Translate/ToDual.lean`. Those are global and change how *future* names are
 generated, and several surveyed commits touch them. A green API delta says the surface is
 unchanged; it says nothing about whether a new dictionary entry is a good idea.
+
+## Phase 2: shapes beyond `to_dual`
+
+The declarations diff in mathlib's PR-summary comment lists `+NAME` / `-NAME` and nothing
+else. A `-foo` there might be a deprecation correctly being retired, a declaration removed
+in breach of the deprecation policy, a rename, or an auxiliary lemma that was only ever
+realised on demand — and a statement that changes under a surviving name does not appear
+at all. Phase 2 replaces that list with a classified delta.
+
+Recent commit titles give a rough sense of demand (2,839 commits since 2026-07-01, crude
+substring matching): *rename* 75, *deprecat* 66, *docstring* 58, *generali[sz]e* 53,
+*golf* 51, *to_dual* 40, *split* 26. Deprecation and rename work is at least as common as the
+`to_dual` work phase 1 targeted, and there is a monthly series of "delete deprecated
+declarations / modules to <month>" PRs that a reviewer currently checks by eye.
+
+### How it works
+
+**Every difference lands in one class** (`CLASSES` in `compareApi.py`). The ones that matter
+most:
+
+| class | meaning | needs attention? |
+|---|---|---|
+| removed without deprecation | a name disappeared, matched nothing, and was not deprecated | always |
+| renamed without a deprecated alias | a removal matching an addition (by rename-invariant hash, then structural hash, then pretty-print) | always |
+| statements changed under the same name | T4 on a surviving name — invisible to the name-only diff | listed first, with a diff |
+| newly deprecated | gained `@[deprecated]`; see the checks below | when a check fails |
+| removed, were deprecated | the declaration carried `@[deprecated]` at the merge base | only after `--cutoff` |
+| new declarations / moved / attributes / docstrings / … | as named | lost docstrings only |
+| auxiliary, auto-named instances, T2 | `foo.eq_1`, `foo.congr_simp`, `instFoo → instFooBar`, instance paths | never: collapsed as noise |
+
+Sub-declarations fold into their parent (`Foo.mk`, `Foo.rec` with `Foo`), and translations
+and sub-declarations of a deprecation's new name are counted with it, not as additions.
+
+**The shape is the set of classes present**, minus the noise: `deprecation removal`,
+`deprecations`, `additions`, `moves`, `de-duplication`, `statement changes`, …, or
+`mixed: …` listing them. `--expect` turns a shape into an exit status.
+
+**For each new deprecation**, the comparator checks what a reviewer checks today:
+
+* the old name still states what it stated at the merge base (T1/T2 pass; T3 and T4 are
+  flagged). This is the check Lean's own `+typeChanged` warning cannot make: Lean compares
+  the alias with its target, both in the head environment, so a rename that also changed
+  the statement passes it;
+* for an `alias`, the old declaration's attributes and docstring reached the new name;
+* the `since` date exists, parses, is not after the PR's date, and is noted if it is more
+  than 30 days before it (the removal clock starts at `since`);
+* the target exists, and whether it is new in this PR or already existed.
+
+**For each removal of a deprecated declaration or module**: its `since` date, and with
+`--cutoff` a flag on anything deprecated after the cutoff. The headline gives the date range.
+
+**Dumper additions.** `dep` (the full `DeprecationEntry`), `al` (Batteries' `aliasExt`,
+which distinguishes plain, forward and reverse `Iff` aliases), `rs` (`isReservedName`) and
+one record per module (`deprecated_module`, module-doc hash, and the imports of a
+deprecated module, which name its replacement). None of these needs `loadExts := true`:
+the deprecation shapes could be served by the cheap `dumpReasonableDecls` pass extended
+with these fields plus a type hash, without the 3x cost of the full fingerprint. Not yet
+measured.
+
+**Rendering.** `renderDelta.py` keeps the current section's stamp and `+N` / `−M` counts,
+then adds the shape line, a GitHub `[!WARNING]` box for the changes that need attention, and
+one collapsible list per class. Every string that came from Lean source goes through an
+escaper: `declsDiff.py`'s guards (line breaks, `-->`) plus HTML escaping of deprecation
+messages and fences sized to their content.
+
+### Fixtures
+
+`runPR.sh` dumps only the modules a commit touches, not all of `Mathlib`. That loses nothing
+for names, statements and deprecations in those modules, which is all these shapes need.
+What it can miss: attributes added to an untouched module's declaration from a touched
+module (`attribute [simp] foo`), and instance-path changes in untouched downstream modules.
+CI would dump everything.
+
+| PR | what it is | toolchain | shape | attention | notes |
+|---|---|---|---|---|---|
+| #44452 | delete old deprecations in `GroupTheory/Nilpotent` | v4.35.0-rc3 | deprecation removal | 0 | 70 removed, all `since` 2026-03-25 |
 
 ## Next steps, roughly in order
 

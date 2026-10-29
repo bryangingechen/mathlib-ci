@@ -128,6 +128,6 @@ class TestRenameDetection:
             dump(tmp_path / "head.jsonl", [rec("new", t=7)]),
         ])
         out = capsys.readouterr().out
-        assert "renamed (matched by type hash): 1" in out
-        assert "old -> new" in out
-        assert "REMOVED with no counterpart: 0" in out
+        assert "renamed without a deprecated alias: 1" in out
+        assert "old  [→ new]" in out
+        assert "removed without deprecation" not in out

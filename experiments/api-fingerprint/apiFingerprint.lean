@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Lean
 import Mathlib.Tactic.ToDual
 import Mathlib.Tactic.ToAdditive
+import Batteries.Tactic.Alias
 
 /-!
 # PROTOTYPE: dump an "API fingerprint" of a Lean environment
@@ -30,6 +31,21 @@ Two such dumps (merge base and PR head) are compared by `compareApi.py`.
 | `g` | looks attribute-generated (see `generatedHeuristic`) |
 | `m` | defining module |
 | `s` | pretty-printed type — only with `--pp`; screens out instance-path-only differences |
+| `dep` | `{to, since, text}` from `@[deprecated]` — omitted when not deprecated |
+| `al` | `{k, of}` from Batteries' `alias` registry (`k` is `plain`/`forward`/`reverse`) — omitted when not an alias |
+| `rs` | `true` for a reserved name realised on demand (`foo.eq_1`, `foo.congr_simp`, …) — omitted otherwise |
+
+The three optional keys are left out rather than written as `null` because they are rare, and
+a full-`Mathlib` artifact pays for every byte 352k times.
+
+After the declarations, one line per *module* under the roots:
+
+| key | meaning |
+|-----|---------|
+| `mod` | module name |
+| `dm` | `{since, text}` from `deprecated_module`, or `null` |
+| `md` | hash of the module docstrings, or `null` if there are none |
+| `imp` | the module's imports — only for deprecated modules, where they name the replacement |
 
 ## Usage
 
@@ -111,7 +127,6 @@ O(library) to obtain, and reading them per declaration is quadratic over a whole
 library — invisible on one module, ruinous on `Mathlib`. See `collect`. -/
 def probeAttrs (simpThms : Meta.SimpTheorems) (extNms : NameSet) (n : Name) :
     CoreM (Array String) := do
-  let env ← getEnv
   let mut out : Array String := #[]
   if simpThms.isLemma (.decl n) then out := out.push "simp"
   if simpThms.toUnfold.contains n then out := out.push "simp-unfold"
@@ -119,8 +134,7 @@ def probeAttrs (simpThms : Meta.SimpTheorems) (extNms : NameSet) (n : Name) :
   match ← getReducibilityStatus n with
   | .semireducible => pure ()
   | s => out := out.push s!"reducibility:{s.toAttrString}"
-  if let some d := Linter.deprecatedAttr.getParam? env n then
-    out := out.push s!"deprecated:{d.newName?.getD .anonymous}"
+  -- `deprecated` is recorded separately, with its date and message: see `dep`.
   if extNms.contains n then out := out.push "ext"
   return out.qsort (· < ·)
 
@@ -161,6 +175,44 @@ def translationSources (env : Environment) : NameMap Name := Id.run do
         back := back.insert info.translation src
   return back
 
+/-! ## Deprecations and aliases
+
+Both are read from module data, so neither needs `loadExts := true`: unlike the
+attribute probes above, these would also work in the cheap `dumpReasonableDecls` pass. -/
+
+/-- The `@[deprecated]` entry, as JSON: the replacement, the `since` date and the message. -/
+def deprecationJson? (env : Environment) (n : Name) : Option Json :=
+  (Linter.deprecatedAttr.getParam? env n).map fun d =>
+    let opt : Option String → Json | some s => toJson s | none => .null
+    Json.mkObj [("to", opt (d.newName?.map toString)), ("since", opt d.since?),
+      ("text", opt d.text?)]
+
+/-- `alias` registers what it aliases, and in which direction for an `Iff`. That lets a
+deprecated alias be told apart from a deprecated declaration that still carries its own
+proof. -/
+def aliasJson? (env : Environment) (n : Name) : Option Json :=
+  (Batteries.Tactic.Alias.aliasExt.find? env n).map fun
+    | .plain t => Json.mkObj [("k", "plain"), ("of", toJson t.toString)]
+    | .forward t => Json.mkObj [("k", "forward"), ("of", toJson t.toString)]
+    | .reverse t => Json.mkObj [("k", "reverse"), ("of", toJson t.toString)]
+
+/-- One line per module under the roots. Deleting a deprecated module leaves no declaration
+behind to compare, so modules need their own record. -/
+def moduleJson (env : Environment) (idx : ModuleIdx) (mod : Name) : Json :=
+  let dm? := env.getDeprecatedModuleByIdx? idx
+  let opt : Option String → Json | some s => toJson s | none => .null
+  let docs := (getModuleDoc? env mod).getD #[]
+  let imps := match dm?, env.header.moduleData[idx.toNat]? with
+    | some _, some d => d.imports.map (toJson ·.module.toString)
+    | _, _ => #[]
+  Json.mkObj <|
+    [("mod", toJson mod.toString),
+     ("dm", match dm? with
+       | some e => Json.mkObj [("since", opt e.since?), ("text", opt e.message?)]
+       | none => .null),
+     ("md", if docs.isEmpty then .null else toJson (toString (hash (docs.map (·.doc)).toList)))]
+    ++ if imps.isEmpty then [] else [("imp", Json.arr imps)]
+
 /-! ## Collection -/
 
 structure Fingerprint where
@@ -174,6 +226,9 @@ structure Fingerprint where
   generated  : Bool
   module     : Name
   ppType     : Option String
+  deprecation : Option Json
+  aliasOf    : Option Json
+  reserved   : Bool
 
 def declKind : ConstantInfo → String
   | .axiomInfo _ => "ax" | .defnInfo _ => "def" | .thmInfo _ => "thm"
@@ -218,7 +273,10 @@ def collect (roots : Array Name) (withPP : Bool) : MetaM (Array (Name × Fingerp
       translFrom := back.find? n
       generated := generatedHeuristic env n
       module := (sourceModule? env n).getD .anonymous
-      ppType })
+      ppType
+      deprecation := deprecationJson? env n
+      aliasOf := aliasJson? env n
+      reserved := isReservedName env n })
     seen := seen + 1
     if seen % 25000 == 0 then
       IO.eprintln s!"  … {seen} declarations in {(← IO.monoMsNow) - t0} ms"
@@ -226,7 +284,7 @@ def collect (roots : Array Name) (withPP : Bool) : MetaM (Array (Name × Fingerp
 
 def render (n : Name) (f : Fingerprint) : String :=
   let optStr : Option String → Json | some s => toJson s | none => Json.null
-  Json.mkObj [
+  Json.mkObj ([
     ("n", toJson n.toString),
     ("k", toJson f.kind),
     ("t", toJson (toString f.typeHash)),
@@ -237,7 +295,10 @@ def render (n : Name) (f : Fingerprint) : String :=
     ("x", optStr (f.translFrom.map toString)),
     ("g", toJson f.generated),
     ("m", toJson f.module.toString),
-    ("s", optStr f.ppType)] |>.compress
+    ("s", optStr f.ppType)]
+    ++ (f.deprecation.map ("dep", ·)).toList
+    ++ (f.aliasOf.map ("al", ·)).toList
+    ++ (if f.reserved then [("rs", Json.bool true)] else [])) |>.compress
 
 /-! ## Driver -/
 
@@ -286,9 +347,12 @@ unsafe def run (cfg : DumpConfig) : IO Unit := do
     (loadExts := true)
   let (rows, _) ← ((collect cfg.roots cfg.withPP).run' {} {}).toIO
     { fileName := "<apiFingerprint>", fileMap := default } { env }
-  IO.FS.withFile cfg.out .write fun h =>
+  let mods := env.allImportedModuleNames.filterMap fun m =>
+    if cfg.roots.any (·.isPrefixOf m) then (env.getModuleIdx? m).map (·, m) else none
+  IO.FS.withFile cfg.out .write fun h => do
     rows.forM fun (n, f) => h.putStrLn (render n f)
-  IO.eprintln s!"wrote {rows.size} declarations to {cfg.out}"
+    mods.forM fun (i, m) => h.putStrLn (moduleJson env i m).compress
+  IO.eprintln s!"wrote {rows.size} declarations and {mods.size} modules to {cfg.out}"
   let un := unclassifiedAttrs env
   IO.eprintln s!"registered attributes NOT checked by probeAttrs: {un.size}"
   if let some p := cfg.attrsOut then

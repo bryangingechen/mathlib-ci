@@ -1,0 +1,574 @@
+{
+ "sha": "31bd2ea816f642fdb27bb5e301459ae64a239a5b",
+ "shape": "deprecation removal",
+ "shape_key": "deprecation-removal",
+ "headline": "70 declarations removed, all deprecated on 2026-03-25.",
+ "declarations": {
+  "base": 321,
+  "head": 251
+ },
+ "classes": {
+  "dep-removed": [
+   {
+    "name": "IsAscendingCentralSeries",
+    "note": "deprecated 2026-03-25 → Subgroup.IsAscendingCentralSeries",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.IsAscendingCentralSeries"
+    ]
+   },
+   {
+    "name": "IsDescendingCentralSeries",
+    "note": "deprecated 2026-03-25 → Subgroup.IsDescendingCentralSeries",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.IsDescendingCentralSeries"
+    ]
+   },
+   {
+    "name": "ascending_central_series_le_upper",
+    "note": "deprecated 2026-03-25 → Subgroup.ascending_central_series_le_upper",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.ascending_central_series_le_upper"
+    ]
+   },
+   {
+    "name": "comap_upperCentralSeries",
+    "note": "deprecated 2026-03-25 → Subgroup.comap_upperCentralSeries",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.comap_upperCentralSeries"
+    ]
+   },
+   {
+    "name": "comap_upperCentralSeries_quotient_center",
+    "note": "deprecated 2026-03-25 → Subgroup.comap_upperCentralSeries_quotient_center",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.comap_upperCentralSeries_quotient_center"
+    ]
+   },
+   {
+    "name": "derived_le_lower_central",
+    "note": "deprecated 2026-03-25 → Subgroup.derived_le_lower_central",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.derived_le_lower_central"
+    ]
+   },
+   {
+    "name": "descending_central_series_ge_lower",
+    "note": "deprecated 2026-03-25 → Subgroup.descending_central_series_ge_lower",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.descending_central_series_ge_lower"
+    ]
+   },
+   {
+    "name": "isNilpotent_of_finite_tfae",
+    "note": "deprecated 2026-03-25 → Group.isNilpotent_of_finite_tfae",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.isNilpotent_of_finite_tfae"
+    ]
+   },
+   {
+    "name": "isNilpotent_of_ker_le_center",
+    "note": "deprecated 2026-03-25 → Subgroup.isNilpotent_of_ker_le_center",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.isNilpotent_of_ker_le_center"
+    ]
+   },
+   {
+    "name": "isNilpotent_of_product_of_sylow_group",
+    "note": "deprecated 2026-03-25 → Group.isNilpotent_of_product_of_sylow_group",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.isNilpotent_of_product_of_sylow_group"
+    ]
+   },
+   {
+    "name": "isNilpotent_pi",
+    "note": "deprecated 2026-03-25 → Group.isNilpotent_pi",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.isNilpotent_pi"
+    ]
+   },
+   {
+    "name": "isNilpotent_pi_of_bounded_class",
+    "note": "deprecated 2026-03-25 → Group.isNilpotent_pi_of_bounded_class",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.isNilpotent_pi_of_bounded_class"
+    ]
+   },
+   {
+    "name": "isNilpotent_prod",
+    "note": "deprecated 2026-03-25 → Group.isNilpotent_prod",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.isNilpotent_prod"
+    ]
+   },
+   {
+    "name": "is_ascending_rev_series_of_is_descending",
+    "note": "deprecated 2026-03-25 → Subgroup.is_ascending_rev_series_of_is_descending",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.is_ascending_rev_series_of_is_descending"
+    ]
+   },
+   {
+    "name": "is_descending_rev_series_of_is_ascending",
+    "note": "deprecated 2026-03-25 → Subgroup.is_descending_rev_series_of_is_ascending",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.is_descending_rev_series_of_is_ascending"
+    ]
+   },
+   {
+    "name": "least_ascending_central_series_length_eq_nilpotencyClass",
+    "note": "deprecated 2026-03-25 → Subgroup.least_ascending_central_series_length_eq_nilpotencyClass",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.least_ascending_central_series_length_eq_nilpotencyClass"
+    ]
+   },
+   {
+    "name": "least_descending_central_series_length_eq_nilpotencyClass",
+    "note": "deprecated 2026-03-25 → Subgroup.least_descending_central_series_length_eq_nilpotencyClass",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.least_descending_central_series_length_eq_nilpotencyClass"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries.map",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries.map",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries.map"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_antitone",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_antitone",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_antitone"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_eq_bot_iff_nilpotencyClass_le",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_eq_bot_iff_nilpotencyClass_le",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_eq_bot_iff_nilpotencyClass_le"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_isDescendingCentralSeries",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_isDescendingCentralSeries",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_isDescendingCentralSeries"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_length_eq_nilpotencyClass",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_length_eq_nilpotencyClass",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_length_eq_nilpotencyClass"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_map_subtype_le",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_map_subtype_le",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_map_subtype_le"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_nilpotencyClass",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_nilpotencyClass",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_nilpotencyClass"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_one",
+    "note": "deprecated 2026-03-25 → Subgroup.top_lowerCentralSeries_one",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.top_lowerCentralSeries_one"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_pi_le",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_pi_le",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_pi_le"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_pi_of_finite",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_pi_of_finite",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_pi_of_finite"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_prod",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_prod",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_prod"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_succ",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_succ",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_succ"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_succ_eq_bot",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_succ_eq_bot",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_succ_eq_bot"
+    ]
+   },
+   {
+    "name": "lowerCentralSeries_zero",
+    "note": "deprecated 2026-03-25 → Subgroup.lowerCentralSeries_zero",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.lowerCentralSeries_zero"
+    ]
+   },
+   {
+    "name": "mem_lowerCentralSeries_succ_iff",
+    "note": "deprecated 2026-03-25 → Subgroup.mem_lowerCentralSeries_succ_iff",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.mem_lowerCentralSeries_succ_iff"
+    ]
+   },
+   {
+    "name": "mem_upperCentralSeriesStep",
+    "note": "deprecated 2026-03-25 → Subgroup.mem_upperCentralSeriesStep",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.mem_upperCentralSeriesStep"
+    ]
+   },
+   {
+    "name": "mem_upperCentralSeries_succ_iff",
+    "note": "deprecated 2026-03-25 → Subgroup.mem_upperCentralSeries_succ_iff",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.mem_upperCentralSeries_succ_iff"
+    ]
+   },
+   {
+    "name": "nilpotencyClass_eq_quotient_center_plus_one",
+    "note": "deprecated 2026-03-25 → Group.nilpotencyClass_eq_quotient_center_plus_one",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotencyClass_eq_quotient_center_plus_one"
+    ]
+   },
+   {
+    "name": "nilpotencyClass_le_of_ker_le_center",
+    "note": "deprecated 2026-03-25 → Group.nilpotencyClass_le_of_ker_le_center",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotencyClass_le_of_ker_le_center"
+    ]
+   },
+   {
+    "name": "nilpotencyClass_le_of_surjective",
+    "note": "deprecated 2026-03-25 → Group.nilpotencyClass_le_of_surjective",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotencyClass_le_of_surjective"
+    ]
+   },
+   {
+    "name": "nilpotencyClass_le_of_upperCentralSeries_eq",
+    "note": "deprecated 2026-03-25 → Subgroup.nilpotencyClass_le_of_upperCentralSeries_eq",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.nilpotencyClass_le_of_upperCentralSeries_eq"
+    ]
+   },
+   {
+    "name": "nilpotencyClass_le_one_of_isSimple_of_isNilpotent",
+    "note": "deprecated 2026-03-25 → Group.nilpotencyClass_le_one_of_isSimple_of_isNilpotent",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotencyClass_le_one_of_isSimple_of_isNilpotent"
+    ]
+   },
+   {
+    "name": "nilpotencyClass_pi",
+    "note": "deprecated 2026-03-25 → Group.nilpotencyClass_pi",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotencyClass_pi"
+    ]
+   },
+   {
+    "name": "nilpotencyClass_prod",
+    "note": "deprecated 2026-03-25 → Group.nilpotencyClass_prod",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotencyClass_prod"
+    ]
+   },
+   {
+    "name": "nilpotencyClass_quotient_center",
+    "note": "deprecated 2026-03-25 → Group.nilpotencyClass_quotient_center",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotencyClass_quotient_center"
+    ]
+   },
+   {
+    "name": "nilpotencyClass_quotient_le",
+    "note": "deprecated 2026-03-25 → Group.nilpotencyClass_quotient_le",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotencyClass_quotient_le"
+    ]
+   },
+   {
+    "name": "nilpotencyClass_zero_iff_subsingleton",
+    "note": "deprecated 2026-03-25 → Group.nilpotencyClass_zero_iff_subsingleton",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotencyClass_zero_iff_subsingleton"
+    ]
+   },
+   {
+    "name": "nilpotent_center_quotient_ind",
+    "note": "deprecated 2026-03-25 → Group.nilpotent_center_quotient_ind",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotent_center_quotient_ind"
+    ]
+   },
+   {
+    "name": "nilpotent_iff_finite_ascending_central_series",
+    "note": "deprecated 2026-03-25 → Subgroup.nilpotent_iff_finite_ascending_central_series",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.nilpotent_iff_finite_ascending_central_series"
+    ]
+   },
+   {
+    "name": "nilpotent_iff_finite_descending_central_series",
+    "note": "deprecated 2026-03-25 → Subgroup.nilpotent_iff_finite_descending_central_series",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.nilpotent_iff_finite_descending_central_series"
+    ]
+   },
+   {
+    "name": "nilpotent_iff_lowerCentralSeries",
+    "note": "deprecated 2026-03-25 → Subgroup.nilpotent_iff_lowerCentralSeries",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.nilpotent_iff_lowerCentralSeries"
+    ]
+   },
+   {
+    "name": "nilpotent_of_mulEquiv",
+    "note": "deprecated 2026-03-25 → Group.nilpotent_of_mulEquiv",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotent_of_mulEquiv"
+    ]
+   },
+   {
+    "name": "nilpotent_of_surjective",
+    "note": "deprecated 2026-03-25 → Group.nilpotent_of_surjective",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotent_of_surjective"
+    ]
+   },
+   {
+    "name": "nilpotent_quotient_of_nilpotent",
+    "note": "deprecated 2026-03-25 → Group.nilpotent_quotient_of_nilpotent",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.nilpotent_quotient_of_nilpotent"
+    ]
+   },
+   {
+    "name": "normalizerCondition_of_isNilpotent",
+    "note": "deprecated 2026-03-25 → Group.normalizerCondition_of_isNilpotent",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.normalizerCondition_of_isNilpotent"
+    ]
+   },
+   {
+    "name": "of_quotient_center_nilpotent",
+    "note": "deprecated 2026-03-25 → Group.of_quotient_center_nilpotent",
+    "since": "2026-03-25",
+    "refs": [
+     "Group.of_quotient_center_nilpotent"
+    ]
+   },
+   {
+    "name": "upperCentralSeries",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries"
+    ]
+   },
+   {
+    "name": "upperCentralSeries.StrictMonoOn",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries.StrictMonoOn",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries.StrictMonoOn"
+    ]
+   },
+   {
+    "name": "upperCentralSeries.card_image_eq_of_le_nilpotencyClass",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries.card_image_eq_of_le_nilpotencyClass",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries.card_image_eq_of_le_nilpotencyClass"
+    ]
+   },
+   {
+    "name": "upperCentralSeries.eq_ge_of_eq_gt",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries.eq_ge_of_eq_gt",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries.eq_ge_of_eq_gt"
+    ]
+   },
+   {
+    "name": "upperCentralSeries.eq_ge_of_eq_succ",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries.eq_ge_of_eq_succ",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries.eq_ge_of_eq_succ"
+    ]
+   },
+   {
+    "name": "upperCentralSeries.eq_top",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries.eq_top",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries.eq_top"
+    ]
+   },
+   {
+    "name": "upperCentralSeries.map",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries.map",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries.map"
+    ]
+   },
+   {
+    "name": "upperCentralSeriesAux",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeriesAux",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeriesAux"
+    ]
+   },
+   {
+    "name": "upperCentralSeriesStep",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeriesStep",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeriesStep"
+    ]
+   },
+   {
+    "name": "upperCentralSeriesStep_eq_comap_center",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeriesStep_eq_comap_center",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeriesStep_eq_comap_center"
+    ]
+   },
+   {
+    "name": "upperCentralSeries_eq_top_iff_nilpotencyClass_le",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries_eq_top_iff_nilpotencyClass_le",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries_eq_top_iff_nilpotencyClass_le"
+    ]
+   },
+   {
+    "name": "upperCentralSeries_isAscendingCentralSeries",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries_isAscendingCentralSeries",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries_isAscendingCentralSeries"
+    ]
+   },
+   {
+    "name": "upperCentralSeries_mono",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries_mono",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries_mono"
+    ]
+   },
+   {
+    "name": "upperCentralSeries_nilpotencyClass",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries_nilpotencyClass",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries_nilpotencyClass"
+    ]
+   },
+   {
+    "name": "upperCentralSeries_one",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries_one",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries_one"
+    ]
+   },
+   {
+    "name": "upperCentralSeries_zero",
+    "note": "deprecated 2026-03-25 → Subgroup.upperCentralSeries_zero",
+    "since": "2026-03-25",
+    "refs": [
+     "Subgroup.upperCentralSeries_zero"
+    ]
+   }
+  ]
+ }
+}

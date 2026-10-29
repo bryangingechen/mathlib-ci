@@ -1,0 +1,86 @@
+base data/fixtures/44452.base.jsonl: 321 declarations
+head data/fixtures/44452.head.jsonl: 251 declarations
+SHAPE: deprecation removal
+       70 declarations removed, all deprecated on 2026-03-25.
+
+removed, were deprecated: 70
+    IsAscendingCentralSeries  [deprecated 2026-03-25 → Subgroup.IsAscendingCentralSeries]
+    IsDescendingCentralSeries  [deprecated 2026-03-25 → Subgroup.IsDescendingCentralSeries]
+    ascending_central_series_le_upper  [deprecated 2026-03-25 → Subgroup.ascending_central_series_le_upper]
+    comap_upperCentralSeries  [deprecated 2026-03-25 → Subgroup.comap_upperCentralSeries]
+    comap_upperCentralSeries_quotient_center  [deprecated 2026-03-25 → Subgroup.comap_upperCentralSeries_quotient_center]
+    derived_le_lower_central  [deprecated 2026-03-25 → Subgroup.derived_le_lower_central]
+    descending_central_series_ge_lower  [deprecated 2026-03-25 → Subgroup.descending_central_series_ge_lower]
+    isNilpotent_of_finite_tfae  [deprecated 2026-03-25 → Group.isNilpotent_of_finite_tfae]
+    isNilpotent_of_ker_le_center  [deprecated 2026-03-25 → Subgroup.isNilpotent_of_ker_le_center]
+    isNilpotent_of_product_of_sylow_group  [deprecated 2026-03-25 → Group.isNilpotent_of_product_of_sylow_group]
+    isNilpotent_pi  [deprecated 2026-03-25 → Group.isNilpotent_pi]
+    isNilpotent_pi_of_bounded_class  [deprecated 2026-03-25 → Group.isNilpotent_pi_of_bounded_class]
+    isNilpotent_prod  [deprecated 2026-03-25 → Group.isNilpotent_prod]
+    is_ascending_rev_series_of_is_descending  [deprecated 2026-03-25 → Subgroup.is_ascending_rev_series_of_is_descending]
+    is_descending_rev_series_of_is_ascending  [deprecated 2026-03-25 → Subgroup.is_descending_rev_series_of_is_ascending]
+    least_ascending_central_series_length_eq_nilpotencyClass  [deprecated 2026-03-25 → Subgroup.least_ascending_central_series_length_eq_nilpotencyClass]
+    least_descending_central_series_length_eq_nilpotencyClass  [deprecated 2026-03-25 → Subgroup.least_descending_central_series_length_eq_nilpotencyClass]
+    lowerCentralSeries  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries]
+    lowerCentralSeries.map  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries.map]
+    lowerCentralSeries_antitone  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_antitone]
+    lowerCentralSeries_eq_bot_iff_nilpotencyClass_le  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_eq_bot_iff_nilpotencyClass_le]
+    lowerCentralSeries_isDescendingCentralSeries  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_isDescendingCentralSeries]
+    lowerCentralSeries_length_eq_nilpotencyClass  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_length_eq_nilpotencyClass]
+    lowerCentralSeries_map_subtype_le  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_map_subtype_le]
+    lowerCentralSeries_nilpotencyClass  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_nilpotencyClass]
+    lowerCentralSeries_one  [deprecated 2026-03-25 → Subgroup.top_lowerCentralSeries_one]
+    lowerCentralSeries_pi_le  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_pi_le]
+    lowerCentralSeries_pi_of_finite  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_pi_of_finite]
+    lowerCentralSeries_prod  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_prod]
+    lowerCentralSeries_succ  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_succ]
+    lowerCentralSeries_succ_eq_bot  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_succ_eq_bot]
+    lowerCentralSeries_zero  [deprecated 2026-03-25 → Subgroup.lowerCentralSeries_zero]
+    mem_lowerCentralSeries_succ_iff  [deprecated 2026-03-25 → Subgroup.mem_lowerCentralSeries_succ_iff]
+    mem_upperCentralSeriesStep  [deprecated 2026-03-25 → Subgroup.mem_upperCentralSeriesStep]
+    mem_upperCentralSeries_succ_iff  [deprecated 2026-03-25 → Subgroup.mem_upperCentralSeries_succ_iff]
+    nilpotencyClass_eq_quotient_center_plus_one  [deprecated 2026-03-25 → Group.nilpotencyClass_eq_quotient_center_plus_one]
+    nilpotencyClass_le_of_ker_le_center  [deprecated 2026-03-25 → Group.nilpotencyClass_le_of_ker_le_center]
+    nilpotencyClass_le_of_surjective  [deprecated 2026-03-25 → Group.nilpotencyClass_le_of_surjective]
+    nilpotencyClass_le_of_upperCentralSeries_eq  [deprecated 2026-03-25 → Subgroup.nilpotencyClass_le_of_upperCentralSeries_eq]
+    nilpotencyClass_le_one_of_isSimple_of_isNilpotent  [deprecated 2026-03-25 → Group.nilpotencyClass_le_one_of_isSimple_of_isNilpotent]
+    nilpotencyClass_pi  [deprecated 2026-03-25 → Group.nilpotencyClass_pi]
+    nilpotencyClass_prod  [deprecated 2026-03-25 → Group.nilpotencyClass_prod]
+    nilpotencyClass_quotient_center  [deprecated 2026-03-25 → Group.nilpotencyClass_quotient_center]
+    nilpotencyClass_quotient_le  [deprecated 2026-03-25 → Group.nilpotencyClass_quotient_le]
+    nilpotencyClass_zero_iff_subsingleton  [deprecated 2026-03-25 → Group.nilpotencyClass_zero_iff_subsingleton]
+    nilpotent_center_quotient_ind  [deprecated 2026-03-25 → Group.nilpotent_center_quotient_ind]
+    nilpotent_iff_finite_ascending_central_series  [deprecated 2026-03-25 → Subgroup.nilpotent_iff_finite_ascending_central_series]
+    nilpotent_iff_finite_descending_central_series  [deprecated 2026-03-25 → Subgroup.nilpotent_iff_finite_descending_central_series]
+    nilpotent_iff_lowerCentralSeries  [deprecated 2026-03-25 → Subgroup.nilpotent_iff_lowerCentralSeries]
+    nilpotent_of_mulEquiv  [deprecated 2026-03-25 → Group.nilpotent_of_mulEquiv]
+    nilpotent_of_surjective  [deprecated 2026-03-25 → Group.nilpotent_of_surjective]
+    nilpotent_quotient_of_nilpotent  [deprecated 2026-03-25 → Group.nilpotent_quotient_of_nilpotent]
+    normalizerCondition_of_isNilpotent  [deprecated 2026-03-25 → Group.normalizerCondition_of_isNilpotent]
+    of_quotient_center_nilpotent  [deprecated 2026-03-25 → Group.of_quotient_center_nilpotent]
+    upperCentralSeries  [deprecated 2026-03-25 → Subgroup.upperCentralSeries]
+    upperCentralSeries.StrictMonoOn  [deprecated 2026-03-25 → Subgroup.upperCentralSeries.StrictMonoOn]
+    upperCentralSeries.card_image_eq_of_le_nilpotencyClass  [deprecated 2026-03-25 → Subgroup.upperCentralSeries.card_image_eq_of_le_nilpotencyClass]
+    upperCentralSeries.eq_ge_of_eq_gt  [deprecated 2026-03-25 → Subgroup.upperCentralSeries.eq_ge_of_eq_gt]
+    upperCentralSeries.eq_ge_of_eq_succ  [deprecated 2026-03-25 → Subgroup.upperCentralSeries.eq_ge_of_eq_succ]
+    upperCentralSeries.eq_top  [deprecated 2026-03-25 → Subgroup.upperCentralSeries.eq_top]
+    upperCentralSeries.map  [deprecated 2026-03-25 → Subgroup.upperCentralSeries.map]
+    upperCentralSeriesAux  [deprecated 2026-03-25 → Subgroup.upperCentralSeriesAux]
+    upperCentralSeriesStep  [deprecated 2026-03-25 → Subgroup.upperCentralSeriesStep]
+    upperCentralSeriesStep_eq_comap_center  [deprecated 2026-03-25 → Subgroup.upperCentralSeriesStep_eq_comap_center]
+    upperCentralSeries_eq_top_iff_nilpotencyClass_le  [deprecated 2026-03-25 → Subgroup.upperCentralSeries_eq_top_iff_nilpotencyClass_le]
+    upperCentralSeries_isAscendingCentralSeries  [deprecated 2026-03-25 → Subgroup.upperCentralSeries_isAscendingCentralSeries]
+    upperCentralSeries_mono  [deprecated 2026-03-25 → Subgroup.upperCentralSeries_mono]
+    upperCentralSeries_nilpotencyClass  [deprecated 2026-03-25 → Subgroup.upperCentralSeries_nilpotencyClass]
+    upperCentralSeries_one  [deprecated 2026-03-25 → Subgroup.upperCentralSeries_one]
+    upperCentralSeries_zero  [deprecated 2026-03-25 → Subgroup.upperCentralSeries_zero]
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+       70  declarations removed
