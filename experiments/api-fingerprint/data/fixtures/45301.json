@@ -1,0 +1,40 @@
+{
+ "sha": "b5e59387e05477faa5123110d65873e1a41dbefd",
+ "shape": "mixed: removals + deprecations",
+ "shape_key": "mixed",
+ "headline": "2 renames without an alias; 1 module deprecated.",
+ "declarations": {
+  "base": 488,
+  "head": 488
+ },
+ "classes": {
+  "renamed": [
+   {
+    "name": "AddSemigroupPEmpty",
+    "note": "now instAddSemigroupPEmpty",
+    "warn": "instance renamed to instAddSemigroupPEmpty with no deprecated alias; decide whether one is needed",
+    "refs": [
+     "instAddSemigroupPEmpty"
+    ]
+   },
+   {
+    "name": "SemigroupPEmpty",
+    "note": "now instSemigroupPEmpty",
+    "warn": "instance renamed to instSemigroupPEmpty with no deprecated alias; decide whether one is needed",
+    "refs": [
+     "instSemigroupPEmpty"
+    ]
+   }
+  ],
+  "mod-deprecated": [
+   {
+    "name": "Mathlib.Algebra.PEmptyInstances",
+    "note": "now imports Mathlib.Algebra.Group.Semigroup",
+    "since": "2026-10-26",
+    "refs": [
+     "Mathlib.Algebra.Group.Semigroup"
+    ]
+   }
+  ]
+ }
+}

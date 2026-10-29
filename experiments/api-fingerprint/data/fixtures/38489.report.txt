@@ -1,0 +1,90 @@
+base 38489.base.jsonl: 530 declarations
+head 38489.head.jsonl: 577 declarations
+SHAPE: mixed: removals + statement changes + deprecations + additions + attribute changes
+       1 rename without an alias; 1 statement changed; 2 deprecations; 45 new declarations; 1 attribute change; 2 proofs changed.
+
+NEEDS ATTENTION: 2
+    !! ENNReal.tsum_biUnion': renamed onto ENNReal.tsum_biUnion, which used to state something else, with no deprecated alias left behind
+    !! ENNReal.tsum_biUnion: now states something else; its old statement moved to ENNReal.tsum_iUnion
+
+renamed without a deprecated alias: 1
+    ENNReal.tsum_biUnion'  [now ENNReal.tsum_biUnion, an existing name whose statement changed]
+
+statements changed under the same name: 1
+    ENNReal.tsum_biUnion  [its old statement is now ENNReal.tsum_iUnion]
+        ∀ {α : Type u_1} {ι : Type u_4} {f : α → ENNReal} {t : ι → Set α},
+  Set.univ.PairwiseDisjoint t → ∑' (x : ↑(⋃ i, t i)), f ↑x = ∑' (i : ι) (x : ↑(t i)), f ↑x
+        -> ∀ {α : Type u_1} {ι : Type u_4} {S : Set ι} {f : α → ENNReal} {t : ι → Set α},
+  S.PairwiseDisjoint t → ∑' (x : ↑(⋃ i ∈ S, t i)), f ↑x = ∑' (i : ↑S) (x : ↑(t ↑i)), f ↑x
+
+newly deprecated: 2
+    Multipliable.tprod_union_disjoint  [alias → Multipliable.tprod_union_of_disjoint (new name); `since` is 163 days before the PR]
+    Summable.tsum_union_disjoint  [alias → Summable.tsum_union_of_disjoint (new name); `since` is 163 days before the PR]
+
+new declarations: 45
+    CompleteLattice.hasSum
+    CompleteLattice.summable
+    le_tsum
+    le_tsum_of_mem
+    mul_tsum
+    ne_top_of_tsum_ne_top
+    singleton_add_tsum_ne
+    sum_add_tsum_compl
+    sum_le_tsum
+    tsum_add
+    tsum_biUnion
+    tsum_biUnion_le
+    tsum_biUnion_le_tsum
+    tsum_comm
+    tsum_comp_eq_tsum_of_bijective
+    tsum_comp_eq_tsum_of_equiv
+    tsum_comp_le_tsum_of_injective
+    tsum_eq_add_tsum_ite
+    tsum_eq_iSup_sum
+    tsum_eq_iSup_sum'
+    tsum_eq_top_of_eq_top
+    tsum_eq_zero_iff
+    tsum_fiberwise
+    tsum_iUnion
+    tsum_iUnion_eq_tsum
+    tsum_iUnion_le
+    tsum_iUnion_le_sum
+    tsum_iUnion_le_tsum
+    tsum_image_le_tsum_comp
+    tsum_insert
+    tsum_le_of_subset
+    tsum_le_tsum
+    tsum_le_tsum_comp_of_surjective
+    tsum_mono_subtype
+    tsum_mul
+    tsum_prod
+    tsum_prod'
+    tsum_range_le_tsum_comp
+    tsum_sigma
+    tsum_sigma'
+    tsum_subtype_eq_top_of_eq_top
+    tsum_subtype_eq_tsum_support
+    tsum_top
+    tsum_union_le
+    tsum_union_of_disjoint
+
+attributes changed: 1
+    ENNReal.tsum_eq_zero  [−simp]
+
+proofs changed (statement unchanged): 2
+    PMF.mem_support_bind_iff
+    PMF.support_bind
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 1
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  declarations renamed
+       45  declarations added
+        1  statements changed (T4)
+        1  attributes changed
+        2  deprecations changed

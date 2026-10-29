@@ -129,5 +129,5 @@ class TestRenameDetection:
         ])
         out = capsys.readouterr().out
         assert "renamed without a deprecated alias: 1" in out
-        assert "old  [→ new]" in out
+        assert "old  [now new]" in out
         assert "removed without deprecation" not in out

@@ -1,0 +1,205 @@
+{
+ "sha": "4dc3912c3394dbf46f97c6fe75494ae9197b230f",
+ "shape": "mixed: removals + statement changes + deprecations + additions + attribute changes",
+ "shape_key": "mixed",
+ "headline": "1 rename without an alias; 1 statement changed; 2 deprecations; 45 new declarations; 1 attribute change; 2 proofs changed.",
+ "declarations": {
+  "base": 530,
+  "head": 577
+ },
+ "classes": {
+  "deprecated": [
+   {
+    "name": "Multipliable.tprod_union_disjoint",
+    "note": "alias → Multipliable.tprod_union_of_disjoint (new name); `since` is 163 days before the PR",
+    "tier": "T1",
+    "since": "2026-05-10",
+    "refs": [
+     "Multipliable.tprod_union_of_disjoint"
+    ]
+   },
+   {
+    "name": "Summable.tsum_union_disjoint",
+    "note": "alias → Summable.tsum_union_of_disjoint (new name); `since` is 163 days before the PR",
+    "tier": "T1",
+    "since": "2026-05-10",
+    "refs": [
+     "Summable.tsum_union_of_disjoint"
+    ]
+   }
+  ],
+  "renamed": [
+   {
+    "name": "ENNReal.tsum_biUnion'",
+    "note": "now ENNReal.tsum_biUnion, an existing name whose statement changed",
+    "warn": "renamed onto ENNReal.tsum_biUnion, which used to state something else, with no deprecated alias left behind",
+    "refs": [
+     "ENNReal.tsum_biUnion"
+    ]
+   }
+  ],
+  "added": [
+   {
+    "name": "CompleteLattice.hasSum"
+   },
+   {
+    "name": "CompleteLattice.summable"
+   },
+   {
+    "name": "le_tsum"
+   },
+   {
+    "name": "le_tsum_of_mem"
+   },
+   {
+    "name": "mul_tsum"
+   },
+   {
+    "name": "ne_top_of_tsum_ne_top"
+   },
+   {
+    "name": "singleton_add_tsum_ne"
+   },
+   {
+    "name": "sum_add_tsum_compl"
+   },
+   {
+    "name": "sum_le_tsum"
+   },
+   {
+    "name": "tsum_add"
+   },
+   {
+    "name": "tsum_biUnion"
+   },
+   {
+    "name": "tsum_biUnion_le"
+   },
+   {
+    "name": "tsum_biUnion_le_tsum"
+   },
+   {
+    "name": "tsum_comm"
+   },
+   {
+    "name": "tsum_comp_eq_tsum_of_bijective"
+   },
+   {
+    "name": "tsum_comp_eq_tsum_of_equiv"
+   },
+   {
+    "name": "tsum_comp_le_tsum_of_injective"
+   },
+   {
+    "name": "tsum_eq_add_tsum_ite"
+   },
+   {
+    "name": "tsum_eq_iSup_sum"
+   },
+   {
+    "name": "tsum_eq_iSup_sum'"
+   },
+   {
+    "name": "tsum_eq_top_of_eq_top"
+   },
+   {
+    "name": "tsum_eq_zero_iff"
+   },
+   {
+    "name": "tsum_fiberwise"
+   },
+   {
+    "name": "tsum_iUnion"
+   },
+   {
+    "name": "tsum_iUnion_eq_tsum"
+   },
+   {
+    "name": "tsum_iUnion_le"
+   },
+   {
+    "name": "tsum_iUnion_le_sum"
+   },
+   {
+    "name": "tsum_iUnion_le_tsum"
+   },
+   {
+    "name": "tsum_image_le_tsum_comp"
+   },
+   {
+    "name": "tsum_insert"
+   },
+   {
+    "name": "tsum_le_of_subset"
+   },
+   {
+    "name": "tsum_le_tsum"
+   },
+   {
+    "name": "tsum_le_tsum_comp_of_surjective"
+   },
+   {
+    "name": "tsum_mono_subtype"
+   },
+   {
+    "name": "tsum_mul"
+   },
+   {
+    "name": "tsum_prod"
+   },
+   {
+    "name": "tsum_prod'"
+   },
+   {
+    "name": "tsum_range_le_tsum_comp"
+   },
+   {
+    "name": "tsum_sigma"
+   },
+   {
+    "name": "tsum_sigma'"
+   },
+   {
+    "name": "tsum_subtype_eq_top_of_eq_top"
+   },
+   {
+    "name": "tsum_subtype_eq_tsum_support"
+   },
+   {
+    "name": "tsum_top"
+   },
+   {
+    "name": "tsum_union_le"
+   },
+   {
+    "name": "tsum_union_of_disjoint"
+   }
+  ],
+  "statement": [
+   {
+    "name": "ENNReal.tsum_biUnion",
+    "note": "its old statement is now ENNReal.tsum_iUnion",
+    "warn": "now states something else; its old statement moved to ENNReal.tsum_iUnion",
+    "detail": "∀ {α : Type u_1} {ι : Type u_4} {f : α → ENNReal} {t : ι → Set α},\n  Set.univ.PairwiseDisjoint t → ∑' (x : ↑(⋃ i, t i)), f ↑x = ∑' (i : ι) (x : ↑(t i)), f ↑x\n        -> ∀ {α : Type u_1} {ι : Type u_4} {S : Set ι} {f : α → ENNReal} {t : ι → Set α},\n  S.PairwiseDisjoint t → ∑' (x : ↑(⋃ i ∈ S, t i)), f ↑x = ∑' (i : ↑S) (x : ↑(t ↑i)), f ↑x",
+    "tier": "T4",
+    "refs": [
+     "ENNReal.tsum_iUnion"
+    ]
+   }
+  ],
+  "attrs": [
+   {
+    "name": "ENNReal.tsum_eq_zero",
+    "note": "−simp"
+   }
+  ],
+  "proof": [
+   {
+    "name": "PMF.mem_support_bind_iff"
+   },
+   {
+    "name": "PMF.support_bind"
+   }
+  ]
+ }
+}

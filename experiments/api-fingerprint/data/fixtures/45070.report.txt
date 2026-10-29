@@ -1,0 +1,17 @@
+base 45070.base.jsonl: 106 declarations
+head 45070.head.jsonl: 107 declarations
+SHAPE: deprecations
+       1 declaration deprecated (1 in favour of existing names); nothing else changed.
+
+newly deprecated: 1
+    ENNReal.tsum_biUnion'  [new deprecated alias → ENNReal.tsum_biUnion]
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  deprecations changed

@@ -1,0 +1,44 @@
+{
+ "sha": "d79fa7b650321259f6f7257eec20974e91979f8d",
+ "shape": "mixed: deprecations + additions",
+ "shape_key": "mixed",
+ "headline": "2 deprecations; 2 new declarations.",
+ "declarations": {
+  "base": 178,
+  "head": 180
+ },
+ "classes": {
+  "deprecated": [
+   {
+    "name": "FreeAddMonoid.freeAddMonoidCongr_symm_of",
+    "note": "in favour of FreeAddMonoid.freeAddMonoidCongr_of; keeps its own proof (existing name)",
+    "tier": "T1",
+    "since": "2026-10-21",
+    "refs": [
+     "FreeAddMonoid.freeAddMonoidCongr_of"
+    ]
+   },
+   {
+    "name": "FreeMonoid.freeMonoidCongr_symm_of",
+    "note": "in favour of FreeMonoid.freeMonoidCongr_of; keeps its own proof (existing name)",
+    "tier": "T1",
+    "since": "2026-10-21",
+    "refs": [
+     "FreeMonoid.freeMonoidCongr_of"
+    ]
+   }
+  ],
+  "added": [
+   {
+    "name": "FreeAddMonoid.symm_freeAddMonoidCongr",
+    "note": "generated from FreeMonoid.symm_freeMonoidCongr",
+    "refs": [
+     "FreeMonoid.symm_freeMonoidCongr"
+    ]
+   },
+   {
+    "name": "FreeMonoid.symm_freeMonoidCongr"
+   }
+  ]
+ }
+}

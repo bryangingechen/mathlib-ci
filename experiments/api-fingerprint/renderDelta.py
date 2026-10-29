@@ -88,6 +88,11 @@ def section(title: str, items: list[Item], delta: Delta, open_: bool = False,
     return out + ["", "</details>", ""]
 
 
+def shape_label(shape: str) -> str:
+    """`mixed: a + b` reads as `mixed (a + b)` after the `Shape:` prefix."""
+    return f"mixed ({shape[len('mixed: '):]})" if shape.startswith("mixed: ") else shape
+
+
 def render_markdown(delta: Delta, headline: str, sha: str | None) -> str:
     short = sha[:7] if sha else None
     plus = len(set(delta.head) - set(delta.base))
@@ -98,7 +103,7 @@ def render_markdown(delta: Delta, headline: str, sha: str | None) -> str:
         "> ✅ **Lean-aware diff** — post-build, computed from the Lean environment"
         + (f" (commit `{short}`)." if short else "."),
         "",
-        f"**Shape: {delta.shape()}.** {esc(headline, limit=600)}",
+        f"**Shape: {shape_label(delta.shape())}.** {esc(headline, limit=600)}",
         "",
         f"* **+{plus}** new declarations",
         f"* **−{minus}** removed declarations",
