@@ -44,8 +44,10 @@ dump_side () {  # side ref mods...
   ( cd "$WT" && lake env lean --run "$FP" --out "$OUT/$LABEL.$side.jsonl" --pp --exact "${mods[@]}" ) \
     >>"$LOG" 2>&1 || { echo "dump"; return 1; }
   if [ -n "${SEMHASH:-}" ]; then
-    "$SEMHASH" --dir "$WT" --out "$OUT/$LABEL.$side.sem.jsonl" --exact "${mods[@]}" >>"$LOG" 2>&1 \
-      || { echo "semhash"; return 1; }
+    # From inside the worktree: `semantic_hash` finds its sysroot by running `lean`, and
+    # outside a Lake project elan has no toolchain to resolve that to.
+    ( cd "$WT" && "$SEMHASH" --dir . --out "$OUT/$LABEL.$side.sem.jsonl" --exact "${mods[@]}" ) \
+      >>"$LOG" 2>&1 || { echo "semhash"; return 1; }
   fi
 }
 

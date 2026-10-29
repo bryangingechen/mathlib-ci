@@ -1,5 +1,5 @@
-base data/fixtures/44452.base.jsonl: 321 declarations
-head data/fixtures/44452.head.jsonl: 251 declarations
+base 44452.base.jsonl: 321 declarations
+head 44452.head.jsonl: 251 declarations
 SHAPE: deprecation removal
        70 declarations removed, all deprecated on 2026-03-25.
 

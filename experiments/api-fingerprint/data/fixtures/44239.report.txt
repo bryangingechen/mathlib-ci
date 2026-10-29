@@ -1,5 +1,5 @@
-base /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/f8666bed-51af-4d62-b5a9-f856dc446488/scratchpad/fx/44239.base.jsonl: 6 declarations
-head /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/f8666bed-51af-4d62-b5a9-f856dc446488/scratchpad/fx/44239.head.jsonl: 0 declarations
+base 44239.base.jsonl: 6 declarations
+head 44239.head.jsonl: 0 declarations
 SHAPE: deprecation removal
        5 declarations and 23 modules removed, all deprecated between 2026-03-01 and 2026-03-31.
 

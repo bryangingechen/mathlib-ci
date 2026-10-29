@@ -148,6 +148,29 @@ class TestRemovals:
         assert d.shape() == "no API change"
 
 
+class TestNameShuffle:
+    """#38489's pattern: `foo` becomes `foo_univ` and `foo'` takes over the name `foo`."""
+
+    BASE = [rec("foo", t=1, s="P univ"), rec("foo'", t=2, s="P S")]
+    HEAD = [rec("foo", t=2, s="P S"), rec("foo_univ", t=1, s="P univ")]
+
+    def test_the_changed_name_points_at_where_its_statement_went(self) -> None:
+        it = cmp(self.BASE, self.HEAD).items["statement"][0]
+        assert it.name == "foo" and "foo_univ" in it.warn
+
+    def test_the_removed_name_points_at_the_name_it_took_over(self) -> None:
+        it = cmp(self.BASE, self.HEAD).items["renamed"][0]
+        assert it.name == "foo'" and "onto foo" in it.warn
+
+    def test_the_new_name_is_not_also_an_addition(self) -> None:
+        assert not cmp(self.BASE, self.HEAD).items.get("added")
+
+    def test_an_ordinary_statement_change_is_not_flagged(self) -> None:
+        """Generalising a lemma in place changes its statement; nothing moved, so no flag."""
+        d = cmp([rec("foo", t=1, s="P a")], [rec("foo", t=2, s="P' a")])
+        assert d.items["statement"][0].warn == ""
+
+
 class TestOtherShapes:
     def test_no_change(self) -> None:
         assert cmp([rec("a")], [rec("a")]).shape() == "no API change"

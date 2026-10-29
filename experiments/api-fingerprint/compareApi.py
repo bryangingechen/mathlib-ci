@@ -251,6 +251,17 @@ def parse_date(s: str | None) -> datetime.date | None:
         return None
 
 
+def same_statement(b: dict, h: dict) -> bool:
+    """Does `h` state what `b` stated? By rename-invariant hash when both have one, else by
+    structural hash or pretty-printed type. Only used to pair declarations up, never to
+    excuse a change."""
+    if b["k"] != h["k"]:
+        return False
+    if sem_of(b, "st") is not None and sem_of(b, "st") == sem_of(h, "st"):
+        return True
+    return b["t"] == h["t"] or (b.get("s") is not None and b.get("s") == h.get("s"))
+
+
 def ancestor_in(name: str, names: set) -> str | None:
     """The nearest proper prefix of `name` that is in `names`: `Foo.mk` belongs to `Foo`."""
     p = name
@@ -371,10 +382,27 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         else:
             kept.append(n)
 
-    # An unpaired removal matching an unpaired addition is a rename. Match by rename-invariant
-    # hash when there is one, then by structural hash, then by pretty-printed statement.
     cands = sorted(a for a in added if a not in accounted and not head[a].get("rs"))
     unmatched = set(cands)
+
+    # A surviving name whose statement really changed (T4). If a new name now states what it
+    # used to, the old meaning moved away and callers of the old name silently get a different
+    # lemma -- the shape of a name shuffle such as `foo` → `foo_univ`, `foo'` → `foo`.
+    changed = {}
+    for n in sorted(bn & hn):
+        if n not in newly_deprecated:
+            tier, detail = statement_tier(base[n], head[n])
+            if tier == "T4":
+                changed[n] = detail
+    moved_to = {}
+    for n in changed:
+        a = next((a for a in sorted(unmatched) if same_statement(base[n], head[a])), None)
+        if a:
+            moved_to[n] = a
+            unmatched.discard(a)
+
+    # An unpaired removal matching an unpaired addition is a rename. Match by rename-invariant
+    # hash when there is one, then by structural hash, then by pretty-printed statement.
     for key in (lambda r: sem_of(r, "st"), lambda r: r["t"], lambda r: r.get("s")):
         by_key = defaultdict(list)
         for a in sorted(unmatched):
@@ -396,6 +424,18 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             else:
                 still.append(n)
         kept = still
+    # The other half of a shuffle: a removed name whose statement now lives under a name that
+    # survived but changed.
+    still = []
+    for n in kept:
+        c = next((c for c in changed if same_statement(base[n], head[c])), None)
+        if c:
+            delta.add("renamed", Item(n, f"→ {c} (an existing name, whose statement changed)",
+                                      refs=[c], warn=f"renamed onto {c}, which used to state "
+                                      "something else, with no deprecated alias left behind"))
+        else:
+            still.append(n)
+    kept = still
     for n in kept:
         it = Item(n, "", warn="removed without a deprecation")
         dep_partners = sorted(p for p in partners.get(n, ()) if head.get(p, {}).get("dep"))
@@ -435,6 +475,11 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             delta.add("noise-stmt", Item(n, detail, tier=tier))
         elif tier == "T3":
             delta.add("permuted", Item(n, detail, tier=tier))
+        elif tier == "T4" and n in moved_to:
+            a = moved_to[n]
+            delta.add("statement", Item(n, f"its old statement is now {a}", detail=detail,
+                                        tier=tier, refs=[a], warn=f"now states something else; "
+                                        f"its old statement moved to {a}"))
         elif tier == "T4":
             delta.add("statement", Item(n, "", detail=detail, tier=tier))
         if b["v"] != h["v"] and not (sem_of(b, "pi") and sem_of(b, "pi") == sem_of(h, "pi")):

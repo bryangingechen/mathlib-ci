@@ -1,0 +1,256 @@
+<title>Declarations Diff Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: a scan-first fixture table, then today's comment and the proposed one side by side
+   (stacked on phones). The two comment panes borrow GitHub's comment chrome so the
+   comparison reads the way it would on a PR; everything around them is quieter. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #1d2330;
+  --muted: #5d6677;
+  --line: #d8dde6;
+  --accent: #245d8f;
+  --accent-soft: #e5eef7;
+  --code-bg: #eef1f5;
+  --warn: #9a5b00;
+  --warn-bg: #fff4dc;
+  --warn-line: #e3b04b;
+  --ok: #1d6b3f;
+  --ok-bg: #e3f3e9;
+  --diff-add: #1a7f37;
+  --diff-del: #c0362c;
+  --font-ui: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-gh: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #181d26; --fg: #e3e7ee; --muted: #9aa3b2; --line: #2c3442;
+    --accent: #7fb3e3; --accent-soft: #1d2a3a; --code-bg: #232a36;
+    --warn: #f0b85a; --warn-bg: #2d2412; --warn-line: #8a6420;
+    --ok: #74c99a; --ok-bg: #15281e; --diff-add: #5cc77a; --diff-del: #f2766c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #181d26; --fg: #e3e7ee; --muted: #9aa3b2; --line: #2c3442;
+  --accent: #7fb3e3; --accent-soft: #1d2a3a; --code-bg: #232a36;
+  --warn: #f0b85a; --warn-bg: #2d2412; --warn-line: #8a6420;
+  --ok: #74c99a; --ok-bg: #15281e; --diff-add: #5cc77a; --diff-del: #f2766c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.page { max-width: 1240px; margin: 0 auto; display: grid; gap: 28px; }
+header { display: grid; gap: 10px; max-width: 72ch; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); }
+header p strong { color: var(--fg); font-weight: 500; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code, .mono { font-family: var(--font-mono); font-size: .9em; }
+
+/* fixture table */
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table.fixtures { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.fixtures th { text-align: left; font: 500 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.fixtures td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.fixtures tr:last-child td { border-bottom: 0; }
+.fixtures tbody tr { cursor: pointer; }
+.fixtures tbody tr:hover td { background: var(--accent-soft); }
+.fixtures tbody tr[aria-selected="true"] td { background: var(--accent-soft); }
+.fixtures tbody tr[aria-selected="true"] td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.fixtures .pr { font-family: var(--font-mono); white-space: nowrap; color: var(--accent); }
+.fixtures .t { min-width: 16rem; }
+.fixtures .n { text-align: right; white-space: nowrap; }
+.pill { display: inline-block; font: 500 12px/1.4 var(--font-mono); padding: 2px 8px; border-radius: 999px;
+  background: var(--code-bg); color: var(--fg); white-space: nowrap; }
+.pill.mixed { background: transparent; border: 1px solid var(--line); }
+.att { font: 500 13px/1 var(--font-mono); }
+.att.has { color: var(--warn); }
+.att.none { color: var(--ok); }
+
+/* comparison */
+.compare-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
+.compare-head h2 { margin: 0; font-size: 20px; font-weight: 600; text-wrap: balance; }
+.compare-head .meta { color: var(--muted); font-size: 13px; }
+.panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } }
+.pane { display: grid; gap: 8px; min-width: 0; }
+.pane-label { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pane-label b { color: var(--fg); font-weight: 500; }
+
+/* a GitHub comment, approximately */
+.comment { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.comment-top { padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted);
+  font-family: var(--font-gh); background: var(--bg); border-radius: 6px 6px 0 0; }
+.comment-top b { color: var(--fg); font-weight: 600; }
+.md { padding: 14px 16px; font: 14px/1.5 var(--font-gh); overflow-wrap: anywhere; min-width: 0; }
+.md > :first-child { margin-top: 0; }
+.md > :last-child { margin-bottom: 0; }
+.md h4 { font-size: 15px; margin: 0 0 10px; }
+.md p, .md ul, .md blockquote, .md pre, .md details { margin: 0 0 12px; }
+.md ul { padding-left: 1.6em; }
+.md li + li { margin-top: 2px; }
+.md code { background: var(--code-bg); padding: .15em .35em; border-radius: 4px; font-size: 85%; }
+.md pre { background: var(--code-bg); padding: 10px 12px; border-radius: 6px; overflow-x: auto; font-size: 12.5px; line-height: 1.45; }
+.md pre code { background: none; padding: 0; font-size: inherit; white-space: pre; }
+.md blockquote { border-left: 3px solid var(--line); padding: 0 12px; color: var(--muted); }
+.md blockquote.alert { border-left-color: var(--warn-line); background: var(--warn-bg); color: var(--fg);
+  padding: 10px 14px; border-radius: 0 6px 6px 0; }
+.md blockquote.alert .alert-title { font-weight: 600; color: var(--warn); margin-bottom: 4px; }
+.md blockquote.alert p { margin: 0 0 6px; }
+.md blockquote.alert ul { margin: 0; }
+.md details { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+.md details > summary { cursor: pointer; font-weight: 500; }
+.md details > summary h4 { display: inline; }
+.md details[open] > summary { margin-bottom: 8px; }
+.md .diff-add { color: var(--diff-add); }
+.md .diff-del { color: var(--diff-del); }
+.md hr { border: 0; border-top: 1px solid var(--line); }
+
+footer { color: var(--muted); font-size: 13px; max-width: 80ch; display: grid; gap: 8px; }
+footer p { margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .fixtures tbody tr td { transition: background-color .12s; } }
+</style>
+
+<div class="page">
+  <header>
+    <div class="eyebrow">mathlib-ci prototype · API delta</div>
+    <h1>The declarations diff, with every change explained</h1>
+    <p>Each row below is a merged mathlib PR. On the left is the <strong>Declarations diff (Lean)</strong>
+      section that the PR-summary comment shows today: names added and removed. On the right is the same
+      section rebuilt from an API fingerprint of both sides. It names the PR's shape, flags changes that need
+      a reviewer, and explains every line.</p>
+  </header>
+
+  <section aria-labelledby="fixtures-h">
+    <h2 id="fixtures-h" class="eyebrow" style="margin:0 0 10px">Recorded PRs</h2>
+    <div class="table-wrap">
+      <table class="fixtures">
+        <thead><tr><th>PR</th><th>Title</th><th>Shape</th><th class="n">Attention</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="compare" aria-live="polite">
+    <div class="compare-head">
+      <h2 id="cmp-title"></h2>
+      <span class="meta" id="cmp-meta"></span>
+    </div>
+    <div class="panes">
+      <div class="pane">
+        <div class="pane-label">Today</div>
+        <div class="comment">
+          <div class="comment-top"><b>github-actions</b> bot commented · PR summary</div>
+          <div class="md" id="today"></div>
+        </div>
+      </div>
+      <div class="pane">
+        <div class="pane-label"><b>Proposed</b></div>
+        <div class="comment">
+          <div class="comment-top"><b>github-actions</b> bot commented · PR summary</div>
+          <div class="md" id="proposed"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>How these were made: each PR's merge base and merged commit were built from the mathlib cache, and
+      every module the PR touches was fingerprinted on both sides with <code>apiFingerprint.lean</code>,
+      plus rename-invariant hashes from <code>semantic_hash</code> where noted. The left pane is the output
+      of <code>declsDiff.py</code>, the script CI runs today, given the same two sets of names. The right pane
+      is <code>renderDelta.py</code>. Theorem proofs are not compared.</p>
+    <p>This is a prototype in <code>mathlib-ci</code> under <code>experiments/api-fingerprint/</code>, on the
+      <code>prototype/api-fingerprint</code> branch. Its README has the full list of checks and their limits.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+const FIXTURES = /*FIXTURES*/[];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function renderMarkdown(el, md) {
+  if (window.marked && typeof window.marked.parse === "function") {
+    el.innerHTML = window.marked.parse(md, { gfm: true });
+  } else {
+    el.innerHTML = "<pre><code>" + esc(md) + "</code></pre>";
+  }
+  // GitHub's `> [!WARNING]` alert syntax, which marked leaves as a plain blockquote.
+  el.querySelectorAll("blockquote").forEach((bq) => {
+    const p = bq.querySelector("p");
+    if (p && p.textContent.trim().startsWith("[!WARNING]")) {
+      bq.classList.add("alert");
+      p.innerHTML = p.innerHTML.replace("[!WARNING]", "").replace(/^\s*(<br>)?\s*/, "");
+      const t = document.createElement("div");
+      t.className = "alert-title";
+      t.textContent = "Warning";
+      bq.prepend(t);
+    }
+  });
+  // Colour ```diff blocks line by line, as GitHub does.
+  el.querySelectorAll("pre code").forEach((code) => {
+    if (!/language-diff/.test(code.className)) return;
+    code.innerHTML = code.textContent.split("\n").map((ln) => {
+      const cls = ln.startsWith("+") ? "diff-add" : ln.startsWith("-") ? "diff-del" : "";
+      return cls ? `<span class="${cls}">${esc(ln)}</span>` : esc(ln);
+    }).join("\n");
+  });
+}
+
+function select(pr, push) {
+  const f = FIXTURES.find((x) => x.pr === pr) || FIXTURES[0];
+  if (!f) return;
+  document.querySelectorAll("#rows tr").forEach((tr) => tr.setAttribute("aria-selected", tr.dataset.pr === f.pr));
+  $("cmp-title").innerHTML = `<a href="${esc(f.url)}" target="_blank" rel="noopener">#${esc(f.pr)}</a> ${esc(f.title)}`;
+  $("cmp-meta").textContent = `merged ${f.date} · ${f.toolchain} · ${f.sha.slice(0, 10)}`;
+  renderMarkdown($("today"), f.today);
+  renderMarkdown($("proposed"), f.proposed);
+  if (push && location.hash !== "#pr-" + f.pr) history.replaceState(null, "", "#pr-" + f.pr);
+}
+
+function build() {
+  const tbody = $("rows");
+  tbody.innerHTML = FIXTURES.map((f) => {
+    const mixed = f.shape.startsWith("mixed") ? " mixed" : "";
+    const att = f.attention
+      ? `<span class="att has">${f.attention} flagged</span>`
+      : `<span class="att none">none</span>`;
+    return `<tr tabindex="0" data-pr="${esc(f.pr)}">
+      <td class="pr">#${esc(f.pr)}</td>
+      <td class="t">${esc(f.title)}</td>
+      <td><span class="pill${mixed}">${esc(f.shape)}</span></td>
+      <td class="n">${att}</td></tr>`;
+  }).join("");
+  tbody.addEventListener("click", (e) => {
+    const tr = e.target.closest("tr");
+    if (tr) select(tr.dataset.pr, true);
+  });
+  tbody.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr")) {
+      e.preventDefault();
+      select(e.target.dataset.pr, true);
+    }
+  });
+  const fromHash = () => select((location.hash.match(/^#pr-(\d+)$/) || [])[1], false);
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+}
+build();
+</script>
