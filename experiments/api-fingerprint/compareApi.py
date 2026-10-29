@@ -185,6 +185,7 @@ CLASSES = {
     "mod-doc":         ("module docstrings changed", "docstring changes"),
     "visibility":      ("`protected` changed", "visibility changes"),
     "dedup":           ("hand-written -> attribute-generated", "de-duplication"),
+    "proof":           ("proofs changed (statement unchanged)", "proof changes"),
     "inst-renamed":    ("auto-named instances renamed", None),
     "noise-stmt":      ("statements differing only in instance paths (T2)", None),
     "aux":             ("auxiliary declarations realised on demand", None),
@@ -203,6 +204,7 @@ COMPONENTS = {
     "docstring changes": "docstring-changes",
     "visibility changes": "visibility-changes",
     "de-duplication": "de-duplication",
+    "proof changes": "proof-changes",
 }
 
 
@@ -213,6 +215,7 @@ class Delta:
     items: dict = field(default_factory=lambda: defaultdict(list))
     tiers: dict = field(default_factory=lambda: defaultdict(list))
     folded: dict = field(default_factory=dict)  # parent name -> names folded under it
+    proofs_compared: bool = False  # both sides carry `semhash`'s proof-relevant hashes
 
     def add(self, cls: str, item: Item) -> None:
         self.items[cls].append(item)
@@ -308,6 +311,8 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             date: datetime.date | None = None, cutoff: datetime.date | None = None) -> Delta:
     delta = Delta(base, head)
     bn, hn = set(base), set(head)
+    delta.proofs_compared = bool(base or head) and all(
+        sem_of(r, "h") is not None for r in [*base.values(), *head.values()])
     removed, added = bn - hn, hn - bn
     partners = translation_partners(base)
 
@@ -452,6 +457,18 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         if p:
             delta.folded.setdefault(p, []).append(a)
             continue
+        if r.get("dep"):
+            # Arrives already deprecated: typically restoring a name an earlier PR removed
+            # without an alias (#45070 restoring #38489's `ENNReal.tsum_biUnion'`).
+            d = r["dep"]
+            target = (r.get("al") or {}).get("of") or d.get("to")
+            it = Item(a, f"new deprecated alias → {target}" if target else "new, already deprecated",
+                      since=d.get("since") or "", refs=[target] if target else [])
+            if target and target not in hn:
+                it.note += " (target not in the dumped modules)"
+            check_since(d, date, it)
+            delta.add("deprecated", it)
+            continue
         gen = r.get("x") and r.get("g")
         delta.add("added", Item(a, f"generated from {r['x']}" if gen else "",
                                 refs=[r["x"]] if gen else []))
@@ -484,6 +501,11 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             delta.add("statement", Item(n, "", detail=detail, tier=tier))
         if b["v"] != h["v"] and not (sem_of(b, "pi") and sem_of(b, "pi") == sem_of(h, "pi")):
             delta.add("value", Item(n))
+        # Only `semhash` sees proofs. A theorem whose proof-relevant hash moved while its
+        # statement held is the whole content of a golf PR.
+        if (b["k"] == "thm" and tier in ("T1", "T1s") and sem_of(b, "h") is not None
+                and sem_of(h, "h") is not None and sem_of(b, "h") != sem_of(h, "h")):
+            delta.add("proof", Item(n))
         if b["a"] != h["a"]:
             plus = sorted(set(h["a"]) - set(b["a"]))
             minus = sorted(set(b["a"]) - set(h["a"]))
@@ -541,8 +563,15 @@ def headline(delta: Delta) -> str:
     """One sentence describing the shape, for the top of the comment."""
     shape = delta.shape()
     if shape == "no API change":
+        if delta.proofs_compared:
+            return ("No declaration, statement, attribute or docstring changed, and no proof "
+                    "term either.")
         return ("No declaration, statement, attribute or docstring changed "
                 "(theorem proofs are not compared).")
+    if shape == "proof changes":
+        n = delta.count("proof")
+        return (f"Only proofs changed: {n} theorem{'s' * (n != 1)}, with no statement, "
+                "attribute or docstring changing.")
     if shape == "deprecation removal":
         n, m = delta.count("dep-removed"), delta.count("mod-dep-removed")
         what = f"{n} declaration{'s' * (n != 1)}" if n else ""
@@ -553,8 +582,8 @@ def headline(delta: Delta) -> str:
     if shape == "deprecations":
         its = delta.items["deprecated"]
         new = sum("(new name)" in it.note for it in its)
-        old = sum("(existing name)" in it.note for it in its)
-        bare = len(its) - new - old
+        bare = sum(not it.refs for it in its)
+        old = len(its) - new - bare
         parts = [f"{k} renamed" for k in [new] if k] + [f"{k} in favour of existing names"
                                                          for k in [old] if k]
         parts += [f"{k} without a replacement" for k in [bare] if k]

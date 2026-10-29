@@ -110,6 +110,13 @@ class TestDeprecations:
         it = cmp([rec("old")], [rec("old", dep=dep(None))]).items["deprecated"][0]
         assert "no `since`" in it.warn
 
+    def test_restoring_a_removed_name_as_an_alias(self) -> None:
+        """#45070: the name is new at this merge base, and arrives already deprecated."""
+        head = [rec("foo"), rec("foo'", dep=dep(to="foo"), al={"k": "plain", "of": "foo"})]
+        d = cmp([rec("foo")], head)
+        assert d.shape() == "deprecations"
+        assert "new deprecated alias" in d.items["deprecated"][0].note
+
     def test_translations_of_the_new_name_come_with_it(self) -> None:
         """`@[to_additive]` on the new name generates its additive partner too."""
         base = [rec("mul_old")]
@@ -217,6 +224,24 @@ class TestRenameInvariance:
         b = rec("old", t=1, s="P foo", sem={"st": 9})
         h = rec("new", t=2, s="P bar", sem={"st": 9})
         assert names(cmp([b], [h]), "renamed") == ["old"]
+
+
+class TestProofs:
+    def test_a_golf_is_a_proof_change(self) -> None:
+        b = rec("a", sem={"st": 1, "pi": 1, "h": 10})
+        h = rec("a", sem={"st": 1, "pi": 1, "h": 11})
+        d = cmp([b], [h])
+        assert d.shape() == "proof changes"
+        assert names(d, "proof") == ["a"]
+
+    def test_unchanged_proofs_strengthen_the_no_change_headline(self) -> None:
+        from compareApi import headline
+        r = rec("a", sem={"st": 1, "pi": 1, "h": 10})
+        assert "no proof term either" in headline(cmp([r], [dict(r)]))
+
+    def test_without_semhash_proofs_are_not_claimed(self) -> None:
+        from compareApi import headline
+        assert "proofs are not compared" in headline(cmp([rec("a")], [rec("a")]))
 
 
 class TestNormalise:

@@ -447,6 +447,36 @@ side only, making it look deleted.
 |---|---|---|---|---|---|
 | #44452 | delete old deprecations in `GroupTheory/Nilpotent` | v4.35.0-rc3 | deprecation removal | 0 | 70 removed, all `since` 2026-03-25 |
 | #44239 | "delete deprecated modules to March 2026" | v4.35.0-rc3 | deprecation removal | 0 | 23 modules and the 5 declarations in them, all deprecated 2026-03-01 … 03-31: the title's claim, checked |
+| #38489 | "Generalize ENNReal lemmas" | v4.36.0-rc1 | mixed | 2 | **a real miss, caught**: see below |
+| #45070 | "add missing deprecation alias" (the fix for #38489) | v4.36.0-rc1 | deprecations | 0 | restores `ENNReal.tsum_biUnion'` as a deprecated alias |
+
+### A real miss: #38489 and its follow-up #45070
+
+#38489 generalised some `ENNReal` lemmas and, along the way, shuffled two names: the old
+`ENNReal.tsum_biUnion` (a union over `Set.univ`) became `ENNReal.tsum_iUnion`, and the old
+`ENNReal.tsum_biUnion'` (a union over a set `S`) took over the name `ENNReal.tsum_biUnion`.
+No deprecated alias was left for `tsum_biUnion'`. It merged, and #45070 added the alias a
+few days later, saying "The rename in #38489 omitted this alias."
+
+Today's declarations diff for #38489 shows `-ENNReal.tsum_biUnion'` among 47 `+` lines, and
+nothing at all about `ENNReal.tsum_biUnion`, whose name survived. The classified delta puts
+two items in the warning box:
+
+* `ENNReal.tsum_biUnion'`: renamed onto `ENNReal.tsum_biUnion`, which used to state something
+  else, with no deprecated alias left behind;
+* `ENNReal.tsum_biUnion`: now states something else; its old statement moved to
+  `ENNReal.tsum_iUnion` (with the statement diff).
+
+It also notes that the PR's two other deprecations are dated 163 days before the merge. The
+pairing comes from `same_statement`: a removed name is matched against the *head* statement
+of names that survived but changed (T4), and a changed name's *base* statement against the
+new names. For #45070, a name that is new at the merge base but arrives already deprecated
+is classed as a deprecation, not an addition, so the fix reads as `deprecations`.
+
+**`semhash` cost**: on this 10-core laptop it hashes the whole import cone of a fixture's
+modules (205k–330k constants) in 4.5–7.5 s, after a 2–5 s import. The full `Mathlib`
+environment (~750k constants) should therefore take well under half a minute, small next
+to the fingerprint walk's ~6.5 min.
 
 ## Next steps, roughly in order
 
