@@ -27,29 +27,33 @@ mods_for () {  # status letters to keep -> module names
   awk -v keep="$1" 'index(keep, $1) { f = $2; sub(/\.lean$/, "", f); gsub("/", ".", f); print f }' \
     <<<"$changed"
 }
+base_mods=(); head_mods=()
 read -ra base_mods <<<"$(mods_for MD | tr '\n' ' ')"
 read -ra head_mods <<<"$(mods_for MA | tr '\n' ' ')"
 
 dump_side () {  # side ref mods...
   local side=$1 ref=$2; shift 2
-  local mods=("$@") files=()
+  local mods=() files=()
+  [ $# -gt 0 ] && mods=("$@")
   [ ${#mods[@]} -eq 0 ] && { : >"$OUT/$LABEL.$side.jsonl"; return 0; }
   for m in "${mods[@]}"; do files+=("${m//.//}.lean"); done
   echo "== $side at $ref: ${#mods[@]} modules" >>"$LOG"
   git -C "$WT" checkout --detach -q "$ref" 2>>"$LOG" || { echo "checkout"; return 1; }
   ( cd "$WT" && lake exe cache get "${files[@]}" ) >>"$LOG" 2>&1
   ( cd "$WT" && lake build "${mods[@]}" ) >>"$LOG" 2>&1 || { echo "build"; return 1; }
-  ( cd "$WT" && lake env lean --run "$FP" --out "$OUT/$LABEL.$side.jsonl" --pp "${mods[@]}" ) \
+  ( cd "$WT" && lake env lean --run "$FP" --out "$OUT/$LABEL.$side.jsonl" --pp --exact "${mods[@]}" ) \
     >>"$LOG" 2>&1 || { echo "dump"; return 1; }
   if [ -n "${SEMHASH:-}" ]; then
-    "$SEMHASH" --dir "$WT" --out "$OUT/$LABEL.$side.sem.jsonl" "${mods[@]}" >>"$LOG" 2>&1 \
+    "$SEMHASH" --dir "$WT" --out "$OUT/$LABEL.$side.sem.jsonl" --exact "${mods[@]}" >>"$LOG" 2>&1 \
       || { echo "semhash"; return 1; }
   fi
 }
 
 t0=$(date +%s)
-if ! err=$(dump_side base "$SHA^" "${base_mods[@]}") || \
-   ! err=$(dump_side head "$SHA" "${head_mods[@]}"); then
+# `${a[@]+"${a[@]}"}`: bash 3.2 (macOS) calls an empty array unbound under `set -u`, and a
+# PR that only deletes files has no head-side modules at all.
+if ! err=$(dump_side base "$SHA^" ${base_mods[@]+"${base_mods[@]}"}) || \
+   ! err=$(dump_side head "$SHA" ${head_mods[@]+"${head_mods[@]}"}); then
   printf '%s\tERR\t%s failed (see %s)\n' "$LABEL" "$err" "$LOG"
   exit 1
 fi

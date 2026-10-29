@@ -26,3 +26,13 @@ def test_44452_deletes_only_old_deprecations() -> None:
     assert d.count("dep-removed") == 70
     assert {it.since for it in d.items["dep-removed"]} == {"2026-03-25"}
     assert not d.warnings()
+
+
+def test_44239_deletes_only_modules_deprecated_by_march() -> None:
+    """`chore: delete deprecated modules to March 2026` — the title's claim, checked."""
+    d = delta("44239")
+    assert d.shape() == "deprecation removal"
+    assert d.count("mod-dep-removed") == 23
+    dates = sorted(it.since for it in d.items["mod-dep-removed"] + d.items["dep-removed"])
+    assert ("2026-03-01", "2026-03-31") == (dates[0], dates[-1])
+    assert not d.warnings()

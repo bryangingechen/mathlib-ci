@@ -1,0 +1,168 @@
+{
+ "sha": "0989870e42ab2f567169a2f3742b1385cf016328",
+ "shape": "deprecation removal",
+ "shape_key": "deprecation-removal",
+ "headline": "5 declarations and 23 modules removed, all deprecated between 2026-03-01 and 2026-03-31.",
+ "declarations": {
+  "base": 6,
+  "head": 0
+ },
+ "classes": {
+  "dep-removed": [
+   {
+    "name": "Array.cyclicPermute!",
+    "note": "deprecated 2026-03-05",
+    "since": "2026-03-05",
+    "folded": [
+     "Array.cyclicPermute!.cyclicPermuteAux"
+    ]
+   },
+   {
+    "name": "Array.permute!",
+    "note": "deprecated 2026-03-05",
+    "since": "2026-03-05"
+   },
+   {
+    "name": "Valuation.FiniteField.algebraMap_eq_one",
+    "note": "deprecated 2026-03-31 → FiniteField.valuation_algebraMap_eq_one",
+    "since": "2026-03-31",
+    "refs": [
+     "FiniteField.valuation_algebraMap_eq_one"
+    ]
+   },
+   {
+    "name": "Valuation.FiniteField.algebraMap_le_one",
+    "note": "deprecated 2026-03-31 → FiniteField.valuation_algebraMap_le_one",
+    "since": "2026-03-31",
+    "refs": [
+     "FiniteField.valuation_algebraMap_le_one"
+    ]
+   },
+   {
+    "name": "Valuation.FiniteField.instIsTrivialOn",
+    "note": "deprecated 2026-03-31 → FiniteField.instIsTrivialOn",
+    "since": "2026-03-31",
+    "refs": [
+     "FiniteField.instIsTrivialOn"
+    ]
+   }
+  ],
+  "mod-dep-removed": [
+   {
+    "name": "Mathlib.Algebra.TrivSqZeroExt",
+    "note": "deprecated 2026-03-04",
+    "since": "2026-03-04"
+   },
+   {
+    "name": "Mathlib.Analysis.NormedSpace.FunctionSeries",
+    "note": "deprecated 2026-03-23",
+    "since": "2026-03-23"
+   },
+   {
+    "name": "Mathlib.Analysis.NormedSpace.OperatorNorm.Completeness",
+    "note": "deprecated 2026-03-23",
+    "since": "2026-03-23"
+   },
+   {
+    "name": "Mathlib.Analysis.NormedSpace.OperatorNorm.NNNorm",
+    "note": "deprecated 2026-03-23",
+    "since": "2026-03-23"
+   },
+   {
+    "name": "Mathlib.Analysis.NormedSpace.OperatorNorm.Prod",
+    "note": "deprecated 2026-03-23",
+    "since": "2026-03-23"
+   },
+   {
+    "name": "Mathlib.Analysis.NormedSpace.RCLike",
+    "note": "deprecated 2026-03-23",
+    "since": "2026-03-23"
+   },
+   {
+    "name": "Mathlib.Analysis.NormedSpace.Real",
+    "note": "deprecated 2026-03-23",
+    "since": "2026-03-23"
+   },
+   {
+    "name": "Mathlib.CategoryTheory.Topos.Classifier",
+    "note": "deprecated 2026-03-03",
+    "since": "2026-03-03"
+   },
+   {
+    "name": "Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting",
+    "note": "deprecated 2026-03-19",
+    "since": "2026-03-19"
+   },
+   {
+    "name": "Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkDecomp",
+    "note": "deprecated 2026-03-19",
+    "since": "2026-03-19"
+   },
+   {
+    "name": "Mathlib.Data.Array.Defs",
+    "note": "deprecated 2026-03-05",
+    "since": "2026-03-05"
+   },
+   {
+    "name": "Mathlib.Data.Real.CompleteField",
+    "note": "deprecated 2026-03-05",
+    "since": "2026-03-05"
+   },
+   {
+    "name": "Mathlib.LinearAlgebra.Transvection",
+    "note": "deprecated 2026-03-27",
+    "since": "2026-03-27"
+   },
+   {
+    "name": "Mathlib.MeasureTheory.Measure.CharacteristicFunction",
+    "note": "deprecated 2026-03-03",
+    "since": "2026-03-03"
+   },
+   {
+    "name": "Mathlib.NumberTheory.ModularForms.Delta",
+    "note": "deprecated 2026-03-23",
+    "since": "2026-03-23"
+   },
+   {
+    "name": "Mathlib.NumberTheory.NumberField.FinitePlaces",
+    "note": "deprecated 2026-03-09",
+    "since": "2026-03-09"
+   },
+   {
+    "name": "Mathlib.NumberTheory.NumberField.InfinitePlace.Completion",
+    "note": "deprecated 2026-03-09",
+    "since": "2026-03-09"
+   },
+   {
+    "name": "Mathlib.Order.Synonym",
+    "note": "deprecated 2026-03-12",
+    "since": "2026-03-12"
+   },
+   {
+    "name": "Mathlib.Probability.Independence.Process.HasIndepIncrements",
+    "note": "deprecated 2026-03-30",
+    "since": "2026-03-30"
+   },
+   {
+    "name": "Mathlib.RingTheory.Adjoin.Polynomial",
+    "note": "deprecated 2026-03-01",
+    "since": "2026-03-01"
+   },
+   {
+    "name": "Mathlib.RingTheory.Radical",
+    "note": "deprecated 2026-03-04",
+    "since": "2026-03-04"
+   },
+   {
+    "name": "Mathlib.RingTheory.Valuation.FiniteField",
+    "note": "deprecated 2026-03-31",
+    "since": "2026-03-31"
+   },
+   {
+    "name": "Mathlib.Topology.Algebra.ProperAction.ProperlyDiscontinuous",
+    "note": "deprecated 2026-03-21",
+    "since": "2026-03-21"
+   }
+  ]
+ }
+}

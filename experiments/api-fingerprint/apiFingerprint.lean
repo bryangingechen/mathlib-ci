@@ -243,12 +243,19 @@ def sourceModule? (env : Environment) (n : Name) : Option Name := do
   let idx ← env.getModuleIdxFor? n
   env.allImportedModuleNames[idx.toNat]?
 
-def inAnyRoot (env : Environment) (roots : Array Name) (n : Name) : Bool :=
+/-- Is module `m` selected? A root selects the modules under it, or with `exact` only
+itself: a per-PR run that names the touched modules must not also pick up the modules a
+deprecated stub imports, which are typically its replacement's submodules. -/
+def underRoots (roots : Array Name) (exact : Bool) (m : Name) : Bool :=
+  roots.isEmpty || roots.any fun r => if exact then r == m else r.isPrefixOf m
+
+def inAnyRoot (env : Environment) (roots : Array Name) (exact : Bool) (n : Name) : Bool :=
   match sourceModule? env n with
   | none => roots.isEmpty
-  | some m => roots.isEmpty || roots.any (·.isPrefixOf m)
+  | some m => underRoots roots exact m
 
-def collect (roots : Array Name) (withPP : Bool) : MetaM (Array (Name × Fingerprint)) := do
+def collect (roots : Array Name) (exact withPP : Bool) :
+    MetaM (Array (Name × Fingerprint)) := do
   let env ← getEnv
   let back := translationSources env
   -- Hoisted: both are O(library), and reading them per declaration is quadratic.
@@ -260,7 +267,7 @@ def collect (roots : Array Name) (withPP : Bool) : MetaM (Array (Name × Fingerp
   let mut seen := 0
   let mut out : Array (Name × Fingerprint) := #[]
   for (n, ci) in env.constants.toList do
-    unless isReasonable n ci && inAnyRoot env roots n do continue
+    unless isReasonable n ci && inAnyRoot env roots exact n do continue
     let lp := ci.levelParams
     let ppType ← if withPP then (some ∘ toString) <$> ppExpr ci.type else pure none
     out := out.push (n, {
@@ -306,6 +313,7 @@ structure DumpConfig where
   out       : System.FilePath := "api.jsonl"
   attrsOut  : Option System.FilePath := none
   withPP    : Bool := false
+  exact     : Bool := false
   roots     : Array Name := #[]
 
 def helpText : String :=
@@ -318,6 +326,7 @@ Options:
   -o, --out FILE        fingerprint output (default: api.jsonl)
       --attrs-out FILE  write registered attributes that are NOT checked, one per line
       --pp              also record the pretty-printed type of every declaration
+      --exact           select only the ROOT modules themselves, not modules under them
   -h, --help            show this message
 
 Each ROOT is a module name (e.g. Mathlib.Order.Bounds.Basic, or Mathlib). It is imported,
@@ -328,6 +337,7 @@ partial def parseArgs : List String → DumpConfig → IO DumpConfig
   | [], cfg => pure cfg
   | "-h" :: _, _ | "--help" :: _, _ => do IO.println helpText; IO.Process.exit 0
   | "--pp" :: r, cfg => parseArgs r { cfg with withPP := true }
+  | "--exact" :: r, cfg => parseArgs r { cfg with exact := true }
   | "-o" :: f :: r, cfg | "--out" :: f :: r, cfg => parseArgs r { cfg with out := f }
   | "--attrs-out" :: f :: r, cfg => parseArgs r { cfg with attrsOut := some f }
   | a :: r, cfg =>
@@ -345,10 +355,10 @@ unsafe def run (cfg : DumpConfig) : IO Unit := do
   -- `loadExts := true`, and no `freeRegions`.
   let env ← importModules (cfg.roots.map ({ module := · })) {} (trustLevel := 1024)
     (loadExts := true)
-  let (rows, _) ← ((collect cfg.roots cfg.withPP).run' {} {}).toIO
+  let (rows, _) ← ((collect cfg.roots cfg.exact cfg.withPP).run' {} {}).toIO
     { fileName := "<apiFingerprint>", fileMap := default } { env }
   let mods := env.allImportedModuleNames.filterMap fun m =>
-    if cfg.roots.any (·.isPrefixOf m) then (env.getModuleIdx? m).map (·, m) else none
+    if underRoots cfg.roots cfg.exact m then (env.getModuleIdx? m).map (·, m) else none
   IO.FS.withFile cfg.out .write fun h => do
     rows.forM fun (n, f) => h.putStrLn (render n f)
     mods.forM fun (i, m) => h.putStrLn (moduleJson env i m).compress

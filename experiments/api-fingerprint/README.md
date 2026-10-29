@@ -36,7 +36,8 @@ reasons (see Findings). With a tier ladder, both pass.
 | `apiFingerprint.lean` | the dumper. Emits one JSON line per declaration: kind, normalised type hash, value hash, docstring hash, curated attribute set, `protected`, translation provenance, generated-flag, module, deprecation entry, alias target, reserved-name flag, and optionally the pretty-printed type; then one line per module (`deprecated_module` status, module-doc hash). |
 | `compareApi.py` | the comparator. Puts every difference between two dumps into a change class, names the PR's shape, flags changes that need a reviewer, and prints a report. Statement differences go through the tier ladder T1–T4. Still prints the original de-duplication verdict, and by default still exits non-zero unless the delta is a pure de-duplication (`--expect` changes that). |
 | `renderDelta.py` | renders the classified delta as the Markdown body of the PR-summary comment's `#### Declarations diff (Lean)` section. |
-| `runPR.sh` | one merged commit end to end: works out the touched modules on each side, `cache get`, build, dump both sides, compare, render. |
+| `runPR.sh` | one merged commit end to end: works out the touched modules on each side, `cache get`, build, dump both sides, compare, render. With `SEMHASH=…/semhash` it also writes the rename-invariant hashes and compares with them. |
+| `semhash/` | a small Lake package around [`semantic_hash`](https://github.com/mathlib-initiative/semantic_hash) (pinned by commit): per declaration, a rename-invariant statement hash and the proof-irrelevant and proof-relevant semantic hashes. `semhash/build.sh TOOLCHAIN DEST` builds one copy per Lean toolchain. |
 | `probeExtensions.lean` | reproduces the two implementation gotchas below (`loadExts`, declaration ranges). Run it first if anything looks empty. |
 | `importProbe.lean` | times `loadExts := false` against `true` on a whole environment — the one cost the fingerprint dump adds to the existing CI step. |
 | `sweep.sh` | runs a list of commits end to end through one worktree: checkout, `cache get`, build, dump both sides, compare. One TSV row per commit. |
@@ -414,6 +415,17 @@ the deprecation shapes could be served by the cheap `dumpReasonableDecls` pass e
 with these fields plus a type hash, without the 3x cost of the full fingerprint. Not yet
 measured.
 
+**Rename-invariant hashes** (`semhash/`). The fingerprint's own hash names every constant a
+statement mentions, so renaming a definition changes the hash of every statement that
+mentions it, and each would show up as a statement change. `semhash` resolves references by
+content instead, via `semantic_hash`'s `hashExpr` over its proof-irrelevant map, keeping
+binder explicitness significant (`{a}` → `(a)` breaks callers) and binder names not (as the
+fingerprint does). `compareApi.py --sem` uses it in two places: a new tier **T1s** ("same
+statement up to renamed dependencies") ahead of the pretty-print screen, and as the first
+key when matching removals to additions as renames. It must be built with the toolchain of
+the checkout it reads; `semantic_hash` pins v4.32.0, but its source compiled unchanged on
+v4.35.0-rc3 and v4.36.0-rc1.
+
 **Rendering.** `renderDelta.py` keeps the current section's stamp and `+N` / `−M` counts,
 then adds the shape line, a GitHub `[!WARNING]` box for the changes that need attention, and
 one collapsible list per class. Every string that came from Lean source goes through an
@@ -426,11 +438,15 @@ messages and fences sized to their content.
 for names, statements and deprecations in those modules, which is all these shapes need.
 What it can miss: attributes added to an untouched module's declaration from a touched
 module (`attribute [simp] foo`), and instance-path changes in untouched downstream modules.
-CI would dump everything.
+CI would dump everything. It passes `--exact` so that a root selects only that module: a
+deprecated stub such as `Mathlib.Algebra.TrivSqZeroExt` imports its replacement
+`…TrivSqZeroExt.Basic`, which the default prefix matching would also select on the base
+side only, making it look deleted.
 
 | PR | what it is | toolchain | shape | attention | notes |
 |---|---|---|---|---|---|
 | #44452 | delete old deprecations in `GroupTheory/Nilpotent` | v4.35.0-rc3 | deprecation removal | 0 | 70 removed, all `since` 2026-03-25 |
+| #44239 | "delete deprecated modules to March 2026" | v4.35.0-rc3 | deprecation removal | 0 | 23 modules and the 5 declarations in them, all deprecated 2026-03-01 … 03-31: the title's claim, checked |
 
 ## Next steps, roughly in order
 

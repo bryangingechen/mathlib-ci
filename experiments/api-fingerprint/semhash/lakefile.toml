@@ -1,0 +1,13 @@
+name = "semhash"
+version = "0.1.0"
+defaultTargets = ["semhash"]
+
+# Pinned by commit: the hashes are only comparable between two runs of the same hasher.
+[[require]]
+name = "semantic_hash"
+git = "https://github.com/mathlib-initiative/semantic_hash"
+rev = "0496f6d7b650cb03c9ffc61089ffd400dfd98564"
+
+[[lean_exe]]
+name = "semhash"
+root = "Main"
