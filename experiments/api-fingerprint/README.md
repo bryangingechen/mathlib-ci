@@ -10,7 +10,8 @@ Prototype + findings. **Nothing here is production code.** Two phases so far:
    declarations diff in mathlib's PR-summary comment for *every* PR — label each change, name
    the PR's overall shape ("deprecation removal", "deprecations", "moves", …), and flag
    policy problems such as a declaration removed without a deprecation. See
-   *Phase 2: shapes beyond `to_dual`*.
+   *Phase 2: shapes beyond `to_dual`*, and the demo comparing today's section with the
+   proposed one on 14 merged PRs: <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>.
 
 Written-up version of these findings, with the reasoning:
 <https://claude.ai/code/artifact/c2d166a8-6284-4f76-930a-1675145e2677>
@@ -570,20 +571,34 @@ proof change only where `semhash` agrees that the statement is unchanged.
 
 ## Picking this up fresh
 
-State as of 2026-08-31, after `dc5d7f5`, `ccf67db` and `a386e9c` on
-`prototype/api-fingerprint`:
+**Phase 2, as of 2026-10-29** (`1e4d08f` … on `prototype/api-fingerprint`):
+
+* **Done.** Change classes and shapes (`compareApi.py`), the Markdown section
+  (`renderDelta.py`), rename-invariant and proof hashes (`semhash/`), 14 real PRs recorded in
+  `data/fixtures/` and pinned by tests (89 in `tests/api_fingerprint/`), and a side-by-side
+  demo of today's section against the proposed one:
+  <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi> (private until shared; rebuild it with
+  `demo/buildDemo.py OUT.html`).
+* **Environment.** `~/.elan` has v4.29.0, v4.33.0-rc2, v4.34.1, v4.35.0-rc3, v4.36.0-rc1.
+  The worktree `mathlib4/.worktrees/api-probe` is detached at `91cc66b80f7` on v4.36.0-rc1,
+  holding 5.9 GB of build output; `runPR.sh` reuses it, and `git worktree remove --force`
+  reclaims it. Phase 1's `dedup-probe` worktree no longer exists. `semhash` builds live in a
+  scratch directory: rebuild with `semhash/build.sh TOOLCHAIN DEST`.
+* **To record a PR**: `SEMHASH=…/bin/semhash runPR.sh WORKTREE OUTDIR SHA LABEL`, copy the four
+  `.jsonl` files into `data/fixtures/`, add a row to `index.tsv`, run `regenFixtures.sh`.
+* **The obvious next move** is *Phase 2 next steps* item 1: show the demo and find out which
+  classes contributors want flagged.
+* **Watch out for**: bors-batch intermediates (not in the cache; `runPR.sh` skips them unless
+  `ALLOW_BUILD=1`); running `semhash` outside a Lake project (elan cannot resolve `lean`);
+  `ConstantInfo.value?` hiding theorem proofs unless `allowOpaque := true`; and editing
+  `runPR.sh` while a batch is running it (bash reads scripts as it goes).
+
+**Phase 1, as of 2026-08-31**, after `dc5d7f5`, `ccf67db` and `a386e9c`:
 
 * **Done.** Step 1 (cost at library scale) and the v4.33.0-rc2 slice of step 2 (*The sweep*).
-  `compareApi.py` has 26 tests in `tests/api_fingerprint/` and a CI workflow; the two recorded
-  commits are regression fixtures there.
-* **Environment.** `~/.elan` has v4.29.0, v4.30.0-rc2, v4.32.2, v4.33.0-rc2, v4.34.0-rc1,
-  v4.34.0-rc2. The worktree `mathlib4/.worktrees/dedup-probe` is left
-  detached at `f7442295c4cd` on v4.33.0-rc2, holding 1.8 GB of build output for the eight
-  swept commits' cones — `sweep.sh` reuses it, and `git worktree remove --force` reclaims it. The main
-  mathlib4 checkout is on master with a full `cache get` for `1055fdaf3aa`.
-* **The obvious next move** is step 2's next slice: point `sweep.sh` at a v4.30.0-rc2 worktree
-  with the 7 commits on that toolchain (plus 1 on v4.29.0). The first thing it will tell you is
-  whether `apiFingerprint.lean` compiles on an older core, which nothing has tested.
+* **The obvious next move** there was step 2's next slice: the 7 commits on v4.30.0-rc2 (plus 1
+  on v4.29.0), which would first tell you whether `apiFingerprint.lean` compiles on an older
+  core.
 * **Not yet done and cheap:** the ~46 s prologue in `collect` (almost certainly
   `env.constants.toList` materialising ~500k pairs — about 10% of the walk), and an axiom /
   `sorryAx` column (step 6).
