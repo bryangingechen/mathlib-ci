@@ -241,6 +241,12 @@ class TestProofs:
         assert d.shape() == "proof changes"
         assert names(d, "proof") == ["a"]
 
+    def test_no_proof_claim_when_semhash_disagrees_on_the_statement(self) -> None:
+        """#45302: a reordered universe `max` moves every `semhash` hash, not the meaning."""
+        b = rec("a", sem={"st": 1, "pi": 1, "h": 10})
+        h = rec("a", sem={"st": 2, "pi": 2, "h": 11})
+        assert not cmp([b], [h]).items.get("proof")
+
     def test_unchanged_proofs_strengthen_the_no_change_headline(self) -> None:
         from compareApi import headline
         r = rec("a", sem={"st": 1, "pi": 1, "h": 10})

@@ -539,9 +539,12 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         if b["v"] != h["v"] and not (sem_of(b, "pi") and sem_of(b, "pi") == sem_of(h, "pi")):
             delta.add("value", Item(n))
         # Only `semhash` sees proofs. A theorem whose proof-relevant hash moved while its
-        # statement held is the whole content of a golf PR.
+        # statement held is the whole content of a golf PR. `semhash` must itself agree the
+        # statement held: where it does not but the fingerprint does, its hashes are being
+        # thrown by something cosmetic (the order of a universe `max`, #45302), and so would
+        # its proof hash be.
         if (b["k"] == "thm" and tier in ("T1", "T1s") and sem_of(b, "h") is not None
-                and sem_of(h, "h") is not None and sem_of(b, "h") != sem_of(h, "h")):
+                and sem_of(b, "st") == sem_of(h, "st") and sem_of(b, "h") != sem_of(h, "h")):
             delta.add("proof", Item(n))
         if b["a"] != h["a"]:
             plus = sorted(set(h["a"]) - set(b["a"]))

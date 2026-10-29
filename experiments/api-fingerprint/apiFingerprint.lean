@@ -71,7 +71,9 @@ open Lean Meta
 
 Deliberately *not* rename-invariant across declarations: each declaration is compared
 against its own past self, so constant names are significant. Binder names,
-universe-parameter names and `mdata` are noise and are erased.
+universe-parameter names and `mdata` are noise and are erased. So are the declared order of
+universe parameters and the order of arguments to a universe `max`, both of which change
+when `Type u` becomes `Type*` (see `hashLvl` and `collect`).
 
 This is a naive recursive hasher with no memoisation. It is cheap on types and on the
 values of ordinary definitions (Lean lifts nested proofs out into `foo._proof_n`
@@ -82,10 +84,18 @@ whole proof terms. -/
 private def hashBI : BinderInfo → UInt64
   | .default => 101 | .implicit => 103 | .strictImplicit => 107 | .instImplicit => 109
 
+/-- The arguments of a nest of `max`es. -/
+private def maxArgs : Level → Array Level
+  | .max a b => maxArgs a ++ maxArgs b
+  | l => #[l]
+
 private partial def hashLvl (lp : List Name) : Level → UInt64
   | .zero => 13
   | .succ l => mixHash 17 (hashLvl lp l)
-  | .max a b => mixHash 19 (mixHash (hashLvl lp a) (hashLvl lp b))
+  -- `max` is associative and commutative, and Lean orders its arguments by universe *name*
+  -- when it normalises a level, so renaming `Type u` to `Type*` can swap them: #45302 turned
+  -- `max x i` into `max u_5 u_7`. Hash the sorted arguments of the whole nest, not the tree.
+  | l@(.max _ _) => ((maxArgs l).map (hashLvl lp)).qsort (· < ·) |>.foldl mixHash 19
   | .imax a b => mixHash 23 (mixHash (hashLvl lp a) (hashLvl lp b))
   -- canonical position, so `u`/`v` and `u_1`/`u_2` hash alike
   | .param n => mixHash 29 (hash ((lp.findIdx? (· == n)).getD 9999))
@@ -268,7 +278,11 @@ def collect (roots : Array Name) (exact withPP : Bool) :
   let mut out : Array (Name × Fingerprint) := #[]
   for (n, ci) in env.constants.toList do
     unless isReasonable n ci && inAnyRoot env roots exact n do continue
-    let lp := ci.levelParams
+    -- Number universe parameters by first appearance in the type, not by declared order:
+    -- `universe v u` and `universe u v` declare the same lemma, and `Type*` picks yet
+    -- another order. The traversal order depends only on the term's structure.
+    let seenInType := (collectLevelParams {} ci.type).params.toList
+    let lp := seenInType ++ ci.levelParams.filter (!seenInType.contains ·)
     let ppType ← if withPP then (some ∘ toString) <$> ppExpr ci.type else pure none
     out := out.push (n, {
       kind := declKind ci

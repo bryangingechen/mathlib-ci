@@ -478,6 +478,24 @@ of names that survived but changed (T4), and a changed name's *base* statement a
 new names. For #45070, a name that is new at the merge base but arrives already deprecated
 is classed as a deprecation, not an addition, so the fix reads as `deprecations`.
 
+### Moves rename universes, and that broke both hashes
+
+#45302 moved `LinearMap.pi` and `LinearMap.proj` into a file that declares its variables with
+`Type*`, so `Type u`, `Type w`, `Type x`, `Type i` became `Type u_1` … `Type u_7`. Thirteen
+statements then compared as changed although they pretty-print identically up to universe
+names. Two causes, both cosmetic:
+
+* the structural hash numbered universe parameters by their *declared* order, which `Type*`
+  does not preserve; it now numbers them by first appearance in the type;
+* Lean orders the arguments of a universe `max` by parameter *name* when it normalises a
+  level, so `max x i` became `max u_5 u_7` with the arguments swapped. The hash now treats a
+  nest of `max`es as the multiset of its arguments (`max` is associative and commutative;
+  `imax` is not and keeps its order).
+
+`semantic_hash` canonicalises universe names but not `max` order, so its hashes moved for
+the same declarations. That is worth reporting upstream. Meanwhile `compareApi.py` reports a
+proof change only where `semhash` agrees that the statement is unchanged.
+
 ### Phase 2 next steps
 
 1. **Show it to contributors** (`demo/`) and collect which classes they want flagged, which
