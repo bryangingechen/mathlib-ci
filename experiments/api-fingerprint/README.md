@@ -49,10 +49,12 @@ reasons (see Findings). With a tier ladder, both pass.
 | `data/candidate-commits.txt` | 60 historical "use `to_dual` / `to_additive`" commits, for a larger run. |
 | `data/sweep-433/` | the 8 of those that run on v4.33.0-rc2, swept end to end: per-commit reports and a summary table. |
 | `data/fixtures/` | phase 2: real PRs run through `runPR.sh` — both dumps, the report, the rendered Markdown and the JSON delta for each. |
+| `CI_INTEGRATION.md` | what would ship into mathlib's CI and where, why the Lean/Python split stays and the shell scripts don't, and how to edit the Lean files in VS Code. |
 
 If this becomes production code, `apiFingerprint.lean` belongs next to
 `dumpReasonableDecls.lean` in `scripts/pr_summary/` — ideally merged into it, since both
-walk every constant once — and `compareApi.py` next to `declsDiff.py`.
+walk every constant once — and `compareApi.py` next to `declsDiff.py`. `CI_INTEGRATION.md`
+works this out in full, and covers how to open the Lean files in an editor.
 
 ## Reproducing
 
