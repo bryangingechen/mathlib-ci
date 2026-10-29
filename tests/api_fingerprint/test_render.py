@@ -35,6 +35,12 @@ class TestLayout:
         out = md([rec("a", s="P x")], [rec("a", t=2, s="Q x")])
         assert "- P x" in out and "+ Q x" in out
 
+    def test_moves_are_grouped_by_module_pair(self) -> None:
+        base = [rec(n, m="Mathlib.A") for n in ("a", "b", "c")]
+        head = [rec(n, m="Mathlib.B") for n in ("a", "b", "c")]
+        out = md(base, head)
+        assert "`Mathlib.A` → `Mathlib.B`: 3 declarations" in out
+
     def test_noise_is_kept_out_of_the_main_lists(self) -> None:
         out = md([rec("a"), rec("a.eq_1", rs=True)], [rec("a")])
         assert "Not counted as changes (1)" in out

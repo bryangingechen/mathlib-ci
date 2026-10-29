@@ -42,13 +42,16 @@ dump_side () {  # side ref mods...
   echo "== $side at $ref: ${#mods[@]} modules" >>"$LOG"
   git -C "$WT" checkout --detach -q "$ref" 2>>"$LOG" || { echo "checkout"; return 1; }
   # A commit inside a bors batch was never built by CI, so its oleans are not in the cache and
-  # `lake build` would compile thousands of modules (18 minutes for #44826's head). Skip such
-  # commits unless ALLOW_BUILD is set.
-  local cachelog
+  # `lake build` would compile thousands of modules (18 minutes for #44826's head). Skip a
+  # commit missing more than MAX_UNCACHED files unless ALLOW_BUILD is set. A few misses are
+  # normal and cheap: the touched modules themselves sometimes need rebuilding.
+  local cachelog missing
   cachelog=$(cd "$WT" && lake exe cache get "${files[@]}" 2>&1)
   printf '%s\n' "$cachelog" >>"$LOG"
-  if grep -q "not found in the cache" <<<"$cachelog" && [ -z "${ALLOW_BUILD:-}" ]; then
-    echo "uncached at $ref (a bors-batch intermediate? ALLOW_BUILD=1 builds it)"; return 1
+  missing=$(grep -o '[0-9]* file(s) were not found in the cache' <<<"$cachelog" | head -1 | cut -d' ' -f1)
+  if [ "${missing:-0}" -gt "${MAX_UNCACHED:-100}" ] && [ -z "${ALLOW_BUILD:-}" ]; then
+    echo "$missing files uncached at $ref (a bors-batch intermediate? ALLOW_BUILD=1 builds it)"
+    return 1
   fi
   ( cd "$WT" && lake build "${mods[@]}" ) >>"$LOG" 2>&1 || { echo "build"; return 1; }
   ( cd "$WT" && lake env lean --run "$FP" --out "$OUT/$LABEL.$side.jsonl" --pp --exact "${mods[@]}" ) \

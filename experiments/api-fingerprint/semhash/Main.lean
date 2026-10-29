@@ -73,7 +73,10 @@ def main (args : List String) : IO UInt32 := do
   for (n, ci) in env.constants.toList do
     unless isReasonable n ci && inAnyRoot env cfg.roots cfg.exact n do continue
     let st ← hashExpr pi ci.type stOpts
-    let pf ← ci.value?.mapM (hashExpr pi ·)
+    -- `value?` yields a theorem's proof only with `allowOpaque := true`; an `opaque` body
+    -- stays hidden, as `semantic_hash` hides it.
+    let body? := match ci with | .opaqueInfo _ => none | _ => ci.value? (allowOpaque := true)
+    let pf ← body?.mapM (hashExpr pi ·)
     let str (o : Option UInt64) : Json := match o with | some h => toJson (toString h) | none => .null
     rows := rows.push (n.toString, Json.compress <| Json.mkObj [
       ("n", toJson n.toString), ("st", toJson (toString st)), ("pi", str pi[n]?), ("pf", str pf)])

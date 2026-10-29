@@ -76,6 +76,21 @@ def statement_diff(delta: Delta, it: Item) -> list[str]:
     return ["", *fenced(body, "diff"), ""]
 
 
+def moves_section(title: str, items: list[Item], delta: Delta) -> list[str]:
+    """Moves grouped by source and destination module: a split moves dozens of declarations
+    between the same two files, and one line per declaration buries that."""
+    groups: dict[tuple[str, str], list[str]] = {}
+    for it in items:
+        groups.setdefault((delta.base[it.name]["m"], delta.head[it.name]["m"]), []).append(it.name)
+    out = [f"<details><summary>{title} ({len(items)})</summary>", ""]
+    for (src, dst), names in sorted(groups.items(), key=lambda g: -len(g[1])):
+        out.append(f"* {code(src)} → {code(dst)}: {len(names)} declaration{'s' * (len(names) != 1)}")
+        shown = names[:MAX_ITEMS_PER_CLASS]
+        out.append("  " + ", ".join(code(n) for n in shown)
+                   + (f", _…and {len(names) - len(shown)} more_" if len(names) > len(shown) else ""))
+    return out + ["", "</details>", ""]
+
+
 def section(title: str, items: list[Item], delta: Delta, open_: bool = False,
             diffs: bool = False) -> list[str]:
     out = [f"<details{' open' if open_ else ''}><summary>{title} ({len(items)})</summary>", ""]
@@ -128,6 +143,9 @@ def render_markdown(delta: Delta, headline: str, sha: str | None) -> str:
         if cls == "deprecated" and diffs:
             # Lead with the ones whose statement changed, so their diffs are not capped away.
             shown = sorted(items, key=lambda it: it.tier != "T4")
+        if cls == "moved":
+            out += moves_section(title, items, delta)
+            continue
         out += section(title, shown, delta, open_=cls in ("statement",), diffs=diffs)
     noise = [(c, delta.items[c]) for c in NOISE if delta.items.get(c)]
     if noise:

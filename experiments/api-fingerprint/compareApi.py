@@ -189,6 +189,7 @@ CLASSES = {
     "mod-dep-removed": ("deprecated modules deleted", "deprecation removal"),
     "added":           ("new declarations", "additions"),
     "mod-added":       ("new modules", "additions"),
+    "mod-split":       ("new modules made of moved declarations", "moves"),
     "moved":           ("moved to another module", "moves"),
     "attrs":           ("attributes changed", "attribute changes"),
     "doc":             ("docstrings changed", "docstring changes"),
@@ -217,6 +218,7 @@ COUNT_WORDS = {
     "mod-dep-removed": ("deprecated module deleted", "deprecated modules deleted"),
     "added": ("new declaration", "new declarations"),
     "mod-added": ("new module", "new modules"),
+    "mod-split": ("module split off", "modules split off"),
     "moved": ("move", "moves"),
     "attrs": ("attribute change", "attribute changes"),
     "doc": ("docstring change", "docstring changes"),
@@ -352,10 +354,10 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             date: datetime.date | None = None, cutoff: datetime.date | None = None) -> Delta:
     delta = Delta(base, head)
     bn, hn = set(base), set(head)
-    # `pf` is null for a declaration with no value (an inductive, an axiom), so check that the
-    # field was recorded at all.
+    # Only claim proofs were compared if every theorem has a proof hash. (`pf` is legitimately
+    # null for a declaration with no value, such as an inductive.)
     delta.proofs_compared = bool(base or head) and all(
-        "pf" in (r.get("sem") or {}) or "h" in (r.get("sem") or {})
+        r["k"] != "thm" or sem_of(r, "pf") is not None or sem_of(r, "h") is not None
         for r in [*base.values(), *head.values()])
     removed, added = bn - hn, hn - bn
     partners = translation_partners(base)
@@ -372,9 +374,11 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             arrow = {"plain": "→", "forward": "→ (.mp)", "reverse": "→ (.mpr)"}[al["k"]]
             it.note = f"alias {arrow} {target}"
         elif target:
-            it.note = f"in favour of {target}; keeps its own proof"
+            it.note = f"in favour of {target} (not an alias)"
         else:
-            it.note = "no replacement" + (f": {dep['text']}" if dep.get("text") else "")
+            text = (dep.get("text") or "").strip()
+            it.note = (f"no replacement: {text}"
+                       if text and text.rstrip(".").lower() != "no replacement" else "no replacement")
         if target and target in added:
             it.note += " (new name)"
             accounted.add(target)
@@ -492,7 +496,8 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             still.append(n)
     kept = still
     for n in kept:
-        it = Item(n, "", warn="removed without a deprecation")
+        it = Item(n, "", warn="instance removed without a deprecation; decide whether one is "
+                  "needed" if is_instance(base[n]) else "removed without a deprecation")
         dep_partners = sorted(p for p in partners.get(n, ()) if head.get(p, {}).get("dep"))
         if dep_partners:
             it.warn += f" (its translation {dep_partners[0]} did get one)"
@@ -586,8 +591,16 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
                                               since=dm.get("since") or ""))
         else:
             delta.add("mod-removed", Item(m, "", warn="module deleted with no `deprecated_module`"))
+    # A new module that only receives moved declarations is the other half of a split.
+    moved_into = defaultdict(int)
+    for it in delta.items.get("moved", []):
+        moved_into[delta.head[it.name]["m"]] += 1
     for m in sorted(set(hmods) - set(bmods)):
-        delta.add("mod-added", Item(m))
+        fresh = sum(1 for it in delta.items.get("added", []) if head[it.name]["m"] == m)
+        if moved_into[m] and not fresh:
+            delta.add("mod-split", Item(m, f"receives {moved_into[m]} moved declarations"))
+        else:
+            delta.add("mod-added", Item(m))
     for m in sorted(set(bmods) & set(hmods)):
         bdm, hdm = bmods[m].get("dm"), hmods[m].get("dm")
         if hdm and not bdm:

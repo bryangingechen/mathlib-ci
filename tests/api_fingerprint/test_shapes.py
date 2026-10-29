@@ -106,6 +106,11 @@ class TestDeprecations:
         it = cmp([rec("old")], head, date=datetime.date(2026, 10, 1)).items["deprecated"][0]
         assert not it.warn and "days before the PR" in it.note
 
+    def test_a_message_saying_no_replacement_is_not_repeated(self) -> None:
+        """#44425 deprecates with the message "no replacement"."""
+        it = cmp([rec("a")], [rec("a", dep=dep(text="no replacement"))]).items["deprecated"][0]
+        assert it.note == "no replacement"
+
     def test_missing_since_is_flagged(self) -> None:
         it = cmp([rec("old")], [rec("old", dep=dep(None))]).items["deprecated"][0]
         assert "no `since`" in it.warn
@@ -198,6 +203,15 @@ class TestOtherShapes:
         assert d.shape() == "moves"
         assert d.items["moved"][0].note == "Mathlib.A → Mathlib.B"
 
+    def test_a_split_is_a_move(self) -> None:
+        """#43348: a new module made only of moved declarations is the other half of a move."""
+        d = cmp([rec("a", m="Mathlib.A")], [rec("a", m="Mathlib.A.B")],
+                [{"mod": "Mathlib.A", "dm": None, "md": None}],
+                [{"mod": "Mathlib.A", "dm": None, "md": None},
+                 {"mod": "Mathlib.A.B", "dm": None, "md": None}])
+        assert d.shape() == "moves"
+        assert names(d, "mod-split") == ["Mathlib.A.B"]
+
     def test_statement_change_under_the_same_name(self) -> None:
         d = cmp([rec("a", s="P")], [rec("a", t=2, s="Q")])
         assert d.shape() == "statement changes"
@@ -251,6 +265,12 @@ class TestProofs:
         from compareApi import headline
         r = rec("a", sem={"st": 1, "pi": 1, "h": 10})
         assert "no proof term either" in headline(cmp([r], [dict(r)]))
+
+    def test_a_theorem_without_a_proof_hash_blocks_the_claim(self) -> None:
+        """The `allowOpaque` bug: `pf` recorded but null for every theorem."""
+        from compareApi import headline
+        r = rec("a", sem={"st": 1, "pi": 1, "pf": None})
+        assert "proofs are not compared" in headline(cmp([r], [dict(r)]))
 
     def test_without_semhash_proofs_are_not_claimed(self) -> None:
         from compareApi import headline
