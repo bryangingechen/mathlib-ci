@@ -41,7 +41,7 @@ def main(out: str) -> None:
     rows = []
     lines = (FIX / "index.tsv").read_text().splitlines()[1:]
     for ln in lines:
-        label, sha, date, toolchain, title = ln.split("\t")
+        label, sha, date, toolchain, title, note = ln.split("\t")
         if not (FIX / f"{label}.json").exists():
             continue
         delta = json.loads((FIX / f"{label}.json").read_text())
@@ -50,6 +50,7 @@ def main(out: str) -> None:
             "pr": label,
             "url": PR_URL.format(label),
             "title": title.rsplit(" (#", 1)[0],
+            "note": note,
             "date": date,
             "sha": sha,
             "toolchain": toolchain,

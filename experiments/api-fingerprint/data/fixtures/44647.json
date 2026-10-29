@@ -1,0 +1,230 @@
+{
+ "sha": "2141ed604fd7464c04eac5283a5ba2ea7123e226",
+ "shape": "mixed: docstring changes + de-duplication",
+ "shape_key": "mixed",
+ "headline": "10 docstring changes; 51 declarations now generated; 6 proofs changed.",
+ "declarations": {
+  "base": 216,
+  "head": 216
+ },
+ "classes": {
+  "dedup": [
+   {
+    "name": "CategoryTheory.Limits.PreservesColimit.mk'"
+   },
+   {
+    "name": "CategoryTheory.Limits.PreservesColimits"
+   },
+   {
+    "name": "CategoryTheory.Limits.ReflectsColimits"
+   },
+   {
+    "name": "CategoryTheory.Limits.comp_preservesColimit"
+   },
+   {
+    "name": "CategoryTheory.Limits.comp_preservesColimits"
+   },
+   {
+    "name": "CategoryTheory.Limits.comp_preservesColimitsOfShape"
+   },
+   {
+    "name": "CategoryTheory.Limits.comp_reflectsColimit"
+   },
+   {
+    "name": "CategoryTheory.Limits.comp_reflectsColimits"
+   },
+   {
+    "name": "CategoryTheory.Limits.comp_reflectsColimitsOfShape"
+   },
+   {
+    "name": "CategoryTheory.Limits.fullyFaithful_reflectsColimits"
+   },
+   {
+    "name": "CategoryTheory.Limits.id_preservesColimitsOfSize"
+   },
+   {
+    "name": "CategoryTheory.Limits.id_reflectsColimits"
+   },
+   {
+    "name": "CategoryTheory.Limits.instHasColimitCompOfPreservesColimit"
+   },
+   {
+    "name": "CategoryTheory.Limits.isColimitOfPreserves"
+   },
+   {
+    "name": "CategoryTheory.Limits.isColimitOfReflects"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimit_iff_isColimit_mapCocone"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimit_iff_of_iso_diagram"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimit_iff_of_natIso"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimit_of_iso_diagram"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimit_of_natIso"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimit_of_preserves_colimit_cocone"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimit_of_reflects_of_preserves"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimit_subsingleton"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfShape_iff_of_natIso"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfShape_of_equiv"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfShape_of_natIso"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfShape_of_reflects_of_preserves"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfShape_subsingleton"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfSize_iff_of_natIso"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfSize_of_univLE"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfSize_shrink"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfSize_subsingleton"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimits_of_natIso"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimits_of_reflects_of_preserves"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesSmallestColimits_of_preservesColimits"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimit_of_iso_diagram"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimit_of_natIso"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimit_of_reflectsColimitsOfShape"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimit_of_reflectsIsomorphisms"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimit_subsingleton"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimitsOfShape_of_equiv"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimitsOfShape_of_natIso"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimitsOfShape_of_reflectsColimits"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimitsOfShape_of_reflectsIsomorphisms"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimitsOfShape_subsingleton"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimitsOfSize_of_univLE"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimitsOfSize_shrink"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimits_of_natIso"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimits_of_reflectsIsomorphisms"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsSmallestColimits_of_reflectsColimits"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflects_colimits_subsingleton"
+   }
+  ],
+  "doc": [
+   {
+    "name": "CategoryTheory.Limits.PreservesColimits",
+    "note": "reworded"
+   },
+   {
+    "name": "CategoryTheory.Limits.PreservesColimitsOfSize",
+    "note": "reworded"
+   },
+   {
+    "name": "CategoryTheory.Limits.PreservesLimitsOfSize",
+    "note": "reworded"
+   },
+   {
+    "name": "CategoryTheory.Limits.isColimitOfPreserves",
+    "note": "reworded"
+   },
+   {
+    "name": "CategoryTheory.Limits.isLimitOfPreserves",
+    "note": "reworded"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfShape_of_reflects_of_preserves",
+    "note": "reworded"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfSize_shrink",
+    "note": "reworded"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesLimitsOfShape_of_reflects_of_preserves",
+    "note": "reworded"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesLimitsOfSize_shrink",
+    "note": "reworded"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsSmallestColimits_of_reflectsColimits",
+    "note": "lost",
+    "warn": "docstring lost"
+   }
+  ],
+  "proof": [
+   {
+    "name": "CategoryTheory.Limits.id_preservesColimitsOfSize"
+   },
+   {
+    "name": "CategoryTheory.Limits.id_reflectsColimits"
+   },
+   {
+    "name": "CategoryTheory.Limits.isIso_app_coconePt_of_preservesColimit"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimit_of_iso_diagram"
+   },
+   {
+    "name": "CategoryTheory.Limits.preservesColimitsOfShape_of_equiv"
+   },
+   {
+    "name": "CategoryTheory.Limits.reflectsColimit_of_iso_diagram"
+   }
+  ]
+ }
+}

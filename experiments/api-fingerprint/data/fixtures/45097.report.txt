@@ -1,0 +1,78 @@
+base 45097.base.jsonl: 463 declarations
+head 45097.head.jsonl: 463 declarations
+SHAPE: statement changes
+       8 statements changed; 12 proofs changed.
+
+statements changed under the same name: 8
+    MeasurableSet.biInter
+        ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {s : Set β},
+  s.Countable → (∀ b ∈ s, MeasurableSet (f b)) → MeasurableSet (⋂ b ∈ s, f b)
+        -> ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {p : β → Prop},
+  {b | p b}.Countable → (∀ (b : β), p b → MeasurableSet (f b)) → MeasurableSet (⋂ b, ⋂ (_ : p b), f b)
+    MeasurableSet.biUnion
+        ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {s : Set β},
+  s.Countable → (∀ b ∈ s, MeasurableSet (f b)) → MeasurableSet (⋃ b ∈ s, f b)
+        -> ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {p : β → Prop},
+  {b | p b}.Countable → (∀ (b : β), p b → MeasurableSet (f b)) → MeasurableSet (⋃ b, ⋃ (_ : p b), f b)
+    MeasureTheory.NullMeasurableSet.biInter
+        ∀ {α : Type u_2} {β : Type u_3} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : β → Set α} {s : Set β},
+  s.Countable → (∀ b ∈ s, MeasureTheory.NullMeasurableSet (f b) μ) → MeasureTheory.NullMeasurableSet (⋂ b ∈ s, f b) μ
+        -> ∀ {α : Type u_2} {β : Type u_3} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : β → Set α} {p : β → Prop},
+  {b | p b}.Countable →
+    (∀ (b : β), p b → MeasureTheory.NullMeasurableSet (f b) μ) →
+      MeasureTheory.NullMeasurableSet (⋂ b, ⋂ (_ : p b), f b) μ
+    MeasureTheory.NullMeasurableSet.biUnion
+        ∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {s : Set ι},
+  s.Countable → (∀ b ∈ s, MeasureTheory.NullMeasurableSet (f b) μ) → MeasureTheory.NullMeasurableSet (⋃ b ∈ s, f b) μ
+        -> ∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {p : ι → Prop},
+  {b | p b}.Countable →
+    (∀ (b : ι), p b → MeasureTheory.NullMeasurableSet (f b) μ) →
+      MeasureTheory.NullMeasurableSet (⋃ b, ⋃ (_ : p b), f b) μ
+    Set.Finite.measurableSet_biInter
+        ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {s : Set β},
+  s.Finite → (∀ b ∈ s, MeasurableSet (f b)) → MeasurableSet (⋂ b ∈ s, f b)
+        -> ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {p : β → Prop},
+  {b | p b}.Finite → (∀ (b : β), p b → MeasurableSet (f b)) → MeasurableSet (⋂ b, ⋂ (_ : p b), f b)
+    Set.Finite.measurableSet_biUnion
+        ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {s : Set β},
+  s.Finite → (∀ b ∈ s, MeasurableSet (f b)) → MeasurableSet (⋃ b ∈ s, f b)
+        -> ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {p : β → Prop},
+  {b | p b}.Finite → (∀ (b : β), p b → MeasurableSet (f b)) → MeasurableSet (⋃ b, ⋃ (_ : p b), f b)
+    Set.Finite.nullMeasurableSet_biInter
+        ∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {s : Set ι},
+  s.Finite → (∀ b ∈ s, MeasureTheory.NullMeasurableSet (f b) μ) → MeasureTheory.NullMeasurableSet (⋂ b ∈ s, f b) μ
+        -> ∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {p : ι → Prop},
+  {b | p b}.Finite →
+    (∀ (b : ι), p b → MeasureTheory.NullMeasurableSet (f b) μ) →
+      MeasureTheory.NullMeasurableSet (⋂ b, ⋂ (_ : p b), f b) μ
+    Set.Finite.nullMeasurableSet_biUnion
+        ∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {s : Set ι},
+  s.Finite → (∀ b ∈ s, MeasureTheory.NullMeasurableSet (f b) μ) → MeasureTheory.NullMeasurableSet (⋃ b ∈ s, f b) μ
+        -> ∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {p : ι → Prop},
+  {b | p b}.Finite →
+    (∀ (b : ι), p b → MeasureTheory.NullMeasurableSet (f b) μ) →
+      MeasureTheory.NullMeasurableSet (⋃ b, ⋃ (_ : p b), f b) μ
+
+proofs changed (statement unchanged): 12
+    Finset.measurableSet_biInter
+    Finset.measurableSet_biUnion
+    Finset.nullMeasurableSet_biInter
+    MeasurableSet.sInter
+    MeasurableSet.sUnion
+    MeasureTheory.IsStoppingTime.biInf
+    MeasureTheory.IsStoppingTime.measurableSet_eq_of_countable_range
+    MeasureTheory.NullMeasurableSet.sUnion
+    MeasureTheory.VectorMeasure.IntegrableOn.biUnion_finite
+    MeasureTheory.isStoppingTime_of_measurableSet_eq
+    MeasureTheory.measure_iInter_eq_iInf_measure_iInter_le
+    Set.Countable.measurableSet
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 8
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        8  statements changed (T4)

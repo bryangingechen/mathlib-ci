@@ -11,7 +11,7 @@
   "deprecated": [
    {
     "name": "FreeAddMonoid.freeAddMonoidCongr_symm_of",
-    "note": "in favour of FreeAddMonoid.freeAddMonoidCongr_of; keeps its own proof (existing name)",
+    "note": "in favour of FreeAddMonoid.freeAddMonoidCongr_of (not an alias) (existing name)",
     "tier": "T1",
     "since": "2026-10-21",
     "refs": [
@@ -20,7 +20,7 @@
    },
    {
     "name": "FreeMonoid.freeMonoidCongr_symm_of",
-    "note": "in favour of FreeMonoid.freeMonoidCongr_of; keeps its own proof (existing name)",
+    "note": "in favour of FreeMonoid.freeMonoidCongr_of (not an alias) (existing name)",
     "tier": "T1",
     "since": "2026-10-21",
     "refs": [

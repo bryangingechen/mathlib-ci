@@ -1,16 +1,15 @@
-label	sha	date	toolchain	title
-44452	31bd2ea816f642fdb27bb5e301459ae64a239a5b	2026-10-03	v4.35.0-rc3	chore(GroupTheory/Nilpotent): delete old deprecations (#44452)
-44239	0989870e42ab2f567169a2f3742b1385cf016328	2026-09-28	v4.35.0-rc3	chore: delete deprecated modules to March 2026 (#44239)
-38489	4dc3912c3394dbf46f97c6fe75494ae9197b230f	2026-10-20	v4.36.0-rc1	feat(Topology/Algebra/InfiniteSum): Generalize ENNReal lemmas (#38489)
-45070	1afa0168b4e21ca8ea89a0294971e66bed06c27f	2026-10-20	v4.36.0-rc1	fix(Topology/Algebra/InfiniteSum/ENNReal): add missing deprecation alias (#45070)
-45114	d79fa7b650321259f6f7257eec20974e91979f8d	2026-10-22	v4.36.0-rc1	chore(Algebra/FreeMonoid): deprecate `freeMonoidCongr_symm_of` (#45114)
-45301	b5e59387e05477faa5123110d65873e1a41dbefd	2026-10-27	v4.36.0-rc1	chore(Algebra/PEmptyInstances): deprecate module (#45301)
-44826	c6257e9612003c73b51116e3195b86a70c7a9d39	2026-10-27	v4.36.0-rc1	chore: rename `coe_int` lemmas to `intCast` (#44826)
-45302	8000f01d29bcdc39ff67a1a4248cc10adcf9ebb0	2026-10-27	v4.36.0-rc1	chore(Algebra): move `LinearMap.proj` and `LinearMap.pi` (#45302)
-45377	c4d1a41dfb2212d168247e4e56a1bca26e14d669	2026-10-27	v4.36.0-rc1	chore: remove `simp` and `norm_cast` tags from `pow_eq_iterate` lemmas (#45377)
-45118	de6b2959405efda8b9347cff53116646ff7e0401	2026-10-27	v4.36.0-rc1	chore(Combinatorics/SimpleGraph/Hamiltonian): golf `IsHamiltonian.connected` (#45118)
-45354	fa1f3b7e0ca3b645837f6b2cd2269158ec4b5537	2026-10-27	v4.36.0-rc1	chore: fix unbalanced backticks in docstrings (#45354)
-44647	2141ed604fd7464c04eac5283a5ba2ea7123e226	2026-10-24	v4.36.0-rc1	chore(CategoryTheory/Limits/Preserves/Basic): use `to_dual` (#44647)
-43348	b90676ddc53238062222ff273f900af570630c75	2026-10-20	v4.36.0-rc1	chore(GroupTheory/Nilpotent): split off material on lower central series (#43348)
-45097	b575e0bbdec41cf856f3f53ee0d30f83820c645b	2026-10-21	v4.36.0-rc1	chore: generalize lemmas about measurability of biUnion (#45097)
-44425	91cc66b80f73d67fa20730e411b99826bde933f0	2026-10-21	v4.36.0-rc1	chore: deprecate `FP.Float` (#44425)
+label	sha	date	toolchain	title	note
+38489	4dc3912c3394dbf46f97c6fe75494ae9197b230f	2026-10-20	v4.36.0-rc1	feat(Topology/Algebra/InfiniteSum): Generalize ENNReal lemmas (#38489)	A rename that left no deprecated alias. It merged, and #45070 added the alias afterwards. Today's diff shows it as one `-` line among 48 `+` lines.
+45070	1afa0168b4e21ca8ea89a0294971e66bed06c27f	2026-10-20	v4.36.0-rc1	fix(Topology/Algebra/InfiniteSum/ENNReal): add missing deprecation alias (#45070)	The follow-up to #38489 that restored the missing alias.
+44826	c6257e9612003c73b51116e3195b86a70c7a9d39	2026-10-27	v4.36.0-rc1	chore: rename `coe_int` lemmas to `intCast` (#44826)	Eight renames, each leaving a deprecated alias that states exactly what the old lemma did.
+44239	0989870e42ab2f567169a2f3742b1385cf016328	2026-09-28	v4.35.0-rc3	chore: delete deprecated modules to March 2026 (#44239)	The monthly clean-up of deprecated modules. Today's diff does not mention modules at all.
+44452	31bd2ea816f642fdb27bb5e301459ae64a239a5b	2026-10-03	v4.35.0-rc3	chore(GroupTheory/Nilpotent): delete old deprecations (#44452)	Deleting old deprecations: all 70 removed declarations were deprecated on the same date.
+43348	b90676ddc53238062222ff273f900af570630c75	2026-10-20	v4.36.0-rc1	chore(GroupTheory/Nilpotent): split off material on lower central series (#43348)	A file split: dozens of moved declarations and one rename that kept an alias.
+45302	8000f01d29bcdc39ff67a1a4248cc10adcf9ebb0	2026-10-27	v4.36.0-rc1	chore(Algebra): move `LinearMap.proj` and `LinearMap.pi` (#45302)	A move into a file that uses `Type*`. Renamed universes must not look like changed statements.
+44647	2141ed604fd7464c04eac5283a5ba2ea7123e226	2026-10-24	v4.36.0-rc1	chore(CategoryTheory/Limits/Preserves/Basic): use `to_dual` (#44647)	A `to_dual` de-duplication that dropped one docstring on the way.
+45377	c4d1a41dfb2212d168247e4e56a1bca26e14d669	2026-10-27	v4.36.0-rc1	chore: remove `simp` and `norm_cast` tags from `pow_eq_iterate` lemmas (#45377)	Removes `simp` and `norm_cast` tags. Today's diff is empty.
+45118	de6b2959405efda8b9347cff53116646ff7e0401	2026-10-27	v4.36.0-rc1	chore(Combinatorics/SimpleGraph/Hamiltonian): golf `IsHamiltonian.connected` (#45118)	A golf: one proof changed and nothing else.
+45097	b575e0bbdec41cf856f3f53ee0d30f83820c645b	2026-10-21	v4.36.0-rc1	chore: generalize lemmas about measurability of biUnion (#45097)	Generalises eight lemmas in place, so the statements change under the same names.
+45114	d79fa7b650321259f6f7257eec20974e91979f8d	2026-10-22	v4.36.0-rc1	chore(Algebra/FreeMonoid): deprecate `freeMonoidCongr_symm_of` (#45114)	Deprecates a lemma in favour of an existing one, and adds a new lemma.
+45301	b5e59387e05477faa5123110d65873e1a41dbefd	2026-10-27	v4.36.0-rc1	chore(Algebra/PEmptyInstances): deprecate module (#45301)	Deprecates a module; two named instances were renamed on the way.
+44425	91cc66b80f73d67fa20730e411b99826bde933f0	2026-10-21	v4.36.0-rc1	chore: deprecate `FP.Float` (#44425)	Deprecates `FP.Float` wholesale; one derived instance disappeared.

@@ -1,0 +1,161 @@
+{
+ "sha": "91cc66b80f73d67fa20730e411b99826bde933f0",
+ "shape": "mixed: removals + deprecations + docstring changes",
+ "shape_key": "mixed",
+ "headline": "1 removal without deprecation; 19 deprecations; 1 module deprecated; 1 module docstring change.",
+ "declarations": {
+  "base": 197,
+  "head": 195
+ },
+ "classes": {
+  "deprecated": [
+   {
+    "name": "FP.Float",
+    "note": "in favour of Float (not an alias)",
+    "tier": "T1",
+    "since": "2026-10-02",
+    "refs": [
+     "Float"
+    ]
+   },
+   {
+    "name": "FP.Float.Zero.valid",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.Float.instNeg",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.Float.isFinite",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.Float.isZero",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.Float.neg",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.Float.sign",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.Float.sign'",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.Float.zero",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.FloatCfg",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.RMode",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.ValidFinite",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.divNatLtTwoPow",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.emax",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.emin",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.instInhabitedFloat",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.prec",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "FP.toRat",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   },
+   {
+    "name": "Int.shift2",
+    "note": "no replacement",
+    "tier": "T1",
+    "since": "2026-10-02"
+   }
+  ],
+  "removed": [
+   {
+    "name": "FP.instInhabitedRMode",
+    "warn": "instance removed without a deprecation; decide whether one is needed",
+    "folded": [
+     "FP.instInhabitedRMode.default"
+    ]
+   }
+  ],
+  "mod-doc": [
+   {
+    "name": "Mathlib.Algebra.Order.Interval.Basic",
+    "note": "changed"
+   }
+  ],
+  "mod-deprecated": [
+   {
+    "name": "Mathlib.Data.FP.Basic",
+    "note": "now imports Mathlib.Algebra.Order.Group.Unbundled.Basic, Mathlib.Data.Nat.Size, Mathlib.Data.PNat.Defs, Mathlib.Data.Rat.Init, Mathlib.Data.Semiquot, Mathlib.Algebra.Ring.Int.Defs",
+    "since": "2026-10-02",
+    "refs": [
+     "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+     "Mathlib.Data.Nat.Size",
+     "Mathlib.Data.PNat.Defs",
+     "Mathlib.Data.Rat.Init",
+     "Mathlib.Data.Semiquot",
+     "Mathlib.Algebra.Ring.Int.Defs"
+    ]
+   }
+  ]
+ }
+}

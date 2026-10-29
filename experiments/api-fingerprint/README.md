@@ -456,10 +456,23 @@ side only, making it look deleted.
 
 | PR | what it is | toolchain | shape | attention | notes |
 |---|---|---|---|---|---|
-| #44452 | delete old deprecations in `GroupTheory/Nilpotent` | v4.35.0-rc3 | deprecation removal | 0 | 70 removed, all `since` 2026-03-25 |
-| #44239 | "delete deprecated modules to March 2026" | v4.35.0-rc3 | deprecation removal | 0 | 23 modules and the 5 declarations in them, all deprecated 2026-03-01 … 03-31: the title's claim, checked |
-| #38489 | "Generalize ENNReal lemmas" | v4.36.0-rc1 | mixed | 2 | **a real miss, caught**: see below |
+| #38489 | "Generalize ENNReal lemmas" | v4.36.0-rc1 | mixed | 2 | **a real miss, caught**: see below. Also notes two deprecations dated 163 days before the merge, and `ENNReal.tsum_eq_zero` losing `@[simp]` |
 | #45070 | "add missing deprecation alias" (the fix for #38489) | v4.36.0-rc1 | deprecations | 0 | restores `ENNReal.tsum_biUnion'` as a deprecated alias |
+| #44826 | "rename `coe_int` lemmas to `intCast`" | v4.36.0-rc1 | deprecations | 0 | 8 renames, every old name an alias stating exactly what it did |
+| #44239 | "delete deprecated modules to March 2026" | v4.35.0-rc3 | deprecation removal | 0 | 23 modules and the 5 declarations in them, all deprecated 2026-03-01 … 03-31: the title's claim, checked. Today's diff shows 6 names and no modules |
+| #44452 | delete old deprecations in `GroupTheory/Nilpotent` | v4.35.0-rc3 | deprecation removal | 0 | 70 removed, all `since` 2026-03-25 |
+| #43348 | split off the lower central series | v4.36.0-rc1 | mixed (deprecations + moves + docstrings) | 0 | 54 moves into one new module, one rename with an alias, 11 proofs elaborate differently after the move |
+| #45302 | move `LinearMap.proj` and `LinearMap.pi` | v4.36.0-rc1 | mixed (moves + docstrings) | 0 | 15 moves; before the universe fix, 13 spurious statement changes (see below) |
+| #44647 | "use `to_dual`" in `Limits/Preserves/Basic` | v4.36.0-rc1 | mixed (docstrings + de-duplication) | 1 | 51 declarations now generated; one docstring lost (phase 1's finding 3, again) |
+| #45377 | "remove `simp` and `norm_cast` tags" | v4.36.0-rc1 | attribute changes | 0 | `−simp`, `−norm_cast` (with its `−push_cast`). Today's diff is empty |
+| #45118 | golf `IsHamiltonian.connected` | v4.36.0-rc1 | proof changes | 0 | exactly one proof changed |
+| #45097 | generalise measurability of `biUnion` | v4.36.0-rc1 | statement changes | 0 | 8 statements generalised from `s : Set β` to `p : β → Prop`; candidates for a "backwards compatible?" tier |
+| #45114 | deprecate `freeMonoidCongr_symm_of` | v4.36.0-rc1 | mixed (deprecations + additions) | 0 | a `+typeChanged` deprecation in favour of an existing lemma, plus a new lemma, additive versions included |
+| #45301 | deprecate module `PEmptyInstances` | v4.36.0-rc1 | mixed (removals + deprecations) | 2 | two named instances renamed without an alias: flagged as a decision |
+| #44425 | deprecate `FP.Float` | v4.36.0-rc1 | mixed (removals + deprecations + docstrings) | 1 | 19 deprecations and the module; one derived `Inhabited` instance removed outright |
+
+Not recorded: #45354 (fix docstring backticks) — its merge base is a bors-batch intermediate
+with 2,636 files missing from the cache.
 
 ### A real miss: #38489 and its follow-up #45070
 

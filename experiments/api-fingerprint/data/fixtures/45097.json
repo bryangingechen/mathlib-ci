@@ -1,0 +1,92 @@
+{
+ "sha": "b575e0bbdec41cf856f3f53ee0d30f83820c645b",
+ "shape": "statement changes",
+ "shape_key": "statement-changes",
+ "headline": "8 statements changed; 12 proofs changed.",
+ "declarations": {
+  "base": 463,
+  "head": 463
+ },
+ "classes": {
+  "proof": [
+   {
+    "name": "Finset.measurableSet_biInter"
+   },
+   {
+    "name": "Finset.measurableSet_biUnion"
+   },
+   {
+    "name": "Finset.nullMeasurableSet_biInter"
+   },
+   {
+    "name": "MeasurableSet.sInter"
+   },
+   {
+    "name": "MeasurableSet.sUnion"
+   },
+   {
+    "name": "MeasureTheory.IsStoppingTime.biInf"
+   },
+   {
+    "name": "MeasureTheory.IsStoppingTime.measurableSet_eq_of_countable_range"
+   },
+   {
+    "name": "MeasureTheory.NullMeasurableSet.sUnion"
+   },
+   {
+    "name": "MeasureTheory.VectorMeasure.IntegrableOn.biUnion_finite"
+   },
+   {
+    "name": "MeasureTheory.isStoppingTime_of_measurableSet_eq"
+   },
+   {
+    "name": "MeasureTheory.measure_iInter_eq_iInf_measure_iInter_le"
+   },
+   {
+    "name": "Set.Countable.measurableSet"
+   }
+  ],
+  "statement": [
+   {
+    "name": "MeasurableSet.biInter",
+    "detail": "∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {s : Set β},\n  s.Countable → (∀ b ∈ s, MeasurableSet (f b)) → MeasurableSet (⋂ b ∈ s, f b)\n        -> ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {p : β → Prop},\n  {b | p b}.Countable → (∀ (b : β), p b → MeasurableSet (f b)) → MeasurableSet (⋂ b, ⋂ (_ : p b), f b)",
+    "tier": "T4"
+   },
+   {
+    "name": "MeasurableSet.biUnion",
+    "detail": "∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {s : Set β},\n  s.Countable → (∀ b ∈ s, MeasurableSet (f b)) → MeasurableSet (⋃ b ∈ s, f b)\n        -> ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {p : β → Prop},\n  {b | p b}.Countable → (∀ (b : β), p b → MeasurableSet (f b)) → MeasurableSet (⋃ b, ⋃ (_ : p b), f b)",
+    "tier": "T4"
+   },
+   {
+    "name": "MeasureTheory.NullMeasurableSet.biInter",
+    "detail": "∀ {α : Type u_2} {β : Type u_3} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : β → Set α} {s : Set β},\n  s.Countable → (∀ b ∈ s, MeasureTheory.NullMeasurableSet (f b) μ) → MeasureTheory.NullMeasurableSet (⋂ b ∈ s, f b) μ\n        -> ∀ {α : Type u_2} {β : Type u_3} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : β → Set α} {p : β → Prop},\n  {b | p b}.Countable →\n    (∀ (b : β), p b → MeasureTheory.NullMeasurableSet (f b) μ) →\n      MeasureTheory.NullMeasurableSet (⋂ b, ⋂ (_ : p b), f b) μ",
+    "tier": "T4"
+   },
+   {
+    "name": "MeasureTheory.NullMeasurableSet.biUnion",
+    "detail": "∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {s : Set ι},\n  s.Countable → (∀ b ∈ s, MeasureTheory.NullMeasurableSet (f b) μ) → MeasureTheory.NullMeasurableSet (⋃ b ∈ s, f b) μ\n        -> ∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {p : ι → Prop},\n  {b | p b}.Countable →\n    (∀ (b : ι), p b → MeasureTheory.NullMeasurableSet (f b) μ) →\n      MeasureTheory.NullMeasurableSet (⋃ b, ⋃ (_ : p b), f b) μ",
+    "tier": "T4"
+   },
+   {
+    "name": "Set.Finite.measurableSet_biInter",
+    "detail": "∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {s : Set β},\n  s.Finite → (∀ b ∈ s, MeasurableSet (f b)) → MeasurableSet (⋂ b ∈ s, f b)\n        -> ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {p : β → Prop},\n  {b | p b}.Finite → (∀ (b : β), p b → MeasurableSet (f b)) → MeasurableSet (⋂ b, ⋂ (_ : p b), f b)",
+    "tier": "T4"
+   },
+   {
+    "name": "Set.Finite.measurableSet_biUnion",
+    "detail": "∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {s : Set β},\n  s.Finite → (∀ b ∈ s, MeasurableSet (f b)) → MeasurableSet (⋃ b ∈ s, f b)\n        -> ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {f : β → Set α} {p : β → Prop},\n  {b | p b}.Finite → (∀ (b : β), p b → MeasurableSet (f b)) → MeasurableSet (⋃ b, ⋃ (_ : p b), f b)",
+    "tier": "T4"
+   },
+   {
+    "name": "Set.Finite.nullMeasurableSet_biInter",
+    "detail": "∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {s : Set ι},\n  s.Finite → (∀ b ∈ s, MeasureTheory.NullMeasurableSet (f b) μ) → MeasureTheory.NullMeasurableSet (⋂ b ∈ s, f b) μ\n        -> ∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {p : ι → Prop},\n  {b | p b}.Finite →\n    (∀ (b : ι), p b → MeasureTheory.NullMeasurableSet (f b) μ) →\n      MeasureTheory.NullMeasurableSet (⋂ b, ⋂ (_ : p b), f b) μ",
+    "tier": "T4"
+   },
+   {
+    "name": "Set.Finite.nullMeasurableSet_biUnion",
+    "detail": "∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {s : Set ι},\n  s.Finite → (∀ b ∈ s, MeasureTheory.NullMeasurableSet (f b) μ) → MeasureTheory.NullMeasurableSet (⋃ b ∈ s, f b) μ\n        -> ∀ {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {f : ι → Set α} {p : ι → Prop},\n  {b | p b}.Finite →\n    (∀ (b : ι), p b → MeasureTheory.NullMeasurableSet (f b) μ) →\n      MeasureTheory.NullMeasurableSet (⋃ b, ⋃ (_ : p b), f b) μ",
+    "tier": "T4"
+   }
+  ]
+ }
+}

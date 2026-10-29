@@ -1,0 +1,50 @@
+base 44647.base.jsonl: 216 declarations
+head 44647.head.jsonl: 216 declarations
+SHAPE: mixed: docstring changes + de-duplication
+       10 docstring changes; 51 declarations now generated; 6 proofs changed.
+
+NEEDS ATTENTION: 1
+    !! CategoryTheory.Limits.reflectsSmallestColimits_of_reflectsColimits: docstring lost
+
+docstrings changed: 10
+    CategoryTheory.Limits.PreservesColimits  [reworded]
+    CategoryTheory.Limits.PreservesColimitsOfSize  [reworded]
+    CategoryTheory.Limits.PreservesLimitsOfSize  [reworded]
+    CategoryTheory.Limits.isColimitOfPreserves  [reworded]
+    CategoryTheory.Limits.isLimitOfPreserves  [reworded]
+    CategoryTheory.Limits.preservesColimitsOfShape_of_reflects_of_preserves  [reworded]
+    CategoryTheory.Limits.preservesColimitsOfSize_shrink  [reworded]
+    CategoryTheory.Limits.preservesLimitsOfShape_of_reflects_of_preserves  [reworded]
+    CategoryTheory.Limits.preservesLimitsOfSize_shrink  [reworded]
+    CategoryTheory.Limits.reflectsSmallestColimits_of_reflectsColimits  [lost]
+
+hand-written -> attribute-generated: 51
+    CategoryTheory.Limits.PreservesColimit.mk'
+    CategoryTheory.Limits.PreservesColimits
+    CategoryTheory.Limits.ReflectsColimits
+    CategoryTheory.Limits.comp_preservesColimit
+    CategoryTheory.Limits.comp_preservesColimits
+    CategoryTheory.Limits.comp_preservesColimitsOfShape
+    CategoryTheory.Limits.comp_reflectsColimit
+    CategoryTheory.Limits.comp_reflectsColimits
+    CategoryTheory.Limits.comp_reflectsColimitsOfShape
+    CategoryTheory.Limits.fullyFaithful_reflectsColimits
+    ... and 41 more (--verbose to list)
+
+proofs changed (statement unchanged): 6
+    CategoryTheory.Limits.id_preservesColimitsOfSize
+    CategoryTheory.Limits.id_reflectsColimits
+    CategoryTheory.Limits.isIso_app_coconePt_of_preservesColimit
+    CategoryTheory.Limits.preservesColimit_of_iso_diagram
+    CategoryTheory.Limits.preservesColimitsOfShape_of_equiv
+    CategoryTheory.Limits.reflectsColimit_of_iso_diagram
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+hand-written -> attribute-generated: 51
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  docstrings lost

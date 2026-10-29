@@ -1,0 +1,86 @@
+{
+ "sha": "c6257e9612003c73b51116e3195b86a70c7a9d39",
+ "shape": "deprecations",
+ "shape_key": "deprecations",
+ "headline": "8 declarations deprecated (8 renamed); nothing else changed.",
+ "declarations": {
+  "base": 401,
+  "head": 409
+ },
+ "classes": {
+  "deprecated": [
+   {
+    "name": "IsPrimitiveRoot.zmodEquivZPowers_apply_coe_int",
+    "note": "alias → IsPrimitiveRoot.zmodEquivZPowers_apply_intCast (new name)",
+    "tier": "T1",
+    "since": "2026-10-27",
+    "refs": [
+     "IsPrimitiveRoot.zmodEquivZPowers_apply_intCast"
+    ]
+   },
+   {
+    "name": "LiouvilleWith.ne_cast_int",
+    "note": "alias → LiouvilleWith.ne_intCast (new name)",
+    "tier": "T1",
+    "since": "2026-10-27",
+    "refs": [
+     "LiouvilleWith.ne_intCast"
+    ]
+   },
+   {
+    "name": "Rat.coe_int_num_of_den_eq_one",
+    "note": "alias → Rat.intCast_num_of_den_eq_one (new name)",
+    "tier": "T1",
+    "since": "2026-10-27",
+    "refs": [
+     "Rat.intCast_num_of_den_eq_one"
+    ]
+   },
+   {
+    "name": "ZMod.coe_int_inv_mul_eq_one",
+    "note": "alias → ZMod.intCast_inv_mul_eq_one (new name)",
+    "tier": "T1",
+    "since": "2026-10-27",
+    "refs": [
+     "ZMod.intCast_inv_mul_eq_one"
+    ]
+   },
+   {
+    "name": "ZMod.coe_int_isUnit_iff_isCoprime",
+    "note": "alias → ZMod.isUnit_intCast_iff_isCoprime (new name)",
+    "tier": "T1",
+    "since": "2026-10-27",
+    "refs": [
+     "ZMod.isUnit_intCast_iff_isCoprime"
+    ]
+   },
+   {
+    "name": "ZMod.coe_int_mul_inv_eq_one",
+    "note": "alias → ZMod.intCast_mul_inv_eq_one (new name)",
+    "tier": "T1",
+    "since": "2026-10-27",
+    "refs": [
+     "ZMod.intCast_mul_inv_eq_one"
+    ]
+   },
+   {
+    "name": "ZMod.coe_int_mul_val_inv",
+    "note": "alias → ZMod.intCast_mul_val_inv (new name)",
+    "tier": "T1",
+    "since": "2026-10-27",
+    "refs": [
+     "ZMod.intCast_mul_val_inv"
+    ]
+   },
+   {
+    "name": "ZMod.coe_int_val_inv_mul",
+    "note": "alias → ZMod.intCast_val_inv_mul (new name)",
+    "tier": "T1",
+    "since": "2026-10-27",
+    "refs": [
+     "ZMod.intCast_val_inv_mul"
+    ]
+   }
+  ]
+ }
+}

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from conftest import DATA_DIR
 
-from compareApi import compare, load
+from compareApi import attach_sem, compare, load
 
 FIXTURES = DATA_DIR / "fixtures"
 
@@ -16,6 +16,9 @@ FIXTURES = DATA_DIR / "fixtures"
 def delta(label: str):
     base, bmods = load(FIXTURES / f"{label}.base.jsonl")
     head, hmods = load(FIXTURES / f"{label}.head.jsonl")
+    if (FIXTURES / f"{label}.base.sem.jsonl").exists():
+        attach_sem(base, FIXTURES / f"{label}.base.sem.jsonl")
+        attach_sem(head, FIXTURES / f"{label}.head.sem.jsonl")
     return compare(base, head, bmods, hmods)
 
 
@@ -36,3 +39,64 @@ def test_44239_deletes_only_modules_deprecated_by_march() -> None:
     dates = sorted(it.since for it in d.items["mod-dep-removed"] + d.items["dep-removed"])
     assert ("2026-03-01", "2026-03-31") == (dates[0], dates[-1])
     assert not d.warnings()
+
+
+def test_38489_rename_with_no_alias_is_caught() -> None:
+    """The real miss: `tsum_biUnion'` took over `tsum_biUnion`, whose statement moved to
+    `tsum_iUnion`, and no alias was left. #45070 added it afterwards."""
+    d = delta("38489")
+    flagged = {it.name: it.warn for _, it in d.warnings()}
+    assert "onto ENNReal.tsum_biUnion" in flagged["ENNReal.tsum_biUnion'"]
+    assert "ENNReal.tsum_iUnion" in flagged["ENNReal.tsum_biUnion"]
+    assert len(flagged) == 2
+
+
+def test_45070_restoring_the_alias_is_a_deprecation() -> None:
+    d = delta("45070")
+    assert d.shape() == "deprecations"
+    assert [it.name for it in d.items["deprecated"]] == ["ENNReal.tsum_biUnion'"]
+
+
+def test_44826_eight_clean_renames() -> None:
+    d = delta("44826")
+    assert d.shape() == "deprecations"
+    assert d.count("deprecated") == 8
+    assert all("(new name)" in it.note for it in d.items["deprecated"])
+    assert not d.warnings()
+
+
+def test_43348_split_is_moves_plus_one_rename() -> None:
+    d = delta("43348")
+    assert d.count("moved") == 54 and d.count("mod-split") == 1
+    assert d.count("deprecated") == 1 and not d.warnings()
+
+
+def test_45302_universe_renames_are_not_statement_changes() -> None:
+    """`Type u` → `Type*` swapped the arguments of a universe `max`."""
+    d = delta("45302")
+    assert not d.items.get("statement")
+    assert d.count("moved") == 15
+
+
+def test_44647_to_dual_loses_a_docstring() -> None:
+    d = delta("44647")
+    assert d.count("dedup") == 51
+    assert [it.warn for _, it in d.warnings()] == ["docstring lost"]
+
+
+def test_45377_sees_norm_cast() -> None:
+    d = delta("45377")
+    assert d.shape() == "attribute changes"
+    notes = {it.name: it.note for it in d.items["attrs"]}
+    assert "−norm_cast" in notes["FunLike.coe_pow_eq_iterate"]
+
+
+def test_45118_golf_is_one_proof() -> None:
+    d = delta("45118")
+    assert d.shape() == "proof changes"
+    assert [it.name for it in d.items["proof"]] == ["SimpleGraph.Walk.IsHamiltonian.connected"]
+
+
+def test_45097_generalisation_changes_eight_statements() -> None:
+    d = delta("45097")
+    assert d.shape() == "statement changes" and d.count("statement") == 8

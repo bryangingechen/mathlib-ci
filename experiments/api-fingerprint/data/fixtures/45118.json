@@ -1,0 +1,17 @@
+{
+ "sha": "de6b2959405efda8b9347cff53116646ff7e0401",
+ "shape": "proof changes",
+ "shape_key": "proof-changes",
+ "headline": "Only proofs changed: 1 theorem, with no statement, attribute or docstring changing.",
+ "declarations": {
+  "base": 91,
+  "head": 91
+ },
+ "classes": {
+  "proof": [
+   {
+    "name": "SimpleGraph.Walk.IsHamiltonian.connected"
+   }
+  ]
+ }
+}

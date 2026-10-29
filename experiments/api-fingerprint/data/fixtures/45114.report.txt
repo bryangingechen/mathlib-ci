@@ -4,8 +4,8 @@ SHAPE: mixed: deprecations + additions
        2 deprecations; 2 new declarations.
 
 newly deprecated: 2
-    FreeAddMonoid.freeAddMonoidCongr_symm_of  [in favour of FreeAddMonoid.freeAddMonoidCongr_of; keeps its own proof (existing name)]
-    FreeMonoid.freeMonoidCongr_symm_of  [in favour of FreeMonoid.freeMonoidCongr_of; keeps its own proof (existing name)]
+    FreeAddMonoid.freeAddMonoidCongr_symm_of  [in favour of FreeAddMonoid.freeAddMonoidCongr_of (not an alias) (existing name)]
+    FreeMonoid.freeMonoidCongr_symm_of  [in favour of FreeMonoid.freeMonoidCongr_of (not an alias) (existing name)]
 
 new declarations: 2
     FreeAddMonoid.symm_freeAddMonoidCongr  [generated from FreeMonoid.symm_freeMonoidCongr]

@@ -1,0 +1,155 @@
+{
+ "sha": "8000f01d29bcdc39ff67a1a4248cc10adcf9ebb0",
+ "shape": "mixed: moves + docstring changes",
+ "shape_key": "mixed",
+ "headline": "15 moves; 2 module docstring changes; 3 proofs changed.",
+ "declarations": {
+  "base": 423,
+  "head": 423
+ },
+ "classes": {
+  "proof": [
+   {
+    "name": "LinearMap.CompatibleSMul.pi"
+   },
+   {
+    "name": "LinearMap.disjoint_single_single"
+   },
+   {
+    "name": "LinearMap.iSup_range_single"
+   }
+  ],
+  "moved": [
+   {
+    "name": "LinearMap.coe_proj",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.const",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.const_apply",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.pi",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.pi_apply",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.pi_comp",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.pi_eq_zero",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.pi_proj",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.pi_proj_comp",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.pi_zero",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.proj",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.proj_apply",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.proj_pi",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.proj_surjective",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   },
+   {
+    "name": "LinearMap.toAddMonoidHom_proj",
+    "note": "Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi",
+    "refs": [
+     "Mathlib.LinearAlgebra.Pi",
+     "Mathlib.Algebra.Module.Pi"
+    ]
+   }
+  ],
+  "mod-doc": [
+   {
+    "name": "Mathlib.Algebra.Module.Pi",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.LinearAlgebra.Pi",
+    "note": "changed"
+   }
+  ]
+ }
+}

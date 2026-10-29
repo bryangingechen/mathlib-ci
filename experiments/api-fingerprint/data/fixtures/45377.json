@@ -1,0 +1,22 @@
+{
+ "sha": "c4d1a41dfb2212d168247e4e56a1bca26e14d669",
+ "shape": "attribute changes",
+ "shape_key": "attribute-changes",
+ "headline": "2 attribute changes.",
+ "declarations": {
+  "base": 142,
+  "head": 142
+ },
+ "classes": {
+  "attrs": [
+   {
+    "name": "FunLike.coe_pow_eq_iterate",
+    "note": "−norm_cast −push_cast −simp"
+   },
+   {
+    "name": "pow_apply_eq_iterate",
+    "note": "−simp"
+   }
+  ]
+ }
+}

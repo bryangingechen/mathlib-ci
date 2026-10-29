@@ -1,0 +1,538 @@
+{
+ "sha": "b90676ddc53238062222ff273f900af570630c75",
+ "shape": "mixed: deprecations + moves + docstring changes",
+ "shape_key": "mixed",
+ "headline": "1 deprecation; 1 module split off; 54 moves; 8 docstring changes; 1 module docstring change; 11 proofs changed.",
+ "declarations": {
+  "base": 253,
+  "head": 255
+ },
+ "classes": {
+  "deprecated": [
+   {
+    "name": "Subgroup.derived_le_lower_central",
+    "note": "alias → Subgroup.derivedSeries_le_lowerCentralSeries_top (new name)",
+    "tier": "T1",
+    "since": "2026-10-19",
+    "refs": [
+     "Subgroup.derivedSeries_le_lowerCentralSeries_top"
+    ]
+   }
+  ],
+  "moved": [
+   {
+    "name": "AddSubgroup.IsDescendingCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.descending_central_series_ge_lower",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries.map",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_antitone",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_characteristic",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_isDescendingCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_le_self",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_map_subtype_le",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_mono",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_normal",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_one",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_pi_le",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_pi_of_finite",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_succ",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_succ_eq_bot",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_sum",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_zero",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_zero_eq_bot_iff",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.map_lowerCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.mem_lowerCentralSeries_succ_iff",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.self_le_normalizer_lowerCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.top_lowerCentralSeries_one",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.top_lowerCentralSeries_pi_le",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.top_lowerCentralSeries_pi_of_finite",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.top_lowerCentralSeries_sum",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "AddSubgroup.top_subtype_lowerCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.IsDescendingCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.descending_central_series_ge_lower",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries.map",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_antitone",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_characteristic",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_isDescendingCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_le_self",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_map_subtype_le",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_mono",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_normal",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_one",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_one_eq_bot_iff",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_pi_le",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_pi_of_finite",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_prod",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_succ",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_succ_eq_bot",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_zero",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.map_lowerCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.mem_lowerCentralSeries_succ_iff",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.self_le_normalizer_lowerCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.top_lowerCentralSeries_one",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.top_lowerCentralSeries_pi_le",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.top_lowerCentralSeries_pi_of_finite",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.top_lowerCentralSeries_prod",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   },
+   {
+    "name": "Subgroup.top_subtype_lowerCentralSeries",
+    "note": "Mathlib.GroupTheory.Nilpotent → Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "refs": [
+     "Mathlib.GroupTheory.Nilpotent",
+     "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries"
+    ]
+   }
+  ],
+  "doc": [
+   {
+    "name": "AddSubgroup.lowerCentralSeries",
+    "note": "reworded"
+   },
+   {
+    "name": "AddSubgroup.top_lowerCentralSeries_pi_le",
+    "note": "reworded"
+   },
+   {
+    "name": "AddSubgroup.top_lowerCentralSeries_pi_of_finite",
+    "note": "reworded"
+   },
+   {
+    "name": "AddSubgroup.top_lowerCentralSeries_sum",
+    "note": "reworded"
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries",
+    "note": "reworded"
+   },
+   {
+    "name": "Subgroup.top_lowerCentralSeries_pi_le",
+    "note": "reworded"
+   },
+   {
+    "name": "Subgroup.top_lowerCentralSeries_pi_of_finite",
+    "note": "reworded"
+   },
+   {
+    "name": "Subgroup.top_lowerCentralSeries_prod",
+    "note": "reworded"
+   }
+  ],
+  "proof": [
+   {
+    "name": "AddSubgroup.lowerCentralSeries_pi_le"
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_succ_eq_bot"
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_zero_eq_bot_iff"
+   },
+   {
+    "name": "AddSubgroup.top_lowerCentralSeries_pi_le"
+   },
+   {
+    "name": "AddSubgroup.top_lowerCentralSeries_pi_of_finite"
+   },
+   {
+    "name": "IsPGroup.isNilpotent"
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_one_eq_bot_iff"
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_pi_le"
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_succ_eq_bot"
+   },
+   {
+    "name": "Subgroup.top_lowerCentralSeries_pi_le"
+   },
+   {
+    "name": "Subgroup.top_lowerCentralSeries_pi_of_finite"
+   }
+  ],
+  "mod-split": [
+   {
+    "name": "Mathlib.GroupTheory.Nilpotent.LowerCentralSeries",
+    "note": "receives 54 moved declarations"
+   }
+  ],
+  "mod-doc": [
+   {
+    "name": "Mathlib.GroupTheory.Nilpotent",
+    "note": "changed"
+   }
+  ]
+ }
+}

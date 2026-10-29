@@ -1,0 +1,48 @@
+base 44425.base.jsonl: 197 declarations
+head 44425.head.jsonl: 195 declarations
+SHAPE: mixed: removals + deprecations + docstring changes
+       1 removal without deprecation; 19 deprecations; 1 module deprecated; 1 module docstring change.
+
+NEEDS ATTENTION: 1
+    !! FP.instInhabitedRMode: instance removed without a deprecation; decide whether one is needed
+
+removed without deprecation: 1
+    FP.instInhabitedRMode  (+1 under it)
+
+newly deprecated: 19
+    FP.Float  [in favour of Float (not an alias)]
+    FP.Float.Zero.valid  [no replacement]
+    FP.Float.instNeg  [no replacement]
+    FP.Float.isFinite  [no replacement]
+    FP.Float.isZero  [no replacement]
+    FP.Float.neg  [no replacement]
+    FP.Float.sign  [no replacement]
+    FP.Float.sign'  [no replacement]
+    FP.Float.zero  [no replacement]
+    FP.FloatCfg  [no replacement]
+    FP.RMode  [no replacement]
+    FP.ValidFinite  [no replacement]
+    FP.divNatLtTwoPow  [no replacement]
+    FP.emax  [no replacement]
+    FP.emin  [no replacement]
+    FP.instInhabitedFloat  [no replacement]
+    FP.prec  [no replacement]
+    FP.toRat  [no replacement]
+    Int.shift2  [no replacement]
+
+modules newly deprecated: 1
+    Mathlib.Data.FP.Basic  [now imports Mathlib.Algebra.Order.Group.Unbundled.Basic, Mathlib.Data.Nat.Size, Mathlib.Data.PNat.Defs, Mathlib.Data.Rat.Init, Mathlib.Data.Semiquot, Mathlib.Algebra.Ring.Int.Defs]
+
+module docstrings changed: 1
+    Mathlib.Algebra.Order.Interval.Basic  [changed]
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  declarations removed
+       19  deprecations changed

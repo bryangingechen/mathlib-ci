@@ -1,0 +1,17 @@
+base 45118.base.jsonl: 91 declarations
+head 45118.head.jsonl: 91 declarations
+SHAPE: proof changes
+       Only proofs changed: 1 theorem, with no statement, attribute or docstring changing.
+
+proofs changed (statement unchanged): 1
+    SimpleGraph.Walk.IsHamiltonian.connected
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: API-preserving, but nothing became attribute-generated
+         (a no-op for this check -- not a de-duplication)

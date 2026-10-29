@@ -2,7 +2,7 @@
  "sha": "4dc3912c3394dbf46f97c6fe75494ae9197b230f",
  "shape": "mixed: removals + statement changes + deprecations + additions + attribute changes",
  "shape_key": "mixed",
- "headline": "1 rename without an alias; 1 statement changed; 2 deprecations; 45 new declarations; 1 attribute change; 2 proofs changed.",
+ "headline": "1 rename without an alias; 1 statement changed; 2 deprecations; 45 new declarations; 1 attribute change; 1 proof changed.",
  "declarations": {
   "base": 530,
   "head": 577
@@ -194,9 +194,6 @@
    }
   ],
   "proof": [
-   {
-    "name": "PMF.mem_support_bind_iff"
-   },
    {
     "name": "PMF.support_bind"
    }

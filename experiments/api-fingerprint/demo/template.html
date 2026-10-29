@@ -85,6 +85,8 @@ table.fixtures { width: 100%; border-collapse: collapse; font-variant-numeric: t
 .compare-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
 .compare-head h2 { margin: 0; font-size: 20px; font-weight: 600; text-wrap: balance; }
 .compare-head .meta { color: var(--muted); font-size: 13px; }
+.compare-note { margin: 0; max-width: 80ch; }
+.compare { display: grid; gap: 14px; }
 .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 @media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } }
 .pane { display: grid; gap: 8px; min-width: 0; }
@@ -150,6 +152,7 @@ footer p { margin: 0; }
       <h2 id="cmp-title"></h2>
       <span class="meta" id="cmp-meta"></span>
     </div>
+    <p class="compare-note" id="cmp-note"></p>
     <div class="panes">
       <div class="pane">
         <div class="pane-label">Today</div>
@@ -220,6 +223,8 @@ function select(pr, push) {
   document.querySelectorAll("#rows tr").forEach((tr) => tr.setAttribute("aria-selected", tr.dataset.pr === f.pr));
   $("cmp-title").innerHTML = `<a href="${esc(f.url)}" target="_blank" rel="noopener">#${esc(f.pr)}</a> ${esc(f.title)}`;
   $("cmp-meta").textContent = `merged ${f.date} · ${f.toolchain} · ${f.sha.slice(0, 10)}`;
+  // The notes are ours, with `code` in backticks; everything else stays text.
+  $("cmp-note").innerHTML = esc(f.note).replace(/`([^`]+)`/g, "<code>$1</code>");
   renderMarkdown($("today"), f.today);
   renderMarkdown($("proposed"), f.proposed);
   if (push && location.hash !== "#pr-" + f.pr) history.replaceState(null, "", "#pr-" + f.pr);

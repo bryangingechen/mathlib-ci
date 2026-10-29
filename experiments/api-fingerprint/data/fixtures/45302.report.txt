@@ -1,0 +1,40 @@
+base 45302.base.jsonl: 423 declarations
+head 45302.head.jsonl: 423 declarations
+SHAPE: mixed: moves + docstring changes
+       15 moves; 2 module docstring changes; 3 proofs changed.
+
+moved to another module: 15
+    LinearMap.coe_proj  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.const  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.const_apply  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.pi  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.pi_apply  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.pi_comp  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.pi_eq_zero  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.pi_proj  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.pi_proj_comp  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.pi_zero  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.proj  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.proj_apply  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.proj_pi  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.proj_surjective  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+    LinearMap.toAddMonoidHom_proj  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]
+
+module docstrings changed: 2
+    Mathlib.Algebra.Module.Pi  [changed]
+    Mathlib.LinearAlgebra.Pi  [changed]
+
+proofs changed (statement unchanged): 3
+    LinearMap.CompatibleSMul.pi
+    LinearMap.disjoint_single_single
+    LinearMap.iSup_range_single
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: API-preserving, but nothing became attribute-generated
+         (a no-op for this check -- not a de-duplication)
