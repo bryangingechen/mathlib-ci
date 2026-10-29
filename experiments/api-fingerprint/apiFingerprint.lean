@@ -127,7 +127,7 @@ environment is unchecked, and a real gate should fail when an unchecked attribut
 that has not been explicitly classified as irrelevant. -/
 def coveredAttrs : Array Name :=
   #[`simp, `instance, `reducible, `irreducible, `semireducible, `implicit_reducible,
-    `instance_reducible, `deprecated, `ext]
+    `instance_reducible, `deprecated, `ext, `norm_cast, `push_cast]
 
 /-- Probe the curated attribute list. Parameters that are part of the API (instance
 priority, deprecation target, reducibility level) are folded into the tag.
@@ -135,10 +135,13 @@ priority, deprecation target, reducibility level) are folded into the tag.
 The simp set and the `@[ext]` name set are passed in rather than read here: both are
 O(library) to obtain, and reading them per declaration is quadratic over a whole
 library — invisible on one module, ruinous on `Mathlib`. See `collect`. -/
-def probeAttrs (simpThms : Meta.SimpTheorems) (extNms : NameSet) (n : Name) :
-    CoreM (Array String) := do
+def probeAttrs (simpThms : Meta.SimpTheorems) (extNms : NameSet)
+    (simpSets : Array (String × Meta.SimpTheorems)) (n : Name) : CoreM (Array String) := do
   let mut out : Array String := #[]
   if simpThms.isLemma (.decl n) then out := out.push "simp"
+  -- Attributes implemented as simp sets of their own (`norm_cast`'s three, `push_cast`).
+  for (tag, thms) in simpSets do
+    if thms.isLemma (.decl n) && !out.contains tag then out := out.push tag
   if simpThms.toUnfold.contains n then out := out.push "simp-unfold"
   if let some prio ← Meta.getInstancePriority? n then out := out.push s!"instance:{prio}"
   match ← getReducibilityStatus n with
@@ -271,6 +274,9 @@ def collect (roots : Array Name) (exact withPP : Bool) :
   -- Hoisted: both are O(library), and reading them per declaration is quadratic.
   let simpThms ← Meta.simpExtension.getTheorems
   let extNms := extNames env
+  let nc := Meta.NormCast.normCastExt
+  let simpSets := #[("norm_cast", ← nc.up.getTheorems), ("norm_cast", ← nc.down.getTheorems),
+    ("norm_cast", ← nc.squash.getTheorems), ("push_cast", ← Meta.NormCast.pushCastExt.getTheorems)]
   -- A full-`Mathlib` walk takes minutes and writes nothing until it ends; without this
   -- there is no way to tell a slow run from a hung one.
   let t0 ← IO.monoMsNow
@@ -289,7 +295,7 @@ def collect (roots : Array Name) (exact withPP : Bool) :
       typeHash := hashE lp ci.type
       valHash := if ci.isTheorem then none else ci.value?.map (hashE lp)
       docHash := (← findDocString? env n).map hash
-      attrs := ← probeAttrs simpThms extNms n
+      attrs := ← probeAttrs simpThms extNms simpSets n
       isProt := isProtected env n
       translFrom := back.find? n
       generated := generatedHeuristic env n

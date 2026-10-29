@@ -420,7 +420,10 @@ statement mentions, so renaming a definition changes the hash of every statement
 mentions it, and each would show up as a statement change. `semhash` resolves references by
 content instead, via `semantic_hash`'s `hashExpr` over its proof-irrelevant map, keeping
 binder explicitness significant (`{a}` → `(a)` breaks callers) and binder names not (as the
-fingerprint does). `compareApi.py --sem` uses it in two places: a new tier **T1s** ("same
+fingerprint does). It also emits `pf`, the declaration's own proof term hashed the same
+way. `semantic_hash`'s proof-relevant hash is not used for this: it resolves a cited
+theorem through that theorem's proof, so golfing one proof moved three hashes in #45118, two
+of them in theorems whose proofs merely cite the golfed one. `compareApi.py --sem` uses it in two places: a new tier **T1s** ("same
 statement up to renamed dependencies") ahead of the pretty-print screen, and as the first
 key when matching removals to additions as renames. It must be built with the toolchain of
 the checkout it reads; `semantic_hash` pins v4.32.0, but its source compiled unchanged on
@@ -443,6 +446,9 @@ messages and fences sized to their content.
 for names, statements and deprecations in those modules, which is all these shapes need.
 What it can miss: attributes added to an untouched module's declaration from a touched
 module (`attribute [simp] foo`), and instance-path changes in untouched downstream modules.
+It also skips commits that CI never built — those inside a bors batch, whose oleans are not
+in the cache — unless `ALLOW_BUILD=1`: #44826's head took 18 minutes to compile, and
+#45354's base would have taken longer.
 CI would dump everything. It passes `--exact` so that a root selects only that module: a
 deprecated stub such as `Mathlib.Algebra.TrivSqZeroExt` imports its replacement
 `…TrivSqZeroExt.Basic`, which the default prefix matching would also select on the base

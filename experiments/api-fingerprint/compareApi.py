@@ -140,6 +140,16 @@ def sem_of(row: dict, key: str):
     return (row.get("sem") or {}).get(key)
 
 
+def proof_key(b: dict, h: dict) -> str | None:
+    """Which `semhash` field compares proofs: `pf` (the theorem's own proof term) when both
+    sides have it; `h` (`semantic_hash`'s proof-relevant hash, which also moves when a cited
+    theorem's proof does) from older recordings; else none."""
+    for k in ("pf", "h"):
+        if sem_of(b, k) is not None and sem_of(h, k) is not None:
+            return k
+    return None
+
+
 def statement_tier(b: dict, h: dict) -> tuple[str, str]:
     """The full ladder, including the two tiers `classify_statement` is not asked about."""
     if b["t"] == h["t"]:
@@ -342,8 +352,11 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             date: datetime.date | None = None, cutoff: datetime.date | None = None) -> Delta:
     delta = Delta(base, head)
     bn, hn = set(base), set(head)
+    # `pf` is null for a declaration with no value (an inductive, an axiom), so check that the
+    # field was recorded at all.
     delta.proofs_compared = bool(base or head) and all(
-        sem_of(r, "h") is not None for r in [*base.values(), *head.values()])
+        "pf" in (r.get("sem") or {}) or "h" in (r.get("sem") or {})
+        for r in [*base.values(), *head.values()])
     removed, added = bn - hn, hn - bn
     partners = translation_partners(base)
 
@@ -543,8 +556,9 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         # statement held: where it does not but the fingerprint does, its hashes are being
         # thrown by something cosmetic (the order of a universe `max`, #45302), and so would
         # its proof hash be.
-        if (b["k"] == "thm" and tier in ("T1", "T1s") and sem_of(b, "h") is not None
-                and sem_of(b, "st") == sem_of(h, "st") and sem_of(b, "h") != sem_of(h, "h")):
+        pk = proof_key(b, h)
+        if (b["k"] == "thm" and tier in ("T1", "T1s") and pk
+                and sem_of(b, "st") == sem_of(h, "st") and sem_of(b, pk) != sem_of(h, pk)):
             delta.add("proof", Item(n))
         if b["a"] != h["a"]:
             plus = sorted(set(h["a"]) - set(b["a"]))

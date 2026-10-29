@@ -12,6 +12,8 @@
 # README for what it can miss.
 #
 # Writes OUTDIR/LABEL.{base,head}.jsonl, LABEL.report.txt, LABEL.md and LABEL.log, where
+# Commits CI never built (inside a bors batch) are skipped unless ALLOW_BUILD=1; see below.
+#
 # LABEL defaults to the short SHA. If SEMHASH names a built `semhash` executable (see
 # `semhash/`), each side also gets LABEL.{base,head}.sem.jsonl, and the comparison uses them.
 set -uo pipefail
@@ -39,7 +41,15 @@ dump_side () {  # side ref mods...
   for m in "${mods[@]}"; do files+=("${m//.//}.lean"); done
   echo "== $side at $ref: ${#mods[@]} modules" >>"$LOG"
   git -C "$WT" checkout --detach -q "$ref" 2>>"$LOG" || { echo "checkout"; return 1; }
-  ( cd "$WT" && lake exe cache get "${files[@]}" ) >>"$LOG" 2>&1
+  # A commit inside a bors batch was never built by CI, so its oleans are not in the cache and
+  # `lake build` would compile thousands of modules (18 minutes for #44826's head). Skip such
+  # commits unless ALLOW_BUILD is set.
+  local cachelog
+  cachelog=$(cd "$WT" && lake exe cache get "${files[@]}" 2>&1)
+  printf '%s\n' "$cachelog" >>"$LOG"
+  if grep -q "not found in the cache" <<<"$cachelog" && [ -z "${ALLOW_BUILD:-}" ]; then
+    echo "uncached at $ref (a bors-batch intermediate? ALLOW_BUILD=1 builds it)"; return 1
+  fi
   ( cd "$WT" && lake build "${mods[@]}" ) >>"$LOG" 2>&1 || { echo "build"; return 1; }
   ( cd "$WT" && lake env lean --run "$FP" --out "$OUT/$LABEL.$side.jsonl" --pp --exact "${mods[@]}" ) \
     >>"$LOG" 2>&1 || { echo "dump"; return 1; }
