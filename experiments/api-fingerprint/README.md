@@ -426,6 +426,11 @@ key when matching removals to additions as renames. It must be built with the to
 the checkout it reads; `semantic_hash` pins v4.32.0, but its source compiled unchanged on
 v4.35.0-rc3 and v4.36.0-rc1.
 
+**`semhash` cost**: on this 10-core laptop it hashes the whole import cone of a fixture's
+modules (205k–330k constants) in 4.5–7.5 s, after a 2–5 s import. The full `Mathlib`
+environment (~750k constants) should therefore take well under half a minute, small next
+to the fingerprint walk's ~6.5 min.
+
 **Rendering.** `renderDelta.py` keeps the current section's stamp and `+N` / `−M` counts,
 then adds the shape line, a GitHub `[!WARNING]` box for the changes that need attention, and
 one collapsible list per class. Every string that came from Lean source goes through an
@@ -473,12 +478,26 @@ of names that survived but changed (T4), and a changed name's *base* statement a
 new names. For #45070, a name that is new at the merge base but arrives already deprecated
 is classed as a deprecation, not an addition, so the fix reads as `deprecations`.
 
-**`semhash` cost**: on this 10-core laptop it hashes the whole import cone of a fixture's
-modules (205k–330k constants) in 4.5–7.5 s, after a 2–5 s import. The full `Mathlib`
-environment (~750k constants) should therefore take well under half a minute, small next
-to the fingerprint walk's ~6.5 min.
+### Phase 2 next steps
 
-## Next steps, roughly in order
+1. **Show it to contributors** (`demo/`) and collect which classes they want flagged, which
+   they want hidden, and how loud the warning box should be. Instance renames (#45301) are
+   the first open question: flagged now, worded as a decision rather than a violation.
+2. **The cheap tier first.** Removal annotations and both deprecation shapes need only name,
+   module, `dep`, `al`, `rs`, the module rows and a type hash, none of which needs
+   `loadExts := true`. Adding them to `dumpReasonableDecls.lean` would ship the most-used
+   part without the fingerprint's 3x cost. Measure that pass on all of `Mathlib`.
+3. **`semhash` in CI.** One extra executable built per toolchain, about 20 s on `Mathlib`. A
+   `--statement` option upstream in `semantic_hash`'s own `export` would remove the wrapper.
+4. **More fixtures**, on toolchains not yet installed: the v4.36.0-rc2 renames and
+   deprecations (#44887 across 28 files, #43856, #45098, #44956, #44840), one of the big
+   monthly deletions (#44240 on v4.35.0-rc4, #44903 on v4.35.0), and generalisation PRs
+   (#45244, #44829) to see how far T4 should be split into "backwards compatible" or not
+   (phase 1's re-elaboration route).
+5. **Wire into the comment**: `renderDelta.py` in place of `declsDiff.render_override`,
+   behind a label first, as phase 1's step 7 proposed.
+
+## Next steps for phase 1, roughly in order
 
 1. ~~**Measure `loadExts := true` on the full `Mathlib` environment.**~~ Done 2026-08-31; see
    *Cost at library scale*. The architecture holds: ~8 min and a 9.7 MB artifact, or ~13 min

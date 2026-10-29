@@ -275,9 +275,12 @@ def ancestor_in(name: str, names: set) -> str | None:
     return None
 
 
+def is_instance(row: dict) -> bool:
+    return any(a.startswith("instance:") for a in row["a"])
+
+
 def is_auto_instance(row: dict) -> bool:
-    return (any(a.startswith("instance:") for a in row["a"])
-            and row["n"].rsplit(".", 1)[-1].startswith("inst"))
+    return is_instance(row) and row["n"].rsplit(".", 1)[-1].startswith("inst")
 
 
 def translation_partners(decls: dict) -> dict:
@@ -423,6 +426,12 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
                 unmatched.discard(a)
                 if is_auto_instance(base[n]) and is_auto_instance(head[a]):
                     delta.add("inst-renamed", Item(n, f"→ {a}", refs=[a]))
+                elif is_instance(base[n]) and is_instance(head[a]):
+                    # Instances are rarely used by name, and mathlib deprecates only some
+                    # renamed ones, so this is a decision for the reviewer, not a violation.
+                    delta.add("renamed", Item(n, f"→ {a}", refs=[a], warn=f"instance renamed "
+                                              f"to {a} with no deprecated alias; decide whether "
+                                              "one is needed"))
                 else:
                     delta.add("renamed", Item(n, f"→ {a}", refs=[a], warn=f"renamed to {a} "
                                               "with no deprecated alias left behind"))
@@ -537,7 +546,8 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
     for m in sorted(set(bmods) & set(hmods)):
         bdm, hdm = bmods[m].get("dm"), hmods[m].get("dm")
         if hdm and not bdm:
-            imp = hmods[m].get("imp", [])
+            # Every module imports `Init`; the rest name the replacement.
+            imp = list(dict.fromkeys(i for i in hmods[m].get("imp", []) if i != "Init"))
             it = Item(m, "now imports " + ", ".join(imp) if imp else "", since=hdm.get("since") or "",
                       refs=imp)
             check_since(hdm, date, it)

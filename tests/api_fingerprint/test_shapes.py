@@ -147,6 +147,13 @@ class TestRemovals:
         assert names(d, "removed") == ["Foo"]
         assert d.folded["Foo"] == ["Foo.mk", "Foo.rec"]
 
+    def test_named_instance_rename_is_a_question_not_a_violation(self) -> None:
+        """#45301: `SemigroupPEmpty` became the auto-named `instSemigroupPEmpty`."""
+        base = [rec("SemigroupPEmpty", k="def", t=5, a=["instance:1000"])]
+        head = [rec("instSemigroupPEmpty", k="def", t=5, a=["instance:1000"])]
+        it = cmp(base, head).items["renamed"][0]
+        assert "decide whether one is needed" in it.warn
+
     def test_auto_named_instance_rename_is_noise(self) -> None:
         base = [rec("instFoo", k="def", t=5, a=["instance:1000"])]
         head = [rec("instFooBar", k="def", t=5, a=["instance:1000"])]
