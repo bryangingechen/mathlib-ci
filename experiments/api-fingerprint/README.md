@@ -40,6 +40,7 @@ reasons (see Findings). With a tier ladder, both pass.
 | `runPR.sh` | one merged commit end to end: works out the touched modules on each side, `cache get`, build, dump both sides, compare, render. With `SEMHASH=…/semhash` it also writes the rename-invariant hashes and compares with them. |
 | `semhash/` | a small Lake package around [`semantic_hash`](https://github.com/mathlib-initiative/semantic_hash) (pinned by commit): per declaration, a rename-invariant statement hash and the proof-irrelevant and proof-relevant semantic hashes. `semhash/build.sh TOOLCHAIN DEST` builds one copy per Lean toolchain. |
 | `probeExtensions.lean` | reproduces the two implementation gotchas below (`loadExts`, declaration ranges). Run it first if anything looks empty. |
+| `entriesCheck/` | `check.sh WORKTREE [ROOT …]` compiles two small modules built to hit the edge cases of `apiFingerprint.lean --entries`, dumps them (and any ROOTs) with and without `--entries`, and fails on any difference. See *Attributes without `loadExts`*. |
 | `importProbe.lean` | times `loadExts := false` against `true` on a whole environment — the one cost the fingerprint dump adds to the existing CI step. |
 | `sweep.sh` | runs a list of commits end to end through one worktree: checkout, `cache get`, build, dump both sides, compare. One TSV row per commit. |
 | `summarize.py` | folds a directory of `compareApi.py` reports into one row per commit. |
@@ -278,8 +279,11 @@ The first two are reproduced by `probeExtensions.lean`; the third by any full-li
   exit, so extension states would dangle. Under that setting the simp set, the instance table
   and every `NameMapExtension` — including both translation maps — read as **empty**, with no
   error. Worse, the accessors that consult module data directly keep working (declaration
-  ranges, `deprecated`, reducibility), so a half-broken dump looks plausible. Use
-  `importModules … (loadExts := true)` and forgo `freeRegions`.
+  ranges, `deprecated`, most of reducibility), so a half-broken dump looks plausible. Use
+  `importModules … (loadExts := true)` and forgo `freeRegions`, or `--entries` (see
+  *Attributes without `loadExts`*), which builds the states it needs itself. "Most of
+  reducibility": a status set outside the declaration's own module lives in extension state,
+  and so does the matcher info behind `rs` for `foo.match_1.congr_eq_1`.
 - **Attribute probes are O(library) each.** `simpExtension.getTheorems` rebuilds the simp
   set and the `@[ext]` extension exposes only a `DiscrTree` with no per-name lookup, so a
   `probeAttrs` that reads either one is quadratic when called per declaration. On a
@@ -518,6 +522,56 @@ names. Two causes, both cosmetic:
 the same declarations. That is worth reporting upstream. Meanwhile `compareApi.py` reports a
 proof change only where `semhash` agrees that the statement is unchanged.
 
+### Attributes without `loadExts`
+
+`loadExts := true` costs +55 s on `Mathlib` (*Cost at library scale*), and the attribute
+probes and translation maps were most of the reason for it. But an extension's state is only a
+fold of per-module entries, and the import stores those entries whatever `loadExts` says: in
+v4.36.0-rc1, `finalizeImport` calls `setImportedEntries` unconditionally, and the flag gates
+only `finalizePersistentExtensions`, which runs the import hooks. So
+`apiFingerprint.lean --entries` imports with `loadExts := false` and builds only what it reads:
+
+* matcher info, cross-module reducibility and both translation maps are plain maps. Their own
+  import hooks run one at a time (`loadExt`), so Lean's accessors work unchanged;
+* the simp sets, instances and `ext` are discrimination trees, the expensive part of the full
+  import, and nothing reads the trees. Their entries are folded into name sets instead.
+
+Checked 2026-10-31 in `.worktrees/api-probe` at `91cc66b80f7` (v4.36.0-rc1), the head of #44425:
+
+| compared with the full import | rows | result |
+|---|---|---|
+| the #44425 head modules, against `data/fixtures/44425.head.jsonl` | 195 declarations, 2 modules | identical on every field except `s` |
+| all 603 Mathlib modules in those modules' import cone | 34,244 declarations, 603 modules | byte-identical |
+| `entriesCheck/`: the cases the cone lacks | 41 rows | byte-identical |
+
+The cone exercised 26,833 `simp` lemmas, 3 `simp ←`, 701 `norm_cast`/`push_cast`, 12,488
+instances, 149 `ext` and 10,014 translations, but no reducibility set from another module:
+Lean refuses that without `set_option allowUnsafeReducibility true`. `entriesCheck/` covers it,
+along with `simp ←` added in a later module, `attribute [-simp]` (not persisted), a second
+instance priority, `scoped` attributes and a realised `match_1.congr_eq_1`.
+
+Two fields broke on the way and are now handled: `rs` for `…match_1.congr_eq_N` (8 rows),
+because `isReservedName` asks the matcher-info extension; and cross-module reducibility. Both
+matter for the cheap tier, which reads `rs` too.
+
+What `--entries` cannot do, so the dumper rejects the combination:
+
+* `--pp`. Without the delaborator and notation state, `ppExpr` prints `Eq a b` and `Nat` for
+  `a = b` and `ℕ`; 142 of the fixture's 195 types differed. The T2/T3 screens need the full
+  import.
+* `--attrs-out`. The imported modules' `initialize` blocks run only inside
+  `finalizePersistentExtensions` (`runInitAttrs`), so attributes they register (Aesop rule
+  sets, `register_simp_attr` simp sets, …) are missing: 187 listed against 317. The
+  unclassified-attribute meta-check needs the full import, but could run on master only. The
+  same is why everything `--entries` reads must come from the dumper's own imports, whose
+  initializers did run: Lean core, `Mathlib.Tactic.ToDual`/`ToAdditive` and Batteries' `alias`.
+
+Not yet measured: what `--entries` saves. The `loadExt` hooks are small maps; the folds replace
+the simp and instance discrimination trees.
+
+`scoped` attributes are invisible in both modes, so making an instance `scoped` reads as losing
+`instance`. That is the behaviour the fixtures were recorded with, and a decision for later.
+
 ### Phase 2 next steps
 
 1. **Show it to contributors** (`demo/`) and collect which classes they want flagged, which
@@ -526,7 +580,10 @@ proof change only where `semhash` agrees that the statement is unchanged.
 2. **The cheap tier first.** Removal annotations and both deprecation shapes need only name,
    module, `dep`, `al`, `rs`, the module rows and a type hash, none of which needs
    `loadExts := true`. Adding them to `dumpReasonableDecls.lean` would ship the most-used
-   part without the fingerprint's 3x cost. Measure that pass on all of `Mathlib`.
+   part without the fingerprint's 3x cost. Measure that pass on all of `Mathlib`. With
+   `--entries` (*Attributes without `loadExts`*), attributes and translation provenance can
+   join it; only `--pp` still needs the full import. Measure `--entries` on all of `Mathlib`
+   against the full import, field by field.
 3. **`semhash` in CI.** One extra executable built per toolchain, about 20 s on `Mathlib`. A
    `--statement` option upstream in `semantic_hash`'s own `export` would remove the wrapper.
 4. **More fixtures**, on toolchains not yet installed: the v4.36.0-rc2 renames and

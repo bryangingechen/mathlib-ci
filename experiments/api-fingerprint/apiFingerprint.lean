@@ -50,11 +50,16 @@ After the declarations, one line per *module* under the roots:
 ## Usage
 
 ```
-lake env lean --run apiFingerprint.lean [--out FILE] [--attrs-out FILE] [--pp] ROOT [ROOT ...]
+lake env lean --run apiFingerprint.lean [--out FILE] [--attrs-out FILE] [--pp] [--entries] ROOT [ROOT ...]
 ```
 
 `--pp` pretty-prints every type. That is fine for one module but has not been measured on
 all of `Mathlib`; see the handoff notes.
+
+`--entries` imports with `loadExts := false`, as `dumpReasonableDecls.lean` does, and reads
+attributes and translations from the per-module entries instead of the extension states. See
+*Attributes from module entries*. It cannot be combined with `--pp` or `--attrs-out`, which
+need the full import.
 
 ## Known gaps
 
@@ -163,6 +168,123 @@ def extNames (env : Environment) : NameSet :=
 def unclassifiedAttrs (env : Environment) : Array Name :=
   (getAttributeNames env).toArray.filter (!coveredAttrs.contains ·) |>.qsort (·.lt ·)
 
+/-! ## Attributes from module entries (`--entries`)
+
+`probeAttrs` and `translationSources` read extension *states*: the simp set, the instance
+table, the translation maps. Those exist only after `importModules (loadExts := true)` has
+run every registered extension's import hook, which costs +55 s and +350 MB on `Mathlib`.
+A state is only a fold of per-module entries, though, and `finalizeImport` stores those
+entries whether or not `loadExts` is set: the flag gates only `finalizePersistentExtensions`.
+So `--entries` leaves `loadExts` off, as `dumpReasonableDecls.lean` does, and builds only
+the states it needs, in one of two ways:
+
+* **Plain maps** — matcher info, reducibility set from a later module, both translation
+  maps — get their own import hook run (`loadExt`), exactly as `loadExts := true` would.
+  Lean's own accessors then work unchanged. Without the first, `isReservedName` misses
+  `foo.match_1.congr_eq_1`; without the second, `getReducibilityStatus` misses
+  `attribute [irreducible] foo` written outside `foo`'s module.
+* **Discrimination trees** — the simp sets, instances, `ext` — are what makes the full
+  import expensive, and nothing here reads a tree. Their entries are folded into name sets
+  instead, mirroring each extension's `addEntry`. Only `global` entries count: `scoped`
+  ones apply inside their namespace, so the top-level state the probes read lacks them too.
+  Erasing (`attribute [-simp] foo`) changes only the current file's state and writes no
+  entry, so the entries are complete. -/
+
+/-- Run one extension's own import hook over its stored entries and install the result: what
+`loadExts := true` does for every registered extension (`finalizePersistentExtensions`), here
+for one, with the same `.sync` and `.unlogged` it uses there. -/
+def loadExt {α β σ : Type} [Inhabited σ] (ext : PersistentEnvExtension α β σ)
+    (env : Environment) : IO Environment := do
+  let s := ext.toEnvExtension.getState (asyncMode := .sync) env
+  IO.eprintln s!"entries: {s.importedEntries.foldl (· + ·.size) 0} for {ext.name}"
+  let state ← ext.addImportedFn s.importedEntries { env, opts := {} }
+  return ext.toEnvExtension.setState (asyncMode := .sync) (log := .unlogged) env { s with state }
+
+/-- The plain-map states that `collect` reads in `--entries` mode. -/
+def loadMapExts (env : Environment) : IO Environment := do
+  let translations (t : Mathlib.Tactic.Translate.TranslateData) :
+      PersistentEnvExtension _ _ (List _ × Thunk (NameMap _)) := t.translations
+  let env ← loadExt Match.Extension.extension env
+  let env ← loadExt reducibilityExtraExt.ext env
+  let env ← loadExt (translations Mathlib.Tactic.ToAdditive.data) env
+  loadExt (translations Mathlib.Tactic.ToDual.data) env
+
+/-- The global entries of a scoped extension, in import order. -/
+def globalEntries {α β σ : Type} [Inhabited (ScopedEnvExtension.StateStack α β σ)]
+    (env : Environment) (ext : ScopedEnvExtension α β σ) : Array α := Id.run do
+  let mut out := #[]
+  for i in [:env.header.moduleNames.size] do
+    for e in ext.ext.getModuleEntries env i do
+      if let .global a := e then out := out.push a
+  return out
+
+/-- What `SimpTheorems.isLemma (.decl n)` and `toUnfold.contains n` answer, for one simp set:
+the `.decl` origins with `inv := false` (`fwd`) and `inv := true` (`bwd`, from `simp ←`), and
+the definitions to unfold. -/
+structure SimpNames where
+  fwd        : NameSet := {}
+  bwd        : NameSet := {}
+  toUnfold   : NameSet := {}
+  unfoldThms : NameMap (Array Name) := {}
+  deriving Inhabited
+
+/-- `SimpTheorems.eraseCore` on the sets above, including its walk over equation lemmas. -/
+partial def SimpNames.erase (s : SimpNames) (n : Name) (inv : Bool) : SimpNames :=
+  let s := if inv then { s with bwd := s.bwd.erase n } else { s with fwd := s.fwd.erase n }
+  let s := { s with toUnfold := s.toUnfold.erase n }
+  match s.unfoldThms.find? n with
+  | some thms => thms.foldl (fun s t => s.erase t false) s
+  | none => s
+
+/-- `SimpTheorems.addSimpEntry` on the sets above. Adding `← n` drops a forward `n`, and the
+other way round (`eraseFwdIfBwd`, lean4#4290). -/
+def SimpNames.add (s : SimpNames) : SimpEntry → SimpNames
+  | .thm { origin := .decl n _ inv, .. } =>
+    let s := if (if inv then s.fwd else s.bwd).contains n then s.erase n !inv else s
+    if inv then { s with bwd := s.bwd.insert n } else { s with fwd := s.fwd.insert n }
+  | .thm _ => s
+  | .toUnfold n => { s with toUnfold := s.toUnfold.insert n }
+  | .toUnfoldThms n thms => { s with unfoldThms := s.unfoldThms.insert n thms }
+
+def simpNames (env : Environment) (ext : SimpExtension) : SimpNames :=
+  (globalEntries env ext).foldl SimpNames.add {}
+
+/-- The discrimination-tree states `probeAttrs` reads, as name sets. -/
+structure EntryIndex where
+  simp     : SimpNames
+  simpSets : Array (String × SimpNames)
+  /-- `addInstanceEntry` keeps the last entry for a name. -/
+  instPrio : NameMap Nat
+  ext      : NameSet
+
+def EntryIndex.build (env : Environment) : EntryIndex :=
+  let nc := Meta.NormCast.normCastExt
+  { simp := simpNames env Meta.simpExtension
+    -- the same tags, in the same order, as `collect` passes to `probeAttrs`
+    simpSets := #[("norm_cast", simpNames env nc.up), ("norm_cast", simpNames env nc.down),
+      ("norm_cast", simpNames env nc.squash),
+      ("push_cast", simpNames env Meta.NormCast.pushCastExt)]
+    instPrio := (globalEntries env Meta.instanceExtension).foldl (init := {}) fun m e =>
+      match e.globalName? with
+      | some n => m.insert n e.priority
+      | none => m
+    ext := (globalEntries env Meta.Ext.extExtension).foldl (·.insert ·.declName) {} }
+
+/-- `probeAttrs`, answered from an `EntryIndex` and an environment that has been through
+`loadMapExts`. Must produce exactly the same tags. -/
+def entryAttrs (env : Environment) (ix : EntryIndex) (n : Name) : Array String := Id.run do
+  let mut out : Array String := #[]
+  if ix.simp.fwd.contains n then out := out.push "simp"
+  for (tag, s) in ix.simpSets do
+    if s.fwd.contains n && !out.contains tag then out := out.push tag
+  if ix.simp.toUnfold.contains n then out := out.push "simp-unfold"
+  if let some prio := ix.instPrio.find? n then out := out.push s!"instance:{prio}"
+  match getReducibilityStatusCore env n with
+  | .semireducible => pure ()
+  | s => out := out.push s!"reducibility:{s.toAttrString}"
+  if ix.ext.contains n then out := out.push "ext"
+  return out.qsort (· < ·)
+
 /-! ## Provenance -/
 
 /-- A *hand-written* declaration's `selectionRange` (its `declId`) sits strictly inside its
@@ -267,16 +389,27 @@ def inAnyRoot (env : Environment) (roots : Array Name) (exact : Bool) (n : Name)
   | none => roots.isEmpty
   | some m => underRoots roots exact m
 
-def collect (roots : Array Name) (exact withPP : Bool) :
+def collect (roots : Array Name) (exact withPP entries : Bool) :
     MetaM (Array (Name × Fingerprint)) := do
   let env ← getEnv
   let back := translationSources env
-  -- Hoisted: both are O(library), and reading them per declaration is quadratic.
-  let simpThms ← Meta.simpExtension.getTheorems
-  let extNms := extNames env
-  let nc := Meta.NormCast.normCastExt
-  let simpSets := #[("norm_cast", ← nc.up.getTheorems), ("norm_cast", ← nc.down.getTheorems),
-    ("norm_cast", ← nc.squash.getTheorems), ("push_cast", ← Meta.NormCast.pushCastExt.getTheorems)]
+  let attrsOf : Name → CoreM (Array String) ← if entries then
+      let ix := EntryIndex.build env
+      -- An empty set here means a read went wrong, not that the library has none.
+      IO.eprintln s!"entries: {ix.simp.fwd.size} simp (+{ix.simp.bwd.size} ←), \
+        {ix.simp.toUnfold.size} simp-unfold, \
+        {ix.simpSets.foldl (· + ·.2.fwd.size) 0} norm_cast/push_cast, \
+        {ix.instPrio.size} instances, {ix.ext.size} ext, {back.size} translations"
+      pure fun n => pure (entryAttrs env ix n)
+    else do
+      -- Hoisted: both are O(library), and reading them per declaration is quadratic.
+      let simpThms ← Meta.simpExtension.getTheorems
+      let extNms := extNames env
+      let nc := Meta.NormCast.normCastExt
+      let simpSets := #[("norm_cast", ← nc.up.getTheorems), ("norm_cast", ← nc.down.getTheorems),
+        ("norm_cast", ← nc.squash.getTheorems),
+        ("push_cast", ← Meta.NormCast.pushCastExt.getTheorems)]
+      pure (probeAttrs simpThms extNms simpSets)
   -- A full-`Mathlib` walk takes minutes and writes nothing until it ends; without this
   -- there is no way to tell a slow run from a hung one.
   let t0 ← IO.monoMsNow
@@ -295,7 +428,7 @@ def collect (roots : Array Name) (exact withPP : Bool) :
       typeHash := hashE lp ci.type
       valHash := if ci.isTheorem then none else ci.value?.map (hashE lp)
       docHash := (← findDocString? env n).map hash
-      attrs := ← probeAttrs simpThms extNms simpSets n
+      attrs := ← attrsOf n
       isProt := isProtected env n
       translFrom := back.find? n
       generated := generatedHeuristic env n
@@ -334,6 +467,7 @@ structure DumpConfig where
   attrsOut  : Option System.FilePath := none
   withPP    : Bool := false
   exact     : Bool := false
+  entries   : Bool := false
   roots     : Array Name := #[]
 
 def helpText : String :=
@@ -347,6 +481,8 @@ Options:
       --attrs-out FILE  write registered attributes that are NOT checked, one per line
       --pp              also record the pretty-printed type of every declaration
       --exact           select only the ROOT modules themselves, not modules under them
+      --entries         import with loadExts := false and read attributes and translations
+                        from per-module entries instead of extension states
   -h, --help            show this message
 
 Each ROOT is a module name (e.g. Mathlib.Order.Bounds.Basic, or Mathlib). It is imported,
@@ -358,6 +494,7 @@ partial def parseArgs : List String → DumpConfig → IO DumpConfig
   | "-h" :: _, _ | "--help" :: _, _ => do IO.println helpText; IO.Process.exit 0
   | "--pp" :: r, cfg => parseArgs r { cfg with withPP := true }
   | "--exact" :: r, cfg => parseArgs r { cfg with exact := true }
+  | "--entries" :: r, cfg => parseArgs r { cfg with entries := true }
   | "-o" :: f :: r, cfg | "--out" :: f :: r, cfg => parseArgs r { cfg with out := f }
   | "--attrs-out" :: f :: r, cfg => parseArgs r { cfg with attrsOut := some f }
   | a :: r, cfg =>
@@ -372,10 +509,11 @@ unsafe def run (cfg : DumpConfig) : IO Unit := do
   -- regions afterwards, which would dangle extension states). Under that setting the simp
   -- set, the instance table and EVERY `NameMapExtension` — including `to_additive`'s and
   -- `to_dual`'s translation maps — silently read as empty. So: `importModules` with
-  -- `loadExts := true`, and no `freeRegions`.
+  -- `loadExts := true`, and no `freeRegions`. `--entries` does without the states.
   let env ← importModules (cfg.roots.map ({ module := · })) {} (trustLevel := 1024)
-    (loadExts := true)
-  let (rows, _) ← ((collect cfg.roots cfg.exact cfg.withPP).run' {} {}).toIO
+    (loadExts := !cfg.entries)
+  let env ← if cfg.entries then loadMapExts env else pure env
+  let (rows, _) ← ((collect cfg.roots cfg.exact cfg.withPP cfg.entries).run' {} {}).toIO
     { fileName := "<apiFingerprint>", fileMap := default } { env }
   let mods := env.allImportedModuleNames.filterMap fun m =>
     if underRoots cfg.roots cfg.exact m then (env.getModuleIdx? m).map (·, m) else none
@@ -394,6 +532,12 @@ def main (args : List String) : IO UInt32 := do
   if cfg.roots.isEmpty then
     IO.eprintln "error: at least one ROOT module is required\n"
     IO.eprintln helpText
+    return 1
+  -- Both read state `--entries` does not build: the delaborators and notation behind `ppExpr`
+  -- (without them `=` prints as `Eq`), and attributes registered by imported modules (130 of
+  -- the 317 in `Mathlib.Data.FP.Basic`'s import cone, such as Aesop's rule sets).
+  if cfg.entries && (cfg.withPP || cfg.attrsOut.isSome) then
+    IO.eprintln "error: --pp and --attrs-out need the full import; drop --entries"
     return 1
   unsafe run cfg
   return 0
