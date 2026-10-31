@@ -23,11 +23,13 @@ setting the simp set, the instance table, and *every* `NameMapExtension` (includ
 `to_additive`'s and `to_dual`'s translation maps) read as **empty**, with no error.
 
 Confusingly, the accessors that consult module data directly do keep working —
-declaration ranges, `deprecated`, reducibility — so a half-broken dump looks plausible.
+declaration ranges, `deprecated`, most of reducibility — so a half-broken dump looks
+plausible.
 
-Anything attribute-aware must call `importModules` with `loadExts := true` and forgo
-`freeRegions`. The cost of that on the whole `Mathlib` environment is unmeasured, and is
-the main open risk to the "no extra build cost" claim.
+So anything attribute-aware either calls `importModules` with `loadExts := true` and forgoes
+`freeRegions` (+55 s and +350 MB on `Mathlib`, measured by `importProbe.lean`), or builds the
+states it needs from the per-module entries, which are stored either way. The second is
+`apiFingerprint.lean --entries`; see the README's *Attributes without `loadExts`*.
 
 ## 2. Provenance is recoverable from declaration ranges, by coincidence
 

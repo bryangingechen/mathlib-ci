@@ -34,7 +34,7 @@ reasons (see Findings). With a tier ladder, both pass.
 
 | file | what it is |
 |---|---|
-| `apiFingerprint.lean` | the dumper. Emits one JSON line per declaration: kind, normalised type hash, value hash, docstring hash, curated attribute set, `protected`, translation provenance, generated-flag, module, deprecation entry, alias target, reserved-name flag, and optionally the pretty-printed type; then one line per module (`deprecated_module` status, module-doc hash). |
+| `apiFingerprint.lean` | the dumper. Emits one JSON line per declaration: kind, normalised type hash, value hash, docstring hash, curated attribute set, `protected`, translation provenance, generated-flag, module, deprecation entry, alias target, reserved-name flag, and optionally the pretty-printed type; then one line per module (`deprecated_module` status, module-doc hash). With `--entries` it imports with `loadExts := false` and reads attributes and translations from per-module entries, for the same output without `--pp`. |
 | `compareApi.py` | the comparator. Puts every difference between two dumps into a change class, names the PR's shape, flags changes that need a reviewer, and prints a report. Statement differences go through the tier ladder T1–T4. Still prints the original de-duplication verdict, and by default still exits non-zero unless the delta is a pure de-duplication (`--expect` changes that). |
 | `renderDelta.py` | renders the classified delta as the Markdown body of the PR-summary comment's `#### Declarations diff (Lean)` section. |
 | `runPR.sh` | one merged commit end to end: works out the touched modules on each side, `cache get`, build, dump both sides, compare, render. With `SEMHASH=…/semhash` it also writes the rename-invariant hashes and compares with them. |
@@ -50,7 +50,7 @@ reasons (see Findings). With a tier ladder, both pass.
 | `data/candidate-commits.txt` | 60 historical "use `to_dual` / `to_additive`" commits, for a larger run. |
 | `data/sweep-433/` | the 8 of those that run on v4.33.0-rc2, swept end to end: per-commit reports and a summary table. |
 | `data/fixtures/` | phase 2: real PRs run through `runPR.sh` — both dumps, the report, the rendered Markdown and the JSON delta for each. |
-| `CI_INTEGRATION.md` | what would ship into mathlib's CI and where, why the Lean/Python split stays and the shell scripts don't, and how to edit the Lean files in VS Code. |
+| `CI_INTEGRATION.md` | what would ship into mathlib's CI and where (the dump runs in mathlib4's `post_steps` job), a proposed order of work, why the Lean/Python split stays and the shell scripts don't, and how to edit the Lean files in VS Code. |
 
 If this becomes production code, `apiFingerprint.lean` belongs next to
 `dumpReasonableDecls.lean` in `scripts/pr_summary/` — ideally merged into it, since both
@@ -127,7 +127,9 @@ Three things follow:
 
 * **`loadExts := true` is not free but is affordable** — +55 s and +350 MB on the import,
   about 2.4x. It buys the extension state without which the translation maps, the simp set
-  and the instance table all read as empty (finding 5).
+  and the instance table all read as empty (finding 5). Since 2026-10-31 it is needed only
+  for `--pp`: `--entries` gets every other field without it (*Attributes without
+  `loadExts`*). What that saves is not yet measured.
 * **`--pp` can ship in the artifact.** This was the doubt: pretty-printed types were
   expected to force a fetch-on-demand design. They cost 2.3x the raw bytes but only
   **20.3 MB gzipped**, and pretty-printing merely doubles the walk instead of dominating it.
@@ -420,7 +422,9 @@ one record per module (`deprecated_module`, module-doc hash, and the imports of 
 deprecated module, which name its replacement). None of these needs `loadExts := true`:
 the deprecation shapes could be served by the cheap `dumpReasonableDecls` pass extended
 with these fields plus a type hash, without the 3x cost of the full fingerprint. Not yet
-measured.
+measured. One exception, found later: `rs` for `foo.match_1.congr_eq_1` asks the matcher-info
+extension, so it needs that one state; `--entries` builds it (*Attributes without
+`loadExts`*).
 
 **Rename-invariant hashes** (`semhash/`). The fingerprint's own hash names every constant a
 statement mentions, so renaming a definition changes the hash of every statement that
@@ -630,6 +634,21 @@ the simp and instance discrimination trees.
 
 ## Picking this up fresh
 
+**Attributes without `loadExts`, as of 2026-10-31** (`92e1c35`):
+
+* **Done.** `apiFingerprint.lean --entries`, checked byte-identical against the full import
+  on 34,244 declarations and on `entriesCheck/`; see *Attributes without `loadExts`*. Also
+  `CI_INTEGRATION.md` revised: where the dump really runs (`post_steps`, not the build job)
+  and a proposed order of work (*Rollout*).
+* **The obvious next move** is to measure, which was deferred because the machine was busy:
+  `--entries` against the full import on all of `Mathlib`, ideally on a GitHub-hosted runner,
+  since `post_steps` runs on one with a 30-minute timeout. Also time the walk field by field;
+  nobody knows how its 388 s split.
+* **Watch out for**: anything `--entries` reads must be registered by the dumper's own
+  imports, because imported modules' `initialize` blocks do not run without `loadExts`. A new
+  probe on an extension from elsewhere reads as empty, silently: run `entriesCheck/check.sh`
+  and watch the `entries:` counts on stderr.
+
 **Phase 2, as of 2026-10-29** (`1e4d08f` … on `prototype/api-fingerprint`):
 
 * **Done.** Change classes and shapes (`compareApi.py`), the Markdown section
@@ -671,7 +690,8 @@ the simp and instance discrimination trees.
   `d390e9b73ccc` (base `1f5dc56d5f6`); all four on `leanprover/lean4:v4.33.0-rc2`.
 - `Mathlib.Order.Bounds.Basic` is a good probe module: small import cone (157 cached modules,
   407 build jobs), and it uses `to_dual`, `@[simp]`, `(attr := simp)` and `to_dual none`.
-- The CI hook points: `.github/workflows/build_template.yml` (the dump step, ~line 830) and
+- The CI hook points: `.github/workflows/build_template.yml` (the dump step, in the
+  `post_steps` job: ~line 1034 at mathlib4 `70078b363d0`) and
   `.github/workflows/decls-diff.yml` (base-artifact lookup, comment patching) in mathlib4;
   `scripts/pr_summary/dumpReasonableDecls.lean`, `declsDiff.py`,
   `.github/actions/decls-diff/action.yml` here.
@@ -681,7 +701,13 @@ the simp and instance discrimination trees.
   v4.33.0-rc2 reproduces `data/42362-head.jsonl` byte for byte. Both are worth repeating after
   a toolchain bump, since the two things most likely to break — `loadExts` and the declaration
   ranges behind `generatedHeuristic` — fail *silently*, as an empty translation map and an
-  all-`false` generated flag rather than an error.
+  all-`false` generated flag rather than an error. For `--entries`, `entriesCheck/check.sh`
+  covers the first: it fails if the two modes disagree.
+- Working in the `api-probe` worktree without disturbing it: `lake build --no-build MOD …`
+  says whether the oleans present match the checkout, without building; `lean -R DIR -o
+  DIR/M.olean DIR/M.lean` with `DIR` prepended to `lake env`'s `LEAN_PATH` compiles a scratch
+  module outside the tree (what `entriesCheck/check.sh` does). `nice` is refused in the
+  Claude Code sandbox.
 - The dump writes nothing until it finishes, so `collect` logs progress every 25k
   declarations to stderr. Do not pipe that through `grep` when watching a run: grep
   block-buffers to a non-terminal and the progress disappears, which makes a working run
