@@ -112,6 +112,9 @@ def main(out: str) -> None:
             "today": today(label, sha),
             "proposed": proposed,
         })
+    # By the last rollout step each section needs, then by how many steps it uses; stable, so
+    # `index.tsv`'s order holds within a step.
+    rows.sort(key=lambda r: (max(s["step"] for s in r["steps"]), len(r["steps"])))
     page = (HERE / "template.html").read_text()
     blob = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
     Path(out).write_text(page.replace("/*FIXTURES*/[]", blob))
