@@ -101,6 +101,9 @@ These belong in the PR description once the PRs are opened.
 * **Measure first** (`CI_INTEGRATION.md`, *Rollout*, step 2): `--entries` against the full
   import on all of `Mathlib`, ideally on a GitHub-hosted runner, and the walk timed field by
   field.
+* **Decide what to do about definition bodies that mention a renamed constant** before
+  deploying (`CI_INTEGRATION.md`, *Rollout*, step 2). Without `semhash`, they read as
+  "definition bodies changed" and put `statement changes` into the shape (#44826, #45301).
 
 ## Environment
 

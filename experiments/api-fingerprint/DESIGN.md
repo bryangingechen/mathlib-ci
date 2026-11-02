@@ -3,9 +3,9 @@
 What `apiFingerprint.lean`, `semhash/`, `compareApi.py` and `renderDelta.py` compute, as of
 2026-11-02. This is the behaviour the *Rollout* in `CI_INTEGRATION.md` ports into mathlib's
 CI. Each field and class below says which rollout step brings it there. For the evidence
-behind each choice, see `FINDINGS.md`. The production format of what has already shipped
-(step 1) is specified in `scripts/pr_summary/dumpReasonableDecls.lean`, section *The API
-dump*, on mathlib-ci branch `api-fingerprint/api-jsonl`.
+behind each choice, see `FINDINGS.md`. The production format of step 1, implemented and
+awaiting review, is specified in `scripts/pr_summary/dumpReasonableDecls.lean`, section *The
+API dump*, on mathlib-ci branch `api-fingerprint/api-jsonl`.
 
 In one paragraph: each side of a PR (its merge base and its head) is dumped to JSONL, one row
 per declaration and one per module. `compareApi.py` joins the two dumps by name and puts every
@@ -30,7 +30,7 @@ byte 352k times.
 
 | key | meaning | needs the full import? | rollout step |
 |---|---|---|---|
-| `n` | declaration name | no | 1 (shipped) |
+| `n` | declaration name | no | 1 |
 | `k` | kind: `thm` / `def` / `ax` / `ind` / `ctor` / `rec` / `opaq` / `quot` | no | 1 |
 | `m` | defining module | no | 1 |
 | `t` | normalised type hash (*Hashing*) | no | 2 |
@@ -49,7 +49,7 @@ Then one row per module under the roots:
 
 | key | meaning | rollout step |
 |---|---|---|
-| `mod` | module name | 1 (shipped) |
+| `mod` | module name | 1 |
 | `dm` | `{since, text}` from `deprecated_module`, or `null` | 2 |
 | `md` | hash of the module docstrings, or `null` if there are none | 2 |
 | `imp` | the module's imports, for deprecated modules only, where they name the replacement | 2 |
@@ -224,7 +224,7 @@ constantly and neither is an API change:
 | T1 | same `t` | same statement |
 | T1s | same `st` (with `--sem`) | same statement up to renamed dependencies |
 | T2 | `s` identical, `t` differs | an instance-path difference: noise |
-| T3 | `s` equal up to a permutation of the binder telescope | listed: positional use is unaffected, but named arguments and `@`-explicit uses are |
+| T3 | `s` equal up to a permutation of the binder telescope | listed: named arguments and `@`-explicit uses are affected, and so is positional use when the swapped binders are explicit |
 | T4 | anything else | a real statement change |
 
 T2: the two sides reach `LE` from `LinearOrder` through different but defeq paths (#40040).
@@ -264,28 +264,28 @@ three routes.
 Every difference lands in exactly one class (`CLASSES` in `compareApi.py`). Each class
 belongs to a shape component, or to none for noise.
 
-| class | component | flagged for attention |
-|---|---|---|
-| removed without deprecation | removals | always; worded as a decision for instances |
-| renamed without a deprecated alias | removals | always |
-| modules deleted without `deprecated_module` | removals | always |
-| statements changed under the same name (T4) | statement changes | when the old statement moved to another name; otherwise listed first, open, with a diff |
-| binders permuted under the same name (T3) | binder permutations | no |
-| definition bodies changed | statement changes | no |
-| attribute-generated → hand-written | statement changes | no |
-| newly deprecated | deprecations | when a deprecation check fails (below) |
-| deprecation withdrawn | deprecations | always |
-| modules newly deprecated | deprecations | when the `since` check fails |
-| removed, were deprecated | deprecation removal | with `--cutoff`, if deprecated after it |
-| deprecated modules deleted | deprecation removal | no |
-| new declarations, new modules | additions | no |
-| new modules made of moved declarations; moved to another module | moves | no |
-| attributes changed | attribute changes | no |
-| docstrings changed; module docstrings changed | docstring changes | a lost docstring |
-| `protected` changed | visibility changes | no |
-| hand-written → attribute-generated | de-duplication | no |
-| proofs changed (statement unchanged) | proof changes | no |
-| auto-named instances renamed (`instFoo → instFooBar`); T2 differences; auxiliary declarations realised on demand | — (noise, collapsed) | never |
+| class | component | flagged for attention | rollout step |
+|---|---|---|---|
+| removed without deprecation | removals | always; worded as a decision for instances | 2 |
+| renamed without a deprecated alias | removals | always | 2 |
+| modules deleted without `deprecated_module` | removals | always | 2 |
+| statements changed under the same name (T4) | statement changes | when the old statement moved to another name; otherwise listed first, open, with a diff | 3 (held back in step 2) |
+| binders permuted under the same name (T3) | binder permutations | no | 3 |
+| definition bodies changed | statement changes | no | 2 |
+| attribute-generated → hand-written | statement changes | no | 2 |
+| newly deprecated | deprecations | when a deprecation check fails (below) | 2 |
+| deprecation withdrawn | deprecations | always | 2 |
+| modules newly deprecated | deprecations | when the `since` check fails | 2 |
+| removed, were deprecated | deprecation removal | with `--cutoff`, if deprecated after it | 2 |
+| deprecated modules deleted | deprecation removal | no | 2 |
+| new declarations, new modules | additions | no | 2 |
+| new modules made of moved declarations; moved to another module | moves | no | 2 |
+| attributes changed | attribute changes | no | 2 |
+| docstrings changed; module docstrings changed | docstring changes | a lost declaration docstring (a lost module docstring is not flagged) | 2 |
+| `protected` changed | visibility changes | no | 2 |
+| hand-written → attribute-generated | de-duplication | no | 2 |
+| proofs changed (statement unchanged) | proof changes | no | 4 |
+| auto-named instances renamed (`instFoo → instFooBar`); T2 differences; auxiliary declarations realised on demand | — (noise, collapsed) | never | 2; T2 differences 3 |
 
 How differences are assigned:
 
@@ -303,13 +303,16 @@ How differences are assigned:
 
 For each new deprecation, the comparator checks what a reviewer checks today:
 
-* **The old name still states what it stated at the merge base.** T1/T2 pass; T3 and T4 are
-  flagged. Lean's own `+typeChanged` warning cannot make this check: it compares the alias with
-  its target, both in the head environment, so a rename that also changed the statement passes.
-* **For an `alias`, the old declaration's attributes and docstring reached the new name.**
+* **The old name still states what it stated at the merge base.** T1, T1s and T2 pass; T3 and
+  T4 are flagged. Lean's own `+typeChanged` warning cannot make this check: it compares the
+  alias with its target, both in the head environment, so a rename that also changed the
+  statement passes.
+* **For a plain `alias`, the old declaration's attributes and docstring reached the new name.**
+  `Iff` aliases (`.mp` / `.mpr` directions) are not checked.
 * **The `since` date** exists, parses, and is not after the PR's date (`--date`). It is noted
   if it is more than 30 days before the PR, because the removal clock starts at `since`.
-* **The target exists**, and is either new in this PR or already existed.
+* **The target** is labelled as new in this PR or already existing. A target missing from the
+  dump is not flagged, because a fixture dumps only the modules its commit touches.
 
 For each removal of a deprecated declaration or module, the comparator reports its `since`
 date. With `--cutoff`, a declaration deprecated after the cutoff is flagged. The headline gives
@@ -358,5 +361,7 @@ Beyond the tier weaknesses above:
 * A docstring's presence and verbatim preservation are checkable. Whether a transliterated
   docstring is *correct* is not.
 * "Definition bodies changed" cannot tell a defeq rebuild through the dual from a real change.
+  Without `--sem` it also fires for a body that only mentions a renamed constant (#44826,
+  #45301), which matters for rollout step 2 (`CI_INTEGRATION.md`).
 * There is no axiom or `sorryAx` check.
 * Fixtures dump only the modules a commit touches (`DEVELOPING.md`); CI dumps everything.

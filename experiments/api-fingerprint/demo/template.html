@@ -84,12 +84,18 @@ table.fixtures { width: 100%; border-collapse: collapse; font-variant-numeric: t
 .att { font: 500 13px/1 var(--font-mono); }
 .att.has { color: var(--warn); }
 .att.none { color: var(--ok); }
+.steps { display: inline-flex; gap: 4px; }
+.step { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 .3em;
+  font: 500 12px/1 var(--font-mono); border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+.step.extra { color: var(--fg); background: var(--code-bg); border-color: transparent; }
+.table-note { margin: 8px 0 0; color: var(--muted); font-size: 13px; max-width: 80ch; }
 
 /* comparison */
 .compare-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
 .compare-head h2 { margin: 0; font-size: 20px; font-weight: 600; text-wrap: balance; }
 .compare-head .meta { color: var(--muted); font-size: 13px; }
 .compare-note { margin: 0; max-width: 80ch; }
+.compare-steps { margin: 0; max-width: 80ch; color: var(--muted); font-size: 13px; }
 .compare { display: grid; gap: 14px; }
 .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 @media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } }
@@ -126,8 +132,28 @@ table.fixtures { width: 100%; border-collapse: collapse; font-variant-numeric: t
 .md .diff-del { color: var(--diff-del); }
 .md hr { border: 0; border-top: 1px solid var(--line); }
 
-footer { color: var(--muted); font-size: 13px; max-width: 80ch; display: grid; gap: 8px; }
-footer p { margin: 0; }
+/* how this works: reference tables in the same chrome as the fixture table */
+.how { display: grid; gap: 12px; max-width: 920px; min-width: 0; border-top: 1px solid var(--line); padding-top: 28px; }
+.how h2 { margin: 0; font-size: 20px; font-weight: 600; text-wrap: balance; }
+.how h3 { margin: 18px 0 0; font-size: 16px; font-weight: 600; text-wrap: balance; }
+.how p, .how ul { margin: 0; max-width: 72ch; }
+.how ul { padding-left: 1.4em; display: grid; gap: 4px; }
+.how code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; font-size: .86em; }
+.how .where { color: var(--muted); font-size: 13px; margin-top: 10px; }
+table.ref { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+table.ref.wide { min-width: 36rem; }
+.ref caption { caption-side: top; text-align: left; font-weight: 600; font-size: 13px; padding: 9px 14px;
+  background: var(--bg); border-bottom: 1px solid var(--line); }
+.ref th { text-align: left; font: 500 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ref td { padding: 8px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ref tr:last-child td { border-bottom: 0; }
+.ref td.k { white-space: nowrap; }
+.ref .st { white-space: nowrap; font-family: var(--font-mono); font-size: 13px; text-align: center; }
+.ref .pill { font-size: 11.5px; }
+.ref .noise { color: var(--muted); font-style: italic; }
+.ref .always { color: var(--warn); font-weight: 500; }
+.ref .no { color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) { .fixtures tbody tr td { transition: background-color .12s; } }
 </style>
 
@@ -145,10 +171,12 @@ footer p { margin: 0; }
     <h2 id="fixtures-h" class="eyebrow" style="margin:0 0 10px">Recorded PRs</h2>
     <div class="table-wrap">
       <table class="fixtures">
-        <thead><tr><th>PR</th><th>Title</th><th>Shape</th><th class="n">Attention</th></tr></thead>
+        <thead><tr><th>PR</th><th>Title</th><th>Shape</th><th>Steps</th><th class="n">Attention</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
+    <p class="table-note">Steps are the rollout steps whose fields each proposed section uses. Step 2 is the first
+      one with visible output. The rollout is described under <i>How this works</i>, below.</p>
   </section>
 
   <section class="compare" aria-live="polite">
@@ -157,6 +185,7 @@ footer p { margin: 0; }
       <span class="meta" id="cmp-meta"></span>
     </div>
     <p class="compare-note" id="cmp-note"></p>
+    <p class="compare-steps" id="cmp-steps"></p>
     <div class="panes">
       <div class="pane">
         <div class="pane-label">Today</div>
@@ -175,15 +204,162 @@ footer p { margin: 0; }
     </div>
   </section>
 
-  <footer>
-    <p>How these were made: each PR's merge base and merged commit were built from the mathlib cache, and
-      every module the PR touches was fingerprinted on both sides with <code>apiFingerprint.lean</code>,
-      plus rename-invariant hashes from <code>semantic_hash</code> where noted. The left pane is the output
-      of <code>declsDiff.py</code>, the script CI runs today, given the same two sets of names. The right pane
-      is <code>renderDelta.py</code>. Theorem proofs are compared only through the <code>semantic_hash</code> hashes.</p>
-    <p>This is a prototype in <code>mathlib-ci</code> under <code>experiments/api-fingerprint/</code>, on the
-      <code>prototype/api-fingerprint</code> branch. Its <code>DESIGN.md</code> has the full list of checks and their limits.</p>
-  </footer>
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">How this works</h2>
+    <p>For each PR, the merge base and the merged commit were built from the mathlib cache, and
+      <code>apiFingerprint.lean</code> dumped every module the PR touches on both sides. The left pane is what
+      <code>declsDiff.py</code>, the script CI runs today, produces from the two lists of names. The right pane is
+      <code>renderDelta.py</code>'s rendering of the full comparison.</p>
+
+    <h3>The rollout</h3>
+    <p>This would reach mathlib's CI in steps. Each step is a mathlib-ci PR plus a mathlib4 PR, and brings in the
+      comparisons its new fields make possible. The Step column in each table below says where a field, tier or
+      class arrives.</p>
+    <div class="table-wrap">
+      <table class="ref wide">
+        <thead><tr><th>Step</th><th>Adds</th></tr></thead>
+        <tbody>
+          <tr><td class="st">1</td><td>A JSON dump with each declaration's name, kind and module, which today's <code>declsDiff.py</code> reads. Nothing visible changes. Implemented and awaiting review.</td></tr>
+          <tr><td class="st">2</td><td>Every field except <code>s</code>. The proposed section appears, behind a label. Statement changes are held back, because without <code>s</code> an instance-path difference looks like one.</td></tr>
+          <tr><td class="st">3</td><td><code>s</code>, the pretty-printed types: the T2 and T3 tiers, and statement changes with their diffs. This needs a second, slower import of Mathlib, so it may be limited to the modules a PR touches, or not ship at all.</td></tr>
+          <tr><td class="st">4</td><td>The <code>semantic_hash</code> file: tier T1s, renames whose dependencies were renamed too, and proof changes.</td></tr>
+          <tr><td class="st">5</td><td>Cleanup: stop reading the old <code>decls.txt</code> and drop today's names-only section.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>What is recorded</h3>
+    <p>The dump has one JSON line per declaration and one per module. It covers the same declarations as
+      today's diff, leaving out internal, private and <code>unsafe</code> ones.</p>
+    <div class="table-wrap">
+      <table class="ref">
+        <caption>Per declaration</caption>
+        <thead><tr><th>Key</th><th>Contents</th><th>Step</th></tr></thead>
+        <tbody>
+          <tr><td class="k"><code>n</code></td><td>name</td><td class="st">1</td></tr>
+          <tr><td class="k"><code>k</code></td><td>kind: <code>thm</code>, <code>def</code>, <code>ax</code>, <code>ind</code>, <code>ctor</code>, <code>rec</code>, <code>opaq</code> or <code>quot</code></td><td class="st">1</td></tr>
+          <tr><td class="k"><code>m</code></td><td>the module it is defined in</td><td class="st">1</td></tr>
+          <tr><td class="k"><code>t</code></td><td>hash of the type</td><td class="st">2</td></tr>
+          <tr><td class="k"><code>v</code></td><td>hash of the value; <code>null</code> for theorems</td><td class="st">2</td></tr>
+          <tr><td class="k"><code>d</code></td><td>hash of the docstring, or <code>null</code> if there isn't one</td><td class="st">2</td></tr>
+          <tr><td class="k"><code>a</code></td><td>the attributes that are checked: <code>simp</code>, <code>simp-unfold</code>, <code>norm_cast</code>, <code>push_cast</code>, <code>instance:PRIO</code>, <code>reducibility:LEVEL</code> (when not semireducible) and <code>ext</code></td><td class="st">2</td></tr>
+          <tr><td class="k"><code>p</code></td><td>whether it is <code>protected</code></td><td class="st">2</td></tr>
+          <tr><td class="k"><code>x</code></td><td>for a <code>to_additive</code> or <code>to_dual</code> translation, the declaration it was translated from</td><td class="st">2</td></tr>
+          <tr><td class="k"><code>g</code></td><td>whether it looks generated by an attribute, judged from its source range</td><td class="st">2</td></tr>
+          <tr><td class="k"><code>dep</code></td><td>from <code>@[deprecated]</code>: the new name, the <code>since</code> date and the message</td><td class="st">2</td></tr>
+          <tr><td class="k"><code>al</code></td><td>for a Batteries <code>alias</code>: what it is an alias of, and whether it is a plain alias or one direction of an <code>Iff</code></td><td class="st">2</td></tr>
+          <tr><td class="k"><code>rs</code></td><td><code>true</code> for an auxiliary declaration that Lean creates on demand, such as <code>foo.eq_1</code> or <code>foo.congr_simp</code></td><td class="st">2</td></tr>
+          <tr><td class="k"><code>s</code></td><td>the pretty-printed type, used by tiers T2 and T3 below and for the statement diffs</td><td class="st">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table class="ref">
+        <caption>Per module</caption>
+        <thead><tr><th>Key</th><th>Contents</th><th>Step</th></tr></thead>
+        <tbody>
+          <tr><td class="k"><code>mod</code></td><td>module name</td><td class="st">1</td></tr>
+          <tr><td class="k"><code>dm</code></td><td>from <code>deprecated_module</code>: the <code>since</code> date and the message, or <code>null</code></td><td class="st">2</td></tr>
+          <tr><td class="k"><code>md</code></td><td>hash of the module docstrings, or <code>null</code> if there are none</td><td class="st">2</td></tr>
+          <tr><td class="k"><code>imp</code></td><td>for a deprecated module only, its imports, which name its replacement</td><td class="st">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>t</code> and <code>v</code> ignore binder names, universe names and the order of the arguments to
+      <code>max</code>. Moving a lemma into a file that uses <code>Type*</code> renames its universes, and that
+      shouldn't count as a change (#45302). Binder explicitness does count, because changing <code>{a}</code> to
+      <code>(a)</code> breaks callers. These hashes include the names of the constants a statement mentions, so
+      renaming a definition changes the hash of every statement that uses it.</p>
+    <p>To handle that case, a small wrapper around
+      <a href="https://github.com/mathlib-initiative/semantic_hash" target="_blank" rel="noopener"><code>semantic_hash</code></a>
+      writes three more hashes per declaration to a second file. All fixtures except #44239 and #44452 include it.
+      Proofs are only compared through <code>pf</code>.</p>
+    <div class="table-wrap">
+      <table class="ref">
+        <caption>Per declaration, from <code>semantic_hash</code></caption>
+        <thead><tr><th>Key</th><th>Contents</th><th>Step</th></tr></thead>
+        <tbody>
+          <tr><td class="k"><code>st</code></td><td>the statement, with each constant it mentions identified by its <code>pi</code> hash instead of its name</td><td class="st">4</td></tr>
+          <tr><td class="k"><code>pi</code></td><td><code>semantic_hash</code>'s proof-irrelevant hash: the statement, plus the body of anything that isn't a theorem</td><td class="st">4</td></tr>
+          <tr><td class="k"><code>pf</code></td><td>the value itself (for a theorem, its proof), with constants identified the same way as in <code>st</code></td><td class="st">4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>How the two sides are compared</h3>
+    <p>The two dumps are joined by name. Constructors, recursors and similar declarations are counted with
+      their parent. When a declaration keeps its name but its type hash changes, it goes through these tiers
+      in order:</p>
+    <div class="table-wrap">
+      <table class="ref wide">
+        <thead><tr><th>Tier</th><th>Test</th><th>Result</th><th>Step</th></tr></thead>
+        <tbody>
+          <tr><td class="k">T1</td><td>same <code>t</code></td><td>same statement</td><td class="st">2</td></tr>
+          <tr><td class="k">T1s</td><td>same <code>st</code></td><td>same statement, up to renamed dependencies</td><td class="st">4</td></tr>
+          <tr><td class="k">T2</td><td>same <code>s</code>, different <code>t</code></td><td>the instance path changed, which happens a lot after <code>to_dual</code>; hidden as noise</td><td class="st">3</td></tr>
+          <tr><td class="k">T3</td><td><code>s</code> matches after swapping two variables</td><td>the same statement with two variables in swapped roles, such as <code>Set.Icc a b</code> becoming <code>Set.Icc b a</code>. Listed, because named and <code>@</code> arguments now mean something different, and so do positional ones if the two binders are explicit</td><td class="st">3</td></tr>
+          <tr><td class="k">T4</td><td>anything else</td><td>a real statement change</td><td class="st">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Every difference then goes into exactly one class. The classes present make up the PR's shape, shown at
+      the top of the right pane, and the Flagged column says which ones go in the warning box.</p>
+    <div class="table-wrap">
+      <table class="ref wide">
+        <thead><tr><th>Class</th><th>Shape</th><th>Flagged</th><th>Step</th></tr></thead>
+        <tbody>
+          <tr><td>removed without deprecation</td><td><span class="pill">removals</span></td><td class="always">always</td><td class="st">2</td></tr>
+          <tr><td>renamed without a deprecated alias</td><td><span class="pill">removals</span></td><td class="always">always</td><td class="st">2</td></tr>
+          <tr><td>modules deleted without <code>deprecated_module</code></td><td><span class="pill">removals</span></td><td class="always">always</td><td class="st">2</td></tr>
+          <tr><td>statements changed under the same name (T4)</td><td><span class="pill">statement changes</span></td><td>when the old statement moved to another name; otherwise listed first, with a diff</td><td class="st">3</td></tr>
+          <tr><td>binders permuted under the same name (T3)</td><td><span class="pill">binder permutations</span></td><td class="no">no</td><td class="st">3</td></tr>
+          <tr><td>definition bodies changed</td><td><span class="pill">statement changes</span></td><td class="no">no</td><td class="st">2</td></tr>
+          <tr><td>attribute-generated → hand-written</td><td><span class="pill">statement changes</span></td><td class="no">no</td><td class="st">2</td></tr>
+          <tr><td>newly deprecated</td><td><span class="pill">deprecations</span></td><td>when a deprecation check below fails</td><td class="st">2</td></tr>
+          <tr><td>deprecation withdrawn</td><td><span class="pill">deprecations</span></td><td class="always">always</td><td class="st">2</td></tr>
+          <tr><td>modules newly deprecated</td><td><span class="pill">deprecations</span></td><td>when the <code>since</code> check fails</td><td class="st">2</td></tr>
+          <tr><td>removed, were deprecated</td><td><span class="pill">deprecation removal</span></td><td>only if given a cutoff date (not used here)</td><td class="st">2</td></tr>
+          <tr><td>deprecated modules deleted</td><td><span class="pill">deprecation removal</span></td><td class="no">no</td><td class="st">2</td></tr>
+          <tr><td>new declarations; new modules</td><td><span class="pill">additions</span></td><td class="no">no</td><td class="st">2</td></tr>
+          <tr><td>new modules made of moved declarations; moved to another module</td><td><span class="pill">moves</span></td><td class="no">no</td><td class="st">2</td></tr>
+          <tr><td>attributes changed</td><td><span class="pill">attribute changes</span></td><td class="no">no</td><td class="st">2</td></tr>
+          <tr><td>docstrings changed; module docstrings changed</td><td><span class="pill">docstring changes</span></td><td>when a declaration's docstring is lost</td><td class="st">2</td></tr>
+          <tr><td><code>protected</code> changed</td><td><span class="pill">visibility changes</span></td><td class="no">no</td><td class="st">2</td></tr>
+          <tr><td>hand-written → attribute-generated</td><td><span class="pill">de-duplication</span></td><td class="no">no</td><td class="st">2</td></tr>
+          <tr><td>proofs changed (statement unchanged)</td><td><span class="pill">proof changes</span></td><td class="no">no</td><td class="st">4</td></tr>
+          <tr><td>auto-named instances renamed (<code>instFoo</code> → <code>instFooBar</code>)</td><td class="noise">noise, collapsed</td><td class="no">never</td><td class="st">2</td></tr>
+          <tr><td>statements differing only in instance paths (T2)</td><td class="noise">noise, collapsed</td><td class="no">never</td><td class="st">3</td></tr>
+          <tr><td>auxiliary declarations realised on demand</td><td class="noise">noise, collapsed</td><td class="no">never</td><td class="st">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A removal and an addition with the same statement are paired as a rename. From step 2 that means the same
+      <code>t</code>. Step 3 also matches on <code>s</code>, and step 4 on <code>st</code>, so a rename still
+      pairs up when something it mentions was renamed too. Proofs change alongside almost anything, so
+      <code>proof changes</code> is the shape only when nothing else changed. Binder permutations next to a
+      de-duplication still read as <code>de-duplication</code>, because a generated dual often binds its
+      variables in swapped roles.</p>
+    <p>Each new deprecation gets the checks a reviewer would make:</p>
+    <ul>
+      <li>The old name still states what it did at the merge base. T1, T1s and T2 pass; T3 and T4 are flagged.</li>
+      <li>A plain <code>alias</code> carries over the original's attributes and docstring. Aliases for one
+        direction of an <code>Iff</code> are not checked.</li>
+      <li>The <code>since</code> date is valid and not after the PR. A date more than 30 days earlier is noted,
+        because the removal period counts from it.</li>
+    </ul>
+    <p>The target is labelled as a new name or an existing one. A missing target isn't flagged, because each
+      fixture dumps only the modules its PR touches.</p>
+
+    <h3>Limits</h3>
+    <p>Lean has no general way to list a declaration's attributes, so only the ones in <code>a</code> are
+      compared. The other 352 registered in Mathlib are not, and neither are <code>scoped</code> attributes.
+      T2 and T3 compare printed text, which is good enough for a comment but not for blocking a PR. Nothing
+      checks for new axioms or <code>sorry</code>.</p>
+
+    <p class="where">This is a prototype in <code>mathlib-ci</code>, under <code>experiments/api-fingerprint/</code>
+      on the <code>prototype/api-fingerprint</code> branch. Its <code>DESIGN.md</code> and
+      <code>CI_INTEGRATION.md</code> have the full details.</p>
+  </section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
@@ -229,7 +405,14 @@ function select(pr, push) {
   $("cmp-meta").textContent = `merged ${f.date} · ${f.toolchain} · ${f.sha.slice(0, 10)}`;
   // The notes are ours, with `code` in backticks; everything else stays text.
   $("cmp-note").innerHTML = esc(f.note).replace(/`([^`]+)`/g, "<code>$1</code>");
+  const extra = f.steps.filter((s) => s.step > 2);
+  $("cmp-steps").textContent = extra.length
+    ? "Uses rollout step 2, plus " + extra.map((s) => `step ${s.step} ${s.why}`).join(", and ") + "."
+    : "Uses rollout step 2 only.";
   renderMarkdown($("today"), f.today);
+  // declsDiff.py collapses a long section; open it here so the two panes can be compared.
+  const collapsed = $("today").querySelector(":scope > details");
+  if (collapsed) collapsed.open = true;
   renderMarkdown($("proposed"), f.proposed);
   if (push && location.hash !== "#pr-" + f.pr) history.replaceState(null, "", "#pr-" + f.pr);
 }
@@ -241,10 +424,15 @@ function build() {
     const att = f.attention
       ? `<span class="att has">${f.attention} flagged</span>`
       : `<span class="att none">none</span>`;
+    const steps = f.steps.map((s) => {
+      const title = s.step === 2 ? "Step 2, the first with visible output" : `Step ${s.step}, ${s.why}`;
+      return `<span class="step${s.step > 2 ? " extra" : ""}" title="${esc(title)}">${s.step}</span>`;
+    }).join("");
     return `<tr tabindex="0" data-pr="${esc(f.pr)}">
       <td class="pr">#${esc(f.pr)}</td>
       <td class="t">${esc(f.title)}</td>
       <td><span class="pill${mixed}">${esc(f.shape)}</span></td>
+      <td><span class="steps">${steps}</span></td>
       <td class="n">${att}</td></tr>`;
   }).join("");
   tbody.addEventListener("click", (e) => {

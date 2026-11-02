@@ -16,7 +16,9 @@ in real `to_dual` work and neither is an API change worth failing on:
   T1s same rename-invariant hash (`--sem`)       -> silent pass (only dependencies renamed)
   T2  pretty-prints identically, hash differs   -> silent pass (instance-path difference)
   T3  differs only by a permutation of the       -> pass, but list them: named arguments
-      binder telescope                              and `@`-explicit uses are affected
+      binder telescope                              and `@`-explicit uses are affected, and
+                                                    so are positional ones if the binders
+                                                    are explicit
   T4  anything else                             -> a real statement change
 
 T2 is a screen, not a proof; see CI_INTEGRATION.md, *Open questions*, for the exact (defeq)
@@ -114,8 +116,8 @@ def canon_binders(text):
 
 def binder_permutation(a: str, b: str) -> tuple[str, str] | None:
     """If `a` becomes `b` by swapping two variables and reordering their binder group,
-    return the swapped pair. Permuting the telescope leaves positional applications alone
-    but changes what named and `@`-explicit arguments mean."""
+    return the swapped pair. Permuting the telescope changes what named and `@`-explicit
+    arguments mean, and positional ones too when the swapped binders are explicit."""
     cb = canon_binders(b)
     letters = sorted(set(IDENT.findall(a)) & set(IDENT.findall(b)))
     for x, y in itertools.combinations(letters, 2):

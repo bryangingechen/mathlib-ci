@@ -144,6 +144,23 @@ label and always exiting 0. Classes:
 Hold back "statement changed under the same name". Without `s`, instance-path differences
 (T2) read as changes.
 
+**To resolve before deploying: definition bodies that mention a renamed constant.** `v`
+includes the names a body mentions, so renaming a constant changes `v` for every definition
+that uses it. Only step 4's `pi` excuses that. Until then those definitions read as
+"definition bodies changed". That class belongs to the statement-changes component, so the
+shape is wrong too. Two fixtures show it when re-run with step 2's fields
+(`demo/buildDemo.py`, `at_step`):
+
+* #44826: the `coe_int` → `intCast` renames make `ZMod.unitOfIsCoprime` read as changed. The
+  shape becomes `mixed: statement changes + deprecations` instead of `deprecations`.
+* #45301: renaming `SemigroupPEmpty` and `AddSemigroupPEmpty` to `inst…` does the same to
+  four `instInhabited` definitions, which adds `statement changes` to the shape.
+
+In both, `semhash` agrees that each body is unchanged apart from the names it mentions.
+There are two options. One is to hold the class back until step 4, as statement changes wait
+for step 3. The other is to record the constants each body mentions, so that the comparator
+can excuse references to names the PR renamed.
+
 First, measure the pass on all of `Mathlib` on a hosted runner, against the full import, field
 by field.
 
