@@ -634,6 +634,10 @@ the simp and instance discrimination trees.
 
 ## Picking this up fresh
 
+**Shipping, as of 2026-11-01:** step 1 of `CI_INTEGRATION.md`'s *Rollout* is implemented on
+mathlib-ci branch `api-fingerprint/api-jsonl` and mathlib4 branch `ci/api-jsonl`, unpushed
+and awaiting review. Start from `CI_INTEGRATION.md`, *Handoff: step 1*.
+
 **Attributes without `loadExts`, as of 2026-10-31** (`92e1c35`):
 
 * **Done.** `apiFingerprint.lean --entries`, checked byte-identical against the full import
