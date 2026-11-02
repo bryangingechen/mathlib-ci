@@ -8,8 +8,8 @@
 # touches that exist on that side -- modified and deleted ones on the base side, modified
 # and added ones on the head side -- so a deleted deprecated module still gets its record.
 # CI would dump all of `Mathlib` instead; restricting to the touched modules keeps a
-# fixture to a few minutes and loses nothing a name-level comparison needs, but see the
-# README for what it can miss.
+# fixture to a few minutes and loses nothing a name-level comparison needs, but see
+# DEVELOPING.md, *Recording a fixture*, for what it can miss.
 #
 # Writes OUTDIR/LABEL.{base,head}.jsonl, LABEL.report.txt, LABEL.md and LABEL.log, where
 # Commits CI never built (inside a bors batch) are skipped unless ALLOW_BUILD=1; see below.

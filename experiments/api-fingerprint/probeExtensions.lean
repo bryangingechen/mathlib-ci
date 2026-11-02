@@ -29,7 +29,7 @@ plausible.
 So anything attribute-aware either calls `importModules` with `loadExts := true` and forgoes
 `freeRegions` (+55 s and +350 MB on `Mathlib`, measured by `importProbe.lean`), or builds the
 states it needs from the per-module entries, which are stored either way. The second is
-`apiFingerprint.lean --entries`; see the README's *Attributes without `loadExts`*.
+`apiFingerprint.lean --entries`; see DESIGN.md, *Two ways to import*.
 
 ## 2. Provenance is recoverable from declaration ranges, by coincidence
 

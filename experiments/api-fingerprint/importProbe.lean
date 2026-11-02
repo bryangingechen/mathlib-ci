@@ -7,8 +7,8 @@ import Lean
 # PROTOTYPE: what does `loadExts := true` cost on a full environment?
 
 `apiFingerprint.lean` cannot use `Lean.withImportModules` — it hard-codes
-`loadExts := false`, under which every `NameMapExtension` reads as empty (see the
-README, finding 5). Production `dumpReasonableDecls.lean` *does* use it. So the
+`loadExts := false`, under which every `NameMapExtension` reads as empty (see
+DESIGN.md, *Two ways to import*). Production `dumpReasonableDecls.lean` *does* use it. So the
 fingerprint dump pays an import cost the current CI step does not, and this measures
 exactly that difference and nothing else.
 

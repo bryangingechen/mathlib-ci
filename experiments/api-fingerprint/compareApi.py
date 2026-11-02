@@ -19,7 +19,8 @@ in real `to_dual` work and neither is an API change worth failing on:
       binder telescope                              and `@`-explicit uses are affected
   T4  anything else                             -> a real statement change
 
-T2 is a screen, not a proof; see the README for the exact (defeq) alternatives.
+T2 is a screen, not a proof; see CI_INTEGRATION.md, *Open questions*, for the exact (defeq)
+alternatives.
 T3 is detected textually here -- the pretty-printed types agree after swapping two
 single-letter variable names and re-sorting each binder group -- which is adequate for a
 prototype and not for a gate.
@@ -269,8 +270,9 @@ class Delta:
 
     def shape(self) -> str:
         comps = self.components()
-        # A generated dual binds its variables in swapped roles (finding 1), so permutations
-        # are part of what a de-duplication looks like rather than a second kind of change.
+        # A generated dual binds its variables in swapped roles (DESIGN.md, T3), so
+        # permutations are part of what a de-duplication looks like rather than a second kind
+        # of change.
         if set(comps) == {"de-duplication", "binder permutations"}:
             return "de-duplication"
         # Proofs change alongside almost anything; they shape a PR only when they are all of it.

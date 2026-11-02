@@ -1,3 +1,7 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Declarations Diff Preview</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -176,9 +180,9 @@ footer p { margin: 0; }
       every module the PR touches was fingerprinted on both sides with <code>apiFingerprint.lean</code>,
       plus rename-invariant hashes from <code>semantic_hash</code> where noted. The left pane is the output
       of <code>declsDiff.py</code>, the script CI runs today, given the same two sets of names. The right pane
-      is <code>renderDelta.py</code>. Theorem proofs are not compared.</p>
+      is <code>renderDelta.py</code>. Theorem proofs are compared only through the <code>semantic_hash</code> hashes.</p>
     <p>This is a prototype in <code>mathlib-ci</code> under <code>experiments/api-fingerprint/</code>, on the
-      <code>prototype/api-fingerprint</code> branch. Its README has the full list of checks and their limits.</p>
+      <code>prototype/api-fingerprint</code> branch. Its <code>DESIGN.md</code> has the full list of checks and their limits.</p>
   </footer>
 </div>
 

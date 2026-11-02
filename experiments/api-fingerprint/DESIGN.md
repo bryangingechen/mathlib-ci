@@ -1,0 +1,362 @@
+# API fingerprints: how the prototype works
+
+What `apiFingerprint.lean`, `semhash/`, `compareApi.py` and `renderDelta.py` compute, as of
+2026-11-02. This is the behaviour the *Rollout* in `CI_INTEGRATION.md` ports into mathlib's
+CI. Each field and class below says which rollout step brings it there. For the evidence
+behind each choice, see `FINDINGS.md`. The production format of what has already shipped
+(step 1) is specified in `scripts/pr_summary/dumpReasonableDecls.lean`, section *The API
+dump*, on mathlib-ci branch `api-fingerprint/api-jsonl`.
+
+In one paragraph: each side of a PR (its merge base and its head) is dumped to JSONL, one row
+per declaration and one per module. `compareApi.py` joins the two dumps by name and puts every
+difference into a **change class**. The classes present make up the PR's **shape**, and some
+items are flagged as **needing attention** whatever the shape. `renderDelta.py` turns the
+result into the `#### Declarations diff (Lean)` section of mathlib's PR-summary comment.
+
+## The dump
+
+### Which declarations
+
+Every constant under the given module roots that is not an internal detail, not private and
+not `unsafe`. This is the same `isReasonable` test as `dumpReasonableDecls.lean`: on all of
+`Mathlib` both emit exactly the same 352,230 declarations (2026-08-31). A root selects every
+module it prefixes, or only itself with `--exact`.
+
+### Fields
+
+One JSON object per line. The three optional keys `dep`, `al` and `rs` are left out rather
+than written as `null`, because they are rare and a full-`Mathlib` artifact pays for every
+byte 352k times.
+
+| key | meaning | needs the full import? | rollout step |
+|---|---|---|---|
+| `n` | declaration name | no | 1 (shipped) |
+| `k` | kind: `thm` / `def` / `ax` / `ind` / `ctor` / `rec` / `opaq` / `quot` | no | 1 |
+| `m` | defining module | no | 1 |
+| `t` | normalised type hash (*Hashing*) | no | 2 |
+| `v` | value hash; `null` for theorems, whose proofs are irrelevant here | no | 2 |
+| `d` | docstring hash; `null` if undocumented | no | 2 |
+| `a` | sorted list of probed attributes, with their API-relevant parameters folded in (*Attributes*) | no, with `--entries` | 2 |
+| `p` | `protected`? | no | 2 |
+| `x` | translation provenance: the declaration this one is a translation of (*Provenance*) | no, with `--entries` | 2 |
+| `g` | looks attribute-generated (*Provenance*) | no | 2 |
+| `dep` | `{to, since, text}` from `@[deprecated]` | no | 2 |
+| `al` | `{k, of}` from Batteries' `alias` registry (`aliasExt`); `k` is `plain`, `forward` or `reverse` (`Iff` aliases) | no | 2 |
+| `rs` | `true` for a reserved name realised on demand (`foo.eq_1`, `foo.congr_simp`, …) | no, with `--entries` (see below) | 2 |
+| `s` | pretty-printed type, with `--pp` only; feeds the T2 and T3 screens | **yes** | 3 |
+
+Then one row per module under the roots:
+
+| key | meaning | rollout step |
+|---|---|---|
+| `mod` | module name | 1 (shipped) |
+| `dm` | `{since, text}` from `deprecated_module`, or `null` | 2 |
+| `md` | hash of the module docstrings, or `null` if there are none | 2 |
+| `imp` | the module's imports, for deprecated modules only, where they name the replacement | 2 |
+
+`semhash` writes a second file, joined by name (*Rename-invariant hashes*): `st`, `pi` and
+`pf`, for rollout step 4.
+
+The production format adds a header line, holding a line-format `schema` and a version for
+each field. A field is compared only when both headers list it at the same version.
+The prototype's dumps and fixtures have no header; see `STATUS.md`, *Step 2 starts here*.
+
+### Hashing
+
+`t` and `v` come from a small structural hasher, about 60 lines. It is deliberately **not**
+rename-invariant across declarations. Each declaration is compared with its own past self, so
+the names of the constants it mentions count. What it erases:
+
+* binder names, and `mdata`;
+* universe parameter names. Parameters are numbered by **first appearance in the type**, not
+  by declared order, which `Type*` does not preserve;
+* the order of the arguments in a nest of `max`es, hashed as a multiset. Lean orders those
+  arguments by parameter *name* when it normalises a level, so renaming universes can swap
+  them. `imax` is not commutative and keeps its order.
+
+The last two came from #45302 (`FINDINGS.md`, *Moves rename universes*). Binder explicitness
+is kept: `{a}` → `(a)` breaks callers.
+
+The hasher has no memoisation. That is fine for types and definition bodies, because Lean
+lifts nested proofs into `foo._proof_n`, so they appear as constant references. On `Mathlib`
+the walk takes about 1.1 ms per declaration, with no pathological tail (*Cost at library
+scale*). Hashing whole proof terms is `semhash`'s job instead.
+
+### Attributes
+
+Lean has no generic way to ask which attributes a declaration has: `AttributeImpl` carries
+`add` and `erase` and nothing else. So each attribute is probed through its own accessor
+(`simpExtension.getTheorems`, `Meta.getInstancePriority?`, `getReducibilityStatus`,
+`Meta.Ext.extExtension`, …), from a curated list (`coveredAttrs` and `probeAttrs`):
+
+* `simp` (forward lemmas only) and `simp`-to-unfold (`simp-unfold`);
+* `norm_cast` and `push_cast`, which are simp sets of their own;
+* `instance`, as `instance:PRIO`;
+* reducibility other than `semireducible`, as `reducibility:LEVEL`;
+* `ext`.
+
+`deprecated` is recorded as `dep`, not in `a`, so a deprecation is never an attribute change.
+
+Two rules for anyone adding a probe:
+
+* **Probes must not be O(library) per declaration.** `simpExtension.getTheorems` rebuilds the
+  simp set, and the `ext` extension exposes only a discrimination tree with no per-name lookup.
+  Reading either inside the walk is quadratic: 13 s on a 273-declaration module, and fatal on
+  `Mathlib`. So `collect` builds both once, the `ext` tree flattened into a `NameSet`.
+* **With `--entries`, the extension must be registered by the dumper's own imports** (see
+  below). Otherwise it silently reads as empty.
+
+Everything not on the list goes unchecked. `--attrs-out` writes the rest, from
+`getAttributeNames env`:
+`data/unchecked-attrs.txt` lists **352** registered attributes over all of `Mathlib`. That
+listing needs the full import.
+
+`scoped` attributes are invisible in both modes, so making an instance `scoped` reads as
+losing `instance`.
+
+### Provenance: `x` and `g`
+
+`x` comes from the translation maps of `to_additive` and `to_dual`, inverted to map target to
+source. `to_dual` is symmetric and records both directions, so `x` alone does not say which
+side was generated.
+
+`g` is a heuristic based on declaration ranges (`generatedHeuristic`). `Translate/Core.lean`
+registers a generated declaration with `addDeclarationRangesFromSyntax tgt (← getRef) cfg.ref`,
+from the attribute's own syntax, so its `range` and `selectionRange` coincide. A hand-written
+declaration's `selectionRange` (its `declId`) sits strictly inside its `range`. The heuristic
+has false negatives, notably `@[to_dual (attr := simp)]`. A first-class `generatedBy` extension
+in mathlib would replace it (`CI_INTEGRATION.md`, *Open questions*).
+
+`@[to_dual none]` and `@[to_dual self (reorder := …)]` add no declaration at all. They are
+pure metadata, and the delta rightly ignores them.
+
+### Two ways to import
+
+**The full import:** `importModules … (loadExts := true)`, without `freeRegions`. This is
+needed for `--pp` and `--attrs-out`.
+
+The trap is that `withImportModules` hard-codes `loadExts := false`. Under that setting the
+simp set, the instance table and every `NameMapExtension`, both translation maps included,
+read as **empty**, with no error. Worse, the accessors that consult module data directly keep
+working: declaration ranges, `deprecated`, and most of reducibility. So a half-broken dump
+looks plausible. "Most of reducibility" because a status set outside the declaration's own
+module lives in extension state, as does the matcher info behind `rs` for
+`foo.match_1.congr_eq_1`. `probeExtensions.lean` reproduces this.
+
+**`--entries`:** `loadExts := false`, as `dumpReasonableDecls.lean` already does, and
+everything except `s` still comes out. An extension's state is only a fold of per-module
+entries, and the import stores those entries whatever `loadExts` says. In v4.36.0-rc1,
+`finalizeImport` calls `setImportedEntries` unconditionally; the flag gates only
+`finalizePersistentExtensions`, which runs the import hooks. So the dumper builds only what it
+reads:
+
+* Matcher info, cross-module reducibility and both translation maps are plain maps. Their own
+  import hooks run one at a time (`loadExt`), so Lean's accessors work unchanged.
+* The simp sets, instances and `ext` are discrimination trees. These are the expensive part of
+  the full import, and nothing reads the trees, so their entries are folded into name sets
+  instead.
+
+**The rule:** whatever `--entries` reads must be registered by the dumper's own imports: Lean
+core, `Mathlib.Tactic.ToDual` and `ToAdditive`, and Batteries' `alias`. Imported modules'
+`initialize` blocks run only inside `finalizePersistentExtensions` (`runInitAttrs`), so an
+extension registered anywhere else reads as empty, silently. `entriesCheck/check.sh` and the
+`entries:` counts on stderr catch this (`DEVELOPING.md`).
+
+What `--entries` cannot do, so the dumper rejects the combination:
+
+* `--pp`: without the delaborator and notation state, `ppExpr` prints `Eq a b` and `Nat` for
+  `a = b` and `ℕ`.
+* `--attrs-out`: attributes registered by `initialize` blocks (Aesop rule sets,
+  `register_simp_attr` simp sets, …) are missing.
+
+`--entries` was checked byte-identical against the full import on 34,244 declarations
+(`FINDINGS.md`, *`--entries` against the full import*). What it saves on `Mathlib` has not
+been measured yet.
+
+### Rename-invariant hashes (`semhash/`)
+
+The structural hash names every constant a statement mentions. So renaming a definition
+changes the hash of every statement that mentions it, and each would show up as a statement
+change. `semhash` is a small Lake package around
+[`semantic_hash`](https://github.com/mathlib-initiative/semantic_hash), pinned by commit. It
+resolves references by content instead, through `semantic_hash`'s `hashExpr` over its
+proof-irrelevant map. Per declaration it writes:
+
+| key | meaning |
+|---|---|
+| `st` | the statement: the type, with every constant it mentions resolved through its proof-irrelevant semantic hash. Binder explicitness counts, binder names do not, as for `t` |
+| `pi` | `semantic_hash`'s proof-irrelevant hash: the statement, plus the body of a non-theorem |
+| `pf` | the declaration's own value (a theorem's proof), with references resolved through their proof-irrelevant hashes |
+
+`semantic_hash`'s proof-relevant hash is not used for `pf`. It resolves a cited theorem
+through that theorem's proof, so golfing one proof moved three hashes in #45118, two of them
+in theorems that merely cite the golfed one.
+
+Uses in `compareApi.py --sem`:
+
+* tier **T1s** (below);
+* the first key when pairing removals with additions as renames;
+* proof changes, reported only where `semhash` agrees that the statement is unchanged.
+  `semantic_hash` canonicalises universe names but not the order of a `max`, so its hashes
+  also moved for #45302's declarations.
+
+It also resolves auxiliary proof references (`foo._proof_n`) by statement rather than by
+number. That numbering differs between a hand-written and a generated declaration for no
+meaningful reason.
+
+`to_dual` pairs are **not** semantically hash-equal. Order duality is not a renaming:
+`upperBounds` and `lowerBounds` swap the arguments of `LE.le`. `to_additive` pairs plausibly
+are, since `Mul` and `Add` are mirror structures.
+
+`semhash` must be built with the toolchain of the checkout it reads: `semhash/build.sh
+TOOLCHAIN DEST`. `semantic_hash` pins v4.32.0, but its source compiled unchanged on v4.35.0-rc3
+and v4.36.0-rc1.
+
+## The comparison
+
+### Statement tiers
+
+A changed `t` under a surviving name goes down a ladder, because two differences show up
+constantly and neither is an API change:
+
+| tier | test | outcome |
+|---|---|---|
+| T1 | same `t` | same statement |
+| T1s | same `st` (with `--sem`) | same statement up to renamed dependencies |
+| T2 | `s` identical, `t` differs | an instance-path difference: noise |
+| T3 | `s` equal up to a permutation of the binder telescope | listed: positional use is unaffected, but named arguments and `@`-explicit uses are |
+| T4 | anything else | a real statement change |
+
+T2: the two sides reach `LE` from `LinearOrder` through different but defeq paths (#40040).
+`to_dual` rebuilds instance chains through the dual side of every lattice structure, so T2
+fires constantly:
+
+```text
+base  … SemilatticeInf.toPartialOrder (Lattice.toSemilatticeInf (DistribLattice.toLattice …))
+head  … SemilatticeSup.toPartialOrder (Lattice.toSemilatticeSup (DistribLattice.toLattice …))
+```
+
+T3: `to_dual` reverses `≤`, which reverses interval endpoints, so the generated lemma binds
+the same variables in opposite roles (#42362):
+
+```text
+base   bddBelow_Icc : ∀ {α} [Preorder α] {a b : α}, BddBelow (Set.Icc a b)
+head   bddBelow_Icc : ∀ {α} [Preorder α] {a b : α}, BddBelow (Set.Icc b a)
+```
+
+`bddBelow_Icc (a := x)` now means something different. This shows up neither in `git diff`
+(the old lemma was deleted, not edited) nor in the name-only declarations diff (the name
+survived).
+
+Weaknesses, both found by the sweep (`FINDINGS.md`):
+
+* T2 needs exact pretty-print equality. An instance-path difference plus any other cosmetic
+  change falls through to T4. In #37751 the other change was a binder renamed `u` → `l`.
+* T3 is textual. The pretty-printed types must agree after swapping two single-letter
+  variables and re-sorting each binder group. That is adequate for a comment, not for a gate.
+* Neither tier folds `≥`/`>` onto `≤`/`<` with swapped arguments (4 of 104 T4s in the sweep).
+
+The sound replacement is definitional equality. `CI_INTEGRATION.md`, *Open questions*, has the
+three routes.
+
+### Change classes
+
+Every difference lands in exactly one class (`CLASSES` in `compareApi.py`). Each class
+belongs to a shape component, or to none for noise.
+
+| class | component | flagged for attention |
+|---|---|---|
+| removed without deprecation | removals | always; worded as a decision for instances |
+| renamed without a deprecated alias | removals | always |
+| modules deleted without `deprecated_module` | removals | always |
+| statements changed under the same name (T4) | statement changes | when the old statement moved to another name; otherwise listed first, open, with a diff |
+| binders permuted under the same name (T3) | binder permutations | no |
+| definition bodies changed | statement changes | no |
+| attribute-generated → hand-written | statement changes | no |
+| newly deprecated | deprecations | when a deprecation check fails (below) |
+| deprecation withdrawn | deprecations | always |
+| modules newly deprecated | deprecations | when the `since` check fails |
+| removed, were deprecated | deprecation removal | with `--cutoff`, if deprecated after it |
+| deprecated modules deleted | deprecation removal | no |
+| new declarations, new modules | additions | no |
+| new modules made of moved declarations; moved to another module | moves | no |
+| attributes changed | attribute changes | no |
+| docstrings changed; module docstrings changed | docstring changes | a lost docstring |
+| `protected` changed | visibility changes | no |
+| hand-written → attribute-generated | de-duplication | no |
+| proofs changed (statement unchanged) | proof changes | no |
+| auto-named instances renamed (`instFoo → instFooBar`); T2 differences; auxiliary declarations realised on demand | — (noise, collapsed) | never |
+
+How differences are assigned:
+
+* **Sub-declarations fold into their parent** (`Foo.mk` and `Foo.rec` with `Foo`). A
+  deprecation's new name has its translations and sub-declarations counted with it, not as
+  additions.
+* **Renames** pair a removal with an addition by `st`, then `t`, then `s`. `same_statement`
+  also pairs across surviving names. A removed name is matched against the *head* statement
+  of names that survived but changed (T4), and a changed name's *base* statement against the
+  new names. That is how #38489's shuffle of two names is caught (`FINDINGS.md`).
+* **A name that is new at the merge base but arrives already deprecated** is a deprecation,
+  not an addition. #45070's restored alias reads as `deprecations`.
+
+### Deprecation checks
+
+For each new deprecation, the comparator checks what a reviewer checks today:
+
+* **The old name still states what it stated at the merge base.** T1/T2 pass; T3 and T4 are
+  flagged. Lean's own `+typeChanged` warning cannot make this check: it compares the alias with
+  its target, both in the head environment, so a rename that also changed the statement passes.
+* **For an `alias`, the old declaration's attributes and docstring reached the new name.**
+* **The `since` date** exists, parses, and is not after the PR's date (`--date`). It is noted
+  if it is more than 30 days before the PR, because the removal clock starts at `since`.
+* **The target exists**, and is either new in this PR or already existed.
+
+For each removal of a deprecated declaration or module, the comparator reports its `since`
+date. With `--cutoff`, a declaration deprecated after the cutoff is flagged. The headline gives
+the date range. A newly deprecated module gets the `since` check, and its imports are listed
+as its replacement.
+
+### Shape
+
+The shape is the set of components present, minus noise: `deprecation removal`,
+`deprecations`, `additions`, `moves`, `de-duplication`, `statement changes`, …, or
+`mixed: …` listing them. Two special cases:
+
+* `de-duplication` plus `binder permutations` is still `de-duplication`, because a generated
+  dual binds its variables in swapped roles.
+* Proofs change alongside almost anything, so `proof changes` is the shape only when it is all
+  there is.
+
+Exit status: by default `compareApi.py` still exits 0 only for a pure de-duplication, which was
+phase 1's contract. `--expect SHAPE[,SHAPE…]` makes it 0 when the shape is one of those listed.
+In CI, the step will always exit 0 (`CI_INTEGRATION.md`, *What ships*).
+
+## Rendering
+
+`renderDelta.py` writes the body of the `#### Declarations diff (Lean)` section:
+
+* `declsDiff.py`'s stamp and its `+N` / `−M` counts, unchanged;
+* a shape line with per-class counts;
+* a GitHub `[!WARNING]` box listing the items that need attention;
+* one collapsible list per class, capped at 40 items. Statement changes are open, with up to
+  10 statement diffs.
+
+Everything that came from Lean source is untrusted text in a comment that a bot later
+re-parses. That covers names, pretty-printed statements and deprecation messages. It goes
+through `code`, `esc` or `fenced`, never straight into the Markdown:
+
+* `declsDiff.py`'s guards (no line breaks, `-->` escaped);
+* HTML escaping;
+* code fences sized to their content.
+
+## Known limits
+
+Beyond the tier weaknesses above:
+
+* Attributes outside the curated list go unchecked, and `scoped` attributes are invisible.
+* `g` has false negatives.
+* A docstring's presence and verbatim preservation are checkable. Whether a transliterated
+  docstring is *correct* is not.
+* "Definition bodies changed" cannot tell a defeq rebuild through the dual from a real change.
+* There is no axiom or `sorryAx` check.
+* Fixtures dump only the modules a commit touches (`DEVELOPING.md`); CI dumps everything.

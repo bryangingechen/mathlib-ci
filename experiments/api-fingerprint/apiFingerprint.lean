@@ -53,8 +53,8 @@ After the declarations, one line per *module* under the roots:
 lake env lean --run apiFingerprint.lean [--out FILE] [--attrs-out FILE] [--pp] [--entries] ROOT [ROOT ...]
 ```
 
-`--pp` pretty-prints every type. That is fine for one module but has not been measured on
-all of `Mathlib`; see the handoff notes.
+`--pp` pretty-prints every type. On all of `Mathlib` that roughly doubles the walk and the
+gzipped output (FINDINGS.md, *Cost at library scale*).
 
 `--entries` imports with `loadExts := false`, as `dumpReasonableDecls.lean` does, and reads
 attributes and translations from the per-module entries instead of the extension states. See

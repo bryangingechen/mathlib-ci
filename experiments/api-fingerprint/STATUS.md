@@ -1,0 +1,120 @@
+# API fingerprints: status
+
+The work in progress, and the local environment it lives in. This is the file to rewrite at
+the end of a session. The plan is in `CI_INTEGRATION.md`; how to work on the prototype is in
+`DEVELOPING.md`.
+
+**As of 2026-11-02:** rollout step 1 is implemented on two branches. Nothing is pushed, and
+both are waiting for review. The next move after review is step 2, starting from *Step 2
+starts here* below.
+
+## Step 1: JSONL in place of `decls.txt`
+
+### Where it is
+
+| repository | branch | commits | checkout |
+|---|---|---|---|
+| mathlib-ci | `api-fingerprint/api-jsonl`, on `origin/master` `a7fb38d`, which is mathlib4's current pin | `d35ac39` the dumper; `b710962` the reader, `declsDiff.py`, the action, tests; `f39ace3` the dumper's docstrings rewritten | worktree `.worktrees/api-jsonl`, kept out of `git status` by `/.worktrees/` in `.git/info/exclude` |
+| mathlib4 | `ci/api-jsonl`, on `master` `079459b1486` | `75036a1b0e7` `build_template.yml` and `decls-diff.yml` | the main checkout `../mathlib4`, which is on this branch rather than `master` |
+
+On the mathlib-ci branch:
+
+* `scripts/pr_summary/dumpReasonableDecls.lean`: `--api-out`, and `--out-dir`, which writes
+  `imports.json` and `api.jsonl` but not `decls.txt`. The format is specified in the module
+  docstring, *The API dump*.
+* `scripts/pr_summary/apiDump.py`, new: the reader, and `comparable_fields`.
+* `scripts/pr_summary/declsDiff.py`: `--ref-dir`/`--new-dir`, names from `api.jsonl` or else
+  `decls.txt`, and `--api-status`.
+* `.github/actions/decls-diff/action.yml`: `reference-dir`/`new-dir` and an `api-dump`
+  output (`used` or `absent`). The file inputs still work.
+* `tests/decls_diff/`, with three changes:
+  * `test_api_dump.py`: the reader, and a check that the Lean writer and the Python reader
+    agree on the schema, the fields and the file names;
+  * `test_decls_diff_action.py`: runs the action's shell step under bash, as GitHub would;
+  * new cases in `test_declsdiff_cli.py`.
+
+  `data/order-bounds-basic/api.jsonl` is a real dump.
+* `.github/workflows/test_decls_diff.yml`: path filters for the new and read files.
+
+### Landing order
+
+Whatever a PR changes, its comparison runs from master's `decls-diff.yml` at master's pin. Its
+build, though, uses its own branch's `build_template.yml` (a fork PR's uses master's). So
+switch the reader before the writer, and no PR loses its Lean diff:
+
+1. Merge the mathlib-ci PR.
+2. Move the pin on mathlib4 master. `update_dependencies.yml` may do this unprompted, which is
+   harmless: the action keeps its file inputs, and `--out` still works.
+3. `decls-diff.yml` passes directories. Old artifacts still read, through `decls.txt`.
+4. `build_template.yml` writes `--out-dir`.
+
+`ci/api-jsonl` does 3 and 4 in one commit, and not 2. As a single PR, its own run would get no
+Lean diff, because master's comparator would look for `decls.txt`. Either split it into two PRs
+or accept that.
+
+### To check it
+
+* **Tests:** `.venv/bin/python -m pytest tests/decls_diff`, with the main checkout's venv
+  (`../../.venv/bin/python` from the worktree). The whole tree passes, 460 tests.
+* **The dumper on all of `Mathlib`:** mathlib4 worktree `.worktrees/api-jsonl-check`, detached
+  at `079459b1486`, holds the full olean cache, about 6 GB (`lake exe cache get` took
+  1.5 min). The outputs of the runs behind step 1's numbers (`FINDINGS.md`, *Step 1*) were in a
+  session scratchpad and are gone.
+* **After changing the dumper's fields, re-record the test dump.** Run `--out-dir` on
+  `Mathlib.Order.Bounds.Basic`, then copy `api.jsonl` into
+  `tests/decls_diff/data/order-bounds-basic/`. `test_lean_and_python_agree` fails until then.
+* **actionlint** resolves `./ci-tools/.github/actions/decls-diff` when the checkout has a
+  `ci-tools/`, and checks the inputs against that action. The `ci-tools` worktree in
+  `../mathlib4` is at the prototype commit `b286c7e`, with the old action. So linting
+  `ci/api-jsonl` there reports missing inputs. To lint against the new action, point a
+  `ci-tools` symlink in another checkout at `.worktrees/api-jsonl`: both master's call (files)
+  and the branch's (directories) pass.
+* **Remote refs may be stale.** `git fetch` over SSH failed in the session that built this:
+  mathlib4's `origin/master` was older than local `master`.
+
+### For the review
+
+These belong in the PR description once the PRs are opened.
+
+* **An unreadable `api.jsonl` fails the `decls-diff` run** and leaves the comment as it was, as
+  a missing `decls.txt` does. The alternative is mathlib4's "unavailable" notice, which needs
+  `continue-on-error` on the diff step and a second condition on the notice step.
+* **A version per field rather than one for the file.** The prototype has already changed its
+  type hash once (universe `max` order). With no `decls.txt`, a file-wide bump would leave old
+  artifacts unreadable; a field-version bump only stops that field being compared.
+* **`m` on every row is most of `api.jsonl`'s 2.7 MB.** An index into the module rows would be
+  smaller, but would depart from the prototype's format.
+* **Module rows carry only `mod` so far.** They fix the row format before step 2 adds `dm`,
+  `md` and `imp`.
+* **`read_api` rejects the whole file on one bad line**, since a missing row would read as a
+  removal. Keys a header does not list are kept but never compared.
+* **`declsDiff.py`'s 581 MB peak is for three fields.** Step 2's rows are about twice the size.
+* **Nothing has been measured on a hosted runner.**
+
+### Step 2 starts here
+
+* **The fixtures need headers.** The prototype's fixtures have no header line, and `read_api`
+  requires one. When moving each fixture, give it a header listing exactly the fields it has,
+  which is also how a stripped fixture tests degraded output. Alternatively, synthesize the
+  header in a test helper.
+* **`comparable_fields`** decides which classes a pair of dumps supports.
+* **Measure first** (`CI_INTEGRATION.md`, *Rollout*, step 2): `--entries` against the full
+  import on all of `Mathlib`, ideally on a GitHub-hosted runner, and the walk timed field by
+  field.
+
+## Environment
+
+* **Toolchains** in `~/.elan`: v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.1, v4.35.0-rc3,
+  v4.36.0-rc1, v4.36.0-rc2.
+* **mathlib4 worktrees used by this work:**
+  * `.worktrees/api-probe`, detached at `91cc66b80f7` (v4.36.0-rc1), about 5.9 GB of build
+    output. `runPR.sh` and the `--entries` check reuse it.
+  * `.worktrees/api-jsonl-check`, detached at `079459b1486`, about 6 GB (above).
+  * `ci-tools`, detached at mathlib-ci `b286c7e`, for editing the Lean files
+    (`DEVELOPING.md`).
+
+  Remove each with `git -C ../mathlib4 worktree remove --force PATH`. Phase 1's
+  `dedup-probe` worktree no longer exists.
+* **`semantic_hash`** is checked out at `../semantic_hash`.
+* **`semhash` builds** live in a scratch directory. Rebuild with `semhash/build.sh TOOLCHAIN
+  DEST`.

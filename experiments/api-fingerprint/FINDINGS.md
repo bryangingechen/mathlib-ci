@@ -1,0 +1,362 @@
+# API fingerprints: findings
+
+The experiment's record: what was measured, on which commits, and what it showed. How the
+prototype works now is in `DESIGN.md`; the plan is in `CI_INTEGRATION.md`. The experiment ran
+in two phases:
+
+1. **The `to_dual` question** (2026-08-13 to 08-31). Could a CI check mechanically confirm
+   that a PR does nothing but delete hand-written additive/dual duplicates and add
+   `@[to_additive]` / `@[to_dual]` tags to their originals? Written up, with the reasoning:
+   <https://claude.ai/code/artifact/c2d166a8-6284-4f76-930a-1675145e2677>.
+2. **Shapes beyond `to_dual`** (from 2026-10-29). Use the same comparison to classify every
+   PR's API changes in the PR-summary comment.
+
+Measurements of cost and of `--entries` are collected at the end.
+
+## Phase 1: can CI confirm a `to_dual` de-duplication?
+
+### The answer
+
+Feasible, and the expensive part already existed. Every mathlib master build already
+uploads a dump of declaration names, and `decls-diff.yml` already locates the merge base's
+copy. Widening that dump to a per-declaration fingerprint turns the question into a
+comparison of two files, with no second build and no new plumbing. (The cost first measured
+for that widening, about 3x the dump step, assumed `loadExts := true`. `--entries` has since
+removed that need for everything but pretty-printed types.)
+
+What needed deciding was not the pipeline but **when two statements count as the same**.
+Structural hashing alone fails on both commits tested, for two different and entirely benign
+reasons. With a tier ladder (`DESIGN.md`, *Statement tiers*), both pass.
+
+### Two commits, end to end
+
+Two merged commits, both single-file changes to `Mathlib/Order/Bounds/Basic.lean`. All four
+dumps are in `data/`.
+
+| | #42362 "use `to_dual` more" | #40040 "add missing `to_dual` tags" |
+|---|---|---|
+| declarations, base → head | 273 → 273 | 273 → 273 |
+| names removed / added | 0 / 0 | 0 / 0 |
+| attribute changes | 0 | 0 |
+| docstring changes | 0 | 0 |
+| hand-written → generated | 10 | 3 |
+| statement-hash changes | 14 (all T3) | 1 (T2) |
+| verdict with tiers | pure de-duplication | pure de-duplication |
+| verdict, structural hash only | ✗ 14 failures | ✗ 1 failure |
+
+In #42362 the module went from 59 to 69 attribute-generated declarations while its public
+surface stayed the same size. That is what a successful de-duplication looks like.
+
+The two benign differences:
+
+* **Generated duals swap argument roles (T3).** All 14 statement changes in #42362 are this:
+  `bddBelow_Icc` binds `a` and `b` in opposite roles afterwards. Positional use is unaffected
+  and the library compiles, but named arguments and `@`-explicit uses now mean something
+  different. This is invisible in `git diff`, because the old lemma was deleted, not edited.
+  It is also invisible to the name-only declarations diff, because the name survived. It is
+  the single best argument for building the check at all.
+* **Instance paths differ constantly and mean nothing (T2).** The one statement change in
+  #40040 pretty-prints identically on both sides: `LE` is reached from `LinearOrder` through
+  `SemilatticeInf` on one side and `SemilatticeSup` on the other. Any structural hash, this
+  one or `semantic_hash`'s, flags it. Since `to_dual` systematically rebuilds instance chains
+  through the dual side of every lattice structure, a definitional-equality fallback is
+  mandatory, not a refinement.
+
+`DESIGN.md` shows both differences side by side.
+
+### The sweep: 8 commits, 2 pass
+
+`data/candidate-commits.txt` lists 60 historical "use `to_dual` / `to_additive`" commits.
+`data/sweep-433/` holds the 8 that run on v4.33.0-rc2, each dumped and compared on both sides.
+The columns are declaration counts from `summarize.py`.
+
+| commit | verdict | decls | rm | add | T2 | T3 | T4 | val | attrs | doc→ | →gen |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `7bd8067d23d8` #42362 | **pass** | 273 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 0 | 10 |
+| `d390e9b73ccc` #40040 | **pass** | 273 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 3 |
+| `f7442295c4cd` #41559 | fail | 111 | 0 | 0 | 25 | 0 | 1 | 2 | 0 | 0 | 18 |
+| `2b34bbd75b57` #41558 | fail | 208 | 0 | 1 | 27 | 4 | 0 | 2 | 0 | 0 | 15 |
+| `5ff60493b53f` #41775 | fail | 178 | 0 | 3 | 12 | 0 | 7 | 1 | 5 | 3 | 8 |
+| `985d97018f12` #37751 | fail | 512 | 0 | 1 | 0 | 0 | 47 | 0 | 0 | 0 | 6 |
+| `06db9b26510b` #41015 | fail | 602 | 2 | 20 | 2 | 6 | 10 | 6 | 12 | 13 | 12 |
+| `b8d43c430c6b` #41792 | fail | 1331 | 47 | 12 | 2 | 0 | 39 | 35 | 12 | 5 | 11 |
+
+**A 25% pass rate, and the failures are real.** Of the 104 T4s across the eight commits,
+folding `≥`/`>` onto `≤`/`<` explains 4, and a consistent renaming of bound variables
+explains 1. The other **100 are genuine statement changes**. The low yield is not tool noise.
+
+**T2 is the dominant benign class.** There are 69 instance-path differences across the eight,
+concentrated in the two lattice commits (27 and 25, in commits touching two and three
+modules). Together with T3 that is 93 benign differences, 69 of them T2.
+
+Four difference classes that the first two commits did not show:
+
+1. **A dual statement under a surviving name.** In #41015, `equivHomsetRightOfNatIso` went
+   from `{G G' : Functor D C} → (X ⟶ G.obj Y) ≃ …` to `{F F' : Functor C D} → (Y ⟶ F.obj X) ≃ …`.
+   That is not a binder permutation but a different theorem under the same name. It is
+   invisible to the name-only diff *and* out of reach of the T3 screen. This is the best
+   argument for the check.
+2. **Definition bodies rebuilt through the dual.** #41558's only blockers are
+   `WithBot.WithTop.completeLattice` and `instCompleteLatticeWithBot`: identical statements,
+   different bodies. For a structure instance rebuilt by `to_dual` that is typically defeq and
+   harmless; for a `def` it can matter.
+3. **`≥`/`>` rewritten as `≤`/`<` with swapped arguments**, e.g. `x1 ≥ x2` becoming `x2 ≤ x1`.
+   This is benign and invisible to every current tier, but rarer than expected: 4 of 104.
+4. **Cosmetic differences that defeat the T2 screen.** One statement in #37751 differs only by
+   an instance path *and* a binder renamed `u` → `l`. Either alone is handled; together they
+   fall through to T4, because T2 demands exact pretty-print equality. The screen breaks as
+   soon as any other cosmetic difference co-occurs with the one it targets. That argues for
+   re-elaboration over more textual normalisation.
+
+### Reality check on yield
+
+Fewer PRs pass than the commit titles suggest. Real "use `to_dual`" PRs routinely bundle
+unrelated refactoring. #41792 touches ten files and deletes five public declarations outright
+(`Opens.frameMinimalAxioms`, `Closeds.coframeMinimalAxioms`,
+`Subgraph.completelyDistribLatticeMinimalAxioms` and two more). It also removes six arguments
+from `completelyDistribLatticeMinimalAxioms`. Nothing should pass that.
+
+That is fine, and arguably the point: the check separates the mechanically verifiable subset
+from the rest, instead of asking reviewers to tell them apart by eye. A *failing* verdict is
+still worth posting, because a classified list of what changed in the API is better review
+material than the diff.
+
+### Docstrings are lost by construction
+
+Neither `to_additive` nor `to_dual` synthesises a docstring for what it generates. The target
+gets one only if it is written inside the attribute (`@[to_additive /-- … -/]`) or, for
+aliases, via `copyAliasAttribute`. There is no linter for "source documented, target not".
+
+So every de-duplication PR that deletes a documented copy drops that documentation. A whole
+run of clean-up PRs does nothing else: #41638, #41639, #41641, #41643, #41645 and #41647.
+Phase 2's #44647 did it again. The policy choice is in `CI_INTEGRATION.md`, *Open questions*.
+
+### Attributes have no generic read-back
+
+The curated probe list (`DESIGN.md`, *Attributes*) leaves **352** registered attributes
+unchecked over all of `Mathlib`. Earlier drafts recorded 292, measured on the small import cone
+the prototype was first run on. The set also drifts on its own. The v4.33.0-rc2 → v4.34.0-rc2
+bump removed `bv_normalize_proc` and `bvNormalizeProcBuiltinAttr`, and added
+`package_code_quality_check`. Three changes in one toolchain bump suggest a meta-check should
+warn by default rather than fail.
+
+### Line-level diff classification does not work
+
+`classifyDiffs.py` sorts the added lines of a `git diff` into attribute, dictionary, structural
+and other, and calls a commit "pure" when nothing lands in *other*. Over the 60 candidate
+commits it scored **6/60**. Almost all were false negatives, from declarations being re-wrapped
+when an attribute is added above them. A syntactic pre-filter has to work on the syntax tree
+or not at all. The script is kept as a recorded dead end.
+
+### From `to_dual` to every PR
+
+Nothing in the comparison is specific to translation attributes. What it computes is *what
+changed in the public API*. That is the primitive under a family of classifications, each a
+small predicate over the delta:
+
+| shape | predicate |
+|---|---|
+| pure de-duplication via a generating attribute | no name, statement or attribute change; some declarations flipped to generated |
+| additions only | nothing existing changed at all: the commonest safe shape |
+| proof golf only | names, statements, attributes and docstrings identical; only theorem values differ |
+| move or rename | every removal matches an addition by rename-invariant hash; module changed |
+| deprecation only | delta confined to `deprecated` and new alias declarations |
+| import-only change | empty delta; only `imports.json` moved |
+
+So the delta should be built as a standalone, specified artifact, with rules layered on top,
+rather than as a bespoke `to_dual` checker. That became phase 2.
+
+## Phase 2: classifying every PR
+
+The declarations diff in mathlib's PR-summary comment lists `+NAME` / `-NAME` and nothing
+else. A `-foo` there might be any of these:
+
+* a deprecation correctly being retired;
+* a declaration removed in breach of the deprecation policy;
+* a rename;
+* an auxiliary lemma that was only ever realised on demand.
+
+A statement that changes under a surviving name does not appear at all.
+
+Recent commit titles give a rough sense of demand. Across 2,839 commits since 2026-07-01,
+crude substring matching found: *rename* 75, *deprecat* 66, *docstring* 58, *generali[sz]e*
+53, *golf* 51, *to_dual* 40, *split* 26. Deprecation and rename work is at least as common as
+the `to_dual` work phase 1 targeted. There is also a monthly series of "delete deprecated
+declarations / modules to <month>" PRs that a reviewer currently checks by eye.
+
+Demo: today's section and the proposed one side by side for each fixture below, in
+`demo/demo.html` and published at <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>.
+
+### The fixtures
+
+Recorded with `runPR.sh` (`DEVELOPING.md`), which dumps only the modules each commit touches.
+Each is pinned by tests in `tests/api_fingerprint/`.
+
+| PR | what it is | toolchain | shape | attention | notes |
+|---|---|---|---|---|---|
+| #38489 | "Generalize ENNReal lemmas" | v4.36.0-rc1 | mixed | 2 | **a real miss, caught**: see below. Also notes two deprecations dated 163 days before the merge, and `ENNReal.tsum_eq_zero` losing `@[simp]` |
+| #45070 | "add missing deprecation alias" (the fix for #38489) | v4.36.0-rc1 | deprecations | 0 | restores `ENNReal.tsum_biUnion'` as a deprecated alias |
+| #44826 | "rename `coe_int` lemmas to `intCast`" | v4.36.0-rc1 | deprecations | 0 | 8 renames, each old name an alias stating exactly what it did |
+| #44239 | "delete deprecated modules to March 2026" | v4.35.0-rc3 | deprecation removal | 0 | 23 modules and the 5 declarations in them, all deprecated 2026-03-01 … 03-31: the title's claim, checked. Today's diff shows 6 names and no modules |
+| #44452 | delete old deprecations in `GroupTheory/Nilpotent` | v4.35.0-rc3 | deprecation removal | 0 | 70 removed, all `since` 2026-03-25 |
+| #43348 | split off the lower central series | v4.36.0-rc1 | mixed (deprecations + moves + docstrings) | 0 | 54 moves into one new module, one rename with an alias, 11 proofs elaborate differently after the move |
+| #45302 | move `LinearMap.proj` and `LinearMap.pi` | v4.36.0-rc1 | mixed (moves + docstrings) | 0 | 15 moves; before the universe fix, 13 spurious statement changes (see below) |
+| #44647 | "use `to_dual`" in `Limits/Preserves/Basic` | v4.36.0-rc1 | mixed (docstrings + de-duplication) | 1 | 51 declarations now generated; one docstring lost |
+| #45377 | "remove `simp` and `norm_cast` tags" | v4.36.0-rc1 | attribute changes | 0 | `−simp`, `−norm_cast` (with its `−push_cast`). Today's diff is empty |
+| #45118 | golf `IsHamiltonian.connected` | v4.36.0-rc1 | proof changes | 0 | exactly one proof changed |
+| #45097 | generalise measurability of `biUnion` | v4.36.0-rc1 | statement changes | 0 | 8 statements generalised from `s : Set β` to `p : β → Prop`; candidates for a "backwards compatible?" tier |
+| #45114 | deprecate `freeMonoidCongr_symm_of` | v4.36.0-rc1 | mixed (deprecations + additions) | 0 | a `+typeChanged` deprecation in favour of an existing lemma, plus a new lemma, additive versions included |
+| #45301 | deprecate module `PEmptyInstances` | v4.36.0-rc1 | mixed (removals + deprecations) | 2 | two named instances renamed without an alias: flagged as a decision |
+| #44425 | deprecate `FP.Float` | v4.36.0-rc1 | mixed (removals + deprecations + docstrings) | 1 | 19 deprecations and the module; one derived `Inhabited` instance removed outright |
+
+Not recorded: #45354 (fix docstring backticks). Its merge base is a bors-batch intermediate
+with 2,636 files missing from the cache. Commits CI never built are generally out of reach:
+#44826's head took 18 minutes to compile, and #45354's base would have taken longer.
+
+### A real miss: #38489 and its follow-up #45070
+
+#38489 generalised some `ENNReal` lemmas and, along the way, shuffled two names:
+
+* the old `ENNReal.tsum_biUnion` (a union over `Set.univ`) became `ENNReal.tsum_iUnion`;
+* the old `ENNReal.tsum_biUnion'` (a union over a set `S`) took over the name
+  `ENNReal.tsum_biUnion`.
+
+No deprecated alias was left for `tsum_biUnion'`. The PR merged, and #45070 added the alias a
+few days later, saying "The rename in #38489 omitted this alias."
+
+Today's declarations diff for #38489 shows `-ENNReal.tsum_biUnion'` among 47 `+` lines, and
+nothing at all about `ENNReal.tsum_biUnion`, whose name survived. The classified delta puts
+two items in the warning box:
+
+* `ENNReal.tsum_biUnion'`: renamed onto `ENNReal.tsum_biUnion`, which used to state something
+  else, with no deprecated alias left behind;
+* `ENNReal.tsum_biUnion`: now states something else; its old statement moved to
+  `ENNReal.tsum_iUnion` (with the statement diff).
+
+It also notes that the PR's two other deprecations are dated 163 days before the merge. For
+#45070, the restored alias is a name that is new at the merge base but arrives already
+deprecated. It is classed as a deprecation, not an addition, so the fix reads as
+`deprecations`.
+
+### Moves rename universes
+
+#45302 moved `LinearMap.pi` and `LinearMap.proj` into a file that declares its variables with
+`Type*`. So `Type u`, `Type w`, `Type x` and `Type i` became `Type u_1` … `Type u_7`. Thirteen
+statements then compared as changed, although they pretty-print identically up to universe
+names. There were two causes, both cosmetic:
+
+* The structural hash numbered universe parameters by their *declared* order, which `Type*`
+  does not preserve. It now numbers them by first appearance in the type.
+* Lean orders the arguments of a universe `max` by parameter *name* when it normalises a
+  level, so `max x i` became `max u_5 u_7` with the arguments swapped. The hash now treats a
+  nest of `max`es as the multiset of its arguments.
+
+`semantic_hash` canonicalises universe names but not `max` order, so its hashes moved for the
+same declarations. That is worth reporting upstream (*Rollout*, step 4).
+
+## Measurements
+
+### Cost at library scale
+
+Measured 2026-08-31 on `Mathlib` at `1055fdaf3aa` (v4.34.0-rc2, 8,446 modules, 10,658
+including dependencies), on an M-series laptop with 10 cores and a warm olean cache.
+`dumpReasonableDecls` is the step CI runs today. Both fingerprint runs used the full import
+(`loadExts := true`), after the probes were hoisted out of the walk.
+
+| | `dumpReasonableDecls` | fingerprint | fingerprint `--pp` |
+|---|---|---|---|
+| import | 39 s (`loadExts := false`) | 95 s (`loadExts := true`) | 95 s |
+| walk | — | 388 s | 688 s |
+| **total** | **169 s** | **~8 min** | **~13 min** |
+| peak RSS | 2.9 GB | 3.5 GB | 3.5 GB |
+| artifact, raw | 11.6 MB | 68.5 MB | 159.4 MB |
+| **artifact, gzipped** | **1.7 MB** | **9.7 MB** | **20.3 MB** |
+
+Both dumps emit **352,230 declarations**, an exact match: a free cross-check that
+`isReasonable` agrees between the two implementations. Two independent full runs (one with
+`--pp`, one without) agree on every shared field for every declaration, so the dump is
+deterministic at this scale.
+
+What follows:
+
+* **`loadExts := true` costs +55 s and +350 MB on the import**, about 2.4x
+  (`importProbe.lean`). Since `--entries` it is needed only for `--pp`.
+* **`--pp` can ship in the artifact.** Pretty-printed types were expected to force a
+  fetch-on-demand design. They cost 2.3x the raw bytes but only 20.3 MB gzipped, and merely
+  double the walk. So both sides of a comparison can have `s` without re-running the base
+  side.
+* **The walk is ~1.1 ms per declaration** (2.0 ms with `--pp`), with no pathological tail.
+  Only 42 of 352,230 declarations exceeded 250 ms (48 with `--pp`); the worst was
+  `SheafOfModules.Presentation.map_relations_I` at 4.65 s. The un-memoised hasher is not a
+  scaling problem in practice.
+* **About 46 s of the walk is a prologue in `collect`**, almost certainly
+  `env.constants.toList` materialising ~500k pairs. How the rest of the 388 s splits by field
+  has never been measured.
+
+Before the probes were hoisted, the dump took 13 s on the 273-declaration
+`Mathlib.Order.Bounds.Basic`, which looked fine, and was quadratic on `Mathlib`. The hoist was
+checked to leave the dump byte-identical.
+
+### `semhash`
+
+On the same laptop, `semhash` hashes the whole import cone of a fixture's modules (205k–330k
+constants) in 4.5–7.5 s, after a 2–5 s import. The full `Mathlib` environment (~750k
+constants) should therefore take well under half a minute, small next to the fingerprint
+walk. `semantic_hash` itself reports ~8 s for 750k constants on 32 cores.
+
+### `--entries` against the full import
+
+Checked 2026-10-31 in `.worktrees/api-probe` at `91cc66b80f7` (v4.36.0-rc1), the head of
+#44425:
+
+| compared with the full import | rows | result |
+|---|---|---|
+| the #44425 head modules, against `data/fixtures/44425.head.jsonl` | 195 declarations, 2 modules | identical on every field except `s` |
+| all 603 Mathlib modules in those modules' import cone | 34,244 declarations, 603 modules | byte-identical |
+| `entriesCheck/`: the cases the cone lacks | 41 rows | byte-identical |
+
+The cone exercised 26,833 `simp` lemmas, 3 `simp ←`, 701 `norm_cast`/`push_cast`, 12,488
+instances, 149 `ext` and 10,014 translations. It had no reducibility set from another module,
+because Lean refuses that without `set_option allowUnsafeReducibility true`. `entriesCheck/`
+covers that case, along with:
+
+* `simp ←` added in a later module;
+* `attribute [-simp]`, which is not persisted;
+* a second instance priority;
+* `scoped` attributes;
+* a realised `match_1.congr_eq_1`.
+
+Two fields broke on the way and are now handled:
+
+* `rs` for `…match_1.congr_eq_N` (8 rows), because `isReservedName` asks the matcher-info
+  extension;
+* cross-module reducibility.
+
+And what `--entries` cannot do, measured:
+
+* Without the delaborator, 142 of the fixture's 195 types pretty-printed differently.
+* `--attrs-out` listed 187 attributes against 317.
+
+### Step 1: `api.jsonl` on all of `Mathlib`
+
+Measured 2026-11-01 on all of `Mathlib` at mathlib4 `079459b1486`, with step 1's dumper
+(`STATUS.md`):
+
+* the old and new dumpers' `decls.txt` byte-identical, and the same 360,406 names in
+  `api.jsonl`;
+* 35.9 MB raw and 2.7 MB gzipped, against 1.8 MB gzipped for `decls.txt`;
+* no measurable cost on the laptop: 81–101 s against 86–95 s for the old dumper, with run to
+  run noise of about ±10 s;
+* `declsDiff.py` reads both sides in 1.3 s, peaking at 581 MB.
+
+## Reference
+
+* **Test commits.** #42362 = `7bd8067d23d8` (base `df0e56f998c`); #40040 = `d390e9b73ccc`
+  (base `1f5dc56d5f6`). All four checkouts are on `leanprover/lean4:v4.33.0-rc2`.
+* **Probe module.** `Mathlib.Order.Bounds.Basic` has a small import cone (157 cached modules,
+  407 build jobs), and it uses `to_dual`, `@[simp]`, `(attr := simp)` and `to_dual none`.
+* **The 60 candidate commits** span 15 distinct toolchains: 11 on v4.30.0-rc1, 10 on
+  v4.29.0-rc6, 8 on v4.33.0-rc2, and so on. The `Mathlib/Tactic/Translate/*` layout is stable
+  across all 60, so only Lean core API drift threatens the dumper on older toolchains.
+* **Re-validated 2026-08-31 on v4.34.0-rc2.** The dumper ran unmodified, and re-running it on
+  v4.33.0-rc2 reproduced `data/42362-head.jsonl` byte for byte.

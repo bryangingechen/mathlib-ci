@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from compareApi import binder_permutation, canon_binders, classify_statement, swap_vars
 
-# The README's worked example: `to_dual` reverses the interval, so the generated lemma
+# DESIGN.md's T3 example: `to_dual` reverses the interval, so the generated lemma
 # binds `a` and `b` in opposite roles.
 BDD_BELOW = "∀ {α} [Preorder α] {a b : α}, BddBelow (Set.Icc a b)"
 BDD_ABOVE = "∀ {α} [Preorder α] {b a : α}, BddBelow (Set.Icc b a)"
