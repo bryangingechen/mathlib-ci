@@ -66,10 +66,11 @@ SEMHASH=…/bin/semhash runPR.sh WORKTREE OUTDIR SHA LABEL
 ```
 
 `WORKTREE` is a detached mathlib4 worktree whose toolchain matches `SHA`. The script checks it
-out at `SHA^` and then at `SHA`, runs `cache get` and builds each side, then dumps and
-compares. It writes `LABEL.{base,head}.jsonl`, `LABEL.report.txt`, `LABEL.md` and `LABEL.log`.
-With `SEMHASH` set it also writes `LABEL.{base,head}.sem.jsonl` and compares with them. Build
-`semhash` with `semhash/build.sh TOOLCHAIN DEST`.
+out at `SHA^` (or at `BASE`, if set) and then at `SHA`, runs `cache get` and builds each side,
+then dumps and compares. It writes `LABEL.{base,head}.jsonl`, `LABEL.report.txt`, `LABEL.md`,
+`LABEL.json` and `LABEL.log`. With `SEMHASH` set it also writes `LABEL.{base,head}.sem.jsonl`
+and compares with them. Build `semhash` with `semhash/build.sh TOOLCHAIN DEST`. The script's
+header lists its other settings. For a PR that has not merged, use `caseStudy.sh` (below).
 
 Then:
 
@@ -95,7 +96,9 @@ would also select the replacement, on the base side only, making it look deleted
 
 Commits that CI never built, those inside a bors batch, have no oleans in the cache.
 `runPR.sh` skips them unless `ALLOW_BUILD=1`. Expect a long compile: #44826's head took 18
-minutes.
+minutes. It counts the missing files from `cache get`'s output, which says "N file(s) were not
+found in …" with an ending that has changed before. Until 2026-11-03 the script matched the
+old ending, read the new one as zero and built whatever was missing.
 
 ### By hand, for one commit
 
@@ -127,6 +130,52 @@ checkout. `git worktree remove --force .worktrees/dedup-probe` when done; it hol
 `sweep.sh` runs a list of commits end to end through one worktree, one TSV row per commit.
 `summarize.py` folds a directory of `compareApi.py` reports into one row per commit.
 `data/sweep-433/` is their output for phase 1's sweep.
+
+## Running a case study
+
+`caseStudy.sh` runs the comparison on any PR, open or merged, as CI would see it:
+
+```bash
+caseStudy.sh PR WORKTREE OUTDIR [SHA]
+```
+
+* **The head side** is `SHA`, or else the newest commit on the PR whose `Build` job
+  succeeded. Its oleans are in the cache, so a PR whose latest commit is broken can be studied
+  without fixing it first.
+* **The base side** is the head's merge base with master, which is what CI compares against.
+* **Both are fetched over HTTPS** into `WORKTREE`'s repository, with no refs created.
+  `WORKTREE` is any detached mathlib4 worktree; `runPR.sh` checks it out at each side in turn.
+* **`semhash` is built on first use** for the head's toolchain, under
+  `~/.cache/mathlib-api-fingerprint/`, and reused after that. A rename PR needs it: without it,
+  every declaration that mentions a renamed constant reads as changed. A PR whose two sides
+  are on different toolchains needs `SEMHASH=none`.
+* **A fork PR's oleans are read from the fork.** CI files them in the cache under the fork's
+  name, so `cache get` without `--repo` looks under the worktree's own `origin` and finds none
+  of them. `caseStudy.sh` sets `CACHE_REPO` to the PR's repository, and `runPR.sh` passes it
+  on. `lake exe cache --repo=OWNER/mathlib4 query SHA` says whether a commit is there.
+
+It writes what `runPR.sh` writes, and `LABEL.meta.json` with the PR, both commits and the
+timing. LABEL is the PR number unless set in the environment.
+
+To keep a run:
+
+```bash
+recordCaseStudy.py OUTDIR PR
+```
+
+This puts it in `data/case-studies/PR/` and adds its row to `data/case-studies/index.tsv`.
+The dumps are pruned first, by `pruneDumps.py`, to the rows the comparison reads: #45536's
+16 MB came down to 1.4 MB. `pruneDumps.py` compares the full pair and the pruned pair, and
+refuses unless they classify identically. The report, Markdown and JSON are then derived again
+from the pruned dumps, so only their declaration counts differ from the run's. The full dumps
+stay in `OUTDIR`. If `compareApi.py` ever reads rows that are the same on both sides,
+re-run the case study.
+
+`recordCaseStudy.py` also starts `README.md`, the write-up, with the facts of the run and the
+items flagged for attention. To say what each item is, check it against the source at both
+commits. `showDecls.py data/case-studies/PR/PR --flagged` prints, for each item, both sides'
+rows for its name and for the names it refers to. Then pin what the write-up says in
+`tests/api_fingerprint/test_case_studies.py`.
 
 ## Checking `--entries`
 

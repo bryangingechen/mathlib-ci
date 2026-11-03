@@ -1,7 +1,8 @@
 name: Test api-fingerprint prototype
 
-# Runs the unit-test suite for `experiments/api-fingerprint/compareApi.py` and
-# `renderDelta.py`.
+# Runs the unit-test suite for `experiments/api-fingerprint/compareApi.py`,
+# `renderDelta.py` and `pruneDumps.py`, and the regression tests against the recorded
+# fixtures and case studies.
 # The prototype is not production code, but the tier ladder it implements encodes
 # findings that are easy to regress silently, so it is covered like everything else.
 
@@ -9,15 +10,13 @@ on:
   push:
     branches: [master]
     paths:
-      - experiments/api-fingerprint/compareApi.py
-      - experiments/api-fingerprint/renderDelta.py
+      - experiments/api-fingerprint/*.py
       - experiments/api-fingerprint/data/**
       - tests/api_fingerprint/**
       - .github/workflows/test_api_fingerprint.yml
   pull_request:
     paths:
-      - experiments/api-fingerprint/compareApi.py
-      - experiments/api-fingerprint/renderDelta.py
+      - experiments/api-fingerprint/*.py
       - experiments/api-fingerprint/data/**
       - tests/api_fingerprint/**
       - .github/workflows/test_api_fingerprint.yml

@@ -28,7 +28,7 @@ awaiting review. See `STATUS.md`.
 | `CI_INTEGRATION.md` | **the plan**: where this plugs into mathlib's CI, what ships, the rollout steps, cost, open questions |
 | `DESIGN.md` | **how it works now**: every dump field, the import modes, the hashes, the statement tiers, the change classes, rendering, known limits |
 | `FINDINGS.md` | **the evidence**: both phases of the experiment, the sweep, the 14 fixtures, the #38489 miss, all measurements |
-| `DEVELOPING.md` | **how to work on it**: editing the Lean files, tests, recording a fixture, checks after a toolchain bump, gotchas |
+| `DEVELOPING.md` | **how to work on it**: editing the Lean files, tests, recording a fixture, running a case study, checks after a toolchain bump, gotchas |
 | `STATUS.md` | **work in progress**: the step 1 branches, landing order, review notes, where step 2 starts, the local environment |
 
 ## Files
@@ -40,9 +40,14 @@ awaiting review. See `STATUS.md`.
 | `renderDelta.py` | renders the classified delta as the Markdown of the `#### Declarations diff (Lean)` section | `scripts/pr_summary/` (step 2) |
 | `semhash/` | a small Lake package around [`semantic_hash`](https://github.com/mathlib-initiative/semantic_hash): rename-invariant statement and proof hashes. `build.sh TOOLCHAIN DEST` builds one copy per toolchain | upstreamed into `semantic_hash` (step 4) |
 | `entriesCheck/` | `check.sh WORKTREE [ROOT …]`: dumps two edge-case modules with and without `--entries`, and fails on any difference | this repository's smoke check |
-| `runPR.sh` | one merged commit end to end: touched modules, `cache get`, build, dump both sides, compare, render | stays: records fixtures |
-| `regenFixtures.sh` | re-derives every fixture's report, Markdown and JSON from its dumps | stays |
+| `runPR.sh` | one commit end to end, against its parent or a given base: touched modules, `cache get`, build, dump both sides, compare, render | stays: records fixtures |
+| `caseStudy.sh` | any PR, open or merged, as CI would see it: its newest commit that built, against its merge base. Builds `semhash` per toolchain, reads a fork's olean cache, then runs `runPR.sh` | stays: runs case studies |
+| `recordCaseStudy.py` | files a `caseStudy.sh` run under `data/case-studies/`, pruned, and starts its write-up | stays |
+| `pruneDumps.py` | prunes a pair of dumps to the rows the comparison reads, and refuses if the result classifies any differently | stays |
+| `showDecls.py` | a declaration's rows on both sides; with `--flagged`, every item that needs attention and what it refers to | stays |
+| `regenFixtures.sh` | re-derives every fixture's and case study's report, Markdown and JSON from its dumps | stays |
 | `data/fixtures/` | 14 real PRs: both dumps (and `semhash` files), report, Markdown and JSON delta; `index.tsv` lists them | `tests/api_fingerprint/fixtures/` (step 5) |
+| `data/case-studies/` | PRs run on demand with `caseStudy.sh`, each in a directory with its write-up (`README.md`), its pruned dumps and the comparison; `index.tsv` lists them | record |
 | `demo/` | `buildDemo.py demo/demo.html` builds `demo.html` from the fixtures and `template.html` | stays |
 | `probeExtensions.lean` | reproduces the `loadExts` and declaration-range traps; run it first if anything looks empty | stays |
 | `importProbe.lean` | times `loadExts := false` against `true` on a whole environment | record |
