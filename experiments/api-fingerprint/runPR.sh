@@ -4,27 +4,35 @@
 #   runPR.sh WORKTREE OUTDIR SHA [LABEL]
 #
 # WORKTREE is a detached mathlib4 worktree whose toolchain matches SHA; it is checked out
-# at SHA^ and then SHA. The roots dumped on each side are the `Mathlib/` modules the commit
-# touches that exist on that side -- modified and deleted ones on the base side, modified
-# and added ones on the head side -- so a deleted deprecated module still gets its record.
-# CI would dump all of `Mathlib` instead; restricting to the touched modules keeps a
+# at BASE and then at SHA. The roots dumped on each side are the `Mathlib/` modules the
+# commit touches that exist on that side -- modified and deleted ones on the base side,
+# modified and added ones on the head side -- so a deleted deprecated module still gets its
+# record. CI would dump all of `Mathlib` instead; restricting to the touched modules keeps a
 # fixture to a few minutes and loses nothing a name-level comparison needs, but see
 # DEVELOPING.md, *Recording a fixture*, for what it can miss.
 #
-# Writes OUTDIR/LABEL.{base,head}.jsonl, LABEL.report.txt, LABEL.md and LABEL.log, where
-# Commits CI never built (inside a bors batch) are skipped unless ALLOW_BUILD=1; see below.
+# Writes OUTDIR/LABEL.{base,head}.jsonl, LABEL.report.txt, LABEL.md, LABEL.json and
+# LABEL.log. LABEL defaults to the short SHA.
 #
-# LABEL defaults to the short SHA. If SEMHASH names a built `semhash` executable (see
-# `semhash/`), each side also gets LABEL.{base,head}.sem.jsonl, and the comparison uses them.
+# Optional settings, from the environment:
+#   BASE         the base side; defaults to SHA^. For an open PR, the merge base of SHA with
+#                master, which is what CI compares against. `caseStudy.sh` sets it.
+#   SEMHASH      a built `semhash` executable (see `semhash/`). Each side then also gets
+#                LABEL.{base,head}.sem.jsonl, and the comparison uses them.
+#   CACHE_REPO   OWNER/REPO whose olean cache to read, passed to `cache get --repo`. The cache
+#                files a fork PR's oleans under the fork; without this, `cache get` looks
+#                under the worktree's own `origin` and finds nothing.
+#   ALLOW_BUILD  build a side even when more than MAX_UNCACHED (default 100) of its files
+#                are missing from the cache; see below.
 set -uo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
-WT=$1; OUT=$2; SHA=$3; LABEL=${4:-${SHA:0:12}}
+WT=$1; OUT=$2; SHA=$3; LABEL=${4:-${SHA:0:12}}; BASE=${BASE:-$SHA^}
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 FP=$HERE/apiFingerprint.lean; CMP=$HERE/compareApi.py
 mkdir -p "$OUT"; LOG=$OUT/$LABEL.log; : >"$LOG"
 
 # `--no-renames`: a moved file is a deletion plus an addition, which is what each side sees.
-changed=$(git -C "$WT" diff --no-renames --name-status "$SHA^" "$SHA" -- 'Mathlib/**.lean')
+changed=$(git -C "$WT" diff --no-renames --name-status "$BASE" "$SHA" -- 'Mathlib/**.lean')
 mods_for () {  # status letters to keep -> module names
   awk -v keep="$1" 'index(keep, $1) { f = $2; sub(/\.lean$/, "", f); gsub("/", ".", f); print f }' \
     <<<"$changed"
@@ -44,13 +52,15 @@ dump_side () {  # side ref mods...
   # A commit inside a bors batch was never built by CI, so its oleans are not in the cache and
   # `lake build` would compile thousands of modules (18 minutes for #44826's head). Skip a
   # commit missing more than MAX_UNCACHED files unless ALLOW_BUILD is set. A few misses are
-  # normal and cheap: the touched modules themselves sometimes need rebuilding.
+  # normal and cheap: the touched modules themselves sometimes need rebuilding. The count
+  # comes from `cache get`'s "N file(s) were not found in ..." line, whose ending varies.
   local cachelog missing
-  cachelog=$(cd "$WT" && lake exe cache get "${files[@]}" 2>&1)
+  cachelog=$(cd "$WT" && lake exe cache ${CACHE_REPO:+"--repo=$CACHE_REPO"} get "${files[@]}" 2>&1)
   printf '%s\n' "$cachelog" >>"$LOG"
-  missing=$(grep -o '[0-9]* file(s) were not found in the cache' <<<"$cachelog" | head -1 | cut -d' ' -f1)
+  missing=$(grep -o '[0-9]* file(s) were not found in' <<<"$cachelog" | head -1 | cut -d' ' -f1)
   if [ "${missing:-0}" -gt "${MAX_UNCACHED:-100}" ] && [ -z "${ALLOW_BUILD:-}" ]; then
-    echo "$missing files uncached at $ref (a bors-batch intermediate? ALLOW_BUILD=1 builds it)"
+    echo "$missing files uncached at $ref (a bors-batch intermediate, or a fork PR without" \
+      "CACHE_REPO? ALLOW_BUILD=1 builds it)"
     return 1
   fi
   ( cd "$WT" && lake build "${mods[@]}" ) >>"$LOG" 2>&1 || { echo "build"; return 1; }
@@ -67,7 +77,7 @@ dump_side () {  # side ref mods...
 t0=$(date +%s)
 # `${a[@]+"${a[@]}"}`: bash 3.2 (macOS) calls an empty array unbound under `set -u`, and a
 # PR that only deletes files has no head-side modules at all.
-if ! err=$(dump_side base "$SHA^" ${base_mods[@]+"${base_mods[@]}"}) || \
+if ! err=$(dump_side base "$BASE" ${base_mods[@]+"${base_mods[@]}"}) || \
    ! err=$(dump_side head "$SHA" ${head_mods[@]+"${head_mods[@]}"}); then
   printf '%s\tERR\t%s failed (see %s)\n' "$LABEL" "$err" "$LOG"
   exit 1
