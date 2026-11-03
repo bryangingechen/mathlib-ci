@@ -1,0 +1,2 @@
+label	pr	sha	base	date	toolchain	title
+45536	45536	b30694d57edff56fafd13b870ee5fcbf79f86bcc	c25839128f86b301f2dc1bddd529e3a91591a648	2026-11-02	v4.36.0-rc2	chore: rename `nnnorm` -> `nnNorm`

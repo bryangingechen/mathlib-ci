@@ -161,6 +161,12 @@ There are two options. One is to hold the class back until step 4, as statement 
 for step 3. The other is to record the constants each body mentions, so that the comparator
 can excuse references to names the PR renamed.
 
+The type hash `t` has the same problem, and the first deprecation check depends on it. In the
+case study of #45536, a rename of `nnnorm` across 174 modules (`data/case-studies/45536/`),
+549 of the 555 deprecated aliases fail "the old name still states what it did" with step 2's
+fields. That puts 566 items in the warning box instead of the 24 real ones. The same two
+options apply: hold that check back until step 4, or excuse renamed constants in `t` as in `v`.
+
 First, measure the pass on all of `Mathlib` on a hosted runner, against the full import, field
 by field.
 

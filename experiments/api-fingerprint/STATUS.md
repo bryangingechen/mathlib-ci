@@ -105,13 +105,30 @@ These belong in the PR description once the PRs are opened.
   deploying (`CI_INTEGRATION.md`, *Rollout*, step 2). Without `semhash`, they read as
   "definition bodies changed" and put `statement changes` into the shape (#44826, #45301).
 
+## Case studies (2026-11-03)
+
+`caseStudy.sh` now runs any PR on demand, at its newest commit that built, against its merge
+base. `recordCaseStudy.py` files a run under `data/case-studies/`, with pruned dumps
+(`DEVELOPING.md`, *Running a case study*). The first is #45536, the `nnnorm` → `nnNorm` rename:
+24 items for attention, all real (`data/case-studies/45536/README.md`). It also showed that the
+first deprecation check needs `semhash` on a rename: with step 2's fields, 549 of its 555
+deprecations fail it (`CI_INTEGRATION.md`, *Step 2*).
+
+Changes to the comparator that it suggests, not yet made:
+
+* an additive alias deprecated under another name than the removed one (a bare
+  `@[to_additive]` on the alias) reads as a rename without an alias;
+* the intended targets of aliases that resolve elsewhere read as new declarations, and add
+  `additions` to the shape;
+* a deprecation that drops `protected` is not reported.
+
 ## Environment
 
 * **Toolchains** in `~/.elan`: v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.1, v4.35.0-rc3,
   v4.36.0-rc1, v4.36.0-rc2.
 * **mathlib4 worktrees used by this work:**
-  * `.worktrees/api-probe`, detached at `91cc66b80f7` (v4.36.0-rc1), about 5.9 GB of build
-    output. `runPR.sh` and the `--entries` check reuse it.
+  * `.worktrees/api-probe`, detached, last used by `caseStudy.sh` on #45536 (v4.36.0-rc2), about
+    6 GB of build output. `runPR.sh`, `caseStudy.sh` and the `--entries` check reuse it.
   * `.worktrees/api-jsonl-check`, detached at `079459b1486`, about 6 GB (above).
   * `ci-tools`, detached at mathlib-ci `b286c7e`, for editing the Lean files
     (`DEVELOPING.md`).
@@ -119,5 +136,6 @@ These belong in the PR description once the PRs are opened.
   Remove each with `git -C ../mathlib4 worktree remove --force PATH`. Phase 1's
   `dedup-probe` worktree no longer exists.
 * **`semantic_hash`** is checked out at `../semantic_hash`.
-* **`semhash` builds** live in a scratch directory. Rebuild with `semhash/build.sh TOOLCHAIN
-  DEST`.
+* **`semhash` builds** that `caseStudy.sh` makes live in `~/.cache/mathlib-api-fingerprint/`,
+  one per toolchain and hasher version. Others were in scratch directories; rebuild with
+  `semhash/build.sh TOOLCHAIN DEST`.

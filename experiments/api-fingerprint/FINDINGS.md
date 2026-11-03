@@ -254,6 +254,23 @@ names. There were two causes, both cosmetic:
 `semantic_hash` canonicalises universe names but not `max` order, so its hashes moved for the
 same declarations. That is worth reporting upstream (*Rollout*, step 4).
 
+### Case studies: open PRs, on demand
+
+The fixtures are merged commits. `caseStudy.sh` runs any PR as CI would see it, at its newest
+commit that built, against its merge base (`DEVELOPING.md`, *Running a case study*). Each case
+study has a write-up in `data/case-studies/PR/README.md`, and tests pin what it found.
+
+| PR | what it is | head | shape | attention | notes |
+|---|---|---|---|---|---|
+| #45536 | "rename `nnnorm` -> `nnNorm`", 174 modules, open | `b30694d` | mixed (removals + deprecations + additions + docstrings) | 24 | **all 24 real.** 7 additive lemmas lost with no alias; 7 additive aliases under names that never existed; 7 deprecated aliases that resolve to another declaration, because their targets are `protected`. The review thread asked for the full list of what went and had no way to get it |
+
+#45536 is also the first measurement of a large rename at each rollout step. With step 2's
+fields, 549 of its 555 deprecated aliases fail the check that the old name still states what
+it did, because a renamed constant changes the type hash of every statement that mentions it.
+566 items need attention; with step 3's `s`, 75; with step 4's `semhash`, the 24 real ones.
+`CI_INTEGRATION.md`, *To resolve before deploying*, raises this for definition bodies. The
+deprecation check has the same problem.
+
 ## Measurements
 
 ### Cost at library scale

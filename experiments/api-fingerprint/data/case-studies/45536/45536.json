@@ -1,0 +1,5291 @@
+{
+ "sha": "b30694d57edff56fafd13b870ee5fcbf79f86bcc",
+ "shape": "mixed: removals + deprecations + additions + docstring changes",
+ "shape_key": "mixed",
+ "headline": "7 removals without deprecation; 10 renames without an alias; 555 deprecations; 7 new declarations; 17 docstring changes; 10 module docstring changes.",
+ "declarations": {
+  "base": 839,
+  "head": 1401
+ },
+ "classes": {
+  "deprecated": [
+   {
+    "name": "AEMeasurable.nnnorm",
+    "note": "alias → AEMeasurable.nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "AEMeasurable.nnNorm"
+    ]
+   },
+   {
+    "name": "AddMonoidHomClass.lipschitz_of_bound_nnnorm",
+    "note": "alias → AddMonoidHomClass.lipschitz_of_bound_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "AddMonoidHomClass.lipschitz_of_bound_nnNorm"
+    ]
+   },
+   {
+    "name": "AntilipschitzWith.le_mul_nnnorm",
+    "note": "alias → AntilipschitzWith.le_mul_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "AntilipschitzWith.le_mul_nnNorm"
+    ]
+   },
+   {
+    "name": "AntilipschitzWith.le_mul_nnnorm'",
+    "note": "alias → AntilipschitzWith.le_mul_nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "AntilipschitzWith.le_mul_nnNorm'"
+    ]
+   },
+   {
+    "name": "Asymptotics.isBigO_iff_nnnorm",
+    "note": "alias → Asymptotics.isBigO_iff_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Asymptotics.isBigO_iff_nnNorm"
+    ]
+   },
+   {
+    "name": "Asymptotics.isLittleO_iff_nnnorm",
+    "note": "alias → Asymptotics.isLittleO_iff_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Asymptotics.isLittleO_iff_nnNorm"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.Lp_nnnorm_le",
+    "note": "alias → BoundedContinuousFunction.Lp_nnNorm_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.Lp_nnNorm_le"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.lintegral_nnnorm_le",
+    "note": "alias → BoundedContinuousFunction.lintegral_nnNorm_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.lintegral_nnNorm_le"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nndist_le_two_nnnorm",
+    "note": "alias → BoundedContinuousFunction.nnDist_le_two_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnDist_le_two_nnNorm"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nnnorm",
+    "note": "alias → BoundedContinuousFunction.nnNorm (new name)",
+    "tier": "T1",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnNorm"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nnnorm_add_eq_max",
+    "note": "alias → BoundedContinuousFunction.nnNorm_add_eq_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnNorm_add_eq_max"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nnnorm_coeFn_eq",
+    "note": "alias → BoundedContinuousFunction.nnNorm_coeFn_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnNorm_coeFn_eq"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nnnorm_coe_le_nnnorm",
+    "note": "alias → BoundedContinuousFunction.nnNorm_coe_le_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnNorm_coe_le_nnNorm"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nnnorm_const_eq",
+    "note": "alias → BoundedContinuousFunction.nnNorm_const_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnNorm_const_eq"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nnnorm_const_le",
+    "note": "alias → BoundedContinuousFunction.nnNorm_const_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnNorm_const_le"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nnnorm_def",
+    "note": "alias → BoundedContinuousFunction.nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnNorm_def"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nnnorm_eq_iSup_nnnorm",
+    "note": "alias → BoundedContinuousFunction.nnNorm_eq_iSup_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnNorm_eq_iSup_nnNorm"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nnnorm_le",
+    "note": "alias → BoundedContinuousFunction.nnNorm_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnNorm_le"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nnnorm_sub_eq_max",
+    "note": "alias → BoundedContinuousFunction.nnNorm_sub_eq_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnNorm_sub_eq_max"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nnnorm_sum_eq_sup",
+    "note": "alias → BoundedContinuousFunction.nnNorm_sum_eq_sup (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "BoundedContinuousFunction.nnNorm_sum_eq_sup"
+    ]
+   },
+   {
+    "name": "CFC.nnnorm_nnrpow",
+    "note": "alias → CFC.nnNorm_nnrpow (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CFC.nnNorm_nnrpow"
+    ]
+   },
+   {
+    "name": "CFC.nnnorm_rpow",
+    "note": "alias → CFC.nnNorm_rpow (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CFC.nnNorm_rpow"
+    ]
+   },
+   {
+    "name": "CFC.nnnorm_sqrt",
+    "note": "alias → CFC.nnNorm_sqrt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CFC.nnNorm_sqrt"
+    ]
+   },
+   {
+    "name": "CStarAlgebra.inr_mem_Icc_iff_nnnorm_le",
+    "note": "alias → CStarAlgebra.inr_mem_Icc_iff_nnNorm_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarAlgebra.inr_mem_Icc_iff_nnNorm_le"
+    ]
+   },
+   {
+    "name": "CStarAlgebra.le_nnnorm_of_mem_quasispectrum",
+    "note": "alias → CStarAlgebra.le_nnNorm_of_mem_quasispectrum (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarAlgebra.le_nnNorm_of_mem_quasispectrum"
+    ]
+   },
+   {
+    "name": "CStarAlgebra.mem_Icc_algebraMap_iff_nnnorm_le",
+    "note": "alias → CStarAlgebra.mem_Icc_algebraMap_iff_nnNorm_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarAlgebra.mem_Icc_algebraMap_iff_nnNorm_le"
+    ]
+   },
+   {
+    "name": "CStarAlgebra.mem_Icc_iff_nnnorm_le_one",
+    "note": "alias → CStarAlgebra.mem_Icc_iff_nnNorm_le_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarAlgebra.mem_Icc_iff_nnNorm_le_one"
+    ]
+   },
+   {
+    "name": "CStarAlgebra.nnnorm_le_iff_of_nonneg",
+    "note": "alias → CStarAlgebra.nnNorm_le_iff_of_nonneg (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarAlgebra.nnNorm_le_iff_of_nonneg"
+    ]
+   },
+   {
+    "name": "CStarAlgebra.nnnorm_le_natCast_iff_of_nonneg",
+    "note": "alias → CStarAlgebra.nnNorm_le_natCast_iff_of_nonneg (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarAlgebra.nnNorm_le_natCast_iff_of_nonneg"
+    ]
+   },
+   {
+    "name": "CStarAlgebra.nnnorm_le_nnnorm_of_le_of_nonneg",
+    "note": "alias → CStarAlgebra.nnNorm_le_nnNorm_of_le_of_nonneg (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarAlgebra.nnNorm_le_nnNorm_of_le_of_nonneg"
+    ]
+   },
+   {
+    "name": "CStarAlgebra.nnnorm_le_one_iff_of_nonneg",
+    "note": "alias → CStarAlgebra.nnNorm_le_one_iff_of_nonneg (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarAlgebra.nnNorm_le_one_iff_of_nonneg"
+    ]
+   },
+   {
+    "name": "CStarAlgebra.nnnorm_mem_spectrum_of_nonneg",
+    "note": "alias → CStarAlgebra.nnNorm_mem_spectrum_of_nonneg (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarAlgebra.nnNorm_mem_spectrum_of_nonneg"
+    ]
+   },
+   {
+    "name": "CStarAlgebra.nnnorm_sub_mul_self_le",
+    "note": "alias → CStarAlgebra.nnNorm_sub_mul_self_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarAlgebra.nnNorm_sub_mul_self_le"
+    ]
+   },
+   {
+    "name": "CStarRing.nnnorm_self_mul_star",
+    "note": "alias → CStarRing.nnNorm_self_mul_star (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarRing.nnNorm_self_mul_star"
+    ]
+   },
+   {
+    "name": "CStarRing.nnnorm_star_mul_self",
+    "note": "alias → CStarRing.nnNorm_star_mul_self (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CStarRing.nnNorm_star_mul_self"
+    ]
+   },
+   {
+    "name": "Circle.nnnorm_coe",
+    "note": "alias → Circle.nnNorm_coe (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Circle.nnNorm_coe"
+    ]
+   },
+   {
+    "name": "Circle.nnnorm_smul",
+    "note": "alias → nnNorm_smul (new name)",
+    "warn": "statement under the old name changed",
+    "detail": "∀ {E : Type u_4} [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] (u : Circle) (v : E), ‖u • v‖₊ = ‖v‖₊\n        -> ∀ {α : Type u_1} {β : Type u_2} [inst : SeminormedRing α] [inst_1 : SeminormedAddGroup β] [inst_2 : SMul α β]\n  [NormSMulClass α β] (r : α) (x : β), ‖r • x‖₊ = ‖r‖₊ * ‖x‖₊",
+    "tier": "T4",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_smul"
+    ]
+   },
+   {
+    "name": "CommCStarAlgebra.nnnorm_add_eq_max",
+    "note": "alias → CommCStarAlgebra.nnNorm_add_eq_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CommCStarAlgebra.nnNorm_add_eq_max"
+    ]
+   },
+   {
+    "name": "CommCStarAlgebra.nnnorm_sub_eq_max",
+    "note": "alias → CommCStarAlgebra.nnNorm_sub_eq_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CommCStarAlgebra.nnNorm_sub_eq_max"
+    ]
+   },
+   {
+    "name": "CommCStarAlgebra.nnnorm_sum_eq_sup",
+    "note": "alias → CommCStarAlgebra.nnNorm_sum_eq_sup (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "CommCStarAlgebra.nnNorm_sum_eq_sup"
+    ]
+   },
+   {
+    "name": "Complex.conjCLE_nnnorm",
+    "note": "alias → Complex.conjCLE_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.conjCLE_nnNorm"
+    ]
+   },
+   {
+    "name": "Complex.imCLM_nnnorm",
+    "note": "alias → Complex.imCLM_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.imCLM_nnNorm"
+    ]
+   },
+   {
+    "name": "Complex.nnnorm_I",
+    "note": "alias → Complex.nnNorm_I (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.nnNorm_I"
+    ]
+   },
+   {
+    "name": "Complex.nnnorm_eq_one_of_pow_eq_one",
+    "note": "alias → Complex.nnNorm_eq_one_of_pow_eq_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.nnNorm_eq_one_of_pow_eq_one"
+    ]
+   },
+   {
+    "name": "Complex.nnnorm_exp_I_mul_ofReal",
+    "note": "alias → Complex.nnNorm_exp_I_mul_ofReal (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.nnNorm_exp_I_mul_ofReal"
+    ]
+   },
+   {
+    "name": "Complex.nnnorm_exp_ofReal_mul_I",
+    "note": "alias → Complex.nnNorm_exp_ofReal_mul_I (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.nnNorm_exp_ofReal_mul_I"
+    ]
+   },
+   {
+    "name": "Complex.nnnorm_intCast",
+    "note": "alias → Complex.nnNorm_intCast (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.nnNorm_intCast"
+    ]
+   },
+   {
+    "name": "Complex.nnnorm_natCast",
+    "note": "alias → Complex.nnNorm_natCast (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.nnNorm_natCast"
+    ]
+   },
+   {
+    "name": "Complex.nnnorm_nnratCast",
+    "note": "alias → Complex.nnNorm_nnratCast (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.nnNorm_nnratCast"
+    ]
+   },
+   {
+    "name": "Complex.nnnorm_ofNat",
+    "note": "alias → Complex.nnNorm_ofNat (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.nnNorm_ofNat"
+    ]
+   },
+   {
+    "name": "Complex.nnnorm_ratCast",
+    "note": "alias → Complex.nnNorm_ratCast (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.nnNorm_ratCast"
+    ]
+   },
+   {
+    "name": "Complex.nnnorm_real",
+    "note": "alias → Complex.nnNorm_real (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.nnNorm_real"
+    ]
+   },
+   {
+    "name": "Complex.ofRealCLM_nnnorm",
+    "note": "alias → Complex.ofRealCLM_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.ofRealCLM_nnNorm"
+    ]
+   },
+   {
+    "name": "Complex.reCLM_nnnorm",
+    "note": "alias → Complex.reCLM_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Complex.reCLM_nnNorm"
+    ]
+   },
+   {
+    "name": "ContDiffAt.exists_lipschitzOnWith_of_nnnorm_lt",
+    "note": "alias → ContDiffAt.exists_lipschitzOnWith_of_nnNorm_lt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContDiffAt.exists_lipschitzOnWith_of_nnNorm_lt"
+    ]
+   },
+   {
+    "name": "Continuous.nnnorm",
+    "note": "alias → Continuous.nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Continuous.nnNorm"
+    ]
+   },
+   {
+    "name": "Continuous.nnnorm'",
+    "note": "alias → Continuous.nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Continuous.nnNorm'"
+    ]
+   },
+   {
+    "name": "ContinuousAlternatingMap.nnnorm_constOfIsEmpty",
+    "note": "alias → ContinuousAlternatingMap.nnNorm_constOfIsEmpty (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousAlternatingMap.nnNorm_constOfIsEmpty"
+    ]
+   },
+   {
+    "name": "ContinuousAlternatingMap.nnnorm_ofSubsingleton",
+    "note": "alias → ContinuousAlternatingMap.nnNorm_ofSubsingleton (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousAlternatingMap.nnNorm_ofSubsingleton"
+    ]
+   },
+   {
+    "name": "ContinuousAlternatingMap.nnnorm_ofSubsingleton_id",
+    "note": "alias → ContinuousAlternatingMap.nnNorm_ofSubsingleton_id (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousAlternatingMap.nnNorm_ofSubsingleton_id"
+    ]
+   },
+   {
+    "name": "ContinuousAlternatingMap.nnnorm_ofSubsingleton_id_le",
+    "note": "alias → ContinuousAlternatingMap.nnNorm_ofSubsingleton_id_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousAlternatingMap.nnNorm_ofSubsingleton_id_le"
+    ]
+   },
+   {
+    "name": "ContinuousAlternatingMap.nnnorm_toContinuousMultilinearMap",
+    "note": "alias → ContinuousAlternatingMap.nnNorm_toContinuousMultilinearMap (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousAlternatingMap.nnNorm_toContinuousMultilinearMap"
+    ]
+   },
+   {
+    "name": "ContinuousAt.nnnorm",
+    "note": "alias → ContinuousAt.nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousAt.nnNorm"
+    ]
+   },
+   {
+    "name": "ContinuousAt.nnnorm'",
+    "note": "alias → ContinuousAt.nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousAt.nnNorm'"
+    ]
+   },
+   {
+    "name": "ContinuousLinearEquiv.nnnorm_symm_pos",
+    "note": "alias → ContinuousLinearEquiv.nnNorm_symm_pos (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearEquiv.nnNorm_symm_pos"
+    ]
+   },
+   {
+    "name": "ContinuousLinearEquiv.subsingleton_or_nnnorm_symm_pos",
+    "note": "alias → ContinuousLinearEquiv.subsingleton_or_nnNorm_symm_pos (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearEquiv.subsingleton_or_nnNorm_symm_pos"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.NonlinearRightInverse.nnnorm",
+    "note": "alias → ContinuousLinearMap.NonlinearRightInverse.nnNorm (new name)",
+    "tier": "T1",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.NonlinearRightInverse.nnNorm"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.exists_nnnorm_eq_one_lt_apply_of_lt_opNNNorm",
+    "note": "alias → ContinuousLinearMap.exists_nnNorm_eq_one_lt_apply_of_lt_opNNNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.exists_nnNorm_eq_one_lt_apply_of_lt_opNNNorm"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.nnnorm_def",
+    "note": "alias → ContinuousLinearMap.nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.nnNorm_def"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.nnnorm_holder_apply_apply_le",
+    "note": "alias → ContinuousLinearMap.nnNorm_holder_apply_apply_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.nnNorm_holder_apply_apply_le"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.nnnorm_id",
+    "note": "alias → ContinuousLinearMap.nnNorm_id (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.nnNorm_id"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.nnnorm_smulRight_apply",
+    "note": "alias → ContinuousLinearMap.nnNorm_smulRight_apply (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.nnNorm_smulRight_apply"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.nnnorm_toSpanSingleton",
+    "note": "alias → ContinuousLinearMap.nnNorm_toSpanSingleton (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.nnNorm_toSpanSingleton"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.nonlinearRightInverseOfSurjective_nnnorm_pos",
+    "note": "alias → ContinuousLinearMap.nonlinearRightInverseOfSurjective_nnNorm_pos (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.nonlinearRightInverseOfSurjective_nnNorm_pos"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.opNNNorm_le_of_unit_nnnorm",
+    "note": "alias → ContinuousLinearMap.opNNNorm_le_of_unit_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.opNNNorm_le_of_unit_nnNorm"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.sSup_sphere_eq_nnnorm",
+    "note": "alias → ContinuousLinearMap.sSup_sphere_eq_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.sSup_sphere_eq_nnNorm"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.sSup_unitClosedBall_eq_nnnorm",
+    "note": "alias → ContinuousLinearMap.sSup_unitClosedBall_eq_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.sSup_unitClosedBall_eq_nnNorm"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.sSup_unit_ball_eq_nnnorm",
+    "note": "alias → ContinuousLinearMap.sSup_unit_ball_eq_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.sSup_unit_ball_eq_nnNorm"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.spectralRadius_eq_nnnorm",
+    "note": "alias → ContinuousLinearMap.spectralRadius_eq_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousLinearMap.spectralRadius_eq_nnNorm"
+    ]
+   },
+   {
+    "name": "ContinuousMap.nnnorm_add_eq_max",
+    "note": "alias → ContinuousMap.nnNorm_add_eq_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMap.nnNorm_add_eq_max"
+    ]
+   },
+   {
+    "name": "ContinuousMap.nnnorm_eq_iSup_nnnorm",
+    "note": "alias → ContinuousMap.nnNorm_eq_iSup_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMap.nnNorm_eq_iSup_nnNorm"
+    ]
+   },
+   {
+    "name": "ContinuousMap.nnnorm_lt_iff",
+    "note": "alias → ContinuousMap.nnNorm_lt_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMap.nnNorm_lt_iff"
+    ]
+   },
+   {
+    "name": "ContinuousMap.nnnorm_lt_iff_of_nonempty",
+    "note": "alias → ContinuousMap.nnNorm_lt_iff_of_nonempty (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMap.nnNorm_lt_iff_of_nonempty"
+    ]
+   },
+   {
+    "name": "ContinuousMap.nnnorm_smul_const",
+    "note": "alias → ContinuousMap.nnNorm_smul_const (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMap.nnNorm_smul_const"
+    ]
+   },
+   {
+    "name": "ContinuousMap.nnnorm_sub_eq_max",
+    "note": "alias → ContinuousMap.nnNorm_sub_eq_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMap.nnNorm_sub_eq_max"
+    ]
+   },
+   {
+    "name": "ContinuousMap.nnnorm_sum_eq_sup",
+    "note": "alias → ContinuousMap.nnNorm_sum_eq_sup (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMap.nnNorm_sum_eq_sup"
+    ]
+   },
+   {
+    "name": "ContinuousMultilinearMap.nnnorm_constOfIsEmpty",
+    "note": "alias → ContinuousMultilinearMap.nnNorm_constOfIsEmpty (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMultilinearMap.nnNorm_constOfIsEmpty"
+    ]
+   },
+   {
+    "name": "ContinuousMultilinearMap.nnnorm_ofSubsingleton",
+    "note": "alias → ContinuousMultilinearMap.nnNorm_ofSubsingleton (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMultilinearMap.nnNorm_ofSubsingleton"
+    ]
+   },
+   {
+    "name": "ContinuousMultilinearMap.nnnorm_ofSubsingleton_id",
+    "note": "alias → ContinuousMultilinearMap.nnNorm_ofSubsingleton_id (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMultilinearMap.nnNorm_ofSubsingleton_id"
+    ]
+   },
+   {
+    "name": "ContinuousMultilinearMap.nnnorm_ofSubsingleton_id_le",
+    "note": "alias → ContinuousMultilinearMap.nnNorm_ofSubsingleton_id_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMultilinearMap.nnNorm_ofSubsingleton_id_le"
+    ]
+   },
+   {
+    "name": "ContinuousMultilinearMap.nnnorm_smulRight",
+    "note": "alias → ContinuousMultilinearMap.nnNorm_smulRight (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousMultilinearMap.nnNorm_smulRight"
+    ]
+   },
+   {
+    "name": "ContinuousOn.nnnorm",
+    "note": "alias → ContinuousOn.nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousOn.nnNorm"
+    ]
+   },
+   {
+    "name": "ContinuousOn.nnnorm'",
+    "note": "alias → ContinuousOn.nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousOn.nnNorm'"
+    ]
+   },
+   {
+    "name": "ContinuousWithinAt.nnnorm",
+    "note": "alias → ContinuousWithinAt.nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousWithinAt.nnNorm"
+    ]
+   },
+   {
+    "name": "ContinuousWithinAt.nnnorm'",
+    "note": "alias → ContinuousWithinAt.nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ContinuousWithinAt.nnNorm'"
+    ]
+   },
+   {
+    "name": "Convex.exists_nhdsWithin_lipschitzOnWith_of_hasFDerivWithinAt_of_nnnorm_lt",
+    "note": "alias → Convex.exists_nhdsWithin_lipschitzOnWith_of_hasFDerivWithinAt_of_nnNorm_lt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Convex.exists_nhdsWithin_lipschitzOnWith_of_hasFDerivWithinAt_of_nnNorm_lt"
+    ]
+   },
+   {
+    "name": "Convex.lipschitzOnWith_of_nnnorm_derivWithin_le",
+    "note": "alias → Convex.lipschitzOnWith_of_nnNorm_derivWithin_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Convex.lipschitzOnWith_of_nnNorm_derivWithin_le"
+    ]
+   },
+   {
+    "name": "Convex.lipschitzOnWith_of_nnnorm_deriv_le",
+    "note": "alias → Convex.lipschitzOnWith_of_nnNorm_deriv_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Convex.lipschitzOnWith_of_nnNorm_deriv_le"
+    ]
+   },
+   {
+    "name": "Convex.lipschitzOnWith_of_nnnorm_fderivWithin_le",
+    "note": "alias → Convex.lipschitzOnWith_of_nnNorm_fderivWithin_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Convex.lipschitzOnWith_of_nnNorm_fderivWithin_le"
+    ]
+   },
+   {
+    "name": "Convex.lipschitzOnWith_of_nnnorm_fderiv_le",
+    "note": "alias → Convex.lipschitzOnWith_of_nnNorm_fderiv_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Convex.lipschitzOnWith_of_nnNorm_fderiv_le"
+    ]
+   },
+   {
+    "name": "Convex.lipschitzOnWith_of_nnnorm_hasDerivWithin_le",
+    "note": "alias → Convex.lipschitzOnWith_of_nnNorm_hasDerivWithin_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Convex.lipschitzOnWith_of_nnNorm_hasDerivWithin_le"
+    ]
+   },
+   {
+    "name": "Convex.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le",
+    "note": "alias → Convex.lipschitzOnWith_of_nnNorm_hasFDerivWithin_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Convex.lipschitzOnWith_of_nnNorm_hasFDerivWithin_le"
+    ]
+   },
+   {
+    "name": "DomAddAct.nnnorm_vadd_Lp",
+    "note": "alias → DomAddAct.nnNorm_vadd_Lp (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "DomAddAct.nnNorm_vadd_Lp"
+    ]
+   },
+   {
+    "name": "DomMulAct.nnnorm_smul_Lp",
+    "note": "alias → DomMulAct.nnNorm_smul_Lp (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "DomMulAct.nnNorm_smul_Lp"
+    ]
+   },
+   {
+    "name": "DoubleCentralizer.nnnorm_def",
+    "note": "alias → DoubleCentralizer.nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "DoubleCentralizer.nnNorm_def"
+    ]
+   },
+   {
+    "name": "DoubleCentralizer.nnnorm_def'",
+    "note": "alias → DoubleCentralizer.nnNorm_def' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "DoubleCentralizer.nnNorm_def'"
+    ]
+   },
+   {
+    "name": "DoubleCentralizer.nnnorm_fst",
+    "note": "alias → DoubleCentralizer.nnNorm_fst (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "DoubleCentralizer.nnNorm_fst"
+    ]
+   },
+   {
+    "name": "DoubleCentralizer.nnnorm_fst_eq_snd",
+    "note": "alias → DoubleCentralizer.nnNorm_fst_eq_snd (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "DoubleCentralizer.nnNorm_fst_eq_snd"
+    ]
+   },
+   {
+    "name": "DoubleCentralizer.nnnorm_snd",
+    "note": "alias → DoubleCentralizer.nnNorm_snd (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "DoubleCentralizer.nnNorm_snd"
+    ]
+   },
+   {
+    "name": "EuclideanSpace.nnnorm_eq",
+    "note": "alias → EuclideanSpace.nnNorm_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "EuclideanSpace.nnNorm_eq"
+    ]
+   },
+   {
+    "name": "Filter.IsIncreasingApproximateUnit.eventually_nnnorm",
+    "note": "alias → Filter.IsIncreasingApproximateUnit.eventually_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Filter.IsIncreasingApproximateUnit.eventually_nnNorm"
+    ]
+   },
+   {
+    "name": "Filter.Tendsto.nnnorm",
+    "note": "alias → Filter.Tendsto.nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Filter.Tendsto.nnNorm"
+    ]
+   },
+   {
+    "name": "Filter.Tendsto.nnnorm'",
+    "note": "alias → Filter.Tendsto.nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Filter.Tendsto.nnNorm'"
+    ]
+   },
+   {
+    "name": "Finset.nnnorm_prod_le",
+    "note": "alias → Finset.nnNorm_prod_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Finset.nnNorm_prod_le"
+    ]
+   },
+   {
+    "name": "Finset.nnnorm_prod_le'",
+    "note": "alias → Finset.nnNorm_prod_le' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Finset.nnNorm_prod_le'"
+    ]
+   },
+   {
+    "name": "Finset.nnnorm_prod_le_sup_nnnorm",
+    "note": "alias → Finset.nnNorm_prod_le_sup_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Finset.nnNorm_prod_le_sup_nnNorm"
+    ]
+   },
+   {
+    "name": "Finset.nnnorm_sum_le_sup_nnnorm",
+    "note": "alias → Finset.nnNorm_sum_le_sup_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Finset.nnNorm_sum_le_sup_nnNorm"
+    ]
+   },
+   {
+    "name": "FormalMultilinearSeries.compAlongComposition_nnnorm",
+    "note": "alias → FormalMultilinearSeries.compAlongComposition_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "FormalMultilinearSeries.compAlongComposition_nnNorm"
+    ]
+   },
+   {
+    "name": "FormalMultilinearSeries.le_radius_of_summable_nnnorm",
+    "note": "alias → FormalMultilinearSeries.le_radius_of_summable_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "FormalMultilinearSeries.le_radius_of_summable_nnNorm"
+    ]
+   },
+   {
+    "name": "FormalMultilinearSeries.nnnorm_changeOriginSeriesTerm",
+    "note": "alias → FormalMultilinearSeries.nnNorm_changeOriginSeriesTerm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "FormalMultilinearSeries.nnNorm_changeOriginSeriesTerm"
+    ]
+   },
+   {
+    "name": "FormalMultilinearSeries.nnnorm_changeOriginSeriesTerm_apply_le",
+    "note": "alias → FormalMultilinearSeries.nnNorm_changeOriginSeriesTerm_apply_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "FormalMultilinearSeries.nnNorm_changeOriginSeriesTerm_apply_le"
+    ]
+   },
+   {
+    "name": "FormalMultilinearSeries.nnnorm_changeOriginSeries_apply_le_tsum",
+    "note": "alias → FormalMultilinearSeries.nnNorm_changeOriginSeries_apply_le_tsum (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "FormalMultilinearSeries.nnNorm_changeOriginSeries_apply_le_tsum"
+    ]
+   },
+   {
+    "name": "FormalMultilinearSeries.nnnorm_changeOriginSeries_le_tsum",
+    "note": "alias → FormalMultilinearSeries.nnNorm_changeOriginSeries_le_tsum (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "FormalMultilinearSeries.nnNorm_changeOriginSeries_le_tsum"
+    ]
+   },
+   {
+    "name": "FormalMultilinearSeries.nnnorm_changeOrigin_le",
+    "note": "alias → FormalMultilinearSeries.nnNorm_changeOrigin_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "FormalMultilinearSeries.nnNorm_changeOrigin_le"
+    ]
+   },
+   {
+    "name": "FormalMultilinearSeries.nnnorm_compContinuousLinearMap_le",
+    "note": "alias → FormalMultilinearSeries.nnNorm_compContinuousLinearMap_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "FormalMultilinearSeries.nnNorm_compContinuousLinearMap_le"
+    ]
+   },
+   {
+    "name": "FormalMultilinearSeries.nnnorm_mul_pow_le_of_lt_radius",
+    "note": "alias → FormalMultilinearSeries.nnNorm_mul_pow_le_of_lt_radius (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "FormalMultilinearSeries.nnNorm_mul_pow_le_of_lt_radius"
+    ]
+   },
+   {
+    "name": "FormalMultilinearSeries.not_summable_norm_of_radius_lt_nnnorm",
+    "note": "alias → FormalMultilinearSeries.not_summable_norm_of_radius_lt_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "FormalMultilinearSeries.not_summable_norm_of_radius_lt_nnNorm"
+    ]
+   },
+   {
+    "name": "FormalMultilinearSeries.summable_nnnorm_mul_pow",
+    "note": "alias → FormalMultilinearSeries.summable_nnNorm_mul_pow (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "FormalMultilinearSeries.summable_nnNorm_mul_pow"
+    ]
+   },
+   {
+    "name": "Function.FactorsThrough.nnnorm_extend",
+    "note": "alias → Function.FactorsThrough.nnNorm_extend (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Function.FactorsThrough.nnNorm_extend"
+    ]
+   },
+   {
+    "name": "Function.FactorsThrough.nnnorm_extend'",
+    "note": "alias → Function.FactorsThrough.nnNorm_extend' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Function.FactorsThrough.nnNorm_extend'"
+    ]
+   },
+   {
+    "name": "Function.FactorsThrough.nnnorm_extend_one",
+    "note": "alias → Function.FactorsThrough.nnNorm_extend_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Function.FactorsThrough.nnNorm_extend_one"
+    ]
+   },
+   {
+    "name": "Function.FactorsThrough.nnnorm_extend_zero",
+    "note": "alias → Function.FactorsThrough.nnNorm_extend_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Function.FactorsThrough.nnNorm_extend_zero"
+    ]
+   },
+   {
+    "name": "Hamming.nnnorm_eq_hammingNorm",
+    "note": "alias → Hamming.nnNorm_eq_hammingNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Hamming.nnNorm_eq_hammingNorm"
+    ]
+   },
+   {
+    "name": "HasFTaylorSeriesUpToOn.exists_lipschitzOnWith_of_nnnorm_lt",
+    "note": "alias → HasFTaylorSeriesUpToOn.exists_lipschitzOnWith_of_nnNorm_lt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "HasFTaylorSeriesUpToOn.exists_lipschitzOnWith_of_nnNorm_lt"
+    ]
+   },
+   {
+    "name": "HasStrictFDerivAt.exists_lipschitzOnWith_of_nnnorm_lt",
+    "note": "alias → HasStrictFDerivAt.exists_lipschitzOnWith_of_nnNorm_lt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "HasStrictFDerivAt.exists_lipschitzOnWith_of_nnNorm_lt"
+    ]
+   },
+   {
+    "name": "IndiscreteTopology.nnnorm_eq_zero",
+    "note": "alias → IndiscreteTopology.nnNorm_eq_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IndiscreteTopology.nnNorm_eq_zero"
+    ]
+   },
+   {
+    "name": "IndiscreteTopology.nnnorm_eq_zero'",
+    "note": "alias → IndiscreteTopology.nnNorm_eq_zero' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IndiscreteTopology.nnNorm_eq_zero'"
+    ]
+   },
+   {
+    "name": "IndiscreteTopology.of_forall_nnnorm_eq_zero",
+    "note": "alias → IndiscreteTopology.of_forall_nnNorm_eq_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-11-01",
+    "refs": [
+     "IndiscreteTopology.of_forall_nnNorm_eq_zero"
+    ]
+   },
+   {
+    "name": "IndiscreteTopology.of_forall_nnnorm_eq_zero'",
+    "note": "alias → IndiscreteTopology.of_forall_nnNorm_eq_zero' (new name)",
+    "tier": "T1s",
+    "since": "2026-11-01",
+    "refs": [
+     "IndiscreteTopology.of_forall_nnNorm_eq_zero'"
+    ]
+   },
+   {
+    "name": "InnerProductSpace.nnnorm_rankOne",
+    "note": "alias → InnerProductSpace.nnNorm_rankOne (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "InnerProductSpace.nnNorm_rankOne"
+    ]
+   },
+   {
+    "name": "Inseparable.nnnorm_eq_nnnorm",
+    "note": "alias → Inseparable.nnNorm_eq_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Inseparable.nnNorm_eq_nnNorm"
+    ]
+   },
+   {
+    "name": "Inseparable.nnnorm_eq_nnnorm'",
+    "note": "alias → Inseparable.nnNorm_eq_nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Inseparable.nnNorm_eq_nnNorm'"
+    ]
+   },
+   {
+    "name": "Int.nnnorm_coe_units",
+    "note": "alias → Int.nnNorm_coe_units (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Int.nnNorm_coe_units"
+    ]
+   },
+   {
+    "name": "Int.nnnorm_natCast",
+    "note": "alias → Int.nnNorm_natCast (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Int.nnNorm_natCast"
+    ]
+   },
+   {
+    "name": "Int.toNat_add_toNat_neg_eq_nnnorm",
+    "note": "alias → Int.toNat_add_toNat_neg_eq_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Int.toNat_add_toNat_neg_eq_nnNorm"
+    ]
+   },
+   {
+    "name": "IsBoundedSMul.of_nnnorm_smul_le",
+    "note": "alias → IsBoundedSMul.of_nnNorm_smul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsBoundedSMul.of_nnNorm_smul_le"
+    ]
+   },
+   {
+    "name": "IsGreatest.nnnorm_cfc",
+    "note": "alias → IsGreatest.nnNorm_cfc (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsGreatest.nnNorm_cfc"
+    ]
+   },
+   {
+    "name": "IsGreatest.nnnorm_cfc_nnreal",
+    "note": "alias → IsGreatest.nnNorm_cfc_nnreal (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsGreatest.nnNorm_cfc_nnreal"
+    ]
+   },
+   {
+    "name": "IsGreatest.nnnorm_cfcₙ",
+    "note": "alias → IsGreatest.nnNorm_cfcₙ (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsGreatest.nnNorm_cfcₙ"
+    ]
+   },
+   {
+    "name": "IsGreatest.nnnorm_cfcₙ_nnreal",
+    "note": "alias → IsGreatest.nnNorm_cfcₙ_nnreal (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsGreatest.nnNorm_cfcₙ_nnreal"
+    ]
+   },
+   {
+    "name": "IsPrimitiveRoot.nnnorm_eq_one",
+    "note": "alias → IsPrimitiveRoot.nnNorm_eq_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsPrimitiveRoot.nnNorm_eq_one"
+    ]
+   },
+   {
+    "name": "IsSelfAdjoint.nnnorm_add_eq_max",
+    "note": "alias → IsSelfAdjoint.nnNorm_add_eq_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsSelfAdjoint.nnNorm_add_eq_max"
+    ]
+   },
+   {
+    "name": "IsSelfAdjoint.nnnorm_mul_self",
+    "note": "alias → IsSelfAdjoint.nnNorm_mul_self (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsSelfAdjoint.nnNorm_mul_self"
+    ]
+   },
+   {
+    "name": "IsSelfAdjoint.nnnorm_pow_two_pow",
+    "note": "alias → IsSelfAdjoint.nnNorm_pow_two_pow (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsSelfAdjoint.nnNorm_pow_two_pow"
+    ]
+   },
+   {
+    "name": "IsSelfAdjoint.nnnorm_sub_eq_max",
+    "note": "alias → IsSelfAdjoint.nnNorm_sub_eq_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsSelfAdjoint.nnNorm_sub_eq_max"
+    ]
+   },
+   {
+    "name": "IsSelfAdjoint.nnnorm_sum_eq_sup",
+    "note": "alias → IsSelfAdjoint.nnNorm_sum_eq_sup (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsSelfAdjoint.nnNorm_sum_eq_sup"
+    ]
+   },
+   {
+    "name": "IsSelfAdjoint.spectralRadius_eq_nnnorm",
+    "note": "alias → IsSelfAdjoint.spectralRadius_eq_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsSelfAdjoint.spectralRadius_eq_nnNorm"
+    ]
+   },
+   {
+    "name": "IsStarNormal.nnnorm_add_eq_max",
+    "note": "alias → IsStarNormal.nnNorm_add_eq_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsStarNormal.nnNorm_add_eq_max"
+    ]
+   },
+   {
+    "name": "IsStarNormal.nnnorm_sub_eq_max",
+    "note": "alias → IsStarNormal.nnNorm_sub_eq_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsStarNormal.nnNorm_sub_eq_max"
+    ]
+   },
+   {
+    "name": "IsStarNormal.spectralRadius_eq_nnnorm",
+    "note": "alias → IsStarNormal.spectralRadius_eq_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsStarNormal.spectralRadius_eq_nnNorm"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.isNonarchimedean_nnnorm",
+    "note": "alias → IsUltrametricDist.isNonarchimedean_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.isNonarchimedean_nnNorm"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.isUltrametricDist_iff_isNonarchimedean_nnnorm",
+    "note": "alias → IsUltrametricDist.isUltrametricDist_iff_isNonarchimedean_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.isUltrametricDist_iff_isNonarchimedean_nnNorm"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.isUltrametricDist_of_forall_nnnorm_add_le_max_nnnorm",
+    "note": "alias → IsUltrametricDist.isUltrametricDist_of_forall_nnNorm_add_le_max_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-11-01",
+    "refs": [
+     "IsUltrametricDist.isUltrametricDist_of_forall_nnNorm_add_le_max_nnNorm"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.isUltrametricDist_of_forall_nnnorm_mul_le_max_nnnorm",
+    "note": "alias → IsUltrametricDist.isUltrametricDist_of_forall_nnNorm_mul_le_max_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-11-01",
+    "refs": [
+     "IsUltrametricDist.isUltrametricDist_of_forall_nnNorm_mul_le_max_nnNorm"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_nnnorm",
+    "note": "alias → IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_nnNorm"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_add_eq_max_of_nnnorm_ne_nnnorm",
+    "note": "alias → IsUltrametricDist.nnNorm_add_eq_max_of_nnNorm_ne_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_add_eq_max_of_nnNorm_ne_nnNorm"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_add_le_max",
+    "note": "alias → IsUltrametricDist.nnNorm_add_le_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_add_le_max"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_add_one_le_max_nnnorm_one",
+    "note": "alias → IsUltrametricDist.nnNorm_add_one_le_max_nnNorm_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_add_one_le_max_nnNorm_one"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_div_eq_max_of_nnnorm_div_ne_nnnorm_div",
+    "note": "alias → IsUltrametricDist.nnNorm_div_eq_max_of_nnNorm_div_ne_nnNorm_div (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_div_eq_max_of_nnNorm_div_ne_nnNorm_div"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_eq_of_add_nnnorm_lt_max",
+    "note": "alias → IsUltrametricDist.nnNorm_eq_of_add_nnNorm_lt_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_eq_of_add_nnNorm_lt_max"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_eq_of_mul_nnnorm_lt_max",
+    "note": "alias → IsUltrametricDist.nnNorm_eq_of_mul_nnNorm_lt_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_eq_of_mul_nnNorm_lt_max"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_intCast_le_one",
+    "note": "alias → IsUltrametricDist.nnNorm_intCast_le_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_intCast_le_one"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_mul_eq_max_of_nnnorm_ne_nnnorm",
+    "note": "alias → IsUltrametricDist.nnNorm_mul_eq_max_of_nnNorm_ne_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_mul_eq_max_of_nnNorm_ne_nnNorm"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_mul_le_max",
+    "note": "alias → IsUltrametricDist.nnNorm_mul_le_max (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_mul_le_max"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_natCast_le_one",
+    "note": "alias → IsUltrametricDist.nnNorm_natCast_le_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_natCast_le_one"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_nsmul_le",
+    "note": "alias → IsUltrametricDist.nnNorm_nsmul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_nsmul_le"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_pow_le",
+    "note": "alias → IsUltrametricDist.nnNorm_pow_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_pow_le"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_prod_eq_sup_of_pairwise_ne",
+    "note": "alias → IsUltrametricDist.nnNorm_prod_eq_sup_of_pairwise_ne (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_prod_eq_sup_of_pairwise_ne"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_prod_le_of_forall_le",
+    "note": "alias → IsUltrametricDist.nnNorm_prod_le_of_forall_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_prod_le_of_forall_le"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_sub_eq_max_of_nnnorm_sub_ne_nnnorm_sub",
+    "note": "alias → IsUltrametricDist.nnNorm_sub_eq_max_of_nnNorm_sub_ne_nnNorm_sub (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_sub_eq_max_of_nnNorm_sub_ne_nnNorm_sub"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_sum_eq_sup_of_pairwise_ne",
+    "note": "alias → IsUltrametricDist.nnNorm_sum_eq_sup_of_pairwise_ne (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_sum_eq_sup_of_pairwise_ne"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_sum_le_of_forall_le",
+    "note": "alias → IsUltrametricDist.nnNorm_sum_le_of_forall_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_sum_le_of_forall_le"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_tprod_le",
+    "note": "alias → IsUltrametricDist.nnNorm_tprod_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_tprod_le"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_tprod_le_of_forall_le",
+    "note": "alias → IsUltrametricDist.nnNorm_tprod_le_of_forall_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_tprod_le_of_forall_le"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_tsum_le",
+    "note": "alias → IsUltrametricDist.nnNorm_tsum_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_tsum_le"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_tsum_le_of_forall_le",
+    "note": "alias → IsUltrametricDist.nnNorm_tsum_le_of_forall_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_tsum_le_of_forall_le"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_zpow_le",
+    "note": "alias → IsUltrametricDist.nnNorm_zpow_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_zpow_le"
+    ]
+   },
+   {
+    "name": "IsUltrametricDist.nnnorm_zsmul_le",
+    "note": "alias → IsUltrametricDist.nnNorm_zsmul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsUltrametricDist.nnNorm_zsmul_le"
+    ]
+   },
+   {
+    "name": "IsometricContinuousFunctionalCalculus.isGreatest_nnnorm_spectrum",
+    "note": "alias → IsometricContinuousFunctionalCalculus.isGreatest_nnNorm_spectrum (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsometricContinuousFunctionalCalculus.isGreatest_nnNorm_spectrum"
+    ]
+   },
+   {
+    "name": "IsometricContinuousFunctionalCalculus.nnnorm_spectrum_le",
+    "note": "alias → IsometricContinuousFunctionalCalculus.nnNorm_spectrum_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "IsometricContinuousFunctionalCalculus.nnNorm_spectrum_le"
+    ]
+   },
+   {
+    "name": "Isometry.nnnorm_map_of_map_one",
+    "note": "alias → Isometry.nnNorm_map_of_map_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Isometry.nnNorm_map_of_map_one"
+    ]
+   },
+   {
+    "name": "Isometry.nnnorm_map_of_map_zero",
+    "note": "alias → Isometry.nnNorm_map_of_map_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Isometry.nnNorm_map_of_map_zero"
+    ]
+   },
+   {
+    "name": "LinearIsometry.nnnorm_map",
+    "note": "alias → nnNorm_map (new name)",
+    "warn": "statement under the old name changed",
+    "detail": "∀ {R : Type u_1} {R₂ : Type u_2} {E : Type u_4} {E₂ : Type u_5} [inst : Semiring R] [inst_1 : Semiring R₂]\n  {σ₁₂ : R →+* R₂} [inst_2 : SeminormedAddCommGroup E] [inst_3 : SeminormedAddCommGroup E₂] [inst_4 : Module R E]\n  [inst_5 : Module R₂ E₂] (f : E →ₛₗᵢ[σ₁₂] E₂) (x : E), ‖f x‖₊ = ‖x‖₊\n        -> ∀ {𝓕 : Type u_1} {E : Type u_2} {F : Type u_3} [inst : SeminormedAddGroup E] [inst_1 : SeminormedAddGroup F]\n  [inst_2 : FunLike 𝓕 E F] [IsometryClass 𝓕 E F] [ZeroHomClass 𝓕 E F] (f : 𝓕) (x : E), ‖f x‖₊ = ‖x‖₊",
+    "tier": "T4",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_map"
+    ]
+   },
+   {
+    "name": "LinearIsometry.nnnorm_toContinuousLinearMap",
+    "note": "alias → LinearIsometry.nnNorm_toContinuousLinearMap (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "LinearIsometry.nnNorm_toContinuousLinearMap"
+    ]
+   },
+   {
+    "name": "LinearIsometryEquiv.nnnorm_map",
+    "note": "alias → nnNorm_map (new name)",
+    "warn": "statement under the old name changed",
+    "detail": "∀ {R : Type u_1} {R₂ : Type u_2} {E : Type u_4} {E₂ : Type u_5} [inst : Semiring R] [inst_1 : Semiring R₂]\n  {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [inst_2 : RingHomInvPair σ₁₂ σ₂₁] [inst_3 : RingHomInvPair σ₂₁ σ₁₂]\n  [inst_4 : SeminormedAddCommGroup E] [inst_5 : SeminormedAddCommGroup E₂] [inst_6 : Module R E] [inst_7 : Module R₂ E₂]\n  (e : E ≃ₛₗᵢ[σ₁₂] E₂) (x : E), ‖e x‖₊ = ‖x‖₊\n        -> ∀ {𝓕 : Type u_1} {E : Type u_2} {F : Type u_3} [inst : SeminormedAddGroup E] [inst_1 : SeminormedAddGroup F]\n  [inst_2 : FunLike 𝓕 E F] [IsometryClass 𝓕 E F] [ZeroHomClass 𝓕 E F] (f : 𝓕) (x : E), ‖f x‖₊ = ‖x‖₊",
+    "tier": "T4",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_map"
+    ]
+   },
+   {
+    "name": "LinearIsometryEquiv.nnnorm_toContinuousLinearMap",
+    "note": "alias → LinearIsometryEquiv.nnNorm_toContinuousLinearMap (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "LinearIsometryEquiv.nnNorm_toContinuousLinearMap"
+    ]
+   },
+   {
+    "name": "LipschitzWith.nnnorm_le_mul",
+    "note": "alias → LipschitzWith.nnNorm_le_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "LipschitzWith.nnNorm_le_mul"
+    ]
+   },
+   {
+    "name": "LipschitzWith.nnnorm_le_mul'",
+    "note": "alias → LipschitzWith.nnNorm_le_mul' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "LipschitzWith.nnNorm_le_mul'"
+    ]
+   },
+   {
+    "name": "List.nnnorm_prod",
+    "note": "alias → List.nnNorm_prod (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "List.nnNorm_prod"
+    ]
+   },
+   {
+    "name": "List.nnnorm_prod_le",
+    "note": "alias → List.nnNorm_prod_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "List.nnNorm_prod_le"
+    ]
+   },
+   {
+    "name": "List.nnnorm_prod_le'",
+    "note": "alias → List.nnNorm_prod_le' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "List.nnNorm_prod_le'"
+    ]
+   },
+   {
+    "name": "List.nnnorm_prod_map",
+    "note": "alias → List.nnNorm_prod_map (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "List.nnNorm_prod_map"
+    ]
+   },
+   {
+    "name": "Matrix.cstar_nnnorm_def",
+    "note": "alias → Matrix.cstar_nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.cstar_nnNorm_def"
+    ]
+   },
+   {
+    "name": "Matrix.frobenius_nnnorm_conjTranspose",
+    "note": "alias → Matrix.frobenius_nnNorm_conjTranspose (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.frobenius_nnNorm_conjTranspose"
+    ]
+   },
+   {
+    "name": "Matrix.frobenius_nnnorm_def",
+    "note": "alias → Matrix.frobenius_nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.frobenius_nnNorm_def"
+    ]
+   },
+   {
+    "name": "Matrix.frobenius_nnnorm_diagonal",
+    "note": "alias → Matrix.frobenius_nnNorm_diagonal (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.frobenius_nnNorm_diagonal"
+    ]
+   },
+   {
+    "name": "Matrix.frobenius_nnnorm_map_eq",
+    "note": "alias → Matrix.frobenius_nnNorm_map_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.frobenius_nnNorm_map_eq"
+    ]
+   },
+   {
+    "name": "Matrix.frobenius_nnnorm_mul",
+    "note": "alias → Matrix.frobenius_nnNorm_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.frobenius_nnNorm_mul"
+    ]
+   },
+   {
+    "name": "Matrix.frobenius_nnnorm_one",
+    "note": "alias → Matrix.frobenius_nnNorm_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.frobenius_nnNorm_one"
+    ]
+   },
+   {
+    "name": "Matrix.frobenius_nnnorm_replicateCol",
+    "note": "alias → Matrix.frobenius_nnNorm_replicateCol (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.frobenius_nnNorm_replicateCol"
+    ]
+   },
+   {
+    "name": "Matrix.frobenius_nnnorm_replicateRow",
+    "note": "alias → Matrix.frobenius_nnNorm_replicateRow (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.frobenius_nnNorm_replicateRow"
+    ]
+   },
+   {
+    "name": "Matrix.frobenius_nnnorm_transpose",
+    "note": "alias → Matrix.frobenius_nnNorm_transpose (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.frobenius_nnNorm_transpose"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_apply_le_frobenius_nnnorm",
+    "note": "alias → Matrix.nnNorm_apply_le_frobenius_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_apply_le_frobenius_nnNorm"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_apply_le_linfty_opNNNorm",
+    "note": "alias → Matrix.nnNorm_apply_le_linfty_opNNNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_apply_le_linfty_opNNNorm"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_apply_le_nnnorm",
+    "note": "alias → Matrix.nnNorm_apply_le_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_apply_le_nnNorm"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_conjTranspose",
+    "note": "alias → Matrix.nnNorm_conjTranspose (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_conjTranspose"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_def",
+    "note": "alias → Matrix.nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_def"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_diagonal",
+    "note": "alias → Matrix.nnNorm_diagonal (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_diagonal"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_le_iff",
+    "note": "alias → Matrix.nnNorm_le_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_le_iff"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_lt_iff",
+    "note": "alias → Matrix.nnNorm_lt_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_lt_iff"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_map_eq",
+    "note": "alias → Matrix.nnNorm_map_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_map_eq"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_replicateCol",
+    "note": "alias → Matrix.nnNorm_replicateCol (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_replicateCol"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_replicateRow",
+    "note": "alias → Matrix.nnNorm_replicateRow (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_replicateRow"
+    ]
+   },
+   {
+    "name": "Matrix.nnnorm_transpose",
+    "note": "alias → Matrix.nnNorm_transpose (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.nnNorm_transpose"
+    ]
+   },
+   {
+    "name": "Matrix.norm_eq_sup_sup_nnnorm",
+    "note": "alias → Matrix.norm_eq_sup_sup_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Matrix.norm_eq_sup_sup_nnNorm"
+    ]
+   },
+   {
+    "name": "Measurable.nnnorm",
+    "note": "alias → Measurable.nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Measurable.nnNorm"
+    ]
+   },
+   {
+    "name": "MeasureTheory.AEStronglyMeasurable.nnnorm",
+    "note": "alias → NNNorm.nnNorm (new name)",
+    "warn": "statement under the old name changed",
+    "detail": "∀ {α : Type u_1} {m₀ : MeasurableSpace α} {μ : MeasureTheory.Measure α} {β : Type u_5} [inst : SeminormedAddCommGroup β]\n  {f : α → β}, MeasureTheory.AEStronglyMeasurable f μ → MeasureTheory.AEStronglyMeasurable (fun x => ‖f x‖₊) μ\n        -> {E : Type u_4} → [self : NNNorm E] → E → NNReal",
+    "tier": "T4",
+    "since": "2026-10-31",
+    "refs": [
+     "NNNorm.nnNorm"
+    ]
+   },
+   {
+    "name": "MeasureTheory.L1.nnnorm_Integral_le_one",
+    "note": "alias → MeasureTheory.L1.nnNorm_Integral_le_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.L1.nnNorm_Integral_le_one"
+    ]
+   },
+   {
+    "name": "MeasureTheory.L1.nnnorm_integral_le",
+    "note": "alias → MeasureTheory.L1.nnNorm_integral_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.L1.nnNorm_integral_le"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.coe_nnnorm",
+    "note": "alias → coe_nnNorm (new name)",
+    "warn": "statement under the old name changed",
+    "detail": "∀ {α : Type u_1} {E : Type u_4} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α}\n  [inst : NormedAddCommGroup E] (f : ↥(MeasureTheory.Lp E p μ)), ↑‖f‖₊ = ‖f‖\n        -> ∀ {E : Type u_4} [inst : SeminormedAddGroup E] (a : E), ↑‖a‖₊ = ‖a‖",
+    "tier": "T4",
+    "since": "2026-10-31",
+    "refs": [
+     "coe_nnNorm"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.mem_Lp_of_ae_nnnorm_bound",
+    "note": "alias → MeasureTheory.Lp.mem_Lp_of_ae_nnNorm_bound (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.Lp.mem_Lp_of_ae_nnNorm_bound"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.mem_Lp_of_nnnorm_ae_le",
+    "note": "alias → MeasureTheory.Lp.mem_Lp_of_nnNorm_ae_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.Lp.mem_Lp_of_nnNorm_ae_le"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.mem_Lp_of_nnnorm_ae_le_mul",
+    "note": "alias → MeasureTheory.Lp.mem_Lp_of_nnNorm_ae_le_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.Lp.mem_Lp_of_nnNorm_ae_le_mul"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.nnnorm_def",
+    "note": "alias → MeasureTheory.Lp.nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.Lp.nnNorm_def"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.nnnorm_eq_zero_iff",
+    "note": "alias → MeasureTheory.Lp.nnNorm_eq_zero_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.Lp.nnNorm_eq_zero_iff"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.nnnorm_exponent_zero",
+    "note": "alias → MeasureTheory.Lp.nnNorm_exponent_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.Lp.nnNorm_exponent_zero"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.nnnorm_le_mul_nnnorm_of_ae_le_mul",
+    "note": "alias → MeasureTheory.Lp.nnNorm_le_mul_nnNorm_of_ae_le_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.Lp.nnNorm_le_mul_nnNorm_of_ae_le_mul"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.nnnorm_le_of_ae_bound",
+    "note": "alias → MeasureTheory.Lp.nnNorm_le_of_ae_bound (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.Lp.nnNorm_le_of_ae_bound"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.nnnorm_neg",
+    "note": "alias → MeasureTheory.Lp.nnNorm_neg (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.Lp.nnNorm_neg"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.nnnorm_toLp",
+    "note": "alias → MeasureTheory.Lp.nnNorm_toLp (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.Lp.nnNorm_toLp"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Lp.nnnorm_zero",
+    "note": "alias → MeasureTheory.Lp.nnNorm_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.Lp.nnNorm_zero"
+    ]
+   },
+   {
+    "name": "MeasureTheory.MemLp.of_nnnorm_le_mul",
+    "note": "alias → MeasureTheory.MemLp.of_nnNorm_le_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.MemLp.of_nnNorm_le_mul"
+    ]
+   },
+   {
+    "name": "MeasureTheory.SimpleFunc.nnnorm_approxOn_le",
+    "note": "alias → MeasureTheory.SimpleFunc.nnNorm_approxOn_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.SimpleFunc.nnNorm_approxOn_le"
+    ]
+   },
+   {
+    "name": "MeasureTheory.StronglyMeasurable.nnnorm",
+    "note": "alias → NNNorm.nnNorm (new name)",
+    "warn": "statement under the old name changed",
+    "detail": "∀ {α : Type u_1} {x : MeasurableSpace α} {β : Type u_5} [inst : SeminormedAddCommGroup β] {f : α → β},\n  MeasureTheory.StronglyMeasurable f → MeasureTheory.StronglyMeasurable fun x => ‖f x‖₊\n        -> {E : Type u_4} → [self : NNNorm E] → E → NNReal",
+    "tier": "T4",
+    "since": "2026-10-31",
+    "refs": [
+     "NNNorm.nnNorm"
+    ]
+   },
+   {
+    "name": "MeasureTheory.VectorMeasure.nnnorm_apply_le_bound",
+    "note": "alias → MeasureTheory.VectorMeasure.nnNorm_apply_le_bound (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.VectorMeasure.nnNorm_apply_le_bound"
+    ]
+   },
+   {
+    "name": "MeasureTheory.eLpNorm'_congr_nnnorm_ae",
+    "note": "alias → MeasureTheory.eLpNorm'_congr_nnNorm_ae (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.eLpNorm'_congr_nnNorm_ae"
+    ]
+   },
+   {
+    "name": "MeasureTheory.eLpNorm'_mono_nnnorm_ae",
+    "note": "alias → MeasureTheory.eLpNorm'_mono_nnNorm_ae (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.eLpNorm'_mono_nnNorm_ae"
+    ]
+   },
+   {
+    "name": "MeasureTheory.eLpNormEssSup_le_of_ae_nnnorm_bound",
+    "note": "alias → MeasureTheory.eLpNormEssSup_le_of_ae_nnNorm_bound (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.eLpNormEssSup_le_of_ae_nnNorm_bound"
+    ]
+   },
+   {
+    "name": "MeasureTheory.eLpNormEssSup_lt_top_of_ae_nnnorm_bound",
+    "note": "alias → MeasureTheory.eLpNormEssSup_lt_top_of_ae_nnNorm_bound (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.eLpNormEssSup_lt_top_of_ae_nnNorm_bound"
+    ]
+   },
+   {
+    "name": "MeasureTheory.eLpNormEssSup_mono_nnnorm_ae",
+    "note": "alias → MeasureTheory.eLpNormEssSup_mono_nnNorm_ae (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.eLpNormEssSup_mono_nnNorm_ae"
+    ]
+   },
+   {
+    "name": "MeasureTheory.eLpNorm_congr_nnnorm_ae",
+    "note": "alias → MeasureTheory.eLpNorm_congr_nnNorm_ae (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.eLpNorm_congr_nnNorm_ae"
+    ]
+   },
+   {
+    "name": "MeasureTheory.eLpNorm_le_of_ae_nnnorm_bound",
+    "note": "alias → MeasureTheory.eLpNorm_le_of_ae_nnNorm_bound (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.eLpNorm_le_of_ae_nnNorm_bound"
+    ]
+   },
+   {
+    "name": "MeasureTheory.eLpNorm_mono_nnnorm",
+    "note": "alias → MeasureTheory.eLpNorm_mono_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.eLpNorm_mono_nnNorm"
+    ]
+   },
+   {
+    "name": "MeasureTheory.eLpNorm_mono_nnnorm_ae",
+    "note": "alias → MeasureTheory.eLpNorm_mono_nnNorm_ae (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.eLpNorm_mono_nnNorm_ae"
+    ]
+   },
+   {
+    "name": "MeasureTheory.lintegral_nnnorm_condExpIndSMul_le",
+    "note": "alias → MeasureTheory.lintegral_nnNorm_condExpIndSMul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.lintegral_nnNorm_condExpIndSMul_le"
+    ]
+   },
+   {
+    "name": "MeasureTheory.lintegral_nnnorm_condExpL2_indicator_le",
+    "note": "alias → MeasureTheory.lintegral_nnNorm_condExpL2_indicator_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.lintegral_nnNorm_condExpL2_indicator_le"
+    ]
+   },
+   {
+    "name": "MeasureTheory.lintegral_nnnorm_condExpL2_indicator_le_real",
+    "note": "alias → MeasureTheory.lintegral_nnNorm_condExpL2_indicator_le_real (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.lintegral_nnNorm_condExpL2_indicator_le_real"
+    ]
+   },
+   {
+    "name": "MeasureTheory.lintegral_nnnorm_condExpL2_le",
+    "note": "alias → MeasureTheory.lintegral_nnNorm_condExpL2_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.lintegral_nnNorm_condExpL2_le"
+    ]
+   },
+   {
+    "name": "MeasureTheory.nnnorm_indicatorConstLp_le",
+    "note": "alias → MeasureTheory.nnNorm_indicatorConstLp_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.nnNorm_indicatorConstLp_le"
+    ]
+   },
+   {
+    "name": "MeasureTheory.setLIntegral_nnnorm_condExpIndSMul_le",
+    "note": "alias → MeasureTheory.setLIntegral_nnNorm_condExpIndSMul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.setLIntegral_nnNorm_condExpIndSMul_le"
+    ]
+   },
+   {
+    "name": "MeasureTheory.setLIntegral_nnnorm_condExpL2_indicator_le",
+    "note": "alias → MeasureTheory.setLIntegral_nnNorm_condExpL2_indicator_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MeasureTheory.setLIntegral_nnNorm_condExpL2_indicator_le"
+    ]
+   },
+   {
+    "name": "MonoidHomClass.lipschitz_of_bound_nnnorm",
+    "note": "alias → MonoidHomClass.lipschitz_of_bound_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MonoidHomClass.lipschitz_of_bound_nnNorm"
+    ]
+   },
+   {
+    "name": "MonotoneOn.nnnorm_cfc",
+    "note": "alias → MonotoneOn.nnNorm_cfc (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MonotoneOn.nnNorm_cfc"
+    ]
+   },
+   {
+    "name": "MonotoneOn.nnnorm_cfcₙ",
+    "note": "alias → MonotoneOn.nnNorm_cfcₙ (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MonotoneOn.nnNorm_cfcₙ"
+    ]
+   },
+   {
+    "name": "MulOpposite.nnnorm_op",
+    "note": "alias → MulOpposite.nnNorm_op (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MulOpposite.nnNorm_op"
+    ]
+   },
+   {
+    "name": "MulOpposite.nnnorm_unop",
+    "note": "alias → MulOpposite.nnNorm_unop (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "MulOpposite.nnNorm_unop"
+    ]
+   },
+   {
+    "name": "Multiset.nnnorm_prod",
+    "note": "alias → Multiset.nnNorm_prod (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Multiset.nnNorm_prod"
+    ]
+   },
+   {
+    "name": "Multiset.nnnorm_prod_map",
+    "note": "alias → Multiset.nnNorm_prod_map (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Multiset.nnNorm_prod_map"
+    ]
+   },
+   {
+    "name": "NNNorm.nnnorm",
+    "note": "alias → NNNorm.nnNorm (new name)",
+    "tier": "T1",
+    "since": "2026-10-31",
+    "refs": [
+     "NNNorm.nnNorm"
+    ]
+   },
+   {
+    "name": "NNReal.nnnorm_eq",
+    "note": "alias → NNReal.nnNorm_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NNReal.nnNorm_eq"
+    ]
+   },
+   {
+    "name": "NNReal.nnnorm_eq_self",
+    "note": "alias → NNReal.nnNorm_eq_self (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NNReal.nnNorm_eq_self"
+    ]
+   },
+   {
+    "name": "NonUnitalIsometricContinuousFunctionalCalculus.isGreatest_nnnorm_quasispectrum",
+    "note": "alias → NonUnitalIsometricContinuousFunctionalCalculus.isGreatest_nnNorm_quasispectrum (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NonUnitalIsometricContinuousFunctionalCalculus.isGreatest_nnNorm_quasispectrum"
+    ]
+   },
+   {
+    "name": "NonUnitalIsometricContinuousFunctionalCalculus.nnnorm_quasispectrum_le",
+    "note": "alias → NonUnitalIsometricContinuousFunctionalCalculus.nnNorm_quasispectrum_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NonUnitalIsometricContinuousFunctionalCalculus.nnNorm_quasispectrum_le"
+    ]
+   },
+   {
+    "name": "NonUnitalStarAlgHom.nnnorm_apply_le",
+    "note": "alias → NonUnitalStarAlgHom.nnNorm_apply_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NonUnitalStarAlgHom.nnNorm_apply_le"
+    ]
+   },
+   {
+    "name": "NonUnitalStarAlgHom.nnnorm_map",
+    "note": "alias → NonUnitalStarAlgHom.nnNorm_map (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NonUnitalStarAlgHom.nnNorm_map"
+    ]
+   },
+   {
+    "name": "NontrivialTopology.of_exists_nnnorm_ne_zero",
+    "note": "alias → NontrivialTopology.of_exists_nnNorm_ne_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-11-01",
+    "refs": [
+     "NontrivialTopology.of_exists_nnNorm_ne_zero"
+    ]
+   },
+   {
+    "name": "NontrivialTopology.of_exists_nnnorm_ne_zero'",
+    "note": "alias → NontrivialTopology.of_exists_nnNorm_ne_zero' (new name)",
+    "tier": "T1s",
+    "since": "2026-11-01",
+    "refs": [
+     "NontrivialTopology.of_exists_nnNorm_ne_zero'"
+    ]
+   },
+   {
+    "name": "NormSMulClass.of_nnnorm_smul",
+    "note": "alias → NormSMulClass.of_nnNorm_smul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NormSMulClass.of_nnNorm_smul"
+    ]
+   },
+   {
+    "name": "NormedField.denseRange_nnnorm",
+    "note": "alias → NormedField.denseRange_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NormedField.denseRange_nnNorm"
+    ]
+   },
+   {
+    "name": "NormedField.exists_lt_nnnorm",
+    "note": "alias → NormedField.exists_lt_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NormedField.exists_lt_nnNorm"
+    ]
+   },
+   {
+    "name": "NormedField.exists_lt_nnnorm_lt",
+    "note": "alias → NormedField.exists_lt_nnNorm_lt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NormedField.exists_lt_nnNorm_lt"
+    ]
+   },
+   {
+    "name": "NormedField.exists_nnnorm_lt",
+    "note": "alias → NormedField.exists_nnNorm_lt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NormedField.exists_nnNorm_lt"
+    ]
+   },
+   {
+    "name": "NormedField.exists_nnnorm_lt_one",
+    "note": "alias → NormedField.exists_nnNorm_lt_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NormedField.exists_nnNorm_lt_one"
+    ]
+   },
+   {
+    "name": "NormedField.exists_one_lt_nnnorm",
+    "note": "alias → NormedField.exists_one_lt_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NormedField.exists_one_lt_nnNorm"
+    ]
+   },
+   {
+    "name": "NumberField.canonicalEmbedding.nnnorm_eq",
+    "note": "alias → NumberField.canonicalEmbedding.nnNorm_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NumberField.canonicalEmbedding.nnNorm_eq"
+    ]
+   },
+   {
+    "name": "NumberField.mixedEmbedding.nnnorm_eq_sup_normAtPlace",
+    "note": "alias → NumberField.mixedEmbedding.nnNorm_eq_sup_normAtPlace (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "NumberField.mixedEmbedding.nnNorm_eq_sup_normAtPlace"
+    ]
+   },
+   {
+    "name": "Orthonormal.nnnorm_eq_one",
+    "note": "alias → Orthonormal.nnNorm_eq_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Orthonormal.nnNorm_eq_one"
+    ]
+   },
+   {
+    "name": "OrthonormalBasis.nnnorm_eq_one",
+    "note": "alias → OrthonormalBasis.nnNorm_eq_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "OrthonormalBasis.nnNorm_eq_one"
+    ]
+   },
+   {
+    "name": "PadicComplex.nnnorm_extends",
+    "note": "alias → PadicComplex.nnNorm_extends (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PadicComplex.nnNorm_extends"
+    ]
+   },
+   {
+    "name": "PadicComplex.nnnorm_extends'",
+    "note": "alias → PadicComplex.nnNorm_extends' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PadicComplex.nnNorm_extends'"
+    ]
+   },
+   {
+    "name": "Pi.nnnorm_def",
+    "note": "alias → Pi.nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Pi.nnNorm_def"
+    ]
+   },
+   {
+    "name": "Pi.nnnorm_def'",
+    "note": "alias → Pi.nnNorm_def' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Pi.nnNorm_def'"
+    ]
+   },
+   {
+    "name": "Pi.nnnorm_extend_le",
+    "note": "alias → Pi.nnNorm_extend_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Pi.nnNorm_extend_le"
+    ]
+   },
+   {
+    "name": "Pi.nnnorm_extend_le'",
+    "note": "alias → Pi.nnNorm_extend_le' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Pi.nnNorm_extend_le'"
+    ]
+   },
+   {
+    "name": "Pi.nnnorm_single",
+    "note": "alias → Pi.nnNorm_single (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Pi.nnNorm_single"
+    ]
+   },
+   {
+    "name": "Pi.sum_nnnorm_apply_le_nnnorm",
+    "note": "alias → Pi.sum_nnNorm_apply_le_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Pi.sum_nnNorm_apply_le_nnNorm"
+    ]
+   },
+   {
+    "name": "Pi.sum_nnnorm_apply_le_nnnorm'",
+    "note": "alias → Pi.sum_nnNorm_apply_le_nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Pi.sum_nnNorm_apply_le_nnNorm'"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_apply_le",
+    "note": "alias → PiLp.nnNorm_apply_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_apply_le"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_eq_ciSup",
+    "note": "alias → PiLp.nnNorm_eq_ciSup (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_eq_ciSup"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_eq_of_L1",
+    "note": "alias → PiLp.nnNorm_eq_of_L1 (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_eq_of_L1"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_eq_of_L2",
+    "note": "alias → PiLp.nnNorm_eq_of_L2 (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_eq_of_L2"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_eq_sum",
+    "note": "alias → PiLp.nnNorm_eq_sum (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_eq_sum"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_ofLp",
+    "note": "alias → PiLp.nnNorm_ofLp (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_ofLp"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_seminormedAddCommGroupToPi",
+    "note": "alias → PiLp.nnNorm_seminormedAddCommGroupToPi (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_seminormedAddCommGroupToPi"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_single",
+    "note": "alias → PiLp.nnNorm_single (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_single"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_toLp",
+    "note": "alias → PiLp.nnNorm_toLp (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_toLp"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_toLp_const",
+    "note": "alias → PiLp.nnNorm_toLp_const (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_toLp_const"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_toLp_const'",
+    "note": "alias → PiLp.nnNorm_toLp_const' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_toLp_const'"
+    ]
+   },
+   {
+    "name": "PiLp.nnnorm_toLp_one",
+    "note": "alias → PiLp.nnNorm_toLp_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PiLp.nnNorm_toLp_one"
+    ]
+   },
+   {
+    "name": "PositiveContinuousLinearMap.nnnorm_map_le_sqrt_opNNNorm_mul",
+    "note": "alias → PositiveContinuousLinearMap.nnNorm_map_le_sqrt_opNNNorm_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PositiveContinuousLinearMap.nnNorm_map_le_sqrt_opNNNorm_mul"
+    ]
+   },
+   {
+    "name": "PositiveContinuousLinearMap.nnnorm_map_sq_le_opNNNorm_mul",
+    "note": "alias → PositiveContinuousLinearMap.nnNorm_map_sq_le_opNNNorm_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "PositiveContinuousLinearMap.nnNorm_map_sq_le_opNNNorm_mul"
+    ]
+   },
+   {
+    "name": "ProbabilityTheory.IdentDistrib.nnnorm",
+    "note": "alias → NNNorm.nnNorm (new name)",
+    "warn": "statement under the old name changed",
+    "detail": "∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : MeasurableSpace α] [inst_1 : MeasurableSpace β]\n  [inst_2 : MeasurableSpace γ] {μ : MeasureTheory.Measure α} {ν : MeasureTheory.Measure β} {f : α → γ} {g : β → γ}\n  [inst_3 : NormedAddCommGroup γ] [OpensMeasurableSpace γ],\n  ProbabilityTheory.IdentDistrib f g μ ν → ProbabilityTheory.IdentDistrib (fun x => ‖f x‖₊) (fun x => ‖g x‖₊) μ ν\n        -> {E : Type u_4} → [self : NNNorm E] → E → NNReal",
+    "tier": "T4",
+    "since": "2026-10-31",
+    "refs": [
+     "NNNorm.nnNorm"
+    ]
+   },
+   {
+    "name": "Prod.nnnorm_def",
+    "note": "alias → Prod.nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Prod.nnNorm_def"
+    ]
+   },
+   {
+    "name": "Prod.nnnorm_def'",
+    "note": "alias → Prod.nnNorm_def' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Prod.nnNorm_def'"
+    ]
+   },
+   {
+    "name": "Prod.nnnorm_mk",
+    "note": "alias → Prod.nnNorm_mk (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Prod.nnNorm_mk"
+    ]
+   },
+   {
+    "name": "Prod.nnnorm_mk'",
+    "note": "alias → Prod.nnNorm_mk' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Prod.nnNorm_mk'"
+    ]
+   },
+   {
+    "name": "Quaternion.nnnorm_coe",
+    "note": "alias → Quaternion.nnNorm_coe (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Quaternion.nnNorm_coe"
+    ]
+   },
+   {
+    "name": "Quaternion.nnnorm_star",
+    "note": "alias → Quaternion.nnNorm_star (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Quaternion.nnNorm_star"
+    ]
+   },
+   {
+    "name": "RCLike.nnnorm_conj",
+    "note": "alias → RCLike.nnNorm_conj (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "RCLike.nnNorm_conj"
+    ]
+   },
+   {
+    "name": "RCLike.nnnorm_natCast",
+    "note": "alias → RCLike.nnNorm_natCast (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "RCLike.nnNorm_natCast"
+    ]
+   },
+   {
+    "name": "RCLike.nnnorm_nnqsmul",
+    "note": "alias → RCLike.nnNorm_nnqsmul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "RCLike.nnNorm_nnqsmul"
+    ]
+   },
+   {
+    "name": "RCLike.nnnorm_nnratCast",
+    "note": "alias → RCLike.nnNorm_nnratCast (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "RCLike.nnNorm_nnratCast"
+    ]
+   },
+   {
+    "name": "RCLike.nnnorm_nsmul",
+    "note": "alias → RCLike.nnNorm_nsmul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "RCLike.nnNorm_nsmul"
+    ]
+   },
+   {
+    "name": "RCLike.nnnorm_ofNat",
+    "note": "alias → RCLike.nnNorm_ofNat (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "RCLike.nnNorm_ofNat"
+    ]
+   },
+   {
+    "name": "RCLike.nnnorm_two",
+    "note": "alias → RCLike.nnNorm_two (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "RCLike.nnNorm_two"
+    ]
+   },
+   {
+    "name": "Real.nnnorm_abs",
+    "note": "alias → Real.nnNorm_abs (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.nnNorm_abs"
+    ]
+   },
+   {
+    "name": "Real.nnnorm_deriv_mulExpNegMulSq_le_one",
+    "note": "alias → Real.nnNorm_deriv_mulExpNegMulSq_le_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.nnNorm_deriv_mulExpNegMulSq_le_one"
+    ]
+   },
+   {
+    "name": "Real.nnnorm_exp_I_mul_ofReal_sub_one_le",
+    "note": "alias → Real.nnNorm_exp_I_mul_ofReal_sub_one_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.nnNorm_exp_I_mul_ofReal_sub_one_le"
+    ]
+   },
+   {
+    "name": "Real.nnnorm_mul_toNNReal",
+    "note": "alias → Real.nnNorm_mul_toNNReal (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.nnNorm_mul_toNNReal"
+    ]
+   },
+   {
+    "name": "Real.nnnorm_natCast",
+    "note": "alias → Real.nnNorm_natCast (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.nnNorm_natCast"
+    ]
+   },
+   {
+    "name": "Real.nnnorm_nnratCast",
+    "note": "alias → Real.nnNorm_nnratCast (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.nnNorm_nnratCast"
+    ]
+   },
+   {
+    "name": "Real.nnnorm_ofNat",
+    "note": "alias → Real.nnNorm_ofNat (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.nnNorm_ofNat"
+    ]
+   },
+   {
+    "name": "Real.nnnorm_of_nonneg",
+    "note": "alias → Real.nnNorm_of_nonneg (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.nnNorm_of_nonneg"
+    ]
+   },
+   {
+    "name": "Real.nnnorm_rpow_of_nonneg",
+    "note": "alias → Real.nnNorm_rpow_of_nonneg (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.nnNorm_rpow_of_nonneg"
+    ]
+   },
+   {
+    "name": "Real.nnnorm_two",
+    "note": "alias → Real.nnNorm_two (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.nnNorm_two"
+    ]
+   },
+   {
+    "name": "Real.toNNReal_eq_nnnorm_of_nonneg",
+    "note": "alias → Real.toNNReal_eq_nnNorm_of_nonneg (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.toNNReal_eq_nnNorm_of_nonneg"
+    ]
+   },
+   {
+    "name": "Real.toNNReal_mul_nnnorm",
+    "note": "alias → Real.toNNReal_mul_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Real.toNNReal_mul_nnNorm"
+    ]
+   },
+   {
+    "name": "RingHomIsometric.nnnorm_map",
+    "note": "alias → RingHomIsometric.nnNorm_map (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "RingHomIsometric.nnNorm_map"
+    ]
+   },
+   {
+    "name": "SchauderBasis.bddAbove_range_nnnorm_proj",
+    "note": "alias → SchauderBasis.bddAbove_range_nnNorm_proj (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "SchauderBasis.bddAbove_range_nnNorm_proj"
+    ]
+   },
+   {
+    "name": "SchauderBasis.nnnormProjBound",
+    "note": "alias → SchauderBasis.nnNormProjBound (new name)",
+    "tier": "T1",
+    "since": "2026-10-31",
+    "refs": [
+     "SchauderBasis.nnNormProjBound"
+    ]
+   },
+   {
+    "name": "SchauderBasis.nnnorm_proj_le_nnnormProjBound",
+    "note": "alias → SchauderBasis.nnNorm_proj_le_nnNormProjBound (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "SchauderBasis.nnNorm_proj_le_nnNormProjBound"
+    ]
+   },
+   {
+    "name": "SchauderBasis.norm_proj_le_nnnormProjBound",
+    "note": "alias → SchauderBasis.norm_proj_le_nnNormProjBound (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "SchauderBasis.norm_proj_le_nnNormProjBound"
+    ]
+   },
+   {
+    "name": "SemilinearIsometryClass.nnnorm_map",
+    "note": "alias → SemilinearIsometryClass.nnNorm_map (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "SemilinearIsometryClass.nnNorm_map"
+    ]
+   },
+   {
+    "name": "SeparationQuotient.nnnorm_mk",
+    "note": "alias → SeparationQuotient.nnNorm_mk (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "SeparationQuotient.nnNorm_mk"
+    ]
+   },
+   {
+    "name": "SeparationQuotient.nnnorm_mk'",
+    "note": "alias → SeparationQuotient.nnNorm_mk' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "SeparationQuotient.nnNorm_mk'"
+    ]
+   },
+   {
+    "name": "SpectrumRestricts.nnreal_iff_nnnorm",
+    "note": "alias → SpectrumRestricts.nnreal_iff_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "SpectrumRestricts.nnreal_iff_nnNorm"
+    ]
+   },
+   {
+    "name": "StarAlgEquiv.nnnorm_map",
+    "note": "alias → StarAlgEquiv.nnNorm_map (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "StarAlgEquiv.nnNorm_map"
+    ]
+   },
+   {
+    "name": "Submodule.nnnorm_starProjection_eq_infNndist",
+    "note": "alias → Submodule.nnNorm_starProjection_eq_infNndist (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Submodule.nnNorm_starProjection_eq_infNndist"
+    ]
+   },
+   {
+    "name": "Summable.of_nnnorm",
+    "note": "alias → Summable.of_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Summable.of_nnNorm"
+    ]
+   },
+   {
+    "name": "Summable.of_nnnorm_bounded",
+    "note": "alias → Summable.of_nnNorm_bounded (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Summable.of_nnNorm_bounded"
+    ]
+   },
+   {
+    "name": "TensorProduct.nnnorm_assoc",
+    "note": "alias → TensorProduct.nnNorm_assoc (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "TensorProduct.nnNorm_assoc"
+    ]
+   },
+   {
+    "name": "TensorProduct.nnnorm_comm",
+    "note": "alias → TensorProduct.nnNorm_comm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "TensorProduct.nnNorm_comm"
+    ]
+   },
+   {
+    "name": "TensorProduct.nnnorm_lid",
+    "note": "alias → TensorProduct.nnNorm_lid (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "TensorProduct.nnNorm_lid"
+    ]
+   },
+   {
+    "name": "TensorProduct.nnnorm_map",
+    "note": "alias → TensorProduct.nnNorm_map (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "TensorProduct.nnNorm_map"
+    ]
+   },
+   {
+    "name": "TensorProduct.nnnorm_rid",
+    "note": "alias → TensorProduct.nnNorm_rid (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "TensorProduct.nnNorm_rid"
+    ]
+   },
+   {
+    "name": "TensorProduct.nnnorm_tmul",
+    "note": "alias → TensorProduct.nnNorm_tmul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "TensorProduct.nnNorm_tmul"
+    ]
+   },
+   {
+    "name": "TrivSqZeroExt.nnnorm_def",
+    "note": "alias → TrivSqZeroExt.nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "TrivSqZeroExt.nnNorm_def"
+    ]
+   },
+   {
+    "name": "TrivSqZeroExt.nnnorm_inl",
+    "note": "alias → TrivSqZeroExt.nnNorm_inl (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "TrivSqZeroExt.nnNorm_inl"
+    ]
+   },
+   {
+    "name": "TrivSqZeroExt.nnnorm_inr",
+    "note": "alias → TrivSqZeroExt.nnNorm_inr (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "TrivSqZeroExt.nnNorm_inr"
+    ]
+   },
+   {
+    "name": "ULift.nnnorm_def",
+    "note": "alias → ULift.nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ULift.nnNorm_def"
+    ]
+   },
+   {
+    "name": "ULift.nnnorm_down",
+    "note": "alias → ULift.nnNorm_down (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ULift.nnNorm_down"
+    ]
+   },
+   {
+    "name": "ULift.nnnorm_up",
+    "note": "alias → ULift.nnNorm_up (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ULift.nnNorm_up"
+    ]
+   },
+   {
+    "name": "UnconditionalSchauderBasis.bddAbove_range_nnnorm_proj",
+    "note": "alias → UnconditionalSchauderBasis.bddAbove_range_nnNorm_proj (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "UnconditionalSchauderBasis.bddAbove_range_nnNorm_proj"
+    ]
+   },
+   {
+    "name": "UnconditionalSchauderBasis.nnnormProjBound",
+    "note": "alias → UnconditionalSchauderBasis.nnNormProjBound (new name)",
+    "tier": "T1",
+    "since": "2026-10-31",
+    "refs": [
+     "UnconditionalSchauderBasis.nnNormProjBound"
+    ]
+   },
+   {
+    "name": "UnconditionalSchauderBasis.nnnorm_proj_le_nnnormProjBound",
+    "note": "alias → UnconditionalSchauderBasis.nnNorm_proj_le_nnNormProjBound (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "UnconditionalSchauderBasis.nnNorm_proj_le_nnNormProjBound"
+    ]
+   },
+   {
+    "name": "UnconditionalSchauderBasis.norm_proj_le_nnnormProjBound",
+    "note": "alias → UnconditionalSchauderBasis.norm_proj_le_nnNormProjBound (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "UnconditionalSchauderBasis.norm_proj_le_nnNormProjBound"
+    ]
+   },
+   {
+    "name": "UniformSpace.Completion.nnnorm_coe",
+    "note": "alias → UniformSpace.Completion.nnNorm_coe (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "UniformSpace.Completion.nnNorm_coe"
+    ]
+   },
+   {
+    "name": "Unitization.nnnorm_def",
+    "note": "alias → Unitization.nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Unitization.nnNorm_def"
+    ]
+   },
+   {
+    "name": "Unitization.nnnorm_eq_sup",
+    "note": "alias → Unitization.nnNorm_eq_sup (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Unitization.nnNorm_eq_sup"
+    ]
+   },
+   {
+    "name": "Unitization.nnnorm_inr",
+    "note": "alias → Unitization.nnNorm_inr (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Unitization.nnNorm_inr"
+    ]
+   },
+   {
+    "name": "Units.nnnorm_pos",
+    "note": "alias → Units.nnNorm_pos (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Units.nnNorm_pos"
+    ]
+   },
+   {
+    "name": "Valued.integer.exists_nnnorm_lt_one",
+    "note": "alias → Valued.integer.exists_nnNorm_lt_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "Valued.integer.exists_nnNorm_lt_one"
+    ]
+   },
+   {
+    "name": "WithLp.nnnorm_fst_le",
+    "note": "alias → WithLp.nnNorm_fst_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.nnNorm_fst_le"
+    ]
+   },
+   {
+    "name": "WithLp.nnnorm_seminormedAddCommGroupToProd",
+    "note": "alias → WithLp.nnNorm_seminormedAddCommGroupToProd (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.nnNorm_seminormedAddCommGroupToProd"
+    ]
+   },
+   {
+    "name": "WithLp.nnnorm_snd_le",
+    "note": "alias → WithLp.nnNorm_snd_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.nnNorm_snd_le"
+    ]
+   },
+   {
+    "name": "WithLp.nnnorm_toLp_inl",
+    "note": "alias → WithLp.nnNorm_toLp_inl (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.nnNorm_toLp_inl"
+    ]
+   },
+   {
+    "name": "WithLp.nnnorm_toLp_inr",
+    "note": "alias → WithLp.nnNorm_toLp_inr (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.nnNorm_toLp_inr"
+    ]
+   },
+   {
+    "name": "WithLp.prod_nnnorm_eq_add",
+    "note": "alias → WithLp.prod_nnNorm_eq_add (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.prod_nnNorm_eq_add"
+    ]
+   },
+   {
+    "name": "WithLp.prod_nnnorm_eq_of_L1",
+    "note": "alias → WithLp.prod_nnNorm_eq_of_L1 (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.prod_nnNorm_eq_of_L1"
+    ]
+   },
+   {
+    "name": "WithLp.prod_nnnorm_eq_of_L2",
+    "note": "alias → WithLp.prod_nnNorm_eq_of_L2 (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.prod_nnNorm_eq_of_L2"
+    ]
+   },
+   {
+    "name": "WithLp.prod_nnnorm_eq_sup",
+    "note": "alias → WithLp.prod_nnNorm_eq_sup (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.prod_nnNorm_eq_sup"
+    ]
+   },
+   {
+    "name": "WithLp.prod_nnnorm_ofLp",
+    "note": "alias → WithLp.prod_nnNorm_ofLp (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.prod_nnNorm_ofLp"
+    ]
+   },
+   {
+    "name": "WithLp.prod_nnnorm_toLp",
+    "note": "alias → WithLp.prod_nnNorm_toLp (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.prod_nnNorm_toLp"
+    ]
+   },
+   {
+    "name": "WithLp.unitization_nnnorm_def",
+    "note": "alias → WithLp.unitization_nnNorm_def (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.unitization_nnNorm_def"
+    ]
+   },
+   {
+    "name": "WithLp.unitization_nnnorm_inr",
+    "note": "alias → WithLp.unitization_nnNorm_inr (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "WithLp.unitization_nnNorm_inr"
+    ]
+   },
+   {
+    "name": "apply_le_nnnorm_cfc_nnreal",
+    "note": "alias → apply_le_nnNorm_cfc_nnreal (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "apply_le_nnNorm_cfc_nnreal"
+    ]
+   },
+   {
+    "name": "apply_le_nnnorm_cfcₙ_nnreal",
+    "note": "alias → apply_le_nnNorm_cfcₙ_nnreal (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "apply_le_nnNorm_cfcₙ_nnreal"
+    ]
+   },
+   {
+    "name": "banach_steinhaus_iSup_nnnorm",
+    "note": "alias → banach_steinhaus_iSup_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "banach_steinhaus_iSup_nnNorm"
+    ]
+   },
+   {
+    "name": "coe_comp_nnnorm",
+    "note": "alias → coe_comp_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "coe_comp_nnNorm"
+    ]
+   },
+   {
+    "name": "coe_comp_nnnorm'",
+    "note": "alias → coe_comp_nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "coe_comp_nnNorm'"
+    ]
+   },
+   {
+    "name": "coe_nnnorm",
+    "note": "alias → coe_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "coe_nnNorm"
+    ]
+   },
+   {
+    "name": "coe_nnnorm'",
+    "note": "alias → coe_nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "coe_nnNorm'"
+    ]
+   },
+   {
+    "name": "continuous_nnnorm",
+    "note": "alias → continuous_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "continuous_nnNorm"
+    ]
+   },
+   {
+    "name": "continuous_nnnorm'",
+    "note": "alias → continuous_nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "continuous_nnNorm'"
+    ]
+   },
+   {
+    "name": "enorm_eq_nnnorm",
+    "note": "alias → enorm_eq_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "enorm_eq_nnNorm"
+    ]
+   },
+   {
+    "name": "eq_one_or_nnnorm_pos",
+    "note": "alias → eq_one_or_nnNorm_pos (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "eq_one_or_nnNorm_pos"
+    ]
+   },
+   {
+    "name": "eventually_nnnorm_sub_lt",
+    "note": "alias → eventually_nnNorm_sub_lt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "eventually_nnNorm_sub_lt"
+    ]
+   },
+   {
+    "name": "exists_nnnorm_ne_zero",
+    "note": "alias → exists_nnNorm_ne_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "exists_nnNorm_ne_zero"
+    ]
+   },
+   {
+    "name": "exists_nnnorm_ne_zero'",
+    "note": "alias → exists_nnNorm_ne_zero' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "exists_nnNorm_ne_zero'"
+    ]
+   },
+   {
+    "name": "exists_nnnorm_quasispectrum_eq_spectralRadius",
+    "note": "alias → exists_nnNorm_quasispectrum_eq_spectralRadius (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "exists_nnNorm_quasispectrum_eq_spectralRadius"
+    ]
+   },
+   {
+    "name": "indiscreteTopology_iff_forall_nnnorm_eq_zero'",
+    "note": "alias → indiscreteTopology_iff_forall_nnNorm_eq_zero' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "indiscreteTopology_iff_forall_nnNorm_eq_zero'"
+    ]
+   },
+   {
+    "name": "lipschitzWith_of_nnnorm_deriv_le",
+    "note": "alias → lipschitzWith_of_nnNorm_deriv_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "lipschitzWith_of_nnNorm_deriv_le"
+    ]
+   },
+   {
+    "name": "lipschitzWith_of_nnnorm_fderiv_le",
+    "note": "alias → lipschitzWith_of_nnNorm_fderiv_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "lipschitzWith_of_nnNorm_fderiv_le"
+    ]
+   },
+   {
+    "name": "lipschitzWith_one_nnnorm",
+    "note": "alias → lipschitzWith_one_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "lipschitzWith_one_nnNorm"
+    ]
+   },
+   {
+    "name": "lipschitzWith_one_nnnorm'",
+    "note": "alias → lipschitzWith_one_nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "lipschitzWith_one_nnNorm'"
+    ]
+   },
+   {
+    "name": "measurable_nnnorm",
+    "note": "alias → measurable_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "measurable_nnNorm"
+    ]
+   },
+   {
+    "name": "mem_closedBall_iff_nnnorm'",
+    "note": "alias → mem_closedBall_iff_nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "mem_closedBall_iff_nnNorm'"
+    ]
+   },
+   {
+    "name": "mem_closedBall_iff_nnnorm''",
+    "note": "alias → mem_closedBall_iff_nnNorm'' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "mem_closedBall_iff_nnNorm''"
+    ]
+   },
+   {
+    "name": "mem_closedBall_iff_nnnorm'''",
+    "note": "alias → mem_closedBall_iff_nnNorm''' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "mem_closedBall_iff_nnNorm'''"
+    ]
+   },
+   {
+    "name": "ne_one_of_nnnorm_ne_zero",
+    "note": "alias → ne_one_of_nnNorm_ne_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ne_one_of_nnNorm_ne_zero"
+    ]
+   },
+   {
+    "name": "ne_zero_of_nnnorm_ne_zero",
+    "note": "alias → ne_zero_of_nnNorm_ne_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "ne_zero_of_nnNorm_ne_zero"
+    ]
+   },
+   {
+    "name": "nndist_eq_nnnorm",
+    "note": "alias → nnDist_eq_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnDist_eq_nnNorm"
+    ]
+   },
+   {
+    "name": "nndist_eq_nnnorm_div",
+    "note": "alias → nnDist_eq_nnNorm_div (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnDist_eq_nnNorm_div"
+    ]
+   },
+   {
+    "name": "nndist_eq_nnnorm_inv_mul",
+    "note": "alias → nnDist_eq_nnNorm_inv_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnDist_eq_nnNorm_inv_mul"
+    ]
+   },
+   {
+    "name": "nndist_eq_nnnorm_vsub",
+    "note": "alias → nnDist_eq_nnNorm_vsub (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnDist_eq_nnNorm_vsub"
+    ]
+   },
+   {
+    "name": "nndist_eq_nnnorm_vsub'",
+    "note": "alias → nnDist_eq_nnNorm_vsub' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnDist_eq_nnNorm_vsub'"
+    ]
+   },
+   {
+    "name": "nndist_nnnorm_nnnorm_le",
+    "note": "alias → nnDist_nnNorm_nnNorm_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnDist_nnNorm_nnNorm_le"
+    ]
+   },
+   {
+    "name": "nndist_nnnorm_nnnorm_le'",
+    "note": "alias → nnDist_nnNorm_nnNorm_le' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnDist_nnNorm_nnNorm_le'"
+    ]
+   },
+   {
+    "name": "nndist_nnnorm_nnnorm_le_nnnorm_inv_mul",
+    "note": "alias → nnDist_nnNorm_nnNorm_le_nnNorm_inv_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnDist_nnNorm_nnNorm_le_nnNorm_inv_mul"
+    ]
+   },
+   {
+    "name": "nndist_nnnorm_nnnorm_le_nnnorm_neg_add",
+    "note": "alias → nnDist_nnNorm_nnNorm_le_nnNorm_neg_add (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnDist_nnNorm_nnNorm_le_nnNorm_neg_add"
+    ]
+   },
+   {
+    "name": "nnnormHom",
+    "note": "alias → nnNormHom (new name)",
+    "tier": "T1",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNormHom"
+    ]
+   },
+   {
+    "name": "nnnorm_add_eq_nnnorm_left",
+    "note": "alias → nnNorm_add_eq_nnNorm_left (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_add_eq_nnNorm_left"
+    ]
+   },
+   {
+    "name": "nnnorm_add_eq_nnnorm_right",
+    "note": "alias → nnNorm_add_eq_nnNorm_right (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_add_eq_nnNorm_right"
+    ]
+   },
+   {
+    "name": "nnnorm_algebraMap",
+    "note": "alias → nnNorm_algebraMap (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_algebraMap"
+    ]
+   },
+   {
+    "name": "nnnorm_algebraMap'",
+    "note": "alias → nnNorm_algebraMap' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_algebraMap'"
+    ]
+   },
+   {
+    "name": "nnnorm_algebraMap_nnreal",
+    "note": "alias → nnNorm_algebraMap_nnreal (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_algebraMap_nnreal"
+    ]
+   },
+   {
+    "name": "nnnorm_apply_le_nnnorm_cfc",
+    "note": "alias → nnNorm_apply_le_nnNorm_cfc (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_apply_le_nnNorm_cfc"
+    ]
+   },
+   {
+    "name": "nnnorm_apply_le_nnnorm_cfcₙ",
+    "note": "alias → nnNorm_apply_le_nnNorm_cfcₙ (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_apply_le_nnNorm_cfcₙ"
+    ]
+   },
+   {
+    "name": "nnnorm_cfcHom",
+    "note": "alias → nnNorm_cfcHom (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfcHom"
+    ]
+   },
+   {
+    "name": "nnnorm_cfc_le",
+    "note": "alias → nnNorm_cfc_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfc_le"
+    ]
+   },
+   {
+    "name": "nnnorm_cfc_le_iff",
+    "note": "alias → nnNorm_cfc_le_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfc_le_iff"
+    ]
+   },
+   {
+    "name": "nnnorm_cfc_lt",
+    "note": "alias → nnNorm_cfc_lt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfc_lt"
+    ]
+   },
+   {
+    "name": "nnnorm_cfc_lt_iff",
+    "note": "alias → nnNorm_cfc_lt_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfc_lt_iff"
+    ]
+   },
+   {
+    "name": "nnnorm_cfc_nnreal_le",
+    "note": "alias → nnNorm_cfc_nnreal_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfc_nnreal_le"
+    ]
+   },
+   {
+    "name": "nnnorm_cfc_nnreal_le_iff",
+    "note": "alias → nnNorm_cfc_nnreal_le_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfc_nnreal_le_iff"
+    ]
+   },
+   {
+    "name": "nnnorm_cfc_nnreal_lt",
+    "note": "alias → nnNorm_cfc_nnreal_lt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfc_nnreal_lt"
+    ]
+   },
+   {
+    "name": "nnnorm_cfc_nnreal_lt_iff",
+    "note": "alias → nnNorm_cfc_nnreal_lt_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfc_nnreal_lt_iff"
+    ]
+   },
+   {
+    "name": "nnnorm_cfcₙHom",
+    "note": "alias → nnNorm_cfcₙHom (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfcₙHom"
+    ]
+   },
+   {
+    "name": "nnnorm_cfcₙ_le",
+    "note": "alias → nnNorm_cfcₙ_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfcₙ_le"
+    ]
+   },
+   {
+    "name": "nnnorm_cfcₙ_le_iff",
+    "note": "alias → nnNorm_cfcₙ_le_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfcₙ_le_iff"
+    ]
+   },
+   {
+    "name": "nnnorm_cfcₙ_lt",
+    "note": "alias → nnNorm_cfcₙ_lt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfcₙ_lt"
+    ]
+   },
+   {
+    "name": "nnnorm_cfcₙ_lt_iff",
+    "note": "alias → nnNorm_cfcₙ_lt_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfcₙ_lt_iff"
+    ]
+   },
+   {
+    "name": "nnnorm_cfcₙ_nnreal_le",
+    "note": "alias → nnNorm_cfcₙ_nnreal_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfcₙ_nnreal_le"
+    ]
+   },
+   {
+    "name": "nnnorm_cfcₙ_nnreal_le_iff",
+    "note": "alias → nnNorm_cfcₙ_nnreal_le_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfcₙ_nnreal_le_iff"
+    ]
+   },
+   {
+    "name": "nnnorm_cfcₙ_nnreal_lt",
+    "note": "alias → nnNorm_cfcₙ_nnreal_lt (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfcₙ_nnreal_lt"
+    ]
+   },
+   {
+    "name": "nnnorm_cfcₙ_nnreal_lt_iff",
+    "note": "alias → nnNorm_cfcₙ_nnreal_lt_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_cfcₙ_nnreal_lt_iff"
+    ]
+   },
+   {
+    "name": "nnnorm_circleMap_zero",
+    "note": "alias → nnNorm_circleMap_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_circleMap_zero"
+    ]
+   },
+   {
+    "name": "nnnorm_commutator_sub_one_le",
+    "note": "alias → nnNorm_commutator_sub_one_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_commutator_sub_one_le"
+    ]
+   },
+   {
+    "name": "nnnorm_commutator_units_sub_one_le",
+    "note": "alias → nnNorm_commutator_units_sub_one_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_commutator_units_sub_one_le"
+    ]
+   },
+   {
+    "name": "nnnorm_div",
+    "note": "alias → nnNorm_div (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_div"
+    ]
+   },
+   {
+    "name": "nnnorm_div_eq_nnnorm_left",
+    "note": "alias → nnNorm_div_eq_nnNorm_left (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_div_eq_nnNorm_left"
+    ]
+   },
+   {
+    "name": "nnnorm_div_eq_nnnorm_right",
+    "note": "alias → nnNorm_div_eq_nnNorm_right (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_div_eq_nnNorm_right"
+    ]
+   },
+   {
+    "name": "nnnorm_div_le",
+    "note": "alias → nnNorm_div_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_div_le"
+    ]
+   },
+   {
+    "name": "nnnorm_eq_zero",
+    "note": "alias → nnNorm_eq_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_eq_zero"
+    ]
+   },
+   {
+    "name": "nnnorm_eq_zero'",
+    "note": "alias → nnNorm_eq_zero' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_eq_zero'"
+    ]
+   },
+   {
+    "name": "nnnorm_fderiv_norm_rpow_le",
+    "note": "alias → nnNorm_fderiv_norm_rpow_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_fderiv_norm_rpow_le"
+    ]
+   },
+   {
+    "name": "nnnorm_indicator_eq_indicator_nnnorm",
+    "note": "alias → nnNorm_indicator_eq_indicator_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_indicator_eq_indicator_nnNorm"
+    ]
+   },
+   {
+    "name": "nnnorm_inner_le_nnnorm",
+    "note": "alias → nnNorm_inner_le_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_inner_le_nnNorm"
+    ]
+   },
+   {
+    "name": "nnnorm_intCast_abs",
+    "note": "alias → nnNorm_intCast_abs (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_intCast_abs"
+    ]
+   },
+   {
+    "name": "nnnorm_inv",
+    "note": "alias → nnNorm_inv (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_inv"
+    ]
+   },
+   {
+    "name": "nnnorm_inv'",
+    "note": "alias → nnNorm_inv' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_inv'"
+    ]
+   },
+   {
+    "name": "nnnorm_le_add_nnnorm_add",
+    "note": "alias → nnNorm_le_add_nnNorm_add (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_add_nnNorm_add"
+    ]
+   },
+   {
+    "name": "nnnorm_le_add_nnnorm_add'",
+    "note": "alias → nnNorm_le_add_nnNorm_add' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_add_nnNorm_add'"
+    ]
+   },
+   {
+    "name": "nnnorm_le_insert",
+    "note": "alias → nnNorm_le_insert (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_insert"
+    ]
+   },
+   {
+    "name": "nnnorm_le_insert'",
+    "note": "alias → nnNorm_le_insert' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_insert'"
+    ]
+   },
+   {
+    "name": "nnnorm_le_mul_nnnorm_add",
+    "note": "alias → nnNorm_le_mul_nnNorm_add (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_mul_nnNorm_add"
+    ]
+   },
+   {
+    "name": "nnnorm_le_mul_nnnorm_add'",
+    "note": "alias → nnNorm_le_mul_nnNorm_add' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_mul_nnNorm_add'"
+    ]
+   },
+   {
+    "name": "nnnorm_le_nnnorm_add_nnnorm_div",
+    "note": "alias → nnNorm_le_nnNorm_add_nnNorm_div (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_nnNorm_add_nnNorm_div"
+    ]
+   },
+   {
+    "name": "nnnorm_le_nnnorm_add_nnnorm_div'",
+    "note": "alias → nnNorm_le_nnNorm_add_nnNorm_div' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_nnNorm_add_nnNorm_div'"
+    ]
+   },
+   {
+    "name": "nnnorm_le_nnnorm_add_nnnorm_sub",
+    "note": "alias → nnNorm_le_nnNorm_add_nnNorm_sub (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_nnNorm_add_nnNorm_sub"
+    ]
+   },
+   {
+    "name": "nnnorm_le_nnnorm_add_nnnorm_sub'",
+    "note": "alias → nnNorm_le_nnNorm_add_nnNorm_sub' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_nnNorm_add_nnNorm_sub'"
+    ]
+   },
+   {
+    "name": "nnnorm_le_pi_nnnorm",
+    "note": "alias → nnNorm_le_pi_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_pi_nnNorm"
+    ]
+   },
+   {
+    "name": "nnnorm_le_pi_nnnorm'",
+    "note": "alias → nnNorm_le_pi_nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_le_pi_nnNorm'"
+    ]
+   },
+   {
+    "name": "nnnorm_map",
+    "note": "alias → nnNorm_map (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_map"
+    ]
+   },
+   {
+    "name": "nnnorm_map'",
+    "note": "alias → nnNorm_map' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_map'"
+    ]
+   },
+   {
+    "name": "nnnorm_mul",
+    "note": "alias → nnNorm_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_mul"
+    ]
+   },
+   {
+    "name": "nnnorm_mul_eq_nnnorm_left",
+    "note": "alias → nnNorm_mul_eq_nnNorm_left (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_mul_eq_nnNorm_left"
+    ]
+   },
+   {
+    "name": "nnnorm_mul_eq_nnnorm_right",
+    "note": "alias → nnNorm_mul_eq_nnNorm_right (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_mul_eq_nnNorm_right"
+    ]
+   },
+   {
+    "name": "nnnorm_mul_le",
+    "note": "alias → nnNorm_mul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_mul_le"
+    ]
+   },
+   {
+    "name": "nnnorm_mul_le'",
+    "note": "alias → nnNorm_mul_le' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_mul_le'"
+    ]
+   },
+   {
+    "name": "nnnorm_mul_le_of_le",
+    "note": "alias → nnNorm_mul_le_of_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_mul_le_of_le"
+    ]
+   },
+   {
+    "name": "nnnorm_multiset_prod_le",
+    "note": "alias → nnNorm_multiset_prod_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_multiset_prod_le"
+    ]
+   },
+   {
+    "name": "nnnorm_mul₃_le",
+    "note": "alias → nnNorm_mul₃_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_mul₃_le"
+    ]
+   },
+   {
+    "name": "nnnorm_natAbs",
+    "note": "alias → nnNorm_natAbs (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_natAbs"
+    ]
+   },
+   {
+    "name": "nnnorm_ne_zero_iff",
+    "note": "alias → nnNorm_ne_zero_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_ne_zero_iff"
+    ]
+   },
+   {
+    "name": "nnnorm_ne_zero_iff'",
+    "note": "alias → nnNorm_ne_zero_iff' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_ne_zero_iff'"
+    ]
+   },
+   {
+    "name": "nnnorm_neg_pow",
+    "note": "alias → nnNorm_neg_pow (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_neg_pow"
+    ]
+   },
+   {
+    "name": "nnnorm_norm",
+    "note": "alias → nnNorm_norm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_norm"
+    ]
+   },
+   {
+    "name": "nnnorm_norm'",
+    "note": "alias → nnNorm_norm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_norm'"
+    ]
+   },
+   {
+    "name": "nnnorm_nsmul_le",
+    "note": "alias → nnNorm_nsmul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_nsmul_le"
+    ]
+   },
+   {
+    "name": "nnnorm_ofAdd",
+    "note": "alias → nnNorm_ofAdd (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_ofAdd"
+    ]
+   },
+   {
+    "name": "nnnorm_ofDual",
+    "note": "alias → nnNorm_ofDual (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_ofDual"
+    ]
+   },
+   {
+    "name": "nnnorm_ofMul",
+    "note": "alias → nnNorm_ofMul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_ofMul"
+    ]
+   },
+   {
+    "name": "nnnorm_one",
+    "note": "alias → nnNorm_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_one"
+    ]
+   },
+   {
+    "name": "nnnorm_one'",
+    "note": "alias → nnNorm_one' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_one'"
+    ]
+   },
+   {
+    "name": "nnnorm_pos",
+    "note": "alias → nnNorm_pos (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_pos"
+    ]
+   },
+   {
+    "name": "nnnorm_pos'",
+    "note": "alias → nnNorm_pos' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_pos'"
+    ]
+   },
+   {
+    "name": "nnnorm_pow",
+    "note": "alias → nnNorm_pow (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_pow"
+    ]
+   },
+   {
+    "name": "nnnorm_pow_le",
+    "note": "alias → nnNorm_pow_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_pow_le"
+    ]
+   },
+   {
+    "name": "nnnorm_pow_le'",
+    "note": "alias → nnNorm_pow_le' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_pow_le'"
+    ]
+   },
+   {
+    "name": "nnnorm_pow_le_mul_norm",
+    "note": "alias → nnNorm_pow_le_mul_norm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_pow_le_mul_norm"
+    ]
+   },
+   {
+    "name": "nnnorm_pow_natAbs",
+    "note": "alias → nnNorm_pow_natAbs (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_pow_natAbs"
+    ]
+   },
+   {
+    "name": "nnnorm_prod",
+    "note": "alias → nnNorm_prod (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_prod"
+    ]
+   },
+   {
+    "name": "nnnorm_prod_le",
+    "note": "alias → nnNorm_prod_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_prod_le"
+    ]
+   },
+   {
+    "name": "nnnorm_prod_le_of_le",
+    "note": "alias → nnNorm_prod_le_of_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_prod_le_of_le"
+    ]
+   },
+   {
+    "name": "nnnorm_smul",
+    "note": "alias → nnNorm_smul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_smul"
+    ]
+   },
+   {
+    "name": "nnnorm_smul_le",
+    "note": "alias → nnNorm_smul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_smul_le"
+    ]
+   },
+   {
+    "name": "nnnorm_star",
+    "note": "alias → nnNorm_star (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_star"
+    ]
+   },
+   {
+    "name": "nnnorm_sub_eq_nnnorm_left",
+    "note": "alias → nnNorm_sub_eq_nnNorm_left (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_sub_eq_nnNorm_left"
+    ]
+   },
+   {
+    "name": "nnnorm_sub_eq_nnnorm_right",
+    "note": "alias → nnNorm_sub_eq_nnNorm_right (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_sub_eq_nnNorm_right"
+    ]
+   },
+   {
+    "name": "nnnorm_sub_le",
+    "note": "alias → nnNorm_sub_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_sub_le"
+    ]
+   },
+   {
+    "name": "nnnorm_sub_mul_le",
+    "note": "alias → nnNorm_sub_mul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_sub_mul_le"
+    ]
+   },
+   {
+    "name": "nnnorm_sub_mul_le'",
+    "note": "alias → nnNorm_sub_mul_le' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_sub_mul_le'"
+    ]
+   },
+   {
+    "name": "nnnorm_surjective",
+    "note": "alias → nnNorm_surjective (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_surjective"
+    ]
+   },
+   {
+    "name": "nnnorm_tangentSpace_vectorSpace",
+    "note": "alias → nnNorm_tangentSpace_vectorSpace (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_tangentSpace_vectorSpace"
+    ]
+   },
+   {
+    "name": "nnnorm_toAdd",
+    "note": "alias → nnNorm_toAdd (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_toAdd"
+    ]
+   },
+   {
+    "name": "nnnorm_toDual",
+    "note": "alias → nnNorm_toDual (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_toDual"
+    ]
+   },
+   {
+    "name": "nnnorm_toMul",
+    "note": "alias → nnNorm_toMul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_toMul"
+    ]
+   },
+   {
+    "name": "nnnorm_tsum_le",
+    "note": "alias → nnNorm_tsum_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_tsum_le"
+    ]
+   },
+   {
+    "name": "nnnorm_units_zsmul",
+    "note": "alias → nnNorm_units_zsmul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_units_zsmul"
+    ]
+   },
+   {
+    "name": "nnnorm_zpow",
+    "note": "alias → nnNorm_zpow (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_zpow"
+    ]
+   },
+   {
+    "name": "nnnorm_zpow_abs",
+    "note": "alias → nnNorm_zpow_abs (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_zpow_abs"
+    ]
+   },
+   {
+    "name": "nnnorm_zpow_isUnit",
+    "note": "alias → nnNorm_zpow_isUnit (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_zpow_isUnit"
+    ]
+   },
+   {
+    "name": "nnnorm_zpow_le_mul_norm",
+    "note": "alias → nnNorm_zpow_le_mul_norm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_zpow_le_mul_norm"
+    ]
+   },
+   {
+    "name": "nnnorm_zsmul_le",
+    "note": "alias → nnNorm_zsmul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_zsmul_le"
+    ]
+   },
+   {
+    "name": "nontrivialTopology_iff_exists_nnnorm_ne_zero",
+    "note": "alias → nontrivialTopology_iff_exists_nnNorm_ne_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nontrivialTopology_iff_exists_nnNorm_ne_zero"
+    ]
+   },
+   {
+    "name": "nontrivialTopology_iff_exists_nnnorm_ne_zero'",
+    "note": "alias → nontrivialTopology_iff_exists_nnNorm_ne_zero' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nontrivialTopology_iff_exists_nnNorm_ne_zero'"
+    ]
+   },
+   {
+    "name": "one_le_nnnorm_one",
+    "note": "alias → one_le_nnNorm_one (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "one_le_nnNorm_one"
+    ]
+   },
+   {
+    "name": "parallelogram_law_with_nnnorm",
+    "note": "alias → parallelogram_law_with_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "parallelogram_law_with_nnNorm"
+    ]
+   },
+   {
+    "name": "parallelogram_law_with_nnnorm_mul",
+    "note": "alias → parallelogram_law_with_nnNorm_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "parallelogram_law_with_nnNorm_mul"
+    ]
+   },
+   {
+    "name": "pi_nnnorm_comp_le",
+    "note": "alias → pi_nnNorm_comp_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "pi_nnNorm_comp_le"
+    ]
+   },
+   {
+    "name": "pi_nnnorm_comp_le'",
+    "note": "alias → pi_nnNorm_comp_le' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "pi_nnNorm_comp_le'"
+    ]
+   },
+   {
+    "name": "pi_nnnorm_const",
+    "note": "alias → pi_nnNorm_const (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "pi_nnNorm_const"
+    ]
+   },
+   {
+    "name": "pi_nnnorm_const'",
+    "note": "alias → pi_nnNorm_const' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "pi_nnNorm_const'"
+    ]
+   },
+   {
+    "name": "pi_nnnorm_const_le",
+    "note": "alias → pi_nnNorm_const_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "pi_nnNorm_const_le"
+    ]
+   },
+   {
+    "name": "pi_nnnorm_const_le'",
+    "note": "alias → pi_nnNorm_const_le' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "pi_nnNorm_const_le'"
+    ]
+   },
+   {
+    "name": "pi_nnnorm_le_iff",
+    "note": "alias → pi_nnNorm_le_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "pi_nnNorm_le_iff"
+    ]
+   },
+   {
+    "name": "pi_nnnorm_le_iff'",
+    "note": "alias → pi_nnNorm_le_iff' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "pi_nnNorm_le_iff'"
+    ]
+   },
+   {
+    "name": "pi_nnnorm_lt_iff",
+    "note": "alias → pi_nnNorm_lt_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "pi_nnNorm_lt_iff"
+    ]
+   },
+   {
+    "name": "pi_nnnorm_lt_iff'",
+    "note": "alias → pi_nnNorm_lt_iff' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "pi_nnNorm_lt_iff'"
+    ]
+   },
+   {
+    "name": "range_nnnorm",
+    "note": "alias → range_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "range_nnNorm"
+    ]
+   },
+   {
+    "name": "spectralRadius_le_nnnorm",
+    "note": "alias → spectralRadius_le_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "spectralRadius_le_nnNorm"
+    ]
+   },
+   {
+    "name": "spectrum.exists_nnnorm_eq_spectralRadius",
+    "note": "alias → spectrum.exists_nnNorm_eq_spectralRadius (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "spectrum.exists_nnNorm_eq_spectralRadius"
+    ]
+   },
+   {
+    "name": "spectrum.exists_nnnorm_eq_spectralRadius_of_nonempty",
+    "note": "alias → spectrum.exists_nnNorm_eq_spectralRadius_of_nonempty (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "spectrum.exists_nnNorm_eq_spectralRadius_of_nonempty"
+    ]
+   },
+   {
+    "name": "spectrum.le_nnnorm_of_mem",
+    "note": "alias → spectrum.le_nnNorm_of_mem (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "spectrum.le_nnNorm_of_mem"
+    ]
+   },
+   {
+    "name": "spectrum.limsup_pow_nnnorm_pow_one_div_le_spectralRadius",
+    "note": "alias → spectrum.limsup_pow_nnNorm_pow_one_div_le_spectralRadius (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "spectrum.limsup_pow_nnNorm_pow_one_div_le_spectralRadius"
+    ]
+   },
+   {
+    "name": "spectrum.pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius",
+    "note": "alias → spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius"
+    ]
+   },
+   {
+    "name": "spectrum.spectralRadius_le_liminf_pow_nnnorm_pow_one_div",
+    "note": "alias → spectrum.spectralRadius_le_liminf_pow_nnNorm_pow_one_div (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "spectrum.spectralRadius_le_liminf_pow_nnNorm_pow_one_div"
+    ]
+   },
+   {
+    "name": "spectrum.spectralRadius_le_pow_nnnorm_pow_one_div",
+    "note": "alias → spectrum.spectralRadius_le_pow_nnNorm_pow_one_div (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "spectrum.spectralRadius_le_pow_nnNorm_pow_one_div"
+    ]
+   },
+   {
+    "name": "toReal_coe_nnnorm",
+    "note": "alias → toReal_coe_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "toReal_coe_nnNorm"
+    ]
+   },
+   {
+    "name": "toReal_coe_nnnorm'",
+    "note": "alias → toReal_coe_nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "toReal_coe_nnNorm'"
+    ]
+   },
+   {
+    "name": "tsum_enorm_ne_top_iff_summable_nnnorm",
+    "note": "alias → tsum_enorm_ne_top_iff_summable_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "tsum_enorm_ne_top_iff_summable_nnNorm"
+    ]
+   },
+   {
+    "name": "tsum_of_nnnorm_bounded",
+    "note": "alias → tsum_of_nnNorm_bounded (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "tsum_of_nnNorm_bounded"
+    ]
+   },
+   {
+    "name": "uniformContinuous_nnnorm",
+    "note": "alias → uniformContinuous_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "uniformContinuous_nnNorm"
+    ]
+   },
+   {
+    "name": "uniformContinuous_nnnorm'",
+    "note": "alias → uniformContinuous_nnNorm' (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "uniformContinuous_nnNorm'"
+    ]
+   }
+  ],
+  "renamed": [
+   {
+    "name": "NormedField.denselyOrdered_range_nnnorm",
+    "note": "now NormedField.denselyOrdered_range_nnNorm",
+    "warn": "instance renamed to NormedField.denselyOrdered_range_nnNorm with no deprecated alias; decide whether one is needed",
+    "refs": [
+     "NormedField.denselyOrdered_range_nnNorm"
+    ]
+   },
+   {
+    "name": "ULift.nnnorm",
+    "note": "now ULift.nnNorm",
+    "warn": "instance renamed to ULift.nnNorm with no deprecated alias; decide whether one is needed",
+    "refs": [
+     "ULift.nnNorm"
+    ]
+   },
+   {
+    "name": "mem_closedBall_iff_nnnorm",
+    "note": "now mem_closedBall_iff_nnorm",
+    "warn": "renamed to mem_closedBall_iff_nnorm with no deprecated alias left behind",
+    "refs": [
+     "mem_closedBall_iff_nnorm"
+    ]
+   },
+   {
+    "name": "nnnormHom_apply",
+    "note": "now nnNormHom_apply",
+    "warn": "renamed to nnNormHom_apply with no deprecated alias left behind",
+    "refs": [
+     "nnNormHom_apply"
+    ]
+   },
+   {
+    "name": "nnnorm_abs_zsmul",
+    "note": "now nnnorm_zsmul_abs",
+    "warn": "renamed to nnnorm_zsmul_abs with no deprecated alias left behind",
+    "refs": [
+     "nnnorm_zsmul_abs"
+    ]
+   },
+   {
+    "name": "nnnorm_add_le",
+    "note": "now nnnorm_add_le'",
+    "warn": "renamed to nnnorm_add_le' with no deprecated alias left behind",
+    "refs": [
+     "nnnorm_add_le'"
+    ]
+   },
+   {
+    "name": "nnnorm_isUnit_zsmul",
+    "note": "now nnnorm_zsmul_isAddUnit",
+    "warn": "renamed to nnnorm_zsmul_isAddUnit with no deprecated alias left behind",
+    "refs": [
+     "nnnorm_zsmul_isAddUnit"
+    ]
+   },
+   {
+    "name": "nnnorm_natAbs_smul",
+    "note": "now nnnorm_nsmul_natAbs",
+    "warn": "renamed to nnnorm_nsmul_natAbs with no deprecated alias left behind",
+    "refs": [
+     "nnnorm_nsmul_natAbs"
+    ]
+   },
+   {
+    "name": "nnnorm_neg",
+    "note": "now nnnorm_neg'",
+    "warn": "renamed to nnnorm_neg' with no deprecated alias left behind",
+    "refs": [
+     "nnnorm_neg'"
+    ]
+   },
+   {
+    "name": "nnnorm_zero",
+    "note": "now nnnorm_zero'",
+    "warn": "renamed to nnnorm_zero' with no deprecated alias left behind",
+    "refs": [
+     "nnnorm_zero'"
+    ]
+   }
+  ],
+  "removed": [
+   {
+    "name": "eq_zero_or_nnnorm_pos",
+    "warn": "removed without a deprecation (its translation eq_one_or_nnnorm_pos did get one)",
+    "refs": [
+     "eq_one_or_nnnorm_pos"
+    ]
+   },
+   {
+    "name": "indiscreteTopology_iff_forall_nnnorm_eq_zero",
+    "warn": "removed without a deprecation (its translation indiscreteTopology_iff_forall_nnnorm_eq_zero' did get one)",
+    "refs": [
+     "indiscreteTopology_iff_forall_nnnorm_eq_zero'"
+    ]
+   },
+   {
+    "name": "nndist_eq_nnnorm_neg_add",
+    "warn": "removed without a deprecation (its translation nndist_eq_nnnorm_inv_mul did get one)",
+    "refs": [
+     "nndist_eq_nnnorm_inv_mul"
+    ]
+   },
+   {
+    "name": "nndist_eq_nnnorm_sub",
+    "warn": "removed without a deprecation (its translation nndist_eq_nnnorm_div did get one)",
+    "refs": [
+     "nndist_eq_nnnorm_div"
+    ]
+   },
+   {
+    "name": "nnnorm_multiset_sum_le",
+    "warn": "removed without a deprecation (its translation nnnorm_multiset_prod_le did get one)",
+    "refs": [
+     "nnnorm_multiset_prod_le"
+    ]
+   },
+   {
+    "name": "nnnorm_sum_le",
+    "warn": "removed without a deprecation (its translation nnnorm_prod_le did get one)",
+    "refs": [
+     "nnnorm_prod_le"
+    ]
+   },
+   {
+    "name": "nnnorm_sum_le_of_le",
+    "warn": "removed without a deprecation (its translation nnnorm_prod_le_of_le did get one)",
+    "refs": [
+     "nnnorm_prod_le_of_le"
+    ]
+   }
+  ],
+  "added": [
+   {
+    "name": "Circle.nnNorm_smul"
+   },
+   {
+    "name": "LinearIsometry.nnNorm_map"
+   },
+   {
+    "name": "LinearIsometryEquiv.nnNorm_map"
+   },
+   {
+    "name": "MeasureTheory.AEStronglyMeasurable.nnNorm"
+   },
+   {
+    "name": "MeasureTheory.Lp.coe_nnNorm"
+   },
+   {
+    "name": "MeasureTheory.StronglyMeasurable.nnNorm"
+   },
+   {
+    "name": "ProbabilityTheory.IdentDistrib.nnNorm"
+   }
+  ],
+  "doc": [
+   {
+    "name": "CStarAlgebra.nnnorm_le_nnnorm_of_nonneg_of_le",
+    "note": "reworded"
+   },
+   {
+    "name": "CStarAlgebra.norm_sub_mul_self_le",
+    "note": "reworded"
+   },
+   {
+    "name": "Complex.conjCLE_nnorm",
+    "note": "reworded"
+   },
+   {
+    "name": "ContinuousAlternatingMap.le_opNNNorm",
+    "note": "reworded"
+   },
+   {
+    "name": "ContinuousMultilinearMap.le_opNNNorm",
+    "note": "reworded"
+   },
+   {
+    "name": "Convex.exists_nhdsWithin_lipschitzOnWith_of_hasFDerivWithinAt",
+    "note": "reworded"
+   },
+   {
+    "name": "HasStrictFDerivAt.exists_lipschitzOnWith",
+    "note": "reworded"
+   },
+   {
+    "name": "LipschitzWith.nnorm_le_mul",
+    "note": "reworded"
+   },
+   {
+    "name": "LipschitzWith.nnorm_le_mul'",
+    "note": "reworded"
+   },
+   {
+    "name": "Matrix.nnnorm_entry_le_entrywise_sup_nnnorm",
+    "note": "reworded"
+   },
+   {
+    "name": "MeasureTheory.AEStronglyMeasurable.enorm",
+    "note": "reworded"
+   },
+   {
+    "name": "MeasureTheory.StronglyMeasurable.enorm",
+    "note": "reworded"
+   },
+   {
+    "name": "NNNorm",
+    "note": "reworded"
+   },
+   {
+    "name": "NormedField.valuation",
+    "note": "reworded"
+   },
+   {
+    "name": "spectralRadius",
+    "note": "reworded"
+   },
+   {
+    "name": "spectrum.gelfand_formula",
+    "note": "reworded"
+   },
+   {
+    "name": "spectrum.spectralRadius_le_nnnorm",
+    "note": "reworded"
+   }
+  ],
+  "mod-doc": [
+   {
+    "name": "Mathlib.Algebra.Order.Floor.Defs",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Analysis.Analytic.ConvergenceRadius",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Analysis.CStarAlgebra.Spectrum",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Analysis.Normed.Algebra.GelfandFormula",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Analysis.Normed.Algebra.Spectrum",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Analysis.Normed.Group.Defs",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Analysis.Normed.Group.InfiniteSum",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Analysis.Normed.Group.Ultra",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Analysis.Normed.Module.Bases",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp",
+    "note": "changed"
+   }
+  ]
+ }
+}
