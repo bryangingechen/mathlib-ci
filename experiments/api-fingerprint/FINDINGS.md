@@ -262,12 +262,12 @@ study has a write-up in `data/case-studies/PR/README.md`, and tests pin what it 
 
 | PR | what it is | head | shape | attention | notes |
 |---|---|---|---|---|---|
-| #45536 | "rename `nnnorm` -> `nnNorm`", 174 modules, open | `b30694d` | mixed (removals + deprecations + additions + docstrings) | 24 | **all 24 real.** 7 additive lemmas lost with no alias; 7 additive aliases under names that never existed; 7 deprecated aliases that resolve to another declaration, because their targets are `protected`. The review thread asked for the full list of what went and had no way to get it |
+| #45536 | "rename `nnnorm` -> `nnNorm`", 174 modules, open | `c2a115f` | mixed (removals + deprecations + additions + docstrings) | 16 | **all 16 real.** 7 additive aliases under names that never existed; 7 deprecated aliases that resolve to another declaration, because their targets are `protected`. At `b30694d`, first recorded, there were 24: review has since fixed 7 additive lemmas lost with no alias, and a `simps` lemma. The review thread asked for the full list of what went and had no way to get it |
 
 #45536 is also the first measurement of a large rename at each rollout step. With step 2's
-fields, 549 of its 555 deprecated aliases fail the check that the old name still states what
+fields, 557 of its 563 deprecated aliases fail the check that the old name still states what
 it did, because a renamed constant changes the type hash of every statement that mentions it.
-566 items need attention; with step 3's `s`, 75; with step 4's `semhash`, the 24 real ones.
+566 items need attention; with step 3's `s`, 68; with step 4's `semhash`, the 16 real ones.
 `CI_INTEGRATION.md`, *To resolve before deploying*, raises this for definition bodies. The
 deprecation check has the same problem.
 

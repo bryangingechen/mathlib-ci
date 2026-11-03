@@ -1,11 +1,11 @@
 {
- "sha": "b30694d57edff56fafd13b870ee5fcbf79f86bcc",
+ "sha": "c2a115f5cd97976bb5d1ee065b90fe94c8b3344a",
  "shape": "mixed: removals + deprecations + additions + docstring changes",
  "shape_key": "mixed",
- "headline": "7 removals without deprecation; 10 renames without an alias; 555 deprecations; 7 new declarations; 17 docstring changes; 10 module docstring changes.",
+ "headline": "9 renames without an alias; 563 deprecations; 7 new declarations; 17 docstring changes; 10 module docstring changes.",
  "declarations": {
   "base": 839,
-  "head": 1401
+  "head": 1409
  },
  "classes": {
   "deprecated": [
@@ -191,11 +191,11 @@
    },
    {
     "name": "CFC.nnnorm_nnrpow",
-    "note": "alias → CFC.nnNorm_nnrpow (new name)",
+    "note": "alias → CFC.nnNorm_nnrPow (new name)",
     "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "CFC.nnNorm_nnrpow"
+     "CFC.nnNorm_nnrPow"
     ]
    },
    {
@@ -445,11 +445,11 @@
    },
    {
     "name": "Complex.nnnorm_nnratCast",
-    "note": "alias → Complex.nnNorm_nnratCast (new name)",
+    "note": "alias → Complex.nnNorm_nnRatCast (new name)",
     "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "Complex.nnNorm_nnratCast"
+     "Complex.nnNorm_nnRatCast"
     ]
    },
    {
@@ -2905,20 +2905,20 @@
    },
    {
     "name": "RCLike.nnnorm_nnqsmul",
-    "note": "alias → RCLike.nnNorm_nnqsmul (new name)",
+    "note": "alias → RCLike.nnNorm_nnqsMul (new name)",
     "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "RCLike.nnNorm_nnqsmul"
+     "RCLike.nnNorm_nnqsMul"
     ]
    },
    {
     "name": "RCLike.nnnorm_nnratCast",
-    "note": "alias → RCLike.nnNorm_nnratCast (new name)",
+    "note": "alias → RCLike.nnNorm_nnRatCast (new name)",
     "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "RCLike.nnNorm_nnratCast"
+     "RCLike.nnNorm_nnRatCast"
     ]
    },
    {
@@ -2995,11 +2995,11 @@
    },
    {
     "name": "Real.nnnorm_nnratCast",
-    "note": "alias → Real.nnNorm_nnratCast (new name)",
+    "note": "alias → Real.nnNorm_nnRatCast (new name)",
     "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "Real.nnNorm_nnratCast"
+     "Real.nnNorm_nnRatCast"
     ]
    },
    {
@@ -3130,11 +3130,11 @@
    },
    {
     "name": "SpectrumRestricts.nnreal_iff_nnnorm",
-    "note": "alias → SpectrumRestricts.nnreal_iff_nnNorm (new name)",
+    "note": "alias → SpectrumRestricts.nnReal_iff_nnNorm (new name)",
     "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "SpectrumRestricts.nnreal_iff_nnNorm"
+     "SpectrumRestricts.nnReal_iff_nnNorm"
     ]
    },
    {
@@ -3148,11 +3148,11 @@
    },
    {
     "name": "Submodule.nnnorm_starProjection_eq_infNndist",
-    "note": "alias → Submodule.nnNorm_starProjection_eq_infNndist (new name)",
+    "note": "alias → Submodule.nnNorm_starProjection_eq_infNNDist (new name)",
     "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "Submodule.nnNorm_starProjection_eq_infNndist"
+     "Submodule.nnNorm_starProjection_eq_infNNDist"
     ]
    },
    {
@@ -3571,11 +3571,11 @@
    },
    {
     "name": "enorm_eq_nnnorm",
-    "note": "alias → enorm_eq_nnNorm (new name)",
+    "note": "alias → eNorm_eq_nnNorm (new name)",
     "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "enorm_eq_nnNorm"
+     "eNorm_eq_nnNorm"
     ]
    },
    {
@@ -3585,6 +3585,15 @@
     "since": "2026-10-31",
     "refs": [
      "eq_one_or_nnNorm_pos"
+    ]
+   },
+   {
+    "name": "eq_zero_or_nnnorm_pos",
+    "note": "alias → eq_zero_or_nnNorm_pos (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "eq_zero_or_nnNorm_pos"
     ]
    },
    {
@@ -3621,6 +3630,15 @@
     "since": "2026-10-31",
     "refs": [
      "exists_nnNorm_quasispectrum_eq_spectralRadius"
+    ]
+   },
+   {
+    "name": "indiscreteTopology_iff_forall_nnnorm_eq_zero",
+    "note": "alias → indiscreteTopology_iff_forall_nnNorm_eq_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "indiscreteTopology_iff_forall_nnNorm_eq_zero"
     ]
    },
    {
@@ -3750,6 +3768,24 @@
     ]
    },
    {
+    "name": "nndist_eq_nnnorm_neg_add",
+    "note": "alias → nnDist_eq_nnNorm_neg_add (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnDist_eq_nnNorm_neg_add"
+    ]
+   },
+   {
+    "name": "nndist_eq_nnnorm_sub",
+    "note": "alias → nnDist_eq_nnNorm_sub (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnDist_eq_nnNorm_sub"
+    ]
+   },
+   {
     "name": "nndist_eq_nnnorm_vsub",
     "note": "alias → nnDist_eq_nnNorm_vsub (new name)",
     "tier": "T1s",
@@ -3813,6 +3849,15 @@
     ]
    },
    {
+    "name": "nnnormHom_apply",
+    "note": "alias → nnNormHom_apply (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNormHom_apply"
+    ]
+   },
+   {
     "name": "nnnorm_add_eq_nnnorm_left",
     "note": "alias → nnNorm_add_eq_nnNorm_left (new name)",
     "tier": "T1s",
@@ -3850,11 +3895,11 @@
    },
    {
     "name": "nnnorm_algebraMap_nnreal",
-    "note": "alias → nnNorm_algebraMap_nnreal (new name)",
+    "note": "alias → nnNorm_algebraMap_nnReal (new name)",
     "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "nnNorm_algebraMap_nnreal"
+     "nnNorm_algebraMap_nnReal"
     ]
    },
    {
@@ -4120,11 +4165,11 @@
    },
    {
     "name": "nnnorm_fderiv_norm_rpow_le",
-    "note": "alias → nnNorm_fderiv_norm_rpow_le (new name)",
+    "note": "alias → nnNorm_fderiv_norm_rPow_le (new name)",
     "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "nnNorm_fderiv_norm_rpow_le"
+     "nnNorm_fderiv_norm_rPow_le"
     ]
    },
    {
@@ -4359,6 +4404,15 @@
     "since": "2026-10-31",
     "refs": [
      "nnNorm_multiset_prod_le"
+    ]
+   },
+   {
+    "name": "nnnorm_multiset_sum_le",
+    "note": "alias → nnNorm_multiset_sum_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_multiset_sum_le"
     ]
    },
    {
@@ -4638,6 +4692,24 @@
     "since": "2026-10-31",
     "refs": [
      "nnNorm_sub_mul_le'"
+    ]
+   },
+   {
+    "name": "nnnorm_sum_le",
+    "note": "alias → nnNorm_sum_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_sum_le"
+    ]
+   },
+   {
+    "name": "nnnorm_sum_le_of_le",
+    "note": "alias → nnNorm_sum_le_of_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_sum_le_of_le"
     ]
    },
    {
@@ -5045,14 +5117,6 @@
     ]
    },
    {
-    "name": "nnnormHom_apply",
-    "note": "now nnNormHom_apply",
-    "warn": "renamed to nnNormHom_apply with no deprecated alias left behind",
-    "refs": [
-     "nnNormHom_apply"
-    ]
-   },
-   {
     "name": "nnnorm_abs_zsmul",
     "note": "now nnnorm_zsmul_abs",
     "warn": "renamed to nnnorm_zsmul_abs with no deprecated alias left behind",
@@ -5098,57 +5162,6 @@
     "warn": "renamed to nnnorm_zero' with no deprecated alias left behind",
     "refs": [
      "nnnorm_zero'"
-    ]
-   }
-  ],
-  "removed": [
-   {
-    "name": "eq_zero_or_nnnorm_pos",
-    "warn": "removed without a deprecation (its translation eq_one_or_nnnorm_pos did get one)",
-    "refs": [
-     "eq_one_or_nnnorm_pos"
-    ]
-   },
-   {
-    "name": "indiscreteTopology_iff_forall_nnnorm_eq_zero",
-    "warn": "removed without a deprecation (its translation indiscreteTopology_iff_forall_nnnorm_eq_zero' did get one)",
-    "refs": [
-     "indiscreteTopology_iff_forall_nnnorm_eq_zero'"
-    ]
-   },
-   {
-    "name": "nndist_eq_nnnorm_neg_add",
-    "warn": "removed without a deprecation (its translation nndist_eq_nnnorm_inv_mul did get one)",
-    "refs": [
-     "nndist_eq_nnnorm_inv_mul"
-    ]
-   },
-   {
-    "name": "nndist_eq_nnnorm_sub",
-    "warn": "removed without a deprecation (its translation nndist_eq_nnnorm_div did get one)",
-    "refs": [
-     "nndist_eq_nnnorm_div"
-    ]
-   },
-   {
-    "name": "nnnorm_multiset_sum_le",
-    "warn": "removed without a deprecation (its translation nnnorm_multiset_prod_le did get one)",
-    "refs": [
-     "nnnorm_multiset_prod_le"
-    ]
-   },
-   {
-    "name": "nnnorm_sum_le",
-    "warn": "removed without a deprecation (its translation nnnorm_prod_le did get one)",
-    "refs": [
-     "nnnorm_prod_le"
-    ]
-   },
-   {
-    "name": "nnnorm_sum_le_of_le",
-    "warn": "removed without a deprecation (its translation nnnorm_prod_le_of_le did get one)",
-    "refs": [
-     "nnnorm_prod_le_of_le"
     ]
    }
   ],

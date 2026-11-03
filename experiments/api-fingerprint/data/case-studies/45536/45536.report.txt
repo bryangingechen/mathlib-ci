@@ -1,20 +1,12 @@
 base 45536.base.jsonl: 839 declarations
-head 45536.head.jsonl: 1401 declarations
+head 45536.head.jsonl: 1409 declarations
 SHAPE: mixed: removals + deprecations + additions + docstring changes
-       7 removals without deprecation; 10 renames without an alias; 555 deprecations; 7 new declarations; 17 docstring changes; 10 module docstring changes.
+       9 renames without an alias; 563 deprecations; 7 new declarations; 17 docstring changes; 10 module docstring changes.
 
-NEEDS ATTENTION: 24
-    !! eq_zero_or_nnnorm_pos: removed without a deprecation (its translation eq_one_or_nnnorm_pos did get one)
-    !! indiscreteTopology_iff_forall_nnnorm_eq_zero: removed without a deprecation (its translation indiscreteTopology_iff_forall_nnnorm_eq_zero' did get one)
-    !! nndist_eq_nnnorm_neg_add: removed without a deprecation (its translation nndist_eq_nnnorm_inv_mul did get one)
-    !! nndist_eq_nnnorm_sub: removed without a deprecation (its translation nndist_eq_nnnorm_div did get one)
-    !! nnnorm_multiset_sum_le: removed without a deprecation (its translation nnnorm_multiset_prod_le did get one)
-    !! nnnorm_sum_le: removed without a deprecation (its translation nnnorm_prod_le did get one)
-    !! nnnorm_sum_le_of_le: removed without a deprecation (its translation nnnorm_prod_le_of_le did get one)
+NEEDS ATTENTION: 16
     !! NormedField.denselyOrdered_range_nnnorm: instance renamed to NormedField.denselyOrdered_range_nnNorm with no deprecated alias; decide whether one is needed
     !! ULift.nnnorm: instance renamed to ULift.nnNorm with no deprecated alias; decide whether one is needed
     !! mem_closedBall_iff_nnnorm: renamed to mem_closedBall_iff_nnorm with no deprecated alias left behind
-    !! nnnormHom_apply: renamed to nnNormHom_apply with no deprecated alias left behind
     !! nnnorm_abs_zsmul: renamed to nnnorm_zsmul_abs with no deprecated alias left behind
     !! nnnorm_add_le: renamed to nnnorm_add_le' with no deprecated alias left behind
     !! nnnorm_isUnit_zsmul: renamed to nnnorm_zsmul_isAddUnit with no deprecated alias left behind
@@ -29,20 +21,10 @@ NEEDS ATTENTION: 24
     !! MeasureTheory.StronglyMeasurable.nnnorm: statement under the old name changed
     !! ProbabilityTheory.IdentDistrib.nnnorm: statement under the old name changed
 
-removed without deprecation: 7
-    eq_zero_or_nnnorm_pos
-    indiscreteTopology_iff_forall_nnnorm_eq_zero
-    nndist_eq_nnnorm_neg_add
-    nndist_eq_nnnorm_sub
-    nnnorm_multiset_sum_le
-    nnnorm_sum_le
-    nnnorm_sum_le_of_le
-
-renamed without a deprecated alias: 10
+renamed without a deprecated alias: 9
     NormedField.denselyOrdered_range_nnnorm  [now NormedField.denselyOrdered_range_nnNorm]
     ULift.nnnorm  [now ULift.nnNorm]
     mem_closedBall_iff_nnnorm  [now mem_closedBall_iff_nnorm]
-    nnnormHom_apply  [now nnNormHom_apply]
     nnnorm_abs_zsmul  [now nnnorm_zsmul_abs]
     nnnorm_add_le  [now nnnorm_add_le']
     nnnorm_isUnit_zsmul  [now nnnorm_zsmul_isAddUnit]
@@ -50,7 +32,7 @@ renamed without a deprecated alias: 10
     nnnorm_neg  [now nnnorm_neg']
     nnnorm_zero  [now nnnorm_zero']
 
-newly deprecated: 555
+newly deprecated: 563
     AEMeasurable.nnnorm  [alias → AEMeasurable.nnNorm (new name)]
     AddMonoidHomClass.lipschitz_of_bound_nnnorm  [alias → AddMonoidHomClass.lipschitz_of_bound_nnNorm (new name)]
     AntilipschitzWith.le_mul_nnnorm  [alias → AntilipschitzWith.le_mul_nnNorm (new name)]
@@ -71,7 +53,7 @@ newly deprecated: 555
     BoundedContinuousFunction.nnnorm_le  [alias → BoundedContinuousFunction.nnNorm_le (new name)]
     BoundedContinuousFunction.nnnorm_sub_eq_max  [alias → BoundedContinuousFunction.nnNorm_sub_eq_max (new name)]
     BoundedContinuousFunction.nnnorm_sum_eq_sup  [alias → BoundedContinuousFunction.nnNorm_sum_eq_sup (new name)]
-    CFC.nnnorm_nnrpow  [alias → CFC.nnNorm_nnrpow (new name)]
+    CFC.nnnorm_nnrpow  [alias → CFC.nnNorm_nnrPow (new name)]
     CFC.nnnorm_rpow  [alias → CFC.nnNorm_rpow (new name)]
     CFC.nnnorm_sqrt  [alias → CFC.nnNorm_sqrt (new name)]
     CStarAlgebra.inr_mem_Icc_iff_nnnorm_le  [alias → CStarAlgebra.inr_mem_Icc_iff_nnNorm_le (new name)]
@@ -102,7 +84,7 @@ newly deprecated: 555
     Complex.nnnorm_exp_ofReal_mul_I  [alias → Complex.nnNorm_exp_ofReal_mul_I (new name)]
     Complex.nnnorm_intCast  [alias → Complex.nnNorm_intCast (new name)]
     Complex.nnnorm_natCast  [alias → Complex.nnNorm_natCast (new name)]
-    Complex.nnnorm_nnratCast  [alias → Complex.nnNorm_nnratCast (new name)]
+    Complex.nnnorm_nnratCast  [alias → Complex.nnNorm_nnRatCast (new name)]
     Complex.nnnorm_ofNat  [alias → Complex.nnNorm_ofNat (new name)]
     Complex.nnnorm_ratCast  [alias → Complex.nnNorm_ratCast (new name)]
     Complex.nnnorm_real  [alias → Complex.nnNorm_real (new name)]
@@ -399,8 +381,8 @@ newly deprecated: 555
     Quaternion.nnnorm_star  [alias → Quaternion.nnNorm_star (new name)]
     RCLike.nnnorm_conj  [alias → RCLike.nnNorm_conj (new name)]
     RCLike.nnnorm_natCast  [alias → RCLike.nnNorm_natCast (new name)]
-    RCLike.nnnorm_nnqsmul  [alias → RCLike.nnNorm_nnqsmul (new name)]
-    RCLike.nnnorm_nnratCast  [alias → RCLike.nnNorm_nnratCast (new name)]
+    RCLike.nnnorm_nnqsmul  [alias → RCLike.nnNorm_nnqsMul (new name)]
+    RCLike.nnnorm_nnratCast  [alias → RCLike.nnNorm_nnRatCast (new name)]
     RCLike.nnnorm_nsmul  [alias → RCLike.nnNorm_nsmul (new name)]
     RCLike.nnnorm_ofNat  [alias → RCLike.nnNorm_ofNat (new name)]
     RCLike.nnnorm_two  [alias → RCLike.nnNorm_two (new name)]
@@ -409,7 +391,7 @@ newly deprecated: 555
     Real.nnnorm_exp_I_mul_ofReal_sub_one_le  [alias → Real.nnNorm_exp_I_mul_ofReal_sub_one_le (new name)]
     Real.nnnorm_mul_toNNReal  [alias → Real.nnNorm_mul_toNNReal (new name)]
     Real.nnnorm_natCast  [alias → Real.nnNorm_natCast (new name)]
-    Real.nnnorm_nnratCast  [alias → Real.nnNorm_nnratCast (new name)]
+    Real.nnnorm_nnratCast  [alias → Real.nnNorm_nnRatCast (new name)]
     Real.nnnorm_ofNat  [alias → Real.nnNorm_ofNat (new name)]
     Real.nnnorm_of_nonneg  [alias → Real.nnNorm_of_nonneg (new name)]
     Real.nnnorm_rpow_of_nonneg  [alias → Real.nnNorm_rpow_of_nonneg (new name)]
@@ -424,9 +406,9 @@ newly deprecated: 555
     SemilinearIsometryClass.nnnorm_map  [alias → SemilinearIsometryClass.nnNorm_map (new name)]
     SeparationQuotient.nnnorm_mk  [alias → SeparationQuotient.nnNorm_mk (new name)]
     SeparationQuotient.nnnorm_mk'  [alias → SeparationQuotient.nnNorm_mk' (new name)]
-    SpectrumRestricts.nnreal_iff_nnnorm  [alias → SpectrumRestricts.nnreal_iff_nnNorm (new name)]
+    SpectrumRestricts.nnreal_iff_nnnorm  [alias → SpectrumRestricts.nnReal_iff_nnNorm (new name)]
     StarAlgEquiv.nnnorm_map  [alias → StarAlgEquiv.nnNorm_map (new name)]
-    Submodule.nnnorm_starProjection_eq_infNndist  [alias → Submodule.nnNorm_starProjection_eq_infNndist (new name)]
+    Submodule.nnnorm_starProjection_eq_infNndist  [alias → Submodule.nnNorm_starProjection_eq_infNNDist (new name)]
     Summable.of_nnnorm  [alias → Summable.of_nnNorm (new name)]
     Summable.of_nnnorm_bounded  [alias → Summable.of_nnNorm_bounded (new name)]
     TensorProduct.nnnorm_assoc  [alias → TensorProduct.nnNorm_assoc (new name)]
@@ -473,12 +455,14 @@ newly deprecated: 555
     coe_nnnorm'  [alias → coe_nnNorm' (new name)]
     continuous_nnnorm  [alias → continuous_nnNorm (new name)]
     continuous_nnnorm'  [alias → continuous_nnNorm' (new name)]
-    enorm_eq_nnnorm  [alias → enorm_eq_nnNorm (new name)]
+    enorm_eq_nnnorm  [alias → eNorm_eq_nnNorm (new name)]
     eq_one_or_nnnorm_pos  [alias → eq_one_or_nnNorm_pos (new name)]
+    eq_zero_or_nnnorm_pos  [alias → eq_zero_or_nnNorm_pos (new name)]
     eventually_nnnorm_sub_lt  [alias → eventually_nnNorm_sub_lt (new name)]
     exists_nnnorm_ne_zero  [alias → exists_nnNorm_ne_zero (new name)]
     exists_nnnorm_ne_zero'  [alias → exists_nnNorm_ne_zero' (new name)]
     exists_nnnorm_quasispectrum_eq_spectralRadius  [alias → exists_nnNorm_quasispectrum_eq_spectralRadius (new name)]
+    indiscreteTopology_iff_forall_nnnorm_eq_zero  [alias → indiscreteTopology_iff_forall_nnNorm_eq_zero (new name)]
     indiscreteTopology_iff_forall_nnnorm_eq_zero'  [alias → indiscreteTopology_iff_forall_nnNorm_eq_zero' (new name)]
     lipschitzWith_of_nnnorm_deriv_le  [alias → lipschitzWith_of_nnNorm_deriv_le (new name)]
     lipschitzWith_of_nnnorm_fderiv_le  [alias → lipschitzWith_of_nnNorm_fderiv_le (new name)]
@@ -493,6 +477,8 @@ newly deprecated: 555
     nndist_eq_nnnorm  [alias → nnDist_eq_nnNorm (new name)]
     nndist_eq_nnnorm_div  [alias → nnDist_eq_nnNorm_div (new name)]
     nndist_eq_nnnorm_inv_mul  [alias → nnDist_eq_nnNorm_inv_mul (new name)]
+    nndist_eq_nnnorm_neg_add  [alias → nnDist_eq_nnNorm_neg_add (new name)]
+    nndist_eq_nnnorm_sub  [alias → nnDist_eq_nnNorm_sub (new name)]
     nndist_eq_nnnorm_vsub  [alias → nnDist_eq_nnNorm_vsub (new name)]
     nndist_eq_nnnorm_vsub'  [alias → nnDist_eq_nnNorm_vsub' (new name)]
     nndist_nnnorm_nnnorm_le  [alias → nnDist_nnNorm_nnNorm_le (new name)]
@@ -500,11 +486,12 @@ newly deprecated: 555
     nndist_nnnorm_nnnorm_le_nnnorm_inv_mul  [alias → nnDist_nnNorm_nnNorm_le_nnNorm_inv_mul (new name)]
     nndist_nnnorm_nnnorm_le_nnnorm_neg_add  [alias → nnDist_nnNorm_nnNorm_le_nnNorm_neg_add (new name)]
     nnnormHom  [alias → nnNormHom (new name)]
+    nnnormHom_apply  [alias → nnNormHom_apply (new name)]
     nnnorm_add_eq_nnnorm_left  [alias → nnNorm_add_eq_nnNorm_left (new name)]
     nnnorm_add_eq_nnnorm_right  [alias → nnNorm_add_eq_nnNorm_right (new name)]
     nnnorm_algebraMap  [alias → nnNorm_algebraMap (new name)]
     nnnorm_algebraMap'  [alias → nnNorm_algebraMap' (new name)]
-    nnnorm_algebraMap_nnreal  [alias → nnNorm_algebraMap_nnreal (new name)]
+    nnnorm_algebraMap_nnreal  [alias → nnNorm_algebraMap_nnReal (new name)]
     nnnorm_apply_le_nnnorm_cfc  [alias → nnNorm_apply_le_nnNorm_cfc (new name)]
     nnnorm_apply_le_nnnorm_cfcₙ  [alias → nnNorm_apply_le_nnNorm_cfcₙ (new name)]
     nnnorm_cfcHom  [alias → nnNorm_cfcHom (new name)]
@@ -534,7 +521,7 @@ newly deprecated: 555
     nnnorm_div_le  [alias → nnNorm_div_le (new name)]
     nnnorm_eq_zero  [alias → nnNorm_eq_zero (new name)]
     nnnorm_eq_zero'  [alias → nnNorm_eq_zero' (new name)]
-    nnnorm_fderiv_norm_rpow_le  [alias → nnNorm_fderiv_norm_rpow_le (new name)]
+    nnnorm_fderiv_norm_rpow_le  [alias → nnNorm_fderiv_norm_rPow_le (new name)]
     nnnorm_indicator_eq_indicator_nnnorm  [alias → nnNorm_indicator_eq_indicator_nnNorm (new name)]
     nnnorm_inner_le_nnnorm  [alias → nnNorm_inner_le_nnNorm (new name)]
     nnnorm_intCast_abs  [alias → nnNorm_intCast_abs (new name)]
@@ -561,6 +548,7 @@ newly deprecated: 555
     nnnorm_mul_le'  [alias → nnNorm_mul_le' (new name)]
     nnnorm_mul_le_of_le  [alias → nnNorm_mul_le_of_le (new name)]
     nnnorm_multiset_prod_le  [alias → nnNorm_multiset_prod_le (new name)]
+    nnnorm_multiset_sum_le  [alias → nnNorm_multiset_sum_le (new name)]
     nnnorm_mul₃_le  [alias → nnNorm_mul₃_le (new name)]
     nnnorm_natAbs  [alias → nnNorm_natAbs (new name)]
     nnnorm_ne_zero_iff  [alias → nnNorm_ne_zero_iff (new name)]
@@ -592,6 +580,8 @@ newly deprecated: 555
     nnnorm_sub_le  [alias → nnNorm_sub_le (new name)]
     nnnorm_sub_mul_le  [alias → nnNorm_sub_mul_le (new name)]
     nnnorm_sub_mul_le'  [alias → nnNorm_sub_mul_le' (new name)]
+    nnnorm_sum_le  [alias → nnNorm_sum_le (new name)]
+    nnnorm_sum_le_of_le  [alias → nnNorm_sum_le_of_le (new name)]
     nnnorm_surjective  [alias → nnNorm_surjective (new name)]
     nnnorm_tangentSpace_vectorSpace  [alias → nnNorm_tangentSpace_vectorSpace (new name)]
     nnnorm_toAdd  [alias → nnNorm_toAdd (new name)]
@@ -684,7 +674,6 @@ hand-written -> attribute-generated: 0
 
 ======================================================================
 VERDICT: not a pure de-duplication
-        7  declarations removed
-       10  declarations renamed
+        9  declarations renamed
         7  declarations added
-      555  deprecations changed
+      563  deprecations changed

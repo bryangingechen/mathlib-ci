@@ -29,8 +29,9 @@ def delta(label: str) -> Delta:
 
 
 class Test45536:
-    """`chore: rename nnnorm -> nnNorm`, at `b30694d57edf`: 555 deprecated aliases, and 24
-    items that need a reviewer, each of them real."""
+    """`chore: rename nnnorm -> nnNorm`, at `c2a115f5cd97`: 563 deprecated aliases, and 16
+    items that need a reviewer, each of them real. At `b30694d57edf` there were 24; review
+    fixed the other 8 (`README.md`, *How it got here*)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
@@ -38,18 +39,18 @@ class Test45536:
 
     def test_shape_and_counts(self, d: Delta) -> None:
         assert d.shape() == "mixed: removals + deprecations + additions + docstring changes"
-        assert [d.count(c) for c in ("removed", "renamed", "deprecated", "added")] == [7, 10, 555, 7]
-        assert len(d.warnings()) == 24
+        assert [d.count(c) for c in ("removed", "renamed", "deprecated", "added")] == [0, 9, 563, 7]
+        assert len(d.warnings()) == 16
         assert not d.items.get("statement")
 
-    def test_additive_forms_lost_with_the_aliases_to_additive(self, d: Delta) -> None:
-        """`@[deprecated] alias nnnorm_prod_le := …` with no `@[to_additive]`: the additive
-        `nnnorm_sum_le` disappears, with no deprecation."""
-        removed = {it.name: it.warn for it in d.items["removed"]}
-        assert len(removed) == 7
-        assert removed["nnnorm_sum_le"] == ("removed without a deprecation "
-                                            "(its translation nnnorm_prod_le did get one)")
-        assert all("its translation" in w for w in removed.values())
+    def test_fixed_since_b30694d(self, d: Delta) -> None:
+        """The 7 additive lemmas lost with their alias's missing `@[to_additive]`, and the
+        `simps` lemma, are now plain deprecations of their new names."""
+        dep = {it.name: it for it in d.items["deprecated"]}
+        for n in ["eq_zero_or_nnnorm_pos", "indiscreteTopology_iff_forall_nnnorm_eq_zero",
+                  "nndist_eq_nnnorm_neg_add", "nndist_eq_nnnorm_sub", "nnnorm_multiset_sum_le",
+                  "nnnorm_sum_le", "nnnorm_sum_le_of_le", "nnnormHom_apply"]:
+            assert dep[n].note.endswith("(new name)") and not dep[n].warn, n
 
     def test_additive_aliases_under_other_names(self, d: Delta) -> None:
         """`@[to_additive nnnorm_add_le]` became a bare `@[to_additive]` on the deprecated
@@ -63,19 +64,13 @@ class Test45536:
                                   "nnnorm_isUnit_zsmul", "nnnorm_natAbs_smul", "nnnorm_neg",
                                   "nnnorm_zero"}
         assert all(d.head[a].get("x") for a in elsewhere.values())
-
-    def test_deprecated_aliases_lose_protected_unreported(self, d: Delta) -> None:
-        """All 11 protected declarations that were deprecated lost `protected`, and nothing
-        reports it: visibility is compared only for names that were not newly deprecated. A
-        fix to that should change this test."""
-        lost = {it.name for it in d.items["deprecated"]
-                if d.base[it.name]["p"] and not d.head[it.name]["p"]}
-        assert len(lost) == 11
-        assert not d.items.get("visibility")
+        assert set(renamed) - set(elsewhere) == {"NormedField.denselyOrdered_range_nnnorm",
+                                                 "ULift.nnnorm"}
 
     def test_aliases_that_resolve_to_another_declaration(self, d: Delta) -> None:
         """Each target is `protected`, so inside its namespace the alias's short name resolves
-        to a root lemma, or to the `NNNorm.nnNorm` field."""
+        to a root lemma, or to the `NNNorm.nnNorm` field. Making the alias `protected` too, as
+        five now are, does not change that."""
         wrong = {it.name for it in d.items["deprecated"]
                  if it.warn == "statement under the old name changed"}
         targets = {n: d.head[n]["al"]["of"] for n in wrong}
@@ -88,7 +83,17 @@ class Test45536:
             "MeasureTheory.StronglyMeasurable.nnnorm": "NNNorm.nnNorm",
             "ProbabilityTheory.IdentDistrib.nnnorm": "NNNorm.nnNorm",
         }
+        assert {n for n in wrong if d.head[n]["p"]} == wrong - {"Circle.nnnorm_smul",
+                                                                "MeasureTheory.Lp.coe_nnnorm"}
         # The intended targets are what is left over as "new declarations".
         intended = {n.rsplit(".", 1)[0] + "." + t.rsplit(".", 1)[-1] for n, t in targets.items()}
         assert {it.name for it in d.items["added"]} == intended
 
+    def test_deprecated_aliases_lose_protected_unreported(self, d: Delta) -> None:
+        """Two protected declarations lost `protected` when deprecated (11 had at
+        `b30694d`), and nothing reports it: visibility is compared only for names that were not
+        newly deprecated. A fix to that should change this test."""
+        lost = {it.name for it in d.items["deprecated"]
+                if d.base[it.name]["p"] and not d.head[it.name]["p"]}
+        assert lost == {"Circle.nnnorm_smul", "MeasureTheory.Lp.coe_nnnorm"}
+        assert not d.items.get("visibility")
