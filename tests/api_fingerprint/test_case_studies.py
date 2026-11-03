@@ -29,18 +29,23 @@ def delta(label: str) -> Delta:
 
 
 class Test45536:
-    """`chore: rename nnnorm -> nnNorm`, at `c2a115f5cd97`: 563 deprecated aliases, and 16
+    """`chore: rename nnnorm -> nnNorm`, at `c2a115f5cd97`: 563 deprecated aliases, and 14
     items that need a reviewer, each of them real. At `b30694d57edf` there were 24; review
-    fixed the other 8 (`README.md`, *How it got here*)."""
+    fixed 8 of them, and two named instances renamed are no longer flagged (`README.md`, *How
+    it got here*)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
         return delta("45536")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == "mixed: removals + deprecations + additions + docstring changes"
-        assert [d.count(c) for c in ("removed", "renamed", "deprecated", "added")] == [0, 9, 563, 7]
-        assert len(d.warnings()) == 16
+        assert d.shape() == ("mixed: removals + deprecations + docstring changes"
+                             " + instance renames")
+        counts = {c: d.count(c) for c in ("removed", "renamed", "dep-misnamed", "deprecated",
+                                          "dep-retargeted", "added", "inst-named", "doc")}
+        assert counts == {"removed": 0, "renamed": 0, "dep-misnamed": 7, "deprecated": 563,
+                          "dep-retargeted": 6, "added": 0, "inst-named": 2, "doc": 11}
+        assert len(d.warnings()) == 14
         assert not d.items.get("statement")
 
     def test_fixed_since_b30694d(self, d: Delta) -> None:
@@ -55,24 +60,42 @@ class Test45536:
     def test_additive_aliases_under_other_names(self, d: Delta) -> None:
         """`@[to_additive nnnorm_add_le]` became a bare `@[to_additive]` on the deprecated
         alias, which generates `nnnorm_add_le'`, a name that never existed. Six are like that;
-        the seventh names its additive form, misspelt (`mem_closedBall_iff_nnorm`)."""
-        renamed = {it.name: it.refs[0] for it in d.items["renamed"]}
-        assert renamed["nnnorm_add_le"] == "nnnorm_add_le'"
-        assert renamed["mem_closedBall_iff_nnnorm"] == "mem_closedBall_iff_nnorm"
-        elsewhere = {n: a for n, a in renamed.items() if d.head[a].get("dep")}
-        assert set(elsewhere) == {"mem_closedBall_iff_nnnorm", "nnnorm_abs_zsmul", "nnnorm_add_le",
-                                  "nnnorm_isUnit_zsmul", "nnnorm_natAbs_smul", "nnnorm_neg",
-                                  "nnnorm_zero"}
-        assert all(d.head[a].get("x") for a in elsewhere.values())
-        assert set(renamed) - set(elsewhere) == {"NormedField.denselyOrdered_range_nnnorm",
-                                                 "ULift.nnnorm"}
+        the seventh names its additive form, misspelt (`mem_closedBall_iff_nnorm`). Each is
+        reported as the chain: old name, the alias made instead, where it points, and the
+        multiplicative alias it was generated from."""
+        chains = {it.name: tuple(it.refs) for it in d.items["dep-misnamed"]}
+        assert chains["nnnorm_add_le"] == ("nnNorm_add_le", "nnnorm_add_le'", "nnnorm_mul_le'")
+        assert chains["mem_closedBall_iff_nnnorm"] == (
+            "mem_closedBall_iff_nnNorm", "mem_closedBall_iff_nnorm", "mem_closedBall_iff_nnnorm''")
+        assert set(chains) == {"mem_closedBall_iff_nnnorm", "nnnorm_abs_zsmul", "nnnorm_add_le",
+                               "nnnorm_isUnit_zsmul", "nnnorm_natAbs_smul", "nnnorm_neg",
+                               "nnnorm_zero"}
+        assert all(d.head[a]["dep"] and d.base[n]["s"] == d.head[t]["s"]
+                   for n, (t, a, _) in chains.items())
+
+    def test_named_instances_renamed_are_listed_not_flagged(self, d: Delta) -> None:
+        """A reviewer noted that the style guide does not require deprecating manually named
+        instances."""
+        its = d.items["inst-named"]
+        assert {it.name: it.refs[0] for it in its} == {
+            "NormedField.denselyOrdered_range_nnnorm": "NormedField.denselyOrdered_range_nnNorm",
+            "ULift.nnnorm": "ULift.nnNorm"}
+        assert not any(it.warn for it in its)
+
+    def test_older_deprecations_re_pointed(self, d: Delta) -> None:
+        """The rename's find-and-replace re-pointed six older aliases past the names this PR
+        deprecates. Their generated docstrings changed with them, and are not reported as
+        reworded."""
+        rp = {it.name: tuple(it.refs) for it in d.items["dep-retargeted"]}
+        assert rp["Complex.conjCLE_nnorm"] == ("Complex.conjCLE_nnNorm", "Complex.conjCLE_nnnorm")
+        assert len(rp) == 6 and all(d.head[old]["dep"] for _, old in rp.values())
+        assert not set(rp) & {it.name for it in d.items["doc"]}
 
     def test_aliases_that_resolve_to_another_declaration(self, d: Delta) -> None:
         """Each target is `protected`, so inside its namespace the alias's short name resolves
         to a root lemma, or to the `NNNorm.nnNorm` field. Making the alias `protected` too, as
         five now are, does not change that."""
-        wrong = {it.name for it in d.items["deprecated"]
-                 if it.warn == "statement under the old name changed"}
+        wrong = {it.name: it for it in d.items["deprecated"] if it.old_stmt_at}
         targets = {n: d.head[n]["al"]["of"] for n in wrong}
         assert targets == {
             "Circle.nnnorm_smul": "nnNorm_smul",
@@ -83,11 +106,16 @@ class Test45536:
             "MeasureTheory.StronglyMeasurable.nnnorm": "NNNorm.nnNorm",
             "ProbabilityTheory.IdentDistrib.nnnorm": "NNNorm.nnNorm",
         }
-        assert {n for n in wrong if d.head[n]["p"]} == wrong - {"Circle.nnnorm_smul",
-                                                                "MeasureTheory.Lp.coe_nnnorm"}
-        # The intended targets are what is left over as "new declarations".
-        intended = {n.rsplit(".", 1)[0] + "." + t.rsplit(".", 1)[-1] for n, t in targets.items()}
-        assert {it.name for it in d.items["added"]} == intended
+        assert {n for n in wrong if d.head[n]["p"]} == set(wrong) - {"Circle.nnnorm_smul",
+                                                                     "MeasureTheory.Lp.coe_nnnorm"}
+        # Each names its intended target, which is then no longer a "new declaration".
+        intended = {n: n.rsplit(".", 1)[0] + "." + t.rsplit(".", 1)[-1] for n, t in targets.items()}
+        assert {n: it.old_stmt_at for n, it in wrong.items()} == intended
+        assert all("(new) states what the old name did" in it.warn for it in wrong.values())
+        assert not d.items.get("added")
+        # Three old theorems are now aliases of the structure field.
+        assert wrong["MeasureTheory.StronglyMeasurable.nnnorm"].warn.startswith(
+            "alias of NNNorm.nnNorm, a definition;")
 
     def test_deprecated_aliases_lose_protected_unreported(self, d: Delta) -> None:
         """Two protected declarations lost `protected` when deprecated (11 had at

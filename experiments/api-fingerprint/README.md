@@ -51,6 +51,7 @@ awaiting review. See `STATUS.md`.
 | `demo/` | `buildDemo.py demo/demo.html` builds `demo.html` from the fixtures and `template.html` | stays |
 | `probeExtensions.lean` | reproduces the `loadExts` and declaration-range traps; run it first if anything looks empty | stays |
 | `importProbe.lean` | times `loadExts := false` against `true` on a whole environment | record |
+| `renameChains.py` | surveys rename and deprecation chains in every recorded dump: for each name whose meaning changed, where it points and where its old statement went, grouped into patterns with the comparator's class for each (`FINDINGS.md`, *Rename chains*) | stays |
 | `sweep.sh`, `summarize.py` | run a list of commits through one worktree; fold the reports into one table | record |
 | `classifyDiffs.py` | a **negative result**: line-level classification of `git diff` output (`FINDINGS.md`) | record |
 | `data/*.jsonl` | dumps for both sides of phase 1's two test commits | record |

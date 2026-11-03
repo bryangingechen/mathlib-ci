@@ -131,6 +131,11 @@ checkout. `git worktree remove --force .worktrees/dedup-probe` when done; it hol
 `summarize.py` folds a directory of `compareApi.py` reports into one row per commit.
 `data/sweep-433/` is their output for phase 1's sweep.
 
+`renameChains.py` reads every recorded fixture and case study (or the labels given) and groups
+the names whose meaning changed into rename-chain patterns, each with the comparator classes
+its names land in. Run it after recording a PR with renames or deprecations: a new pattern, or
+a name that lands in no class, is a case the report does not describe yet.
+
 ## Running a case study
 
 `caseStudy.sh` runs the comparison on any PR, open or merged, as CI would see it:

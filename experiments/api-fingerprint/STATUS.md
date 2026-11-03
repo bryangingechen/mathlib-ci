@@ -110,18 +110,25 @@ These belong in the PR description once the PRs are opened.
 `caseStudy.sh` now runs any PR on demand, at its newest commit that built, against its merge
 base. `recordCaseStudy.py` files a run under `data/case-studies/`, with pruned dumps
 (`DEVELOPING.md`, *Running a case study*). The first is #45536, the `nnnorm` → `nnNorm` rename,
-now recorded at `c2a115f`: 16 items for attention, all real, down from 24 at `b30694d`
+now recorded at `c2a115f`: 14 items for attention, all real, down from 24 at `b30694d`
 (`data/case-studies/45536/README.md`). It also showed that the first deprecation check needs
 `semhash` on a rename: with step 2's fields, 557 of its 563 deprecations fail it
 (`CI_INTEGRATION.md`, *Step 2*).
 
-Changes to the comparator that it suggests, not yet made:
+Changes to the comparator that it suggested, made on `prototype/api-fingerprint` on
+2026-11-03, from a survey of rename chains in every recorded dump (`renameChains.py`;
+`FINDINGS.md`, *Rename chains*):
 
-* an additive alias deprecated under another name than the removed one (a bare
-  `@[to_additive]` on the alias) reads as a rename without an alias;
-* the intended targets of aliases that resolve elsewhere read as new declarations, and add
-  `additions` to the shape;
-* a deprecation that drops `protected` is not reported.
+* an alias made under another name than the removed one (a bare `@[to_additive]` on the
+  alias) has its own class, *deprecated alias made under another name*;
+* a wrong-target alias names the new declaration that states what the old name did, which is
+  no longer counted as an addition, and no statement diff is shown for it;
+* statement diffs only for real changes (T4) whose old statement no other name holds;
+* named instances renamed are listed in their own section, not flagged;
+* older deprecations re-pointed by a rename are reported as such, not as docstring changes.
+
+Not yet made: a deprecation that drops `protected` is not reported. The published demo
+(`README.md`) predates these changes.
 
 ## Environment
 

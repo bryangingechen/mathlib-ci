@@ -268,12 +268,14 @@ belongs to a shape component, or to none for noise.
 |---|---|---|---|
 | removed without deprecation | removals | always; worded as a decision for instances | 2 |
 | renamed without a deprecated alias | removals | always | 2 |
+| deprecated alias made under another name (the old name has none) | removals | always | 2 |
 | modules deleted without `deprecated_module` | removals | always | 2 |
 | statements changed under the same name (T4) | statement changes | when the old statement moved to another name; otherwise listed first, open, with a diff | 3 (held back in step 2) |
 | binders permuted under the same name (T3) | binder permutations | no | 3 |
 | definition bodies changed | statement changes | no | 2 |
 | attribute-generated → hand-written | statement changes | no | 2 |
 | newly deprecated | deprecations | when a deprecation check fails (below) | 2 |
+| older deprecations re-pointed | deprecations | no | 2 |
 | deprecation withdrawn | deprecations | always | 2 |
 | modules newly deprecated | deprecations | when the `since` check fails | 2 |
 | removed, were deprecated | deprecation removal | with `--cutoff`, if deprecated after it | 2 |
@@ -283,6 +285,7 @@ belongs to a shape component, or to none for noise.
 | attributes changed | attribute changes | no | 2 |
 | docstrings changed; module docstrings changed | docstring changes | a lost declaration docstring (a lost module docstring is not flagged) | 2 |
 | `protected` changed | visibility changes | no | 2 |
+| instances renamed without a deprecated alias (hand-named before or after) | instance renames | no | 2 |
 | hand-written → attribute-generated | de-duplication | no | 2 |
 | proofs changed (statement unchanged) | proof changes | no | 4 |
 | auto-named instances renamed (`instFoo → instFooBar`); T2 differences; auxiliary declarations realised on demand | — (noise, collapsed) | never | 2; T2 differences 3 |
@@ -297,7 +300,25 @@ How differences are assigned:
   of names that survived but changed (T4), and a changed name's *base* statement against the
   new names. That is how #38489's shuffle of two names is caught (`FINDINGS.md`).
 * **A name that is new at the merge base but arrives already deprecated** is a deprecation,
-  not an addition. #45070's restored alias reads as `deprecations`.
+  not an addition. #45070's restored alias reads as `deprecations`. When a removed name's
+  statement is under such an alias, though, the alias was meant for the removed name and made
+  under another: *deprecated alias made under another name*. In #45536 a bare `@[to_additive]`
+  on the alias of `nnnorm_mul_le'` made `nnnorm_add_le'`, and `nnnorm_add_le` was left with none.
+* **Each old name is described by two pointers** (`FINDINGS.md`, *Rename chains*): where it
+  points now, and which name states its old statement. When a deprecated alias's statement
+  changed (T4) and a new name states the old one, that name is the likely intended target.
+  The warning names it, the name is not counted as an addition, and no diff is shown. Only new
+  names are searched, so that a pruned case study classifies as its full dumps do. In
+  #45536, `alias nnnorm_map := nnNorm_map` inside `namespace LinearIsometry` resolves past the
+  `protected` `LinearIsometry.nnNorm_map` to the root lemma. A shuffle reads the same way from
+  both ends: "now states what `foo'` did; its old statement moved to `foo_univ`".
+* **An older deprecation whose target changed** is re-pointed, as a rename's find-and-replace
+  does. An alias's docstring is generated from its target's name, so its docstring change is
+  not reported separately. Only hashes are recorded, so a hand-written alias docstring reworded
+  in the same PR is missed.
+* **Instances renamed** are listed but not flagged. They are rarely used by name, and the
+  style guide does not require deprecating them. A *removed* instance is still flagged, since
+  that can change what typeclass inference finds.
 
 ### Deprecation checks
 
@@ -341,8 +362,11 @@ In CI, the step will always exit 0 (`CI_INTEGRATION.md`, *What ships*).
 * `declsDiff.py`'s stamp and its `+N` / `−M` counts, unchanged;
 * a shape line with per-class counts;
 * a GitHub `[!WARNING]` box listing the items that need attention;
-* one collapsible list per class, capped at 40 items. Statement changes are open, with up to
-  10 statement diffs.
+* one collapsible list per class, capped at 40 items. Statement changes are open. Under
+  statement changes and newly deprecated, flagged items come first, and up to 10 statement
+  diffs are shown, each for a real change (T4) whose old statement no other name holds. Where
+  another name holds it, the item names it instead: a line diff of two unrelated statements is
+  all `-` then all `+`, and says less.
 
 Everything that came from Lean source is untrusted text in a comment that a bot later
 re-parses. That covers names, pretty-printed statements and deprecation messages. It goes

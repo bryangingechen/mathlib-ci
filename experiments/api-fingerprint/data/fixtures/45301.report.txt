@@ -1,18 +1,14 @@
 base 45301.base.jsonl: 488 declarations
 head 45301.head.jsonl: 488 declarations
-SHAPE: mixed: removals + deprecations
-       2 renames without an alias; 1 module deprecated.
-
-NEEDS ATTENTION: 2
-    !! AddSemigroupPEmpty: instance renamed to instAddSemigroupPEmpty with no deprecated alias; decide whether one is needed
-    !! SemigroupPEmpty: instance renamed to instSemigroupPEmpty with no deprecated alias; decide whether one is needed
-
-renamed without a deprecated alias: 2
-    AddSemigroupPEmpty  [now instAddSemigroupPEmpty]
-    SemigroupPEmpty  [now instSemigroupPEmpty]
+SHAPE: mixed: deprecations + instance renames
+       1 module deprecated; 2 instances renamed without an alias.
 
 modules newly deprecated: 1
     Mathlib.Algebra.PEmptyInstances  [now imports Mathlib.Algebra.Group.Semigroup]
+
+instances renamed without a deprecated alias: 2
+    AddSemigroupPEmpty  [now instAddSemigroupPEmpty]
+    SemigroupPEmpty  [now instSemigroupPEmpty]
 
 statement tiers:
 T2 statement differs, pretty-prints the same: 0

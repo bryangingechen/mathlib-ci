@@ -97,6 +97,16 @@ def test_45118_golf_is_one_proof() -> None:
     assert [it.name for it in d.items["proof"]] == ["SimpleGraph.Walk.IsHamiltonian.connected"]
 
 
+def test_45301_named_instances_renamed_are_listed_not_flagged() -> None:
+    d = delta("45301")
+    assert d.shape() == "mixed: deprecations + instance renames"
+    assert names(d) == ["AddSemigroupPEmpty", "SemigroupPEmpty"] and not d.warnings()
+
+
+def names(d) -> list[str]:
+    return [it.name for it in d.items["inst-named"]]
+
+
 def test_45097_generalisation_changes_eight_statements() -> None:
     d = delta("45097")
     assert d.shape() == "statement changes" and d.count("statement") == 8

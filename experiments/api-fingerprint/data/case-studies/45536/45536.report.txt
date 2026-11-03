@@ -1,36 +1,32 @@
 base 45536.base.jsonl: 839 declarations
 head 45536.head.jsonl: 1409 declarations
-SHAPE: mixed: removals + deprecations + additions + docstring changes
-       9 renames without an alias; 563 deprecations; 7 new declarations; 17 docstring changes; 10 module docstring changes.
+SHAPE: mixed: removals + deprecations + docstring changes + instance renames
+       7 aliases made under other names; 563 deprecations; 6 older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.
 
-NEEDS ATTENTION: 16
-    !! NormedField.denselyOrdered_range_nnnorm: instance renamed to NormedField.denselyOrdered_range_nnNorm with no deprecated alias; decide whether one is needed
-    !! ULift.nnnorm: instance renamed to ULift.nnNorm with no deprecated alias; decide whether one is needed
-    !! mem_closedBall_iff_nnnorm: renamed to mem_closedBall_iff_nnorm with no deprecated alias left behind
-    !! nnnorm_abs_zsmul: renamed to nnnorm_zsmul_abs with no deprecated alias left behind
-    !! nnnorm_add_le: renamed to nnnorm_add_le' with no deprecated alias left behind
-    !! nnnorm_isUnit_zsmul: renamed to nnnorm_zsmul_isAddUnit with no deprecated alias left behind
-    !! nnnorm_natAbs_smul: renamed to nnnorm_nsmul_natAbs with no deprecated alias left behind
-    !! nnnorm_neg: renamed to nnnorm_neg' with no deprecated alias left behind
-    !! nnnorm_zero: renamed to nnnorm_zero' with no deprecated alias left behind
-    !! Circle.nnnorm_smul: statement under the old name changed
-    !! LinearIsometry.nnnorm_map: statement under the old name changed
-    !! LinearIsometryEquiv.nnnorm_map: statement under the old name changed
-    !! MeasureTheory.AEStronglyMeasurable.nnnorm: statement under the old name changed
-    !! MeasureTheory.Lp.coe_nnnorm: statement under the old name changed
-    !! MeasureTheory.StronglyMeasurable.nnnorm: statement under the old name changed
-    !! ProbabilityTheory.IdentDistrib.nnnorm: statement under the old name changed
+NEEDS ATTENTION: 14
+    !! mem_closedBall_iff_nnnorm: no deprecated alias; one was made as mem_closedBall_iff_nnorm → mem_closedBall_iff_nnNorm instead, generated from mem_closedBall_iff_nnnorm''
+    !! nnnorm_abs_zsmul: no deprecated alias; one was made as nnnorm_zsmul_abs → nnNorm_abs_zsmul instead, generated from nnnorm_zpow_abs
+    !! nnnorm_add_le: no deprecated alias; one was made as nnnorm_add_le' → nnNorm_add_le instead, generated from nnnorm_mul_le'
+    !! nnnorm_isUnit_zsmul: no deprecated alias; one was made as nnnorm_zsmul_isAddUnit → nnNorm_isUnit_zsmul instead, generated from nnnorm_zpow_isUnit
+    !! nnnorm_natAbs_smul: no deprecated alias; one was made as nnnorm_nsmul_natAbs → nnNorm_natAbs_smul instead, generated from nnnorm_pow_natAbs
+    !! nnnorm_neg: no deprecated alias; one was made as nnnorm_neg' → nnNorm_neg instead, generated from nnnorm_inv'
+    !! nnnorm_zero: no deprecated alias; one was made as nnnorm_zero' → nnNorm_zero instead, generated from nnnorm_one'
+    !! Circle.nnnorm_smul: alias of nnNorm_smul, which states something else; Circle.nnNorm_smul (new) states what the old name did
+    !! LinearIsometry.nnnorm_map: alias of nnNorm_map, which states something else; LinearIsometry.nnNorm_map (new) states what the old name did
+    !! LinearIsometryEquiv.nnnorm_map: alias of nnNorm_map, which states something else; LinearIsometryEquiv.nnNorm_map (new) states what the old name did
+    !! MeasureTheory.AEStronglyMeasurable.nnnorm: alias of NNNorm.nnNorm, a definition; MeasureTheory.AEStronglyMeasurable.nnNorm (new) states what the old name did
+    !! MeasureTheory.Lp.coe_nnnorm: alias of coe_nnNorm, which states something else; MeasureTheory.Lp.coe_nnNorm (new) states what the old name did
+    !! MeasureTheory.StronglyMeasurable.nnnorm: alias of NNNorm.nnNorm, a definition; MeasureTheory.StronglyMeasurable.nnNorm (new) states what the old name did
+    !! ProbabilityTheory.IdentDistrib.nnnorm: alias of NNNorm.nnNorm, a definition; ProbabilityTheory.IdentDistrib.nnNorm (new) states what the old name did
 
-renamed without a deprecated alias: 9
-    NormedField.denselyOrdered_range_nnnorm  [now NormedField.denselyOrdered_range_nnNorm]
-    ULift.nnnorm  [now ULift.nnNorm]
-    mem_closedBall_iff_nnnorm  [now mem_closedBall_iff_nnorm]
-    nnnorm_abs_zsmul  [now nnnorm_zsmul_abs]
-    nnnorm_add_le  [now nnnorm_add_le']
-    nnnorm_isUnit_zsmul  [now nnnorm_zsmul_isAddUnit]
-    nnnorm_natAbs_smul  [now nnnorm_nsmul_natAbs]
-    nnnorm_neg  [now nnnorm_neg']
-    nnnorm_zero  [now nnnorm_zero']
+deprecated alias made under another name: 7
+    mem_closedBall_iff_nnnorm  [now mem_closedBall_iff_nnNorm; deprecated alias made as mem_closedBall_iff_nnorm instead]
+    nnnorm_abs_zsmul  [now nnNorm_abs_zsmul; deprecated alias made as nnnorm_zsmul_abs instead]
+    nnnorm_add_le  [now nnNorm_add_le; deprecated alias made as nnnorm_add_le' instead]
+    nnnorm_isUnit_zsmul  [now nnNorm_isUnit_zsmul; deprecated alias made as nnnorm_zsmul_isAddUnit instead]
+    nnnorm_natAbs_smul  [now nnNorm_natAbs_smul; deprecated alias made as nnnorm_nsmul_natAbs instead]
+    nnnorm_neg  [now nnNorm_neg; deprecated alias made as nnnorm_neg' instead]
+    nnnorm_zero  [now nnNorm_zero; deprecated alias made as nnnorm_zero' instead]
 
 newly deprecated: 563
     AEMeasurable.nnnorm  [alias → AEMeasurable.nnNorm (new name)]
@@ -625,33 +621,26 @@ newly deprecated: 563
     uniformContinuous_nnnorm  [alias → uniformContinuous_nnNorm (new name)]
     uniformContinuous_nnnorm'  [alias → uniformContinuous_nnNorm' (new name)]
 
-new declarations: 7
-    Circle.nnNorm_smul
-    LinearIsometry.nnNorm_map
-    LinearIsometryEquiv.nnNorm_map
-    MeasureTheory.AEStronglyMeasurable.nnNorm
-    MeasureTheory.Lp.coe_nnNorm
-    MeasureTheory.StronglyMeasurable.nnNorm
-    ProbabilityTheory.IdentDistrib.nnNorm
+older deprecations re-pointed: 6
+    CStarAlgebra.nnnorm_le_nnnorm_of_nonneg_of_le  [now → CStarAlgebra.nnNorm_le_nnNorm_of_le_of_nonneg (was → CStarAlgebra.nnnorm_le_nnnorm_of_le_of_nonneg, which this PR deprecates)]
+    Complex.conjCLE_nnorm  [now → Complex.conjCLE_nnNorm (was → Complex.conjCLE_nnnorm, which this PR deprecates)]
+    LipschitzWith.nnorm_le_mul  [now → LipschitzWith.nnNorm_le_mul (was → LipschitzWith.nnnorm_le_mul, which this PR deprecates)]
+    LipschitzWith.nnorm_le_mul'  [now → LipschitzWith.nnNorm_le_mul' (was → LipschitzWith.nnnorm_le_mul', which this PR deprecates)]
+    Matrix.nnnorm_entry_le_entrywise_sup_nnnorm  [now → Matrix.nnNorm_apply_le_nnNorm (was → Matrix.nnnorm_apply_le_nnnorm, which this PR deprecates)]
+    spectrum.spectralRadius_le_nnnorm  [now → spectralRadius_le_nnNorm (was → spectralRadius_le_nnnorm, which this PR deprecates)]
 
-docstrings changed: 17
-    CStarAlgebra.nnnorm_le_nnnorm_of_nonneg_of_le  [reworded]
+docstrings changed: 11
     CStarAlgebra.norm_sub_mul_self_le  [reworded]
-    Complex.conjCLE_nnorm  [reworded]
     ContinuousAlternatingMap.le_opNNNorm  [reworded]
     ContinuousMultilinearMap.le_opNNNorm  [reworded]
     Convex.exists_nhdsWithin_lipschitzOnWith_of_hasFDerivWithinAt  [reworded]
     HasStrictFDerivAt.exists_lipschitzOnWith  [reworded]
-    LipschitzWith.nnorm_le_mul  [reworded]
-    LipschitzWith.nnorm_le_mul'  [reworded]
-    Matrix.nnnorm_entry_le_entrywise_sup_nnnorm  [reworded]
     MeasureTheory.AEStronglyMeasurable.enorm  [reworded]
     MeasureTheory.StronglyMeasurable.enorm  [reworded]
     NNNorm  [reworded]
     NormedField.valuation  [reworded]
     spectralRadius  [reworded]
     spectrum.gelfand_formula  [reworded]
-    spectrum.spectralRadius_le_nnnorm  [reworded]
 
 module docstrings changed: 10
     Mathlib.Algebra.Order.Floor.Defs  [changed]
@@ -665,6 +654,10 @@ module docstrings changed: 10
     Mathlib.Analysis.Normed.Module.Bases  [changed]
     Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp  [changed]
 
+instances renamed without a deprecated alias: 2
+    NormedField.denselyOrdered_range_nnnorm  [now NormedField.denselyOrdered_range_nnNorm]
+    ULift.nnnorm  [now ULift.nnNorm]
+
 statement tiers:
 T2 statement differs, pretty-prints the same: 0
 T3 statement differs by a binder permutation: 0
@@ -675,5 +668,4 @@ hand-written -> attribute-generated: 0
 ======================================================================
 VERDICT: not a pure de-duplication
         9  declarations renamed
-        7  declarations added
-      563  deprecations changed
+      569  deprecations changed

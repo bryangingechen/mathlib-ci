@@ -5,13 +5,13 @@ SHAPE: mixed: removals + statement changes + deprecations + additions + attribut
 
 NEEDS ATTENTION: 2
     !! ENNReal.tsum_biUnion': renamed onto ENNReal.tsum_biUnion, which used to state something else, with no deprecated alias left behind
-    !! ENNReal.tsum_biUnion: now states something else; its old statement moved to ENNReal.tsum_iUnion
+    !! ENNReal.tsum_biUnion: now states what ENNReal.tsum_biUnion' did; its old statement moved to ENNReal.tsum_iUnion
 
 renamed without a deprecated alias: 1
     ENNReal.tsum_biUnion'  [now ENNReal.tsum_biUnion, an existing name whose statement changed]
 
 statements changed under the same name: 1
-    ENNReal.tsum_biUnion  [its old statement is now ENNReal.tsum_iUnion]
+    ENNReal.tsum_biUnion  [its old statement is now ENNReal.tsum_iUnion; it states what ENNReal.tsum_biUnion' did]
         ∀ {α : Type u_1} {ι : Type u_4} {f : α → ENNReal} {t : ι → Set α},
   Set.univ.PairwiseDisjoint t → ∑' (x : ↑(⋃ i, t i)), f ↑x = ∑' (i : ι) (x : ↑(t i)), f ↑x
         -> ∀ {α : Type u_1} {ι : Type u_4} {S : Set ι} {f : α → ENNReal} {t : ι → Set α},

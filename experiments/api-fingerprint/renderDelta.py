@@ -18,6 +18,7 @@ from compareApi import CLASSES, Delta, Item
 
 MAX_ITEMS_PER_CLASS = 40
 MAX_STATEMENT_DIFFS = 10
+NOTE_LIMIT = 320
 NOISE = [c for c, (_, comp) in CLASSES.items() if comp is None]
 
 # `declsDiff.py`'s guard: every region marker ends in `-->`, so escaping the closer defeats
@@ -49,19 +50,35 @@ def fenced(lines: list[str], lang: str = "") -> list[str]:
     return [fence + lang, *lines, fence]
 
 
-def with_refs(text: str, refs: list[str]) -> str:
-    """Escape `text`, then show the names it mentions as code."""
-    out = esc(text)
-    for r in refs:
-        out = out.replace(esc(r, limit=10**6), code(r), 1)
-    return out
+def with_refs(text: str, refs: list[str], limit: int = 160) -> str:
+    """Escape `text`, then show the names it mentions as code. A name matches only whole,
+    so `nnNorm_map` is not found inside `LinearIsometry.nnNorm_map`, and only its first
+    occurrence, so a declaration named `new` leaves the word in "(new name)" alone."""
+    out = esc(text, limit)
+    by_text = {esc(r, limit=10**6): r for r in refs if r}
+    if not by_text:
+        return out
+    alts = "|".join(re.escape(t) for t in sorted(by_text, key=len, reverse=True))
+    pat = re.compile(rf"(?<![\w.'`])(?:{alts})(?![\w'`])")
+    seen: set[str] = set()
+
+    def first(m: re.Match) -> str:
+        t = m.group(0)
+        if t in seen:
+            return t
+        seen.add(t)
+        return code(by_text[t])
+
+    return pat.sub(first, out)
 
 
 def line(it: Item, delta: Delta, show_warn: bool = False) -> str:
     s = f"* {code(it.name)}"
     note = it.warn if show_warn else it.note
     if note:
-        s += " — " + with_refs(note, it.refs)
+        # Notes and warnings name up to three declarations, so they get more room than a
+        # single name, but stay bounded: a deprecation message can end up in a note.
+        s += " — " + with_refs(note, it.refs, limit=NOTE_LIMIT)
     folded = delta.folded.get(it.name)
     if folded:
         s += f" _(and {len(folded)} declaration{'s' * (len(folded) != 1)} under it)_"
@@ -91,13 +108,21 @@ def moves_section(title: str, items: list[Item], delta: Delta) -> list[str]:
     return out + ["", "</details>", ""]
 
 
+def wants_diff(it: Item) -> bool:
+    """A statement diff only for a real change whose old statement no other name holds:
+    where one does, the item names it, which says more."""
+    return it.tier == "T4" and bool(it.detail) and not it.old_stmt_at
+
+
 def section(title: str, items: list[Item], delta: Delta, open_: bool = False,
             diffs: bool = False) -> list[str]:
     out = [f"<details{' open' if open_ else ''}><summary>{title} ({len(items)})</summary>", ""]
-    for i, it in enumerate(items[:MAX_ITEMS_PER_CLASS]):
+    shown_diffs = 0
+    for it in items[:MAX_ITEMS_PER_CLASS]:
         out.append(line(it, delta))
-        if diffs and i < MAX_STATEMENT_DIFFS:
+        if diffs and wants_diff(it) and shown_diffs < MAX_STATEMENT_DIFFS:
             out += statement_diff(delta, it)
+            shown_diffs += 1
     if len(items) > MAX_ITEMS_PER_CLASS:
         out.append(f"* _…and {len(items) - MAX_ITEMS_PER_CLASS} more_")
     return out + ["", "</details>", ""]
@@ -138,11 +163,11 @@ def render_markdown(delta: Delta, headline: str, sha: str | None) -> str:
         items = delta.items.get(cls, [])
         if not items or comp is None:
             continue
-        diffs = cls == "statement" or (cls == "deprecated" and any(it.tier == "T4" for it in items))
+        diffs = cls in ("statement", "deprecated")
         shown = items
-        if cls == "deprecated" and diffs:
-            # Lead with the ones whose statement changed, so their diffs are not capped away.
-            shown = sorted(items, key=lambda it: it.tier != "T4")
+        if cls == "deprecated":
+            # Lead with the flagged ones, so that neither they nor their diffs are capped away.
+            shown = sorted(items, key=lambda it: (not it.warn, not wants_diff(it)))
         if cls == "moved":
             out += moves_section(title, items, delta)
             continue

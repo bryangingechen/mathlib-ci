@@ -178,12 +178,14 @@
   "statement": [
    {
     "name": "ENNReal.tsum_biUnion",
-    "note": "its old statement is now ENNReal.tsum_iUnion",
-    "warn": "now states something else; its old statement moved to ENNReal.tsum_iUnion",
+    "note": "its old statement is now ENNReal.tsum_iUnion; it states what ENNReal.tsum_biUnion' did",
+    "warn": "now states what ENNReal.tsum_biUnion' did; its old statement moved to ENNReal.tsum_iUnion",
     "detail": "∀ {α : Type u_1} {ι : Type u_4} {f : α → ENNReal} {t : ι → Set α},\n  Set.univ.PairwiseDisjoint t → ∑' (x : ↑(⋃ i, t i)), f ↑x = ∑' (i : ι) (x : ↑(t i)), f ↑x\n        -> ∀ {α : Type u_1} {ι : Type u_4} {S : Set ι} {f : α → ENNReal} {t : ι → Set α},\n  S.PairwiseDisjoint t → ∑' (x : ↑(⋃ i ∈ S, t i)), f ↑x = ∑' (i : ↑S) (x : ↑(t ↑i)), f ↑x",
+    "old_stmt_at": "ENNReal.tsum_iUnion",
     "tier": "T4",
     "refs": [
-     "ENNReal.tsum_iUnion"
+     "ENNReal.tsum_iUnion",
+     "ENNReal.tsum_biUnion'"
     ]
    }
   ],

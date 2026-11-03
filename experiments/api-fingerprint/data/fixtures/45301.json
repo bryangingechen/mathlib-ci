@@ -1,18 +1,17 @@
 {
  "sha": "b5e59387e05477faa5123110d65873e1a41dbefd",
- "shape": "mixed: removals + deprecations",
+ "shape": "mixed: deprecations + instance renames",
  "shape_key": "mixed",
- "headline": "2 renames without an alias; 1 module deprecated.",
+ "headline": "1 module deprecated; 2 instances renamed without an alias.",
  "declarations": {
   "base": 488,
   "head": 488
  },
  "classes": {
-  "renamed": [
+  "inst-named": [
    {
     "name": "AddSemigroupPEmpty",
     "note": "now instAddSemigroupPEmpty",
-    "warn": "instance renamed to instAddSemigroupPEmpty with no deprecated alias; decide whether one is needed",
     "refs": [
      "instAddSemigroupPEmpty"
     ]
@@ -20,7 +19,6 @@
    {
     "name": "SemigroupPEmpty",
     "note": "now instSemigroupPEmpty",
-    "warn": "instance renamed to instSemigroupPEmpty with no deprecated alias; decide whether one is needed",
     "refs": [
      "instSemigroupPEmpty"
     ]

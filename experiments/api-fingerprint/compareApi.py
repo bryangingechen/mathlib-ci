@@ -171,6 +171,7 @@ class Item:
     note: str = ""
     warn: str = ""   # non-empty: a reviewer should look at this whatever the shape
     detail: str = ""  # long text (a statement diff), shown in reports but not one-liners
+    old_stmt_at: str = ""  # another name that now states what this name stated at the base
     tier: str = ""
     since: str = ""   # the deprecation date, where one is involved
     refs: list = field(default_factory=list)  # names mentioned in `note` / `warn`
@@ -180,12 +181,14 @@ class Item:
 CLASSES = {
     "removed":         ("removed without deprecation", "removals"),
     "renamed":         ("renamed without a deprecated alias", "removals"),
+    "dep-misnamed":    ("deprecated alias made under another name", "removals"),
     "mod-removed":     ("modules deleted without `deprecated_module`", "removals"),
     "statement":       ("statements changed under the same name", "statement changes"),
     "permuted":        ("binders permuted under the same name (T3)", "binder permutations"),
     "value":           ("definition bodies changed", "statement changes"),
     "undedup":         ("attribute-generated -> hand-written", "statement changes"),
     "deprecated":      ("newly deprecated", "deprecations"),
+    "dep-retargeted":  ("older deprecations re-pointed", "deprecations"),
     "undeprecated":    ("deprecation withdrawn", "deprecations"),
     "mod-deprecated":  ("modules newly deprecated", "deprecations"),
     "dep-removed":     ("removed, were deprecated", "deprecation removal"),
@@ -198,6 +201,9 @@ CLASSES = {
     "doc":             ("docstrings changed", "docstring changes"),
     "mod-doc":         ("module docstrings changed", "docstring changes"),
     "visibility":      ("`protected` changed", "visibility changes"),
+    # Instances are rarely used by name, and mathlib deprecates only some renamed ones: listed,
+    # but not a removal, and not flagged. A removed instance is still flagged (`removed`).
+    "inst-named":      ("instances renamed without a deprecated alias", "instance renames"),
     "dedup":           ("hand-written -> attribute-generated", "de-duplication"),
     "proof":           ("proofs changed (statement unchanged)", "proof changes"),
     "inst-renamed":    ("auto-named instances renamed", None),
@@ -209,12 +215,14 @@ CLASSES = {
 COUNT_WORDS = {
     "removed": ("removal without deprecation", "removals without deprecation"),
     "renamed": ("rename without an alias", "renames without an alias"),
+    "dep-misnamed": ("alias made under another name", "aliases made under other names"),
     "mod-removed": ("module deleted", "modules deleted"),
     "statement": ("statement changed", "statements changed"),
     "permuted": ("binder permutation", "binder permutations"),
     "value": ("definition body changed", "definition bodies changed"),
     "undedup": ("generated declaration made hand-written", "generated declarations made hand-written"),
     "deprecated": ("deprecation", "deprecations"),
+    "dep-retargeted": ("older deprecation re-pointed", "older deprecations re-pointed"),
     "undeprecated": ("deprecation withdrawn", "deprecations withdrawn"),
     "mod-deprecated": ("module deprecated", "modules deprecated"),
     "dep-removed": ("deprecated declaration removed", "deprecated declarations removed"),
@@ -227,6 +235,7 @@ COUNT_WORDS = {
     "doc": ("docstring change", "docstring changes"),
     "mod-doc": ("module docstring change", "module docstring changes"),
     "visibility": ("visibility change", "visibility changes"),
+    "inst-named": ("instance renamed without an alias", "instances renamed without an alias"),
     "dedup": ("declaration now generated", "declarations now generated"),
     "proof": ("proof changed", "proofs changed"),
 }
@@ -243,6 +252,7 @@ COMPONENTS = {
     "attribute changes": "attribute-changes",
     "docstring changes": "docstring-changes",
     "visibility changes": "visibility-changes",
+    "instance renames": "instance-renames",
     "de-duplication": "de-duplication",
     "proof changes": "proof-changes",
 }
@@ -309,6 +319,40 @@ def same_statement(b: dict, h: dict) -> bool:
     return b["t"] == h["t"] or (b.get("s") is not None and b.get("s") == h.get("s"))
 
 
+def statement_keys(r: dict) -> list[tuple]:
+    """The keys `same_statement` compares, each tagged with the declaration kind."""
+    keys = [("t", r["k"], r["t"])]
+    if sem_of(r, "st") is not None:
+        keys.append(("st", r["k"], sem_of(r, "st")))
+    if r.get("s") is not None:
+        keys.append(("s", r["k"], r["s"]))
+    return keys
+
+
+def statement_index(rows: dict) -> dict:
+    idx = defaultdict(set)
+    for n, r in rows.items():
+        for k in statement_keys(r):
+            idx[k].add(n)
+    return idx
+
+
+def stating(idx: dict, b: dict) -> list[str]:
+    """The names in an indexed side that state what `b` states: `same_statement(b, ·)`."""
+    return sorted(set().union(*(idx.get(k, ()) for k in statement_keys(b))))
+
+
+def dep_target(row: dict) -> str | None:
+    """Where a deprecated declaration points: its alias target, else its deprecation's."""
+    d = row.get("dep")
+    return ((row.get("al") or {}).get("of") or d.get("to")) if d else None
+
+
+KIND_WORDS = {"ax": "an axiom", "def": "a definition", "thm": "a theorem", "opaq": "an opaque",
+              "quot": "a quotient primitive", "ind": "an inductive type",
+              "ctor": "a constructor", "rec": "a recursor"}
+
+
 def ancestor_in(name: str, names: set) -> str | None:
     """The nearest proper prefix of `name` that is in `names`: `Foo.mk` belongs to `Foo`."""
     p = name
@@ -365,10 +409,12 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         for r in [*base.values(), *head.values()])
     removed, added = bn - hn, hn - bn
     partners = translation_partners(base)
+    head_stmts = statement_index(head)
 
     # -- deprecations first: they explain both removals (none) and additions (the targets)
     accounted: set = set()  # added names explained as a new deprecation's target
     newly_deprecated = sorted(n for n in bn & hn if not base[n].get("dep") and head[n].get("dep"))
+    newly = set(newly_deprecated)
     for n in newly_deprecated:
         b, h = base[n], head[n]
         dep, al = h["dep"], h.get("al")
@@ -388,14 +434,39 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             accounted.add(target)
         elif target and target in hn:
             it.note += " (existing name)"
+        if target and head.get(target, {}).get("dep"):
+            onward = dep_target(head[target])
+            it.note += f"; {target} is itself deprecated" + (f" → {onward}" if onward else "")
+            if onward:
+                it.refs.append(onward)
         # Backwards compatibility: the old name must still mean what it meant.
         tier, detail = statement_tier(b, h)
         it.tier = tier
         if tier == "T3":
             it.warn = f"statement under the old name has {detail}"
         elif tier == "T4":
-            it.warn = "statement under the old name changed"
             it.detail = detail
+            # If another name now states what the old name did, the deprecation most likely
+            # points at the wrong declaration, and naming that one says more than a diff.
+            # #45536: inside `namespace Foo`, `alias nnnorm_map := nnNorm_map` skips the
+            # `protected` `Foo.nnNorm_map` and resolves to the root lemma. Only new names are
+            # searched: an unchanged declaration is not read, so that a pruned dump
+            # (`pruneDumps.py`) classifies as the full one does.
+            s = next((a for a in stating(head_stmts, b) if a in added and a not in (n, target)
+                      and not head[a].get("dep")), None)
+            if s:
+                it.old_stmt_at = s
+                it.refs.append(s)
+                accounted.add(s)
+                if al and target in head:
+                    tk = head[target]["k"]
+                    lead = (f"alias of {target}, {KIND_WORDS.get(tk, tk)}" if tk != b["k"]
+                            else f"alias of {target}, which states something else")
+                else:
+                    lead = "statement changed"
+                it.warn = f"{lead}; {s} (new) states what the old name did"
+            else:
+                it.warn = "statement under the old name changed"
         if target in head and al and al["k"] == "plain":
             t = head[target]
             lost = set(b["a"]) - set(t["a"]) - set(h["a"])
@@ -447,7 +518,7 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
     # lemma -- the shape of a name shuffle such as `foo` → `foo_univ`, `foo'` → `foo`.
     changed = {}
     for n in sorted(bn & hn):
-        if n not in newly_deprecated:
+        if n not in newly:
             tier, detail = statement_tier(base[n], head[n])
             if tier == "T4":
                 changed[n] = detail
@@ -476,11 +547,20 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
                 if is_auto_instance(base[n]) and is_auto_instance(head[a]):
                     delta.add("inst-renamed", Item(n, f"now {a}", refs=[a]))
                 elif is_instance(base[n]) and is_instance(head[a]):
-                    # Instances are rarely used by name, and mathlib deprecates only some
-                    # renamed ones, so this is a decision for the reviewer, not a violation.
-                    delta.add("renamed", Item(n, f"now {a}", refs=[a], warn=f"instance renamed "
-                                              f"to {a} with no deprecated alias; decide whether "
-                                              "one is needed"))
+                    delta.add("inst-named", Item(n, f"now {a}", refs=[a]))
+                elif head[a].get("dep"):
+                    # The statement lives on under a new name, but the deprecated alias meant
+                    # to keep the old name working was made under a third name. #45536:
+                    # `@[to_additive (attr := deprecated)] alias nnnorm_mul_le' := …` makes
+                    # the additive alias `nnnorm_add_le'`, not the old `nnnorm_add_le`.
+                    t = dep_target(head[a])
+                    unmatched.discard(t)
+                    x = head[a].get("x") if head[a].get("g") else None
+                    delta.add("dep-misnamed", Item(
+                        n, (f"now {t}; " if t else "") + f"deprecated alias made as {a} instead",
+                        refs=[r for r in (t, a, x) if r],
+                        warn=f"no deprecated alias; one was made as {a}" + (f" → {t}" if t else "")
+                        + " instead" + (f", generated from {x}" if x else "")))
                 else:
                     delta.add("renamed", Item(n, f"now {a}", refs=[a], warn=f"renamed to {a} "
                                               "with no deprecated alias left behind"))
@@ -490,9 +570,11 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
     # The other half of a shuffle: a removed name whose statement now lives under a name that
     # survived but changed.
     still = []
+    took_over = {}  # surviving name -> the removed name whose statement it now has
     for n in kept:
         c = next((c for c in changed if same_statement(base[n], head[c])), None)
         if c:
+            took_over.setdefault(c, n)
             delta.add("renamed", Item(n, f"now {c}, an existing name whose statement changed",
                                       refs=[c], warn=f"renamed onto {c}, which used to state "
                                       "something else, with no deprecated alias left behind"))
@@ -539,11 +621,24 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
     for n in sorted(bn & hn):
         b, h = base[n], head[n]
         bd, hd = b.get("dep"), h.get("dep")
-        if n in newly_deprecated:
+        if n in newly:
             continue  # everything about it is reported on its deprecation
         if bd and not hd:
             delta.add("undeprecated", Item(n, f"was deprecated {bd.get('since')}",
                                            warn="deprecation withdrawn"))
+        retargeted = False
+        if bd and hd and dep_target(b) != dep_target(h):
+            # An older deprecation re-pointed past a name this PR deprecates or removes, as a
+            # rename's find-and-replace does: `foo_old → foo` becomes `foo_old → foo_new`.
+            # Whether the old name still states the same thing is checked below as for any
+            # surviving name.
+            retargeted = True
+            bt, ht = dep_target(b), dep_target(h)
+            why = (", which this PR deprecates" if bt in newly else
+                   ", which this PR removes" if bt in removed else "")
+            delta.add("dep-retargeted", Item(
+                n, f"now → {ht or 'no replacement'} (was → {bt or 'no replacement'}{why})",
+                refs=[r for r in (ht, bt) if r]))
         tier, detail = statement_tier(b, h)
         if tier != "T1":
             delta.tiers[tier].append((n, detail))
@@ -552,12 +647,16 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         elif tier == "T3":
             delta.add("permuted", Item(n, detail, tier=tier))
         elif tier == "T4" and n in moved_to:
-            a = moved_to[n]
-            delta.add("statement", Item(n, f"its old statement is now {a}", detail=detail,
-                                        tier=tier, refs=[a], warn=f"now states something else; "
-                                        f"its old statement moved to {a}"))
+            a, k = moved_to[n], took_over.get(n)
+            now = f"now states what {k} did" if k else "now states something else"
+            delta.add("statement", Item(n, f"its old statement is now {a}"
+                                        + (f"; it states what {k} did" if k else ""),
+                                        detail=detail, tier=tier, refs=[r for r in (a, k) if r],
+                                        old_stmt_at=a, warn=f"{now}; its old statement moved to {a}"))
         elif tier == "T4":
-            delta.add("statement", Item(n, "", detail=detail, tier=tier))
+            k = took_over.get(n)
+            delta.add("statement", Item(n, f"now states what {k} did" if k else "", detail=detail,
+                                        tier=tier, refs=[k] if k else []))
         if b["v"] != h["v"] and not (sem_of(b, "pi") and sem_of(b, "pi") == sem_of(h, "pi")):
             delta.add("value", Item(n))
         # Only `semhash` sees proofs. A theorem whose proof-relevant hash moved while its
@@ -573,7 +672,10 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             plus = sorted(set(h["a"]) - set(b["a"]))
             minus = sorted(set(b["a"]) - set(h["a"]))
             delta.add("attrs", Item(n, " ".join([f"+{a}" for a in plus] + [f"−{a}" for a in minus])))
-        if b["d"] != h["d"]:
+        # An alias's docstring is generated from its target's name unless written by hand, so
+        # re-pointing one changes it. Only hashes are recorded, so a hand-written alias
+        # docstring reworded in the same PR goes unreported.
+        if b["d"] != h["d"] and not (retargeted and h.get("al")):
             if h["d"] is None:
                 delta.add("doc", Item(n, "lost", warn="docstring lost"))
             else:
@@ -654,16 +756,19 @@ def headline(delta: Delta) -> str:
     if shape == "deprecations":
         its = delta.items["deprecated"]
         new = sum("(new name)" in it.note for it in its)
-        bare = sum(not it.refs for it in its)
+        bare = sum(it.note.startswith("no replacement") for it in its)
         old = len(its) - new - bare
         parts = [f"{k} renamed" for k in [new] if k] + [f"{k} in favour of existing names"
                                                          for k in [old] if k]
         parts += [f"{k} without a replacement" for k in [bare] if k]
-        md = delta.count("mod-deprecated")
+        md, rp = delta.count("mod-deprecated"), delta.count("dep-retargeted")
         tail = f", and {md} module{'s' * (md != 1)}" if md else ""
+        older = f"{rp} older deprecation{'s' * (rp != 1)} re-pointed" if rp else ""
+        if not its and not md:
+            return f"{older}; nothing else changed."
         return (f"{len(its)} declaration{'s' * (len(its) != 1)} deprecated"
                 + (f" ({', '.join(parts)})" if parts else "") + tail
-                + "; nothing else changed.")
+                + (f"; {older}" if older else "") + "; nothing else changed.")
     if shape == "additions":
         return f"{delta.count('added')} new declarations; nothing existing changed."
     if shape == "moves":
@@ -719,14 +824,14 @@ def dedup_verdict(delta: Delta) -> int:
     """The original check: is this a pure de-duplication? Prints the verdict, returns 0/1."""
     blocking = {
         "declarations removed": delta.count("removed", "dep-removed"),
-        "declarations renamed": delta.count("renamed"),
+        "declarations renamed": delta.count("renamed", "dep-misnamed", "inst-named"),
         "declarations added": delta.count("added"),
         "statements changed (T4)": len(delta.tiers["T4"]),
         "values changed": delta.count("value"),
         "attributes changed": delta.count("attrs"),
         "docstrings lost": sum(it.warn == "docstring lost" for it in delta.items["doc"]),
         "generated -> hand-written": delta.count("undedup"),
-        "deprecations changed": delta.count("deprecated", "undeprecated"),
+        "deprecations changed": delta.count("deprecated", "undeprecated", "dep-retargeted"),
     }
     total = sum(blocking.values())
     print("\n" + "=" * 70)

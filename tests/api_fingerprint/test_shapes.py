@@ -83,7 +83,53 @@ class TestDeprecations:
         head = [rec("old", t=2000, s="Q a", dep=dep(to="new"), al={"k": "plain", "of": "new"}),
                 rec("new", t=2000, s="Q a")]
         it = cmp(base, head).items["deprecated"][0]
-        assert it.tier == "T4" and "changed" in it.warn
+        assert it.tier == "T4" and it.warn == "statement under the old name changed"
+        assert it.detail and not it.old_stmt_at
+
+    def test_alias_of_the_wrong_declaration_names_the_right_one(self) -> None:
+        """#45536: inside `namespace Foo`, `alias nnnorm_map := nnNorm_map` skips the
+        protected `Foo.nnNorm_map` and resolves to the root lemma."""
+        base = [rec("Foo.nnnorm_map", s="P f"), rec("nnnorm_map", t=2, s="Q")]
+        head = [rec("Foo.nnnorm_map", t=3, s="Q'", dep=dep(to="nnNorm_map"),
+                    al={"k": "plain", "of": "nnNorm_map"}),
+                rec("nnnorm_map", t=3, s="Q'", dep=dep(to="nnNorm_map"),
+                    al={"k": "plain", "of": "nnNorm_map"}),
+                rec("nnNorm_map", t=3, s="Q'"), rec("Foo.nnNorm_map", s="P f", p=True)]
+        d = cmp(base, head)
+        it = next(it for it in d.items["deprecated"] if it.name == "Foo.nnnorm_map")
+        assert it.old_stmt_at == "Foo.nnNorm_map"
+        assert it.warn == ("alias of nnNorm_map, which states something else; Foo.nnNorm_map "
+                           "(new) states what the old name did")
+        assert not d.items.get("added"), "the intended target is accounted for by the alias"
+
+    def test_alias_of_a_definition_says_so(self) -> None:
+        base = [rec("Foo.nnnorm", s="P f")]
+        head = [rec("Foo.nnnorm", k="def", t=3, s="E → R", dep=dep(to="N.nnNorm"),
+                    al={"k": "plain", "of": "N.nnNorm"}),
+                rec("N.nnNorm", k="def", t=3, s="E → R"), rec("Foo.nnNorm", s="P f")]
+        it = cmp(base, head).items["deprecated"][0]
+        assert it.warn.startswith("alias of N.nnNorm, a definition;")
+
+    def test_a_target_that_is_itself_deprecated_is_noted(self) -> None:
+        base = [rec("old"), rec("mid")]
+        head = [rec("old", dep=dep(to="mid"), al={"k": "plain", "of": "mid"}),
+                rec("mid", dep=dep(to="new"), al={"k": "plain", "of": "new"}), rec("new")]
+        it = cmp(base, head).items["deprecated"][1]
+        assert it.name == "old" and "mid is itself deprecated → new" in it.note
+
+    def test_an_older_deprecation_re_pointed(self) -> None:
+        """A rename's find-and-replace re-points `older → old` to `older → new`. The alias's
+        generated docstring names its target, so it changes too: not a rewording."""
+        base = [rec("older", dep=dep("2026-01-01", to="old"), al={"k": "plain", "of": "old"},
+                    d=1), rec("old")]
+        head = [rec("older", dep=dep("2026-01-01", to="new"), al={"k": "plain", "of": "new"},
+                    d=2), rec("old", dep=dep(to="new"), al={"k": "plain", "of": "new"}),
+                rec("new")]
+        d = cmp(base, head)
+        assert d.shape() == "deprecations"
+        it = d.items["dep-retargeted"][0]
+        assert it.note == "now → new (was → old, which this PR deprecates)" and not it.warn
+        assert not d.items.get("doc")
 
     def test_attributes_must_follow_the_new_name(self) -> None:
         base = [rec("old", a=["simp"])]
@@ -152,12 +198,38 @@ class TestRemovals:
         assert names(d, "removed") == ["Foo"]
         assert d.folded["Foo"] == ["Foo.mk", "Foo.rec"]
 
-    def test_named_instance_rename_is_a_question_not_a_violation(self) -> None:
-        """#45301: `SemigroupPEmpty` became the auto-named `instSemigroupPEmpty`."""
+    def test_named_instance_rename_is_listed_not_flagged(self) -> None:
+        """#45301: `SemigroupPEmpty` became the auto-named `instSemigroupPEmpty`. The style
+        guide does not require deprecating a renamed instance, and the instance still exists."""
         base = [rec("SemigroupPEmpty", k="def", t=5, a=["instance:1000"])]
         head = [rec("instSemigroupPEmpty", k="def", t=5, a=["instance:1000"])]
-        it = cmp(base, head).items["renamed"][0]
-        assert "decide whether one is needed" in it.warn
+        d = cmp(base, head)
+        assert names(d, "inst-named") == ["SemigroupPEmpty"] and not d.warnings()
+        assert d.shape() == "instance renames"
+
+    def test_removed_instance_is_still_flagged(self) -> None:
+        """Unlike a rename, a removal can change what typeclass inference finds."""
+        d = cmp([rec("Foo.instBar", k="def", t=5, a=["instance:1000"])], [])
+        assert "instance removed without a deprecation" in d.items["removed"][0].warn
+
+    def test_alias_made_under_another_name(self) -> None:
+        """#45536: the deprecated alias of `nnnorm_mul_le'` carries a bare `@[to_additive]`,
+        which generates `nnnorm_add_le'`, not the old additive name `nnnorm_add_le`."""
+        base = [rec("nnnorm_mul_le'", t=1), rec("nnnorm_add_le", t=2, x="nnnorm_mul_le'", g=True)]
+        alias = {"k": "plain"}
+        head = [rec("nnnorm_mul_le'", t=1, dep=dep(to="nnNorm_mul_le'"),
+                    al=alias | {"of": "nnNorm_mul_le'"}),
+                rec("nnNorm_mul_le'", t=1),
+                rec("nnnorm_add_le'", t=2, x="nnnorm_mul_le'", g=True, dep=dep(to="nnNorm_add_le"),
+                    al=alias | {"of": "nnNorm_add_le"}),
+                rec("nnNorm_add_le", t=2, x="nnNorm_mul_le'", g=True)]
+        d = cmp(base, head)
+        it = d.items["dep-misnamed"][0]
+        assert it.name == "nnnorm_add_le"
+        assert it.warn == ("no deprecated alias; one was made as nnnorm_add_le' → nnNorm_add_le "
+                           "instead, generated from nnnorm_mul_le'")
+        assert d.shape() == "mixed: removals + deprecations"
+        assert not d.items.get("added") and not d.items.get("renamed")
 
     def test_auto_named_instance_rename_is_noise(self) -> None:
         base = [rec("instFoo", k="def", t=5, a=["instance:1000"])]
@@ -175,7 +247,8 @@ class TestNameShuffle:
 
     def test_the_changed_name_points_at_where_its_statement_went(self) -> None:
         it = cmp(self.BASE, self.HEAD).items["statement"][0]
-        assert it.name == "foo" and "foo_univ" in it.warn
+        assert it.name == "foo" and it.old_stmt_at == "foo_univ"
+        assert it.warn == "now states what foo' did; its old statement moved to foo_univ"
 
     def test_the_removed_name_points_at_the_name_it_took_over(self) -> None:
         it = cmp(self.BASE, self.HEAD).items["renamed"][0]

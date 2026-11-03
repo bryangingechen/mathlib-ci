@@ -7,7 +7,7 @@ they land in is later re-parsed by the bot that patches it, so the escaping is l
 from __future__ import annotations
 
 from compareApi import compare, headline
-from renderDelta import code, esc, fenced, render_markdown
+from renderDelta import code, esc, fenced, render_markdown, with_refs
 from test_shapes import dep, rec
 
 
@@ -34,6 +34,29 @@ class TestLayout:
     def test_statement_change_shows_a_diff(self) -> None:
         out = md([rec("a", s="P x")], [rec("a", t=2, s="Q x")])
         assert "- P x" in out and "+ Q x" in out
+
+    def test_no_diff_when_the_statement_only_mentions_renamed_names(self) -> None:
+        """#45536 showed diffs with identical sides: deprecations that passed (T1s, T2) were
+        given a diff because their position was under the cap."""
+        base = [rec("a", s="P ‖x‖₊")]
+        head = [rec("a", t=2, s="P ‖x‖₊", dep=dep(to="b"), al={"k": "plain", "of": "b"}),
+                rec("b", t=2, s="P ‖x‖₊")]
+        assert "```diff" not in md(base, head)
+
+    def test_no_diff_when_another_name_holds_the_old_statement(self) -> None:
+        base = [rec("Foo.old", s="P f")]
+        head = [rec("Foo.old", t=3, s="Q", dep=dep(to="new"), al={"k": "plain", "of": "new"}),
+                rec("new", t=3, s="Q"), rec("Foo.new", s="P f")]
+        out = md(base, head)
+        assert "```diff" not in out
+        assert "`Foo.new` (new) states what the old name did" in out
+
+    def test_a_changed_alias_with_nowhere_else_shows_a_diff(self) -> None:
+        base = [rec("old", s="P a")]
+        head = [rec("old", t=2, s="Q a", dep=dep(to="new"), al={"k": "plain", "of": "new"}),
+                rec("new", t=2, s="Q a")]
+        out = md(base, head)
+        assert "- P a" in out and "+ Q a" in out
 
     def test_moves_are_grouped_by_module_pair(self) -> None:
         base = [rec(n, m="Mathlib.A") for n in ("a", "b", "c")]
@@ -62,6 +85,11 @@ class TestEscaping:
 
     def test_fence_outgrows_content(self) -> None:
         assert fenced(["```"])[0] == "````"
+
+    def test_names_are_matched_whole(self) -> None:
+        out = with_refs("alias of nnNorm_map; Foo.nnNorm_map states it", ["Foo.nnNorm_map",
+                                                                             "nnNorm_map"])
+        assert out == "alias of `nnNorm_map`; `Foo.nnNorm_map` states it"
 
     def test_esc_is_one_bounded_line(self) -> None:
         assert esc("a\nb", limit=10) == "a b"

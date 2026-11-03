@@ -20,9 +20,9 @@ put in the PR's summary comment.
 
 ## Result
 
-**Shape: mixed (removals + deprecations + additions + docstring changes).** 9 renames without
-an alias; 563 deprecations; 7 new declarations; 17 docstring changes; 10 module docstring
-changes.
+**Shape: mixed (removals + deprecations + docstring changes + instance renames).** 7 aliases
+made under other names; 563 deprecations; 6 older deprecations re-pointed; 11 docstring
+changes; 10 module docstring changes; 2 instances renamed without an alias.
 
 The name counts, +579 and −9, are exactly those of CI's Lean declarations diff for the same
 commit, in the PR's summary comment. That diff lists the 588 names and stops there. It does not
@@ -30,9 +30,12 @@ say which of the 579 new names are deprecation targets, or why the 9 went.
 
 Of the 563 deprecated aliases, 556 pass every deprecation check (`DESIGN.md`, *Deprecation
 checks*). 550 of them state what the old name stated only up to renamed dependencies, which
-`semhash` sees through (T1s). The 17 changed docstrings are the same rename in prose.
+`semhash` sees through (T1s). The 11 changed docstrings are the same rename in prose. The 6
+older deprecations re-pointed are aliases deprecated before this PR, whose targets the rename's
+find-and-replace moved past the names it deprecates (`Complex.conjCLE_nnorm` → `conjCLE_nnnorm`
+became → `conjCLE_nnNorm`). That is right, and their generated docstrings changed with them.
 
-## The 16 items that need attention
+## The 14 items that need attention
 
 Every one is real. Each was checked against the source at both commits; line numbers are at
 `c2a115f`, under `Mathlib/`. `showDecls.py 45536/45536 --flagged`, run from
@@ -102,13 +105,20 @@ Three of the old names were theorems and are now aliases of a definition.
 
 Nothing in Lean flags this, because the alias states exactly what its target states. Only a
 comparison with the merge base shows that the old name used to state something else. The
-intended targets have no alias pointing at them, and they make up the 7 "new declarations".
+comparator finds the intended target as the new name that states what the old name did, and
+names it in place of a statement diff:
 
-### Two named instances
+> `LinearIsometry.nnnorm_map` — alias of `nnNorm_map`, which states something else;
+> `LinearIsometry.nnNorm_map` (new) states what the old name did
 
-`NormedField.denselyOrdered_range_nnnorm` and `ULift.nnnorm`. The comparator words these as a
-decision, not a violation. On the PR, the author left them out as instances, and a reviewer
-noted that the style guide does not require deprecating manually named instances.
+## Two named instances, listed but not flagged
+
+`NormedField.denselyOrdered_range_nnnorm` and `ULift.nnnorm` were renamed with no alias. On the
+PR, the author left them out as instances, and a reviewer noted that the style guide does not
+require deprecating manually named instances. The comparator first flagged them as a decision
+for the reviewer. It now lists them in a section of their own, *instances renamed without a
+deprecated alias*, outside the warning box and the shape's `removals`. A removed instance is
+still flagged, because losing one can change what typeclass inference finds.
 
 ## `protected` dropped, which the comparator does not report
 
@@ -122,7 +132,8 @@ it compares visibility only for names that were not newly deprecated. At `b30694
 The case study was first recorded at `b30694d57edf` (2026-11-02), "one more missing
 deprecation", against its merge base `c25839128f86`. The four commits after it either failed
 to build or were cancelled, until `c2a115f`. At `b30694d` there were 24 items for attention:
-the 16 above, and 8 that review has since fixed.
+the 14 above, the two named instances (flagged then, as a decision), and 8 that review has
+since fixed.
 
 * **Seven additive lemmas removed, with no deprecation:** `eq_zero_or_nnnorm_pos`,
   `indiscreteTopology_iff_forall_nnnorm_eq_zero`, `nndist_eq_nnnorm_neg_add`,
@@ -160,29 +171,41 @@ The review thread had asked for exactly this list. Excerpts, with dates:
 * **Before step 4 it would bury all of this.** The same dumps, with only the fields each
   rollout step provides (`CI_INTEGRATION.md`, *Rollout*; `demo/buildDemo.py`, `at_step`):
 
-  | fields | needs attention | of which "statement under the old name changed" |
+  | fields | needs attention | of which a deprecated alias's statement changed |
   |---|---|---|
-  | step 2: no `s`, no `semhash` | 566 | 557 |
-  | step 3: adds `s` | 68 | 59 |
-  | step 4: adds `semhash` | 16 | 7 |
+  | step 2: no `s`, no `semhash` | 565 | 557 |
+  | step 3: adds `s` | 67 | 59 |
+  | step 4: adds `semhash` | 14 | 7 |
 
   The type hash covers the names a statement mentions, so a renamed constant changes the hash
   of every statement that uses it. At step 2, 557 of the 563 deprecated aliases then fail the
   first deprecation check, and the 7 real ones are lost among them. Step 3's `s` clears those
-  whose renamed constant hides behind notation (`‖a‖₊`). The 52 false ones left name it
+  whose renamed constant hides behind notation (`‖a‖₊`), and finds the intended target of each
+  of the 7. The 52 false ones left name it
   outright (`⇑f.nnnorm = nnnorm ∘ ⇑f`), or name an auto-param helper that is renamed with its
   lemma (`CFC.nnnorm_rpow._auto_1`). `CI_INTEGRATION.md`, *To resolve before deploying*, raised
   this for definition bodies and now records it for the deprecation check too. A rename is
-  where it is worst.
-* **Three things in its output should change:**
+  where it is worst. (Recounted on 2026-11-03 after the output changes below: the named
+  instances are no longer flagged.)
+* **Its output was changed after the first write-up** (2026-11-03), from the patterns in
+  `FINDINGS.md`, *Rename chains*. Each item now says where the old name points and where its
+  old statement went:
   * The seven additive aliases under other names read "renamed to `nnnorm_add_le'` with no
-    deprecated alias left behind". But `nnnorm_add_le'` is itself a deprecated alias, and the
-    seven are missing from the 563 deprecations. "Deprecated under another name" is what
-    happened.
-  * The intended targets of the wrong-target aliases are listed as 7 "new declarations", which
-    puts `additions` into the shape of a pure rename. Each should sit with its alias, as where
-    the old statement went.
-  * A deprecation that drops `protected` is not reported (above).
+    deprecated alias left behind", although `nnnorm_add_le'` is itself a deprecated alias.
+    They now have a class of their own, *deprecated alias made under another name*: "no
+    deprecated alias; one was made as `nnnorm_add_le'` → `nnNorm_add_le` instead, generated
+    from `nnnorm_mul_le'`".
+  * The intended targets of the wrong-target aliases were listed as 7 "new declarations",
+    which put `additions` into the shape. Each is now named in its alias's warning (above).
+  * Those seven aliases each had a statement diff, hard to read because a line diff of two
+    unrelated statements is all `-` then all `+`. The next three deprecations had diffs too,
+    with identical sides: the renderer gave a diff to the first 10 items rather than to the
+    statements that changed. A diff now appears only for a changed statement that no other
+    name holds.
+  * The two named instances are listed, not flagged (above), and the six older deprecations
+    re-pointed are reported as such rather than as six reworded docstrings.
+
+  One has not changed: a deprecation that drops `protected` is not reported (above).
 * **Running it on an open PR found three problems in the scripts**, fixed alongside this case
   study:
   * `runPR.sh` could only compare a commit with its parent. It now takes `BASE`, the merge
