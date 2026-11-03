@@ -110,10 +110,11 @@ These belong in the PR description once the PRs are opened.
 `caseStudy.sh` now runs any PR on demand, at its newest commit that built, against its merge
 base. `recordCaseStudy.py` files a run under `data/case-studies/`, with pruned dumps
 (`DEVELOPING.md`, *Running a case study*). The first is #45536, the `nnnorm` → `nnNorm` rename,
-now recorded at `c2a115f`: 14 items for attention, all real, down from 24 at `b30694d`
-(`data/case-studies/45536/README.md`). It also showed that the first deprecation check needs
-`semhash` on a rename: with step 2's fields, 557 of its 563 deprecations fail it
-(`CI_INTEGRATION.md`, *Step 2*).
+now recorded at `72bf0a4`: 9 items for attention, all real, down from 24 at `b30694d` and 16
+at `c2a115f` (`data/case-studies/45536/README.md`). The last 5 fixes came from a diff of names
+made by hand; the 7 wrong-target aliases, which no diff of names shows, remain. It also showed
+that the first deprecation check needs `semhash` on a rename: with step 2's fields, 562 of its
+568 deprecations fail it (`CI_INTEGRATION.md`, *Step 2*).
 
 Changes to the comparator that it suggested, made on `prototype/api-fingerprint` on
 2026-11-03, from a survey of rename chains in every recorded dump (`renameChains.py`;

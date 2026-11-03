@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | PR | [#45536](https://github.com/leanprover-community/mathlib4/pull/45536), by JovanGerb; open when recorded on 2026-11-03 |
-| head | `c2a115f5cd97` (2026-11-03): the PR's newest commit, and the newest whose `Build` succeeded |
-| base | `428aa8288d06` (2026-11-02), its merge base with master |
+| head | `72bf0a4ee871` (2026-11-03): the PR's newest commit, and the newest whose `Build` succeeded |
+| base | `dd0b07efc4b3` (2026-11-03), its merge base with master |
 | toolchain | v4.36.0-rc2 |
-| size | 174 modules modified, none added or deleted; +2,599 −1,438 lines |
-| run | 318 s with `caseStudy.sh 45536 WORKTREE OUTDIR` |
-| first recorded | at `b30694d57edf`, the last green commit before review was addressed: see *How it got here* |
+| size | 174 modules modified, none added or deleted; +2,601 −1,438 lines |
+| run | 248 s with `caseStudy.sh 45536 WORKTREE OUTDIR` |
+| earlier recordings | at `b30694d57edf` and at `c2a115f5cd97`: see *How it got here* |
 
 The PR renames `nnnorm` to `nnNorm` throughout, following the convention for names that
 start with several capitals (`NNNorm`). Its description gives three steps: replace every
@@ -20,37 +20,32 @@ put in the PR's summary comment.
 
 ## Result
 
-**Shape: mixed (removals + deprecations + docstring changes + instance renames).** 7 aliases
-made under other names; 563 deprecations; 6 older deprecations re-pointed; 11 docstring
+**Shape: mixed (removals + deprecations + docstring changes + instance renames).** 2 aliases
+made under other names; 568 deprecations; 6 older deprecations re-pointed; 11 docstring
 changes; 10 module docstring changes; 2 instances renamed without an alias.
 
-The name counts, +579 and −9, are exactly those of CI's Lean declarations diff for the same
-commit, in the PR's summary comment. That diff lists the 588 names and stops there. It does not
-say which of the 579 new names are deprecation targets, or why the 9 went.
+The name counts, +574 and −4, are exactly those of CI's Lean declarations diff for the same
+commit, in the PR's summary comment. That diff lists the 578 names and stops there. It does not
+say which of the 574 new names are deprecation targets, or why the 4 went.
 
-Of the 563 deprecated aliases, 556 pass every deprecation check (`DESIGN.md`, *Deprecation
-checks*). 550 of them state what the old name stated only up to renamed dependencies, which
+Of the 568 deprecated aliases, 561 pass every deprecation check (`DESIGN.md`, *Deprecation
+checks*). 555 of them state what the old name stated only up to renamed dependencies, which
 `semhash` sees through (T1s). The 11 changed docstrings are the same rename in prose. The 6
 older deprecations re-pointed are aliases deprecated before this PR, whose targets the rename's
 find-and-replace moved past the names it deprecates (`Complex.conjCLE_nnorm` → `conjCLE_nnnorm`
 became → `conjCLE_nnNorm`). That is right, and their generated docstrings changed with them.
 
-## The 14 items that need attention
+## The 9 items that need attention
 
 Every one is real. Each was checked against the source at both commits; line numbers are at
-`c2a115f`, under `Mathlib/`. `showDecls.py 45536/45536 --flagged`, run from
+`72bf0a4`, under `Mathlib/`. `showDecls.py 45536/45536 --flagged`, run from
 `data/case-studies/`, prints what both sides recorded for each.
 
-### Seven additive aliases under other names
+### Two additive aliases under other names
 
 | removed | deprecated alias added instead |
 |---|---|
-| `nnnorm_add_le` | `nnnorm_add_le'` |
-| `nnnorm_neg` | `nnnorm_neg'` |
-| `nnnorm_zero` | `nnnorm_zero'` |
 | `nnnorm_abs_zsmul` | `nnnorm_zsmul_abs` |
-| `nnnorm_isUnit_zsmul` | `nnnorm_zsmul_isAddUnit` |
-| `nnnorm_natAbs_smul` | `nnnorm_nsmul_natAbs` |
 | `mem_closedBall_iff_nnnorm` | `mem_closedBall_iff_nnorm` |
 
 The deprecated alias for the multiplicative name carries `@[to_additive]`, but not the additive
@@ -58,20 +53,20 @@ name the original gave it:
 
 ```lean
 -- at the base
-@[to_additive nnnorm_add_le]
-theorem nnnorm_mul_le' (a b : E) : ‖a * b‖₊ ≤ ‖a‖₊ + ‖b‖₊ :=
+@[to_additive (attr := simp) nnnorm_abs_zsmul]
+theorem nnnorm_zpow_abs (a : E) (n : ℤ) : ‖a ^ |n|‖₊ = ‖a ^ n‖₊ :=
 
--- at the head, Analysis/Normed/Group/Basic.lean:451
+-- at the head, Analysis/Normed/Group/Basic.lean:472
 @[to_additive (attr := deprecated (since := "2026-10-31"))]
-alias nnnorm_mul_le' := nnNorm_mul_le'
+alias nnnorm_zpow_abs := nnNorm_zpow_abs
 ```
 
-So `to_additive` generates the additive name from `nnnorm_mul_le'`: `nnnorm_add_le'`, a name
-that never existed. Code that uses `nnnorm_add_le` fails with an unknown identifier and no
-deprecation warning, and mathlib gains a deprecated name that nobody ever used. The first six
-are like that. The seventh, the alias of `mem_closedBall_iff_nnnorm''` (line 964), does name its
-additive form, misspelt as `mem_closedBall_iff_nnorm`. The fix is to name the old additive form:
-`@[to_additive (attr := deprecated (since := "2026-10-31")) nnnorm_add_le]`.
+So `to_additive` generates the additive name from `nnnorm_zpow_abs`: `nnnorm_zsmul_abs`, a name
+that never existed. Code that uses `nnnorm_abs_zsmul` fails with an unknown identifier and no
+deprecation warning, and mathlib gains a deprecated name that nobody ever used. The alias of
+`mem_closedBall_iff_nnnorm''` (line 966) does name its additive form, misspelt as
+`mem_closedBall_iff_nnorm`. The fix is to name the old additive form, as `72bf0a4` did for five
+others: `@[to_additive (attr := deprecated (since := "2026-10-31")) nnnorm_abs_zsmul]`.
 
 ### Seven deprecated aliases that point at another declaration
 
@@ -103,8 +98,9 @@ change what it resolves to. `aliasResolution.lean`, in this directory, shows bot
 but Batteries. The fix is to qualify the target: `alias nnnorm_map := LinearIsometry.nnNorm_map`.
 Three of the old names were theorems and are now aliases of a definition.
 
-Nothing in Lean flags this, because the alias states exactly what its target states. Only a
-comparison with the merge base shows that the old name used to state something else. The
+Nothing in Lean flags this, because the alias states exactly what its target states. A diff of
+names does not show it either, because each old name exists on both sides. Only a comparison
+of statements with the merge base shows that the old name used to state something else. The
 comparator finds the intended target as the new name that states what the old name did, and
 names it in place of a statement diff:
 
@@ -130,18 +126,27 @@ it compares visibility only for names that were not newly deprecated. At `b30694
 ## How it got here
 
 The case study was first recorded at `b30694d57edf` (2026-11-02), "one more missing
-deprecation", against its merge base `c25839128f86`. The four commits after it either failed
-to build or were cancelled, until `c2a115f`. At `b30694d` there were 24 items for attention:
-the 14 above, the two named instances (flagged then, as a decision), and 8 that review has
-since fixed.
+deprecation", against its merge base `c25839128f86`, with 24 items for attention. It was
+recorded again at `c2a115f5cd97` (2026-11-03), against `428aa8288d06`, with 16, after the four
+commits between them either failed to build or were cancelled. Then `152682a8d423` merged
+master, and its `Build` was cancelled. `72bf0a4ee871`, "fix the last few deprecations", came
+next. It changes only `Analysis/Normed/Group/Basic.lean`.
 
-* **Seven additive lemmas removed, with no deprecation:** `eq_zero_or_nnnorm_pos`,
-  `indiscreteTopology_iff_forall_nnnorm_eq_zero`, `nndist_eq_nnnorm_neg_add`,
-  `nndist_eq_nnnorm_sub`, `nnnorm_multiset_sum_le`, `nnnorm_sum_le` and
-  `nnnorm_sum_le_of_le`. The alias for each multiplicative form had no `@[to_additive]`, so the
-  additive name got no alias at all. The commits since have added it.
-* **`nnnormHom_apply`**, generated by `@[simps]` on `nnnormHom`, had no alias. It has one
-  now.
+* **Seven additive lemmas removed, with no deprecation** (fixed by `c2a115f`):
+  `eq_zero_or_nnnorm_pos`, `indiscreteTopology_iff_forall_nnnorm_eq_zero`,
+  `nndist_eq_nnnorm_neg_add`, `nndist_eq_nnnorm_sub`, `nnnorm_multiset_sum_le`,
+  `nnnorm_sum_le` and `nnnorm_sum_le_of_le`. The alias for each multiplicative form had no
+  `@[to_additive]`, so the additive name got no alias at all.
+* **`nnnormHom_apply`**, generated by `@[simps]` on `nnnormHom`, had no alias (fixed by
+  `c2a115f`).
+* **Five more additive aliases under other names** (fixed by `72bf0a4`): `nnnorm_add_le`,
+  `nnnorm_neg`, `nnnorm_zero`, `nnnorm_natAbs_smul` and `nnnorm_isUnit_zsmul` had aliases made
+  as `nnnorm_add_le'`, `nnnorm_neg'`, `nnnorm_zero'`, `nnnorm_nsmul_natAbs` and
+  `nnnorm_zsmul_isAddUnit`. `72bf0a4` names the old additive form on each multiplicative alias,
+  `@[to_additive (attr := deprecated (since := "2026-10-31")) nnnorm_add_le]`, so the five are
+  now plain deprecations and the names that never existed are gone.
+* **The two named instances** were flagged until the comparator's output changed on
+  2026-11-03, between the second recording and this one (*What it says about the tool*).
 
 The review thread had asked for exactly this list. Excerpts, with dates:
 
@@ -153,48 +158,57 @@ The review thread had asked for exactly this list. Excerpts, with dates:
   Is it possible to obtain the full declaration diff?"
 * 2026-11-03, the reviewer: "If no one responds by tomorrow, we'll just hope that all these
   missing declarations are instances".
+* 2026-11-03, the author, with `72bf0a4`: they had gone through a full declaration diff shared
+  on Zulip, "and I've now fixed the final few missing deprecations that aren't instances."
 
-| group | at `b30694d` | raised in review by 2026-11-03 | at `c2a115f` |
-|---|---|---|---|
-| additive lemmas removed | 7 | 4 of them | fixed |
-| `simps` lemma | 1 | yes | fixed |
-| additive aliases under other names | 7 | none | 7 |
-| aliases that point elsewhere | 7 | none as such; 5 asked to be `protected` | 7, of which 5 now `protected alias` |
-| named instances | 2 | discussed; no alias needed | 2 |
+That diff was not this comparator's report. It was a diff of names, made by hand with the
+existing declarations-diff scripts. At `c2a115f`, a diff of names lists 9 removed: the two
+named instances and the 7 additive names whose aliases were made under other names. The author
+fixed 5 of those 7. The seven aliases that point at another declaration are not in it, because
+each of their names exists on both sides.
+
+| group | at `b30694d` | at `c2a115f` | at `72bf0a4` | raised in review or on Zulip |
+|---|---|---|---|---|
+| additive lemmas removed | 7 | fixed | fixed | 4 of them, in review |
+| `simps` lemma | 1 | fixed | fixed | yes, in review |
+| additive aliases under other names | 7 | 7 | 2 | their 7 old names, in the diff of names; 5 fixed |
+| aliases that point elsewhere | 7 | 7, of which 5 now `protected alias` | 7, likewise | none as such; 5 asked to be `protected`. Not visible in a diff of names |
+| named instances | 2 | 2 | 2, listed and no longer flagged | discussed; no alias needed |
 
 ## What it says about the tool
 
 * **It answers the question the thread could not.** Each name that went is listed with the
   reason, next to its deprecated translation or to the name now stating its old statement.
-* **It catches what Lean cannot.** An alias that resolves to the wrong lemma is consistent in
-  the head environment. Comparing with the base is the only way to see it.
+* **It catches what Lean and a diff of names cannot.** An alias that resolves to the wrong
+  lemma is consistent in the head environment, and its name is on both sides. Comparing
+  statements with the base is the only way to see it. The diff of names shared on Zulip led to
+  five fixes. The seven wrong-target aliases are still there.
 * **Before step 4 it would bury all of this.** The same dumps, with only the fields each
   rollout step provides (`CI_INTEGRATION.md`, *Rollout*; `demo/buildDemo.py`, `at_step`):
 
   | fields | needs attention | of which a deprecated alias's statement changed |
   |---|---|---|
-  | step 2: no `s`, no `semhash` | 565 | 557 |
-  | step 3: adds `s` | 67 | 59 |
-  | step 4: adds `semhash` | 14 | 7 |
+  | step 2: no `s`, no `semhash` | 565 | 562 |
+  | step 3: adds `s` | 62 | 59 |
+  | step 4: adds `semhash` | 9 | 7 |
 
   The type hash covers the names a statement mentions, so a renamed constant changes the hash
-  of every statement that uses it. At step 2, 557 of the 563 deprecated aliases then fail the
+  of every statement that uses it. At step 2, 562 of the 568 deprecated aliases then fail the
   first deprecation check, and the 7 real ones are lost among them. Step 3's `s` clears those
   whose renamed constant hides behind notation (`‖a‖₊`), and finds the intended target of each
-  of the 7. The 52 false ones left name it
-  outright (`⇑f.nnnorm = nnnorm ∘ ⇑f`), or name an auto-param helper that is renamed with its
-  lemma (`CFC.nnnorm_rpow._auto_1`). `CI_INTEGRATION.md`, *To resolve before deploying*, raised
-  this for definition bodies and now records it for the deprecation check too. A rename is
-  where it is worst. (Recounted on 2026-11-03 after the output changes below: the named
-  instances are no longer flagged.)
+  of the 7. The 52 false ones left name it outright (`⇑f.nnnorm = nnnorm ∘ ⇑f`), or name an
+  auto-param helper that is renamed with its lemma (`CFC.nnnorm_rpow._auto_1`).
+  `CI_INTEGRATION.md`, *To resolve before deploying*, raised this for definition bodies and now
+  records it for the deprecation check too. A rename is where it is worst. (Recounted at
+  `72bf0a4`.)
 * **Its output was changed after the first write-up** (2026-11-03), from the patterns in
   `FINDINGS.md`, *Rename chains*. Each item now says where the old name points and where its
   old statement went:
-  * The seven additive aliases under other names read "renamed to `nnnorm_add_le'` with no
+  * The additive aliases under other names read "renamed to `nnnorm_add_le'` with no
     deprecated alias left behind", although `nnnorm_add_le'` is itself a deprecated alias.
     They now have a class of their own, *deprecated alias made under another name*: "no
-    deprecated alias; one was made as `nnnorm_add_le'` → `nnNorm_add_le` instead, generated
-    from `nnnorm_mul_le'`".
+    deprecated alias; one was made as `nnnorm_zsmul_abs` → `nnNorm_abs_zsmul` instead,
+    generated from `nnnorm_zpow_abs`".
   * The intended targets of the wrong-target aliases were listed as 7 "new declarations",
     which put `additions` into the shape. Each is now named in its alias's warning (above).
   * Those seven aliases each had a statement diff, hard to read because a line diff of two
@@ -217,18 +231,20 @@ The review thread had asked for exactly this list. Excerpts, with dates:
   * `runPR.sh` refuses to build more than 100 uncached files unless told to. `cache get` had
     reworded the line that gives the count, so the script read zero and the refusal never
     fired. It now matches both wordings, and it stopped a run on `c2a115f`, made while CI was
-    still uploading that commit's cache, after 413 of 1,028 files had arrived.
+    still uploading that commit's cache, after 413 of 1,028 files had arrived. The run on
+    `72bf0a4` waited for CI's `Post-Build Step`, which uploads the cache, to succeed.
 
 ## Reproducing it
 
 ```bash
-caseStudy.sh 45536 WORKTREE OUTDIR c2a115f5cd97   # about 5 minutes with the cache warm
+caseStudy.sh 45536 WORKTREE OUTDIR 72bf0a4ee871   # about 4 minutes with the cache warm
 recordCaseStudy.py OUTDIR 45536
 ```
 
 `WORKTREE` is any detached mathlib4 worktree (`DEVELOPING.md`, *Running a case study*).
-`b30694d57edf` in place of `c2a115f5cd97` gives the first recording. The PR's commits stay
-reachable through `refs/pull/45536/head` after it merges or closes.
+`c2a115f5cd97` or `b30694d57edf` in place of `72bf0a4ee871` gives an earlier recording, each
+against its own merge base. The PR's commits stay reachable through `refs/pull/45536/head`
+after it merges or closes.
 
 ## Files
 

@@ -1,16 +1,11 @@
 base 45536.base.jsonl: 839 declarations
 head 45536.head.jsonl: 1409 declarations
 SHAPE: mixed: removals + deprecations + docstring changes + instance renames
-       7 aliases made under other names; 563 deprecations; 6 older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.
+       2 aliases made under other names; 568 deprecations; 6 older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.
 
-NEEDS ATTENTION: 14
+NEEDS ATTENTION: 9
     !! mem_closedBall_iff_nnnorm: no deprecated alias; one was made as mem_closedBall_iff_nnorm → mem_closedBall_iff_nnNorm instead, generated from mem_closedBall_iff_nnnorm''
     !! nnnorm_abs_zsmul: no deprecated alias; one was made as nnnorm_zsmul_abs → nnNorm_abs_zsmul instead, generated from nnnorm_zpow_abs
-    !! nnnorm_add_le: no deprecated alias; one was made as nnnorm_add_le' → nnNorm_add_le instead, generated from nnnorm_mul_le'
-    !! nnnorm_isUnit_zsmul: no deprecated alias; one was made as nnnorm_zsmul_isAddUnit → nnNorm_isUnit_zsmul instead, generated from nnnorm_zpow_isUnit
-    !! nnnorm_natAbs_smul: no deprecated alias; one was made as nnnorm_nsmul_natAbs → nnNorm_natAbs_smul instead, generated from nnnorm_pow_natAbs
-    !! nnnorm_neg: no deprecated alias; one was made as nnnorm_neg' → nnNorm_neg instead, generated from nnnorm_inv'
-    !! nnnorm_zero: no deprecated alias; one was made as nnnorm_zero' → nnNorm_zero instead, generated from nnnorm_one'
     !! Circle.nnnorm_smul: alias of nnNorm_smul, which states something else; Circle.nnNorm_smul (new) states what the old name did
     !! LinearIsometry.nnnorm_map: alias of nnNorm_map, which states something else; LinearIsometry.nnNorm_map (new) states what the old name did
     !! LinearIsometryEquiv.nnnorm_map: alias of nnNorm_map, which states something else; LinearIsometryEquiv.nnNorm_map (new) states what the old name did
@@ -19,16 +14,11 @@ NEEDS ATTENTION: 14
     !! MeasureTheory.StronglyMeasurable.nnnorm: alias of NNNorm.nnNorm, a definition; MeasureTheory.StronglyMeasurable.nnNorm (new) states what the old name did
     !! ProbabilityTheory.IdentDistrib.nnnorm: alias of NNNorm.nnNorm, a definition; ProbabilityTheory.IdentDistrib.nnNorm (new) states what the old name did
 
-deprecated alias made under another name: 7
+deprecated alias made under another name: 2
     mem_closedBall_iff_nnnorm  [now mem_closedBall_iff_nnNorm; deprecated alias made as mem_closedBall_iff_nnorm instead]
     nnnorm_abs_zsmul  [now nnNorm_abs_zsmul; deprecated alias made as nnnorm_zsmul_abs instead]
-    nnnorm_add_le  [now nnNorm_add_le; deprecated alias made as nnnorm_add_le' instead]
-    nnnorm_isUnit_zsmul  [now nnNorm_isUnit_zsmul; deprecated alias made as nnnorm_zsmul_isAddUnit instead]
-    nnnorm_natAbs_smul  [now nnNorm_natAbs_smul; deprecated alias made as nnnorm_nsmul_natAbs instead]
-    nnnorm_neg  [now nnNorm_neg; deprecated alias made as nnnorm_neg' instead]
-    nnnorm_zero  [now nnNorm_zero; deprecated alias made as nnnorm_zero' instead]
 
-newly deprecated: 563
+newly deprecated: 568
     AEMeasurable.nnnorm  [alias → AEMeasurable.nnNorm (new name)]
     AddMonoidHomClass.lipschitz_of_bound_nnnorm  [alias → AddMonoidHomClass.lipschitz_of_bound_nnNorm (new name)]
     AntilipschitzWith.le_mul_nnnorm  [alias → AntilipschitzWith.le_mul_nnNorm (new name)]
@@ -485,6 +475,7 @@ newly deprecated: 563
     nnnormHom_apply  [alias → nnNormHom_apply (new name)]
     nnnorm_add_eq_nnnorm_left  [alias → nnNorm_add_eq_nnNorm_left (new name)]
     nnnorm_add_eq_nnnorm_right  [alias → nnNorm_add_eq_nnNorm_right (new name)]
+    nnnorm_add_le  [alias → nnNorm_add_le (new name)]
     nnnorm_algebraMap  [alias → nnNorm_algebraMap (new name)]
     nnnorm_algebraMap'  [alias → nnNorm_algebraMap' (new name)]
     nnnorm_algebraMap_nnreal  [alias → nnNorm_algebraMap_nnReal (new name)]
@@ -523,6 +514,7 @@ newly deprecated: 563
     nnnorm_intCast_abs  [alias → nnNorm_intCast_abs (new name)]
     nnnorm_inv  [alias → nnNorm_inv (new name)]
     nnnorm_inv'  [alias → nnNorm_inv' (new name)]
+    nnnorm_isUnit_zsmul  [alias → nnNorm_isUnit_zsmul (new name)]
     nnnorm_le_add_nnnorm_add  [alias → nnNorm_le_add_nnNorm_add (new name)]
     nnnorm_le_add_nnnorm_add'  [alias → nnNorm_le_add_nnNorm_add' (new name)]
     nnnorm_le_insert  [alias → nnNorm_le_insert (new name)]
@@ -547,8 +539,10 @@ newly deprecated: 563
     nnnorm_multiset_sum_le  [alias → nnNorm_multiset_sum_le (new name)]
     nnnorm_mul₃_le  [alias → nnNorm_mul₃_le (new name)]
     nnnorm_natAbs  [alias → nnNorm_natAbs (new name)]
+    nnnorm_natAbs_smul  [alias → nnNorm_natAbs_smul (new name)]
     nnnorm_ne_zero_iff  [alias → nnNorm_ne_zero_iff (new name)]
     nnnorm_ne_zero_iff'  [alias → nnNorm_ne_zero_iff' (new name)]
+    nnnorm_neg  [alias → nnNorm_neg (new name)]
     nnnorm_neg_pow  [alias → nnNorm_neg_pow (new name)]
     nnnorm_norm  [alias → nnNorm_norm (new name)]
     nnnorm_norm'  [alias → nnNorm_norm' (new name)]
@@ -585,6 +579,7 @@ newly deprecated: 563
     nnnorm_toMul  [alias → nnNorm_toMul (new name)]
     nnnorm_tsum_le  [alias → nnNorm_tsum_le (new name)]
     nnnorm_units_zsmul  [alias → nnNorm_units_zsmul (new name)]
+    nnnorm_zero  [alias → nnNorm_zero (new name)]
     nnnorm_zpow  [alias → nnNorm_zpow (new name)]
     nnnorm_zpow_abs  [alias → nnNorm_zpow_abs (new name)]
     nnnorm_zpow_isUnit  [alias → nnNorm_zpow_isUnit (new name)]
@@ -667,5 +662,5 @@ hand-written -> attribute-generated: 0
 
 ======================================================================
 VERDICT: not a pure de-duplication
-        9  declarations renamed
-      569  deprecations changed
+        4  declarations renamed
+      574  deprecations changed

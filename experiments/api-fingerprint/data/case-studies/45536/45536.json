@@ -1,8 +1,8 @@
 {
- "sha": "c2a115f5cd97976bb5d1ee065b90fe94c8b3344a",
+ "sha": "72bf0a4ee871526cc6568ba967bcc60c4e96c96f",
  "shape": "mixed: removals + deprecations + docstring changes + instance renames",
  "shape_key": "mixed",
- "headline": "7 aliases made under other names; 563 deprecations; 6 older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.",
+ "headline": "2 aliases made under other names; 568 deprecations; 6 older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.",
  "declarations": {
   "base": 839,
   "head": 1409
@@ -3890,6 +3890,15 @@
     ]
    },
    {
+    "name": "nnnorm_add_le",
+    "note": "alias → nnNorm_add_le (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_add_le"
+    ]
+   },
+   {
     "name": "nnnorm_algebraMap",
     "note": "alias → nnNorm_algebraMap (new name)",
     "tier": "T1s",
@@ -4232,6 +4241,15 @@
     ]
    },
    {
+    "name": "nnnorm_isUnit_zsmul",
+    "note": "alias → nnNorm_isUnit_zsmul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_isUnit_zsmul"
+    ]
+   },
+   {
     "name": "nnnorm_le_add_nnnorm_add",
     "note": "alias → nnNorm_le_add_nnNorm_add (new name)",
     "tier": "T1s",
@@ -4448,6 +4466,15 @@
     ]
    },
    {
+    "name": "nnnorm_natAbs_smul",
+    "note": "alias → nnNorm_natAbs_smul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_natAbs_smul"
+    ]
+   },
+   {
     "name": "nnnorm_ne_zero_iff",
     "note": "alias → nnNorm_ne_zero_iff (new name)",
     "tier": "T1s",
@@ -4463,6 +4490,15 @@
     "since": "2026-10-31",
     "refs": [
      "nnNorm_ne_zero_iff'"
+    ]
+   },
+   {
+    "name": "nnnorm_neg",
+    "note": "alias → nnNorm_neg (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_neg"
     ]
    },
    {
@@ -4787,6 +4823,15 @@
     "since": "2026-10-31",
     "refs": [
      "nnNorm_units_zsmul"
+    ]
+   },
+   {
+    "name": "nnnorm_zero",
+    "note": "alias → nnNorm_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_zero"
     ]
    },
    {
@@ -5140,56 +5185,6 @@
      "nnNorm_abs_zsmul",
      "nnnorm_zsmul_abs",
      "nnnorm_zpow_abs"
-    ]
-   },
-   {
-    "name": "nnnorm_add_le",
-    "note": "now nnNorm_add_le; deprecated alias made as nnnorm_add_le' instead",
-    "warn": "no deprecated alias; one was made as nnnorm_add_le' → nnNorm_add_le instead, generated from nnnorm_mul_le'",
-    "refs": [
-     "nnNorm_add_le",
-     "nnnorm_add_le'",
-     "nnnorm_mul_le'"
-    ]
-   },
-   {
-    "name": "nnnorm_isUnit_zsmul",
-    "note": "now nnNorm_isUnit_zsmul; deprecated alias made as nnnorm_zsmul_isAddUnit instead",
-    "warn": "no deprecated alias; one was made as nnnorm_zsmul_isAddUnit → nnNorm_isUnit_zsmul instead, generated from nnnorm_zpow_isUnit",
-    "refs": [
-     "nnNorm_isUnit_zsmul",
-     "nnnorm_zsmul_isAddUnit",
-     "nnnorm_zpow_isUnit"
-    ]
-   },
-   {
-    "name": "nnnorm_natAbs_smul",
-    "note": "now nnNorm_natAbs_smul; deprecated alias made as nnnorm_nsmul_natAbs instead",
-    "warn": "no deprecated alias; one was made as nnnorm_nsmul_natAbs → nnNorm_natAbs_smul instead, generated from nnnorm_pow_natAbs",
-    "refs": [
-     "nnNorm_natAbs_smul",
-     "nnnorm_nsmul_natAbs",
-     "nnnorm_pow_natAbs"
-    ]
-   },
-   {
-    "name": "nnnorm_neg",
-    "note": "now nnNorm_neg; deprecated alias made as nnnorm_neg' instead",
-    "warn": "no deprecated alias; one was made as nnnorm_neg' → nnNorm_neg instead, generated from nnnorm_inv'",
-    "refs": [
-     "nnNorm_neg",
-     "nnnorm_neg'",
-     "nnnorm_inv'"
-    ]
-   },
-   {
-    "name": "nnnorm_zero",
-    "note": "now nnNorm_zero; deprecated alias made as nnnorm_zero' instead",
-    "warn": "no deprecated alias; one was made as nnnorm_zero' → nnNorm_zero instead, generated from nnnorm_one'",
-    "refs": [
-     "nnNorm_zero",
-     "nnnorm_zero'",
-     "nnnorm_one'"
     ]
    }
   ],

@@ -29,10 +29,10 @@ def delta(label: str) -> Delta:
 
 
 class Test45536:
-    """`chore: rename nnnorm -> nnNorm`, at `c2a115f5cd97`: 563 deprecated aliases, and 14
-    items that need a reviewer, each of them real. At `b30694d57edf` there were 24; review
-    fixed 8 of them, and two named instances renamed are no longer flagged (`README.md`, *How
-    it got here*)."""
+    """`chore: rename nnnorm -> nnNorm`, at `72bf0a4ee871`: 568 deprecated aliases, and 9
+    items that need a reviewer, each of them real. At `b30694d57edf` there were 24 and at
+    `c2a115f5cd97` 16; review fixed 13 of them, and two named instances renamed are no longer
+    flagged (`README.md`, *How it got here*)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
@@ -43,9 +43,9 @@ class Test45536:
                              " + instance renames")
         counts = {c: d.count(c) for c in ("removed", "renamed", "dep-misnamed", "deprecated",
                                           "dep-retargeted", "added", "inst-named", "doc")}
-        assert counts == {"removed": 0, "renamed": 0, "dep-misnamed": 7, "deprecated": 563,
+        assert counts == {"removed": 0, "renamed": 0, "dep-misnamed": 2, "deprecated": 568,
                           "dep-retargeted": 6, "added": 0, "inst-named": 2, "doc": 11}
-        assert len(d.warnings()) == 14
+        assert len(d.warnings()) == 9
         assert not d.items.get("statement")
 
     def test_fixed_since_b30694d(self, d: Delta) -> None:
@@ -57,19 +57,29 @@ class Test45536:
                   "nnnorm_sum_le", "nnnorm_sum_le_of_le", "nnnormHom_apply"]:
             assert dep[n].note.endswith("(new name)") and not dep[n].warn, n
 
+    def test_fixed_since_c2a115f(self, d: Delta) -> None:
+        """`72bf0a4` names the old additive form on five multiplicative aliases, so the five
+        additive names are plain deprecations, and the names made in their place are gone."""
+        dep = {it.name: it for it in d.items["deprecated"]}
+        made = {"nnnorm_add_le": "nnnorm_add_le'", "nnnorm_neg": "nnnorm_neg'",
+                "nnnorm_zero": "nnnorm_zero'", "nnnorm_natAbs_smul": "nnnorm_nsmul_natAbs",
+                "nnnorm_isUnit_zsmul": "nnnorm_zsmul_isAddUnit"}
+        for n, a in made.items():
+            assert dep[n].note == f"alias → nnNorm{n.removeprefix('nnnorm')} (new name)", n
+            assert not dep[n].warn and a not in d.head, n
+
     def test_additive_aliases_under_other_names(self, d: Delta) -> None:
-        """`@[to_additive nnnorm_add_le]` became a bare `@[to_additive]` on the deprecated
-        alias, which generates `nnnorm_add_le'`, a name that never existed. Six are like that;
-        the seventh names its additive form, misspelt (`mem_closedBall_iff_nnorm`). Each is
-        reported as the chain: old name, the alias made instead, where it points, and the
-        multiplicative alias it was generated from."""
+        """`@[to_additive nnnorm_abs_zsmul]` became a bare `@[to_additive]` on the deprecated
+        alias, which generates `nnnorm_zsmul_abs`, a name that never existed. The other names
+        its additive form, misspelt (`mem_closedBall_iff_nnorm`). Each is reported as the
+        chain: old name, the alias made instead, where it points, and the multiplicative alias
+        it was generated from. There were seven at `c2a115f`."""
         chains = {it.name: tuple(it.refs) for it in d.items["dep-misnamed"]}
-        assert chains["nnnorm_add_le"] == ("nnNorm_add_le", "nnnorm_add_le'", "nnnorm_mul_le'")
-        assert chains["mem_closedBall_iff_nnnorm"] == (
-            "mem_closedBall_iff_nnNorm", "mem_closedBall_iff_nnorm", "mem_closedBall_iff_nnnorm''")
-        assert set(chains) == {"mem_closedBall_iff_nnnorm", "nnnorm_abs_zsmul", "nnnorm_add_le",
-                               "nnnorm_isUnit_zsmul", "nnnorm_natAbs_smul", "nnnorm_neg",
-                               "nnnorm_zero"}
+        assert chains == {
+            "nnnorm_abs_zsmul": ("nnNorm_abs_zsmul", "nnnorm_zsmul_abs", "nnnorm_zpow_abs"),
+            "mem_closedBall_iff_nnnorm": ("mem_closedBall_iff_nnNorm", "mem_closedBall_iff_nnorm",
+                                          "mem_closedBall_iff_nnnorm''"),
+        }
         assert all(d.head[a]["dep"] and d.base[n]["s"] == d.head[t]["s"]
                    for n, (t, a, _) in chains.items())
 

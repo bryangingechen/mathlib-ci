@@ -303,7 +303,8 @@ How differences are assigned:
   not an addition. #45070's restored alias reads as `deprecations`. When a removed name's
   statement is under such an alias, though, the alias was meant for the removed name and made
   under another: *deprecated alias made under another name*. In #45536 a bare `@[to_additive]`
-  on the alias of `nnnorm_mul_le'` made `nnnorm_add_le'`, and `nnnorm_add_le` was left with none.
+  on the alias of `nnnorm_zpow_abs` made `nnnorm_zsmul_abs`, and `nnnorm_abs_zsmul` was left
+  with none.
 * **Each old name is described by two pointers** (`FINDINGS.md`, *Rename chains*): where it
   points now, and which name states its old statement. When a deprecated alias's statement
   changed (T4) and a new name states the old one, that name is the likely intended target.
