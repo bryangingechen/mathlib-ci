@@ -1,24 +1,9 @@
 base 45536.base.jsonl: 839 declarations
 head 45536.head.jsonl: 1409 declarations
-SHAPE: mixed: removals + deprecations + docstring changes + instance renames
-       2 aliases made under other names; 568 deprecations; 6 older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.
+SHAPE: mixed: deprecations + docstring changes + instance renames
+       570 deprecations; 6 older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.
 
-NEEDS ATTENTION: 9
-    !! mem_closedBall_iff_nnnorm: no deprecated alias; one was made as mem_closedBall_iff_nnorm → mem_closedBall_iff_nnNorm instead, generated from mem_closedBall_iff_nnnorm''
-    !! nnnorm_abs_zsmul: no deprecated alias; one was made as nnnorm_zsmul_abs → nnNorm_abs_zsmul instead, generated from nnnorm_zpow_abs
-    !! Circle.nnnorm_smul: alias of nnNorm_smul, which states something else; Circle.nnNorm_smul (new) states what the old name did
-    !! LinearIsometry.nnnorm_map: alias of nnNorm_map, which states something else; LinearIsometry.nnNorm_map (new) states what the old name did
-    !! LinearIsometryEquiv.nnnorm_map: alias of nnNorm_map, which states something else; LinearIsometryEquiv.nnNorm_map (new) states what the old name did
-    !! MeasureTheory.AEStronglyMeasurable.nnnorm: alias of NNNorm.nnNorm, a definition; MeasureTheory.AEStronglyMeasurable.nnNorm (new) states what the old name did
-    !! MeasureTheory.Lp.coe_nnnorm: alias of coe_nnNorm, which states something else; MeasureTheory.Lp.coe_nnNorm (new) states what the old name did
-    !! MeasureTheory.StronglyMeasurable.nnnorm: alias of NNNorm.nnNorm, a definition; MeasureTheory.StronglyMeasurable.nnNorm (new) states what the old name did
-    !! ProbabilityTheory.IdentDistrib.nnnorm: alias of NNNorm.nnNorm, a definition; ProbabilityTheory.IdentDistrib.nnNorm (new) states what the old name did
-
-deprecated alias made under another name: 2
-    mem_closedBall_iff_nnnorm  [now mem_closedBall_iff_nnNorm; deprecated alias made as mem_closedBall_iff_nnorm instead]
-    nnnorm_abs_zsmul  [now nnNorm_abs_zsmul; deprecated alias made as nnnorm_zsmul_abs instead]
-
-newly deprecated: 568
+newly deprecated: 570
     AEMeasurable.nnnorm  [alias → AEMeasurable.nnNorm (new name)]
     AddMonoidHomClass.lipschitz_of_bound_nnnorm  [alias → AddMonoidHomClass.lipschitz_of_bound_nnNorm (new name)]
     AntilipschitzWith.le_mul_nnnorm  [alias → AntilipschitzWith.le_mul_nnNorm (new name)]
@@ -55,10 +40,7 @@ newly deprecated: 568
     CStarRing.nnnorm_self_mul_star  [alias → CStarRing.nnNorm_self_mul_star (new name)]
     CStarRing.nnnorm_star_mul_self  [alias → CStarRing.nnNorm_star_mul_self (new name)]
     Circle.nnnorm_coe  [alias → Circle.nnNorm_coe (new name)]
-    Circle.nnnorm_smul  [alias → nnNorm_smul (new name)]
-        ∀ {E : Type u_4} [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] (u : Circle) (v : E), ‖u • v‖₊ = ‖v‖₊
-        -> ∀ {α : Type u_1} {β : Type u_2} [inst : SeminormedRing α] [inst_1 : SeminormedAddGroup β] [inst_2 : SMul α β]
-  [NormSMulClass α β] (r : α) (x : β), ‖r • x‖₊ = ‖r‖₊ * ‖x‖₊
+    Circle.nnnorm_smul  [alias → Circle.nnNorm_smul (new name)]
     CommCStarAlgebra.nnnorm_add_eq_max  [alias → CommCStarAlgebra.nnNorm_add_eq_max (new name)]
     CommCStarAlgebra.nnnorm_sub_eq_max  [alias → CommCStarAlgebra.nnNorm_sub_eq_max (new name)]
     CommCStarAlgebra.nnnorm_sum_eq_sup  [alias → CommCStarAlgebra.nnNorm_sum_eq_sup (new name)]
@@ -214,20 +196,9 @@ newly deprecated: 568
     IsometricContinuousFunctionalCalculus.nnnorm_spectrum_le  [alias → IsometricContinuousFunctionalCalculus.nnNorm_spectrum_le (new name)]
     Isometry.nnnorm_map_of_map_one  [alias → Isometry.nnNorm_map_of_map_one (new name)]
     Isometry.nnnorm_map_of_map_zero  [alias → Isometry.nnNorm_map_of_map_zero (new name)]
-    LinearIsometry.nnnorm_map  [alias → nnNorm_map (new name)]
-        ∀ {R : Type u_1} {R₂ : Type u_2} {E : Type u_4} {E₂ : Type u_5} [inst : Semiring R] [inst_1 : Semiring R₂]
-  {σ₁₂ : R →+* R₂} [inst_2 : SeminormedAddCommGroup E] [inst_3 : SeminormedAddCommGroup E₂] [inst_4 : Module R E]
-  [inst_5 : Module R₂ E₂] (f : E →ₛₗᵢ[σ₁₂] E₂) (x : E), ‖f x‖₊ = ‖x‖₊
-        -> ∀ {𝓕 : Type u_1} {E : Type u_2} {F : Type u_3} [inst : SeminormedAddGroup E] [inst_1 : SeminormedAddGroup F]
-  [inst_2 : FunLike 𝓕 E F] [IsometryClass 𝓕 E F] [ZeroHomClass 𝓕 E F] (f : 𝓕) (x : E), ‖f x‖₊ = ‖x‖₊
+    LinearIsometry.nnnorm_map  [alias → LinearIsometry.nnNorm_map (new name)]
     LinearIsometry.nnnorm_toContinuousLinearMap  [alias → LinearIsometry.nnNorm_toContinuousLinearMap (new name)]
-    LinearIsometryEquiv.nnnorm_map  [alias → nnNorm_map (new name)]
-        ∀ {R : Type u_1} {R₂ : Type u_2} {E : Type u_4} {E₂ : Type u_5} [inst : Semiring R] [inst_1 : Semiring R₂]
-  {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [inst_2 : RingHomInvPair σ₁₂ σ₂₁] [inst_3 : RingHomInvPair σ₂₁ σ₁₂]
-  [inst_4 : SeminormedAddCommGroup E] [inst_5 : SeminormedAddCommGroup E₂] [inst_6 : Module R E] [inst_7 : Module R₂ E₂]
-  (e : E ≃ₛₗᵢ[σ₁₂] E₂) (x : E), ‖e x‖₊ = ‖x‖₊
-        -> ∀ {𝓕 : Type u_1} {E : Type u_2} {F : Type u_3} [inst : SeminormedAddGroup E] [inst_1 : SeminormedAddGroup F]
-  [inst_2 : FunLike 𝓕 E F] [IsometryClass 𝓕 E F] [ZeroHomClass 𝓕 E F] (f : 𝓕) (x : E), ‖f x‖₊ = ‖x‖₊
+    LinearIsometryEquiv.nnnorm_map  [alias → LinearIsometryEquiv.nnNorm_map (new name)]
     LinearIsometryEquiv.nnnorm_toContinuousLinearMap  [alias → LinearIsometryEquiv.nnNorm_toContinuousLinearMap (new name)]
     LipschitzWith.nnnorm_le_mul  [alias → LipschitzWith.nnNorm_le_mul (new name)]
     LipschitzWith.nnnorm_le_mul'  [alias → LipschitzWith.nnNorm_le_mul' (new name)]
@@ -259,16 +230,10 @@ newly deprecated: 568
     Matrix.nnnorm_transpose  [alias → Matrix.nnNorm_transpose (new name)]
     Matrix.norm_eq_sup_sup_nnnorm  [alias → Matrix.norm_eq_sup_sup_nnNorm (new name)]
     Measurable.nnnorm  [alias → Measurable.nnNorm (new name)]
-    MeasureTheory.AEStronglyMeasurable.nnnorm  [alias → NNNorm.nnNorm (new name)]
-        ∀ {α : Type u_1} {m₀ : MeasurableSpace α} {μ : MeasureTheory.Measure α} {β : Type u_5} [inst : SeminormedAddCommGroup β]
-  {f : α → β}, MeasureTheory.AEStronglyMeasurable f μ → MeasureTheory.AEStronglyMeasurable (fun x => ‖f x‖₊) μ
-        -> {E : Type u_4} → [self : NNNorm E] → E → NNReal
+    MeasureTheory.AEStronglyMeasurable.nnnorm  [alias → MeasureTheory.AEStronglyMeasurable.nnNorm (new name)]
     MeasureTheory.L1.nnnorm_Integral_le_one  [alias → MeasureTheory.L1.nnNorm_Integral_le_one (new name)]
     MeasureTheory.L1.nnnorm_integral_le  [alias → MeasureTheory.L1.nnNorm_integral_le (new name)]
-    MeasureTheory.Lp.coe_nnnorm  [alias → coe_nnNorm (new name)]
-        ∀ {α : Type u_1} {E : Type u_4} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α}
-  [inst : NormedAddCommGroup E] (f : ↥(MeasureTheory.Lp E p μ)), ↑‖f‖₊ = ‖f‖
-        -> ∀ {E : Type u_4} [inst : SeminormedAddGroup E] (a : E), ↑‖a‖₊ = ‖a‖
+    MeasureTheory.Lp.coe_nnnorm  [alias → MeasureTheory.Lp.coe_nnNorm (new name)]
     MeasureTheory.Lp.mem_Lp_of_ae_nnnorm_bound  [alias → MeasureTheory.Lp.mem_Lp_of_ae_nnNorm_bound (new name)]
     MeasureTheory.Lp.mem_Lp_of_nnnorm_ae_le  [alias → MeasureTheory.Lp.mem_Lp_of_nnNorm_ae_le (new name)]
     MeasureTheory.Lp.mem_Lp_of_nnnorm_ae_le_mul  [alias → MeasureTheory.Lp.mem_Lp_of_nnNorm_ae_le_mul (new name)]
@@ -282,10 +247,7 @@ newly deprecated: 568
     MeasureTheory.Lp.nnnorm_zero  [alias → MeasureTheory.Lp.nnNorm_zero (new name)]
     MeasureTheory.MemLp.of_nnnorm_le_mul  [alias → MeasureTheory.MemLp.of_nnNorm_le_mul (new name)]
     MeasureTheory.SimpleFunc.nnnorm_approxOn_le  [alias → MeasureTheory.SimpleFunc.nnNorm_approxOn_le (new name)]
-    MeasureTheory.StronglyMeasurable.nnnorm  [alias → NNNorm.nnNorm (new name)]
-        ∀ {α : Type u_1} {x : MeasurableSpace α} {β : Type u_5} [inst : SeminormedAddCommGroup β] {f : α → β},
-  MeasureTheory.StronglyMeasurable f → MeasureTheory.StronglyMeasurable fun x => ‖f x‖₊
-        -> {E : Type u_4} → [self : NNNorm E] → E → NNReal
+    MeasureTheory.StronglyMeasurable.nnnorm  [alias → MeasureTheory.StronglyMeasurable.nnNorm (new name)]
     MeasureTheory.VectorMeasure.nnnorm_apply_le_bound  [alias → MeasureTheory.VectorMeasure.nnNorm_apply_le_bound (new name)]
     MeasureTheory.eLpNorm'_congr_nnnorm_ae  [alias → MeasureTheory.eLpNorm'_congr_nnNorm_ae (new name)]
     MeasureTheory.eLpNorm'_mono_nnnorm_ae  [alias → MeasureTheory.eLpNorm'_mono_nnNorm_ae (new name)]
@@ -353,12 +315,7 @@ newly deprecated: 568
     PiLp.nnnorm_toLp_one  [alias → PiLp.nnNorm_toLp_one (new name)]
     PositiveContinuousLinearMap.nnnorm_map_le_sqrt_opNNNorm_mul  [alias → PositiveContinuousLinearMap.nnNorm_map_le_sqrt_opNNNorm_mul (new name)]
     PositiveContinuousLinearMap.nnnorm_map_sq_le_opNNNorm_mul  [alias → PositiveContinuousLinearMap.nnNorm_map_sq_le_opNNNorm_mul (new name)]
-    ProbabilityTheory.IdentDistrib.nnnorm  [alias → NNNorm.nnNorm (new name)]
-        ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : MeasurableSpace α] [inst_1 : MeasurableSpace β]
-  [inst_2 : MeasurableSpace γ] {μ : MeasureTheory.Measure α} {ν : MeasureTheory.Measure β} {f : α → γ} {g : β → γ}
-  [inst_3 : NormedAddCommGroup γ] [OpensMeasurableSpace γ],
-  ProbabilityTheory.IdentDistrib f g μ ν → ProbabilityTheory.IdentDistrib (fun x => ‖f x‖₊) (fun x => ‖g x‖₊) μ ν
-        -> {E : Type u_4} → [self : NNNorm E] → E → NNReal
+    ProbabilityTheory.IdentDistrib.nnnorm  [alias → ProbabilityTheory.IdentDistrib.nnNorm (new name)]
     Prod.nnnorm_def  [alias → Prod.nnNorm_def (new name)]
     Prod.nnnorm_def'  [alias → Prod.nnNorm_def' (new name)]
     Prod.nnnorm_mk  [alias → Prod.nnNorm_mk (new name)]
@@ -455,6 +412,7 @@ newly deprecated: 568
     lipschitzWith_one_nnnorm  [alias → lipschitzWith_one_nnNorm (new name)]
     lipschitzWith_one_nnnorm'  [alias → lipschitzWith_one_nnNorm' (new name)]
     measurable_nnnorm  [alias → measurable_nnNorm (new name)]
+    mem_closedBall_iff_nnnorm  [alias → mem_closedBall_iff_nnNorm (new name)]
     mem_closedBall_iff_nnnorm'  [alias → mem_closedBall_iff_nnNorm' (new name)]
     mem_closedBall_iff_nnnorm''  [alias → mem_closedBall_iff_nnNorm'' (new name)]
     mem_closedBall_iff_nnnorm'''  [alias → mem_closedBall_iff_nnNorm''' (new name)]
@@ -473,6 +431,7 @@ newly deprecated: 568
     nndist_nnnorm_nnnorm_le_nnnorm_neg_add  [alias → nnDist_nnNorm_nnNorm_le_nnNorm_neg_add (new name)]
     nnnormHom  [alias → nnNormHom (new name)]
     nnnormHom_apply  [alias → nnNormHom_apply (new name)]
+    nnnorm_abs_zsmul  [alias → nnNorm_abs_zsmul (new name)]
     nnnorm_add_eq_nnnorm_left  [alias → nnNorm_add_eq_nnNorm_left (new name)]
     nnnorm_add_eq_nnnorm_right  [alias → nnNorm_add_eq_nnNorm_right (new name)]
     nnnorm_add_le  [alias → nnNorm_add_le (new name)]
@@ -662,5 +621,5 @@ hand-written -> attribute-generated: 0
 
 ======================================================================
 VERDICT: not a pure de-duplication
-        4  declarations renamed
-      574  deprecations changed
+        2  declarations renamed
+      576  deprecations changed

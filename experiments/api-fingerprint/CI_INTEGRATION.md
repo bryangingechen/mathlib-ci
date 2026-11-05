@@ -163,9 +163,11 @@ can excuse references to names the PR renamed.
 
 The type hash `t` has the same problem, and the first deprecation check depends on it. In the
 case study of #45536, a rename of `nnnorm` across 174 modules (`data/case-studies/45536/`),
-562 of the 568 deprecated aliases fail "the old name still states what it did" with step 2's
-fields. That puts 565 items in the warning box instead of the 9 real ones. The same two
-options apply: hold that check back until step 4, or excuse renamed constants in `t` as in `v`.
+564 of the 570 deprecated aliases fail "the old name still states what it did" with step 2's
+fields. That puts 565 items in the warning box of a PR where review has fixed everything and
+step 4 flags nothing. At `72bf0a4`, with 9 real items, it was also 565, and the 9 were lost
+among them. The same two options apply: hold that check back until step 4, or excuse renamed
+constants in `t` as in `v`.
 
 First, measure the pass on all of `Mathlib` on a hosted runner, against the full import, field
 by field.

@@ -24,7 +24,19 @@ def test_every_chain_has_a_place_in_the_report(records: list[dict]) -> None:
 
 
 def test_45536_patterns(records: list[dict]) -> None:
+    """At `2b37ec6`, every old name is a clean rename, a re-pointed older deprecation, or a
+    named instance: no chains."""
     pats = collections.Counter(renameChains.pattern(r) for r in records if r["pr"] == "45536")
+    assert pats == {
+        "alias → new name stating the old statement": 570,
+        "older deprecation re-pointed → new name": 6,
+        "removed instance; old statement at: new": 2,
+    }
+
+
+def test_45536_at_72bf0a4_patterns(records: list[dict]) -> None:
+    pats = collections.Counter(renameChains.pattern(r) for r in records
+                               if r["pr"] == "45536-72bf0a4")
     assert pats == {
         "alias → new name stating the old statement": 561,
         "alias → new name stating something else; old statement at: new": 7,

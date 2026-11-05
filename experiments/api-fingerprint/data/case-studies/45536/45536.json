@@ -1,8 +1,8 @@
 {
- "sha": "72bf0a4ee871526cc6568ba967bcc60c4e96c96f",
- "shape": "mixed: removals + deprecations + docstring changes + instance renames",
+ "sha": "2b37ec62a9aff0e09fc1a7d0773a40cca4fd7996",
+ "shape": "mixed: deprecations + docstring changes + instance renames",
  "shape_key": "mixed",
- "headline": "2 aliases made under other names; 568 deprecations; 6 older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.",
+ "headline": "570 deprecations; 6 older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.",
  "declarations": {
   "base": 839,
   "head": 1409
@@ -335,14 +335,10 @@
    },
    {
     "name": "Circle.nnnorm_smul",
-    "note": "alias → nnNorm_smul (new name)",
-    "warn": "alias of nnNorm_smul, which states something else; Circle.nnNorm_smul (new) states what the old name did",
-    "detail": "∀ {E : Type u_4} [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] (u : Circle) (v : E), ‖u • v‖₊ = ‖v‖₊\n        -> ∀ {α : Type u_1} {β : Type u_2} [inst : SeminormedRing α] [inst_1 : SeminormedAddGroup β] [inst_2 : SMul α β]\n  [NormSMulClass α β] (r : α) (x : β), ‖r • x‖₊ = ‖r‖₊ * ‖x‖₊",
-    "old_stmt_at": "Circle.nnNorm_smul",
-    "tier": "T4",
+    "note": "alias → Circle.nnNorm_smul (new name)",
+    "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "nnNorm_smul",
      "Circle.nnNorm_smul"
     ]
    },
@@ -1743,14 +1739,10 @@
    },
    {
     "name": "LinearIsometry.nnnorm_map",
-    "note": "alias → nnNorm_map (new name)",
-    "warn": "alias of nnNorm_map, which states something else; LinearIsometry.nnNorm_map (new) states what the old name did",
-    "detail": "∀ {R : Type u_1} {R₂ : Type u_2} {E : Type u_4} {E₂ : Type u_5} [inst : Semiring R] [inst_1 : Semiring R₂]\n  {σ₁₂ : R →+* R₂} [inst_2 : SeminormedAddCommGroup E] [inst_3 : SeminormedAddCommGroup E₂] [inst_4 : Module R E]\n  [inst_5 : Module R₂ E₂] (f : E →ₛₗᵢ[σ₁₂] E₂) (x : E), ‖f x‖₊ = ‖x‖₊\n        -> ∀ {𝓕 : Type u_1} {E : Type u_2} {F : Type u_3} [inst : SeminormedAddGroup E] [inst_1 : SeminormedAddGroup F]\n  [inst_2 : FunLike 𝓕 E F] [IsometryClass 𝓕 E F] [ZeroHomClass 𝓕 E F] (f : 𝓕) (x : E), ‖f x‖₊ = ‖x‖₊",
-    "old_stmt_at": "LinearIsometry.nnNorm_map",
-    "tier": "T4",
+    "note": "alias → LinearIsometry.nnNorm_map (new name)",
+    "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "nnNorm_map",
      "LinearIsometry.nnNorm_map"
     ]
    },
@@ -1765,14 +1757,10 @@
    },
    {
     "name": "LinearIsometryEquiv.nnnorm_map",
-    "note": "alias → nnNorm_map (new name)",
-    "warn": "alias of nnNorm_map, which states something else; LinearIsometryEquiv.nnNorm_map (new) states what the old name did",
-    "detail": "∀ {R : Type u_1} {R₂ : Type u_2} {E : Type u_4} {E₂ : Type u_5} [inst : Semiring R] [inst_1 : Semiring R₂]\n  {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [inst_2 : RingHomInvPair σ₁₂ σ₂₁] [inst_3 : RingHomInvPair σ₂₁ σ₁₂]\n  [inst_4 : SeminormedAddCommGroup E] [inst_5 : SeminormedAddCommGroup E₂] [inst_6 : Module R E] [inst_7 : Module R₂ E₂]\n  (e : E ≃ₛₗᵢ[σ₁₂] E₂) (x : E), ‖e x‖₊ = ‖x‖₊\n        -> ∀ {𝓕 : Type u_1} {E : Type u_2} {F : Type u_3} [inst : SeminormedAddGroup E] [inst_1 : SeminormedAddGroup F]\n  [inst_2 : FunLike 𝓕 E F] [IsometryClass 𝓕 E F] [ZeroHomClass 𝓕 E F] (f : 𝓕) (x : E), ‖f x‖₊ = ‖x‖₊",
-    "old_stmt_at": "LinearIsometryEquiv.nnNorm_map",
-    "tier": "T4",
+    "note": "alias → LinearIsometryEquiv.nnNorm_map (new name)",
+    "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "nnNorm_map",
      "LinearIsometryEquiv.nnNorm_map"
     ]
    },
@@ -2057,14 +2045,10 @@
    },
    {
     "name": "MeasureTheory.AEStronglyMeasurable.nnnorm",
-    "note": "alias → NNNorm.nnNorm (new name)",
-    "warn": "alias of NNNorm.nnNorm, a definition; MeasureTheory.AEStronglyMeasurable.nnNorm (new) states what the old name did",
-    "detail": "∀ {α : Type u_1} {m₀ : MeasurableSpace α} {μ : MeasureTheory.Measure α} {β : Type u_5} [inst : SeminormedAddCommGroup β]\n  {f : α → β}, MeasureTheory.AEStronglyMeasurable f μ → MeasureTheory.AEStronglyMeasurable (fun x => ‖f x‖₊) μ\n        -> {E : Type u_4} → [self : NNNorm E] → E → NNReal",
-    "old_stmt_at": "MeasureTheory.AEStronglyMeasurable.nnNorm",
-    "tier": "T4",
+    "note": "alias → MeasureTheory.AEStronglyMeasurable.nnNorm (new name)",
+    "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "NNNorm.nnNorm",
      "MeasureTheory.AEStronglyMeasurable.nnNorm"
     ]
    },
@@ -2088,14 +2072,10 @@
    },
    {
     "name": "MeasureTheory.Lp.coe_nnnorm",
-    "note": "alias → coe_nnNorm (new name)",
-    "warn": "alias of coe_nnNorm, which states something else; MeasureTheory.Lp.coe_nnNorm (new) states what the old name did",
-    "detail": "∀ {α : Type u_1} {E : Type u_4} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α}\n  [inst : NormedAddCommGroup E] (f : ↥(MeasureTheory.Lp E p μ)), ↑‖f‖₊ = ‖f‖\n        -> ∀ {E : Type u_4} [inst : SeminormedAddGroup E] (a : E), ↑‖a‖₊ = ‖a‖",
-    "old_stmt_at": "MeasureTheory.Lp.coe_nnNorm",
-    "tier": "T4",
+    "note": "alias → MeasureTheory.Lp.coe_nnNorm (new name)",
+    "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "coe_nnNorm",
      "MeasureTheory.Lp.coe_nnNorm"
     ]
    },
@@ -2218,14 +2198,10 @@
    },
    {
     "name": "MeasureTheory.StronglyMeasurable.nnnorm",
-    "note": "alias → NNNorm.nnNorm (new name)",
-    "warn": "alias of NNNorm.nnNorm, a definition; MeasureTheory.StronglyMeasurable.nnNorm (new) states what the old name did",
-    "detail": "∀ {α : Type u_1} {x : MeasurableSpace α} {β : Type u_5} [inst : SeminormedAddCommGroup β] {f : α → β},\n  MeasureTheory.StronglyMeasurable f → MeasureTheory.StronglyMeasurable fun x => ‖f x‖₊\n        -> {E : Type u_4} → [self : NNNorm E] → E → NNReal",
-    "old_stmt_at": "MeasureTheory.StronglyMeasurable.nnNorm",
-    "tier": "T4",
+    "note": "alias → MeasureTheory.StronglyMeasurable.nnNorm (new name)",
+    "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "NNNorm.nnNorm",
      "MeasureTheory.StronglyMeasurable.nnNorm"
     ]
    },
@@ -2834,14 +2810,10 @@
    },
    {
     "name": "ProbabilityTheory.IdentDistrib.nnnorm",
-    "note": "alias → NNNorm.nnNorm (new name)",
-    "warn": "alias of NNNorm.nnNorm, a definition; ProbabilityTheory.IdentDistrib.nnNorm (new) states what the old name did",
-    "detail": "∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : MeasurableSpace α] [inst_1 : MeasurableSpace β]\n  [inst_2 : MeasurableSpace γ] {μ : MeasureTheory.Measure α} {ν : MeasureTheory.Measure β} {f : α → γ} {g : β → γ}\n  [inst_3 : NormedAddCommGroup γ] [OpensMeasurableSpace γ],\n  ProbabilityTheory.IdentDistrib f g μ ν → ProbabilityTheory.IdentDistrib (fun x => ‖f x‖₊) (fun x => ‖g x‖₊) μ ν\n        -> {E : Type u_4} → [self : NNNorm E] → E → NNReal",
-    "old_stmt_at": "ProbabilityTheory.IdentDistrib.nnNorm",
-    "tier": "T4",
+    "note": "alias → ProbabilityTheory.IdentDistrib.nnNorm (new name)",
+    "tier": "T1s",
     "since": "2026-10-31",
     "refs": [
-     "NNNorm.nnNorm",
      "ProbabilityTheory.IdentDistrib.nnNorm"
     ]
    },
@@ -3710,6 +3682,15 @@
     ]
    },
    {
+    "name": "mem_closedBall_iff_nnnorm",
+    "note": "alias → mem_closedBall_iff_nnNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "mem_closedBall_iff_nnNorm"
+    ]
+   },
+   {
     "name": "mem_closedBall_iff_nnnorm'",
     "note": "alias → mem_closedBall_iff_nnNorm' (new name)",
     "tier": "T1s",
@@ -3869,6 +3850,15 @@
     "since": "2026-10-31",
     "refs": [
      "nnNormHom_apply"
+    ]
+   },
+   {
+    "name": "nnnorm_abs_zsmul",
+    "note": "alias → nnNorm_abs_zsmul (new name)",
+    "tier": "T1s",
+    "since": "2026-10-31",
+    "refs": [
+     "nnNorm_abs_zsmul"
     ]
    },
    {
@@ -5163,28 +5153,6 @@
     "note": "now ULift.nnNorm",
     "refs": [
      "ULift.nnNorm"
-    ]
-   }
-  ],
-  "dep-misnamed": [
-   {
-    "name": "mem_closedBall_iff_nnnorm",
-    "note": "now mem_closedBall_iff_nnNorm; deprecated alias made as mem_closedBall_iff_nnorm instead",
-    "warn": "no deprecated alias; one was made as mem_closedBall_iff_nnorm → mem_closedBall_iff_nnNorm instead, generated from mem_closedBall_iff_nnnorm''",
-    "refs": [
-     "mem_closedBall_iff_nnNorm",
-     "mem_closedBall_iff_nnorm",
-     "mem_closedBall_iff_nnnorm''"
-    ]
-   },
-   {
-    "name": "nnnorm_abs_zsmul",
-    "note": "now nnNorm_abs_zsmul; deprecated alias made as nnnorm_zsmul_abs instead",
-    "warn": "no deprecated alias; one was made as nnnorm_zsmul_abs → nnNorm_abs_zsmul instead, generated from nnnorm_zpow_abs",
-    "refs": [
-     "nnNorm_abs_zsmul",
-     "nnnorm_zsmul_abs",
-     "nnnorm_zpow_abs"
     ]
    }
   ],

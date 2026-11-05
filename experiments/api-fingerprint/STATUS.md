@@ -105,16 +105,19 @@ These belong in the PR description once the PRs are opened.
   deploying (`CI_INTEGRATION.md`, *Rollout*, step 2). Without `semhash`, they read as
   "definition bodies changed" and put `statement changes` into the shape (#44826, #45301).
 
-## Case studies (2026-11-03)
+## Case studies (2026-11-05)
 
 `caseStudy.sh` now runs any PR on demand, at its newest commit that built, against its merge
 base. `recordCaseStudy.py` files a run under `data/case-studies/`, with pruned dumps
 (`DEVELOPING.md`, *Running a case study*). The first is #45536, the `nnnorm` → `nnNorm` rename,
-now recorded at `72bf0a4`: 9 items for attention, all real, down from 24 at `b30694d` and 16
-at `c2a115f` (`data/case-studies/45536/README.md`). The last 5 fixes came from a diff of names
-made by hand; the 7 wrong-target aliases, which no diff of names shows, remain. It also showed
-that the first deprecation check needs `semhash` on a rename: with step 2's fields, 562 of its
-568 deprecations fail it (`CI_INTEGRATION.md`, *Step 2*).
+now recorded at `2b37ec6`: nothing for attention, down from 24 items at `b30694d`, 16 at
+`c2a115f` and 9 at `72bf0a4`, all real but two named instances, which are now listed rather
+than flagged (`data/case-studies/45536/README.md`). 5 fixes
+came from a diff of names made by hand, and the last 9 from this report, posted on the PR by
+hand. `72bf0a4` stays recorded as `45536-72bf0a4`, for the only real-world examples of two
+patterns. It also showed that the first deprecation check needs `semhash` on a rename: with
+step 2's fields, 564 of its 570 deprecations fail it, on a PR with nothing wrong
+(`CI_INTEGRATION.md`, *Step 2*).
 
 Changes to the comparator that it suggested, made on `prototype/api-fingerprint` on
 2026-11-03, from a survey of rename chains in every recorded dump (`renameChains.py`;
@@ -128,16 +131,25 @@ Changes to the comparator that it suggested, made on `prototype/api-fingerprint`
 * named instances renamed are listed in their own section, not flagged;
 * older deprecations re-pointed by a rename are reported as such, not as docstring changes.
 
-Not yet made: a deprecation that drops `protected` is not reported. The published demo
-(`README.md`) predates these changes.
+Not yet made:
+
+* a deprecation that drops `protected` is not reported;
+* the wrong-target warning should say why and what to write. The author of #45536 read "alias
+  of `nnNorm_smul`, which states something else; `Circle.nnNorm_smul` (new) states what the old
+  name did" as a false positive, and fixed all seven only after a review comment said that the
+  short name resolves past the `protected` lemma, and to write it in full
+  (`data/case-studies/45536/README.md`, *What it says about the tool*).
+
+The published demo (`README.md`) predates these changes.
 
 ## Environment
 
 * **Toolchains** in `~/.elan`: v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.1, v4.35.0-rc3,
   v4.36.0-rc1, v4.36.0-rc2.
 * **mathlib4 worktrees used by this work:**
-  * `.worktrees/api-probe`, detached, last used by `caseStudy.sh` on #45536 (v4.36.0-rc2), about
-    6 GB of build output. `runPR.sh`, `caseStudy.sh` and the `--entries` check reuse it.
+  * `.worktrees/api-probe`, detached, last used by `caseStudy.sh` on #45536 at `2b37ec6`
+    (v4.36.0-rc2), about 6 GB of build output. `runPR.sh`, `caseStudy.sh` and the `--entries`
+    check reuse it.
   * `.worktrees/api-jsonl-check`, detached at `079459b1486`, about 6 GB (above).
   * `ci-tools`, detached at mathlib-ci `b286c7e`, for editing the Lean files
     (`DEVELOPING.md`).

@@ -262,12 +262,13 @@ study has a write-up in `data/case-studies/PR/README.md`, and tests pin what it 
 
 | PR | what it is | head | shape | attention | notes |
 |---|---|---|---|---|---|
-| #45536 | "rename `nnnorm` -> `nnNorm`", 174 modules, open | `72bf0a4` | mixed (removals + deprecations + docstrings + instance renames) | 9 | **all 9 real.** 2 additive aliases under names that never existed; 7 deprecated aliases that resolve to another declaration, because their targets are `protected`. At `b30694d`, first recorded, there were 24, and at `c2a115f` 16: review has since fixed 7 additive lemmas lost with no alias, a `simps` lemma, and 5 of the 7 misnamed additive aliases, and two named instances renamed are no longer flagged. The review thread asked for the full list of what went and had no way to get it. A diff of names, made by hand, led to the last 5 fixes; it cannot show the 7 wrong-target aliases, whose names exist on both sides |
+| #45536 | "rename `nnnorm` -> `nnNorm`", 174 modules, open | `2b37ec6` | mixed (deprecations + docstrings + instance renames) | 0 | **24 items at `b30694d`, first recorded, then 16 at `c2a115f` and 9 at `72bf0a4`: all real but two named instances, now listed rather than flagged, and all since fixed.** The review thread asked for the full list of what went and had no way to get it. A diff of names, made by hand, led to 5 fixes. This report led to the last 9: 2 additive aliases under names that never existed, and 7 deprecated aliases that resolved to another declaration because their targets are `protected`, which no diff of names shows. The author first took those 7 for false positives, until a review comment said what the warning did not: why each alias resolves elsewhere, and what to write instead. `72bf0a4` is kept recorded too (`45536-72bf0a4`) |
 
 #45536 is also the first measurement of a large rename at each rollout step. With step 2's
-fields, 562 of its 568 deprecated aliases fail the check that the old name still states what
+fields, 564 of its 570 deprecated aliases fail the check that the old name still states what
 it did, because a renamed constant changes the type hash of every statement that mentions it.
-565 items need attention; with step 3's `s`, 62; with step 4's `semhash`, the 9 real ones.
+565 items need attention; with step 3's `s`, 53; with step 4's `semhash`, none, which is
+right. At `72bf0a4` it was 565, 62 and the 9 real ones.
 `CI_INTEGRATION.md`, *To resolve before deploying*, raises this for definition bodies. The
 deprecation check has the same problem.
 
@@ -281,7 +282,7 @@ points somewhere, its old statement lives somewhere, and the two can differ. `re
 surveys this over every recorded dump: the 14 fixtures, #45536, and phase 1's two pairs.
 For each name whose meaning changed it records what happened to the name, where it points now
 (through any further deprecations), and which names state its old statement. 628 records in
-10 PRs fall into these patterns, with #45536 at `72bf0a4`:
+10 PRs fall into these patterns, with #45536 at `72bf0a4` (the recording `45536-72bf0a4`):
 
 | pattern | records | PRs | names in the chain |
 |---|---|---|---|
@@ -296,11 +297,15 @@ For each name whose meaning changed it records what happened to the name, where 
 | instance renamed without an alias | 4 | #45301, #45536 | 2 |
 | removed, statement nowhere | 3 | #44239, #44425 | 1 |
 
+`renameChains.py` also reads #45536 at `2b37ec6`, and so prints 1,206 records. Those 578 have
+no chains: 570 clean renames, the 6 re-pointed deprecations and the 2 instances.
+
 What it shows:
 
 * **Every chain of three or more names was a bug, except the re-pointed deprecations.** That
-  is 10 chains against 572 clean renames (15 against 567 at `c2a115f`; #45536 has since fixed
-  five). Chains are rare, but they hold the findings.
+  is 10 chains against 572 clean renames (15 against 567 at `c2a115f`). #45536 has since
+  fixed all of its own, and each fix removed a chain. Chains are rare, but they hold the
+  findings.
 * **Two pointers per old name describe every pattern:** where it points now, and where its
   old statement went. A clean rename has them equal. A chain is them differing, or one missing.
   So a report can describe each old name by those two, and keep statement diffs for when the
@@ -320,11 +325,12 @@ such, not as reworded docstrings. `renameChains.py` prints, for each pattern, th
 comparator puts its names in, and a test checks that no name falls outside them.
 
 Limits: #45536 dominates the counts, and the wrong-target and misnamed-alias patterns come only
-from it. The fixtures dump only the modules a commit touched, and the case study's dumps are
-pruned, so a chain through a declaration the PR did not touch is invisible. The rename-invariant
-hash identifies classes that differ only by name: `AddSemigroupPEmpty` matches both
-`instAddSemigroupPEmpty` and `instSemigroupPEmpty`, because `AddSemigroup` and `Semigroup` have
-the same structure. The comparator's rename pairing has the same blind spot.
+from it, at `72bf0a4` and before. The fixtures dump only the modules a commit touched, and
+the case study's dumps are pruned, so a chain through a declaration the PR did not touch is
+invisible. The rename-invariant hash identifies classes that differ only by name:
+`AddSemigroupPEmpty` matches both `instAddSemigroupPEmpty` and `instSemigroupPEmpty`, because
+`AddSemigroup` and `Semigroup` have the same structure. The comparator's rename pairing has the
+same blind spot.
 
 ## Measurements
 

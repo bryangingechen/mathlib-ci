@@ -302,17 +302,18 @@ How differences are assigned:
 * **A name that is new at the merge base but arrives already deprecated** is a deprecation,
   not an addition. #45070's restored alias reads as `deprecations`. When a removed name's
   statement is under such an alias, though, the alias was meant for the removed name and made
-  under another: *deprecated alias made under another name*. In #45536 a bare `@[to_additive]`
-  on the alias of `nnnorm_zpow_abs` made `nnnorm_zsmul_abs`, and `nnnorm_abs_zsmul` was left
-  with none.
+  under another: *deprecated alias made under another name*. In #45536 at `72bf0a4` a bare
+  `@[to_additive]` on the alias of `nnnorm_zpow_abs` made `nnnorm_zsmul_abs`, and
+  `nnnorm_abs_zsmul` was left with none (`data/case-studies/45536-72bf0a4/`).
 * **Each old name is described by two pointers** (`FINDINGS.md`, *Rename chains*): where it
   points now, and which name states its old statement. When a deprecated alias's statement
   changed (T4) and a new name states the old one, that name is the likely intended target.
   The warning names it, the name is not counted as an addition, and no diff is shown. Only new
   names are searched, so that a pruned case study classifies as its full dumps do. In
-  #45536, `alias nnnorm_map := nnNorm_map` inside `namespace LinearIsometry` resolves past the
-  `protected` `LinearIsometry.nnNorm_map` to the root lemma. A shuffle reads the same way from
-  both ends: "now states what `foo'` did; its old statement moved to `foo_univ`".
+  #45536 at `72bf0a4`, `alias nnnorm_map := nnNorm_map` inside `namespace LinearIsometry`
+  resolves past the `protected` `LinearIsometry.nnNorm_map` to the root lemma. A shuffle reads
+  the same way from both ends: "now states what `foo'` did; its old statement moved to
+  `foo_univ`".
 * **An older deprecation whose target changed** is re-pointed, as a rename's find-and-replace
   does. An alias's docstring is generated from its target's name, so its docstring change is
   not reported separately. Only hashes are recorded, so a hand-written alias docstring reworded

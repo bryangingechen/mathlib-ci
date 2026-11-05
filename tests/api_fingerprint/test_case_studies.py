@@ -1,11 +1,14 @@
 """Regression tests against the case studies in `data/case-studies/`: PRs run as CI would see
-them, at their last green commit, by `caseStudy.sh`, and recorded by `recordCaseStudy.py`.
+them, at their last green commit or at an earlier one kept for what it found, by `caseStudy.sh`,
+and recorded by `recordCaseStudy.py`.
 
 Each test pins something the case study's write-up (`README.md`) says the comparison found,
 so that a classifier change which loses it shows up here first.
 """
 
 from __future__ import annotations
+
+import collections
 
 import pytest
 from conftest import DATA_DIR
@@ -29,24 +32,31 @@ def delta(label: str) -> Delta:
 
 
 class Test45536:
-    """`chore: rename nnnorm -> nnNorm`, at `72bf0a4ee871`: 568 deprecated aliases, and 9
-    items that need a reviewer, each of them real. At `b30694d57edf` there were 24 and at
-    `c2a115f5cd97` 16; review fixed 13 of them, and two named instances renamed are no longer
-    flagged (`README.md`, *How it got here*)."""
+    """`chore: rename nnnorm -> nnNorm`, at `2b37ec62a9af`: 570 deprecated aliases, each
+    passing every check, and nothing that needs a reviewer. At `b30694d57edf` there were 24
+    items, at `c2a115f5cd97` 16 and at `72bf0a4ee871` 9 (`Test45536At72bf0a4`); review fixed
+    22 of them, and two named instances renamed are no longer flagged (`README.md`, *How it got
+    here*)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
         return delta("45536")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == ("mixed: removals + deprecations + docstring changes"
-                             " + instance renames")
+        assert d.shape() == "mixed: deprecations + docstring changes + instance renames"
         counts = {c: d.count(c) for c in ("removed", "renamed", "dep-misnamed", "deprecated",
                                           "dep-retargeted", "added", "inst-named", "doc")}
-        assert counts == {"removed": 0, "renamed": 0, "dep-misnamed": 2, "deprecated": 568,
+        assert counts == {"removed": 0, "renamed": 0, "dep-misnamed": 0, "deprecated": 570,
                           "dep-retargeted": 6, "added": 0, "inst-named": 2, "doc": 11}
-        assert len(d.warnings()) == 9
+        assert d.warnings() == []
         assert not d.items.get("statement")
+
+    def test_every_deprecation_keeps_its_statement(self, d: Delta) -> None:
+        """564 state what the old name did up to renamed dependencies, which only `semhash`
+        sees; the other 6 mention no renamed constant."""
+        tiers = collections.Counter(it.tier for it in d.items["deprecated"])
+        assert tiers == {"T1s": 564, "T1": 6}
+        assert all(it.note.endswith("(new name)") for it in d.items["deprecated"])
 
     def test_fixed_since_b30694d(self, d: Delta) -> None:
         """The 7 additive lemmas lost with their alias's missing `@[to_additive]`, and the
@@ -58,30 +68,36 @@ class Test45536:
             assert dep[n].note.endswith("(new name)") and not dep[n].warn, n
 
     def test_fixed_since_c2a115f(self, d: Delta) -> None:
-        """`72bf0a4` names the old additive form on five multiplicative aliases, so the five
-        additive names are plain deprecations, and the names made in their place are gone."""
+        """`72bf0a4` names the old additive form on five multiplicative aliases, and `5519e27`
+        on the last two, so the seven additive names are plain deprecations, and the names made
+        in their place are gone."""
         dep = {it.name: it for it in d.items["deprecated"]}
         made = {"nnnorm_add_le": "nnnorm_add_le'", "nnnorm_neg": "nnnorm_neg'",
                 "nnnorm_zero": "nnnorm_zero'", "nnnorm_natAbs_smul": "nnnorm_nsmul_natAbs",
-                "nnnorm_isUnit_zsmul": "nnnorm_zsmul_isAddUnit"}
+                "nnnorm_isUnit_zsmul": "nnnorm_zsmul_isAddUnit",
+                "nnnorm_abs_zsmul": "nnnorm_zsmul_abs",
+                "mem_closedBall_iff_nnnorm": "mem_closedBall_iff_nnorm"}
         for n, a in made.items():
-            assert dep[n].note == f"alias → nnNorm{n.removeprefix('nnnorm')} (new name)", n
+            assert dep[n].note == f"alias → {n.replace('nnnorm', 'nnNorm')} (new name)", n
             assert not dep[n].warn and a not in d.head, n
 
-    def test_additive_aliases_under_other_names(self, d: Delta) -> None:
-        """`@[to_additive nnnorm_abs_zsmul]` became a bare `@[to_additive]` on the deprecated
-        alias, which generates `nnnorm_zsmul_abs`, a name that never existed. The other names
-        its additive form, misspelt (`mem_closedBall_iff_nnorm`). Each is reported as the
-        chain: old name, the alias made instead, where it points, and the multiplicative alias
-        it was generated from. There were seven at `c2a115f`."""
-        chains = {it.name: tuple(it.refs) for it in d.items["dep-misnamed"]}
-        assert chains == {
-            "nnnorm_abs_zsmul": ("nnNorm_abs_zsmul", "nnnorm_zsmul_abs", "nnnorm_zpow_abs"),
-            "mem_closedBall_iff_nnnorm": ("mem_closedBall_iff_nnNorm", "mem_closedBall_iff_nnorm",
-                                          "mem_closedBall_iff_nnnorm''"),
-        }
-        assert all(d.head[a]["dep"] and d.base[n]["s"] == d.head[t]["s"]
-                   for n, (t, a, _) in chains.items())
+    def test_fixed_since_72bf0a4(self, d: Delta) -> None:
+        """`2b37ec6` qualifies the target of each of the seven aliases that resolved past a
+        `protected` lemma, so each now points at the declaration that states what it did."""
+        dep = {it.name: it for it in d.items["deprecated"]}
+        for n in WRONG_TARGET_AT_72BF0A4:
+            intended = n.rsplit(".", 1)[0] + "." + n.rsplit(".", 1)[1].replace("nnnorm", "nnNorm")
+            assert d.head[n]["al"]["of"] == intended, n
+            assert dep[n].note == f"alias → {intended} (new name)", n
+            assert not dep[n].warn and not dep[n].old_stmt_at, n
+            assert d.base[n]["s"] == d.head[intended]["s"], n
+
+    def test_no_deprecation_drops_protected(self, d: Delta) -> None:
+        """`2b37ec6` made `Circle.nnnorm_smul` and `MeasureTheory.Lp.coe_nnnorm` protected
+        again, the last two of the 11 that lost it at `b30694d`."""
+        dep = d.items["deprecated"]
+        assert [it.name for it in dep if d.base[it.name]["p"] != d.head[it.name]["p"]] == []
+        assert all(d.head[n]["p"] for n in WRONG_TARGET_AT_72BF0A4)
 
     def test_named_instances_renamed_are_listed_not_flagged(self, d: Delta) -> None:
         """A reviewer noted that the style guide does not require deprecating manually named
@@ -101,21 +117,61 @@ class Test45536:
         assert len(rp) == 6 and all(d.head[old]["dep"] for _, old in rp.values())
         assert not set(rp) & {it.name for it in d.items["doc"]}
 
+
+WRONG_TARGET_AT_72BF0A4 = {
+    "Circle.nnnorm_smul": "nnNorm_smul",
+    "LinearIsometry.nnnorm_map": "nnNorm_map",
+    "LinearIsometryEquiv.nnnorm_map": "nnNorm_map",
+    "MeasureTheory.Lp.coe_nnnorm": "coe_nnNorm",
+    "MeasureTheory.AEStronglyMeasurable.nnnorm": "NNNorm.nnNorm",
+    "MeasureTheory.StronglyMeasurable.nnnorm": "NNNorm.nnNorm",
+    "ProbabilityTheory.IdentDistrib.nnnorm": "NNNorm.nnNorm",
+}
+
+
+class Test45536At72bf0a4:
+    """#45536 at `72bf0a4ee871`, the last commit with items for attention: 568 deprecated
+    aliases, and 9 items that need a reviewer, each of them real and each fixed since. It is
+    kept for them: they are the only real-world examples of a deprecated alias made under
+    another name and of one that resolves past a `protected` target
+    (`45536-72bf0a4/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("45536-72bf0a4")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == ("mixed: removals + deprecations + docstring changes"
+                             " + instance renames")
+        counts = {c: d.count(c) for c in ("removed", "renamed", "dep-misnamed", "deprecated",
+                                          "dep-retargeted", "added", "inst-named", "doc")}
+        assert counts == {"removed": 0, "renamed": 0, "dep-misnamed": 2, "deprecated": 568,
+                          "dep-retargeted": 6, "added": 0, "inst-named": 2, "doc": 11}
+        assert len(d.warnings()) == 9
+        assert not d.items.get("statement")
+
+    def test_additive_aliases_under_other_names(self, d: Delta) -> None:
+        """`@[to_additive nnnorm_abs_zsmul]` became a bare `@[to_additive]` on the deprecated
+        alias, which generates `nnnorm_zsmul_abs`, a name that never existed. The other names
+        its additive form, misspelt (`mem_closedBall_iff_nnorm`). Each is reported as the
+        chain: old name, the alias made instead, where it points, and the multiplicative alias
+        it was generated from. There were seven at `c2a115f`."""
+        chains = {it.name: tuple(it.refs) for it in d.items["dep-misnamed"]}
+        assert chains == {
+            "nnnorm_abs_zsmul": ("nnNorm_abs_zsmul", "nnnorm_zsmul_abs", "nnnorm_zpow_abs"),
+            "mem_closedBall_iff_nnnorm": ("mem_closedBall_iff_nnNorm", "mem_closedBall_iff_nnorm",
+                                          "mem_closedBall_iff_nnnorm''"),
+        }
+        assert all(d.head[a]["dep"] and d.base[n]["s"] == d.head[t]["s"]
+                   for n, (t, a, _) in chains.items())
+
     def test_aliases_that_resolve_to_another_declaration(self, d: Delta) -> None:
         """Each target is `protected`, so inside its namespace the alias's short name resolves
         to a root lemma, or to the `NNNorm.nnNorm` field. Making the alias `protected` too, as
-        five now are, does not change that."""
+        five are, does not change that."""
         wrong = {it.name: it for it in d.items["deprecated"] if it.old_stmt_at}
         targets = {n: d.head[n]["al"]["of"] for n in wrong}
-        assert targets == {
-            "Circle.nnnorm_smul": "nnNorm_smul",
-            "LinearIsometry.nnnorm_map": "nnNorm_map",
-            "LinearIsometryEquiv.nnnorm_map": "nnNorm_map",
-            "MeasureTheory.Lp.coe_nnnorm": "coe_nnNorm",
-            "MeasureTheory.AEStronglyMeasurable.nnnorm": "NNNorm.nnNorm",
-            "MeasureTheory.StronglyMeasurable.nnnorm": "NNNorm.nnNorm",
-            "ProbabilityTheory.IdentDistrib.nnnorm": "NNNorm.nnNorm",
-        }
+        assert targets == WRONG_TARGET_AT_72BF0A4
         assert {n for n in wrong if d.head[n]["p"]} == set(wrong) - {"Circle.nnnorm_smul",
                                                                      "MeasureTheory.Lp.coe_nnnorm"}
         # Each names its intended target, which is then no longer a "new declaration".
@@ -129,8 +185,8 @@ class Test45536:
 
     def test_deprecated_aliases_lose_protected_unreported(self, d: Delta) -> None:
         """Two protected declarations lost `protected` when deprecated (11 had at
-        `b30694d`), and nothing reports it: visibility is compared only for names that were not
-        newly deprecated. A fix to that should change this test."""
+        `b30694d`; none have at `2b37ec6`), and nothing reports it: visibility is compared only
+        for names that were not newly deprecated. A fix to that should change this test."""
         lost = {it.name for it in d.items["deprecated"]
                 if d.base[it.name]["p"] and not d.head[it.name]["p"]}
         assert lost == {"Circle.nnnorm_smul", "MeasureTheory.Lp.coe_nnnorm"}

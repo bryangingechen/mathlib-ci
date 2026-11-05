@@ -169,6 +169,9 @@ recordCaseStudy.py OUTDIR PR
 ```
 
 This puts it in `data/case-studies/PR/` and adds its row to `data/case-studies/index.tsv`.
+To keep an earlier commit's recording beside the current one, give it a label of its own:
+`LABEL=45536-72bf0a4 caseStudy.sh 45536 …` and `recordCaseStudy.py OUTDIR 45536-72bf0a4`.
+#45536 keeps `72bf0a4`, the last commit with items for attention, for the examples it holds.
 The dumps are pruned first, by `pruneDumps.py`, to the rows the comparison reads: #45536's
 16 MB came down to 1.4 MB. `pruneDumps.py` compares the full pair and the pruned pair, and
 refuses unless they classify identically. The report, Markdown and JSON are then derived again
