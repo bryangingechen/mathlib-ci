@@ -1,21 +1,13 @@
 base 45083.base.jsonl: 8 declarations
 head 45083.head.jsonl: 8 declarations
-SHAPE: mixed: statement changes + attribute changes
-       4 statements changed; 4 attribute changes.
+SHAPE: mixed: binder permutations + attribute changes
+       4 statements with arguments reordered; 4 attribute changes.
 
-statements changed under the same name: 4
-    AddQuantale.add_bot
-        ∀ {α : Type u_3} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α] {x : α}, x + ⊥ = ⊥
-        -> ∀ {α : Type u_1} {x : α} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α], x + ⊥ = ⊥
-    AddQuantale.bot_add
-        ∀ {α : Type u_3} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α] {x : α}, ⊥ + x = ⊥
-        -> ∀ {α : Type u_1} {x : α} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α], ⊥ + x = ⊥
-    Quantale.bot_mul
-        ∀ {α : Type u_3} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α] {x : α}, ⊥ * x = ⊥
-        -> ∀ {α : Type u_1} {x : α} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α], ⊥ * x = ⊥
-    Quantale.mul_bot
-        ∀ {α : Type u_3} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α] {x : α}, x * ⊥ = ⊥
-        -> ∀ {α : Type u_1} {x : α} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α], x * ⊥ = ⊥
+arguments reordered under the same name (T3r): 4
+    AddQuantale.add_bot  [`{x : α}` now before `[AddSemigroup α]`; explicit arguments keep their order]
+    AddQuantale.bot_add  [`{x : α}` now before `[AddSemigroup α]`; explicit arguments keep their order]
+    Quantale.bot_mul  [`{x : α}` now before `[Semigroup α]`; explicit arguments keep their order]
+    Quantale.mul_bot  [`{x : α}` now before `[Semigroup α]`; explicit arguments keep their order]
 
 attributes changed: 4
     AddQuantale.instAddLeftMono  [+instance:90 −instance:1000]
@@ -26,10 +18,10 @@ attributes changed: 4
 statement tiers:
 T2 statement differs, pretty-prints the same: 0
 T3 statement differs by a binder permutation: 0
-T4 statement really changed: 4
+T3r statement differs only in the order of its binders: 4
+T4 statement really changed: 0
 hand-written -> attribute-generated: 0
 
 ======================================================================
 VERDICT: not a pure de-duplication
-        4  statements changed (T4)
         4  attributes changed

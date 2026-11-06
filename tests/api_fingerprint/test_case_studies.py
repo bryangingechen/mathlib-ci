@@ -43,8 +43,8 @@ class Test45083:
         return delta("45083")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == "mixed: statement changes + attribute changes"
-        assert {c: len(its) for c, its in d.items.items() if its} == {"statement": 4, "attrs": 4}
+        assert d.shape() == "mixed: binder permutations + attribute changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {"reordered": 4, "attrs": 4}
         assert d.warnings() == []
 
     def test_priorities_lowered_with_their_additive_copies(self, d: Delta) -> None:
@@ -59,23 +59,26 @@ class Test45083:
             assert {k: v for k, v in d.base[n].items() if k != "a"} == \
                    {k: v for k, v in d.head[n].items() if k != "a"}, n
 
-    def test_binder_reorder_reads_as_a_real_change(self, d: Delta) -> None:
+    def test_arguments_reordered(self, d: Delta) -> None:
         """The four lemmas state the same thing with `{x : α}` moved before the instance
-        arguments, and a universe renamed. T3 only recognises two variables swapping roles, so
-        they are T4, with a statement diff. A class for reordered binders should change this
-        test."""
-        its = {it.name: it for it in d.items["statement"]}
-        assert set(its) == {"Quantale.bot_mul", "Quantale.mul_bot",
-                            "AddQuantale.bot_add", "AddQuantale.add_bot"}
-        assert all(it.tier == "T4" and not it.refs for it in its.values())
-        assert not d.items.get("permuted")
-        for n in its:
-            b, h = telescope(d.base[n]["s"]), telescope(d.head[n]["s"])
+        arguments, and a universe renamed. They were T4, with a statement diff, until T3r: now
+        each says what moved, and that positional uses are unaffected."""
+        its = {it.name: it for it in d.items["reordered"]}
+        cls = {"Quantale": "Semigroup", "AddQuantale": "AddSemigroup"}
+        assert {n: it.note for n, it in its.items()} == {
+            n: f"`{{x : α}}` now before `[{cls[n.split('.')[0]]} α]`; "
+               "explicit arguments keep their order"
+            for n in ["Quantale.bot_mul", "Quantale.mul_bot",
+                      "AddQuantale.bot_add", "AddQuantale.add_bot"]}
+        assert all(it.tier == "T3r" and not it.detail for it in its.values())
+        assert not d.items.get("statement") and not d.items.get("permuted")
+        for n in its:  # checked independently of the comparator's parser
+            b, h = binders_and_body(d.base[n]["s"]), binders_and_body(d.head[n]["s"])
             assert b != h and sorted(b[0]) == sorted(h[0]) and b[1] == h[1], n
             assert "Type u_3" in d.base[n]["s"] and "Type u_1" in d.head[n]["s"], n
 
 
-def telescope(s: str) -> tuple[list[str], str]:
+def binders_and_body(s: str) -> tuple[list[str], str]:
     """A pretty-printed `∀` type as its binder groups and its body, with universes renamed
     `u_1`, `u_2`, … by first appearance. Only for the simple types the tests above use."""
     us = list(dict.fromkeys(re.findall(r"\bu_\d+\b", s)))

@@ -91,8 +91,8 @@ Two behaviours change on the way:
 * **The exit status.** `compareApi.py` exits non-zero unless the delta is a pure
   de-duplication, or matches `--expect`. That was phase 1's contract. As a comment, the step
   should always exit 0 and report the shape.
-* **T3 stays textual.** That is fine for a comment, not beyond (`DESIGN.md`, *Statement
-  tiers*).
+* **T3 and T3r stay textual.** That is fine for a comment, not beyond (`DESIGN.md`,
+  *Statement tiers*).
 
 ## Rollout
 
@@ -174,7 +174,7 @@ by field.
 
 ### Step 3: `--pp`
 
-The T2 and T3 screens. They make statement changes reliable enough to show, and they complete
+The T2, T3r and T3 screens. They make statement changes reliable enough to show, and they complete
 the de-duplication shape. Full on master; on PRs, full or scoped (*Cost*).
 
 ### Step 4: `semhash`

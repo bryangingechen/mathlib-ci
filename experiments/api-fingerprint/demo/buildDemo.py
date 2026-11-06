@@ -59,6 +59,8 @@ def what_step_adds(before, after, step: int) -> str:
         parts.append("for " + plural(n(after, "statement"), "statement change"))
     if step == 3 and n(after, "permuted"):
         parts.append("for " + plural(n(after, "permuted"), "binder permutation"))
+    if step == 3 and n(after, "reordered"):
+        parts.append("for " + plural(n(after, "reordered"), "argument reordering"))
     if n(after, "proof") > n(before, "proof"):
         parts.append("for " + plural(n(after, "proof") - n(before, "proof"), "proof change"))
     if n(after, "value") < n(before, "value"):

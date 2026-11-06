@@ -15,6 +15,10 @@ in real `to_dual` work and neither is an API change worth failing on:
   T1  same normalised type hash                 -> silent pass
   T1s same rename-invariant hash (`--sem`)       -> silent pass (only dependencies renamed)
   T2  pretty-prints identically, hash differs   -> silent pass (instance-path difference)
+  T3r the same binders and body, in another      -> pass, but list them: `@`-explicit uses
+      order                                         are affected, and so are positional ones
+                                                    if explicit binders changed order; named
+                                                    arguments are not
   T3  differs only by a permutation of the       -> pass, but list them: named arguments
       binder telescope                              and `@`-explicit uses are affected, and
                                                     so are positional ones if the binders
@@ -25,7 +29,10 @@ T2 is a screen, not a proof; see CI_INTEGRATION.md, *Open questions*, for the ex
 alternatives.
 T3 is detected textually here -- the pretty-printed types agree after swapping two
 single-letter variable names and re-sorting each binder group -- which is adequate for a
-prototype and not for a gate.
+prototype and not for a gate. So is T3r: the leading telescope of each pretty-printed type
+(`∀ …,` for a theorem, `… →` for a definition) is split into one binder per name, and the two
+must agree as multisets, with the same body, up to a renaming of universes and the automatic
+names of instance binders.
 
 Usage:
   compareApi.py BASE.jsonl HEAD.jsonl [--sem BASE.sem.jsonl HEAD.sem.jsonl]
@@ -126,6 +133,156 @@ def binder_permutation(a: str, b: str) -> tuple[str, str] | None:
     return None
 
 
+OPENERS, CLOSERS = "([{⦃", ")]}⦄"
+# Where universe levels are printed: after `Type` or `Sort` (a name, or an expression in
+# parentheses), and in explicit instantiations such as `Category.{v_1, u_1}`.
+LEVELS = re.compile(r"\b(?:Type|Sort) (?:\([^()]*\)|[^\W\d][\w']*)|\.\{[^{}]*\}")
+LEVEL_NAME = re.compile(r"[^\W\d][\w']*")
+NOT_UNIVERSES = {"Type", "Sort", "max", "imax"}
+# Lean names anonymous instance binders `inst`, `inst_1`, … by position in the telescope.
+AUTO_INST = re.compile(r"inst(?:_\d+)?")
+MAX_UNIVERSES = 6  # every renaming is tried: 6! = 720
+
+
+def closing(s: str, i: int) -> int | None:
+    """The index of the bracket that closes the one at `s[i]`."""
+    if i >= len(s) or s[i] not in OPENERS:
+        return None
+    depth = 0
+    for j in range(i, len(s)):
+        if s[j] in OPENERS:
+            depth += 1
+        elif s[j] in CLOSERS:
+            depth -= 1
+            if depth == 0:
+                return j
+    return None
+
+
+def top_level(s: str, sep: str) -> int | None:
+    """The index of the first `sep` in `s` outside any brackets."""
+    depth = 0
+    for i, c in enumerate(s):
+        if depth == 0 and s.startswith(sep, i):
+            return i
+        depth += (c in OPENERS) - (c in CLOSERS)
+    return None
+
+
+def split_group(group: str) -> list[str]:
+    """One binder group as one binder per name: `{x y : α}` is `{x : α}` and `{y : α}`. An
+    instance binder loses its automatic name: `[inst : Foo α]` is `[Foo α]`."""
+    o, inner, c = group[0], group[1:-1], group[-1]
+    k = top_level(inner, " : ")
+    if k is None:
+        return [group]  # an anonymous instance binder, printed without a name
+    names, ty = inner[:k].split(), inner[k + 3:]
+    if o == "[" and len(names) == 1 and AUTO_INST.fullmatch(names[0]):
+        return [f"[{ty}]"]
+    return [f"{o}{n} : {ty}{c}" for n in names]
+
+
+def telescope(s: str) -> tuple[list[str], str] | None:
+    """A pretty-printed type as its leading binders, one per name, and the rest; None if it
+    has none this can read. A theorem's type prints as `∀ b₁ b₂ …, body`, a definition's as
+    `b₁ → b₂ → … → body`. Unnamed arguments printed without brackets (`p → q`, `Bool → α`) are
+    left in the body. Line breaks from the pretty-printer's wrapping read as spaces."""
+    s = re.sub(r"\s*\n\s*", " ", s)
+    binders = []
+    if s.startswith("∀ "):
+        i = 2
+        while True:
+            j = closing(s, i)
+            if j is None:
+                return None
+            binders += split_group(s[i:j + 1])
+            i = j + 1
+            if s.startswith(", ", i):
+                return binders, s[i + 2:]
+            if not s.startswith(" ", i):
+                return None
+            i += 1
+    i = 0
+    while (j := closing(s, i)) is not None and s.startswith(" → ", j + 1):
+        binders += split_group(s[i:j + 1])
+        i = j + 4
+    return (binders, s[i:]) if binders else None
+
+
+def universes(s: str) -> list[str]:
+    """The universe names in a pretty-printed type, in order of first appearance."""
+    found = (n for m in LEVELS.finditer(s) for n in LEVEL_NAME.findall(m.group(0)))
+    return list(dict.fromkeys(n for n in found if n not in NOT_UNIVERSES))
+
+
+def rename_universes(s: str, to: dict[str, str]) -> str:
+    """Rename universes all at once, and only where a level is printed."""
+    return LEVELS.sub(
+        lambda m: LEVEL_NAME.sub(lambda k: to.get(k.group(0), k.group(0)), m.group(0)), s)
+
+
+def binder_reorder(a: str, b: str) -> tuple[list[str], list[str]] | None:
+    """If `b` is `a` with its binders in another order, return both binder lists (`a`'s with
+    its universes renamed to `b`'s). Each binder keeps its name and type, and the body is
+    unchanged, up to the names of universes and of instance binders, which Lean numbers by
+    position. So named arguments mean what they did, `@`-explicit ones do not, and positional
+    ones do not either if explicit binders changed order."""
+    ua, ub = universes(a), universes(b)
+    tb = telescope(b)
+    if tb is None or len(ua) != len(ub) or len(ua) > MAX_UNIVERSES:
+        return None
+    if re.search(rf"\b{AUTO_INST.pattern}\b", tb[1]):
+        return None  # the body names an instance binder, whose name depends on its position
+    # With every universe masked, a reorder already agrees; most real changes stop here.
+    ma = telescope(rename_universes(a, dict.fromkeys(ua, "?")))
+    mb = telescope(rename_universes(b, dict.fromkeys(ub, "?")))
+    if not ma or ma[1] != mb[1] or sorted(ma[0]) != sorted(mb[0]):
+        return None
+    for perm in itertools.permutations(ub):
+        ta = telescope(rename_universes(a, dict(zip(ua, perm))))
+        if ta and ta[1] == tb[1] and ta[0] != tb[0] and sorted(ta[0]) == sorted(tb[0]):
+            return ta[0], tb[0]
+    return None
+
+
+def kept_in_order(old: list[str], new: list[str]) -> set[int]:
+    """The indices into `new` of a longest run of binders that kept their relative order. Of
+    several, the one that keeps the earliest binders in place, so that a binder brought
+    forward reads as moved, not everything it overtook."""
+    n, m = len(old), len(new)
+    L = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for j in range(m - 1, -1, -1):
+            L[i][j] = (L[i + 1][j + 1] + 1 if old[i] == new[j]
+                       else max(L[i + 1][j], L[i][j + 1]))
+    kept, i, j = set(), 0, 0
+    while i < n and j < m:
+        if old[i] == new[j]:
+            kept.add(j)
+            i, j = i + 1, j + 1
+        elif L[i][j + 1] >= L[i + 1][j]:
+            j += 1
+        else:
+            i += 1
+    return kept
+
+
+def describe_reorder(old: list[str], new: list[str]) -> str:
+    """Which binders moved, and whether positional uses are affected: "`{x : α}` now before
+    `[Semigroup α]`; explicit arguments keep their order"."""
+    kept = kept_in_order(old, new)
+    moves = []
+    for j in (j for j in range(len(new)) if j not in kept):
+        after = next((k for k in range(j + 1, len(new)) if k in kept), None)
+        before = next((k for k in range(j - 1, -1, -1) if k in kept), None)
+        moves.append(f"`{new[j]}` now before `{new[after]}`" if after is not None
+                     else f"`{new[j]}` now after `{new[before]}`")
+    shown = ", ".join(moves[:3]) + (f" and {len(moves) - 3} more" if len(moves) > 3 else "")
+    explicit = [[x for x in bs if x.startswith("(")] for bs in (old, new)]
+    return shown + ("; explicit arguments keep their order" if explicit[0] == explicit[1]
+                    else "; explicit arguments are in another order")
+
+
 def classify_statement(b, h):
     """Return (tier, detail) for a pair of fingerprints whose type hashes differ."""
     bp, hp = b.get("s"), h.get("s")
@@ -133,6 +290,10 @@ def classify_statement(b, h):
         return "T4", "no pretty-printed type recorded (re-run the dump with --pp)"
     if bp == hp:
         return "T2", "pretty-prints identically (instance-path difference)"
+    # Before the swap test: two variables the body never mentions would also pass that one.
+    moved = binder_reorder(bp, hp)
+    if moved:
+        return "T3r", describe_reorder(*moved)
     pair = binder_permutation(bp, hp)
     if pair:
         return "T3", f"binders {pair[0]}/{pair[1]} swap roles"
@@ -185,6 +346,7 @@ CLASSES = {
     "mod-removed":     ("modules deleted without `deprecated_module`", "removals"),
     "statement":       ("statements changed under the same name", "statement changes"),
     "permuted":        ("binders permuted under the same name (T3)", "binder permutations"),
+    "reordered":       ("arguments reordered under the same name (T3r)", "binder permutations"),
     "value":           ("definition bodies changed", "statement changes"),
     "undedup":         ("attribute-generated -> hand-written", "statement changes"),
     "deprecated":      ("newly deprecated", "deprecations"),
@@ -219,6 +381,7 @@ COUNT_WORDS = {
     "mod-removed": ("module deleted", "modules deleted"),
     "statement": ("statement changed", "statements changed"),
     "permuted": ("binder permutation", "binder permutations"),
+    "reordered": ("statement with arguments reordered", "statements with arguments reordered"),
     "value": ("definition body changed", "definition bodies changed"),
     "undedup": ("generated declaration made hand-written", "generated declarations made hand-written"),
     "deprecated": ("deprecation", "deprecations"),
@@ -444,6 +607,8 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         it.tier = tier
         if tier == "T3":
             it.warn = f"statement under the old name has {detail}"
+        elif tier == "T3r":
+            it.warn = f"the old name's arguments are reordered: {detail}"
         elif tier == "T4":
             it.detail = detail
             # If another name now states what the old name did, the deprecation most likely
@@ -646,6 +811,8 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             delta.add("noise-stmt", Item(n, detail, tier=tier))
         elif tier == "T3":
             delta.add("permuted", Item(n, detail, tier=tier))
+        elif tier == "T3r":
+            delta.add("reordered", Item(n, detail, tier=tier))
         elif tier == "T4" and n in moved_to:
             a, k = moved_to[n], took_over.get(n)
             now = f"now states what {k} did" if k else "now states something else"
@@ -814,6 +981,8 @@ def report(delta: Delta, args) -> None:
     print("\nstatement tiers:")
     print(f"T2 statement differs, pretty-prints the same: {len(delta.tiers['T2'])}")
     print(f"T3 statement differs by a binder permutation: {len(delta.tiers['T3'])}")
+    if delta.tiers["T3r"]:
+        print(f"T3r statement differs only in the order of its binders: {len(delta.tiers['T3r'])}")
     print(f"T4 statement really changed: {len(delta.tiers['T4'])}")
     if delta.tiers["T1s"]:
         print(f"T1s same up to renamed dependencies: {len(delta.tiers['T1s'])}")
@@ -848,11 +1017,15 @@ def dedup_verdict(delta: Delta) -> int:
     print("VERDICT: pure de-duplication")
     print(f"    {delta.count('dedup')} declarations became attribute-generated;")
     print("    no name, statement, value, attribute or docstring was lost.")
-    n3, n2 = len(delta.tiers["T3"]), len(delta.tiers["T2"])
+    n3, n3r, n2 = len(delta.tiers["T3"]), len(delta.tiers["T3r"]), len(delta.tiers["T2"])
     if n3:
         print(f"    NOTE: {n3} statement{'' if n3 == 1 else 's'} had binders permuted -- "
               "named-argument and")
         print("          @-explicit uses of those lemmas change meaning.")
+    if n3r:
+        print(f"    NOTE: {n3r} statement{'' if n3r == 1 else 's'} had arguments reordered -- "
+              "@-explicit uses")
+        print("          of those lemmas change meaning.")
     if n2:
         print(f"    NOTE: {n2} statement{'' if n2 == 1 else 's'} "
               f"{'differs' if n2 == 1 else 'differ'} only in instance paths.")

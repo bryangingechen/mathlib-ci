@@ -224,7 +224,8 @@ constantly and neither is an API change:
 | T1 | same `t` | same statement |
 | T1s | same `st` (with `--sem`) | same statement up to renamed dependencies |
 | T2 | `s` identical, `t` differs | an instance-path difference: noise |
-| T3 | `s` equal up to a permutation of the binder telescope | listed: named arguments and `@`-explicit uses are affected, and so is positional use when the swapped binders are explicit |
+| T3r | `s` has the same binders and body, in another order, up to the names of universes and of instance binders | listed with what moved: `@`-explicit uses are affected, and so is positional use when explicit binders change order; named arguments are not |
+| T3 | `s` equal up to a permutation of the binder telescope that swaps two variables' roles | listed: named arguments and `@`-explicit uses are affected, and so is positional use when the swapped binders are explicit |
 | T4 | anything else | a real statement change |
 
 T2: the two sides reach `LE` from `LinearOrder` through different but defeq paths (#40040).
@@ -248,12 +249,33 @@ head   bddBelow_Icc : ∀ {α} [Preorder α] {a b : α}, BddBelow (Set.Icc b a)
 (the old lemma was deleted, not edited) nor in the name-only declarations diff (the name
 survived).
 
+T3r: every binder keeps its name and its role, but the telescope is in another order. In
+#45083, removing a `variable` block that shadowed the namespace's own put `{x : α}` before the
+instance arguments, and renamed the universe:
+
+```text
+base   bot_mul : ∀ {α : Type u_3} [Semigroup α] [CompleteLattice α] [IsQuantale α] {x : α}, ⊥ * x = ⊥
+head   bot_mul : ∀ {α : Type u_1} {x : α} [Semigroup α] [CompleteLattice α] [IsQuantale α], ⊥ * x = ⊥
+```
+
+`bot_mul (x := a)`, and any use that leaves the implicit arguments to unification, work as
+before; `@bot_mul α _ _ _ a` does not. The item says what moved, and whether the explicit arguments kept their order: "`{x : α}`
+now before `[Semigroup α]`; explicit arguments keep their order". T3r is tried before T3,
+because swapping two variables that the body never mentions passes T3's test too, although
+they keep their roles.
+
 Weaknesses, both found by the sweep (`FINDINGS.md`):
 
 * T2 needs exact pretty-print equality. An instance-path difference plus any other cosmetic
   change falls through to T4. In #37751 the other change was a binder renamed `u` → `l`.
 * T3 is textual. The pretty-printed types must agree after swapping two single-letter
   variables and re-sorting each binder group. That is adequate for a comment, not for a gate.
+* So is T3r. It reads the leading telescope of `s`, as `∀ b₁ b₂ …, body` for a theorem or
+  `b₁ → b₂ → … → body` for a definition, one binder per name. The binders must agree as a
+  multiset and the bodies exactly. Every renaming of universes is tried, up to 6 universes
+  (134 of the 12,124 recorded statements have more). An unnamed argument printed without
+  brackets (`p → q`) is part of the body, so moving one past a binder is T4. A body that
+  names an instance binder (`inst_1`) is not compared, since that name follows its position.
 * Neither tier folds `≥`/`>` onto `≤`/`<` with swapped arguments (4 of 104 T4s in the sweep).
 
 The sound replacement is definitional equality. `CI_INTEGRATION.md`, *Open questions*, has the
@@ -272,6 +294,7 @@ belongs to a shape component, or to none for noise.
 | modules deleted without `deprecated_module` | removals | always | 2 |
 | statements changed under the same name (T4) | statement changes | when the old statement moved to another name; otherwise listed first, open, with a diff | 3 (held back in step 2) |
 | binders permuted under the same name (T3) | binder permutations | no | 3 |
+| arguments reordered under the same name (T3r) | binder permutations | no | 3 |
 | definition bodies changed | statement changes | no | 2 |
 | attribute-generated → hand-written | statement changes | no | 2 |
 | newly deprecated | deprecations | when a deprecation check fails (below) | 2 |
@@ -326,8 +349,8 @@ How differences are assigned:
 
 For each new deprecation, the comparator checks what a reviewer checks today:
 
-* **The old name still states what it stated at the merge base.** T1, T1s and T2 pass; T3 and
-  T4 are flagged. Lean's own `+typeChanged` warning cannot make this check: it compares the
+* **The old name still states what it stated at the merge base.** T1, T1s and T2 pass; T3r,
+  T3 and T4 are flagged. Lean's own `+typeChanged` warning cannot make this check: it compares the
   alias with its target, both in the head environment, so a rename that also changed the
   statement passes.
 * **For a plain `alias`, the old declaration's attributes and docstring reached the new name.**
@@ -349,7 +372,8 @@ The shape is the set of components present, minus noise: `deprecation removal`,
 `mixed: …` listing them. Two special cases:
 
 * `de-duplication` plus `binder permutations` is still `de-duplication`, because a generated
-  dual binds its variables in swapped roles.
+  dual binds its variables in swapped roles. Reordered arguments (T3r) are in the same
+  component, so they do not change that shape either; they are still listed.
 * Proofs change alongside almost anything, so `proof changes` is the shape only when it is all
   there is.
 

@@ -1,33 +1,33 @@
 {
  "sha": "5a3acccee3583c4a5430ca81c998837af390192a",
- "shape": "mixed: statement changes + attribute changes",
+ "shape": "mixed: binder permutations + attribute changes",
  "shape_key": "mixed",
- "headline": "4 statements changed; 4 attribute changes.",
+ "headline": "4 statements with arguments reordered; 4 attribute changes.",
  "declarations": {
   "base": 8,
   "head": 8
  },
  "classes": {
-  "statement": [
+  "reordered": [
    {
     "name": "AddQuantale.add_bot",
-    "detail": "∀ {α : Type u_3} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α] {x : α}, x + ⊥ = ⊥\n        -> ∀ {α : Type u_1} {x : α} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α], x + ⊥ = ⊥",
-    "tier": "T4"
+    "note": "`{x : α}` now before `[AddSemigroup α]`; explicit arguments keep their order",
+    "tier": "T3r"
    },
    {
     "name": "AddQuantale.bot_add",
-    "detail": "∀ {α : Type u_3} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α] {x : α}, ⊥ + x = ⊥\n        -> ∀ {α : Type u_1} {x : α} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α], ⊥ + x = ⊥",
-    "tier": "T4"
+    "note": "`{x : α}` now before `[AddSemigroup α]`; explicit arguments keep their order",
+    "tier": "T3r"
    },
    {
     "name": "Quantale.bot_mul",
-    "detail": "∀ {α : Type u_3} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α] {x : α}, ⊥ * x = ⊥\n        -> ∀ {α : Type u_1} {x : α} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α], ⊥ * x = ⊥",
-    "tier": "T4"
+    "note": "`{x : α}` now before `[Semigroup α]`; explicit arguments keep their order",
+    "tier": "T3r"
    },
    {
     "name": "Quantale.mul_bot",
-    "detail": "∀ {α : Type u_3} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α] {x : α}, x * ⊥ = ⊥\n        -> ∀ {α : Type u_1} {x : α} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α], x * ⊥ = ⊥",
-    "tier": "T4"
+    "note": "`{x : α}` now before `[Semigroup α]`; explicit arguments keep their order",
+    "tier": "T3r"
    }
   ],
   "attrs": [

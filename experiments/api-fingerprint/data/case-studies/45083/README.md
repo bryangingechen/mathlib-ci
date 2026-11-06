@@ -27,8 +27,10 @@ put in the PR's summary comment.
 
 ## Result
 
-**Shape: mixed (statement changes + attribute changes).** 4 instances lowered to priority 90;
-4 lemmas whose binders are now in another order. **Nothing needs attention**, which is right.
+**Shape: mixed (binder permutations + attribute changes).** 4 instances lowered to priority 90;
+4 lemmas whose arguments are now in another order (T3r). **Nothing needs attention**, which is
+right. When first recorded, the 4 lemmas read as "statements changed" (T4); see *What it says
+about the tool*.
 
 CI's Lean declarations diff for the same commit, in the PR's summary comment, says "+0 / −0,
 _No declaration differences._" That is true of names, since both changes keep every name.
@@ -93,33 +95,38 @@ came with the lemmas, in #19811 (`d9df436`, 2024-12-09).
 * **It sees what a diff of names cannot.** Here every change keeps its name. CI's Lean diff
   reports nothing, and its regex diff shows only the two instance headers. The comparison
   names all eight declarations, says what changed on each, and gives a shape that tells a
-  reviewer a "perf" PR also changed four statements.
-* **T4 overstates a reordered telescope.** The four lemmas are filed under "statements changed
-  under the same name", the class for a lemma that now says something else, with a full
-  statement diff. They say the same thing with their binders in another order. T3, "binders
-  permuted", recognises only two single-letter variables swapping roles inside the pretty-printed
-  type (`binder_permutation`), which is what `to_dual` produces. A reorder needs a check of its
-  own:
-  1. split the `∀` telescope of `s` into binder groups;
-  2. number universe names by first appearance, as the type hash does;
-  3. compare the groups as a multiset, and the body exactly.
+  reviewer a "perf" PR also reordered the arguments of four lemmas.
+* **T4 overstated a reordered telescope, and now has a tier below it.** When first recorded
+  (commit `c9055f6` of this repository), the four lemmas were filed under "statements changed
+  under the same name", the class for a lemma that now says something else, each with a full
+  statement diff. They say the same thing with their arguments in another order. T3, "binders
+  permuted", recognises only two single-letter variables swapping roles, which is what
+  `to_dual` produces. So reorders now have a tier of their own, T3r (`DESIGN.md`, *Statement
+  tiers*). It splits the leading telescope of `s` into one binder per name, and compares the
+  binders as a multiset and the bodies exactly, up to the names of universes and of instance
+  binders. The four lemmas now read
 
-  Then this would read "binders reordered: `{x : α}` now before the instance arguments", under
-  *binder permutations* in the shape rather than *statement changes*. It belongs with T3, not
-  with noise: positional `@` uses still break. Not yet made.
-* **The statement diff shows a difference the hash ignores.** `Type u_3` → `Type u_1`
-  appears on every line. The type hash numbers universes by first appearance
+  > `Quantale.bot_mul` — `{x : α}` now before `[Semigroup α]`; explicit arguments keep their order
+
+  under *arguments reordered under the same name (T3r)*, and *binder permutations* in the
+  shape instead of *statement changes*. It belongs beside T3, not with noise: `@` uses still
+  break. No other recording changed. #42362's 14 role swaps are still T3, and the 9 T4s left
+  in the other recordings are not reorders.
+* **The statement diff showed a difference the hash ignores.** `Type u_3` → `Type u_1`
+  appeared on every line. The type hash numbers universes by first appearance
   (`FINDINGS.md`, *Moves rename universes*), so that difference is not what changed the hash.
-  Renaming universes the same way before rendering the diff would leave only the reorder.
+  T3r items have no diff, so this no longer shows here. A T4 diff still prints universes as
+  they are.
 * **A priority change could say so.** `+instance:90 −instance:1000` is right, but it reads as
   two attributes. "Instance priority 1000 → 90" would say what happened. The two additive
   copies could also be listed under their source, as generated from it (`x`), rather than as
   two more changes.
-* **The rollout steps give the same shape and counts.** With step 2's fields (no `s`), the
-  comment lists the four lemmas under "statements changed" with no diff, and a reviewer has
-  to go to the source to find out it is a reorder. Step 3's `s` adds the diffs. Step 4's
-  `semhash` changes nothing here, because nothing is renamed. Its statement hash is not blind
-  to binder order, so it does not clear the four lemmas either.
+* **The rollout steps.** With step 2's fields (no `s`), the comment lists the four lemmas
+  under "statements changed" with no diff, and a reviewer has to go to the source to find out
+  it is a reorder. Step 3's `s` makes them T3r, with what moved, and the shape's *statement
+  changes* becomes *binder permutations*. Step 4's `semhash` changes
+  nothing here, because nothing is renamed. Its statement hash is not blind to binder order,
+  so on its own it would not clear the four lemmas either.
 
 ## Files
 

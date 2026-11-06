@@ -144,13 +144,20 @@ The second case study is #45083, "lower prio of expensive instance", at `5a3accc
 survives, so CI's Lean diff says "No declaration differences". The comparison finds 4
 instances lowered to priority 90, the additive pair included, and 4 `simp` lemmas whose binders
 were reordered when a shadowing `variable` block was removed. Nothing is flagged, which is
-right (`data/case-studies/45083/README.md`). It suggests three more changes, none made:
+right (`data/case-studies/45083/README.md`).
 
-* a binder telescope reordered, with the same binders and body, is T4, "statements changed".
-  T3 recognises only two variables swapping roles. A class for reordered binders would split
-  `s` into binder groups and compare them as a multiset;
-* statement diffs print universe names as they are, so `Type u_3` → `Type u_1` shows on every
-  line although the type hash ignores it;
+Made since, on 2026-11-05: a tier for reordered arguments, T3r (`DESIGN.md`, *Statement
+tiers*). #45083's four lemmas were T4, "statements changed", because T3 recognises only two
+variables swapping roles. T3r reads the leading telescope of `s`, as `∀ …,` or as `… →`, and
+compares the binders as a multiset and the bodies exactly, up to universe and instance-binder
+names. Each item says what moved, and whether the explicit arguments kept their order. It
+reads 11,810 of the 12,124 recorded statements; the rest have no binders. No other recording
+changed.
+
+Not yet made, from #45083:
+
+* T4 statement diffs print universe names as they are, so a universe renamed shows as a
+  change although the type hash ignores it;
 * a priority change reads `+instance:90 −instance:1000`, rather than "instance priority
   1000 → 90", and generated copies are listed as separate changes.
 

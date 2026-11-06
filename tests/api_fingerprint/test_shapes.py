@@ -86,6 +86,18 @@ class TestDeprecations:
         assert it.tier == "T4" and it.warn == "statement under the old name changed"
         assert it.detail and not it.old_stmt_at
 
+    def test_alias_whose_arguments_are_reordered_is_flagged(self) -> None:
+        """The old name must still take its arguments as it did; here even positional uses
+        change."""
+        base = [rec("old", s="∀ (a : ℕ) (b : ℤ), P a b")]
+        head = [rec("old", t=2000, s="∀ (b : ℤ) (a : ℕ), P a b", dep=dep(to="new"),
+                    al={"k": "plain", "of": "new"}),
+                rec("new", t=2000, s="∀ (b : ℤ) (a : ℕ), P a b")]
+        it = cmp(base, head).items["deprecated"][0]
+        assert it.tier == "T3r" and not it.detail
+        assert it.warn == ("the old name's arguments are reordered: `(b : ℤ)` now before "
+                           "`(a : ℕ)`; explicit arguments are in another order")
+
     def test_alias_of_the_wrong_declaration_names_the_right_one(self) -> None:
         """#45536: inside `namespace Foo`, `alias nnnorm_map := nnNorm_map` skips the
         protected `Foo.nnNorm_map` and resolves to the root lemma."""
@@ -297,6 +309,23 @@ class TestOtherShapes:
     def test_dedup_with_permutations_is_still_dedup(self) -> None:
         base = [rec("foo", s="∀ {a b : α}, P a b"), rec("bar")]
         head = [rec("foo", t=1001, s="∀ {b a : α}, P b a"), rec("bar", g=True)]
+        assert cmp(base, head).shape() == "de-duplication"
+
+    def test_reordered_arguments(self) -> None:
+        """#45083: removing a shadowing `variable` block put `{x : α}` before the instance
+        arguments. Listed with what moved, not as a statement change with a diff."""
+        base = [rec("bot_mul", s="∀ {α : Type u_3} [inst : Mul α] {x : α}, ⊥ * x = ⊥")]
+        head = [rec("bot_mul", t=1001, s="∀ {α : Type u_1} {x : α} [inst : Mul α], ⊥ * x = ⊥")]
+        d = cmp(base, head)
+        assert d.shape() == "binder permutations"
+        it = d.items["reordered"][0]
+        assert it.tier == "T3r" and not it.warn and not it.detail
+        assert it.note == "`{x : α}` now before `[Mul α]`; explicit arguments keep their order"
+        assert not d.items.get("statement")
+
+    def test_dedup_with_reordered_arguments_is_still_dedup(self) -> None:
+        base = [rec("foo", s="∀ [inst : Mul α] {a : α}, P a"), rec("bar")]
+        head = [rec("foo", t=1001, s="∀ {a : α} [inst : Mul α], P a"), rec("bar", g=True)]
         assert cmp(base, head).shape() == "de-duplication"
 
     def test_reserved_names_never_shape_the_delta(self) -> None:
