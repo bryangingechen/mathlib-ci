@@ -68,6 +68,13 @@ class TestLayout:
         out = md([rec("a"), rec("a.eq_1", rs=True)], [rec("a")])
         assert "Not counted as changes (1)" in out
 
+    def test_generated_copies_are_named_under_their_source(self) -> None:
+        rows = lambda a: [rec("instMul", a=a), rec("instAdd", a=a, g=True, x="instMul")]
+        out = md(rows(["instance:1000"]), rows(["instance:90"]))
+        assert ("* `instMul` — instance priority 1000 → 90 _(likewise `instAdd`, generated "
+                "from it)_") in out
+        assert "attributes changed (1)" in out
+
 
 class TestEscaping:
     def test_html_in_a_deprecation_message_is_inert(self) -> None:

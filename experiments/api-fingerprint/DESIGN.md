@@ -97,6 +97,21 @@ Lean has no generic way to ask which attributes a declaration has: `AttributeImp
 
 `deprecated` is recorded as `dep`, not in `a`, so a deprecation is never an attribute change.
 
+The comparison describes an attribute change in words where the tag carries a parameter
+(`describe_attrs`). A new priority is one change, "instance priority 1000 → 90", not an
+attribute added and another removed (#45083). An instance gained or lost is "now a global
+instance" or "no longer a global instance", since `scoped` instances are not recorded. A
+reducibility change names both levels, `semireducible` being what no tag means: "reducibility
+reducible → semireducible" for an `abbrev` made a `def`. Other attributes read `+simp −ext`.
+
+Not recorded, so a change to any of these goes unseen: a `simp` lemma's priority
+(`@[simp high]`, about 290 uses in Mathlib on 2026-11-05) and its phase (`@[simp ↓]`, none);
+`@[simp ←]` (17), which is not a forward lemma, so `@[simp]` → `@[simp ←]` reads as `−simp`;
+and `ext`'s priority (about 100). `probeAttrs` asks the simp set only whether it has a name.
+The priority and phase are fields of each `SimpTheorem`, so reading them means walking the
+simp set's trees once, as `extNames` does for `ext`; with `--entries`, each `SimpEntry`
+carries its `SimpTheorem`.
+
 Two rules for anyone adding a probe:
 
 * **Probes must not be O(library) per declaration.** `simpExtension.getTheorems` rebuilds the
@@ -318,6 +333,14 @@ How differences are assigned:
 * **Sub-declarations fold into their parent** (`Foo.mk` and `Foo.rec` with `Foo`). A
   deprecation's new name has its translations and sub-declarations counted with it, not as
   additions.
+* **A generated translation that changed as its source did is listed under it**
+  (`fold_copies`), in two classes. Under *attributes changed*, the change must read the same:
+  `@[to_additive]` copies an instance's priority, so #45083 lowers four instances with two
+  edits, and lists two, each "likewise" its additive copy. Under *arguments reordered*, the
+  same binder positions must have moved, since the binders' text is translated. The copy must
+  be generated (`g`) from its source (`x`), so a hand-written translation stays apart, and so
+  do two `to_dual` partners that each name the other. The headline counts copies separately:
+  "2 attribute changes (+2 generated copies)".
 * **Renames** pair a removal with an addition by `st`, then `t`, then `s`. `same_statement`
   also pairs across surviving names. A removed name is matched against the *head* statement
   of names that survived but changed (T4), and a changed name's *base* statement against the

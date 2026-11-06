@@ -14,7 +14,7 @@ import re
 import pytest
 from conftest import DATA_DIR
 
-from compareApi import Delta, attach_sem, compare, load, parse_date
+from compareApi import Delta, attach_sem, compare, headline, load, parse_date
 from pruneDumps import paths
 
 CASES = DATA_DIR / "case-studies"
@@ -34,9 +34,10 @@ def delta(label: str) -> Delta:
 
 class Test45083:
     """`perf: lower prio of expensive instance`, at `5a3acccee358`. CI's Lean diff says "No
-    declaration differences": every name survives. The comparison finds four instances lowered
-    to priority 90, two of them additive copies, and four lemmas whose binders came out in
-    another order when a shadowing `variable` block was removed (`45083/README.md`)."""
+    declaration differences": every name survives. The comparison finds two instances lowered
+    to priority 90, and two lemmas whose binders came out in another order when a shadowing
+    `variable` block was removed, each with an additive copy that changed the same way
+    (`45083/README.md`)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
@@ -44,38 +45,47 @@ class Test45083:
 
     def test_shape_and_counts(self, d: Delta) -> None:
         assert d.shape() == "mixed: binder permutations + attribute changes"
-        assert {c: len(its) for c, its in d.items.items() if its} == {"reordered": 4, "attrs": 4}
+        assert {c: len(its) for c, its in d.items.items() if its} == {"reordered": 2, "attrs": 2}
+        assert headline(d) == ("2 statements with arguments reordered (+2 generated copies); "
+                               "2 attribute changes (+2 generated copies).")
         assert d.warnings() == []
 
     def test_priorities_lowered_with_their_additive_copies(self, d: Delta) -> None:
-        """`@[to_additive]` copies the instance priority, so four instances move, not two.
-        Nothing else about them changed."""
-        attrs = {it.name: it.note for it in d.items["attrs"]}
-        assert attrs == {n: "+instance:90 −instance:1000" for n in [
-            "Quantale.instMulLeftMono", "Quantale.instMulRightMono",
-            "AddQuantale.instAddLeftMono", "AddQuantale.instAddRightMono"]}
+        """`@[to_additive]` copies the instance priority, so four instances move, not two. The
+        report says so in words, once per source, with the copy listed under it. Nothing else
+        about them changed."""
+        its = {it.name: it for it in d.items["attrs"]}
+        assert {n: (it.note, it.copies) for n, it in its.items()} == {
+            "Quantale.instMulLeftMono":
+                ("instance priority 1000 → 90", ["AddQuantale.instAddLeftMono"]),
+            "Quantale.instMulRightMono":
+                ("instance priority 1000 → 90", ["AddQuantale.instAddRightMono"])}
         assert d.head["AddQuantale.instAddLeftMono"]["x"] == "Quantale.instMulLeftMono"
-        for n in attrs:
+        for n in [*its, *(c for it in its.values() for c in it.copies)]:
+            assert d.base[n]["a"] == ["instance:1000"] and d.head[n]["a"] == ["instance:90"], n
             assert {k: v for k, v in d.base[n].items() if k != "a"} == \
                    {k: v for k, v in d.head[n].items() if k != "a"}, n
 
     def test_arguments_reordered(self, d: Delta) -> None:
         """The four lemmas state the same thing with `{x : α}` moved before the instance
         arguments, and a universe renamed. They were T4, with a statement diff, until T3r: now
-        each says what moved, and that positional uses are unaffected."""
+        each says what moved, and that positional uses are unaffected. The additive copies
+        moved the same binders, so they are listed under their sources."""
         its = {it.name: it for it in d.items["reordered"]}
-        cls = {"Quantale": "Semigroup", "AddQuantale": "AddSemigroup"}
-        assert {n: it.note for n, it in its.items()} == {
-            n: f"`{{x : α}}` now before `[{cls[n.split('.')[0]]} α]`; "
-               "explicit arguments keep their order"
-            for n in ["Quantale.bot_mul", "Quantale.mul_bot",
-                      "AddQuantale.bot_add", "AddQuantale.add_bot"]}
+        assert {n: (it.note, it.copies) for n, it in its.items()} == {
+            "Quantale.bot_mul": (NOTE, ["AddQuantale.bot_add"]),
+            "Quantale.mul_bot": (NOTE, ["AddQuantale.add_bot"])}
         assert all(it.tier == "T3r" and not it.detail for it in its.values())
+        assert len(d.tiers["T3r"]) == 4
         assert not d.items.get("statement") and not d.items.get("permuted")
-        for n in its:  # checked independently of the comparator's parser
+        for n in [*its, *(c for it in its.values() for c in it.copies)]:
+            # checked independently of the comparator's parser
             b, h = binders_and_body(d.base[n]["s"]), binders_and_body(d.head[n]["s"])
             assert b != h and sorted(b[0]) == sorted(h[0]) and b[1] == h[1], n
             assert "Type u_3" in d.base[n]["s"] and "Type u_1" in d.head[n]["s"], n
+
+
+NOTE = "`{x : α}` now before `[Semigroup α]`; explicit arguments keep their order"
 
 
 def binders_and_body(s: str) -> tuple[list[str], str]:

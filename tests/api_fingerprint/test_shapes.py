@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import datetime
 
-from compareApi import compare, normalise
+from compareApi import compare, describe_attrs, normalise
 
 
 def rec(name: str, **over: object) -> dict:
@@ -332,6 +332,86 @@ class TestOtherShapes:
         d = cmp([rec("a"), rec("a.eq_1", rs=True)], [rec("a")])
         assert d.shape() == "no API change"
         assert names(d, "aux") == ["a.eq_1"]
+
+
+class TestAttributes:
+    """Attribute changes, in words where a tag carries a parameter, and generated copies
+    listed under their source (#45083)."""
+
+    def test_an_instance_priority_change_is_one_change(self) -> None:
+        assert describe_attrs(["instance:1000"], ["instance:90"]) == "instance priority 1000 → 90"
+
+    def test_an_instance_gained_or_lost(self) -> None:
+        assert describe_attrs([], ["instance:1000"]) == "now a global instance"
+        assert describe_attrs([], ["instance:100"]) == "now a global instance, priority 100"
+        assert describe_attrs(["instance:100"], []) == "no longer a global instance"
+
+    def test_reducibility_names_both_levels(self) -> None:
+        """`semireducible` is never recorded: it is what no tag means."""
+        assert (describe_attrs(["reducibility:[reducible]"], ["reducibility:[irreducible]"])
+                == "reducibility reducible → irreducible")
+        assert (describe_attrs(["reducibility:[reducible]"], [])
+                == "reducibility reducible → semireducible")
+        assert (describe_attrs([], ["reducibility:[irreducible]"])
+                == "reducibility semireducible → irreducible")
+
+    def test_other_attributes_read_as_before(self) -> None:
+        assert describe_attrs(["norm_cast", "push_cast", "simp"], []) == "−norm_cast −push_cast −simp"
+        assert (describe_attrs(["ext", "instance:1000"], ["instance:90", "simp"])
+                == "instance priority 1000 → 90; +simp −ext")
+
+    def test_a_generated_copy_with_the_same_change_is_listed_under_its_source(self) -> None:
+        base = [rec("instMul", a=["instance:1000"]),
+                rec("instAdd", a=["instance:1000"], g=True, x="instMul")]
+        head = [rec("instMul", a=["instance:90"]),
+                rec("instAdd", a=["instance:90"], g=True, x="instMul")]
+        d = cmp(base, head)
+        assert [(it.name, it.note, it.copies) for it in d.items["attrs"]] == [
+            ("instMul", "instance priority 1000 → 90", ["instAdd"])]
+        assert d.count("attrs") == 1
+
+    def test_a_copy_that_changed_otherwise_is_listed_on_its_own(self) -> None:
+        base = [rec("instMul", a=["instance:1000"]),
+                rec("instAdd", a=["instance:1000"], g=True, x="instMul")]
+        head = [rec("instMul", a=["instance:90"]),
+                rec("instAdd", a=["instance:100"], g=True, x="instMul")]
+        assert names(cmp(base, head), "attrs") == ["instAdd", "instMul"]
+
+    def test_a_hand_written_translation_is_listed_on_its_own(self) -> None:
+        base = [rec("instMul", a=["instance:1000"]), rec("instAdd", a=["instance:1000"], x="instMul")]
+        head = [rec("instMul", a=["instance:90"]), rec("instAdd", a=["instance:90"], x="instMul")]
+        assert names(cmp(base, head), "attrs") == ["instAdd", "instMul"]
+
+    def test_a_chain_of_translations_folds_into_its_first_source(self) -> None:
+        rows = lambda a: [rec("mul", a=a), rec("add", a=a, g=True, x="mul"),
+                          rec("addDual", a=a, g=True, x="add")]
+        d = cmp(rows(["simp"]), rows([]))
+        assert [(it.name, sorted(it.copies)) for it in d.items["attrs"]] == [
+            ("mul", ["add", "addDual"])]
+
+    def test_duals_that_name_each_other_stay_apart(self) -> None:
+        """`to_dual` records both directions, and `g` can be wrong, so `x` can form a cycle."""
+        rows = lambda a: [rec("le", a=a, g=True, x="ge"), rec("ge", a=a, g=True, x="le")]
+        assert names(cmp(rows(["simp"]), rows([])), "attrs") == ["ge", "le"]
+
+    def test_reordered_copies_fold_when_the_same_binders_moved(self) -> None:
+        def rows(order: str) -> list[dict]:
+            stmt = {"old": "∀ {α : Type u} [inst : C α] {x : α}, ⊥ OP x = ⊥",
+                    "new": "∀ {α : Type u} {x : α} [inst : C α], ⊥ OP x = ⊥"}[order]
+            t = 1000 if order == "old" else 1001
+            return [rec("bot_mul", t=t, s=stmt.replace("C", "Mul").replace("OP", "*")),
+                    rec("bot_add", t=t, s=stmt.replace("C", "Add").replace("OP", "+"),
+                        g=True, x="bot_mul")]
+        d = cmp(rows("old"), rows("new"))
+        assert [(it.name, it.copies) for it in d.items["reordered"]] == [("bot_mul", ["bot_add"])]
+        assert len(d.tiers["T3r"]) == 2
+
+    def test_reordered_copies_that_moved_other_binders_stay_apart(self) -> None:
+        base = [rec("f", s="∀ {a : α} {b : α} {c : α}, P a b c"),
+                rec("g", s="∀ {a : α} {b : α} {c : α}, Q a b c", g=True, x="f")]
+        head = [rec("f", t=2, s="∀ {b : α} {a : α} {c : α}, P a b c"),
+                rec("g", t=2, s="∀ {a : α} {c : α} {b : α}, Q a b c", g=True, x="f")]
+        assert names(cmp(base, head), "reordered") == ["f", "g"]
 
 
 class TestRenameInvariance:

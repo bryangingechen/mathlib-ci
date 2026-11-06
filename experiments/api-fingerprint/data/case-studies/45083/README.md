@@ -28,9 +28,11 @@ put in the PR's summary comment.
 ## Result
 
 **Shape: mixed (binder permutations + attribute changes).** 4 instances lowered to priority 90;
-4 lemmas whose arguments are now in another order (T3r). **Nothing needs attention**, which is
-right. When first recorded, the 4 lemmas read as "statements changed" (T4); see *What it says
-about the tool*.
+4 lemmas whose arguments are now in another order (T3r). Half of each are additive copies,
+listed under their sources, so the report reads "2 statements with arguments reordered (+2
+generated copies); 2 attribute changes (+2 generated copies)". **Nothing needs attention**,
+which is right. When first recorded, the 4 lemmas read as "statements changed" (T4), and each
+priority change as two attributes; see *What it says about the tool*.
 
 CI's Lean declarations diff for the same commit, in the PR's summary comment, says "+0 / −0,
 _No declaration differences._" That is true of names, since both changes keep every name.
@@ -117,15 +119,26 @@ came with the lemmas, in #19811 (`d9df436`, 2024-12-09).
   (`FINDINGS.md`, *Moves rename universes*), so that difference is not what changed the hash.
   T3r items have no diff, so this no longer shows here. A T4 diff still prints universes as
   they are.
-* **A priority change could say so.** `+instance:90 −instance:1000` is right, but it reads as
-  two attributes. "Instance priority 1000 → 90" would say what happened. The two additive
-  copies could also be listed under their source, as generated from it (`x`), rather than as
-  two more changes.
+* **A priority change now says so.** When first recorded, each instance read
+  `+instance:90 −instance:1000`: right, but two attributes. It now reads "instance priority
+  1000 → 90". A change of reducibility likewise names both levels (`DESIGN.md`,
+  *Attributes*).
+* **Generated copies are listed under their source.** The two additive instances were two
+  more changes, and the two additive lemmas two more reorders, though `@[to_additive]` made
+  each from a declaration the PR changed in the same way. Now each source reads, for example,
+
+  > `Quantale.instMulLeftMono` — instance priority 1000 → 90 _(likewise
+  > `AddQuantale.instAddLeftMono`, generated from it)_
+
+  and the headline counts the copies apart. A copy is folded only if it is generated from its
+  source (`x` and `g`) and changed the same way: the same note for an attribute change, the
+  same binder positions moved for a reorder.
 * **The rollout steps.** With step 2's fields (no `s`), the comment lists the four lemmas
   under "statements changed" with no diff, and a reviewer has to go to the source to find out
   it is a reorder. Step 3's `s` makes them T3r, with what moved, and the shape's *statement
-  changes* becomes *binder permutations*. Step 4's `semhash` changes
-  nothing here, because nothing is renamed. Its statement hash is not blind to binder order,
+  changes* becomes *binder permutations*, and the additive lemmas fold under their sources.
+  The priority changes read in words, with their copies folded, from step 2: they need only
+  `a`, `x` and `g`. Step 4's `semhash` changes nothing here, because nothing is renamed. Its statement hash is not blind to binder order,
   so on its own it would not clear the four lemmas either.
 
 ## Files

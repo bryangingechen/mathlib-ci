@@ -154,12 +154,24 @@ names. Each item says what moved, and whether the explicit arguments kept their 
 reads 11,810 of the 12,124 recorded statements; the rest have no binders. No other recording
 changed.
 
-Not yet made, from #45083:
+Also made on 2026-11-05 (`DESIGN.md`, *Attributes* and *How differences are assigned*):
 
-* T4 statement diffs print universe names as they are, so a universe renamed shows as a
-  change although the type hash ignores it;
-* a priority change reads `+instance:90 −instance:1000`, rather than "instance priority
-  1000 → 90", and generated copies are listed as separate changes.
+* attribute changes in words where the tag carries a parameter: "instance priority 1000 →
+  90", "now a global instance", "reducibility reducible → semireducible";
+* a generated translation that changed as its source did is listed under it, in *attributes
+  changed* and *arguments reordered*. #45083 now reads "2 statements with arguments reordered
+  (+2 generated copies); 2 attribute changes (+2 generated copies)". No other recording
+  changed.
+
+Not yet made:
+
+* from #45083: T4 statement diffs print universe names as they are, so a universe renamed
+  shows as a change although the type hash ignores it;
+* `simp` priority and phase, `@[simp ←]` and `ext` priority are not recorded, so changing
+  them goes unseen, and `@[simp]` → `@[simp ←]` reads as `−simp`. This needs the dumper
+  changed (`DESIGN.md`, *Attributes*);
+* copies are folded only in the two classes above. Docstrings and proofs of translations
+  change with their sources too, but nothing shows the change was the same.
 
 The published demo (`README.md`) predates these changes.
 

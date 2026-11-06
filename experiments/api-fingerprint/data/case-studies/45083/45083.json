@@ -2,7 +2,7 @@
  "sha": "5a3acccee3583c4a5430ca81c998837af390192a",
  "shape": "mixed: binder permutations + attribute changes",
  "shape_key": "mixed",
- "headline": "4 statements with arguments reordered; 4 attribute changes.",
+ "headline": "2 statements with arguments reordered (+2 generated copies); 2 attribute changes (+2 generated copies).",
  "declarations": {
   "base": 8,
   "head": 8
@@ -10,42 +10,36 @@
  "classes": {
   "reordered": [
    {
-    "name": "AddQuantale.add_bot",
-    "note": "`{x : α}` now before `[AddSemigroup α]`; explicit arguments keep their order",
-    "tier": "T3r"
-   },
-   {
-    "name": "AddQuantale.bot_add",
-    "note": "`{x : α}` now before `[AddSemigroup α]`; explicit arguments keep their order",
-    "tier": "T3r"
-   },
-   {
     "name": "Quantale.bot_mul",
     "note": "`{x : α}` now before `[Semigroup α]`; explicit arguments keep their order",
-    "tier": "T3r"
+    "tier": "T3r",
+    "copies": [
+     "AddQuantale.bot_add"
+    ]
    },
    {
     "name": "Quantale.mul_bot",
     "note": "`{x : α}` now before `[Semigroup α]`; explicit arguments keep their order",
-    "tier": "T3r"
+    "tier": "T3r",
+    "copies": [
+     "AddQuantale.add_bot"
+    ]
    }
   ],
   "attrs": [
    {
-    "name": "AddQuantale.instAddLeftMono",
-    "note": "+instance:90 −instance:1000"
-   },
-   {
-    "name": "AddQuantale.instAddRightMono",
-    "note": "+instance:90 −instance:1000"
-   },
-   {
     "name": "Quantale.instMulLeftMono",
-    "note": "+instance:90 −instance:1000"
+    "note": "instance priority 1000 → 90",
+    "copies": [
+     "AddQuantale.instAddLeftMono"
+    ]
    },
    {
     "name": "Quantale.instMulRightMono",
-    "note": "+instance:90 −instance:1000"
+    "note": "instance priority 1000 → 90",
+    "copies": [
+     "AddQuantale.instAddRightMono"
+    ]
    }
   ]
  }

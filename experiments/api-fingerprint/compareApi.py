@@ -336,6 +336,7 @@ class Item:
     tier: str = ""
     since: str = ""   # the deprecation date, where one is involved
     refs: list = field(default_factory=list)  # names mentioned in `note` / `warn`
+    copies: list = field(default_factory=list)  # translations with the same change (`fold_copies`)
 
 
 # key -> (heading, shape component). A component of None marks noise: listed, never shaped.
@@ -532,6 +533,97 @@ def is_instance(row: dict) -> bool:
 
 def is_auto_instance(row: dict) -> bool:
     return is_instance(row) and row["n"].rsplit(".", 1)[-1].startswith("inst")
+
+
+# Attributes whose tag carries a parameter (`instance:PRIO`, `reducibility:[LEVEL]`): a change
+# of parameter is one change, not an attribute added and another removed.
+PARAMETERISED_ATTRS = ("instance", "reducibility")
+
+
+def describe_attrs(before: list[str], after: list[str]) -> str:
+    """What changed between two attribute lists, in words where a tag carries a parameter:
+    "instance priority 1000 → 90", "reducibility reducible → semireducible". Other attributes
+    read as before, `+simp −ext`.
+
+    Only global instances are recorded, so losing `instance` may also mean the instance became
+    `scoped`; and `semireducible` is the level a declaration has when no tag is recorded."""
+    def split(tags: list[str]) -> tuple[dict, set]:
+        params, plain = {}, set()
+        for t in tags:
+            kind, sep, p = t.partition(":")
+            if sep and kind in PARAMETERISED_ATTRS:
+                params[kind] = p.strip("[]")
+            else:
+                plain.add(t)
+        return params, plain
+
+    (bp, bs), (hp, hs) = split(before), split(after)
+    out = []
+    bi, hi = bp.get("instance"), hp.get("instance")
+    if bi and hi and bi != hi:
+        out.append(f"instance priority {bi} → {hi}")
+    elif hi and not bi:
+        out.append("now a global instance" + (f", priority {hi}" if hi != "1000" else ""))
+    elif bi and not hi:
+        out.append("no longer a global instance")
+    br, hr = bp.get("reducibility", "semireducible"), hp.get("reducibility", "semireducible")
+    if br != hr:
+        out.append(f"reducibility {br} → {hr}")
+    tags = [f"+{a}" for a in sorted(hs - bs)] + [f"−{a}" for a in sorted(bs - hs)]
+    if tags:
+        out.append(" ".join(tags))
+    return "; ".join(out)
+
+
+def reorder_positions(delta: "Delta", n: str) -> tuple[int, ...] | None:
+    """Where each of `n`'s binders at the head was at the base, by position: the same for a
+    translation as for its source, though the binders' text differs."""
+    moved = binder_reorder(delta.base[n].get("s") or "", delta.head[n].get("s") or "")
+    if not moved:
+        return None
+    old, new = moved
+    used: list[int] = []
+    for b in new:  # a binder can occur twice, as `[Fact p]` might
+        used.append(next(i for i, a in enumerate(old) if a == b and i not in used))
+    return tuple(used)
+
+
+# Classes in which a generated translation that changed exactly as its source did is listed
+# under the source rather than as a change of its own, and what "exactly" means for each.
+FOLD_COPIES = {
+    "attrs": lambda delta, src, copy: src.note == copy.note,
+    "reordered": lambda delta, src, copy: ((p := reorder_positions(delta, src.name)) is not None
+                                           and p == reorder_positions(delta, copy.name)),
+}
+
+
+def fold_copies(delta: "Delta", cls: str) -> None:
+    """List each generated translation (`g`, with `x` its source) under its source when both
+    are in `cls` and changed the same way: `@[to_additive]` copies an instance's priority, so
+    lowering one lowers both, and it translates a statement, so reordering one's arguments
+    reorders both (#45083). A chain of translations folds into its first source. `to_dual`
+    records both directions, so two names that are each other's `x` stay apart."""
+    its = {it.name: it for it in delta.items.get(cls, [])}
+    if not its:
+        return
+
+    def source(n: str) -> str | None:
+        r = delta.head.get(n, {})
+        x = r.get("x")
+        return (x if r.get("g") and x in its and x != n and not its[n].warn
+                and FOLD_COPIES[cls](delta, its[x], its[n]) else None)
+
+    root = {}
+    for n in its:
+        seen, p = [n], n
+        while (q := source(p)) and q not in seen:
+            seen.append(q)
+            p = q
+        root[n] = n if q else p  # a cycle: fold nothing
+    for n, r in root.items():
+        if r != n:
+            its[r].copies.append(n)
+    delta.items[cls] = [it for it in delta.items[cls] if root[it.name] == it.name]
 
 
 def translation_partners(decls: dict) -> dict:
@@ -835,10 +927,8 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         if (b["k"] == "thm" and tier in ("T1", "T1s") and pk
                 and sem_of(b, "st") == sem_of(h, "st") and sem_of(b, pk) != sem_of(h, pk)):
             delta.add("proof", Item(n))
-        if b["a"] != h["a"]:
-            plus = sorted(set(h["a"]) - set(b["a"]))
-            minus = sorted(set(b["a"]) - set(h["a"]))
-            delta.add("attrs", Item(n, " ".join([f"+{a}" for a in plus] + [f"−{a}" for a in minus])))
+        if b["a"] != h["a"] and (note := describe_attrs(b["a"], h["a"])):
+            delta.add("attrs", Item(n, note))
         # An alias's docstring is generated from its target's name unless written by hand, so
         # re-pointing one changes it. Only hashes are recorded, so a hand-written alias
         # docstring reworded in the same PR goes unreported.
@@ -885,10 +975,17 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             delta.add("mod-deprecated", it)
         if bmods[m].get("md") != hmods[m].get("md"):
             delta.add("mod-doc", Item(m, "lost" if hmods[m].get("md") is None else "changed"))
+    for cls in FOLD_COPIES:
+        fold_copies(delta, cls)
     return delta
 
 
 # ----------------------------------------------------------------- summaries
+
+
+def and_list(xs: list[str]) -> str:
+    """`a`, `a and b`, `a, b and c`."""
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
 
 def since_range(items: list[Item]) -> tuple[str, str] | None:
@@ -943,8 +1040,10 @@ def headline(delta: Delta) -> str:
     if shape == "de-duplication":
         return (f"{delta.count('dedup')} declarations are now generated by a translation "
                 "attribute; no name, statement, attribute or docstring was lost.")
-    counts = [f"{len(its)} {COUNT_WORDS[c][len(its) != 1]}" for c in CLASSES
-              if (its := delta.items.get(c)) and CLASSES[c][1]]
+    counts = [f"{len(its)} {COUNT_WORDS[c][len(its) != 1]}"
+              + (f" (+{k} generated cop{'y' if k == 1 else 'ies'})"
+                 if (k := sum(len(it.copies) for it in its)) else "")
+              for c in CLASSES if (its := delta.items.get(c)) and CLASSES[c][1]]
     return "; ".join(counts) + "."
 
 
@@ -969,6 +1068,8 @@ def report(delta: Delta, args) -> None:
         limit = None if args.verbose or cls not in ("aux", "noise-stmt", "dedup") else 10
         for it in items[:limit]:
             extra = f"  [{it.note}]" if it.note else ""
+            if it.copies:
+                extra += f"  (likewise {and_list(it.copies)}, generated from it)"
             folded = delta.folded.get(it.name)
             if folded:
                 extra += f"  (+{len(folded)} under it)"

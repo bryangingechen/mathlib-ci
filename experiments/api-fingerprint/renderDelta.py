@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-from compareApi import CLASSES, Delta, Item
+from compareApi import CLASSES, Delta, Item, and_list
 
 MAX_ITEMS_PER_CLASS = 40
 MAX_STATEMENT_DIFFS = 10
@@ -79,6 +79,8 @@ def line(it: Item, delta: Delta, show_warn: bool = False) -> str:
         # Notes and warnings name up to three declarations, so they get more room than a
         # single name, but stay bounded: a deprecation message can end up in a note.
         s += " — " + with_refs(note, it.refs, limit=NOTE_LIMIT)
+    if it.copies:
+        s += f" _(likewise {and_list([code(c) for c in it.copies])}, generated from it)_"
     folded = delta.folded.get(it.name)
     if folded:
         s += f" _(and {len(folded)} declaration{'s' * (len(folded) != 1)} under it)_"
