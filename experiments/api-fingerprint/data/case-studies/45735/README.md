@@ -24,29 +24,29 @@ put in the PR's summary comment.
 
 ## Result
 
-**Shape: mixed (removals + deprecations + deprecation removal + docstring changes).** 307
-deprecations; 4 removals without deprecation; 22 renames without an alias; 3 older
-deprecations re-pointed; 4 deprecated declarations removed; 15 docstring changes; 7 module
-docstring changes. **30 items need attention, and every one is real.**
+**Shape: mixed (removals + deprecations + docstring changes).** 303 deprecations; 4 removals
+without deprecation; 22 renames without an alias; 4 deprecated aliases renamed; 3 older
+deprecations re-pointed; 15 docstring changes; 7 module docstring changes. **34 items need
+attention, and every one is real.** 30 were flagged when it was recorded. The other 4, older
+deprecated aliases that the find-and-replace renamed, were found by checking the source, and
+have been flagged since the comparator gained *deprecated alias renamed* (2026-11-06).
 
-Of the 307 deprecations, 299 pass every check: 296 state what the old name stated up to renamed
+Of the 303 deprecations, 299 pass every check: 296 state what the old name stated up to renamed
 dependencies (T1s), and 3 state exactly what it did (T1). 4 are aliases of the wrong
-declaration, flagged. The other 4 are old deprecated aliases renamed by the find-and-replace,
-which are not flagged; see *Four older deprecated aliases renamed*. The docstring changes are
-the rename in prose. The 3 older deprecations re-pointed are right.
+declaration, flagged. The docstring changes are the rename in prose. The 3 older deprecations
+re-pointed are right.
 
 CI's Lean declarations diff for the same commit, in the PR's summary comment, says
 "**+333** new declarations, **−30** removed declarations". Those are this comparison's counts
-too, but the two sets of 30 are not the same:
+too:
 
-* CI's 30 removed names are 26 of the 30 flagged items, plus the 4 older deprecated aliases
-  that the find-and-replace renamed.
+* CI's 30 removed names are 30 of the 34 flagged items.
 * The other 4 flagged items are aliases that point at the wrong declaration. Their names
   exist on both sides, so a diff of names cannot show them.
 * CI's list stops at 200 of its 363 lines, which show 15 of the 30 removals. It says nothing
   about which of them matter.
 
-## The 30 items, by cause
+## The 34 items, by cause
 
 Each cause was found by checking the items against the source at both commits. The two script
 causes were then reproduced with the script itself, by `addDeprecations.sh` in this directory.
@@ -58,6 +58,7 @@ causes were then reproduced with the script itself, by `addDeprecations.sh` in t
 | class fields not deprecated | 4 | `ContinuousENorm.continuous_enorm`, `ENormSMulClass.enorm_smul`, `ENormedCommMonoid.enorm_eq_zero` and its additive copy | alias them as commit 7 did the others |
 | additive name not given on the alias | 2 | `enorm_map`, `enorm_norm` | name the additive form on the multiplicative alias |
 | alias resolves past a `protected` target | 2 | `StronglyMeasurable.enorm`, `AEStronglyMeasurable.enorm` | write the target in full, as #45536 did for `nnnorm` |
+| the find-and-replace renamed older deprecated aliases | 4 | `enorm_eq_nnnorm`, `ofReal_norm_eq_enorm`, `ofReal_norm_eq_enorm'`, `ContinuousLinearMap.le_opNorm_enorm` | restore the old names |
 
 `showDecls.py 45735/45735 --flagged`, run from `data/case-studies/`, prints what both sides
 recorded for each. Line numbers below are under `Mathlib/`, at the head.
@@ -166,7 +167,7 @@ holds for `AEStronglyMeasurable.enorm` (`…/AEStronglyMeasurable.lean:531`). A 
 in each file, is the `nnnorm` alias that #45536 fixed the same way after this report flagged
 it (`../45536/README.md`). Both new aliases also dropped the `protected` of the old theorem.
 
-## Four older deprecated aliases renamed, which the comparator does not flag
+### Older deprecated aliases renamed: 4
 
 The find-and-replace also matched five older deprecated aliases whose own names contain
 `enorm`. It renamed each one, so the name that downstream code still uses is gone, and a new
@@ -188,10 +189,17 @@ the `alias`, which the script does see. At the head its old name is back, deprec
 is invisible to the script: the hyphens in its date
 fail the `^-[^+-]*` that must come before `alias` (`addDeprecations.sh`, `OldAlias.lean`).
 
-The comparator puts the two halves of each in classes it does not flag. The old names are
-*removed, were deprecated*, flagged only with `--cutoff`. The new names are *newly deprecated*,
-as "new deprecated alias → `ofReal_norm`; `since` is 165 days before the PR". In the comment,
-three of the four new names are behind "…and 226 more".
+The comparator pairs the two halves of each: a removed deprecated name, and a new name that
+arrives deprecated with the same target and statement. Here the `since` dates match too. Each
+pair is one item, *deprecated alias renamed*, under the old name:
+
+> * `enorm_eq_nnnorm` — deprecated alias renamed to `eNorm_eq_nnnorm`, so code using the old
+>   name now fails instead of warning; keep the old name
+
+When this was recorded the comparator had no such class, and the halves landed in two classes
+it does not flag. The old names were *removed, were deprecated*, flagged only with `--cutoff`.
+The new names were *newly deprecated*, as "new deprecated alias → `ofReal_norm`; `since` is 165
+days before the PR", and in the comment three of the four were behind "…and 226 more".
 
 ## Smaller things, not flagged
 
@@ -205,7 +213,7 @@ three of the four new names are behind "…and 226 more".
 
 ## What it says about the tool
 
-* **Every item was real, and together they gave the causes.** The 30 items fall into five
+* **Every item was real, and together they gave the causes.** The 34 items fall into six
   causes, two of them bugs in `add_deprecations.sh` that can hit any rename made with it.
   The script's last change was #29628 (2025-09), and no issue mentions either bug. Its summary
   lists the alias for a name that ends its line as if it had been written, so it gave the
@@ -215,12 +223,14 @@ three of the four new names are behind "…and 226 more".
   #45536's write-up proposed a warning that says why and what to write: "resolves to the root
   `ENorm.eNorm`; `StronglyMeasurable.eNorm`, which states what the old name did, is
   `protected`, so write it in full". Not yet made.
-* **It misses a renamed deprecated alias.** The old name is *removed, were deprecated* and the
-  new one *newly deprecated*, neither flagged without `--cutoff`. `renameChains.py` shows the
-  new names as "born deprecated → existing name" (4). A new class could pair them: a removed
-  deprecated name, and a new name already deprecated with the same target (or the target's
-  rename) and the same statement. That reads "deprecated alias renamed to `eNorm_eq_nnnorm`:
-  the old name is gone, and the new one never existed", flagged regardless of `--cutoff`.
+* **It missed a renamed deprecated alias, and now flags one.** When recorded, the old name was
+  *removed, were deprecated* and the new one *newly deprecated*, neither flagged without
+  `--cutoff`. `renameChains.py` showed the new names as "born deprecated → existing name" (4).
+  *Deprecated alias renamed* now pairs a removed deprecated name with a new name already
+  deprecated whose target is the same, or where the old target now points, and which states
+  the same. It is flagged whatever `--cutoff` says. With a cutoff the old alias had passed, it
+  says to remove the new name instead of restoring the old one. Only #45735 has such a pair
+  among the recordings.
 * **A rename whose alias went to a neighbour reads as a removal.** `coe_le_enorm` is "removed
   without a deprecation", not "renamed to `coe_le_eNorm`", because two names hold its old
   statement: `coe_le_eNorm`, and `enorm_lt_coe`, the alias meant for it. The rename pairing
@@ -239,9 +249,9 @@ three of the four new names are behind "…and 226 more".
 
   | fields | needs attention | of which a deprecation check fails | false |
   |---|---|---|---|
-  | step 2: no `s`, no `semhash` | 326 | 300 | 296 |
-  | step 3: adds `s` | 33 | 7 | 3 |
-  | step 4: adds `semhash` | 30 | 4 | 0 |
+  | step 2: no `s`, no `semhash` | 330 | 300 | 296 |
+  | step 3: adds `s` | 37 | 7 | 3 |
+  | step 4: adds `semhash` | 34 | 4 | 0 |
 
   At step 2, a renamed constant changes the type hash of every statement that mentions it,
   and the 4 real deprecation failures are among 300. Step 3 does far better here than on
@@ -250,7 +260,9 @@ three of the four new names are behind "…and 226 more".
   `measurable_enorm` names it outright (`Measurable enorm`), and two `HasFiniteIntegral`
   lemmas name an auto-param helper renamed with them (`of_bounded_enorm._auto_1`). At step 3 the comparator also lacks `semhash` to pair two
   renames, so `ContinuousENorm.continuous_enorm` and `lintegral_enorm_condExp_indicator` read
-  as removals. All 30 real items are flagged at step 3.
+  as removals. All 34 real items are flagged at every step. At step 2 the two halves of a
+  renamed deprecated alias never state the same, since the type hash changes with the rename,
+  but each is a plain alias with its target's type hash on its own side, and that pairs them.
 
 ## Reproducing it
 

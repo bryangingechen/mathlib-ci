@@ -313,6 +313,7 @@ belongs to a shape component, or to none for noise.
 | removed without deprecation | removals | always; worded as a decision for instances | 2 |
 | renamed without a deprecated alias | removals | always | 2 |
 | deprecated alias made under another name (the old name has none) | removals | always | 2 |
+| deprecated alias renamed (an older alias's name is gone, and a new one arrives deprecated) | removals | always; past the `--cutoff`, worded as removing the new name | 2 |
 | modules deleted without `deprecated_module` | removals | always | 2 |
 | statements changed under the same name (T4) | statement changes | when the old statement moved to another name; otherwise listed first, open, with a diff | 3 (held back in step 2) |
 | binders permuted under the same name (T3) | binder permutations | no | 3 |
@@ -358,6 +359,14 @@ How differences are assigned:
   under another: *deprecated alias made under another name*. In #45536 at `72bf0a4` a bare
   `@[to_additive]` on the alias of `nnnorm_zpow_abs` made `nnnorm_zsmul_abs`, and
   `nnnorm_abs_zsmul` was left with none (`data/case-studies/45536-72bf0a4/`).
+* **A removed deprecated name and a new name arriving deprecated** are one *deprecated alias
+  renamed* when the new one points where the old one did, or where that target now points,
+  and states the same. A rename's find-and-replace does this to older aliases whose own names
+  hold the old word: #45735 renamed `enorm_eq_nnnorm`, deprecated six days before, to
+  `eNorm_eq_nnnorm`. The item is the old name's, and neither half is counted elsewhere. At
+  rollout step 2 the halves never state the same, since the rename changes the type hash, so
+  two plain aliases each with its target's type hash on its own side also pair. Of two
+  candidates, the one with the old `since` is taken.
 * **Each old name is described by two pointers** (`FINDINGS.md`, *Rename chains*): where it
   points now, and which name states its old statement. When a deprecated alias's statement
   changed (T4) and a new name states the old one, that name is the likely intended target.

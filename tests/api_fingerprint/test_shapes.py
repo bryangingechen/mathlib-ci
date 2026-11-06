@@ -251,6 +251,91 @@ class TestRemovals:
         assert d.shape() == "no API change"
 
 
+class TestDeprecatedAliasRenamed:
+    """#45735: a rename's find-and-replace also renamed older deprecated aliases whose own names
+    held the old word, so `enorm_eq_nnnorm` became `eNorm_eq_nnnorm`, deprecated as before."""
+
+    ALIAS = {"k": "plain"}
+
+    def alias(self, name: str, to: str, since: str = "2026-05-25", **over: object) -> dict:
+        return rec(name, dep=dep(since, to=to), al=self.ALIAS | {"of": to}, **over)
+
+    def test_the_old_and_new_names_are_one_item(self) -> None:
+        base = [rec("ofReal_norm", t=1), self.alias("ofReal_norm_eq_enorm", "ofReal_norm", t=1)]
+        head = [rec("ofReal_norm", t=1), self.alias("ofReal_norm_eq_eNorm", "ofReal_norm", t=1)]
+        d = cmp(base, head)
+        it = d.items["dep-renamed"][0]
+        assert it.name == "ofReal_norm_eq_enorm"
+        assert it.note == "now ofReal_norm_eq_eNorm, deprecated 2026-05-25 → ofReal_norm"
+        assert it.warn == ("deprecated alias renamed to ofReal_norm_eq_eNorm, so code using the old "
+                           "name now fails instead of warning; keep the old name")
+        assert it.refs == ["ofReal_norm_eq_eNorm", "ofReal_norm"]
+        assert d.shape() == "removals"
+        assert not d.items.get("dep-removed") and not d.items.get("deprecated")
+        assert not d.items.get("added")
+
+    def test_its_target_renamed_in_the_same_pr(self) -> None:
+        """The old alias pointed at `bar_enorm`, which this PR renames to `bar_eNorm` and
+        deprecates; the renamed alias points at `bar_eNorm`."""
+        base = [rec("bar_enorm", t=1), self.alias("foo_enorm", "bar_enorm", t=1)]
+        head = [self.alias("bar_enorm", "bar_eNorm", since="2026-11-06", t=1),
+                rec("bar_eNorm", t=1), self.alias("foo_eNorm", "bar_eNorm", t=1)]
+        d = cmp(base, head)
+        assert [(it.name, it.refs) for it in d.items["dep-renamed"]] == [
+            ("foo_enorm", ["foo_eNorm", "bar_eNorm"])]
+        assert names(d, "deprecated") == ["bar_enorm"]
+
+    def test_not_paired_when_the_statement_differs(self) -> None:
+        """A deprecated alias removed and another added, stating something else: a removal
+        and a new deprecation, as before."""
+        base = [rec("t", t=1), self.alias("old", "t", t=1, s="A")]
+        head = [rec("t", t=1), self.alias("new", "t", t=2, s="B")]
+        d = cmp(base, head)
+        assert names(d, "dep-removed") == ["old"] and names(d, "deprecated") == ["new"]
+        assert not d.items.get("dep-renamed")
+
+    def test_paired_by_their_targets_without_s_or_semhash(self) -> None:
+        """At rollout step 2 the rename changes the type hash of every statement that mentions
+        the renamed constant, so the two sides' aliases never state the same. Each is a plain
+        alias stating what its target states on its own side, though."""
+        base = [rec("t", t=1, s=None), self.alias("old", "t", t=1, s=None)]
+        head = [rec("t", t=2, s=None), self.alias("new", "t", t=2, s=None)]
+        d = cmp(base, head)
+        assert [(it.name, it.refs[0]) for it in d.items["dep-renamed"]] == [("old", "new")]
+
+    def test_not_paired_by_targets_unless_plain_aliases(self) -> None:
+        """An `Iff` alias's `.mp` states something other than its target."""
+        fwd = {"k": "forward"}
+        base = [rec("t", t=1, s=None), rec("old", dep=dep(to="t"), al=fwd | {"of": "t"}, t=1, s=None)]
+        head = [rec("t", t=2, s=None), rec("new", dep=dep(to="t"), al=fwd | {"of": "t"}, t=2, s=None)]
+        d = cmp(base, head)
+        assert names(d, "dep-removed") == ["old"] and not d.items.get("dep-renamed")
+
+    def test_not_paired_when_the_target_differs(self) -> None:
+        base = [rec("t1", t=1), rec("t2", t=1), self.alias("old", "t1", t=1)]
+        head = [rec("t1", t=1), rec("t2", t=1), self.alias("new", "t2", t=1)]
+        d = cmp(base, head)
+        assert names(d, "dep-removed") == ["old"] and not d.items.get("dep-renamed")
+
+    def test_the_same_since_is_preferred(self) -> None:
+        base = [rec("t", t=1), self.alias("a_enorm", "t", since="2026-05-25", t=1)]
+        head = [rec("t", t=1), self.alias("a_eNorm", "t", since="2026-05-25", t=1),
+                self.alias("a_added", "t", since="2026-01-01", t=1)]
+        d = cmp(base, head)
+        assert [it.refs[0] for it in d.items["dep-renamed"]] == ["a_eNorm"]
+        assert names(d, "deprecated") == ["a_added"]
+
+    def test_past_the_cutoff_the_new_name_should_go(self) -> None:
+        """The old alias could have been removed, so the fix is to drop the new name, not to
+        restore the old one."""
+        base = [rec("t", t=1), self.alias("old", "t", since="2026-01-01", t=1)]
+        head = [rec("t", t=1), self.alias("new", "t", since="2026-01-01", t=1)]
+        d = cmp(base, head, cutoff=datetime.date(2026, 3, 31))
+        assert d.items["dep-renamed"][0].warn == (
+            "deprecated alias renamed to new; deprecated 2026-01-01, before the cutoff "
+            "2026-03-31, so remove new rather than restore the old name")
+
+
 class TestNameShuffle:
     """#38489's pattern: `foo` becomes `foo_univ` and `foo'` takes over the name `foo`."""
 

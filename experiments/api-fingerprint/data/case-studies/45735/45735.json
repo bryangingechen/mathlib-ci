@@ -1,8 +1,8 @@
 {
  "sha": "9b01678adc542bbbf4b0ff558d702c11d7e381ef",
- "shape": "mixed: removals + deprecations + deprecation removal + docstring changes",
+ "shape": "mixed: removals + deprecations + docstring changes",
  "shape_key": "mixed",
- "headline": "4 removals without deprecation; 22 renames without an alias; 307 deprecations; 3 older deprecations re-pointed; 4 deprecated declarations removed; 15 docstring changes; 7 module docstring changes.",
+ "headline": "4 removals without deprecation; 22 renames without an alias; 4 deprecated aliases renamed; 303 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.",
  "declarations": {
   "base": 639,
   "head": 942
@@ -2751,70 +2751,46 @@
     "refs": [
      "tsum_of_eNorm_bounded"
     ]
-   },
-   {
-    "name": "ContinuousLinearMap.le_opNorm_eNorm",
-    "note": "new deprecated alias → ContinuousLinearMap.le_opENorm; `since` is 132 days before the PR",
-    "since": "2026-06-27",
-    "refs": [
-     "ContinuousLinearMap.le_opENorm"
-    ]
-   },
-   {
-    "name": "eNorm_eq_nnnorm",
-    "note": "new deprecated alias → eNorm_eq_nnNorm",
-    "since": "2026-10-31",
-    "refs": [
-     "eNorm_eq_nnNorm"
-    ]
-   },
-   {
-    "name": "ofReal_norm_eq_eNorm",
-    "note": "new deprecated alias → ofReal_norm; `since` is 165 days before the PR",
-    "since": "2026-05-25",
-    "refs": [
-     "ofReal_norm"
-    ]
-   },
-   {
-    "name": "ofReal_norm_eq_eNorm'",
-    "note": "new deprecated alias → ofReal_norm'; `since` is 165 days before the PR",
-    "since": "2026-05-25",
-    "refs": [
-     "ofReal_norm'"
-    ]
    }
   ],
-  "dep-removed": [
+  "dep-renamed": [
    {
     "name": "ContinuousLinearMap.le_opNorm_enorm",
-    "note": "deprecated 2026-06-27 → ContinuousLinearMap.le_opENorm",
+    "note": "now ContinuousLinearMap.le_opNorm_eNorm, deprecated 2026-06-27 → ContinuousLinearMap.le_opENorm",
+    "warn": "deprecated alias renamed to ContinuousLinearMap.le_opNorm_eNorm, so code using the old name now fails instead of warning; keep the old name",
     "since": "2026-06-27",
     "refs": [
+     "ContinuousLinearMap.le_opNorm_eNorm",
      "ContinuousLinearMap.le_opENorm"
     ]
    },
    {
     "name": "enorm_eq_nnnorm",
-    "note": "deprecated 2026-10-31 → eNorm_eq_nnNorm",
+    "note": "now eNorm_eq_nnnorm, deprecated 2026-10-31 → eNorm_eq_nnNorm",
+    "warn": "deprecated alias renamed to eNorm_eq_nnnorm, so code using the old name now fails instead of warning; keep the old name",
     "since": "2026-10-31",
     "refs": [
+     "eNorm_eq_nnnorm",
      "eNorm_eq_nnNorm"
     ]
    },
    {
     "name": "ofReal_norm_eq_enorm",
-    "note": "deprecated 2026-05-25 → ofReal_norm",
+    "note": "now ofReal_norm_eq_eNorm, deprecated 2026-05-25 → ofReal_norm",
+    "warn": "deprecated alias renamed to ofReal_norm_eq_eNorm, so code using the old name now fails instead of warning; keep the old name",
     "since": "2026-05-25",
     "refs": [
+     "ofReal_norm_eq_eNorm",
      "ofReal_norm"
     ]
    },
    {
     "name": "ofReal_norm_eq_enorm'",
-    "note": "deprecated 2026-05-25 → ofReal_norm'",
+    "note": "now ofReal_norm_eq_eNorm', deprecated 2026-05-25 → ofReal_norm'",
+    "warn": "deprecated alias renamed to ofReal_norm_eq_eNorm', so code using the old name now fails instead of warning; keep the old name",
     "since": "2026-05-25",
     "refs": [
+     "ofReal_norm_eq_eNorm'",
      "ofReal_norm'"
     ]
    }

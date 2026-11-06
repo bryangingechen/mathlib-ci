@@ -294,23 +294,24 @@ FIELDS_AT_9B01678 = {
 
 class Test45735:
     """`chore: rename enorm to eNorm`, at `9b01678adc54`, the follow-up to #45536, recorded
-    before any review: 307 deprecations and 30 items that need a reviewer, every one real. Two
+    before any review: 303 deprecations and 34 items that need a reviewer, every one real. Two
     causes are bugs in mathlib's `add_deprecations.sh`; two are #45536's patterns again
-    (`45735/README.md`, *The 30 items, by cause*)."""
+    (`45735/README.md`, *The 34 items, by cause*). 30 were flagged when it was recorded; the
+    other 4, older deprecated aliases that the find-and-replace renamed, have been flagged since
+    *deprecated alias renamed* was added."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
         return delta("45735")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == ("mixed: removals + deprecations + deprecation removal"
-                             " + docstring changes")
+        assert d.shape() == "mixed: removals + deprecations + docstring changes"
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "deprecated": 307, "removed": 4, "renamed": 22, "dep-removed": 4,
+            "deprecated": 303, "removed": 4, "renamed": 22, "dep-renamed": 4,
             "dep-retargeted": 3, "doc": 15, "mod-doc": 7}
-        assert len(d.warnings()) == 30
+        assert len(d.warnings()) == 34
         tiers = collections.Counter(it.tier for it in d.items["deprecated"])
-        assert tiers == {"T1s": 296, "T1": 3, "T4": 4, "": 4}
+        assert tiers == {"T1s": 296, "T1": 3, "T4": 4}
         assert not d.items.get("statement") and not d.items.get("added")
 
     def test_renamed_without_alias(self, d: Delta) -> None:
@@ -366,19 +367,26 @@ class Test45735:
                    for it in wrong.values())
         assert all(d.head[it.old_stmt_at]["p"] for it in wrong.values())
 
-    def test_older_deprecated_aliases_renamed_unflagged(self, d: Delta) -> None:
+    def test_older_deprecated_aliases_renamed(self, d: Delta) -> None:
         """The find-and-replace renamed four older deprecated aliases, so the old names are
-        gone and the new ones arrive deprecated. Neither half is flagged without `--cutoff`.
-        A class that pairs them should change this test."""
-        gone = {it.name: it.refs[0] for it in d.items["dep-removed"]}
-        assert gone == {"enorm_eq_nnnorm": "eNorm_eq_nnNorm", "ofReal_norm_eq_enorm": "ofReal_norm",
-                        "ofReal_norm_eq_enorm'": "ofReal_norm'",
-                        "ContinuousLinearMap.le_opNorm_enorm": "ContinuousLinearMap.le_opENorm"}
-        born = {it.name: it for it in d.items["deprecated"] if "new deprecated alias" in it.note}
-        assert {n.replace("eNorm", "enorm"): it.refs[0] for n, it in born.items()} == gone
-        assert not any(it.warn for it in [*born.values(), *d.items["dep-removed"]])
-        for n in born:
-            assert n not in d.base and st(d.head[n]) == st(d.base[n.replace("eNorm", "enorm")]), n
+        gone and the new ones arrive deprecated, with the same target and `since`. Each pair is
+        one item, flagged, under the old name. Before *deprecated alias renamed*, the halves
+        were *removed, were deprecated* and *newly deprecated*, and neither was flagged."""
+        its = {it.name: it for it in d.items["dep-renamed"]}
+        assert {n: tuple(it.refs) for n, it in its.items()} == {
+            "enorm_eq_nnnorm": ("eNorm_eq_nnnorm", "eNorm_eq_nnNorm"),
+            "ofReal_norm_eq_enorm": ("ofReal_norm_eq_eNorm", "ofReal_norm"),
+            "ofReal_norm_eq_enorm'": ("ofReal_norm_eq_eNorm'", "ofReal_norm'"),
+            "ContinuousLinearMap.le_opNorm_enorm": ("ContinuousLinearMap.le_opNorm_eNorm",
+                                                    "ContinuousLinearMap.le_opENorm")}
+        for n, it in its.items():
+            new = it.refs[0]
+            assert it.warn == (f"deprecated alias renamed to {new}, so code using the old name "
+                               "now fails instead of warning; keep the old name"), n
+            assert n not in d.head and new not in d.base and st(d.head[new]) == st(d.base[n]), n
+            assert it.since == d.base[n]["dep"]["since"] == d.head[new]["dep"]["since"], n
+        assert not d.items.get("dep-removed")
+        assert not any("new deprecated alias" in it.note for it in d.items["deprecated"])
 
     def test_deprecated_aliases_lose_protected_unreported(self, d: Delta) -> None:
         """Three protected lemmas lost `protected` when deprecated, and nothing reports it, as

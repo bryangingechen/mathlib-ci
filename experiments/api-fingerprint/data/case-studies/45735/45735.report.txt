@@ -1,9 +1,9 @@
 base 45735.base.jsonl: 639 declarations
 head 45735.head.jsonl: 942 declarations
-SHAPE: mixed: removals + deprecations + deprecation removal + docstring changes
-       4 removals without deprecation; 22 renames without an alias; 307 deprecations; 3 older deprecations re-pointed; 4 deprecated declarations removed; 15 docstring changes; 7 module docstring changes.
+SHAPE: mixed: removals + deprecations + docstring changes
+       4 removals without deprecation; 22 renames without an alias; 4 deprecated aliases renamed; 303 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.
 
-NEEDS ATTENTION: 30
+NEEDS ATTENTION: 34
     !! coe_le_enorm: removed without a deprecation
     !! enorm_map: removed without a deprecation (its translation enorm_map' did get one)
     !! enorm_ne_top: removed without a deprecation
@@ -30,6 +30,10 @@ NEEDS ATTENTION: 30
     !! Submodule.enorm_starProjection_eq_infEDist: renamed to Submodule.eNorm_starProjection_eq_infEDist with no deprecated alias left behind
     !! coe_lt_enorm: renamed to coe_lt_eNorm with no deprecated alias left behind
     !! enorm_le_coe: renamed to eNorm_le_coe with no deprecated alias left behind
+    !! ContinuousLinearMap.le_opNorm_enorm: deprecated alias renamed to ContinuousLinearMap.le_opNorm_eNorm, so code using the old name now fails instead of warning; keep the old name
+    !! enorm_eq_nnnorm: deprecated alias renamed to eNorm_eq_nnnorm, so code using the old name now fails instead of warning; keep the old name
+    !! ofReal_norm_eq_enorm: deprecated alias renamed to ofReal_norm_eq_eNorm, so code using the old name now fails instead of warning; keep the old name
+    !! ofReal_norm_eq_enorm': deprecated alias renamed to ofReal_norm_eq_eNorm', so code using the old name now fails instead of warning; keep the old name
     !! MeasureTheory.AEStronglyMeasurable.enorm: alias of ENorm.eNorm, a definition; MeasureTheory.AEStronglyMeasurable.eNorm (new) states what the old name did
     !! MeasureTheory.StronglyMeasurable.enorm: alias of ENorm.eNorm, a definition; MeasureTheory.StronglyMeasurable.eNorm (new) states what the old name did
     !! enorm_lt_coe: alias of coe_le_eNorm, which states something else; eNorm_lt_coe (new) states what the old name did
@@ -65,7 +69,13 @@ renamed without a deprecated alias: 22
     coe_lt_enorm  [now coe_lt_eNorm]
     enorm_le_coe  [now eNorm_le_coe]
 
-newly deprecated: 307
+deprecated alias renamed: 4
+    ContinuousLinearMap.le_opNorm_enorm  [now ContinuousLinearMap.le_opNorm_eNorm, deprecated 2026-06-27 → ContinuousLinearMap.le_opENorm]
+    enorm_eq_nnnorm  [now eNorm_eq_nnnorm, deprecated 2026-10-31 → eNorm_eq_nnNorm]
+    ofReal_norm_eq_enorm  [now ofReal_norm_eq_eNorm, deprecated 2026-05-25 → ofReal_norm]
+    ofReal_norm_eq_enorm'  [now ofReal_norm_eq_eNorm', deprecated 2026-05-25 → ofReal_norm']
+
+newly deprecated: 303
     AEMeasurable.enorm  [alias → AEMeasurable.eNorm (new name)]
     BoundedContinuousFunction.enorm_eq_iSup_enorm  [alias → BoundedContinuousFunction.eNorm_eq_iSup_eNorm (new name)]
     Circle.enorm_coe  [alias → Circle.eNorm_coe (new name)]
@@ -379,21 +389,11 @@ newly deprecated: 307
     tsum_enorm_ne_top_iff_summable_nnNorm  [alias → tsum_eNorm_ne_top_iff_summable_nnNorm (new name)]
     tsum_enorm_ne_top_iff_summable_norm  [alias → tsum_eNorm_ne_top_iff_summable_norm (new name)]
     tsum_of_enorm_bounded  [alias → tsum_of_eNorm_bounded (new name)]
-    ContinuousLinearMap.le_opNorm_eNorm  [new deprecated alias → ContinuousLinearMap.le_opENorm; `since` is 132 days before the PR]
-    eNorm_eq_nnnorm  [new deprecated alias → eNorm_eq_nnNorm]
-    ofReal_norm_eq_eNorm  [new deprecated alias → ofReal_norm; `since` is 165 days before the PR]
-    ofReal_norm_eq_eNorm'  [new deprecated alias → ofReal_norm'; `since` is 165 days before the PR]
 
 older deprecations re-pointed: 3
     MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_not_aestronglyMeasurable_ennreal  [now → MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_not_aestronglyMeasurable (was → MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable, which this PR removes)]
     MeasureTheory.eLpNorm_mono_ae'  [now → MeasureTheory.eLpNorm_mono_eNorm_ae (was → MeasureTheory.eLpNorm_mono_enorm_ae, which this PR deprecates)]
     tsum_enorm_ne_top_iff_summable_nnnorm  [now → tsum_eNorm_ne_top_iff_summable_nnNorm (was → tsum_enorm_ne_top_iff_summable_nnNorm, which this PR deprecates)]
-
-removed, were deprecated: 4
-    ContinuousLinearMap.le_opNorm_enorm  [deprecated 2026-06-27 → ContinuousLinearMap.le_opENorm]
-    enorm_eq_nnnorm  [deprecated 2026-10-31 → eNorm_eq_nnNorm]
-    ofReal_norm_eq_enorm  [deprecated 2026-05-25 → ofReal_norm]
-    ofReal_norm_eq_enorm'  [deprecated 2026-05-25 → ofReal_norm']
 
 docstrings changed: 15
     ContinuousENorm  [reworded]
@@ -430,6 +430,6 @@ hand-written -> attribute-generated: 0
 
 ======================================================================
 VERDICT: not a pure de-duplication
-        8  declarations removed
-       22  declarations renamed
-      310  deprecations changed
+        4  declarations removed
+       26  declarations renamed
+      306  deprecations changed

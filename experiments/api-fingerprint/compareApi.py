@@ -361,7 +361,8 @@ CLASSES = {
     "removed":         ("removed without deprecation", "removals"),
     "renamed":         ("renamed without a deprecated alias", "removals"),
     "dep-misnamed":    ("deprecated alias made under another name", "removals"),
-    "mod-removed":     ("modules deleted without `deprecated_module`", "removals"),
+    "dep-renamed":     ("deprecated alias renamed", "removals"),
+    "mod-removed":    ("modules deleted without `deprecated_module`", "removals"),
     "statement":       ("statements changed under the same name", "statement changes"),
     "permuted":        ("binders permuted under the same name (T3)", "binder permutations"),
     "reordered":       ("arguments reordered under the same name (T3r)", "binder permutations"),
@@ -396,7 +397,8 @@ COUNT_WORDS = {
     "removed": ("removal without deprecation", "removals without deprecation"),
     "renamed": ("rename without an alias", "renames without an alias"),
     "dep-misnamed": ("alias made under another name", "aliases made under other names"),
-    "mod-removed": ("module deleted", "modules deleted"),
+    "dep-renamed": ("deprecated alias renamed", "deprecated aliases renamed"),
+    "mod-removed":("module deleted", "modules deleted"),
     "statement": ("statement changed", "statements changed"),
     "permuted": ("binder permutation", "binder permutations"),
     "reordered": ("statement with arguments reordered", "statements with arguments reordered"),
@@ -759,12 +761,56 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         if r.get("x") in accounted or ancestor_in(a, accounted):
             accounted.add(a)
 
+    # -- older deprecated aliases renamed. A rename's find-and-replace also matches deprecated
+    # aliases whose own names contain the old word, and renames them: in #45735,
+    # `enorm_eq_nnnorm`, deprecated six days before, became `eNorm_eq_nnnorm`. The old name,
+    # which code may still use, is gone, and the new one arrives deprecated. Pair a removed
+    # deprecated name with a new deprecated name that states what it did and points where it
+    # did, or where its target now points. Without `s` or `semhash` (rollout step 2), a renamed
+    # constant in the statement changes its type hash on one side only, so two plain aliases,
+    # each stating what its target states on its own side, also count as stating the same. Only
+    # the two names and their targets are read, all of which a pruned dump (`pruneDumps.py`)
+    # keeps.
+    def plain_alias_of(side: dict, r: dict, t: str | None) -> bool:
+        return ((r.get("al") or {}).get("k") == "plain" and t in side
+                and side[t]["k"] == r["k"] and side[t]["t"] == r["t"])
+
+    dep_renamed: dict = {}  # removed deprecated name -> the new deprecated name
+    born = [a for a in sorted(added) if head[a].get("dep") and a not in accounted]
+    for n in sorted(removed):
+        b = base[n]
+        if not b.get("dep") or b.get("rs"):
+            continue
+        bt = dep_target(b)
+        onward = dep_target(head[bt]) if bt in head else None
+        cands = [a for a in born if a not in dep_renamed.values()
+                 and (ht := dep_target(head[a])) in {bt, onward or bt}
+                 and (same_statement(b, head[a])
+                      or (plain_alias_of(base, b, bt) and plain_alias_of(head, head[a], ht)))]
+        if cands:
+            since = b["dep"].get("since")
+            dep_renamed[n] = next((a for a in cands if head[a]["dep"].get("since") == since),
+                                  cands[0])
+
     # -- removals
     rest_removed = []
     for n in sorted(removed):
         r = base[n]
         if r.get("rs"):
             delta.add("aux", Item(n, "removed"))
+        elif n in dep_renamed:
+            a, d = dep_renamed[n], r["dep"]
+            t, hs = dep_target(head[a]), head[a]["dep"].get("since") or ""
+            it = Item(n, f"now {a}, deprecated {hs or '(no date)'}" + (f" → {t}" if t else ""),
+                      since=hs, refs=[x for x in (a, t) if x])
+            since = parse_date(d.get("since"))
+            if cutoff and since and since <= cutoff:
+                it.warn = (f"deprecated alias renamed to {a}; deprecated {d['since']}, before the "
+                           f"cutoff {cutoff}, so remove {a} rather than restore the old name")
+            else:
+                it.warn = (f"deprecated alias renamed to {a}, so code using the old name now fails "
+                           "instead of warning; keep the old name")
+            delta.add("dep-renamed", it)
         elif r.get("dep"):
             d = r["dep"]
             it = Item(n, f"deprecated {d.get('since') or '(no date)'}"
@@ -787,7 +833,9 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         else:
             kept.append(n)
 
-    cands = sorted(a for a in added if a not in accounted and not head[a].get("rs"))
+    renamed_to = set(dep_renamed.values())
+    cands = sorted(a for a in added
+                   if a not in accounted and a not in renamed_to and not head[a].get("rs"))
     unmatched = set(cands)
 
     # A surviving name whose statement really changed (T4). If a new name now states what it
@@ -1114,7 +1162,7 @@ def dedup_verdict(delta: Delta) -> int:
     """The original check: is this a pure de-duplication? Prints the verdict, returns 0/1."""
     blocking = {
         "declarations removed": delta.count("removed", "dep-removed"),
-        "declarations renamed": delta.count("renamed", "dep-misnamed", "inst-named"),
+        "declarations renamed": delta.count("renamed", "dep-misnamed", "dep-renamed", "inst-named"),
         "declarations added": delta.count("added"),
         "statements changed (T4)": len(delta.tiers["T4"]),
         "values changed": delta.count("value"),
