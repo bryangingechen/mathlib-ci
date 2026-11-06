@@ -373,8 +373,13 @@ How differences are assigned:
   The warning names it, the name is not counted as an addition, and no diff is shown. Only new
   names are searched, so that a pruned case study classifies as its full dumps do. In
   #45536 at `72bf0a4`, `alias nnnorm_map := nnNorm_map` inside `namespace LinearIsometry`
-  resolves past the `protected` `LinearIsometry.nnNorm_map` to the root lemma. A shuffle reads
-  the same way from both ends: "now states what `foo'` did; its old statement moved to
+  resolves past the `protected` `LinearIsometry.nnNorm_map` to the root lemma. When that is
+  the cause, as it is when the intended target is `protected` and has the target's short
+  name, the warning says so and gives the line to write: "…, but is `protected`, so the short
+  name `nnNorm_map` skips it; write `protected alias nnnorm_map := LinearIsometry.nnNorm_map`",
+  with `protected` if the old name had it, or "write it in full" if the alias is in another
+  namespace. #45536's author took the warning without this for a false positive. A shuffle
+  reads the same way from both ends: "now states what `foo'` did; its old statement moved to
   `foo_univ`".
 * **An older deprecation whose target changed** is re-pointed, as a rename's find-and-replace
   does. An alias's docstring is generated from its target's name, so its docstring change is
@@ -394,6 +399,11 @@ For each new deprecation, the comparator checks what a reviewer checks today:
   statement passes.
 * **For a plain `alias`, the old declaration's attributes and docstring reached the new name.**
   `Iff` aliases (`.mp` / `.mpr` directions) are not checked.
+* **The old name's `protected` is kept.** A deprecation that drops it is flagged: `open Foo`
+  now brings the short name into scope, where it can clash with a root name. Reviewers asked
+  for it on #45536 and #45735, and #38489 merged with two. One that gains it is noted, not
+  flagged: `@[to_additive] protected alias` protects both copies, which #45735 needed for a
+  pair of fields only one of which had been protected.
 * **The `since` date** exists, parses, and is not after the PR's date (`--date`). It is noted
   if it is more than 30 days before the PR, because the removal clock starts at `since`.
 * **The target** is labelled as new in this PR or already existing. A target missing from the

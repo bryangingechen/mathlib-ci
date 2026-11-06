@@ -43,12 +43,17 @@ def test_44239_deletes_only_modules_deprecated_by_march() -> None:
 
 def test_38489_rename_with_no_alias_is_caught() -> None:
     """The real miss: `tsum_biUnion'` took over `tsum_biUnion`, whose statement moved to
-    `tsum_iUnion`, and no alias was left. #45070 added it afterwards."""
+    `tsum_iUnion`, and no alias was left. #45070 added it afterwards. Also, two `protected`
+    theorems became plain `alias`es when deprecated, so `open Summable` now brings
+    `tsum_union_disjoint` into scope; that went unnoticed and merged."""
     d = delta("38489")
     flagged = {it.name: it.warn for _, it in d.warnings()}
     assert "onto ENNReal.tsum_biUnion" in flagged["ENNReal.tsum_biUnion'"]
     assert "ENNReal.tsum_iUnion" in flagged["ENNReal.tsum_biUnion"]
-    assert len(flagged) == 2
+    for ns, n in (("Summable", "tsum_union_disjoint"), ("Multipliable", "tprod_union_disjoint")):
+        assert flagged[f"{ns}.{n}"] == (f"no longer `protected`, so `open {ns}` now brings "
+                                        f"`{n}` into scope; write `protected alias`")
+    assert len(flagged) == 4
 
 
 def test_45070_restoring_the_alias_is_a_deprecation() -> None:

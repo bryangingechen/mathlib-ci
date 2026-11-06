@@ -23,7 +23,8 @@ both sides recorded for each item.
 
 ## Files
 
-* `45536-72bf0a4.md`: the report, as it was posted on the PR on 2026-11-03.
+* `45536-72bf0a4.md`: the report as the comparator renders it now. A version of it was
+  posted on the PR on 2026-11-03; the warnings have since gained why and what to write.
 * `45536-72bf0a4.{base,head}.jsonl`, `45536-72bf0a4.{base,head}.sem.jsonl`: the dumps, pruned
   to the rows the comparison reads (`pruneDumps.py`). The base side's are identical to those
   in `../45536/`.

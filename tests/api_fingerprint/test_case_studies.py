@@ -244,18 +244,26 @@ class Test45536At72bf0a4:
         intended = {n: n.rsplit(".", 1)[0] + "." + t.rsplit(".", 1)[-1] for n, t in targets.items()}
         assert {n: it.old_stmt_at for n, it in wrong.items()} == intended
         assert all("(new) states what the old name did" in it.warn for it in wrong.values())
+        # Each says why, and what to write: the fix `2b37ec6` made.
+        for n, it in wrong.items():
+            short_t = targets[n].rsplit(".", 1)[-1]
+            assert it.warn.endswith(
+                f", but is `protected`, so the short name `{short_t}` skips it; write "
+                f"`protected alias {n.rsplit('.', 1)[-1]} := {intended[n]}`"), n
         assert not d.items.get("added")
         # Three old theorems are now aliases of the structure field.
         assert wrong["MeasureTheory.StronglyMeasurable.nnnorm"].warn.startswith(
             "alias of NNNorm.nnNorm, a definition;")
 
-    def test_deprecated_aliases_lose_protected_unreported(self, d: Delta) -> None:
-        """Two protected declarations lost `protected` when deprecated (11 had at
-        `b30694d`; none have at `2b37ec6`), and nothing reports it: visibility is compared only
-        for names that were not newly deprecated. A fix to that should change this test."""
-        lost = {it.name for it in d.items["deprecated"]
-                if d.base[it.name]["p"] and not d.head[it.name]["p"]}
+    def test_deprecated_aliases_that_drop_protected(self, d: Delta) -> None:
+        """Two protected declarations lost `protected` when deprecated (11 had at `b30694d`;
+        none have at `2b37ec6`). Both also resolve past a `protected` target, so their one
+        warning says to write `protected alias`, and says it once."""
+        dep = {it.name: it for it in d.items["deprecated"]}
+        lost = {n for n in dep if d.base[n]["p"] and not d.head[n]["p"]}
         assert lost == {"Circle.nnnorm_smul", "MeasureTheory.Lp.coe_nnnorm"}
+        assert all(dep[n].warn.count("protected") == 2 and "no longer" not in dep[n].warn
+                   for n in lost)
         assert not d.items.get("visibility")
 
 
@@ -294,9 +302,10 @@ FIELDS_AT_9B01678 = {
 
 class Test45735:
     """`chore: rename enorm to eNorm`, at `9b01678adc54`, the follow-up to #45536, recorded
-    before any review: 303 deprecations and 34 items that need a reviewer, every one real. Two
+    before any review: 303 deprecations and 35 items that need a reviewer, every one real. Two
     causes are bugs in mathlib's `add_deprecations.sh`; two are #45536's patterns again
-    (`45735/README.md`, *The 34 items, by cause*). 30 were flagged when it was recorded; the
+    (`45735/README.md`, *The 35 items, by cause*). 30 were flagged when it was recorded; the
+    35th, an alias that dropped `protected`, since deprecations were checked for it; the
     other 4, older deprecated aliases that the find-and-replace renamed, have been flagged since
     *deprecated alias renamed* was added."""
 
@@ -309,7 +318,7 @@ class Test45735:
         assert {c: len(its) for c, its in d.items.items() if its} == {
             "deprecated": 303, "removed": 4, "renamed": 22, "dep-renamed": 4,
             "dep-retargeted": 3, "doc": 15, "mod-doc": 7}
-        assert len(d.warnings()) == 34
+        assert len(d.warnings()) == 35
         tiers = collections.Counter(it.tier for it in d.items["deprecated"])
         assert tiers == {"T1s": 296, "T1": 3, "T4": 4}
         assert not d.items.get("statement") and not d.items.get("added")
@@ -363,9 +372,13 @@ class Test45735:
                 ("ENorm.eNorm", "MeasureTheory.StronglyMeasurable.eNorm"),
             "MeasureTheory.AEStronglyMeasurable.enorm":
                 ("ENorm.eNorm", "MeasureTheory.AEStronglyMeasurable.eNorm")}
-        assert all(it.warn.startswith("alias of ENorm.eNorm, a definition;")
-                   for it in wrong.values())
         assert all(d.head[it.old_stmt_at]["p"] for it in wrong.values())
+        # The warning says why, and what to write: protected, since the old theorem was.
+        for n, it in wrong.items():
+            assert it.warn == (
+                f"alias of ENorm.eNorm, a definition; {it.old_stmt_at} (new) states what the old "
+                "name did, but is `protected`, so the short name `eNorm` skips it; write "
+                f"`protected alias enorm := {it.old_stmt_at}`"), n
 
     def test_older_deprecated_aliases_renamed(self, d: Delta) -> None:
         """The find-and-replace renamed four older deprecated aliases, so the old names are
@@ -388,12 +401,29 @@ class Test45735:
         assert not d.items.get("dep-removed")
         assert not any("new deprecated alias" in it.note for it in d.items["deprecated"])
 
-    def test_deprecated_aliases_lose_protected_unreported(self, d: Delta) -> None:
-        """Three protected lemmas lost `protected` when deprecated, and nothing reports it, as
-        in #45536."""
-        lost = {it.name for it in d.items["deprecated"]
-                if it.name in d.base and d.base[it.name]["p"] and not d.head[it.name]["p"]}
+    def test_deprecated_aliases_that_drop_protected(self, d: Delta) -> None:
+        """Three protected lemmas lost `protected` when deprecated. Two are the aliases past a
+        `protected` target, whose warning already says to write `protected alias`. The third,
+        `IntegrableAtFilter.enorm`, points at the right lemma, and is flagged for this alone.
+        A reviewer asked on the PR for exactly this check."""
+        dep = {it.name: it for it in d.items["deprecated"]}
+        lost = {n for n in dep if d.base[n]["p"] and not d.head[n]["p"]}
         assert lost == {"MeasureTheory.StronglyMeasurable.enorm",
                         "MeasureTheory.AEStronglyMeasurable.enorm",
                         "MeasureTheory.IntegrableAtFilter.enorm"}
+        assert dep["MeasureTheory.IntegrableAtFilter.enorm"].warn == (
+            "no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings "
+            "`enorm` into scope; write `protected alias`")
+        assert all(dep[n].warn.count("protected alias") == 1 for n in lost)
         assert not d.items.get("visibility")
+
+    def test_a_deprecated_field_made_protected_is_noted_not_flagged(self, d: Delta) -> None:
+        """`@[to_additive] protected alias ESeminormedMonoid.enorm_mul_le` makes both copies
+        protected, to match the additive field, which was; the multiplicative one was not."""
+        it = next(it for it in d.items["deprecated"]
+                  if it.name == "ESeminormedMonoid.enorm_mul_le")
+        assert it.note.endswith("; `protected` now, though the old name was not")
+        assert not it.warn
+        gained = [it.name for it in d.items["deprecated"]
+                  if d.head[it.name]["p"] and not d.base[it.name]["p"]]
+        assert gained == ["ESeminormedMonoid.enorm_mul_le"]

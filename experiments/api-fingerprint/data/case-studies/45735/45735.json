@@ -209,7 +209,7 @@
    },
    {
     "name": "ESeminormedMonoid.enorm_mul_le",
-    "note": "alias → ESeminormedMonoid.eNorm_mul_le (new name)",
+    "note": "alias → ESeminormedMonoid.eNorm_mul_le (new name); `protected` now, though the old name was not",
     "tier": "T1s",
     "since": "2026-11-06",
     "refs": [
@@ -426,7 +426,7 @@
    {
     "name": "MeasureTheory.AEStronglyMeasurable.enorm",
     "note": "alias → ENorm.eNorm (new name)",
-    "warn": "alias of ENorm.eNorm, a definition; MeasureTheory.AEStronglyMeasurable.eNorm (new) states what the old name did",
+    "warn": "alias of ENorm.eNorm, a definition; MeasureTheory.AEStronglyMeasurable.eNorm (new) states what the old name did, but is `protected`, so the short name `eNorm` skips it; write `protected alias enorm := MeasureTheory.AEStronglyMeasurable.eNorm`",
     "detail": "∀ {α : Type u_1} {m₀ : MeasurableSpace α} {μ : MeasureTheory.Measure α} {β : Type u_5} [inst : TopologicalSpace β]\n  [inst_1 : ContinuousENorm β] {f : α → β}, MeasureTheory.AEStronglyMeasurable f μ → AEMeasurable (fun x => ‖f x‖ₑ) μ\n        -> {E : Type u_4} → [self : ENorm E] → E → ENNReal",
     "old_stmt_at": "MeasureTheory.AEStronglyMeasurable.eNorm",
     "tier": "T4",
@@ -592,6 +592,7 @@
    {
     "name": "MeasureTheory.IntegrableAtFilter.enorm",
     "note": "alias → MeasureTheory.IntegrableAtFilter.eNorm (new name)",
+    "warn": "no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings `enorm` into scope; write `protected alias`",
     "tier": "T1s",
     "since": "2026-11-06",
     "refs": [
@@ -844,7 +845,7 @@
    {
     "name": "MeasureTheory.StronglyMeasurable.enorm",
     "note": "alias → ENorm.eNorm (new name)",
-    "warn": "alias of ENorm.eNorm, a definition; MeasureTheory.StronglyMeasurable.eNorm (new) states what the old name did",
+    "warn": "alias of ENorm.eNorm, a definition; MeasureTheory.StronglyMeasurable.eNorm (new) states what the old name did, but is `protected`, so the short name `eNorm` skips it; write `protected alias enorm := MeasureTheory.StronglyMeasurable.eNorm`",
     "detail": "∀ {α : Type u_1} {x : MeasurableSpace α} {ε : Type u_5} [inst : TopologicalSpace ε] [inst_1 : ContinuousENorm ε]\n  {f : α → ε}, MeasureTheory.StronglyMeasurable f → Measurable fun x => ‖f x‖ₑ\n        -> {E : Type u_4} → [self : ENorm E] → E → ENNReal",
     "old_stmt_at": "MeasureTheory.StronglyMeasurable.eNorm",
     "tier": "T4",

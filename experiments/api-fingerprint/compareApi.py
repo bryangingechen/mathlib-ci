@@ -539,6 +539,16 @@ KIND_WORDS = {"ax": "an axiom", "def": "a definition", "thm": "a theorem", "opaq
               "ctor": "a constructor", "rec": "a recursor"}
 
 
+def short(name: str) -> str:
+    """The last component: `Foo.Bar.baz` → `baz`."""
+    return name.rsplit(".", 1)[-1]
+
+
+def namespace(name: str) -> str:
+    """All but the last component: `Foo.Bar.baz` → `Foo.Bar`, and `baz` → ``."""
+    return name.rsplit(".", 1)[0] if "." in name else ""
+
+
 def ancestor_in(name: str, names: set) -> str | None:
     """The nearest proper prefix of `name` that is in `names`: `Foo.mk` belongs to `Foo`."""
     p = name
@@ -717,6 +727,7 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             if onward:
                 it.refs.append(onward)
         # Backwards compatibility: the old name must still mean what it meant.
+        wrote_protected = False  # the warning already says to write `protected alias`
         tier, detail = statement_tier(b, h)
         it.tier = tier
         if tier == "T3":
@@ -744,6 +755,17 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
                 else:
                     lead = "statement changed"
                 it.warn = f"{lead}; {s} (new) states what the old name did"
+                # Say why, and what to write. A `protected` name is reached only qualified, so
+                # inside its namespace its short name skips it. The author of #45536 took
+                # these warnings for false positives until a reviewer said so.
+                if al and head[s]["p"] and short(target) == short(s):
+                    it.warn += f", but is `protected`, so the short name `{short(s)}` skips it"
+                    if namespace(s) == namespace(n):
+                        kw = "protected alias" if b["p"] else "alias"
+                        it.warn += f"; write `{kw} {short(n)} := {s}`"
+                        wrote_protected = b["p"]
+                    else:
+                        it.warn += "; write it in full"
             else:
                 it.warn = "statement under the old name changed"
         if target in head and al and al["k"] == "plain":
@@ -753,6 +775,16 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
                 it.warn = it.warn or f"attributes not carried over to {target}: {sorted(lost)}"
             if b["d"] and not t["d"]:
                 it.warn = it.warn or f"docstring not carried over to {target}"
+        # The deprecated name stands in for the old one, so it should be as visible: dropping
+        # `protected` lets `open Foo` bring the short name into scope, where it can clash with
+        # a root name. Gaining it is noted only: `@[to_additive] protected alias` makes both
+        # copies protected, as #45735 did for a pair of fields only one of which had been.
+        if b["p"] and not h["p"] and not wrote_protected:
+            why = (f"no longer `protected`, so `open {namespace(n)}` now brings `{short(n)}` "
+                   "into scope; " + ("write `protected alias`" if al else "keep it `protected`"))
+            it.warn = f"{it.warn}; also {why}" if it.warn else why
+        elif h["p"] and not b["p"]:
+            it.note += "; `protected` now, though the old name was not"
         check_since(dep, date, it)
         delta.add("deprecated", it)
     # Translations and sub-declarations of a new name come with it.

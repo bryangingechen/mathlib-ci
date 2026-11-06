@@ -3,7 +3,7 @@ head 45735.head.jsonl: 942 declarations
 SHAPE: mixed: removals + deprecations + docstring changes
        4 removals without deprecation; 22 renames without an alias; 4 deprecated aliases renamed; 303 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.
 
-NEEDS ATTENTION: 34
+NEEDS ATTENTION: 35
     !! coe_le_enorm: removed without a deprecation
     !! enorm_map: removed without a deprecation (its translation enorm_map' did get one)
     !! enorm_ne_top: removed without a deprecation
@@ -34,8 +34,9 @@ NEEDS ATTENTION: 34
     !! enorm_eq_nnnorm: deprecated alias renamed to eNorm_eq_nnnorm, so code using the old name now fails instead of warning; keep the old name
     !! ofReal_norm_eq_enorm: deprecated alias renamed to ofReal_norm_eq_eNorm, so code using the old name now fails instead of warning; keep the old name
     !! ofReal_norm_eq_enorm': deprecated alias renamed to ofReal_norm_eq_eNorm', so code using the old name now fails instead of warning; keep the old name
-    !! MeasureTheory.AEStronglyMeasurable.enorm: alias of ENorm.eNorm, a definition; MeasureTheory.AEStronglyMeasurable.eNorm (new) states what the old name did
-    !! MeasureTheory.StronglyMeasurable.enorm: alias of ENorm.eNorm, a definition; MeasureTheory.StronglyMeasurable.eNorm (new) states what the old name did
+    !! MeasureTheory.AEStronglyMeasurable.enorm: alias of ENorm.eNorm, a definition; MeasureTheory.AEStronglyMeasurable.eNorm (new) states what the old name did, but is `protected`, so the short name `eNorm` skips it; write `protected alias enorm := MeasureTheory.AEStronglyMeasurable.eNorm`
+    !! MeasureTheory.IntegrableAtFilter.enorm: no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings `enorm` into scope; write `protected alias`
+    !! MeasureTheory.StronglyMeasurable.enorm: alias of ENorm.eNorm, a definition; MeasureTheory.StronglyMeasurable.eNorm (new) states what the old name did, but is `protected`, so the short name `eNorm` skips it; write `protected alias enorm := MeasureTheory.StronglyMeasurable.eNorm`
     !! enorm_lt_coe: alias of coe_le_eNorm, which states something else; eNorm_lt_coe (new) states what the old name did
     !! enorm_lt_top: alias of eNorm_ne_top, which states something else; eNorm_lt_top (new) states what the old name did
 
@@ -98,7 +99,7 @@ newly deprecated: 303
     ENormedMonoid.enorm_eq_zero  [alias → ENormedMonoid.eNorm_eq_zero (new name)]
     ESeminormedAddMonoid.enorm_add_le  [alias → ESeminormedAddMonoid.eNorm_add_le (new name)]
     ESeminormedAddMonoid.enorm_zero  [alias → ESeminormedAddMonoid.eNorm_zero (new name)]
-    ESeminormedMonoid.enorm_mul_le  [alias → ESeminormedMonoid.eNorm_mul_le (new name)]
+    ESeminormedMonoid.enorm_mul_le  [alias → ESeminormedMonoid.eNorm_mul_le (new name); `protected` now, though the old name was not]
     ESeminormedMonoid.enorm_zero  [alias → ESeminormedMonoid.eNorm_zero (new name)]
     Filter.Tendsto.enorm  [alias → Filter.Tendsto.eNorm (new name)]
     FormalMultilinearSeries.enorm_compContinuousLinearMap_le  [alias → FormalMultilinearSeries.eNorm_compContinuousLinearMap_le (new name)]

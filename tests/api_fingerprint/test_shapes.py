@@ -111,8 +111,77 @@ class TestDeprecations:
         it = next(it for it in d.items["deprecated"] if it.name == "Foo.nnnorm_map")
         assert it.old_stmt_at == "Foo.nnNorm_map"
         assert it.warn == ("alias of nnNorm_map, which states something else; Foo.nnNorm_map "
-                           "(new) states what the old name did")
+                           "(new) states what the old name did, but is `protected`, so the "
+                           "short name `nnNorm_map` skips it; write "
+                           "`alias nnnorm_map := Foo.nnNorm_map`")
         assert not d.items.get("added"), "the intended target is accounted for by the alias"
+
+    def test_alias_past_a_protected_target_keeps_the_old_protected(self) -> None:
+        """#45735: the old theorem was protected too, so the fix is `protected alias`, and the
+        warning does not also say the alias dropped `protected`."""
+        base = [rec("Foo.nnnorm_map", s="P f", p=True)]
+        head = [rec("Foo.nnnorm_map", t=3, s="Q'", dep=dep(to="nnNorm_map"),
+                    al={"k": "plain", "of": "nnNorm_map"}),
+                rec("nnNorm_map", t=3, s="Q'"), rec("Foo.nnNorm_map", s="P f", p=True)]
+        it = cmp(base, head).items["deprecated"][0]
+        assert it.warn.endswith("; write `protected alias nnnorm_map := Foo.nnNorm_map`")
+        assert "no longer" not in it.warn
+
+    def test_alias_past_a_protected_target_in_another_namespace(self) -> None:
+        """The alias is not in the target's namespace, so `alias short := full` would not
+        name it; the warning says only to write the target in full."""
+        base = [rec("Bar.nnnorm_map", s="P f")]
+        head = [rec("Bar.nnnorm_map", t=3, s="Q'", dep=dep(to="nnNorm_map"),
+                    al={"k": "plain", "of": "nnNorm_map"}),
+                rec("nnNorm_map", t=3, s="Q'"), rec("Foo.nnNorm_map", s="P f", p=True)]
+        it = cmp(base, head).items["deprecated"][0]
+        assert it.warn.endswith("so the short name `nnNorm_map` skips it; write it in full")
+
+    def test_an_unprotected_wrong_target_gets_no_advice(self) -> None:
+        """Short names that differ: not the `protected` pattern (#45735's neighbours)."""
+        base = [rec("lt_old", s="P")]
+        head = [rec("lt_old", t=3, s="Q", dep=dep(to="le_new"), al={"k": "plain", "of": "le_new"}),
+                rec("le_new", t=3, s="Q"), rec("lt_new", s="P", p=True)]
+        it = cmp(base, head).items["deprecated"][0]
+        assert it.warn == ("alias of le_new, which states something else; lt_new (new) states "
+                           "what the old name did")
+
+    def test_an_alias_that_drops_protected_is_flagged(self) -> None:
+        """themathqueen on #45735: a protected lemma's deprecated alias should be protected."""
+        base = [rec("Foo.old", p=True)]
+        head = [rec("Foo.old", dep=dep(to="Foo.new"), al={"k": "plain", "of": "Foo.new"}),
+                rec("Foo.new", s="statement of Foo.old", p=True)]
+        d = cmp(base, head)
+        it = d.items["deprecated"][0]
+        assert it.warn == ("no longer `protected`, so `open Foo` now brings `old` into scope; "
+                           "write `protected alias`")
+        assert d.warnings() == [("deprecated", it)] and not d.items.get("visibility")
+
+    def test_a_deprecated_theorem_that_drops_protected_is_flagged(self) -> None:
+        """Deprecated in place rather than by an alias: keep the theorem protected."""
+        base = [rec("Foo.old", p=True)]
+        head = [rec("Foo.old", dep=dep(to="Foo.new")), rec("Foo.new")]
+        it = cmp(base, head).items["deprecated"][0]
+        assert it.warn.endswith("; keep it `protected`")
+
+    def test_dropping_protected_adds_to_another_warning(self) -> None:
+        base = [rec("Foo.old", s="∀ (a : ℕ) (b : ℤ), P a b", p=True)]
+        head = [rec("Foo.old", t=2000, s="∀ (b : ℤ) (a : ℕ), P a b", dep=dep(to="Foo.new"),
+                    al={"k": "plain", "of": "Foo.new"}),
+                rec("Foo.new", t=2000, s="∀ (b : ℤ) (a : ℕ), P a b")]
+        it = cmp(base, head).items["deprecated"][0]
+        assert it.warn.startswith("the old name's arguments are reordered:")
+        assert it.warn.endswith("; also no longer `protected`, so `open Foo` now brings `old` "
+                                "into scope; write `protected alias`")
+
+    def test_an_alias_made_protected_is_noted_not_flagged(self) -> None:
+        base = [rec("Foo.old")]
+        head = [rec("Foo.old", dep=dep(to="Foo.new"), al={"k": "plain", "of": "Foo.new"}, p=True),
+                rec("Foo.new", s="statement of Foo.old")]
+        it = cmp(base, head).items["deprecated"][0]
+        assert it.note == ("alias → Foo.new (new name); `protected` now, though the old name "
+                           "was not")
+        assert not it.warn
 
     def test_alias_of_a_definition_says_so(self) -> None:
         base = [rec("Foo.nnnorm", s="P f")]

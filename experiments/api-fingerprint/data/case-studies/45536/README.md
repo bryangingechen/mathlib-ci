@@ -135,13 +135,16 @@ for the reviewer. It now lists them in a section of their own, *instances rename
 deprecated alias*, outside the warning box and the shape's `removals`. A removed instance is
 still flagged, because losing one can change what typeclass inference finds.
 
-## `protected` dropped, which the comparator does not report
+## `protected` dropped
 
 At `b30694d`, 11 protected declarations lost `protected` when deprecated. Review asked for
 nine of them back; `2b37ec6` restored the last two, `Circle.nnnorm_smul` and
 `MeasureTheory.Lp.coe_nnnorm`. At `2b37ec6` every deprecated alias is as protected as its old
-name was. The comparator never reported any of the 11: it compares visibility only for names
-that were not newly deprecated. A test on the `72bf0a4` recording pins that gap.
+name was. The comparator reported none of the 11 at the time: it compared visibility only for
+names that were not newly deprecated. Since 2026-11-06 a deprecation that drops `protected` is
+flagged (`DESIGN.md`, *Deprecation checks*), after a reviewer asked for the check on #45735. On
+the `72bf0a4` recording, the last two are among the seven aliases past a `protected` target,
+whose warning now says to write `protected alias`.
 
 ## How it got here
 
@@ -219,9 +222,10 @@ it. This comparator's report led to the other 9 fixes.
   author read it as a false positive. What it took was a review comment giving the mechanism,
   the short name resolving past a `protected` lemma, and the fix as a suggestion. The comparator
   has what it needs to say both: the alias's namespace, its target in the root namespace, and
-  the `p` field of the intended target. A warning could read "resolves to the root
-  `nnNorm_smul`; `Circle.nnNorm_smul`, which states what the old name did, is `protected`, so
-  write it in full". Not yet made.
+  the `p` field of the intended target. Since 2026-11-06 the warning says both: "…;
+  `Circle.nnNorm_smul` (new) states what the old name did, but is `protected`, so the short
+  name `nnNorm_smul` skips it; write `protected alias nnnorm_smul := Circle.nnNorm_smul`", the
+  fix `2b37ec6` made.
 * **A report pasted by hand goes stale.** The report was of `72bf0a4`. A reviewer reading it
   the next day looked for `mem_closedBall_iff_nnorm` and could not find it anywhere in the diff,
   because `5519e27` had already removed it. In CI, the report would be redone on each push.
@@ -263,7 +267,7 @@ it. This comparator's report led to the other 9 fixes.
   * The two named instances are listed, not flagged (above), and the six older deprecations
     re-pointed are reported as such rather than as six reworded docstrings.
 
-  One has not changed: a deprecation that drops `protected` is not reported (above).
+  A deprecation that drops `protected` was not reported then; it is now (above).
 * **Running it on an open PR found three problems in the scripts**, fixed alongside this case
   study:
   * `runPR.sh` could only compare a commit with its parent. It now takes `BASE`, the merge
