@@ -110,7 +110,7 @@ came with the lemmas, in #19811 (`d9df436`, 2024-12-09).
 
   > `Quantale.bot_mul` — `{x : α}` now before `[Semigroup α]`; explicit arguments keep their order
 
-  under *arguments reordered under the same name (T3r)*, and *binder permutations* in the
+  under *arguments reordered under the same name*, and *binder permutations* in the
   shape instead of *statement changes*. It belongs beside T3, not with noise: `@` uses still
   break. No other recording changed. #42362's 14 role swaps are still T3, and the 9 T4s left
   in the other recordings are not reorders.

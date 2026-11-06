@@ -68,6 +68,17 @@ class TestLayout:
         out = md([rec("a"), rec("a.eq_1", rs=True)], [rec("a")])
         assert "Not counted as changes (1)" in out
 
+    def test_headings_leave_out_the_statement_tier(self) -> None:
+        """"(T3r)" means something only to a reader of `DESIGN.md`."""
+        out = md([rec("r", s="∀ [inst : Mul α] {x : α}, P x"), rec("p", s="∀ {a b : α}, P a b"),
+                  rec("n", s="P")],
+                 [rec("r", t=2, s="∀ {x : α} [inst : Mul α], P x"),
+                  rec("p", t=2, s="∀ {a b : α}, P b a"), rec("n", t=2, s="P")])
+        assert "<summary>arguments reordered under the same name (1)</summary>" in out
+        assert "<summary>binders permuted under the same name (1)</summary>" in out
+        assert "**statements differing only in instance paths** (1)" in out
+        assert "(T" not in out
+
     def test_generated_copies_are_named_under_their_source(self) -> None:
         rows = lambda a: [rec("instMul", a=a), rec("instAdd", a=a, g=True, x="instMul")]
         out = md(rows(["instance:1000"]), rows(["instance:90"]))

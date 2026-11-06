@@ -411,7 +411,9 @@ In CI, the step will always exit 0 (`CI_INTEGRATION.md`, *What ships*).
 * `declsDiff.py`'s stamp and its `+N` / `−M` counts, unchanged;
 * a shape line with per-class counts;
 * a GitHub `[!WARNING]` box listing the items that need attention;
-* one collapsible list per class, capped at 40 items. Statement changes are open. Under
+* one collapsible list per class, capped at 40 items, headed by the class without its
+  statement tier: "arguments reordered under the same name", not "… (T3r)", since the tiers
+  are this document's vocabulary rather than a reviewer's. Statement changes are open. Under
   statement changes and newly deprecated, flagged items come first, and up to 10 statement
   diffs are shown, each for a real change (T4) whose old statement no other name holds. Where
   another name holds it, the item names it instead: a line diff of two unrelated statements is

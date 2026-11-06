@@ -20,6 +20,13 @@ MAX_ITEMS_PER_CLASS = 40
 MAX_STATEMENT_DIFFS = 10
 NOTE_LIMIT = 320
 NOISE = [c for c, (_, comp) in CLASSES.items() if comp is None]
+# A class heading's statement tier, ` (T3r)`, means something only to a reader of `DESIGN.md`.
+# The comment leaves it out; the text report and the JSON keep it.
+TIER_LABEL = re.compile(r" \(T\d+\w*\)$")
+
+
+def heading(cls: str) -> str:
+    return TIER_LABEL.sub("", CLASSES[cls][0])
 
 # `declsDiff.py`'s guard: every region marker ends in `-->`, so escaping the closer defeats
 # any attempt to forge one. Applied to the finished body.
@@ -161,10 +168,11 @@ def render_markdown(delta: Delta, headline: str, sha: str | None) -> str:
         if n > MAX_ITEMS_PER_CLASS:
             out.append(f"> * _…and {n - MAX_ITEMS_PER_CLASS} more_")
         out.append("")
-    for cls, (title, comp) in CLASSES.items():
+    for cls, (_, comp) in CLASSES.items():
         items = delta.items.get(cls, [])
         if not items or comp is None:
             continue
+        title = heading(cls)
         diffs = cls in ("statement", "deprecated")
         shown = items
         if cls == "deprecated":
@@ -179,7 +187,7 @@ def render_markdown(delta: Delta, headline: str, sha: str | None) -> str:
         total = sum(len(its) for _, its in noise)
         out += [f"<details><summary>Not counted as changes ({total})</summary>", ""]
         for c, its in noise:
-            out.append(f"**{CLASSES[c][0]}** ({len(its)})")
+            out.append(f"**{heading(c)}** ({len(its)})")
             out.append("")
             out += [line(it, delta) for it in its[:MAX_ITEMS_PER_CLASS]]
             if len(its) > MAX_ITEMS_PER_CLASS:
