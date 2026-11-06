@@ -12,14 +12,17 @@ A dump holds every declaration in the modules a PR touches, and most of those ar
 on both sides. A rename like #45536 touches 174 modules: 16 MB of dumps, of which the
 comparison reads about a tenth. A row is kept when
 
-* its name is on one side only, or its fingerprint or `semhash` row differs between the sides;
+* its name is on one side only, or its fingerprint or `semhash` row differs between the sides,
+  apart from where it is (`compareApi.LOCATION_FIELDS`): an edit above a declaration moves
+  its line, and that alone is not a reason to keep it;
 * a kept row names it as its deprecation target, its alias target or its translation (`x`);
 * it is a translation of a kept row (`compareApi.translation_partners`).
 
 Every module row is kept. A kept row is written exactly as read.
 
 The full pair and the pruned pair are then compared, and must classify identically: the same
-JSON delta apart from the declaration counts, the same Markdown, and the same text report
+JSON delta apart from the declaration counts, the same Markdown, links included, and the same
+text report
 apart from its first two lines, which name the files and count their rows. Otherwise
 nothing is written and the exit status is 1. The check holds for the current
 `compareApi.py`: if the comparator starts reading rows that are identical on both sides,
@@ -35,8 +38,9 @@ import sys
 import types
 from pathlib import Path
 
-from compareApi import attach_sem, compare, dedup_verdict, headline, load, parse_date, report, to_json
-from renderDelta import render_markdown
+from compareApi import (attach_sem, compare, dedup_verdict, headline, load, parse_date, report,
+                        to_json, without_location)
+from renderDelta import Links, render_markdown
 
 SIDES = ("base", "head")
 
@@ -70,7 +74,9 @@ def keep_set(files: dict[str, list[tuple[str, str, dict]]]) -> set[str]:
     base, head = by["base"], by["head"]
     bsem, hsem = by.get("base.sem", {}), by.get("head.sem", {})
     keep = {k for k in base.keys() | head.keys()
-            if k.startswith("mod:") or base.get(k) != head.get(k) or bsem.get(k) != hsem.get(k)}
+            if k.startswith("mod:") or k not in base or k not in head
+            or without_location(base[k]) != without_location(head[k])
+            or bsem.get(k) != hsem.get(k)}
     refs = set()
     for side in (base, head):
         for k in keep:
@@ -98,7 +104,9 @@ def outputs(files: dict[str, Path], date) -> tuple[dict, str, list[str]]:
     delta = compare(base, head, bmods, hmods, date)
     js = to_json(delta, None)
     js.pop("declarations")
-    md = render_markdown(delta, headline(delta), None)
+    # With links, which read rows' lines and the module rows: a pruning must keep those too.
+    links = Links.for_pr("o/r", 1, "0" * 40, "1" * 40)
+    md = render_markdown(delta, headline(delta), "0" * 40, links)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         report(delta, types.SimpleNamespace(base="", head="", verbose=True))

@@ -248,3 +248,11 @@ what moved.
   `lean -R DIR -o DIR/M.olean DIR/M.lean`, with `DIR` prepended to `lake env`'s `LEAN_PATH`.
   This is what `entriesCheck/check.sh` does.
 * **`nice` is refused in the Claude Code sandbox.**
+* **The dumper no longer compiles on v4.35.0-rc3**, which #44239 and #44452 are on. Its
+  `--entries` loader passes `setState (log := .unlogged)`, which v4.36 added. Those two
+  fixtures use the full import, so to re-dump them, run a copy of `runPR.sh` beside a copy
+  of `apiFingerprint.lean` with that argument deleted, as was done on 2026-11-06.
+* **To add a field to the recorded dumps**, re-run each recording into a scratch directory,
+  check that every recorded row is unchanged apart from the new field, and copy in the new
+  rows for exactly the recorded names. A case study then stays pruned to the same rows. Then
+  run `regenFixtures.sh`.

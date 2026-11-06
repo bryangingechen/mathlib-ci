@@ -144,6 +144,13 @@ label and always exiting 0. Classes:
 Hold back "statement changed under the same name". Without `s`, instance-path differences
 (T2) read as changes.
 
+Two fields say where things are rather than what they are, for links from the comment into
+the PR's diff (`DESIGN.md`, *Links to the source*): `l`, the line of each declaration, and
+`src`, a hash of each module's source file. `decls-diff.yml` then passes `--pr` (from
+`pr_number.txt`), `--sha` and `--base-sha` to the comparison, which already knows both
+commits. `l` adds about 9 bytes to each of the 352k rows, about 3 MB before compression, and
+`src` reads every source file once. Neither has been measured on all of `Mathlib`.
+
 **To resolve before deploying: definition bodies that mention a renamed constant.** `v`
 includes the names a body mentions, so renaming a constant changes `v` for every definition
 that uses it. Only step 4's `pi` excuses that. Until then those definitions read as

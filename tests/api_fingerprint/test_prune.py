@@ -79,3 +79,13 @@ def test_refuses_a_pruning_that_changes_the_classification(
     monkeypatch.setattr(pruneDumps, "keep_set", lambda files: {"foo"})
     assert pruneDumps.main([str(tmp_path / "x"), str(tmp_path / "out")]) == 1
     assert not list(tmp_path.glob("out*"))
+
+
+def test_a_moved_line_alone_does_not_keep_a_row(tmp_path: Path) -> None:
+    """An edit above a declaration moves its line (`l`): most rows of an edited file. That is
+    where it is, not what it is, so it must not keep the row."""
+    write_pair(tmp_path / "x", [rec("foo", l=3), rec("shifted", l=10)],
+               [rec("foo", l=3, a=["simp"]), rec("shifted", l=12)])
+    pruned = pruneDumps.prune(tmp_path / "x")
+    assert [json.loads(ln)["n"] for ln in pruned["head"]] == ["foo"]
+    assert pruneDumps.main([str(tmp_path / "x"), str(tmp_path / "out")]) == 0

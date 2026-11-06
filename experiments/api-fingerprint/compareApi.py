@@ -38,11 +38,18 @@ Usage:
   compareApi.py BASE.jsonl HEAD.jsonl [--sem BASE.sem.jsonl HEAD.sem.jsonl]
                 [--markdown OUT.md] [--json OUT.json] [--sha SHA] [--date YYYY-MM-DD]
                 [--cutoff YYYY-MM-DD] [--expect SHAPE[,SHAPE...]] [--verbose]
+                [--pr N [--base-sha SHA] | --commit-diff] [--repo OWNER/REPO]
 
 `--date` is the PR's date, for checking `since` dates of new deprecations; `--cutoff` flags
 removed deprecations dated after it. With `--expect`, the exit status is 0 iff the shape is
 one of those listed (by key: see `COMPONENTS`). Without it, the original contract holds:
 0 iff the delta is a pure de-duplication.
+
+`--pr` links each declaration in the Markdown to its line in the PR's Files changed tab, or,
+in a file the PR does not change, to the file at `--sha` (or `--base-sha`, for a declaration
+that is only on the base side). `--commit-diff` links into the commit page of `--sha`
+instead, which shows the comparison's diff only when the base is that commit's parent, as
+for a fixture. With neither, the Markdown has no links.
 """
 from __future__ import annotations
 
@@ -65,6 +72,16 @@ STALE_SINCE_DAYS = 30
 
 
 # ---------------------------------------------------------------------------- loading
+
+# Where a declaration or module is, not what it is: a declaration's line (`l`) and a module's
+# source hash (`src`). Rendering reads them to link to the source. Nothing compares them, since
+# any edit above a declaration moves its line.
+LOCATION_FIELDS = ("l", "src")
+
+
+def without_location(row: dict) -> dict:
+    """A row as the comparison sees it."""
+    return {k: v for k, v in row.items() if k not in LOCATION_FIELDS}
 
 
 def normalise(row: dict) -> dict:
@@ -430,6 +447,9 @@ class Delta:
     tiers: dict = field(default_factory=lambda: defaultdict(list))
     folded: dict = field(default_factory=dict)  # parent name -> names folded under it
     proofs_compared: bool = False  # both sides carry `semhash`'s proof-relevant hashes
+    # Module rows, by module. Rendering reads their `src` to tell whether a file is in the diff.
+    bmods: dict = field(default_factory=dict)
+    hmods: dict = field(default_factory=dict)
 
     def add(self, cls: str, item: Item) -> None:
         self.items[cls].append(item)
@@ -655,7 +675,7 @@ def check_since(dep: dict, date: datetime.date | None, item: Item) -> None:
 
 def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             date: datetime.date | None = None, cutoff: datetime.date | None = None) -> Delta:
-    delta = Delta(base, head)
+    delta = Delta(base, head, bmods=bmods, hmods=hmods)
     bn, hn = set(base), set(head)
     # Only claim proofs were compared if every theorem has a proof hash. (`pf` is legitimately
     # null for a declaration with no value, such as an inductive.)
@@ -1163,7 +1183,14 @@ def main(argv=None):
     p.add_argument("--cutoff", type=parse_date)
     p.add_argument("--expect")
     p.add_argument("--verbose", action="store_true")
+    p.add_argument("--repo", default="leanprover-community/mathlib4")
+    where = p.add_mutually_exclusive_group()
+    where.add_argument("--pr", type=int)
+    where.add_argument("--commit-diff", action="store_true")
+    p.add_argument("--base-sha")
     args = p.parse_args(argv)
+    if args.commit_diff and not args.sha:
+        p.error("--commit-diff needs --sha")
 
     base, bmods = load(args.base)
     head, hmods = load(args.head)
@@ -1175,9 +1202,11 @@ def main(argv=None):
     report(delta, args)
     rc = dedup_verdict(delta)
     if args.markdown:
-        from renderDelta import render_markdown
+        from renderDelta import Links, render_markdown
+        links = (Links.for_pr(args.repo, args.pr, args.sha, args.base_sha) if args.pr
+                 else Links.for_commit(args.repo, args.sha) if args.commit_diff else None)
         with open(args.markdown, "w") as fh:
-            fh.write(render_markdown(delta, headline(delta), args.sha))
+            fh.write(render_markdown(delta, headline(delta), args.sha, links))
     if args.json:
         with open(args.json, "w") as fh:
             json.dump(to_json(delta, args.sha), fh, indent=1, ensure_ascii=False)

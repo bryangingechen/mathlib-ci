@@ -8,6 +8,7 @@ the end of a session. The plan is in `CI_INTEGRATION.md`; how to work on the pro
 both are waiting for review. The next move after review is step 2, starting from *Step 2
 starts here* below.
 
+
 ## Step 1: JSONL in place of `decls.txt`
 
 ### Where it is
@@ -175,13 +176,52 @@ Not yet made:
 
 The published demo (`README.md`) predates these changes.
 
+## Links into the diff (2026-11-06)
+
+The comment now groups each class's items by module when they span more than one, and, given
+the PR number, links every name to its line in the PR's Files changed tab and every module to
+its file (`DESIGN.md`, *Rendering* and *Links to the source*). For rollout step 2
+(`CI_INTEGRATION.md`).
+
+* **Two dump fields**, which nothing compares: `l`, the line of each declaration's name, and
+  `src`, a hash of each module's source file. Two sides' `src` differ exactly when the file
+  is in the diff. That decides where a link goes, and it is why no call to GitHub's API is
+  needed. A declaration in a file the PR does not change links to the file at the commit and
+  says so.
+* **The anchors were tried by hand** on #45083 and #44772: a line lands on itself, a line
+  outside the changed regions lands on its file, and a renamed file is anchored by its new
+  path. Renames are inferred from where a deleted module's declarations went.
+* **Every fixture and case study was re-dumped** (no `semhash`: its files did not change). On
+  14 of the 17, every recorded row came out the same apart from `l` and `src`, and the new
+  rows were copied in for exactly the recorded names. #44239, #44452 and #44826 had been
+  dumped before the universe fix in `166cab2`. 104 hashes differ, all of declarations with two
+  or more universes or a `max`, so their dumps were replaced whole. Their JSON and reports did
+  not change. #44826's head is a bors-batch commit and took 23 minutes to build.
+* **The lines were checked against the source** at each commit. Of 10,499 declarations with
+  a line, 9,564 are on a line that names them. The rest are anonymous instances (on
+  `instance`), sub-declarations on their parent's line, declarations made by an attribute
+  (on it), notations (on their docstring) and library notes. Those with no line are all
+  auto-generated helpers or realised on demand, never listed.
+* **Sizes:** the largest section, #45536 at `72bf0a4`, is 26 KB with links, under the 30 KB
+  at which a section falls back to linking only its modules.
+* `pruneDumps.py` ignores `l` and `src` when deciding whether a row changed, and its check
+  renders the links too. `regenFixtures.sh` links a fixture into its commit's page and a case
+  study into its PR. The demo is rebuilt with links, but not republished.
+
+Not done:
+
+* names mentioned in notes (an alias's target, "now states what `foo` did") are not linked;
+* when step 2 brings these fields to `apiDump.py`, `l` and `src` go in the header with a
+  version like any field, but no class may depend on them;
+* `l` and `src` have not been measured on all of `Mathlib`.
+
 ## Environment
 
 * **Toolchains** in `~/.elan`: v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.1, v4.35.0-rc3,
   v4.36.0-rc1, v4.36.0-rc2.
 * **mathlib4 worktrees used by this work:**
-  * `.worktrees/api-probe`, detached, last used by `caseStudy.sh` on #45083 at `5a3accc`
-    (v4.36.0-rc1), about 6 GB of build output. `runPR.sh`, `caseStudy.sh` and the `--entries`
+  * `.worktrees/api-probe`, detached, last used on 2026-11-06 to re-dump every recording,
+    which left it at #44826's head `c6257e9` (v4.36.0-rc1), about 6 GB of build output. `runPR.sh`, `caseStudy.sh` and the `--entries`
     check reuse it.
   * `.worktrees/api-jsonl-check`, detached at `079459b1486`, about 6 GB (above).
   * `ci-tools`, detached at mathlib-ci `b286c7e`, for editing the Lean files
@@ -190,6 +230,8 @@ The published demo (`README.md`) predates these changes.
   Remove each with `git -C ../mathlib4 worktree remove --force PATH`. Phase 1's
   `dedup-probe` worktree no longer exists.
 * **`semantic_hash`** is checked out at `../semantic_hash`.
+* **The disk is nearly full**: 5 to 11 GB free on 2026-11-06, with `~/.cache/mathlib` at
+  11 GB. Re-dumping every recording fitted.
 * **`semhash` builds** that `caseStudy.sh` makes live in `~/.cache/mathlib-api-fingerprint/`,
   one per toolchain and hasher version: v4.36.0-rc1 and v4.36.0-rc2 so far. Others were in
   scratch directories; rebuild with

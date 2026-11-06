@@ -26,7 +26,7 @@ sys.path.insert(0, str(REPO / "scripts" / "pr_summary"))
 import declsDiff  # noqa: E402  (the script mathlib's CI runs today)
 
 from compareApi import attach_sem, compare, headline, load, parse_date  # noqa: E402
-from renderDelta import render_markdown  # noqa: E402
+from renderDelta import Links, render_markdown  # noqa: E402
 
 FIX = ROOT / "data" / "fixtures"
 PR_URL = "https://github.com/leanprover-community/mathlib4/pull/{}"
@@ -44,7 +44,9 @@ def at_step(label: str, sha: str, date: str, step: int):
         attach_sem(base, FIX / f"{label}.base.sem.jsonl")
         attach_sem(head, FIX / f"{label}.head.sem.jsonl")
     delta = compare(base, head, bmods, hmods, parse_date(date))
-    return delta, render_markdown(delta, headline(delta), sha)
+    # Linked into the commit's page, as `regenFixtures.sh` links a fixture.
+    links = Links.for_commit("leanprover-community/mathlib4", sha)
+    return delta, render_markdown(delta, headline(delta), sha, links)
 
 
 def plural(k: int, noun: str) -> str:

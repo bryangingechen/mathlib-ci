@@ -44,6 +44,7 @@ byte 352k times.
 | `al` | `{k, of}` from Batteries' `alias` registry (`aliasExt`); `k` is `plain`, `forward` or `reverse` (`Iff` aliases) | no | 2 |
 | `rs` | `true` for a reserved name realised on demand (`foo.eq_1`, `foo.congr_simp`, …) | no, with `--entries` (see below) | 2 |
 | `s` | pretty-printed type, with `--pp` only; feeds the T2 and T3 screens | **yes** | 3 |
+| `l` | the line of the declaration's name (its `selectionRange`); for a generated declaration, the line of the attribute that made it. Left out when there is no declaration range, as for `ctorIdx` and `noConfusionType` | no | 2 |
 
 Then one row per module under the roots:
 
@@ -53,6 +54,12 @@ Then one row per module under the roots:
 | `dm` | `{since, text}` from `deprecated_module`, or `null` | 2 |
 | `md` | hash of the module docstrings, or `null` if there are none | 2 |
 | `imp` | the module's imports, for deprecated modules only, where they name the replacement | 2 |
+| `src` | hash of the module's source file, found through `LEAN_SRC_PATH`, or `null` if it is not there | 2 |
+
+`l` and `src` say where a declaration is, not what it is (`LOCATION_FIELDS` in
+`compareApi.py`). Nothing compares them, since any edit above a declaration moves its line.
+Rendering reads them to link to the source (*Rendering*), and `pruneDumps.py` ignores them
+when deciding whether a row changed.
 
 `semhash` writes a second file, joined by name (*Rename-invariant hashes*): `st`, `pi` and
 `pf`, for rollout step 4.
@@ -418,6 +425,46 @@ In CI, the step will always exit 0 (`CI_INTEGRATION.md`, *What ships*).
   diffs are shown, each for a real change (T4) whose old statement no other name holds. Where
   another name holds it, the item names it instead: a line diff of two unrelated statements is
   all `-` then all `+`, and says less.
+* within a class, the items grouped by module when they span more than one, as moves already
+  were by module pair. A name is listed under the module it is in now, or was in if it is
+  gone. The modules holding flagged items come first, then the rest by name, and the cap of
+  40 counts across them: #45536's 570 deprecations, in 101 modules, show the first 40 under 8
+  modules and then "…and 517 more in 93 other modules".
+
+### Links to the source
+
+Given the PR number (`--pr`), every listed name links to its line in the PR's Files changed
+tab, and every module to its file. Noise is not linked. GitHub anchors a file there by the
+SHA-256 of its path, `#diff-…`, and a line by its side and number, `R12` in the head and `L12`
+in the base. A name that survives is linked on the head side, and one that is gone on the
+base side. Checked on #45083 and #44772 (2026-11-06): the anchors land on the line, a line
+outside the changed regions lands on its file, and a renamed file is anchored by its new path.
+
+The link has to go somewhere else in two cases:
+
+* **The file is not in the diff.** A declaration's file is in the diff exactly when its
+  module's `src` differs between the sides, or the module is on one side only. When the file
+  is not in the diff, the declaration is linked in the file at the head commit (or the base
+  commit, `--base-sha`, for a name that is gone), and the item says "in a file this PR does
+  not change". Whatever changed it was done elsewhere: an `attribute [simp] foo` in another
+  file, or, for a proof, a change upstream. Fixtures cannot show this, since they dump only
+  the modules a commit touches. Without `src` on both sides, the link goes into the diff.
+* **The file was renamed.** GitHub pairs a deleted file with an added one whose contents are
+  mostly the same, and files both under the new path. Only hashes of the contents are
+  recorded, so the declarations stand in for them: a deleted module is taken as renamed to
+  the new module that received more than half of its declarations (`renamed_modules`).
+  Mathlib does move files outright and adds `deprecated_module` stubs later, in batches.
+  From May to October 2026, 40 of 4,350 commits on master renamed 136 files, nearly all at
+  97% similarity or more.
+
+A link costs about 140 characters, and GitHub caps a comment at 65,536, which the PR summary
+shares with the regex diff and the import changes. So a section longer than 30,000 characters
+(`LINKED_SECTION_LIMIT`) is rendered again with links to its modules only, every class then
+grouped by module. With links on every name, #45536 is about 22 KB, against 7 KB without.
+
+`--commit-diff` links into the page of the commit given by `--sha` instead. That page shows
+the comparison's diff only when the base is the commit's parent, which is the case for a
+fixture (`regenFixtures.sh`).
 
 Everything that came from Lean source is untrusted text in a comment that a bot later
 re-parses. That covers names, pretty-printed statements and deprecation messages. It goes
@@ -425,7 +472,8 @@ through `code`, `esc` or `fenced`, never straight into the Markdown:
 
 * `declsDiff.py`'s guards (no line breaks, `-->` escaped);
 * HTML escaping;
-* code fences sized to their content.
+* code fences sized to their content;
+* in a link's URL, a module name only through its path's SHA-256 or `quote`.
 
 ## Known limits
 

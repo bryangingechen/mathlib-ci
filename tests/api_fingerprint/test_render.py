@@ -6,14 +6,33 @@ they land in is later re-parsed by the bot that patches it, so the escaping is l
 
 from __future__ import annotations
 
+import hashlib
+import re
+
+import pytest
+
+import renderDelta
 from compareApi import compare, headline
-from renderDelta import code, esc, fenced, render_markdown, with_refs
+from renderDelta import Links, code, esc, fenced, render_markdown, with_refs
 from test_shapes import dep, rec
 
+HEAD, BASE = "h" * 40, "b" * 40
+PR = Links.for_pr("o/r", 7, HEAD, BASE)
+DIFF = "https://github.com/o/r/pull/7/files"
 
-def md(base, head) -> str:
-    d = compare({r["n"]: r for r in base}, {r["n"]: r for r in head}, {}, {})
-    return render_markdown(d, headline(d), "0123456789abcdef")
+
+def md(base, head, bmods=(), hmods=(), links=None) -> str:
+    d = compare({r["n"]: r for r in base}, {r["n"]: r for r in head},
+                {m["mod"]: m for m in bmods}, {m["mod"]: m for m in hmods})
+    return render_markdown(d, headline(d), "0123456789abcdef", links)
+
+
+def mod(name: str, src: str | None = "1") -> dict:
+    return {"mod": name, "dm": None, "md": None, "src": src}
+
+
+def anchor(path: str) -> str:
+    return "#diff-" + hashlib.sha256(path.encode()).hexdigest()
 
 
 class TestLayout:
@@ -85,6 +104,116 @@ class TestLayout:
         assert ("* `instMul` — instance priority 1000 → 90 _(likewise `instAdd`, generated "
                 "from it)_") in out
         assert "attributes changed (1)" in out
+
+
+class TestGrouping:
+    def test_one_module_is_not_a_group(self) -> None:
+        out = md([rec("a"), rec("b")], [rec("a", a=["simp"]), rec("b", a=["simp"])])
+        assert "* `a` — +simp" in out and "`Mathlib.Test` (2)" not in out
+
+    def test_items_in_several_modules_are_grouped(self) -> None:
+        base = [rec("a", m="Mathlib.Y"), rec("b", m="Mathlib.X"), rec("c", m="Mathlib.Y")]
+        head = [{**r, "a": ["simp"]} for r in base]
+        out = md(base, head)
+        x, y = out.index("* `Mathlib.X` (1)"), out.index("* `Mathlib.Y` (2)")
+        assert x < out.index("  * `b`") < y < out.index("  * `a`") < out.index("  * `c`")
+
+    def test_flagged_items_lead_and_their_module_with_them(self) -> None:
+        base = [rec("a", m="Mathlib.A"), rec("z", m="Mathlib.Z")]
+        head = [rec("a", m="Mathlib.A", dep=dep(to="a2")), rec("a2", m="Mathlib.A"),
+                rec("z", m="Mathlib.Z", t=9, s="Q", dep=dep(to="z2")),
+                rec("z2", m="Mathlib.Z", t=9, s="Q")]
+        out = md(base, head)
+        section = out[out.index("newly deprecated"):]
+        assert section.index("`Mathlib.Z`") < section.index("`Mathlib.A`")
+
+    def test_the_cap_counts_across_modules(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(renderDelta, "MAX_ITEMS_PER_CLASS", 3)
+        base = [rec(f"{m}{i}", m=f"Mathlib.{m}") for m in "ABC" for i in range(2)]
+        out = md(base, [{**r, "a": ["simp"]} for r in base])
+        assert "* `Mathlib.A` (2)" in out and "* `Mathlib.B` (2)" in out
+        assert "  * _…and 1 more_" in out and "* _…and 2 more in 1 other module_" in out
+        assert "`C0`" not in out
+
+    def test_a_diff_sits_inside_its_nested_item(self) -> None:
+        base = [rec("a", m="Mathlib.A", s="P x"), rec("b", m="Mathlib.B", s="P y")]
+        head = [rec("a", m="Mathlib.A", t=2, s="Q x"), rec("b", m="Mathlib.B", t=2, s="Q y")]
+        out = md(base, head)
+        assert "  * `a`\n\n    ```diff\n    - P x\n    + Q x\n    ```" in out
+
+
+class TestLinks:
+    def test_none_without_links(self) -> None:
+        assert "](" not in md([rec("a")], [rec("a", a=["simp"])])
+
+    def test_a_surviving_name_links_to_its_head_line(self) -> None:
+        out = md([rec("a", l=3)], [rec("a", a=["simp"], l=5)], [mod("Mathlib.Test", "1")],
+                 [mod("Mathlib.Test", "2")], links=PR)
+        assert f"* [`a`]({DIFF}{anchor('Mathlib/Test.lean')}R5)" in out
+
+    def test_a_removed_name_links_to_its_base_line(self) -> None:
+        out = md([rec("a", l=3), rec("b")], [rec("b")], [mod("Mathlib.Test", "1")],
+                 [mod("Mathlib.Test", "2")], links=PR)
+        assert f"[`a`]({DIFF}{anchor('Mathlib/Test.lean')}L3)" in out
+
+    def test_without_a_line_the_link_is_to_the_file(self) -> None:
+        out = md([rec("a")], [rec("a", a=["simp"])], links=PR)
+        assert f"[`a`]({DIFF}{anchor('Mathlib/Test.lean')})" in out
+
+    def test_a_file_outside_the_diff_links_at_the_commit(self) -> None:
+        """An `attribute [simp] a` in another file changes `a` without touching its own."""
+        out = md([rec("a", l=4)], [rec("a", a=["simp"], l=4)], [mod("Mathlib.Test", "1")],
+                 [mod("Mathlib.Test", "1")], links=PR)
+        assert (f"[`a`](https://github.com/o/r/blob/{HEAD}/Mathlib/Test.lean#L4) — +simp "
+                "_(in a file this PR does not change)_") in out
+
+    def test_a_dump_without_src_still_links_into_the_diff(self) -> None:
+        out = md([rec("a", l=4)], [rec("a", a=["simp"], l=4)], [mod("Mathlib.Test", None)],
+                 [mod("Mathlib.Test", "1")], links=PR)
+        assert f"({DIFF}{anchor('Mathlib/Test.lean')}R4)" in out and "does not change" not in out
+
+    def test_a_renamed_file_is_anchored_by_its_new_path(self) -> None:
+        """GitHub files a renamed file under its new path: the old one has no anchor."""
+        base = [rec(n, m="Mathlib.Old", l=i) for i, n in enumerate("abc", 1)]
+        head = [rec(n, m="Mathlib.New", l=i) for i, n in enumerate("ab", 1)]
+        out = md(base, head, [mod("Mathlib.Old")], [mod("Mathlib.New")], links=PR)
+        new = anchor("Mathlib/New.lean")
+        assert f"[`c`]({DIFF}{new}L3)" in out
+        assert f"[`Mathlib.Old`]({DIFF}{new}) → [`Mathlib.New`]({DIFF}{new})" in out
+        assert anchor("Mathlib/Old.lean") not in out
+
+    def test_a_file_whose_declarations_scattered_is_not_a_rename(self) -> None:
+        base = [rec(n, m="Mathlib.Old") for n in "abcd"]
+        head = [rec("a", m="Mathlib.P"), rec("b", m="Mathlib.P"), rec("c", m="Mathlib.Q")]
+        out = md(base, head, [mod("Mathlib.Old")], [mod("Mathlib.P"), mod("Mathlib.Q")],
+                 links=PR)
+        assert f"[`d`]({DIFF}{anchor('Mathlib/Old.lean')})" in out
+
+    def test_a_deleted_module_links_to_its_file(self) -> None:
+        out = md([], [], [mod("Mathlib.Gone")], [], links=PR)
+        assert f"* [`Mathlib.Gone`]({DIFF}{anchor('Mathlib/Gone.lean')}) — " in out
+
+    def test_the_warning_box_links_too(self) -> None:
+        out = md([rec("a", l=8), rec("b")], [rec("b")], links=PR)
+        assert f"> * [`a`]({DIFF}{anchor('Mathlib/Test.lean')}L8) — removed" in out
+
+    def test_a_long_section_links_only_its_modules(self,
+                                                   monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(renderDelta, "LINKED_SECTION_LIMIT", 400)
+        out = md([rec("a", l=1)], [rec("a", a=["simp"], l=1)], links=PR)
+        assert f"* [`Mathlib.Test`]({DIFF}{anchor('Mathlib/Test.lean')}) (1)" in out
+        assert "  * `a`" in out and "R1)" not in out
+
+    def test_a_commit_page_for_a_fixture(self) -> None:
+        out = md([rec("a")], [rec("a", a=["simp"], l=2)], links=Links.for_commit("o/r", HEAD))
+        assert f"(https://github.com/o/r/commit/{HEAD}{anchor('Mathlib/Test.lean')}R2)" in out
+
+    def test_a_hostile_module_name_stays_in_its_url(self) -> None:
+        m = "Mathlib.«x) y»"
+        out = md([rec("a", l=1, m=m)], [rec("a", l=1, a=["simp"], m=m)], [mod(m)], [mod(m)],
+                 links=PR)
+        url = re.search(r"\]\((https://github.com/o/r/blob/[^)\s]*)\)", out)
+        assert url and url.group(1).endswith("#L1") and " " not in url.group(1)
 
 
 class TestEscaping:

@@ -4,21 +4,36 @@ the `#### Declarations diff (Lean)` section of mathlib's PR-summary comment.
 It keeps what that section shows today -- the stamp and the `+N` / `−M` counts from
 `scripts/pr_summary/declsDiff.py` -- and adds three things above the name lists: a one-line
 *shape*, a box listing the changes that need a reviewer whatever the shape, and the lists
-grouped by class instead of one sorted `+`/`-` run.
+grouped by class instead of one sorted `+`/`-` run. Within a class, the items are grouped by
+module when they span more than one.
+
+Given `Links`, each name links to its line in the diff, and each module to its file. A file
+the PR does not change is not in the diff, so its declarations link to the file at a commit
+instead (`Sources`).
 
 Everything that came from Lean source -- names, pretty-printed statements, deprecation
 messages -- is untrusted text in a comment that a bot later re-parses, so it goes through
-`code` or `esc`, never straight into the Markdown.
+`code` or `esc`, never straight into the Markdown. Module names reach a URL only through a
+hash or `quote`.
 """
 from __future__ import annotations
 
+import hashlib
 import re
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from urllib.parse import quote
 
 from compareApi import CLASSES, Delta, Item, and_list
 
 MAX_ITEMS_PER_CLASS = 40
 MAX_STATEMENT_DIFFS = 10
 NOTE_LIMIT = 320
+# A link to a line costs about 140 characters. GitHub caps a comment at 65,536, and the PR
+# summary shares its comment with the regex diff and the import changes. A section longer than
+# this with a link on every name is rendered again with links to its files only.
+LINKED_SECTION_LIMIT = 30_000
+GITHUB = "https://github.com"
 NOISE = [c for c, (_, comp) in CLASSES.items() if comp is None]
 # A class heading's statement tier, ` (T3r)`, means something only to a reader of `DESIGN.md`.
 # The comment leaves it out; the text report and the JSON keep it.
@@ -79,8 +94,141 @@ def with_refs(text: str, refs: list[str], limit: int = 160) -> str:
     return pat.sub(first, out)
 
 
-def line(it: Item, delta: Delta, show_warn: bool = False) -> str:
-    s = f"* {code(it.name)}"
+# ------------------------------------------------------------------------- links
+
+
+def module_path(mod: str) -> str:
+    """`Mathlib.Order.Basic` → `Mathlib/Order/Basic.lean`."""
+    return mod.replace(".", "/") + ".lean"
+
+
+@dataclass(frozen=True)
+class Links:
+    """Where links to the source go.
+
+    `diff` is a page showing the comparison's diff. GitHub anchors each file in it by the
+    SHA-256 of its path (`#diff-…`), and each line by its side and number (`R12` in the head,
+    `L12` in the base). A line outside the changed regions lands on its file. A file the diff
+    does not show is linked at a commit instead: `head` for the head side, `base` for the base.
+    """
+    repo: str
+    diff: str
+    head: str | None = None
+    base: str | None = None
+
+    @classmethod
+    def for_pr(cls, repo: str, pr: int, head: str | None = None,
+               base: str | None = None) -> Links:
+        """The PR's Files changed tab. It shows the PR's newest commit: the one compared, except
+        between a push and the comparison of it, which rewrites the comment."""
+        return cls(repo, f"{GITHUB}/{repo}/pull/{pr}/files", head, base)
+
+    @classmethod
+    def for_commit(cls, repo: str, sha: str) -> Links:
+        """A commit's own page, whose diff is the comparison's when the base is its parent, as
+        for a fixture."""
+        return cls(repo, f"{GITHUB}/{repo}/commit/{sha}", sha)
+
+
+def renamed_modules(delta: Delta) -> dict[str, str]:
+    """Deleted module -> the new module the diff most likely shows it renamed to.
+
+    GitHub pairs a deleted file with an added one whose contents are mostly the same, and
+    files the pair under the new path, so the old path has no anchor. Only hashes of the
+    contents are recorded, so the declarations stand in for them: a deleted module is taken as
+    renamed to the new module that received more than half of its declarations. Mathlib moves
+    files without leaving a stub (`deprecated_module` stubs are added later, in batches): 136
+    files from May to October 2026, nearly all at 97% similarity or more."""
+    gone = set(delta.bmods) - set(delta.hmods)
+    new = set(delta.hmods) - set(delta.bmods)
+    total: Counter = Counter()
+    into: dict[str, Counter] = defaultdict(Counter)
+    for n, r in delta.base.items():
+        if r["m"] in gone:
+            total[r["m"]] += 1
+            h = delta.head.get(n)
+            if h and h["m"] in new:
+                into[r["m"]][h["m"]] += 1
+    out: dict[str, str] = {}
+    for m in sorted(into):
+        dst, k = into[m].most_common(1)[0]
+        if 2 * k > total[m] and dst not in out.values():
+            out[m] = dst
+    return out
+
+
+class Sources:
+    """Links to the declarations and modules of one delta. With `per_decl` false, only the
+    modules are linked, which keeps a long section within `LINKED_SECTION_LIMIT`."""
+
+    def __init__(self, delta: Delta, links: Links, per_decl: bool = True) -> None:
+        self.delta, self.links, self.per_decl = delta, links, per_decl
+        self.renamed = renamed_modules(delta)
+
+    def changed(self, mod: str) -> bool | None:
+        """Is the module's file in the diff? None when the dumps cannot say: neither side
+        dumped the module, or one side predates `src`."""
+        b, h = self.delta.bmods.get(mod), self.delta.hmods.get(mod)
+        if b is None and h is None:
+            return None
+        if b is None or h is None:
+            return True
+        if b.get("src") is None or h.get("src") is None:
+            return None
+        return b["src"] != h["src"]
+
+    def _url(self, mod: str, line: int | None, head_side: bool) -> str | None:
+        if self.changed(mod) is False:
+            sha = self.links.head if head_side else self.links.base
+            if not sha:
+                return None
+            return (f"{GITHUB}/{self.links.repo}/blob/{sha}/{quote(module_path(mod))}"
+                    + (f"#L{line}" if line else ""))
+        path = module_path(self.renamed.get(mod, mod))
+        anchor = "diff-" + hashlib.sha256(path.encode()).hexdigest()
+        if line:
+            anchor += f"{'R' if head_side else 'L'}{line}"
+        return f"{self.links.diff}#{anchor}"
+
+    def _row(self, name: str) -> tuple[dict, bool] | None:
+        """The row a declaration is linked by, and whether it is the head's: a name that
+        survives is shown where it is now."""
+        if name in self.delta.head:
+            return self.delta.head[name], True
+        if name in self.delta.base:
+            return self.delta.base[name], False
+        return None
+
+    def decl(self, name: str) -> str | None:
+        found = self._row(name) if self.per_decl else None
+        if not found:
+            return None
+        row, head_side = found
+        return self._url(row["m"], row.get("l"), head_side)
+
+    def module(self, mod: str) -> str | None:
+        head_side = mod in self.delta.hmods or mod not in self.delta.bmods
+        return self._url(mod, None, head_side)
+
+    def unchanged(self, name: str) -> bool:
+        """Is the declaration in a file this PR does not change? Then what changed it was made
+        elsewhere: an `attribute` command in another file, or, for a proof, a change upstream."""
+        found = self._row(name)
+        return bool(found) and self.changed(found[0]["m"]) is False
+
+
+def linked(text: str, url: str | None) -> str:
+    return f"[{text}]({url})" if url else text
+
+
+# ---------------------------------------------------------------------- sections
+
+
+def line(it: Item, delta: Delta, show_warn: bool = False, loc: Sources | None = None,
+         module: bool = False) -> str:
+    """One item. `module`: the item is a module, not a declaration."""
+    url = (loc.module(it.name) if module else loc.decl(it.name)) if loc else None
+    s = f"* {linked(code(it.name), url)}"
     note = it.warn if show_warn else it.note
     if note:
         # Notes and warnings name up to three declarations, so they get more room than a
@@ -91,28 +239,49 @@ def line(it: Item, delta: Delta, show_warn: bool = False) -> str:
     folded = delta.folded.get(it.name)
     if folded:
         s += f" _(and {len(folded)} declaration{'s' * (len(folded) != 1)} under it)_"
+    if loc and not module and loc.unchanged(it.name):
+        s += " _(in a file this PR does not change)_"
     return s
 
 
-def statement_diff(delta: Delta, it: Item) -> list[str]:
+def statement_diff(delta: Delta, it: Item, indent: str = "") -> list[str]:
+    """The base and head statements as a diff, indented to sit inside the item's list entry."""
     b, h = delta.base.get(it.name, {}).get("s"), delta.head.get(it.name, {}).get("s")
     if not b or not h:
         return []
     body = ["- " + ln for ln in b.splitlines()] + ["+ " + ln for ln in h.splitlines()]
-    return ["", *fenced(body, "diff"), ""]
+    return ["", *(indent + ln for ln in fenced(body, "diff")), ""]
 
 
-def moves_section(title: str, items: list[Item], delta: Delta) -> list[str]:
+def module_of(delta: Delta, name: str) -> str:
+    """Where an item is listed: where the name is now, or where it was if it is gone."""
+    return (delta.head.get(name) or delta.base.get(name) or {}).get("m", "")
+
+
+def by_module(items: list[Item], delta: Delta) -> list[tuple[str, list[Item]]]:
+    """Items grouped by module, each group in the order given. Flagged items lead a class, so
+    the modules holding them lead too; the rest follow in the order of their names."""
+    groups: dict[str, list[Item]] = {}
+    for it in items:
+        groups.setdefault(module_of(delta, it.name), []).append(it)
+    return sorted(groups.items(), key=lambda g: (not any(it.warn for it in g[1]), g[0]))
+
+
+def moves_section(title: str, items: list[Item], delta: Delta,
+                  loc: Sources | None = None) -> list[str]:
     """Moves grouped by source and destination module: a split moves dozens of declarations
     between the same two files, and one line per declaration buries that."""
     groups: dict[tuple[str, str], list[str]] = {}
     for it in items:
         groups.setdefault((delta.base[it.name]["m"], delta.head[it.name]["m"]), []).append(it.name)
+    mod = (lambda m: linked(code(m), loc.module(m))) if loc else code
+    name = (lambda n: linked(code(n), loc.decl(n))) if loc else code
     out = [f"<details><summary>{title} ({len(items)})</summary>", ""]
     for (src, dst), names in sorted(groups.items(), key=lambda g: -len(g[1])):
-        out.append(f"* {code(src)} → {code(dst)}: {len(names)} declaration{'s' * (len(names) != 1)}")
+        n = len(names)
+        out.append(f"* {mod(src)} → {mod(dst)}: {n} declaration{'s' * (n != 1)}")
         shown = names[:MAX_ITEMS_PER_CLASS]
-        out.append("  " + ", ".join(code(n) for n in shown)
+        out.append("  " + ", ".join(name(n) for n in shown)
                    + (f", _…and {len(names) - len(shown)} more_" if len(names) > len(shown) else ""))
     return out + ["", "</details>", ""]
 
@@ -124,16 +293,40 @@ def wants_diff(it: Item) -> bool:
 
 
 def section(title: str, items: list[Item], delta: Delta, open_: bool = False,
-            diffs: bool = False) -> list[str]:
+            diffs: bool = False, loc: Sources | None = None, modules: bool = False) -> list[str]:
+    """One class. Its items are grouped by module when they span more than one, and when only
+    modules are linked, so that every module gets its link; at most `MAX_ITEMS_PER_CLASS` are
+    shown in all. `modules`: the items are modules themselves, and are not grouped."""
     out = [f"<details{' open' if open_ else ''}><summary>{title} ({len(items)})</summary>", ""]
     shown_diffs = 0
-    for it in items[:MAX_ITEMS_PER_CLASS]:
-        out.append(line(it, delta))
+
+    def emit(it: Item, indent: str) -> None:
+        nonlocal shown_diffs
+        out.append(indent + line(it, delta, loc=loc, module=modules))
         if diffs and wants_diff(it) and shown_diffs < MAX_STATEMENT_DIFFS:
-            out += statement_diff(delta, it)
+            out.extend(statement_diff(delta, it, indent + "  "))
             shown_diffs += 1
-    if len(items) > MAX_ITEMS_PER_CLASS:
-        out.append(f"* _…and {len(items) - MAX_ITEMS_PER_CLASS} more_")
+
+    groups = [] if modules else by_module(items, delta)
+    if len(groups) > 1 or (groups and loc and not loc.per_decl):
+        room = MAX_ITEMS_PER_CLASS
+        for i, (mod, its) in enumerate(groups):
+            if not room:
+                left = sum(len(g) for _, g in groups[i:])
+                out.append(f"* _…and {left} more in {len(groups) - i} other "
+                           f"module{'s' * (len(groups) - i != 1)}_")
+                break
+            out.append(f"* {linked(code(mod), loc.module(mod) if loc else None)} ({len(its)})")
+            for it in its[:room]:
+                emit(it, "  ")
+            if len(its) > room:
+                out.append(f"  * _…and {len(its) - room} more_")
+            room -= min(room, len(its))
+    else:
+        for it in items[:MAX_ITEMS_PER_CLASS]:
+            emit(it, "")
+        if len(items) > MAX_ITEMS_PER_CLASS:
+            out.append(f"* _…and {len(items) - MAX_ITEMS_PER_CLASS} more_")
     return out + ["", "</details>", ""]
 
 
@@ -142,7 +335,19 @@ def shape_label(shape: str) -> str:
     return f"mixed ({shape[len('mixed: '):]})" if shape.startswith("mixed: ") else shape
 
 
-def render_markdown(delta: Delta, headline: str, sha: str | None) -> str:
+def render_markdown(delta: Delta, headline: str, sha: str | None,
+                    links: Links | None = None) -> str:
+    """The section's body. With `links`, every name links to its line and every module to its
+    file, or, past `LINKED_SECTION_LIMIT`, only the modules do."""
+    if links is None:
+        return _render(delta, headline, sha, None)
+    out = _render(delta, headline, sha, Sources(delta, links))
+    if len(out) > LINKED_SECTION_LIMIT:
+        out = _render(delta, headline, sha, Sources(delta, links, per_decl=False))
+    return out
+
+
+def _render(delta: Delta, headline: str, sha: str | None, loc: Sources | None) -> str:
     short = sha[:7] if sha else None
     plus = len(set(delta.head) - set(delta.base))
     minus = len(set(delta.base) - set(delta.head))
@@ -164,7 +369,8 @@ def render_markdown(delta: Delta, headline: str, sha: str | None) -> str:
         out += ["> [!WARNING]",
                 f"> **{n} change{'s' * (n != 1)} need{'s' * (n == 1)} a reviewer's attention**",
                 ">"]
-        out += ["> " + line(it, delta, show_warn=True) for _, it in warns[:MAX_ITEMS_PER_CLASS]]
+        out += ["> " + line(it, delta, show_warn=True, loc=loc, module=c.startswith("mod-"))
+                for c, it in warns[:MAX_ITEMS_PER_CLASS]]
         if n > MAX_ITEMS_PER_CLASS:
             out.append(f"> * _…and {n - MAX_ITEMS_PER_CLASS} more_")
         out.append("")
@@ -179,9 +385,10 @@ def render_markdown(delta: Delta, headline: str, sha: str | None) -> str:
             # Lead with the flagged ones, so that neither they nor their diffs are capped away.
             shown = sorted(items, key=lambda it: (not it.warn, not wants_diff(it)))
         if cls == "moved":
-            out += moves_section(title, items, delta)
+            out += moves_section(title, items, delta, loc)
             continue
-        out += section(title, shown, delta, open_=cls in ("statement",), diffs=diffs)
+        out += section(title, shown, delta, open_=cls in ("statement",), diffs=diffs, loc=loc,
+                       modules=cls.startswith("mod-"))
     noise = [(c, delta.items[c]) for c in NOISE if delta.items.get(c)]
     if noise:
         total = sum(len(its) for _, its in noise)

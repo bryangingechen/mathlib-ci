@@ -34,9 +34,10 @@ Two such dumps (merge base and PR head) are compared by `compareApi.py`.
 | `dep` | `{to, since, text}` from `@[deprecated]` — omitted when not deprecated |
 | `al` | `{k, of}` from Batteries' `alias` registry (`k` is `plain`/`forward`/`reverse`) — omitted when not an alias |
 | `rs` | `true` for a reserved name realised on demand (`foo.eq_1`, `foo.congr_simp`, …) — omitted otherwise |
+| `l` | line of the declaration's name in its module's source (its `selectionRange`); for an attribute-generated declaration, the line of the attribute — omitted when it has no declaration range. Not an API property: never compared, only used to link to the source |
 
-The three optional keys are left out rather than written as `null` because they are rare, and
-a full-`Mathlib` artifact pays for every byte 352k times.
+The optional keys are left out rather than written as `null` because they are rare (for `l`,
+its absence is), and a full-`Mathlib` artifact pays for every byte 352k times.
 
 After the declarations, one line per *module* under the roots:
 
@@ -46,6 +47,7 @@ After the declarations, one line per *module* under the roots:
 | `dm` | `{since, text}` from `deprecated_module`, or `null` |
 | `md` | hash of the module docstrings, or `null` if there are none |
 | `imp` | the module's imports — only for deprecated modules, where they name the replacement |
+| `src` | hash of the module's source file, found through `LEAN_SRC_PATH`, or `null` if it is not there. Two sides' hashes differ exactly when the file is in the PR's diff. Never reported as a change |
 
 ## Usage
 
@@ -331,9 +333,16 @@ def aliasJson? (env : Environment) (n : Name) : Option Json :=
     | .forward t => Json.mkObj [("k", "forward"), ("of", toJson t.toString)]
     | .reverse t => Json.mkObj [("k", "reverse"), ("of", toJson t.toString)]
 
+/-- The hash of a module's source file, found through `LEAN_SRC_PATH` as the language server
+finds it, or `none` if it is not there. Comparing it across the two sides says whether the
+file is in the PR's diff, which decides where a link to one of its declarations goes. -/
+def sourceHash? (sp : SearchPath) (mod : Name) : IO (Option UInt64) := do
+  let some p ← sp.findModuleWithExt "lean" mod | return none
+  return some (hash (← IO.FS.readBinFile p))
+
 /-- One line per module under the roots. Deleting a deprecated module leaves no declaration
 behind to compare, so modules need their own record. -/
-def moduleJson (env : Environment) (idx : ModuleIdx) (mod : Name) : Json :=
+def moduleJson (env : Environment) (idx : ModuleIdx) (mod : Name) (src : Option UInt64) : Json :=
   let dm? := env.getDeprecatedModuleByIdx? idx
   let opt : Option String → Json | some s => toJson s | none => .null
   let docs := (getModuleDoc? env mod).getD #[]
@@ -345,7 +354,8 @@ def moduleJson (env : Environment) (idx : ModuleIdx) (mod : Name) : Json :=
      ("dm", match dm? with
        | some e => Json.mkObj [("since", opt e.since?), ("text", opt e.message?)]
        | none => .null),
-     ("md", if docs.isEmpty then .null else toJson (toString (hash (docs.map (·.doc)).toList)))]
+     ("md", if docs.isEmpty then .null else toJson (toString (hash (docs.map (·.doc)).toList))),
+     ("src", opt (src.map toString))]
     ++ if imps.isEmpty then [] else [("imp", Json.arr imps)]
 
 /-! ## Collection -/
@@ -364,6 +374,7 @@ structure Fingerprint where
   deprecation : Option Json
   aliasOf    : Option Json
   reserved   : Bool
+  line       : Option Nat
 
 def declKind : ConstantInfo → String
   | .axiomInfo _ => "ax" | .defnInfo _ => "def" | .thmInfo _ => "thm"
@@ -436,7 +447,11 @@ def collect (roots : Array Name) (exact withPP entries : Bool) :
       ppType
       deprecation := deprecationJson? env n
       aliasOf := aliasJson? env n
-      reserved := isReservedName env n })
+      reserved := isReservedName env n
+      -- The name's line rather than the start of `range`, which is the docstring's: a link
+      -- should land on `theorem foo …`, with the docstring and attributes just above it.
+      -- `findDeclarationRanges?` gives a recursor or `noConfusion` its inductive's range.
+      line := (← findDeclarationRanges? n).map (·.selectionRange.pos.line) })
     seen := seen + 1
     if seen % 25000 == 0 then
       IO.eprintln s!"  … {seen} declarations in {(← IO.monoMsNow) - t0} ms"
@@ -458,7 +473,8 @@ def render (n : Name) (f : Fingerprint) : String :=
     ("s", optStr f.ppType)]
     ++ (f.deprecation.map ("dep", ·)).toList
     ++ (f.aliasOf.map ("al", ·)).toList
-    ++ (if f.reserved then [("rs", Json.bool true)] else [])) |>.compress
+    ++ (if f.reserved then [("rs", Json.bool true)] else [])
+    ++ (f.line.map (("l", toJson ·))).toList) |>.compress
 
 /-! ## Driver -/
 
@@ -517,9 +533,10 @@ unsafe def run (cfg : DumpConfig) : IO Unit := do
     { fileName := "<apiFingerprint>", fileMap := default } { env }
   let mods := env.allImportedModuleNames.filterMap fun m =>
     if underRoots cfg.roots cfg.exact m then (env.getModuleIdx? m).map (·, m) else none
+  let srcPath ← getSrcSearchPath
   IO.FS.withFile cfg.out .write fun h => do
     rows.forM fun (n, f) => h.putStrLn (render n f)
-    mods.forM fun (i, m) => h.putStrLn (moduleJson env i m).compress
+    mods.forM fun (i, m) => do h.putStrLn (moduleJson env i m (← sourceHash? srcPath m)).compress
   IO.eprintln s!"wrote {rows.size} declarations and {mods.size} modules to {cfg.out}"
   let un := unclassifiedAttrs env
   IO.eprintln s!"registered attributes NOT checked by probeAttrs: {un.size}"
