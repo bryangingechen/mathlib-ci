@@ -1,0 +1,129 @@
+# Case study: #45083, `perf: lower prio of expensive instance`
+
+| | |
+|---|---|
+| PR | [#45083](https://github.com/leanprover-community/mathlib4/pull/45083), by fpvandoorn, from a fork; open, approved for maintainer merge, when recorded on 2026-11-05 |
+| head | `5a3acccee358` (2026-10-20): the PR's newest commit, and the newest whose `Build` succeeded |
+| base | `bbe3db288201` (2026-10-20), its merge base with master |
+| toolchain | v4.36.0-rc1 |
+| size | 1 module modified, `Mathlib/Algebra/Order/Quantale.lean`; +2 −5 lines |
+| run | 62 s with `caseStudy.sh 45083 WORKTREE OUTDIR`, with no local compile: the head's one changed olean came from the fork's cache scope |
+
+The PR makes two changes to `Quantale.lean`:
+
+* **It lowers the priority of the two instances** that `IsQuantale α` provides,
+  `MulLeftMono α` and `MulRightMono α`, from the default 1000 to 90. A bot had reported that
+  #38489 slowed down the build. #38489 (`4dc3912`, 2026-10-20) made
+  `Topology/Algebra/InfiniteSum/Order.lean`, the only module that imports `Quantale` directly,
+  import it. The author, on the PR: "The only suspicious thing looked like the import [...] and
+  the most likely culprit was an instance in that import. There were only 2 (dual) instances,
+  so I tried to lower their impact in a few ways." `!bench` on the first commit, `532fdde`,
+  which changes only the priorities, gave −0.10% instructions for the whole build.
+* **It removes a `variable` block** at the top of `section Zero`, as superfluous: "these
+  variables were already declared". That came in the second commit, `5a3accc`.
+
+`45083.md` is the report: the `#### Declarations diff (Lean)` section that the comparison would
+put in the PR's summary comment.
+
+## Result
+
+**Shape: mixed (statement changes + attribute changes).** 4 instances lowered to priority 90;
+4 lemmas whose binders are now in another order. **Nothing needs attention**, which is right.
+
+CI's Lean declarations diff for the same commit, in the PR's summary comment, says "+0 / −0,
+_No declaration differences._" That is true of names, since both changes keep every name.
+CI's regex diff shows the two `instance` lines changing, because they are declaration headers.
+Neither shows the additive copies of the instances, or the four lemmas, whose own lines did not
+change.
+
+### Four instances lowered to priority 90
+
+| instance | at the base | at the head |
+|---|---|---|
+| `Quantale.instMulLeftMono` (line 156 at both commits) | `instance:1000` | `instance:90` |
+| `Quantale.instMulRightMono` (line 162) | `instance:1000` | `instance:90` |
+| `AddQuantale.instAddLeftMono`, generated from `Quantale.instMulLeftMono` | `instance:1000` | `instance:90` |
+| `AddQuantale.instAddRightMono`, generated from `Quantale.instMulRightMono` | `instance:1000` | `instance:90` |
+
+`@[to_additive]` copies the source's priority to the instance it generates
+(`Mathlib/Tactic/Translate/Core.lean:573` at the base), so the PR lowers four instances, not
+two. That matches its intent. The instances' types and proofs are unchanged: the type hash and
+`semhash`'s hashes are the same on both sides.
+
+### Four lemmas with their binders in another order
+
+| lemma | at the base | at the head |
+|---|---|---|
+| `Quantale.bot_mul` | `∀ {α : Type u_3} [Semigroup α] [CompleteLattice α] [IsQuantale α] {x : α}, ⊥ * x = ⊥` | `∀ {α : Type u_1} {x : α} [Semigroup α] [CompleteLattice α] [IsQuantale α], ⊥ * x = ⊥` |
+| `Quantale.mul_bot` | likewise, `x * ⊥ = ⊥` | likewise |
+| `AddQuantale.bot_add`, generated from `bot_mul` | likewise, `⊥ + x = ⊥` | likewise |
+| `AddQuantale.add_bot`, generated from `mul_bot` | likewise, `x + ⊥ = ⊥` | likewise |
+
+(Instance binder names left out; the report has them.) At the base, `section Zero`
+(line 183) opened with
+
+```lean
+variable {α : Type*} [Semigroup α] [CompleteLattice α] [IsQuantale α]
+variable {x : α}
+```
+
+which shadowed the `variable`s of `namespace Quantale` (lines 106–107):
+
+```lean
+variable {α : Type*} {ι : Type*} {x y z : α} {f : ι → α}
+variable [Semigroup α] [CompleteLattice α] [IsQuantale α]
+```
+
+These declare the same binders in another order. With the shadowing block gone, the lemmas take
+the namespace's order, so `{x : α}` now comes before the three instance arguments. The
+universe is now `u_1`; the shadowing `Type*` had made a third one, `u_3`, after `α`'s `u_1`
+and `ι`'s `u_2`.
+
+So the block was not quite superfluous. `@Quantale.bot_mul α _ _ _ a` at the base is
+`@Quantale.bot_mul α a _ _ _` at the head. Named arguments, such as `(x := a)`, and every use
+that leaves the implicit arguments to unification work as before. Mathlib never refers to any
+of the four with `@`, or by its qualified name at all, and all four are `simp` lemmas. The PR
+built, so nothing in Mathlib broke. Code downstream that passes the arguments positionally
+would break. That is not a reason to change the PR. But the API did change in a way the
+description does not mention, and only a comparison of statements shows it. The shadowing block
+came with the lemmas, in #19811 (`d9df436`, 2024-12-09).
+
+## What it says about the tool
+
+* **It sees what a diff of names cannot.** Here every change keeps its name. CI's Lean diff
+  reports nothing, and its regex diff shows only the two instance headers. The comparison
+  names all eight declarations, says what changed on each, and gives a shape that tells a
+  reviewer a "perf" PR also changed four statements.
+* **T4 overstates a reordered telescope.** The four lemmas are filed under "statements changed
+  under the same name", the class for a lemma that now says something else, with a full
+  statement diff. They say the same thing with their binders in another order. T3, "binders
+  permuted", recognises only two single-letter variables swapping roles inside the pretty-printed
+  type (`binder_permutation`), which is what `to_dual` produces. A reorder needs a check of its
+  own:
+  1. split the `∀` telescope of `s` into binder groups;
+  2. number universe names by first appearance, as the type hash does;
+  3. compare the groups as a multiset, and the body exactly.
+
+  Then this would read "binders reordered: `{x : α}` now before the instance arguments", under
+  *binder permutations* in the shape rather than *statement changes*. It belongs with T3, not
+  with noise: positional `@` uses still break. Not yet made.
+* **The statement diff shows a difference the hash ignores.** `Type u_3` → `Type u_1`
+  appears on every line. The type hash numbers universes by first appearance
+  (`FINDINGS.md`, *Moves rename universes*), so that difference is not what changed the hash.
+  Renaming universes the same way before rendering the diff would leave only the reorder.
+* **A priority change could say so.** `+instance:90 −instance:1000` is right, but it reads as
+  two attributes. "Instance priority 1000 → 90" would say what happened. The two additive
+  copies could also be listed under their source, as generated from it (`x`), rather than as
+  two more changes.
+* **The rollout steps give the same shape and counts.** With step 2's fields (no `s`), the
+  comment lists the four lemmas under "statements changed" with no diff, and a reviewer has
+  to go to the source to find out it is a reorder. Step 3's `s` adds the diffs. Step 4's
+  `semhash` changes nothing here, because nothing is renamed. Its statement hash is not blind
+  to binder order, so it does not clear the four lemmas either.
+
+## Files
+
+* `45083.{base,head}.jsonl`, `45083.{base,head}.sem.jsonl`: the dumps, pruned to the rows the
+  comparison reads (`pruneDumps.py`), 2.4 KB of 23.7 KB each.
+* `45083.report.txt`, `45083.md`, `45083.json`: the comparison, derived from them by
+  `regenFixtures.sh`.

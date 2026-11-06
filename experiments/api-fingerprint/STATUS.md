@@ -140,6 +140,20 @@ Not yet made:
   short name resolves past the `protected` lemma, and to write it in full
   (`data/case-studies/45536/README.md`, *What it says about the tool*).
 
+The second case study is #45083, "lower prio of expensive instance", at `5a3accc`. Every name
+survives, so CI's Lean diff says "No declaration differences". The comparison finds 4
+instances lowered to priority 90, the additive pair included, and 4 `simp` lemmas whose binders
+were reordered when a shadowing `variable` block was removed. Nothing is flagged, which is
+right (`data/case-studies/45083/README.md`). It suggests three more changes, none made:
+
+* a binder telescope reordered, with the same binders and body, is T4, "statements changed".
+  T3 recognises only two variables swapping roles. A class for reordered binders would split
+  `s` into binder groups and compare them as a multiset;
+* statement diffs print universe names as they are, so `Type u_3` → `Type u_1` shows on every
+  line although the type hash ignores it;
+* a priority change reads `+instance:90 −instance:1000`, rather than "instance priority
+  1000 → 90", and generated copies are listed as separate changes.
+
 The published demo (`README.md`) predates these changes.
 
 ## Environment
@@ -147,8 +161,8 @@ The published demo (`README.md`) predates these changes.
 * **Toolchains** in `~/.elan`: v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.1, v4.35.0-rc3,
   v4.36.0-rc1, v4.36.0-rc2.
 * **mathlib4 worktrees used by this work:**
-  * `.worktrees/api-probe`, detached, last used by `caseStudy.sh` on #45536 at `2b37ec6`
-    (v4.36.0-rc2), about 6 GB of build output. `runPR.sh`, `caseStudy.sh` and the `--entries`
+  * `.worktrees/api-probe`, detached, last used by `caseStudy.sh` on #45083 at `5a3accc`
+    (v4.36.0-rc1), about 6 GB of build output. `runPR.sh`, `caseStudy.sh` and the `--entries`
     check reuse it.
   * `.worktrees/api-jsonl-check`, detached at `079459b1486`, about 6 GB (above).
   * `ci-tools`, detached at mathlib-ci `b286c7e`, for editing the Lean files
@@ -158,5 +172,6 @@ The published demo (`README.md`) predates these changes.
   `dedup-probe` worktree no longer exists.
 * **`semantic_hash`** is checked out at `../semantic_hash`.
 * **`semhash` builds** that `caseStudy.sh` makes live in `~/.cache/mathlib-api-fingerprint/`,
-  one per toolchain and hasher version. Others were in scratch directories; rebuild with
+  one per toolchain and hasher version: v4.36.0-rc1 and v4.36.0-rc2 so far. Others were in
+  scratch directories; rebuild with
   `semhash/build.sh TOOLCHAIN DEST`.

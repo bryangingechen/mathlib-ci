@@ -1,0 +1,52 @@
+{
+ "sha": "5a3acccee3583c4a5430ca81c998837af390192a",
+ "shape": "mixed: statement changes + attribute changes",
+ "shape_key": "mixed",
+ "headline": "4 statements changed; 4 attribute changes.",
+ "declarations": {
+  "base": 8,
+  "head": 8
+ },
+ "classes": {
+  "statement": [
+   {
+    "name": "AddQuantale.add_bot",
+    "detail": "∀ {α : Type u_3} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α] {x : α}, x + ⊥ = ⊥\n        -> ∀ {α : Type u_1} {x : α} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α], x + ⊥ = ⊥",
+    "tier": "T4"
+   },
+   {
+    "name": "AddQuantale.bot_add",
+    "detail": "∀ {α : Type u_3} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α] {x : α}, ⊥ + x = ⊥\n        -> ∀ {α : Type u_1} {x : α} [inst : AddSemigroup α] [inst_1 : CompleteLattice α] [IsAddQuantale α], ⊥ + x = ⊥",
+    "tier": "T4"
+   },
+   {
+    "name": "Quantale.bot_mul",
+    "detail": "∀ {α : Type u_3} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α] {x : α}, ⊥ * x = ⊥\n        -> ∀ {α : Type u_1} {x : α} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α], ⊥ * x = ⊥",
+    "tier": "T4"
+   },
+   {
+    "name": "Quantale.mul_bot",
+    "detail": "∀ {α : Type u_3} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α] {x : α}, x * ⊥ = ⊥\n        -> ∀ {α : Type u_1} {x : α} [inst : Semigroup α] [inst_1 : CompleteLattice α] [IsQuantale α], x * ⊥ = ⊥",
+    "tier": "T4"
+   }
+  ],
+  "attrs": [
+   {
+    "name": "AddQuantale.instAddLeftMono",
+    "note": "+instance:90 −instance:1000"
+   },
+   {
+    "name": "AddQuantale.instAddRightMono",
+    "note": "+instance:90 −instance:1000"
+   },
+   {
+    "name": "Quantale.instMulLeftMono",
+    "note": "+instance:90 −instance:1000"
+   },
+   {
+    "name": "Quantale.instMulRightMono",
+    "note": "+instance:90 −instance:1000"
+   }
+  ]
+ }
+}

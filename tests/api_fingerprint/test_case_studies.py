@@ -9,6 +9,7 @@ so that a classifier change which loses it shows up here first.
 from __future__ import annotations
 
 import collections
+import re
 
 import pytest
 from conftest import DATA_DIR
@@ -29,6 +30,58 @@ def delta(label: str) -> Delta:
     attach_sem(base, files["base.sem"])
     attach_sem(head, files["head.sem"])
     return compare(base, head, bmods, hmods, parse_date(row["date"]))
+
+
+class Test45083:
+    """`perf: lower prio of expensive instance`, at `5a3acccee358`. CI's Lean diff says "No
+    declaration differences": every name survives. The comparison finds four instances lowered
+    to priority 90, two of them additive copies, and four lemmas whose binders came out in
+    another order when a shadowing `variable` block was removed (`45083/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("45083")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "mixed: statement changes + attribute changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {"statement": 4, "attrs": 4}
+        assert d.warnings() == []
+
+    def test_priorities_lowered_with_their_additive_copies(self, d: Delta) -> None:
+        """`@[to_additive]` copies the instance priority, so four instances move, not two.
+        Nothing else about them changed."""
+        attrs = {it.name: it.note for it in d.items["attrs"]}
+        assert attrs == {n: "+instance:90 −instance:1000" for n in [
+            "Quantale.instMulLeftMono", "Quantale.instMulRightMono",
+            "AddQuantale.instAddLeftMono", "AddQuantale.instAddRightMono"]}
+        assert d.head["AddQuantale.instAddLeftMono"]["x"] == "Quantale.instMulLeftMono"
+        for n in attrs:
+            assert {k: v for k, v in d.base[n].items() if k != "a"} == \
+                   {k: v for k, v in d.head[n].items() if k != "a"}, n
+
+    def test_binder_reorder_reads_as_a_real_change(self, d: Delta) -> None:
+        """The four lemmas state the same thing with `{x : α}` moved before the instance
+        arguments, and a universe renamed. T3 only recognises two variables swapping roles, so
+        they are T4, with a statement diff. A class for reordered binders should change this
+        test."""
+        its = {it.name: it for it in d.items["statement"]}
+        assert set(its) == {"Quantale.bot_mul", "Quantale.mul_bot",
+                            "AddQuantale.bot_add", "AddQuantale.add_bot"}
+        assert all(it.tier == "T4" and not it.refs for it in its.values())
+        assert not d.items.get("permuted")
+        for n in its:
+            b, h = telescope(d.base[n]["s"]), telescope(d.head[n]["s"])
+            assert b != h and sorted(b[0]) == sorted(h[0]) and b[1] == h[1], n
+            assert "Type u_3" in d.base[n]["s"] and "Type u_1" in d.head[n]["s"], n
+
+
+def telescope(s: str) -> tuple[list[str], str]:
+    """A pretty-printed `∀` type as its binder groups and its body, with universes renamed
+    `u_1`, `u_2`, … by first appearance. Only for the simple types the tests above use."""
+    us = list(dict.fromkeys(re.findall(r"\bu_\d+\b", s)))
+    s = re.sub(r"\bu_\d+\b", lambda m: f"v_{us.index(m.group(0)) + 1}", s)
+    binders, body = s.removeprefix("∀ ").split(", ", 1)
+    return re.findall(r"[{(\[][^{}()\[\]]*[})\]]", binders), body
 
 
 class Test45536:
