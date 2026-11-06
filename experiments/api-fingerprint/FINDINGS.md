@@ -264,6 +264,7 @@ study has a write-up in `data/case-studies/PR/README.md`, and tests pin what it 
 |---|---|---|---|---|---|
 | #45083 | "lower prio of expensive instance", 1 module, open | `5a3accc` | mixed (binder permutations + attribute changes) | 0 | **CI's Lean diff says "No declaration differences", since every name survives.** The comparison finds 4 instances lowered to priority 90, two of them additive copies that `to_additive` gave the same priority. It also finds 4 `simp` lemmas whose binders came out in another order when a shadowing `variable` block was removed as "superfluous", which changes their `@`-explicit arguments. Those were filed as T4, a real statement change, because T3 recognises only two variables swapping roles. That led to a tier for reordered arguments, T3r, which names what moved; to "instance priority 1000 → 90" in place of two attributes; and to generated copies listed under their sources |
 | #45536 | "rename `nnnorm` -> `nnNorm`", 174 modules, open | `2b37ec6` | mixed (deprecations + docstrings + instance renames) | 0 | **24 items at `b30694d`, first recorded, then 16 at `c2a115f` and 9 at `72bf0a4`: all real but two named instances, now listed rather than flagged, and all since fixed.** The review thread asked for the full list of what went and had no way to get it. A diff of names, made by hand, led to 5 fixes. This report led to the last 9: 2 additive aliases under names that never existed, and 7 deprecated aliases that resolved to another declaration because their targets are `protected`, which no diff of names shows. The author first took those 7 for false positives, until a review comment said what the warning did not: why each alias resolves elsewhere, and what to write instead. `72bf0a4` is kept recorded too (`45536-72bf0a4`) |
+| #45735 | "rename `enorm` to `eNorm`", 145 modules, open, before any review | `9b01678` | mixed (removals + deprecations + deprecation removal + docstrings) | 30 | **The follow-up to #45536, and all 30 items are real.** 22 come from two bugs in mathlib's `add_deprecations.sh`: it lists but never writes the alias of a declaration whose name ends its line (16, with a `to_fun` copy), and it makes one alias, last old name → first new name, for a run of renamed declarations on consecutive lines (6). 4 are class fields, two of them copied from a second parent and declared nowhere. 4 are #45536's patterns again: 2 additive names left off, 2 aliases resolving past a `protected` target. **Missed:** the find-and-replace renamed four older deprecated aliases, so their old names are gone, and neither half is flagged without `--cutoff`. CI's Lean diff also says −30, but a different 30 |
 
 #45536 is also the first measurement of a large rename at each rollout step. With step 2's
 fields, 564 of its 570 deprecated aliases fail the check that the old name still states what
@@ -272,6 +273,13 @@ it did, because a renamed constant changes the type hash of every statement that
 right. At `72bf0a4` it was 565, 62 and the 9 real ones.
 `CI_INTEGRATION.md`, *To resolve before deploying*, raises this for definition bodies. The
 deprecation check has the same problem.
+
+#45735 is the second, and it reads quite differently at step 3: 326 items at step 2 (the 4 real
+deprecation failures among 300), **33 at step 3** (all 30 real ones, 3 false), 30 at step 4. The
+e-norm is nearly always written `‖x‖ₑ`, so the pretty-printed statement `s` does not change
+with the rename. The 3 false ones name the constant outright (`Measurable enorm`) or a renamed
+auto-param helper. How much step 3 needs `semhash` depends on whether the renamed constant
+hides behind notation.
 
 ### Rename chains
 
@@ -332,6 +340,21 @@ invisible. The rename-invariant hash identifies classes that differ only by name
 `AddSemigroupPEmpty` matches both `instAddSemigroupPEmpty` and `instSemigroupPEmpty`, because
 `AddSemigroup` and `Semigroup` have the same structure. The comparator's rename pairing has the
 same blind spot.
+
+#45735 (2026-11-06) adds patterns the table above does not have, from 336 records:
+
+* **removed; its statement is under a new name, and no alias anywhere** (23): a rename whose
+  alias was never written. 21 are *renamed without a deprecated alias*; the 2 whose additive
+  form was left off the multiplicative alias are *removed without a deprecation*, with a note.
+* **alias → a name that states something else** (4) has a second cause besides a `protected`
+  target. Two come from `add_deprecations.sh` pairing the last old name of a run of
+  consecutive lines with the first new name.
+* **removed; its statement is under a new name and under a neighbour's alias** (2): the other
+  half of the same bug. The comparator says "removed without a deprecation", because its
+  rename pairing wants one name holding the old statement, and here two do.
+* **born deprecated → an existing name** (4), each paired with an older deprecated alias of
+  the same target that is gone (*removed, were deprecated*). The find-and-replace renamed the
+  older aliases themselves. Neither half is flagged; nothing yet pairs them.
 
 ## Measurements
 

@@ -257,3 +257,135 @@ class Test45536At72bf0a4:
                 if d.base[it.name]["p"] and not d.head[it.name]["p"]}
         assert lost == {"Circle.nnnorm_smul", "MeasureTheory.Lp.coe_nnnorm"}
         assert not d.items.get("visibility")
+
+
+def st(row: dict) -> int:
+    """`semhash`'s rename-invariant statement hash."""
+    return row["sem"]["st"]
+
+
+# The 15 public lemmas whose name ends its declaration line, which `add_deprecations.sh` lists
+# but never writes an alias for, and the `@[to_fun]` copy of one of them.
+END_OF_LINE_AT_9B01678 = {
+    "HasCompactSupport.enorm_le_lintegral_Ici_deriv",
+    "MeasureTheory.Integrable.smul_enorm",
+    "MeasureTheory.Integrable.fun_smul_enorm",
+    "MeasureTheory.SignedMeasure.exists_subset_lt_enorm_apply_of_lt_variation",
+    "MeasureTheory.VectorMeasure.enorm_integral_le_of_enorm_le_const",
+    "MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable",
+    "MeasureTheory.eLpNorm_le_of_ae_enorm_bound",
+    "MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top",
+    "MeasureTheory.eLpNorm_zero_of_ae_enorm_zero'",
+    "MeasureTheory.hasFiniteIntegral_of_dominated_convergence_enorm",
+    "MeasureTheory.lintegral_enorm_condExp_indicator",
+    "MeasureTheory.lintegral_enorm_le_liminf_of_tendsto",
+    "MeasureTheory.lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top",
+    "MeasureTheory.memLp_const_iff_enorm",
+    "MonotoneOn.exists_tendsto_deriv_liminf_lintegral_enorm_le",
+    "Submodule.enorm_starProjection_eq_infEDist",
+}
+FIELDS_AT_9B01678 = {
+    "ContinuousENorm.continuous_enorm",
+    "ENormSMulClass.enorm_smul",
+    "ENormedCommMonoid.enorm_eq_zero",
+    "ENormedAddCommMonoid.enorm_eq_zero",
+}
+
+
+class Test45735:
+    """`chore: rename enorm to eNorm`, at `9b01678adc54`, the follow-up to #45536, recorded
+    before any review: 307 deprecations and 30 items that need a reviewer, every one real. Two
+    causes are bugs in mathlib's `add_deprecations.sh`; two are #45536's patterns again
+    (`45735/README.md`, *The 30 items, by cause*)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("45735")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == ("mixed: removals + deprecations + deprecation removal"
+                             " + docstring changes")
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "deprecated": 307, "removed": 4, "renamed": 22, "dep-removed": 4,
+            "dep-retargeted": 3, "doc": 15, "mod-doc": 7}
+        assert len(d.warnings()) == 30
+        tiers = collections.Counter(it.tier for it in d.items["deprecated"])
+        assert tiers == {"T1s": 296, "T1": 3, "T4": 4, "": 4}
+        assert not d.items.get("statement") and not d.items.get("added")
+
+    def test_renamed_without_alias(self, d: Delta) -> None:
+        """16 names end their line or follow one that does; 4 are class fields the script does
+        not see, two of them copied into `ENormedCommMonoid` from a second parent and declared
+        nowhere; 2 were renamed on consecutive lines (`test_consecutive_lines`)."""
+        its = {it.name: it for it in d.items["renamed"]}
+        assert set(its) == END_OF_LINE_AT_9B01678 | FIELDS_AT_9B01678 | {
+            "coe_lt_enorm", "enorm_le_coe"}
+        for n, it in its.items():
+            new = it.refs[0]
+            assert it.warn == f"renamed to {new} with no deprecated alias left behind", n
+            assert new in d.head and n not in d.head and st(d.base[n]) == st(d.head[new]), n
+
+    def test_consecutive_lines(self, d: Delta) -> None:
+        """Four renamed lemmas on consecutive lines got one alias, from the last old name to the
+        first new name, and two more got one the same way. The names whose alias went to a
+        neighbour read as removed, not renamed, since two names now hold their old statement.
+        A fix to that should change this test."""
+        wrong = {it.name: it for it in d.items["deprecated"] if it.old_stmt_at
+                 and not it.name.startswith("MeasureTheory.")}
+        assert {n: (d.head[n]["al"]["of"], it.old_stmt_at) for n, it in wrong.items()} == {
+            "enorm_lt_coe": ("coe_le_eNorm", "eNorm_lt_coe"),
+            "enorm_lt_top": ("eNorm_ne_top", "eNorm_lt_top")}
+        assert all("which states something else" in it.warn for it in wrong.values())
+        removed = {it.name: it for it in d.items["removed"]}
+        for old, new, alias in [("coe_le_enorm", "coe_le_eNorm", "enorm_lt_coe"),
+                                ("enorm_ne_top", "eNorm_ne_top", "enorm_lt_top")]:
+            assert removed[old].warn == "removed without a deprecation", old
+            assert st(d.base[old]) == st(d.head[new]) == st(d.head[alias]), old
+
+    def test_additive_names_not_given(self, d: Delta) -> None:
+        """The primed multiplicative lemma's alias has no `@[to_additive enorm_map]`, so the
+        additive name it generated at the base is gone: #45536's pattern at `b30694d`."""
+        its = {it.name: it for it in d.items["removed"] if it.refs}
+        assert {n: it.refs for n, it in its.items()} == {
+            "enorm_map": ["enorm_map'"], "enorm_norm": ["enorm_norm'"]}
+        for n, (src,) in ((n, it.refs) for n, it in its.items()):
+            assert d.base[n]["x"] == src and d.base[n]["g"], n
+            assert d.head[src]["dep"] and not d.head[src]["x"], n
+
+    def test_aliases_past_a_protected_target(self, d: Delta) -> None:
+        """`alias enorm := eNorm` inside `StronglyMeasurable`, where `eNorm` is protected,
+        resolves to the `ENorm.eNorm` field: #45536's pattern at `72bf0a4`."""
+        wrong = {it.name: it for it in d.items["deprecated"]
+                 if it.old_stmt_at and it.name.startswith("MeasureTheory.")}
+        assert {n: (d.head[n]["al"]["of"], it.old_stmt_at) for n, it in wrong.items()} == {
+            "MeasureTheory.StronglyMeasurable.enorm":
+                ("ENorm.eNorm", "MeasureTheory.StronglyMeasurable.eNorm"),
+            "MeasureTheory.AEStronglyMeasurable.enorm":
+                ("ENorm.eNorm", "MeasureTheory.AEStronglyMeasurable.eNorm")}
+        assert all(it.warn.startswith("alias of ENorm.eNorm, a definition;")
+                   for it in wrong.values())
+        assert all(d.head[it.old_stmt_at]["p"] for it in wrong.values())
+
+    def test_older_deprecated_aliases_renamed_unflagged(self, d: Delta) -> None:
+        """The find-and-replace renamed four older deprecated aliases, so the old names are
+        gone and the new ones arrive deprecated. Neither half is flagged without `--cutoff`.
+        A class that pairs them should change this test."""
+        gone = {it.name: it.refs[0] for it in d.items["dep-removed"]}
+        assert gone == {"enorm_eq_nnnorm": "eNorm_eq_nnNorm", "ofReal_norm_eq_enorm": "ofReal_norm",
+                        "ofReal_norm_eq_enorm'": "ofReal_norm'",
+                        "ContinuousLinearMap.le_opNorm_enorm": "ContinuousLinearMap.le_opENorm"}
+        born = {it.name: it for it in d.items["deprecated"] if "new deprecated alias" in it.note}
+        assert {n.replace("eNorm", "enorm"): it.refs[0] for n, it in born.items()} == gone
+        assert not any(it.warn for it in [*born.values(), *d.items["dep-removed"]])
+        for n in born:
+            assert n not in d.base and st(d.head[n]) == st(d.base[n.replace("eNorm", "enorm")]), n
+
+    def test_deprecated_aliases_lose_protected_unreported(self, d: Delta) -> None:
+        """Three protected lemmas lost `protected` when deprecated, and nothing reports it, as
+        in #45536."""
+        lost = {it.name for it in d.items["deprecated"]
+                if it.name in d.base and d.base[it.name]["p"] and not d.head[it.name]["p"]}
+        assert lost == {"MeasureTheory.StronglyMeasurable.enorm",
+                        "MeasureTheory.AEStronglyMeasurable.enorm",
+                        "MeasureTheory.IntegrableAtFilter.enorm"}
+        assert not d.items.get("visibility")

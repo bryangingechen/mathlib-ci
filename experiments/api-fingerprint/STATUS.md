@@ -8,6 +8,9 @@ the end of a session. The plan is in `CI_INTEGRATION.md`; how to work on the pro
 both are waiting for review. The next move after review is step 2, starting from *Step 2
 starts here* below.
 
+**The prototype, as of 2026-11-06:** `prototype/api-fingerprint` (local only, no upstream) has
+the links into the diff and three case studies committed, the last #45735. Open decisions and
+next candidates are under *The third case study* below.
 
 ## Step 1: JSONL in place of `decls.txt`
 
@@ -215,13 +218,53 @@ Not done:
   version like any field, but no class may depend on them;
 * `l` and `src` have not been measured on all of `Mathlib`.
 
+## The third case study: #45735 (2026-11-06)
+
+#45735, `enorm` → `eNorm`, the follow-up to #45536, recorded at `9b01678` before any review:
+307 deprecations and 30 items for attention, every one real (`data/case-studies/45735/README.md`).
+Their causes: 16 names that end their declaration line and 6 renamed on consecutive lines,
+two bugs in mathlib's `add_deprecations.sh` (reproduced by `addDeprecations.sh` there); 4 class
+fields; and #45536's two patterns again, 2 additive names and 2 aliases that resolve past a
+`protected` target. Nothing has been posted on the PR.
+
+Not yet made, from it:
+
+* a renamed deprecated alias is not flagged. The find-and-replace renamed four, so their old
+  names are gone; the halves land in *removed, were deprecated* and *newly deprecated*, neither
+  flagged without `--cutoff`. A class pairing them by target and statement would catch it;
+* a rename whose alias went to a neighbour reads "removed without a deprecation", since two
+  names hold its old statement;
+* `@[to_fun]` copies are not tied to their source: the dumper reads only the `to_additive` and
+  `to_dual` translation maps;
+* its section is 38.8 KB with every name linked, so it falls back to linking modules, and the
+  30 warning items have no line links. Linking the warning box alone would add about 4 KB.
+
+To pick up:
+
+* **Decisions for the user, not yet made:** whether to post the findings on #45735 (a comment
+  listing the fixes, as #45536's was posted by hand), and whether to report or fix the two
+  `add_deprecations.sh` bugs in mathlib4. No issue mentions either; the script last changed in
+  #29628 (2025-09). `data/case-studies/45735/addDeprecations.sh MATHLIB4` reproduces both.
+* **If #45735 gets new commits:** record the new head as `45735`, and keep `9b01678` beside it
+  as `45735-9b01678` (`LABEL=45735-9b01678 caseStudy.sh 45735 WORKTREE OUTDIR 9b01678adc54`,
+  then `recordCaseStudy.py OUTDIR 45735-9b01678`), as #45536 keeps `72bf0a4`: its items are
+  the only real-world examples of the patterns above. Move `Test45735` to the new label and
+  pin what changed.
+* **The full dumps were not kept**, only the pruned ones (1.1 MB of 13.5 MB). `caseStudy.sh`
+  makes them again in about 3½ minutes with the cache warm.
+* **Comparator changes**, in order of payoff: pair a renamed deprecated alias (above); link the
+  warning box's names even when the section falls back; say why and what to write for a
+  wrong-target alias (still open from #45536); report a deprecation that drops `protected`
+  (3 in #45735); word a rename whose alias went to a neighbour as a rename.
+
 ## Environment
 
 * **Toolchains** in `~/.elan`: v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.1, v4.35.0-rc3,
   v4.36.0-rc1, v4.36.0-rc2.
 * **mathlib4 worktrees used by this work:**
-  * `.worktrees/api-probe`, detached, last used on 2026-11-06 to re-dump every recording,
-    which left it at #44826's head `c6257e9` (v4.36.0-rc1), about 6 GB of build output. `runPR.sh`, `caseStudy.sh` and the `--entries`
+  * `.worktrees/api-probe`, detached. It had been removed after re-dumping every recording,
+    and was made again on 2026-11-06 for #45735, which left it at that PR's head `9b01678`
+    (v4.36.0-rc2), 3.2 GB. `runPR.sh`, `caseStudy.sh` and the `--entries`
     check reuse it.
   * `.worktrees/api-jsonl-check`, detached at `079459b1486`, about 6 GB (above).
   * `ci-tools`, detached at mathlib-ci `b286c7e`, for editing the Lean files
