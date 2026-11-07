@@ -234,7 +234,7 @@
 {"n":"MeasureTheory.SimpleFunc.tendsto_approxOn_L1_enorm","pf":"17103287673014653613","pi":"17443198859565323034","st":"9881059037286875566"}
 {"n":"MeasureTheory.SimpleFunc.tendsto_approxOn_range_L1_enorm","pf":"4155546375023025568","pi":"4278746501068329270","st":"15127017185540958349"}
 {"n":"MeasureTheory.StronglyMeasurable.enorm","pf":"7666978064686206022","pi":"14324447324643047506","st":"15384857247585236988"}
-{"n":"MeasureTheory.UnifIntegrable.ae_mono","pf":"10247939183487635013","pi":"13192543917314670475","st":"4019800646165334679"}
+{"n":"MeasureTheory.UnifIntegrable.ae_mono","pf":"15921347793358305916","pi":"1175103324940097717","st":"8337248985870630950"}
 {"n":"MeasureTheory.VectorMeasure.edist_integral_le_lintegral_edist","pf":"7905074217779616168","pi":"16868054704727709857","st":"1940222251653668061"}
 {"n":"MeasureTheory.VectorMeasure.enorm_apply_le_bound","pf":"16749102389833246937","pi":"11489693369564372421","st":"14871753584950219011"}
 {"n":"MeasureTheory.VectorMeasure.enorm_apply_le_semivariation","pf":"10330124978939551552","pi":"2721907133082181902","st":"13241673472487150546"}
@@ -275,8 +275,8 @@
 {"n":"MeasureTheory.VectorMeasure.variation_prod_le","pf":"9217505260033750212","pi":"357258666850872082","st":"10430241606385199068"}
 {"n":"MeasureTheory.VectorMeasure.variation_withDensity","pf":"7515926496432029177","pi":"17710599672587200130","st":"5616978104728508214"}
 {"n":"MeasureTheory.VectorMeasure.variation_withDensity'","pf":"18363171706585275678","pi":"8584972891455928737","st":"4338020586755225578"}
-{"n":"MeasureTheory.ae_bdd_liminf_atTop_of_eLpNorm_bdd","pf":"17885886494032195749","pi":"2925471305709276111","st":"1069913508356215420"}
-{"n":"MeasureTheory.ae_bdd_liminf_atTop_rpow_of_eLpNorm_bdd","pf":"7199948928530469210","pi":"13105368703423267009","st":"3793113460947932718"}
+{"n":"MeasureTheory.ae_bdd_liminf_atTop_of_eLpNorm_bdd","pf":"10671085482267727164","pi":"4469268508458120703","st":"9143459979661717893"}
+{"n":"MeasureTheory.ae_bdd_liminf_atTop_rpow_of_eLpNorm_bdd","pf":"5634699184210016395","pi":"8482959785519688726","st":"6598518188522479732"}
 {"n":"MeasureTheory.ae_enorm_le_bound","pf":"17216167325670480945","pi":"2919075382737161689","st":"7389267599012143203"}
 {"n":"MeasureTheory.ae_le_eLpNormEssSup","pf":"2562366727371774850","pi":"16885144744777816779","st":"14087111451875450213"}
 {"n":"MeasureTheory.ae_tendsto_enorm","pf":"14809275226406605449","pi":"17787401879667565363","st":"15968031097084678225"}

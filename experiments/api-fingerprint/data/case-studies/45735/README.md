@@ -2,12 +2,13 @@
 
 | | |
 |---|---|
-| PR | [#45735](https://github.com/leanprover-community/mathlib4/pull/45735), by JovanGerb, from a fork; opened 2026-11-06 and recorded the same day, before any review |
-| head | `9b01678adc54` (2026-11-06): the PR's newest commit, and the newest whose `Build` succeeded |
-| base | `9c8f67d65b5d` (2026-11-06), its merge base with master. It includes #45536 (`c58c2001591`) |
+| PR | [#45735](https://github.com/leanprover-community/mathlib4/pull/45735), by JovanGerb, from a fork; opened 2026-11-06, and open with no reviews when recorded on 2026-11-07 |
+| head | `d5a0234348dd` (2026-11-07): the PR's newest commit, and the first since `9b01678` whose `Build` succeeded |
+| base | `71441a1480b0` (2026-11-07), its merge base with master after two merges of master. It includes #45536 (`c58c2001591`) |
 | toolchain | v4.36.0-rc2 |
-| size | 145 modules modified, none added or deleted; +1,859 −1,163 lines |
-| run | 208 s with `caseStudy.sh 45735 WORKTREE OUTDIR`, with no local compile: every olean came from the cache |
+| size | 145 modules modified, none added or deleted; +1,913 −1,160 lines |
+| run | 438 s with `caseStudy.sh 45735 WORKTREE OUTDIR d5a0234348dd`, with no local compile: every olean came from the cache |
+| earlier recording | at `9b01678adc54`, before any review, kept in `../45735-9b01678/`: see *The 35 items at `9b01678`* |
 
 The PR renames `enorm` to `eNorm`, "analogous to #45536". Its description gives the steps:
 
@@ -19,53 +20,111 @@ The PR renames `enorm` to `eNorm`, "analogous to #45536". Its description gives 
    mathlib's `scripts/add_deprecations.sh`.
 4. Commit 7 (`9b01678`) deprecates structure fields.
 
+Then, after this comparison's report at `9b01678` was posted on the PR, five commits of fixes
+by hand, starting with "fix the warnings from bryan's script" (*How it got here*).
+
 `45735.md` is the report: the `#### Declarations diff (Lean)` section that the comparison would
 put in the PR's summary comment.
 
 ## Result
 
-**Shape: mixed (removals + deprecations + docstring changes).** 303 deprecations; 4 removals
-without deprecation; 22 renames without an alias; 4 deprecated aliases renamed; 3 older
-deprecations re-pointed; 15 docstring changes; 7 module docstring changes. **35 items need
-attention, and every one is real.** 30 were flagged when it was recorded. 4 more, older
+**Shape: mixed (removals + deprecations + docstring changes).** 324 deprecations; 2 removals
+without deprecation; 3 renames without an alias; 3 older deprecations re-pointed; 15 docstring
+changes; 7 module docstring changes. **7 items need attention, and every one is real.** All 7
+were among the 35 flagged at `9b01678`; the other 28 have been fixed.
+
+Of the 324 deprecations, 323 state what the old name stated: 318 up to renamed dependencies
+(T1s), and 5 exactly (T1). The other, `enorm_lt_top`, is an alias of the wrong declaration.
+One, `IntegrableAtFilter.enorm`, dropped `protected`. Those 2 are flagged, and the other 322
+pass every check. Two slips in the author's fixes are noted on their items, not flagged
+(*Smaller things*). The docstring changes are the rename in prose, and the 3 older
+deprecations re-pointed are right.
+
+CI's Lean declarations diff for the same commit, in the PR's summary comment, says
+"**+329** new declarations, **−5** removed declarations". Those are this comparison's counts
+too:
+
+* CI's 5 removed names are 5 of the 7 flagged items.
+* The other 2 are an alias that points at the wrong declaration and one that dropped
+  `protected`. Their names exist on both sides, so a diff of names cannot show them.
+* CI's list stops at 200 of its 334 lines, which show 3 of the 5 removals.
+
+## The 7 items left
+
+| item | cause (see below) | what to write |
+|---|---|---|
+| `enorm_map`, `enorm_norm` | additive name not given on the alias | `@[to_additive (attr := deprecated (since := "2026-11-06")) enorm_map] alias enorm_map' := eNorm_map'`, as #45536's `5519e27` did; likewise `enorm_norm` |
+| `ContinuousENorm.continuous_enorm` | a class field not deprecated | `@[deprecated (since := "2026-11-06")] alias ContinuousENorm.continuous_enorm := ContinuousENorm.continuous_eNorm` |
+| `ENormedCommMonoid.enorm_eq_zero` and its additive copy `ENormedAddCommMonoid.enorm_eq_zero` | a class field copied from a second parent, declared nowhere | alias both, as commit 7 did `ENormedMonoid.enorm_eq_zero` (`Analysis/Normed/Group/Defs.lean:173`) |
+| `MeasureTheory.IntegrableAtFilter.enorm` | the alias dropped `protected` | `protected alias` (`MeasureTheory/Integral/IntegrableOn.lean:644`) |
+| `enorm_lt_top` | renamed declarations on consecutive lines | `alias enorm_lt_top := eNorm_lt_top` (`Analysis/Normed/Group/Defs.lean:121`) |
+
+`enorm_lt_top` is half fixed. `6050f2e` replaced the one alias the script made for four lemmas
+on consecutive lines, `enorm_lt_coe := coe_le_eNorm`, with four right ones. For the pair below
+them it added the missing `enorm_ne_top` and kept the wrong alias:
+
+```lean
+-- Analysis/Normed/Group/Defs.lean:117, at d5a0234
+lemma eNorm_ne_top : ‖x‖ₑ ≠ ∞ := by simp [eNorm]
+@[simp] lemma eNorm_lt_top : ‖x‖ₑ < ∞ := by simp [eNorm]
+
+@[deprecated (since := "2026-11-06")] alias enorm_ne_top := eNorm_ne_top
+@[deprecated (since := "2026-11-06")] alias enorm_lt_top := eNorm_ne_top
+```
+
+All 7 were in the report as posted, which listed all 35. Nothing says why these were left.
+`showDecls.py 45735/45735 --flagged`, run from `data/case-studies/`, prints what both sides
+recorded for each.
+
+## How it got here
+
+The user posted the report at `9b01678` on the PR at 17:57 UTC on 2026-11-06, and edited it
+at 18:26 to the 35 items the comparator now finds there, each with what to write. In between,
+themathqueen asked for the `protected` check (*An alias that dropped `protected`*, below). The
+author's commits since, apart from two merges of master:
+
+| commit | UTC | what it did |
+|---|---|---|
+| `6050f2e` "fix the warnings from bryan's script" | 11-06 18:56 | the 16 aliases for names that end their line, one of them for the `@[to_fun]` copy, written out; the six consecutive-line aliases, but for `enorm_lt_top`; the old names of the four older deprecated aliases back; `protected alias ENormSMulClass.enorm_smul` |
+| `f4060b5` "a few more" | 11-06 18:59 | the two aliases past a `protected` target made `protected alias enorm := AEStronglyMeasurable.eNorm`, and the same for `StronglyMeasurable`, misspelt; and `IntervalIntegrable.enorm` too, which was right as it was |
+| `73202af` "fixes" | 11-06 19:53 | two misspelt names fixed |
+| `6c4914c` "fix" | 11-07 16:15 | an alias of itself fixed, and a proof that used an old name |
+| `d5a0234` "fix" | 11-07 17:14 | another alias of itself fixed |
+
+The aliases were written by hand, and four did not compile at first: `alias
+eNorm_starProjection_eq_infEDist := eNorm_starProjection_eq_infEDistn`, `StrongMeasurable`,
+and two aliases named for their own targets, which the next commits fixed. The script with its
+bugs fixed would have written the 15 lemmas' aliases and the six, though not the `@[to_fun]`
+copy's (`addDeprecations.sh MATHLIB4 fix-add-deprecations`). No commit between `9b01678` and `d5a0234` built: `6050f2e`'s Build was
+cancelled, `f4060b5`'s and both merges' failed, and two had none. At 18:49 UTC on 2026-11-07,
+the author asked the user on the PR to run the script again "to see if everything is fixed now".
+
+## The 35 items at `9b01678`
+
+`9b01678` is recorded in `../45735-9b01678/`: 303 deprecations, of which 299 passed every check,
+and 35 items for attention, every one real. 30 were flagged when it was recorded. 4 more, older
 deprecated aliases that the find-and-replace renamed, were found by checking the source, and
 have been flagged since the comparator gained *deprecated alias renamed* (2026-11-06). The
 35th, an alias that dropped `protected`, has been flagged since deprecations were checked for
-it (2026-11-06), which a reviewer asked for on the PR.
-
-Of the 303 deprecations, 299 state what the old name stated: 296 up to renamed dependencies
-(T1s), and 3 exactly (T1). One of them, `IntegrableAtFilter.enorm`, dropped `protected`. The
-other 4 are aliases of the wrong declaration. Those 5 are flagged, and the other 298 pass every
-check. The docstring changes are the rename in prose. The 3 older deprecations re-pointed are
-right.
-
-CI's Lean declarations diff for the same commit, in the PR's summary comment, says
-"**+333** new declarations, **−30** removed declarations". Those are this comparison's counts
-too:
-
-* CI's 30 removed names are 30 of the 35 flagged items.
-* The other 5 flagged items are 4 aliases that point at the wrong declaration and 1 that
-  dropped `protected`. Their names exist on both sides, so a diff of names cannot show them.
-* CI's list stops at 200 of its 363 lines, which show 15 of the 30 removals. It says nothing
-  about which of them matter.
-
-## The 35 items, by cause
+it (2026-11-06), which a reviewer asked for on the PR. CI's Lean diff for that commit said
+"**+333** new declarations, **−30** removed declarations": 30 of the 35, and its list, cut at
+200 of 363 lines, showed 15 of them.
 
 Each cause was found by checking the items against the source at both commits. The two script
 causes were then reproduced with the script itself, by `addDeprecations.sh` in this directory.
 
-| cause | items | names | what would fix them |
-|---|---|---|---|
-| the script: a name that ends its line | 16 | 15 lemmas, and `Integrable.fun_smul_enorm`, which `@[to_fun]` generates from one of them | add the aliases, which the script listed but did not write |
-| the script: renamed declarations on consecutive lines | 6 | `coe_le_enorm`, `enorm_le_coe`, `coe_lt_enorm`, `enorm_lt_coe`; `enorm_ne_top`, `enorm_lt_top` | replace the two aliases made with six |
-| class fields not deprecated | 4 | `ContinuousENorm.continuous_enorm`, `ENormSMulClass.enorm_smul`, `ENormedCommMonoid.enorm_eq_zero` and its additive copy | alias them as commit 7 did the others |
-| additive name not given on the alias | 2 | `enorm_map`, `enorm_norm` | name the additive form on the multiplicative alias |
-| alias resolves past a `protected` target | 2 | `StronglyMeasurable.enorm`, `AEStronglyMeasurable.enorm` | `protected alias enorm := MeasureTheory.StronglyMeasurable.eNorm`, as #45536 did for `nnnorm`; the warning now gives the line |
-| alias dropped `protected` | 1 | `IntegrableAtFilter.enorm` | `protected alias` |
-| the find-and-replace renamed older deprecated aliases | 4 | `enorm_eq_nnnorm`, `ofReal_norm_eq_enorm`, `ofReal_norm_eq_enorm'`, `ContinuousLinearMap.le_opNorm_enorm` | restore the old names |
+| cause | items | names | what would fix them | at `d5a0234` |
+|---|---|---|---|---|
+| the script: a name that ends its line | 16 | 15 lemmas, and `Integrable.fun_smul_enorm`, which `@[to_fun]` generates from one of them | add the aliases, which the script listed but did not write | all fixed |
+| the script: renamed declarations on consecutive lines | 6 | `coe_le_enorm`, `enorm_le_coe`, `coe_lt_enorm`, `enorm_lt_coe`; `enorm_ne_top`, `enorm_lt_top` | replace the two aliases made with six | 5 fixed; `enorm_lt_top` left |
+| class fields not deprecated | 4 | `ContinuousENorm.continuous_enorm`, `ENormSMulClass.enorm_smul`, `ENormedCommMonoid.enorm_eq_zero` and its additive copy | alias them as commit 7 did the others | `ENormSMulClass.enorm_smul` fixed; 3 left |
+| additive name not given on the alias | 2 | `enorm_map`, `enorm_norm` | name the additive form on the multiplicative alias | both left |
+| alias resolves past a `protected` target | 2 | `StronglyMeasurable.enorm`, `AEStronglyMeasurable.enorm` | `protected alias enorm := MeasureTheory.StronglyMeasurable.eNorm`, as #45536 did for `nnnorm`; the warning now gives the line | both fixed |
+| alias dropped `protected` | 1 | `IntegrableAtFilter.enorm` | `protected alias` | left |
+| the find-and-replace renamed older deprecated aliases | 4 | `enorm_eq_nnnorm`, `ofReal_norm_eq_enorm`, `ofReal_norm_eq_enorm'`, `ContinuousLinearMap.le_opNorm_enorm` | restore the old names | all fixed |
 
-`showDecls.py 45735/45735 --flagged`, run from `data/case-studies/`, prints what both sides
-recorded for each. Line numbers below are under `Mathlib/`, at the head.
+`showDecls.py 45735-9b01678/45735-9b01678 --flagged`, run from `data/case-studies/`, prints
+what both sides recorded for each. Line numbers below are under `Mathlib/`, at `9b01678`.
 
 ### A name that ends its line: 16
 
@@ -88,7 +147,8 @@ lemmas end their line too, but a private name needs no alias.
 
 `MeasureTheory.Integrable.fun_smul_enorm` is generated by `@[to_fun]` on `Integrable.smul_enorm`
 (`MeasureTheory/Function/L1Space/Integrable.lean:958` at the base). It follows its source:
-an alias of `smul_enorm` with `@[to_fun]` would make it.
+an alias of `smul_enorm` with `@[to_fun]` would make it. `6050f2e` wrote both aliases out
+instead.
 
 ### Renamed declarations on consecutive lines: 6
 
@@ -145,7 +205,7 @@ with `@[to_additive]`). The script does not see fields, and three more had been 
 @[to_additive (attr := simp) enorm_map]
 lemma enorm_map' [FunLike 𝓕 E F] [IsometryClass 𝓕 E F] [OneHomClass 𝓕 E F] (f : 𝓕) (x : E) :
 
--- at the head, :55
+-- at 9b01678, :55
 @[deprecated (since := "2026-11-06")] alias enorm_map' := eNorm_map'
 ```
 
@@ -179,12 +239,14 @@ for:
 >   `protected`, so the short name `eNorm` skips it; write
 >   `protected alias enorm := MeasureTheory.StronglyMeasurable.eNorm`
 
+This time the author wrote it, 33 minutes after the posted report gained that line (`f4060b5`).
+
 ### An alias that dropped `protected`: 1
 
 ```lean
 -- MeasureTheory/Integral/IntegrableOn.lean, in namespace MeasureTheory; :634 at the base
 protected theorem IntegrableAtFilter.enorm (hf : IntegrableAtFilter f l μ) :
--- :640 and :644 at the head
+-- :640 and :644 at 9b01678
 protected theorem IntegrableAtFilter.eNorm (hf : IntegrableAtFilter f l μ) :
 @[deprecated (since := "2026-11-06")] alias IntegrableAtFilter.enorm := IntegrableAtFilter.eNorm
 ```
@@ -211,7 +273,7 @@ The find-and-replace also matched five older deprecated aliases whose own names 
 `enorm`. It renamed each one, so the name that downstream code still uses is gone, and a new
 name that nobody has used arrives already deprecated:
 
-| at the base | at the head |
+| at the base | at `9b01678` |
 |---|---|
 | `enorm_eq_nnnorm`, deprecated 2026-10-31 by #45536 (`Analysis/Normed/Group/Defs.lean:97`) | `eNorm_eq_nnnorm` (`:100`) |
 | `ofReal_norm_eq_enorm`, deprecated 2026-05-25 (`Analysis/Normed/Group/Basic.lean:396`) | `ofReal_norm_eq_eNorm` (`:399`) |
@@ -219,7 +281,8 @@ name that nobody has used arrives already deprecated:
 | `ContinuousLinearMap.le_opNorm_enorm`, deprecated 2026-06-27 (`Analysis/Normed/Operator/NNNorm.lean:96`) | `ContinuousLinearMap.le_opNorm_eNorm` (`:96`) |
 
 Code that used `enorm_eq_nnnorm`, deprecated six days earlier, would now fail with an unknown
-identifier instead of a warning. The fix is to restore the four old names.
+identifier instead of a warning. The fix is to restore the four old names, which `6050f2e` did:
+at `d5a0234` their rows are identical to the base's.
 
 The fifth, `tsum_enorm_ne_top_iff_summable_nnnorm`, has its `@[deprecated]` on the line above
 the `alias`, which the script does see. At the head its old name is back, deprecated
@@ -245,26 +308,48 @@ days before the PR", and in the comment three of the four were behind "…and 22
   `NNNorm.nnnorm` line above it, though it was added in commit 7, on 2026-11-06.
 * **`tsum_enorm_ne_top_iff_summable_nnnorm` was re-dated** from 2026-10-31 to 2026-11-06 when
   its target was re-pointed. The comparator reports the re-pointing, not the date.
+* **New at `d5a0234`: an alias with its neighbour's date.** `6050f2e` wrote the alias
+  `eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable` above an older one,
+  and gave it that one's `@[deprecated (since := "2026-09-16")]`
+  (`MeasureTheory/Function/LpSeminorm/CompareExp.lean:245`). Its target is new in this PR, so
+  the date is wrong, and a cleanup of old deprecations would delete it early. The item notes
+  "`since` is 52 days before the PR".
+* **New at `d5a0234`: `IntervalIntegrable.enorm` made `protected`.** `f4060b5` wrote
+  `protected alias enorm := IntervalIntegrable.eNorm` beside the two fixes above, though
+  neither `IntervalIntegrable.enorm` nor `eNorm` was protected, and the plain alias was right.
+  Noted, as `ESeminormedMonoid.enorm_mul_le` is: "`protected` now, though the old name was
+  not". `open IntervalIntegrable` no longer brings the deprecated name into scope, which
+  breaks nothing likely.
 
 ## What it says about the tool
 
-* **Every item was real, and together they gave the causes.** The 35 items fall into seven
-  causes, two of them bugs in `add_deprecations.sh` that can hit any rename made with it.
-  The script's last change was #29628 (2025-09), and no issue mentions either bug. Its summary
-  lists the alias for a name that ends its line as if it had been written, so it gave the
-  author no sign of those 15.
+* **Every item was real, at both commits, and together they gave the causes.** The 35 items
+  at `9b01678` fall into seven causes, two of them bugs in `add_deprecations.sh` that can hit
+  any rename made with it. The script's last change was #29628 (2025-09), and no issue
+  mentions either bug. Its summary lists the alias for a name that ends its line as if it had
+  been written, so it gave the author no sign of those 15.
+* **The report led to 28 fixes within a day, and what is left is what it still flags.** The
+  author worked from the posted report ("fix the warnings from bryan's script"), wrote the
+  aliases by hand, and asked for a re-run to check. The 7 left are all items the report
+  listed. A diff of names would show 5 of them, in a list that CI cuts off before the last 2;
+  the other 2 have names on both sides.
 * **#45536's lessons did not carry over to the next rename.** Two of the five causes are
   #45536's: the additive name, and the `protected` target, a dozen lines below #45536's own fix.
   #45536's write-up proposed a warning that says why and what to write. Made on 2026-11-06,
-  with the line to write (above).
+  with the line to write (above). This time the `protected` targets were fixed 33 minutes
+  after the line appeared, where #45536's took a review comment. The additive names were not fixed at all,
+  though their warning names the translation.
+* **A wrong `since` is only noted.** A newly deprecated alias whose `since` is before the
+  PR, and whose target is new in it, cannot be right. The comparator says so on the item but
+  does not flag it.
 * **It missed a renamed deprecated alias, and now flags one.** When recorded, the old name was
   *removed, were deprecated* and the new one *newly deprecated*, neither flagged without
   `--cutoff`. `renameChains.py` showed the new names as "born deprecated → existing name" (4).
   *Deprecated alias renamed* now pairs a removed deprecated name with a new name already
   deprecated whose target is the same, or where the old target now points, and which states
   the same. It is flagged whatever `--cutoff` says. With a cutoff the old alias had passed, it
-  says to remove the new name instead of restoring the old one. Only #45735 has such a pair
-  among the recordings.
+  says to remove the new name instead of restoring the old one. Only #45735 at `9b01678` has
+  such a pair among the recordings.
 * **A rename whose alias went to a neighbour reads as a removal.** `coe_le_enorm` is "removed
   without a deprecation", not "renamed to `coe_le_eNorm`", because two names hold its old
   statement: `coe_le_eNorm`, and `enorm_lt_coe`, the alias meant for it. The rename pairing
@@ -274,48 +359,54 @@ days before the PR", and in the comment three of the four were behind "…and 22
 * **`@[to_fun]` copies are not tied to their source.** The dumper reads the translation maps
   of `to_additive` and `to_dual` only, so `Integrable.fun_smul_enorm` is an item of its own
   rather than listed under `Integrable.smul_enorm`, and there is no "its translation …" note.
-* **The warning box lost its links.** With a link on every name the section is 40.6 KB, past
-  `LINKED_SECTION_LIMIT` (30 KB), so it is rendered with links to modules only. The 35 items
-  a reviewer must open are the ones with no line links. Linking only the warning box's names
-  would add about 4 KB.
+* **The warning box lost its links at `9b01678`, not at `d5a0234`.** With a link on every
+  name, `9b01678`'s section is 40.6 KB, past `LINKED_SECTION_LIMIT` (30 KB), so it is rendered
+  with links to modules only, as posted on the PR. The 35 items a reviewer must open are the
+  ones with no line links. Linking only the warning box's names would add about 4 KB.
+  `d5a0234`'s section is 22.8 KB, and every name is linked.
 * **The rollout steps.** The same dumps, with only the fields each step provides
   (`CI_INTEGRATION.md`, *Rollout*; `demo/buildDemo.py`, `at_step`):
 
-  | fields | needs attention | of which a deprecation check fails | false |
-  |---|---|---|---|
-  | step 2: no `s`, no `semhash` | 330 | 300 | 295 |
-  | step 3: adds `s` | 38 | 8 | 3 |
-  | step 4: adds `semhash` | 35 | 5 | 0 |
+  | fields | at `9b01678`: needs attention | a deprecation check fails | false | at `d5a0234`: needs attention | a deprecation check fails | false |
+  |---|---|---|---|---|---|---|
+  | step 2: no `s`, no `semhash` | 330 | 300 | 295 | 324 | 319 | 317 |
+  | step 3: adds `s` | 38 | 8 | 3 | 11 | 6 | 4 |
+  | step 4: adds `semhash` | 35 | 5 | 0 | 7 | 2 | 0 |
 
   At step 2, a renamed constant changes the type hash of every statement that mentions it,
-  and the 5 real deprecation failures are among 300. Step 3 does far better here than on
-  #45536, whose step 3 failed 52 deprecation checks at `2b37ec6`, all false. The e-norm is
-  almost always written `‖x‖ₑ`, whose pretty-printed form does not change. Of the 3 left,
-  `measurable_enorm` names it outright (`Measurable enorm`), and two `HasFiniteIntegral`
-  lemmas name an auto-param helper renamed with them (`of_bounded_enorm._auto_1`). At step 3 the comparator also lacks `semhash` to pair two
-  renames, so `ContinuousENorm.continuous_enorm` and `lintegral_enorm_condExp_indicator` read
-  as removals. All 35 real items are flagged at every step. At step 2 the two halves of a
-  renamed deprecated alias never state the same, since the type hash changes with the rename,
-  but each is a plain alias with its target's type hash on its own side, and that pairs them.
+  and the real deprecation failures are lost among the rest. Step 3 does far better here than
+  on #45536, whose step 3 failed 52 deprecation checks at `2b37ec6`, all false. The e-norm is
+  almost always written `‖x‖ₑ`, whose pretty-printed form does not change. The false ones
+  left name the constant outright (`measurable_enorm`: `Measurable enorm`) or an auto-param
+  helper renamed with them (`of_bounded_enorm._auto_1`, and at `d5a0234`, with its alias
+  written, `lintegral_enorm_condExp_indicator._auto_1`). At `9b01678`, step 3 also lacks
+  `semhash` to pair two renames, so `ContinuousENorm.continuous_enorm` and
+  `lintegral_enorm_condExp_indicator` read as removals. Every real item is flagged at every
+  step, at both commits. At step 2 the two halves of a renamed deprecated alias never state
+  the same, since the type hash changes with the rename, but each is a plain alias with its
+  target's type hash on its own side, and that pairs them.
 
 ## Reproducing it
 
 ```bash
-caseStudy.sh 45735 WORKTREE OUTDIR 9b01678adc54   # about 3½ minutes with the cache warm
+caseStudy.sh 45735 WORKTREE OUTDIR d5a0234348dd   # about 7 minutes, with the base's oleans to fetch
 recordCaseStudy.py OUTDIR 45735
-data/case-studies/45735/addDeprecations.sh MATHLIB4   # the script's three behaviours, on toy files
+data/case-studies/45735/addDeprecations.sh MATHLIB4   # the script's four behaviours, on toy files
 ```
 
 `WORKTREE` is any detached mathlib4 worktree (`DEVELOPING.md`, *Running a case study*), and
 `MATHLIB4` any mathlib4 checkout that has the merge base. The PR's commits stay reachable
-through `refs/pull/45735/head` after it merges or closes.
+through `refs/pull/45735/head` after it merges or closes. `../45735-9b01678/README.md` says
+how to reproduce the earlier recording.
 
 ## Files
 
 * `45735.md`: the report, as it would appear in the PR's summary comment.
 * `45735.{base,head}.jsonl`, `45735.{base,head}.sem.jsonl`: the dumps, pruned to the rows the
-  comparison reads (`pruneDumps.py`): 1.1 MB of the full 13.5 MB, classifying identically.
+  comparison reads (`pruneDumps.py`): 1.1 MB of the full 13.6 MB, classifying identically.
 * `45735.report.txt`, `45735.json`: the comparison in full, as text and as data. They and
   `45735.md` are derived from the dumps by `regenFixtures.sh`.
-* `addDeprecations.sh`: mathlib's `add_deprecations.sh` on three toy files, showing the two
-  bugs above and the one-line deprecated alias it does not see.
+* `addDeprecations.sh`: mathlib's `add_deprecations.sh` on four toy files, showing the two
+  bugs above, the one-line deprecated alias it does not see, and what it does with `protected`
+  and `private` declarations. Given `fix-add-deprecations`, the local branch that fixes it
+  (`STATUS.md`), it shows the fix.

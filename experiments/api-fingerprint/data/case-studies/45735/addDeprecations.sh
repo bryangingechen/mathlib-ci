@@ -1,10 +1,10 @@
 #!/bin/bash
-# What mathlib's `scripts/add_deprecations.sh` does with three kinds of rename in #45735.
+# What mathlib's `scripts/add_deprecations.sh` does with four kinds of rename in #45735.
 #
 #   addDeprecations.sh MATHLIB4 [REV]
 #
 # Takes the script from MATHLIB4 at REV (default 9c8f67d65b5d, #45735's merge base) and runs
-# it in a throwaway repository on three toy files, each renamed `_enorm` → `_eNorm` the way
+# it in a throwaway repository on four toy files, each renamed `_enorm` → `_eNorm` the way
 # the PR's first commits did. Prints the script's own summary and then the files it wrote.
 #
 # * `EndOfLine.lean`: the script lists the alias for a declaration whose name ends its line,
@@ -16,6 +16,11 @@
 #   hyphens in its date fail the script's `^-[^+-]*` prefix and it is not seen at all; written
 #   over two lines, it is seen, and the script deprecates the old name in favour of the new
 #   one, which is itself deprecated.
+# * `Visibility.lean`: the alias of a `protected` declaration is a plain `alias`, as
+#   `IntegrableAtFilter.enorm`'s was. The two runs below it mix visibilities, and at REV fall
+#   to the bug in `Consecutive.lean` (`plain_enorm := attr_eNorm`). With the fix, branch
+#   `fix-add-deprecations`, a protected declaration gets a `protected alias`, and a `private`
+#   one, which needs no deprecation, gets none: the PR's author deleted 8 such aliases by hand.
 set -euo pipefail
 [ $# -ge 1 ] || { awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 2; }
 M=$1; REV=${2:-9c8f67d65b5d}
@@ -43,8 +48,21 @@ theorem target : True := trivial
 @[deprecated (since := "2026-05-25")]
 alias two_lines_enorm := target
 EOF
+cat >Visibility.lean <<'EOF'
+namespace C
+
+protected theorem alone_enorm : True := trivial
+
+@[simp] protected lemma attr_enorm : True := trivial
+lemma plain_enorm : True := trivial
+
+private theorem hidden_enorm : True := trivial
+lemma public_enorm : True := trivial
+
+end C
+EOF
 g add . && g commit -qm base && base=$(git rev-parse HEAD)
 sed -i.orig 's/_enorm/_eNorm/g' ./*.lean && rm ./*.orig && g commit -qam rename
 
 bash "$T/add_deprecations.sh" "$base" 2>&1
-for f in EndOfLine Consecutive OldAlias; do echo "===== $f.lean"; cat "$f.lean"; done
+for f in EndOfLine Consecutive OldAlias Visibility; do echo "===== $f.lean"; cat "$f.lean"; done

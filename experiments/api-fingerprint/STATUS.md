@@ -12,8 +12,13 @@ starts here* below.
 the links into the diff, three case studies, the last #45735, a class for deprecated aliases
 renamed, and deprecation checks for `protected`. The user posted #45735's report on the PR by
 hand; a reviewer asked for the `protected` check in reply. Fixes to the two
-`add_deprecations.sh` bugs are on a local mathlib4 branch waiting for review. All of it is
+`add_deprecations.sh` bugs are on a local mathlib4 branch waiting for review; that work and
+its plans are in `../mathlib4/HANDOFF-add-deprecations.md`. All of it is
 under *The third case study* below, with the next candidates.
+
+**#45735, as of 2026-11-07:** re-recorded at `d5a0234`, after the author's fixes: 7 items left
+of the 35, all real. `9b01678` is kept as `45735-9b01678`. The author asked on the PR at 18:49
+UTC for a re-run; nothing has been posted in reply (*Re-recorded on 2026-11-07*, below).
 
 ## Step 1: JSONL in place of `decls.txt`
 
@@ -227,9 +232,31 @@ Their causes: 16 names that end their declaration line and 6 renamed on consecut
 two bugs in mathlib's `add_deprecations.sh` (reproduced by `addDeprecations.sh` there); 4 class
 fields; #45536's two patterns again, 2 additive names and 2 aliases that resolve past a
 `protected` target; 4 older deprecated aliases that the find-and-replace renamed; and 1 alias
-that dropped `protected`. At 2026-11-06 18:04 UTC the PR's head was still `9b01678`, with no
-reviews, and two comments: the user's report and themathqueen's reply (below). The user is
+that dropped `protected`. At 2026-11-06 18:29 UTC the PR's head was still `9b01678`, with no
+reviews, and three comments: the user's report, themathqueen's reply (below), and the user's
+answer that the `protected` check would go into the script PR. The user is
 assigned to it.
+
+**Re-recorded on 2026-11-07** at `d5a0234` (`data/case-studies/45735/README.md`), the first
+commit since `9b01678` whose Build succeeded, against a new merge base `71441a1` after two
+merges of master; 438 s. The author made five commits of fixes by hand from the posted
+report ("fix the warnings from bryan's script"), and at 18:49 UTC asked the user on the PR to
+"run the script again to see if everything is fixed now". 324 deprecations, and **7 items
+for attention, all real, all among the 35**: `enorm_map` and `enorm_norm` (additive names),
+`ContinuousENorm.continuous_enorm` and `ENormedCommMonoid.enorm_eq_zero` with its additive copy
+(fields), `IntegrableAtFilter.enorm` (dropped `protected`), and `enorm_lt_top`, still an alias
+of its neighbour `eNorm_ne_top`. The other 28 are fixed. Two slips in the fixes are noted, not
+flagged: an alias with its neighbour's `since` (2026-09-16), and `IntervalIntegrable.enorm` made
+`protected` though it never was. CI's Lean diff says +329 −5, as the comparison does, and shows
+3 of the 5. Steps: 324 items at step 2 (317 false), 11 at step 3 (4 false), 7 at step 4.
+
+* `9b01678`'s recording moved to `45735-9b01678` (copied, not re-run; regenerated identically),
+  with a short README; `Test45735At9b01678` keeps its tests. `Test45735` pins `d5a0234`: the 7,
+  the 28 fixed, the two notes. 220 tests.
+* `addDeprecations.sh`'s `Visibility.lean` toy, added on 2026-11-06, had a header that
+  said what the fixed script does, not what REV's does: at the merge base its two mixed runs
+  fall to the consecutive-lines bug. The header now says both.
+* **Not posted:** a reply to the author's request. Whether and what to post is the user's.
 
 **Decided on 2026-11-06:**
 
@@ -240,23 +267,17 @@ assigned to it.
   `protected`". "The script" most likely means `add_deprecations.sh`; the comparator now does
   the check too (below).
 * **The two script bugs are fixed** on mathlib4 branch `fix-add-deprecations`, commit
-  `b06544cdf21` on `master` `6db5db0d227`, in worktree `../mathlib4/.worktrees/fix-add-deprecations`.
-  Local only: not pushed, no PR, waiting for the user's review. Its handoff, with the PR's
-  title and body, how it was checked and how to push it, is `../mathlib4/HANDOFF-add-deprecations.md`
-  (untracked, as mathlib4's handoffs are).
-  * In a hunk with as many new names as old, the names pair in order. Any other hunk pairs as
-    before, last old name with first new, carrying an unpaired old name to the next hunk:
-    pairing in order everywhere gave `alias gone := kept_eNorm` when a declaration was deleted
-    next to one renamed. A name may end its line. Aliases waiting for the next blank line
-    accumulate rather than replace each other.
-  * Checked on #45735 at `901ba58` (before its deprecations) against `9c8f67d`: before, 299
-    listed and 281 written; after, 303 and 303. The difference is exactly the 18 names that end
-    their line (15 public, 3 private) and six right aliases in `Analysis/Normed/Group/Defs.lean`
-    in place of two wrong ones. Seven toy files, with macOS `awk` and `gawk`, not `mawk`: only
-    the three broken cases change. `addDeprecations.sh MATHLIB4 fix-add-deprecations` shows the
-    fix on the case study's toys.
-  * Not changed: a one-line deprecated alias is still invisible to it, a name with `?` never
-    matches, and aliases still go at the next blank line.
+  `b06544cdf21` on `master` `6db5db0d227`, in worktree `../mathlib4/.worktrees/fix-add-deprecations`;
+  a second commit, `d2daf910922`, makes the alias `protected` when the old declaration was
+  (part 1 of the `protected` plan), and a third, `fb14ad4597b`, writes no alias when it was
+  `private` (#45735's author deleted 8 such aliases by hand). A fourth, `13a01d6d626`, fixes
+  three regressions a review found and warns when an alias's target is a `protected` short
+  name, which never resolves (5 in #45735, not the 2 counted here: the author qualified 3 by
+  hand). `to_additive`, the third thing the author fixed by hand, and writing those targets in
+  full are left for a follow-up PR. Local only: not pushed, no PR. Everything about the script lives in
+  `../mathlib4/HANDOFF-add-deprecations.md` (untracked, as mathlib4's handoffs are): what the
+  commit does, how it was checked, what it leaves alone, the `protected` plan, the PR's title
+  and body, and how to push.
 
 **Made on 2026-11-06: *deprecated alias renamed*** (`DESIGN.md`, *How differences are
 assigned*). A removed deprecated name pairs with a new name arriving deprecated that points
@@ -294,35 +315,30 @@ Not yet made, from #45735:
   names hold its old statement;
 * `@[to_fun]` copies are not tied to their source: the dumper reads only the `to_additive` and
   `to_dual` translation maps;
-* its section is 40.6 KB with every name linked, so it falls back to linking modules, and the
-  35 warning items have no line links. Linking the warning box alone would add about 4 KB.
+* at `9b01678` its section is 40.6 KB with every name linked, so it falls back to linking
+  modules, and the 35 warning items have no line links. Linking the warning box alone would
+  add about 4 KB. At `d5a0234` it is 22.8 KB, fully linked;
+* a newly deprecated alias whose `since` is before the PR and whose target is new in it is
+  only noted ("`since` is 52 days before the PR"). It cannot be right, so it could be flagged.
 
 To pick up:
 
-* **The `add_deprecations.sh` branch:** after the user's review, push it and open the PR as
-  `../mathlib4/HANDOFF-add-deprecations.md` says. It names #45735, which cross-links that PR.
-  Whether the `protected` work below goes on it first is undecided; the handoff has the plan.
-* **If #45735 gets new commits:** record the new head as `45735`, and keep `9b01678` beside it
-  as `45735-9b01678` (`LABEL=45735-9b01678 caseStudy.sh 45735 WORKTREE OUTDIR 9b01678adc54`,
-  then `recordCaseStudy.py OUTDIR 45735-9b01678`), as #45536 keeps `72bf0a4`: its items are
-  the only real-world examples of the patterns above. Move `Test45735` to the new label and
-  pin what changed.
-* **The full dumps were not kept**, only the pruned ones (1.1 MB of 13.5 MB). `caseStudy.sh`
-  makes them again in about 3½ minutes with the cache warm.
+* **`add_deprecations.sh`:** the branch, the `protected` work (themathqueen's suggestion) and
+  the PR are all in `../mathlib4/HANDOFF-add-deprecations.md`. The user replied on #45735 at
+  18:27 UTC that the `protected` check would go into that PR; part 1 of it and `private` are
+  now on the branch, with their toy (`Visibility.lean`) in the case study's `addDeprecations.sh`.
+  For each further script change, add a toy there too.
+* **Reply on #45735**, if the user wants one: the 7 items left and what to write for each
+  are in the README's *The 7 items left*.
+* **If #45735 gets new commits:** re-run `caseStudy.sh 45735 WORKTREE OUTDIR` and
+  `recordCaseStudy.py OUTDIR 45735`, then update `Test45735` and the README. `45735-9b01678`
+  stays. `d5a0234`'s 7 items are a subset of `9b01678`'s, so it need not be kept.
+* **The full dumps were not kept**, only the pruned ones (1.1 MB of about 13.5 MB, at either
+  commit). `caseStudy.sh` makes them again in 3½ minutes with the cache warm, or 7 with a
+  new base's oleans to fetch.
 * **Comparator changes**, in order of payoff: link the warning box's names even when the
   section falls back (the comment posted on #45735 has none); word a rename whose alias went to
   a neighbour as a rename.
-* **`protected` in `add_deprecations.sh`**, themathqueen's suggestion. Two parts:
-  * write `protected alias` when the old declaration was `protected` (the `-` line has
-    `protected` before the keyword). Small, in the first `awk`;
-  * when the new declaration is `protected` and its name is atomic, qualify the target with
-    the enclosing namespaces, which the second `awk` would track (`namespace`, `section`,
-    `end`), since the bare short name skips it. That is #45536's seven and #45735's two. The
-    line wrapping would then have to move to the second `awk`, after the target is known.
-  Not started. The suggestion: part 1 as a second commit on `fix-add-deprecations`, since
-  themathqueen's comment answers the PR's announcement; part 2, which can change which
-  declaration an alias names, separately, with toy cases of its own. Add a toy to the case
-  study's `addDeprecations.sh` for each, as for the two bugs.
 
 ## Environment
 
@@ -331,7 +347,7 @@ To pick up:
 * **mathlib4 worktrees used by this work:**
   * `.worktrees/api-probe` at mathlib-ci's root (`/.worktrees/` is excluded there), detached.
     It had been removed after re-dumping every recording, and was made again on 2026-11-06 for
-    #45735, which left it at that PR's head `9b01678` (v4.36.0-rc2), 3.2 GB. `runPR.sh`,
+    #45735, whose re-run on 2026-11-07 left it at that PR's head `d5a0234` (v4.36.0-rc2), 3.2 GB. `runPR.sh`,
     `caseStudy.sh` and the `--entries` check reuse it.
   * `.worktrees/fix-add-deprecations` in `../mathlib4`, on branch `fix-add-deprecations`
     (above). Source only, no `.lake`.
@@ -343,8 +359,9 @@ To pick up:
   Remove each with `git -C ../mathlib4 worktree remove --force PATH`. Phase 1's
   `dedup-probe` worktree no longer exists.
 * **`semantic_hash`** is checked out at `../semantic_hash`.
-* **Disk:** 31 GB free at the end of 2026-11-06, with `~/.cache/mathlib` at 4.2 GB; it had
-  been 5 to 11 GB free that morning, with the cache at 11 GB.
+* **Disk:** 22 GB free after #45735's re-run on 2026-11-07, with `~/.cache/mathlib` at 4.5 GB;
+  it varies with things outside this work (15 GB just before the run). 31 GB free at the end
+  of 2026-11-06; 5 to 11 GB that morning, with the cache at 11 GB.
 * **`semhash` builds** that `caseStudy.sh` makes live in `~/.cache/mathlib-api-fingerprint/`,
   one per toolchain and hasher version: v4.36.0-rc1 and v4.36.0-rc2 so far. Others were in
   scratch directories; rebuild with

@@ -1,82 +1,27 @@
 base 45735.base.jsonl: 639 declarations
-head 45735.head.jsonl: 942 declarations
+head 45735.head.jsonl: 963 declarations
 SHAPE: mixed: removals + deprecations + docstring changes
-       4 removals without deprecation; 22 renames without an alias; 4 deprecated aliases renamed; 303 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.
+       2 removals without deprecation; 3 renames without an alias; 324 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.
 
-NEEDS ATTENTION: 35
-    !! coe_le_enorm: removed without a deprecation
+NEEDS ATTENTION: 7
     !! enorm_map: removed without a deprecation (its translation enorm_map' did get one)
-    !! enorm_ne_top: removed without a deprecation
     !! enorm_norm: removed without a deprecation (its translation enorm_norm' did get one)
     !! ContinuousENorm.continuous_enorm: renamed to ContinuousENorm.continuous_eNorm with no deprecated alias left behind
-    !! ENormSMulClass.enorm_smul: renamed to ENormSMulClass.eNorm_smul with no deprecated alias left behind
     !! ENormedAddCommMonoid.enorm_eq_zero: renamed to ENormedAddCommMonoid.eNorm_eq_zero with no deprecated alias left behind
     !! ENormedCommMonoid.enorm_eq_zero: renamed to ENormedCommMonoid.eNorm_eq_zero with no deprecated alias left behind
-    !! HasCompactSupport.enorm_le_lintegral_Ici_deriv: renamed to HasCompactSupport.eNorm_le_lintegral_Ici_deriv with no deprecated alias left behind
-    !! MeasureTheory.Integrable.fun_smul_enorm: renamed to MeasureTheory.Integrable.fun_smul_eNorm with no deprecated alias left behind
-    !! MeasureTheory.Integrable.smul_enorm: renamed to MeasureTheory.Integrable.smul_eNorm with no deprecated alias left behind
-    !! MeasureTheory.SignedMeasure.exists_subset_lt_enorm_apply_of_lt_variation: renamed to MeasureTheory.SignedMeasure.exists_subset_lt_eNorm_apply_of_lt_variation with no deprecated alias left behind
-    !! MeasureTheory.VectorMeasure.enorm_integral_le_of_enorm_le_const: renamed to MeasureTheory.VectorMeasure.eNorm_integral_le_of_eNorm_le_const with no deprecated alias left behind
-    !! MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable: renamed to MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_not_aestronglyMeasurable with no deprecated alias left behind
-    !! MeasureTheory.eLpNorm_le_of_ae_enorm_bound: renamed to MeasureTheory.eLpNorm_le_of_ae_eNorm_bound with no deprecated alias left behind
-    !! MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top: renamed to MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top with no deprecated alias left behind
-    !! MeasureTheory.eLpNorm_zero_of_ae_enorm_zero': renamed to MeasureTheory.eLpNorm_zero_of_ae_eNorm_zero' with no deprecated alias left behind
-    !! MeasureTheory.hasFiniteIntegral_of_dominated_convergence_enorm: renamed to MeasureTheory.hasFiniteIntegral_of_dominated_convergence_eNorm with no deprecated alias left behind
-    !! MeasureTheory.lintegral_enorm_condExp_indicator: renamed to MeasureTheory.lintegral_eNorm_condExp_indicator with no deprecated alias left behind
-    !! MeasureTheory.lintegral_enorm_le_liminf_of_tendsto: renamed to MeasureTheory.lintegral_eNorm_le_liminf_of_tendsto with no deprecated alias left behind
-    !! MeasureTheory.lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top: renamed to MeasureTheory.lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top with no deprecated alias left behind
-    !! MeasureTheory.memLp_const_iff_enorm: renamed to MeasureTheory.memLp_const_iff_eNorm with no deprecated alias left behind
-    !! MonotoneOn.exists_tendsto_deriv_liminf_lintegral_enorm_le: renamed to MonotoneOn.exists_tendsto_deriv_liminf_lintegral_eNorm_le with no deprecated alias left behind
-    !! Submodule.enorm_starProjection_eq_infEDist: renamed to Submodule.eNorm_starProjection_eq_infEDist with no deprecated alias left behind
-    !! coe_lt_enorm: renamed to coe_lt_eNorm with no deprecated alias left behind
-    !! enorm_le_coe: renamed to eNorm_le_coe with no deprecated alias left behind
-    !! ContinuousLinearMap.le_opNorm_enorm: deprecated alias renamed to ContinuousLinearMap.le_opNorm_eNorm, so code using the old name now fails instead of warning; keep the old name
-    !! enorm_eq_nnnorm: deprecated alias renamed to eNorm_eq_nnnorm, so code using the old name now fails instead of warning; keep the old name
-    !! ofReal_norm_eq_enorm: deprecated alias renamed to ofReal_norm_eq_eNorm, so code using the old name now fails instead of warning; keep the old name
-    !! ofReal_norm_eq_enorm': deprecated alias renamed to ofReal_norm_eq_eNorm', so code using the old name now fails instead of warning; keep the old name
-    !! MeasureTheory.AEStronglyMeasurable.enorm: alias of ENorm.eNorm, a definition; MeasureTheory.AEStronglyMeasurable.eNorm (new) states what the old name did, but is `protected`, so the short name `eNorm` skips it; write `protected alias enorm := MeasureTheory.AEStronglyMeasurable.eNorm`
     !! MeasureTheory.IntegrableAtFilter.enorm: no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings `enorm` into scope; write `protected alias`
-    !! MeasureTheory.StronglyMeasurable.enorm: alias of ENorm.eNorm, a definition; MeasureTheory.StronglyMeasurable.eNorm (new) states what the old name did, but is `protected`, so the short name `eNorm` skips it; write `protected alias enorm := MeasureTheory.StronglyMeasurable.eNorm`
-    !! enorm_lt_coe: alias of coe_le_eNorm, which states something else; eNorm_lt_coe (new) states what the old name did
     !! enorm_lt_top: alias of eNorm_ne_top, which states something else; eNorm_lt_top (new) states what the old name did
 
-removed without deprecation: 4
-    coe_le_enorm
+removed without deprecation: 2
     enorm_map
-    enorm_ne_top
     enorm_norm
 
-renamed without a deprecated alias: 22
+renamed without a deprecated alias: 3
     ContinuousENorm.continuous_enorm  [now ContinuousENorm.continuous_eNorm]
-    ENormSMulClass.enorm_smul  [now ENormSMulClass.eNorm_smul]
     ENormedAddCommMonoid.enorm_eq_zero  [now ENormedAddCommMonoid.eNorm_eq_zero]
     ENormedCommMonoid.enorm_eq_zero  [now ENormedCommMonoid.eNorm_eq_zero]
-    HasCompactSupport.enorm_le_lintegral_Ici_deriv  [now HasCompactSupport.eNorm_le_lintegral_Ici_deriv]
-    MeasureTheory.Integrable.fun_smul_enorm  [now MeasureTheory.Integrable.fun_smul_eNorm]
-    MeasureTheory.Integrable.smul_enorm  [now MeasureTheory.Integrable.smul_eNorm]
-    MeasureTheory.SignedMeasure.exists_subset_lt_enorm_apply_of_lt_variation  [now MeasureTheory.SignedMeasure.exists_subset_lt_eNorm_apply_of_lt_variation]
-    MeasureTheory.VectorMeasure.enorm_integral_le_of_enorm_le_const  [now MeasureTheory.VectorMeasure.eNorm_integral_le_of_eNorm_le_const]
-    MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable  [now MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_not_aestronglyMeasurable]
-    MeasureTheory.eLpNorm_le_of_ae_enorm_bound  [now MeasureTheory.eLpNorm_le_of_ae_eNorm_bound]
-    MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top  [now MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top]
-    MeasureTheory.eLpNorm_zero_of_ae_enorm_zero'  [now MeasureTheory.eLpNorm_zero_of_ae_eNorm_zero']
-    MeasureTheory.hasFiniteIntegral_of_dominated_convergence_enorm  [now MeasureTheory.hasFiniteIntegral_of_dominated_convergence_eNorm]
-    MeasureTheory.lintegral_enorm_condExp_indicator  [now MeasureTheory.lintegral_eNorm_condExp_indicator]
-    MeasureTheory.lintegral_enorm_le_liminf_of_tendsto  [now MeasureTheory.lintegral_eNorm_le_liminf_of_tendsto]
-    MeasureTheory.lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top  [now MeasureTheory.lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top]
-    MeasureTheory.memLp_const_iff_enorm  [now MeasureTheory.memLp_const_iff_eNorm]
-    MonotoneOn.exists_tendsto_deriv_liminf_lintegral_enorm_le  [now MonotoneOn.exists_tendsto_deriv_liminf_lintegral_eNorm_le]
-    Submodule.enorm_starProjection_eq_infEDist  [now Submodule.eNorm_starProjection_eq_infEDist]
-    coe_lt_enorm  [now coe_lt_eNorm]
-    enorm_le_coe  [now eNorm_le_coe]
 
-deprecated alias renamed: 4
-    ContinuousLinearMap.le_opNorm_enorm  [now ContinuousLinearMap.le_opNorm_eNorm, deprecated 2026-06-27 → ContinuousLinearMap.le_opENorm]
-    enorm_eq_nnnorm  [now eNorm_eq_nnnorm, deprecated 2026-10-31 → eNorm_eq_nnNorm]
-    ofReal_norm_eq_enorm  [now ofReal_norm_eq_eNorm, deprecated 2026-05-25 → ofReal_norm]
-    ofReal_norm_eq_enorm'  [now ofReal_norm_eq_eNorm', deprecated 2026-05-25 → ofReal_norm']
-
-newly deprecated: 303
+newly deprecated: 324
     AEMeasurable.enorm  [alias → AEMeasurable.eNorm (new name)]
     BoundedContinuousFunction.enorm_eq_iSup_enorm  [alias → BoundedContinuousFunction.eNorm_eq_iSup_eNorm (new name)]
     Circle.enorm_coe  [alias → Circle.eNorm_coe (new name)]
@@ -95,6 +40,7 @@ newly deprecated: 303
     ContinuousOn.enorm  [alias → ContinuousOn.eNorm (new name)]
     ContinuousWithinAt.enorm  [alias → ContinuousWithinAt.eNorm (new name)]
     ENorm.enorm  [alias → ENorm.eNorm (new name)]
+    ENormSMulClass.enorm_smul  [alias → ENormSMulClass.eNorm_smul (new name)]
     ENormedAddMonoid.enorm_eq_zero  [alias → ENormedAddMonoid.eNorm_eq_zero (new name)]
     ENormedMonoid.enorm_eq_zero  [alias → ENormedMonoid.eNorm_eq_zero (new name)]
     ESeminormedAddMonoid.enorm_add_le  [alias → ESeminormedAddMonoid.eNorm_add_le (new name)]
@@ -104,12 +50,13 @@ newly deprecated: 303
     Filter.Tendsto.enorm  [alias → Filter.Tendsto.eNorm (new name)]
     FormalMultilinearSeries.enorm_compContinuousLinearMap_le  [alias → FormalMultilinearSeries.eNorm_compContinuousLinearMap_le (new name)]
     Function.support_enorm  [alias → Function.support_eNorm (new name)]
+    HasCompactSupport.enorm_le_lintegral_Ici_deriv  [alias → HasCompactSupport.eNorm_le_lintegral_Ici_deriv (new name)]
     HasCompactSupport.memLp_of_enorm_bound  [alias → HasCompactSupport.memLp_of_eNorm_bound (new name)]
     HasSum.enorm_le_of_bounded  [alias → HasSum.eNorm_le_of_bounded (new name)]
     InnerProductSpace.enorm_rankOne  [alias → InnerProductSpace.eNorm_rankOne (new name)]
     Inseparable.enorm_eq_enorm  [alias → Inseparable.eNorm_eq_eNorm (new name)]
     Int.enorm_natCast  [alias → Int.eNorm_natCast (new name)]
-    IntervalIntegrable.enorm  [alias → IntervalIntegrable.eNorm (new name)]
+    IntervalIntegrable.enorm  [alias → IntervalIntegrable.eNorm (new name); `protected` now, though the old name was not]
     IntervalIntegrable.intervalIntegrable_enorm_iff  [alias → IntervalIntegrable.intervalIntegrable_eNorm_iff (new name)]
     IntervalIntegrable.mono_fun_enorm  [alias → IntervalIntegrable.mono_fun_eNorm (new name)]
     IntervalIntegrable.mono_fun_enorm'  [alias → IntervalIntegrable.mono_fun_eNorm' (new name)]
@@ -123,10 +70,7 @@ newly deprecated: 303
     MeasureTheory.AECover.integrable_of_lintegral_enorm_bounded'  [alias → MeasureTheory.AECover.integrable_of_lintegral_eNorm_bounded' (new name)]
     MeasureTheory.AECover.integrable_of_lintegral_enorm_tendsto  [alias → MeasureTheory.AECover.integrable_of_lintegral_eNorm_tendsto (new name)]
     MeasureTheory.AECover.integrable_of_lintegral_enorm_tendsto'  [alias → MeasureTheory.AECover.integrable_of_lintegral_eNorm_tendsto' (new name)]
-    MeasureTheory.AEStronglyMeasurable.enorm  [alias → ENorm.eNorm (new name)]
-        ∀ {α : Type u_1} {m₀ : MeasurableSpace α} {μ : MeasureTheory.Measure α} {β : Type u_5} [inst : TopologicalSpace β]
-  [inst_1 : ContinuousENorm β] {f : α → β}, MeasureTheory.AEStronglyMeasurable f μ → AEMeasurable (fun x => ‖f x‖ₑ) μ
-        -> {E : Type u_4} → [self : ENorm E] → E → ENNReal
+    MeasureTheory.AEStronglyMeasurable.enorm  [alias → MeasureTheory.AEStronglyMeasurable.eNorm (new name)]
     MeasureTheory.HasFiniteIntegral.congr'_enorm  [alias → MeasureTheory.HasFiniteIntegral.congr'_eNorm (new name)]
     MeasureTheory.HasFiniteIntegral.enorm  [alias → MeasureTheory.HasFiniteIntegral.eNorm (new name)]
     MeasureTheory.HasFiniteIntegral.mono'_enorm  [alias → MeasureTheory.HasFiniteIntegral.mono'_eNorm (new name)]
@@ -137,12 +81,14 @@ newly deprecated: 303
     MeasureTheory.Integrable.congr'_enorm  [alias → MeasureTheory.Integrable.congr'_eNorm (new name)]
     MeasureTheory.Integrable.enorm  [alias → MeasureTheory.Integrable.eNorm (new name)]
     MeasureTheory.Integrable.enorm_toL1  [alias → MeasureTheory.Integrable.eNorm_toL1 (new name)]
+    MeasureTheory.Integrable.fun_smul_enorm  [alias → MeasureTheory.Integrable.fun_smul_eNorm (new name)]
     MeasureTheory.Integrable.measure_enorm_ge_lt_top  [alias → MeasureTheory.Integrable.measure_eNorm_ge_lt_top (new name)]
     MeasureTheory.Integrable.measure_norm_gt_lt_top_enorm  [alias → MeasureTheory.Integrable.measure_norm_gt_lt_top_eNorm (new name)]
     MeasureTheory.Integrable.mono'_enorm  [alias → MeasureTheory.Integrable.mono'_eNorm (new name)]
     MeasureTheory.Integrable.mono_enorm  [alias → MeasureTheory.Integrable.mono_eNorm (new name)]
     MeasureTheory.Integrable.norm_toL1_eq_lintegral_enorm  [alias → MeasureTheory.Integrable.norm_toL1_eq_lintegral_eNorm (new name)]
     MeasureTheory.Integrable.of_mem_Icc_enorm  [alias → MeasureTheory.Integrable.of_mem_Icc_eNorm (new name)]
+    MeasureTheory.Integrable.smul_enorm  [alias → MeasureTheory.Integrable.smul_eNorm (new name)]
     MeasureTheory.IntegrableAtFilter.congr'_enorm  [alias → MeasureTheory.IntegrableAtFilter.congr'_eNorm (new name)]
     MeasureTheory.IntegrableAtFilter.enorm  [alias → MeasureTheory.IntegrableAtFilter.eNorm (new name)]
     MeasureTheory.LocallyIntegrable.mono_enorm  [alias → MeasureTheory.LocallyIntegrable.mono_eNorm (new name)]
@@ -170,17 +116,16 @@ newly deprecated: 303
     MeasureTheory.MemLp.of_enorm_le_mul  [alias → MeasureTheory.MemLp.of_eNorm_le_mul (new name)]
     MeasureTheory.MemLp.of_le_enorm  [alias → MeasureTheory.MemLp.of_le_eNorm (new name)]
     MeasureTheory.SignedMeasure.enorm_le_totalVariation  [alias → MeasureTheory.SignedMeasure.eNorm_le_totalVariation (new name)]
+    MeasureTheory.SignedMeasure.exists_subset_lt_enorm_apply_of_lt_variation  [alias → MeasureTheory.SignedMeasure.exists_subset_lt_eNorm_apply_of_lt_variation (new name)]
     MeasureTheory.SimpleFunc.tendsto_approxOn_L1_enorm  [alias → MeasureTheory.SimpleFunc.tendsto_approxOn_L1_eNorm (new name)]
     MeasureTheory.SimpleFunc.tendsto_approxOn_range_L1_enorm  [alias → MeasureTheory.SimpleFunc.tendsto_approxOn_range_L1_eNorm (new name)]
-    MeasureTheory.StronglyMeasurable.enorm  [alias → ENorm.eNorm (new name)]
-        ∀ {α : Type u_1} {x : MeasurableSpace α} {ε : Type u_5} [inst : TopologicalSpace ε] [inst_1 : ContinuousENorm ε]
-  {f : α → ε}, MeasureTheory.StronglyMeasurable f → Measurable fun x => ‖f x‖ₑ
-        -> {E : Type u_4} → [self : ENorm E] → E → ENNReal
+    MeasureTheory.StronglyMeasurable.enorm  [alias → MeasureTheory.StronglyMeasurable.eNorm (new name)]
     MeasureTheory.VectorMeasure.enorm_apply_le_bound  [alias → MeasureTheory.VectorMeasure.eNorm_apply_le_bound (new name)]
     MeasureTheory.VectorMeasure.enorm_apply_le_semivariation  [alias → MeasureTheory.VectorMeasure.eNorm_apply_le_semivariation (new name)]
     MeasureTheory.VectorMeasure.enorm_apply_le_semivariation_of_subset  [alias → MeasureTheory.VectorMeasure.eNorm_apply_le_semivariation_of_subset (new name)]
     MeasureTheory.VectorMeasure.enorm_integral_le_lintegral_enorm  [alias → MeasureTheory.VectorMeasure.eNorm_integral_le_lintegral_eNorm (new name)]
     MeasureTheory.VectorMeasure.enorm_integral_le_lintegral_enorm_transpose  [alias → MeasureTheory.VectorMeasure.eNorm_integral_le_lintegral_eNorm_transpose (new name)]
+    MeasureTheory.VectorMeasure.enorm_integral_le_of_enorm_le_const  [alias → MeasureTheory.VectorMeasure.eNorm_integral_le_of_eNorm_le_const (new name)]
     MeasureTheory.VectorMeasure.enorm_measure_le_variation  [alias → MeasureTheory.VectorMeasure.eNorm_measure_le_variation (new name)]
     MeasureTheory.VectorMeasure.enorm_setIntegral_le_lintegral_enorm  [alias → MeasureTheory.VectorMeasure.eNorm_setIntegral_le_lintegral_eNorm (new name)]
     MeasureTheory.VectorMeasure.enorm_setIntegral_le_lintegral_enorm_transpose  [alias → MeasureTheory.VectorMeasure.eNorm_setIntegral_le_lintegral_eNorm_transpose (new name)]
@@ -211,16 +156,20 @@ newly deprecated: 303
     MeasureTheory.eLpNorm_enorm_rpow  [alias → MeasureTheory.eLpNorm_eNorm_rpow (new name)]
     MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal  [alias → MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal (new name)]
     MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm  [alias → MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm (new name)]
+    MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable  [alias → MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_not_aestronglyMeasurable (new name); `since` is 52 days before the PR]
     MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_pos  [alias → MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_pos (new name)]
     MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_top_of_enorm  [alias → MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_top_of_eNorm (new name)]
     MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_top_of_enorm_of_pos  [alias → MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_top_of_eNorm_of_pos (new name)]
     MeasureTheory.eLpNorm_le_eLpNorm_top_mul_eLpNorm_of_enorm  [alias → MeasureTheory.eLpNorm_le_eLpNorm_top_mul_eLpNorm_of_eNorm (new name)]
     MeasureTheory.eLpNorm_le_eLpNorm_top_mul_eLpNorm_of_enorm_of_pos  [alias → MeasureTheory.eLpNorm_le_eLpNorm_top_mul_eLpNorm_of_eNorm_of_pos (new name)]
     MeasureTheory.eLpNorm_le_enorm_mul_eLpNorm_mul_eLpNorm  [alias → MeasureTheory.eLpNorm_le_eNorm_mul_eLpNorm_mul_eLpNorm (new name)]
+    MeasureTheory.eLpNorm_le_of_ae_enorm_bound  [alias → MeasureTheory.eLpNorm_le_of_ae_eNorm_bound (new name)]
+    MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top  [alias → MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (new name)]
     MeasureTheory.eLpNorm_mono_enorm  [alias → MeasureTheory.eLpNorm_mono_eNorm (new name)]
     MeasureTheory.eLpNorm_mono_enorm_ae  [alias → MeasureTheory.eLpNorm_mono_eNorm_ae (new name)]
     MeasureTheory.eLpNorm_one_eq_lintegral_enorm  [alias → MeasureTheory.eLpNorm_one_eq_lintegral_eNorm (new name)]
     MeasureTheory.eLpNorm_zero_of_ae_enorm_zero  [alias → MeasureTheory.eLpNorm_zero_of_ae_eNorm_zero (new name)]
+    MeasureTheory.eLpNorm_zero_of_ae_enorm_zero'  [alias → MeasureTheory.eLpNorm_zero_of_ae_eNorm_zero' (new name)]
     MeasureTheory.edist_indicatorConstLp_eq_enorm  [alias → MeasureTheory.edist_indicatorConstLp_eq_eNorm (new name)]
     MeasureTheory.enorm_ae_le_eLpNormEssSup  [alias → MeasureTheory.eNorm_ae_le_eLpNormEssSup (new name)]
     MeasureTheory.enorm_convolution_le  [alias → MeasureTheory.eNorm_convolution_le (new name)]
@@ -239,6 +188,7 @@ newly deprecated: 303
     MeasureTheory.hasFiniteIntegral_count_iff_enorm  [alias → MeasureTheory.hasFiniteIntegral_count_iff_eNorm (new name)]
     MeasureTheory.hasFiniteIntegral_enorm_iff  [alias → MeasureTheory.hasFiniteIntegral_eNorm_iff (new name)]
     MeasureTheory.hasFiniteIntegral_iff_enorm  [alias → MeasureTheory.hasFiniteIntegral_iff_eNorm (new name)]
+    MeasureTheory.hasFiniteIntegral_of_dominated_convergence_enorm  [alias → MeasureTheory.hasFiniteIntegral_of_dominated_convergence_eNorm (new name)]
     MeasureTheory.integrable_congr'_enorm  [alias → MeasureTheory.integrable_congr'_eNorm (new name)]
     MeasureTheory.integrable_const_enorm  [alias → MeasureTheory.integrable_const_eNorm (new name)]
     MeasureTheory.integrable_const_iff_enorm  [alias → MeasureTheory.integrable_const_iff_eNorm (new name)]
@@ -248,8 +198,10 @@ newly deprecated: 303
     MeasureTheory.integral_norm_eq_lintegral_enorm  [alias → MeasureTheory.integral_norm_eq_lintegral_eNorm (new name)]
     MeasureTheory.lintegral_enorm_add_left  [alias → MeasureTheory.lintegral_eNorm_add_left (new name)]
     MeasureTheory.lintegral_enorm_add_right  [alias → MeasureTheory.lintegral_eNorm_add_right (new name)]
+    MeasureTheory.lintegral_enorm_condExp_indicator  [alias → MeasureTheory.lintegral_eNorm_condExp_indicator (new name)]
     MeasureTheory.lintegral_enorm_eq_lintegral_edist  [alias → MeasureTheory.lintegral_eNorm_eq_lintegral_edist (new name)]
     MeasureTheory.lintegral_enorm_le_eLpNorm_one  [alias → MeasureTheory.lintegral_eNorm_le_eLpNorm_one (new name)]
+    MeasureTheory.lintegral_enorm_le_liminf_of_tendsto  [alias → MeasureTheory.lintegral_eNorm_le_liminf_of_tendsto (new name)]
     MeasureTheory.lintegral_enorm_le_of_forall_fin_meas_integral_eq  [alias → MeasureTheory.lintegral_eNorm_le_of_forall_fin_meas_integral_eq (new name)]
     MeasureTheory.lintegral_enorm_neg  [alias → MeasureTheory.lintegral_eNorm_neg (new name)]
     MeasureTheory.lintegral_enorm_of_ae_nonneg  [alias → MeasureTheory.lintegral_eNorm_of_ae_nonneg (new name)]
@@ -258,11 +210,13 @@ newly deprecated: 303
     MeasureTheory.lintegral_ofReal_le_lintegral_enorm  [alias → MeasureTheory.lintegral_ofReal_le_lintegral_eNorm (new name)]
     MeasureTheory.lintegral_rpow_enorm_eq_rpow_eLpNorm'  [alias → MeasureTheory.lintegral_rpow_eNorm_eq_rpow_eLpNorm' (new name)]
     MeasureTheory.lintegral_rpow_enorm_lt_top_of_eLpNorm'_lt_top  [alias → MeasureTheory.lintegral_rpow_eNorm_lt_top_of_eLpNorm'_lt_top (new name)]
+    MeasureTheory.lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top  [alias → MeasureTheory.lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (new name)]
     MeasureTheory.locallyIntegrableOn_const_enorm  [alias → MeasureTheory.locallyIntegrableOn_const_eNorm (new name)]
     MeasureTheory.locallyIntegrable_const_enorm  [alias → MeasureTheory.locallyIntegrable_const_eNorm (new name)]
     MeasureTheory.meas_ge_le_mul_pow_eLpNorm_enorm  [alias → MeasureTheory.meas_ge_le_mul_pow_eLpNorm_eNorm (new name)]
     MeasureTheory.memLp_congr_enorm  [alias → MeasureTheory.memLp_congr_eNorm (new name)]
     MeasureTheory.memLp_const_enorm  [alias → MeasureTheory.memLp_const_eNorm (new name)]
+    MeasureTheory.memLp_const_iff_enorm  [alias → MeasureTheory.memLp_const_iff_eNorm (new name)]
     MeasureTheory.memLp_enorm_iff  [alias → MeasureTheory.memLp_eNorm_iff (new name)]
     MeasureTheory.memLp_enorm_rpow_iff  [alias → MeasureTheory.memLp_eNorm_rpow_iff (new name)]
     MeasureTheory.memLp_top_const_enorm  [alias → MeasureTheory.memLp_top_const_eNorm (new name)]
@@ -270,6 +224,7 @@ newly deprecated: 303
     MeasureTheory.ofReal_integral_norm_eq_lintegral_enorm  [alias → MeasureTheory.ofReal_integral_norm_eq_lintegral_eNorm (new name)]
     MeasureTheory.tendstoInMeasure_iff_enorm  [alias → MeasureTheory.tendstoInMeasure_iff_eNorm (new name)]
     MeasureTheory.tendstoInMeasure_iff_measureReal_enorm  [alias → MeasureTheory.tendstoInMeasure_iff_measureReal_eNorm (new name)]
+    MonotoneOn.exists_tendsto_deriv_liminf_lintegral_enorm_le  [alias → MonotoneOn.exists_tendsto_deriv_liminf_lintegral_eNorm_le (new name)]
     NNReal.enorm_eq  [alias → NNReal.eNorm_eq (new name)]
     NNReal.enorm_eq_coe  [alias → NNReal.eNorm_eq_coe (new name)]
     NormedField.exists_enorm_lt  [alias → NormedField.exists_eNorm_lt (new name)]
@@ -293,6 +248,7 @@ newly deprecated: 303
     Real.ofReal_le_enorm  [alias → Real.ofReal_le_eNorm (new name)]
     RingHomIsometric.enorm_map  [alias → RingHomIsometric.eNorm_map (new name)]
     SchauderBasis.enorm_proj_le_enormProjBound  [alias → SchauderBasis.eNorm_proj_le_enormProjBound (new name)]
+    Submodule.enorm_starProjection_eq_infEDist  [alias → Submodule.eNorm_starProjection_eq_infEDist (new name)]
     Summable.of_enorm  [alias → Summable.of_eNorm (new name)]
     TensorProduct.enorm_assoc  [alias → TensorProduct.eNorm_assoc (new name)]
     TensorProduct.enorm_comm  [alias → TensorProduct.eNorm_comm (new name)]
@@ -307,6 +263,8 @@ newly deprecated: 303
     VitaliFamily.ae_tendsto_lintegral_enorm_sub_div_of_integrable  [alias → VitaliFamily.ae_tendsto_lintegral_eNorm_sub_div_of_integrable (new name)]
     WithLp.enorm_fst_le  [alias → WithLp.eNorm_fst_le (new name)]
     WithLp.enorm_snd_le  [alias → WithLp.eNorm_snd_le (new name)]
+    coe_le_enorm  [alias → coe_le_eNorm (new name)]
+    coe_lt_enorm  [alias → coe_lt_eNorm (new name)]
     continuous_enorm  [alias → continuous_eNorm (new name)]
     edist_eq_enorm_div  [alias → eDist_eq_eNorm_div (new name)]
     edist_eq_enorm_inv_mul  [alias → eDist_eq_eNorm_inv_mul (new name)]
@@ -334,10 +292,9 @@ newly deprecated: 303
     enorm_inner_le_enorm  [alias → eNorm_inner_le_eNorm (new name)]
     enorm_inv  [alias → eNorm_inv (new name)]
     enorm_inv'  [alias → eNorm_inv' (new name)]
+    enorm_le_coe  [alias → eNorm_le_coe (new name)]
     enorm_le_iff_norm_le  [alias → eNorm_le_iff_norm_le (new name)]
-    enorm_lt_coe  [alias → coe_le_eNorm (new name)]
-        ∀ {E : Type u_4} [inst : NNNorm E] {x : E} {r : NNReal}, ‖x‖ₑ < ↑r ↔ ‖x‖₊ < r
-        -> ∀ {E : Type u_4} [inst : NNNorm E] {x : E} {r : NNReal}, ↑r ≤ ‖x‖ₑ ↔ r ≤ ‖x‖₊
+    enorm_lt_coe  [alias → eNorm_lt_coe (new name)]
     enorm_lt_top  [alias → eNorm_ne_top (new name)]
         ∀ {E : Type u_4} [inst : NNNorm E] {x : E}, ‖x‖ₑ < ⊤
         -> ∀ {E : Type u_4} [inst : NNNorm E] {x : E}, ‖x‖ₑ ≠ ⊤
@@ -349,6 +306,7 @@ newly deprecated: 303
     enorm_multisetSum_le  [alias → eNorm_multisetSum_le (new name)]
     enorm_mul₃_le'  [alias → eNorm_mul₃_le' (new name)]
     enorm_mul₄_le'  [alias → eNorm_mul₄_le' (new name)]
+    enorm_ne_top  [alias → eNorm_ne_top (new name)]
     enorm_ne_zero  [alias → eNorm_ne_zero (new name)]
     enorm_ne_zero'  [alias → eNorm_ne_zero' (new name)]
     enorm_neg  [alias → eNorm_neg (new name)]
@@ -392,7 +350,7 @@ newly deprecated: 303
     tsum_of_enorm_bounded  [alias → tsum_of_eNorm_bounded (new name)]
 
 older deprecations re-pointed: 3
-    MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_not_aestronglyMeasurable_ennreal  [now → MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_not_aestronglyMeasurable (was → MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable, which this PR removes)]
+    MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_not_aestronglyMeasurable_ennreal  [now → MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_not_aestronglyMeasurable (was → MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable, which this PR deprecates)]
     MeasureTheory.eLpNorm_mono_ae'  [now → MeasureTheory.eLpNorm_mono_eNorm_ae (was → MeasureTheory.eLpNorm_mono_enorm_ae, which this PR deprecates)]
     tsum_enorm_ne_top_iff_summable_nnnorm  [now → tsum_eNorm_ne_top_iff_summable_nnNorm (was → tsum_enorm_ne_top_iff_summable_nnNorm, which this PR deprecates)]
 
@@ -426,11 +384,11 @@ statement tiers:
 T2 statement differs, pretty-prints the same: 0
 T3 statement differs by a binder permutation: 0
 T4 statement really changed: 0
-T1s same up to renamed dependencies: 261
+T1s same up to renamed dependencies: 265
 hand-written -> attribute-generated: 0
 
 ======================================================================
 VERDICT: not a pure de-duplication
-        4  declarations removed
-       26  declarations renamed
-      306  deprecations changed
+        2  declarations removed
+        3  declarations renamed
+      327  deprecations changed

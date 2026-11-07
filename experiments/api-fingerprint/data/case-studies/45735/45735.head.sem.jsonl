@@ -48,7 +48,7 @@
 {"n":"ContinuousLinearMap.le_of_opENorm_le_of_le","pf":"16436596892500152321","pi":"5173748546485735557","st":"4904000484715859434"}
 {"n":"ContinuousLinearMap.le_opENorm","pf":"6110171730923113391","pi":"7133455241069585346","st":"7520684569322425850"}
 {"n":"ContinuousLinearMap.le_opENorm_of_le","pf":"10161456102352607911","pi":"992636054390691957","st":"11619710723188610475"}
-{"n":"ContinuousLinearMap.le_opNorm_eNorm","pf":"2733722075125457777","pi":"7133455241069585346","st":"7520684569322425850"}
+{"n":"ContinuousLinearMap.le_opNorm_enorm","pf":"2733722075125457777","pi":"7133455241069585346","st":"7520684569322425850"}
 {"n":"ContinuousLinearMap.opENorm_comp_le","pf":"10994249007403223136","pi":"9597474792408549626","st":"9600244357385841166"}
 {"n":"ContinuousLinearMap.opENorm_le_bound","pf":"2335504697196467029","pi":"7579182768424834154","st":"16470852080249558830"}
 {"n":"ContinuousLinearMap.opENorm_le_iff","pf":"11476553336854841435","pi":"2032506076347350649","st":"3179854064303398390"}
@@ -69,6 +69,7 @@
 {"n":"ENorm.recOn","pf":"7954795267695847141","pi":"7098111140473061727","st":"10460563865721475133"}
 {"n":"ENormSMulClass.casesOn","pf":"866698171963421706","pi":"16112199016522283907","st":"8429746622783547425"}
 {"n":"ENormSMulClass.eNorm_smul","pf":"8422464295683956622","pi":"6088267039936775428","st":"79789947205174049"}
+{"n":"ENormSMulClass.enorm_smul","pf":"15885463041734183044","pi":"6088267039936775428","st":"79789947205174049"}
 {"n":"ENormSMulClass.mk","pf":null,"pi":"13145976812872479797","st":"14503657507540197545"}
 {"n":"ENormSMulClass.rec","pf":null,"pi":"4021111562356309206","st":"2911644782464125832"}
 {"n":"ENormSMulClass.recOn","pf":"10243641487366392933","pi":"1318509553893464483","st":"8429746622783547425"}
@@ -149,6 +150,7 @@
 {"n":"Function.support_eNorm","pf":"2078784786496385065","pi":"12807125398020373241","st":"11559145534400184806"}
 {"n":"Function.support_enorm","pf":"12547016411348996984","pi":"12807125398020373241","st":"11559145534400184806"}
 {"n":"HasCompactSupport.eNorm_le_lintegral_Ici_deriv","pf":"12477339612922297151","pi":"11148860883623626951","st":"12270172993390387669"}
+{"n":"HasCompactSupport.enorm_le_lintegral_Ici_deriv","pf":"17818904424399119391","pi":"11148860883623626951","st":"12270172993390387669"}
 {"n":"HasCompactSupport.memLp_of_eNorm_bound","pf":"9056757001350862338","pi":"3435248518524526792","st":"10242065170146450896"}
 {"n":"HasCompactSupport.memLp_of_enorm_bound","pf":"18359420089341832478","pi":"3435248518524526792","st":"10242065170146450896"}
 {"n":"HasFPowerSeriesOnBall.compContinuousLinearMap","pf":"16987331820227241033","pi":"2348351573771417222","st":"12900835770241642668"}
@@ -210,7 +212,7 @@
 {"n":"MeasureTheory.AECover.integrable_of_lintegral_enorm_tendsto","pf":"4121803027248280611","pi":"6843264360315297597","st":"351241768333726926"}
 {"n":"MeasureTheory.AECover.integrable_of_lintegral_enorm_tendsto'","pf":"6173739263067201695","pi":"6116869740169775800","st":"9405391115911753549"}
 {"n":"MeasureTheory.AEStronglyMeasurable.eNorm","pf":"13952870917039166135","pi":"17790566581209883867","st":"12614331447016002572"}
-{"n":"MeasureTheory.AEStronglyMeasurable.enorm","pf":"5630046675733891680","pi":"18160015248409984376","st":"8329201700244641733"}
+{"n":"MeasureTheory.AEStronglyMeasurable.enorm","pf":"17908919200293182836","pi":"17790566581209883867","st":"12614331447016002572"}
 {"n":"MeasureTheory.HasFiniteIntegral","pf":"15509703667035836687","pi":"11275205199570638425","st":"14915102862111968355"}
 {"n":"MeasureTheory.HasFiniteIntegral.congr'_eNorm","pf":"7351414643503656625","pi":"14743333034334691443","st":"8949912821951952397"}
 {"n":"MeasureTheory.HasFiniteIntegral.congr'_enorm","pf":"53087130745286688","pi":"14743333034334691443","st":"8949912821951952397"}
@@ -236,6 +238,7 @@
 {"n":"MeasureTheory.Integrable.exists_boundedContinuous_lintegral_sub_le","pf":"14389760007256321540","pi":"4093599836172449293","st":"4598133866695764585"}
 {"n":"MeasureTheory.Integrable.exists_hasCompactSupport_lintegral_sub_le","pf":"18251937741746210221","pi":"12638816822383404134","st":"17208528812005292036"}
 {"n":"MeasureTheory.Integrable.fun_smul_eNorm","pf":"8353702578146366112","pi":"15907905586609149774","st":"14167289342768647140"}
+{"n":"MeasureTheory.Integrable.fun_smul_enorm","pf":"13685063041646665595","pi":"15907905586609149774","st":"14167289342768647140"}
 {"n":"MeasureTheory.Integrable.measure_eNorm_ge_lt_top","pf":"5316439622270355198","pi":"2406524055010707535","st":"11861691576692987148"}
 {"n":"MeasureTheory.Integrable.measure_enorm_ge_lt_top","pf":"11512345042633072036","pi":"2406524055010707535","st":"11861691576692987148"}
 {"n":"MeasureTheory.Integrable.measure_norm_gt_lt_top_eNorm","pf":"14256610818769995378","pi":"15646438055647045344","st":"1473473915949039786"}
@@ -249,6 +252,7 @@
 {"n":"MeasureTheory.Integrable.of_mem_Icc_eNorm","pf":"13985003281215983555","pi":"3160559805023684719","st":"2891881396707837472"}
 {"n":"MeasureTheory.Integrable.of_mem_Icc_enorm","pf":"337381785794892291","pi":"3160559805023684719","st":"2891881396707837472"}
 {"n":"MeasureTheory.Integrable.smul_eNorm","pf":"7513782469329014218","pi":"5698262373069751391","st":"429066699897601554"}
+{"n":"MeasureTheory.Integrable.smul_enorm","pf":"6788835199165889299","pi":"5698262373069751391","st":"429066699897601554"}
 {"n":"MeasureTheory.Integrable.smul_essSup","pf":"12705650227515626802","pi":"2163752985650300231","st":"8444030965658942261"}
 {"n":"MeasureTheory.IntegrableAtFilter.congr'_eNorm","pf":"14599602917794461046","pi":"6239611443133132190","st":"3723710674740270407"}
 {"n":"MeasureTheory.IntegrableAtFilter.congr'_enorm","pf":"17018013760626475804","pi":"6239611443133132190","st":"3723710674740270407"}
@@ -320,14 +324,15 @@
 {"n":"MeasureTheory.SignedMeasure.eNorm_le_totalVariation","pf":"14031658052660341102","pi":"5917676391317483782","st":"2521750157923347286"}
 {"n":"MeasureTheory.SignedMeasure.enorm_le_totalVariation","pf":"5368421176014577126","pi":"5917676391317483782","st":"2521750157923347286"}
 {"n":"MeasureTheory.SignedMeasure.exists_subset_lt_eNorm_apply_of_lt_variation","pf":"2571963100991514973","pi":"2947959027252760253","st":"6814197114888880261"}
+{"n":"MeasureTheory.SignedMeasure.exists_subset_lt_enorm_apply_of_lt_variation","pf":"4637912408997875911","pi":"2947959027252760253","st":"6814197114888880261"}
 {"n":"MeasureTheory.SimpleFunc.eLpNorm'_eq","pf":"10926631080901698450","pi":"3485815190297338591","st":"6293564680750532213"}
 {"n":"MeasureTheory.SimpleFunc.tendsto_approxOn_L1_eNorm","pf":"17103287673014653613","pi":"17443198859565323034","st":"9881059037286875566"}
 {"n":"MeasureTheory.SimpleFunc.tendsto_approxOn_L1_enorm","pf":"16518159840300848273","pi":"17443198859565323034","st":"9881059037286875566"}
 {"n":"MeasureTheory.SimpleFunc.tendsto_approxOn_range_L1_eNorm","pf":"4155546375023025568","pi":"4278746501068329270","st":"15127017185540958349"}
 {"n":"MeasureTheory.SimpleFunc.tendsto_approxOn_range_L1_enorm","pf":"17188216362161396719","pi":"4278746501068329270","st":"15127017185540958349"}
 {"n":"MeasureTheory.StronglyMeasurable.eNorm","pf":"7666978064686206022","pi":"14324447324643047506","st":"15384857247585236988"}
-{"n":"MeasureTheory.StronglyMeasurable.enorm","pf":"5630046675733891680","pi":"18160015248409984376","st":"8329201700244641733"}
-{"n":"MeasureTheory.UnifIntegrable.ae_mono","pf":"10247939183487635013","pi":"13192543917314670475","st":"4019800646165334679"}
+{"n":"MeasureTheory.StronglyMeasurable.enorm","pf":"8907862865123099918","pi":"14324447324643047506","st":"15384857247585236988"}
+{"n":"MeasureTheory.UnifIntegrable.ae_mono","pf":"15921347793358305916","pi":"1175103324940097717","st":"8337248985870630950"}
 {"n":"MeasureTheory.VectorMeasure.eNorm_apply_le_bound","pf":"16749102389833246937","pi":"11489693369564372421","st":"14871753584950219011"}
 {"n":"MeasureTheory.VectorMeasure.eNorm_apply_le_semivariation","pf":"10330124978939551552","pi":"2721907133082181902","st":"13241673472487150546"}
 {"n":"MeasureTheory.VectorMeasure.eNorm_apply_le_semivariation_of_subset","pf":"9747105354465861514","pi":"8407752711285272546","st":"3424024966231452934"}
@@ -345,6 +350,7 @@
 {"n":"MeasureTheory.VectorMeasure.enorm_apply_le_semivariation_of_subset","pf":"2818030547952153364","pi":"8407752711285272546","st":"3424024966231452934"}
 {"n":"MeasureTheory.VectorMeasure.enorm_integral_le_lintegral_enorm","pf":"8463375508481442040","pi":"13114814378946027142","st":"4850443434141730674"}
 {"n":"MeasureTheory.VectorMeasure.enorm_integral_le_lintegral_enorm_transpose","pf":"8196724111121436338","pi":"6391835765605587330","st":"11480482233161852234"}
+{"n":"MeasureTheory.VectorMeasure.enorm_integral_le_of_enorm_le_const","pf":"4501854616901590837","pi":"18142560011250938692","st":"1304605704944776401"}
 {"n":"MeasureTheory.VectorMeasure.enorm_measure_le_variation","pf":"15896265974869755343","pi":"4877853520568462729","st":"6582940021236468051"}
 {"n":"MeasureTheory.VectorMeasure.enorm_setIntegral_le_lintegral_enorm","pf":"2662388705269084551","pi":"12051838312285376432","st":"513739899126162208"}
 {"n":"MeasureTheory.VectorMeasure.enorm_setIntegral_le_lintegral_enorm_transpose","pf":"11989697401616588431","pi":"6667685741370828552","st":"1534547467057533286"}
@@ -384,8 +390,8 @@
 {"n":"MeasureTheory.VectorMeasure.variation_prod_le","pf":"9217505260033750212","pi":"357258666850872082","st":"10430241606385199068"}
 {"n":"MeasureTheory.VectorMeasure.variation_withDensity","pf":"7515926496432029177","pi":"17710599672587200130","st":"5616978104728508214"}
 {"n":"MeasureTheory.VectorMeasure.variation_withDensity'","pf":"18363171706585275678","pi":"8584972891455928737","st":"4338020586755225578"}
-{"n":"MeasureTheory.ae_bdd_liminf_atTop_of_eLpNorm_bdd","pf":"17885886494032195749","pi":"2925471305709276111","st":"1069913508356215420"}
-{"n":"MeasureTheory.ae_bdd_liminf_atTop_rpow_of_eLpNorm_bdd","pf":"7199948928530469210","pi":"13105368703423267009","st":"3793113460947932718"}
+{"n":"MeasureTheory.ae_bdd_liminf_atTop_of_eLpNorm_bdd","pf":"10671085482267727164","pi":"4469268508458120703","st":"9143459979661717893"}
+{"n":"MeasureTheory.ae_bdd_liminf_atTop_rpow_of_eLpNorm_bdd","pf":"5634699184210016395","pi":"8482959785519688726","st":"6598518188522479732"}
 {"n":"MeasureTheory.ae_eNorm_le_bound","pf":"17216167325670480945","pi":"2919075382737161689","st":"7389267599012143203"}
 {"n":"MeasureTheory.ae_enorm_le_bound","pf":"1904488904896456276","pi":"2919075382737161689","st":"7389267599012143203"}
 {"n":"MeasureTheory.ae_le_eLpNormEssSup","pf":"2562366727371774850","pi":"16885144744777816779","st":"14087111451875450213"}
@@ -464,6 +470,7 @@
 {"n":"MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_not_aestronglyMeasurable","pf":"12462872657460290994","pi":"11539860003819734869","st":"16179314405425573176"}
 {"n":"MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm_of_pos","pf":"13563940613525050072","pi":"9863933525585048948","st":"8869367326544810713"}
 {"n":"MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm","pf":"7810113190540696663","pi":"13223962529177120014","st":"2666032175173790846"}
+{"n":"MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable","pf":"16171214254378569208","pi":"11539860003819734869","st":"16179314405425573176"}
 {"n":"MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_pos","pf":"685362319127435523","pi":"9863933525585048948","st":"8869367326544810713"}
 {"n":"MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_not_aestronglyMeasurable_ennreal","pf":"16171214254378569208","pi":"11539860003819734869","st":"16179314405425573176"}
 {"n":"MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_top_of_eNorm","pf":"5123412890426893245","pi":"7861695056040360098","st":"8121289468983406278"}
@@ -480,7 +487,9 @@
 {"n":"MeasureTheory.eLpNorm_le_mul_eLpNorm_of_ae_le_mul''","pf":"4399994856951454130","pi":"2264166873463774959","st":"9908375870601199984"}
 {"n":"MeasureTheory.eLpNorm_le_nnreal_smul_eLpNorm_of_ae_le_mul'","pf":"2555135600072299840","pi":"1631647214827660488","st":"12236158539129270258"}
 {"n":"MeasureTheory.eLpNorm_le_of_ae_eNorm_bound","pf":"322233209357751708","pi":"16682297953368050898","st":"3015651312650636341"}
+{"n":"MeasureTheory.eLpNorm_le_of_ae_enorm_bound","pf":"5834803125861408759","pi":"16682297953368050898","st":"3015651312650636341"}
 {"n":"MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top","pf":"9807923819462852450","pi":"10918615905661928024","st":"13737515806648184424"}
+{"n":"MeasureTheory.eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top","pf":"3050965318801984658","pi":"10918615905661928024","st":"13737515806648184424"}
 {"n":"MeasureTheory.eLpNorm_mono_ae'","pf":"16040852587596021150","pi":"2898765648351608617","st":"15988909146639413053"}
 {"n":"MeasureTheory.eLpNorm_mono_eNorm","pf":"586681243211236780","pi":"6296592938815457489","st":"14544617463557548133"}
 {"n":"MeasureTheory.eLpNorm_mono_eNorm_ae","pf":"3249477680787268070","pi":"2898765648351608617","st":"15988909146639413053"}
@@ -493,6 +502,7 @@
 {"n":"MeasureTheory.eLpNorm_zero_of_ae_eNorm_zero","pf":"9897713436180932737","pi":"12191623005523858177","st":"4336029336706274209"}
 {"n":"MeasureTheory.eLpNorm_zero_of_ae_eNorm_zero'","pf":"16148416310234239279","pi":"3071666990880467911","st":"4000726974307401392"}
 {"n":"MeasureTheory.eLpNorm_zero_of_ae_enorm_zero","pf":"13338254663420489909","pi":"12191623005523858177","st":"4336029336706274209"}
+{"n":"MeasureTheory.eLpNorm_zero_of_ae_enorm_zero'","pf":"5473230899977354708","pi":"3071666990880467911","st":"4000726974307401392"}
 {"n":"MeasureTheory.eNorm_ae_le_eLpNormEssSup","pf":"16912522770295732968","pi":"16126417045709917041","st":"677038772301442732"}
 {"n":"MeasureTheory.eNorm_convolution_le","pf":"2816287990778422438","pi":"16270907552395209353","st":"14851797002606952657"}
 {"n":"MeasureTheory.eNorm_indicatorConstLp_le","pf":"17573616023476974548","pi":"16055173836002380060","st":"5057245594805530439"}
@@ -532,6 +542,7 @@
 {"n":"MeasureTheory.hasFiniteIntegral_iff_eNorm","pf":"1843778942543049337","pi":"17385791527054278721","st":"9740159806724298828"}
 {"n":"MeasureTheory.hasFiniteIntegral_iff_enorm","pf":"15819820051889332374","pi":"17385791527054278721","st":"9740159806724298828"}
 {"n":"MeasureTheory.hasFiniteIntegral_of_dominated_convergence_eNorm","pf":"15773716318475208149","pi":"1937032694903981272","st":"4162163626215708496"}
+{"n":"MeasureTheory.hasFiniteIntegral_of_dominated_convergence_enorm","pf":"8414793528131545273","pi":"1937032694903981272","st":"4162163626215708496"}
 {"n":"MeasureTheory.inhmgELpNorm","pf":"8990166282446586726","pi":"16518650359322532735","st":"16447506191935467785"}
 {"n":"MeasureTheory.inhmgELpNorm_eq_lintegral","pf":"2211173160112643556","pi":"5866601814530867788","st":"7323446961490367006"}
 {"n":"MeasureTheory.inhmgELpNorm_exponent_zero","pf":"13020320218439582579","pi":"16370701881994680709","st":"9778269420553417237"}
@@ -573,8 +584,10 @@
 {"n":"MeasureTheory.lintegral_eNorm_zero","pf":"354198617414306387","pi":"7921000078218360286","st":"6975061700724340501"}
 {"n":"MeasureTheory.lintegral_enorm_add_left","pf":"12840488751139462494","pi":"9381490319041672918","st":"4130341145774028969"}
 {"n":"MeasureTheory.lintegral_enorm_add_right","pf":"14775540584270494671","pi":"13606676287800312788","st":"6558067794469468139"}
+{"n":"MeasureTheory.lintegral_enorm_condExp_indicator","pf":"6719469233251166615","pi":"16460707653309375392","st":"2238931791317130012"}
 {"n":"MeasureTheory.lintegral_enorm_eq_lintegral_edist","pf":"12201523799640058525","pi":"12837656694565330955","st":"13491938792483949102"}
 {"n":"MeasureTheory.lintegral_enorm_le_eLpNorm_one","pf":"5727043382482301437","pi":"14306491721691351399","st":"1298412784241292073"}
+{"n":"MeasureTheory.lintegral_enorm_le_liminf_of_tendsto","pf":"8181084967062420144","pi":"7963861395529005151","st":"3122857055368521635"}
 {"n":"MeasureTheory.lintegral_enorm_le_of_forall_fin_meas_integral_eq","pf":"633344662182362493","pi":"2052355762036607625","st":"8169175083347941893"}
 {"n":"MeasureTheory.lintegral_enorm_neg","pf":"17746953632828036802","pi":"8311188000398564792","st":"4331616937506713093"}
 {"n":"MeasureTheory.lintegral_enorm_of_ae_nonneg","pf":"6620743154706686442","pi":"5429164861234207286","st":"12034354447788868405"}
@@ -589,6 +602,7 @@
 {"n":"MeasureTheory.lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top","pf":"8555227456179259014","pi":"2655205992779960055","st":"13652486431367474685"}
 {"n":"MeasureTheory.lintegral_rpow_enorm_eq_rpow_eLpNorm'","pf":"15630333935154704070","pi":"17572826737325959549","st":"3828640770835502127"}
 {"n":"MeasureTheory.lintegral_rpow_enorm_lt_top_of_eLpNorm'_lt_top","pf":"15855869831291278744","pi":"5807014462748665975","st":"2878226875656927623"}
+{"n":"MeasureTheory.lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top","pf":"13392313445320198549","pi":"2655205992779960055","st":"13652486431367474685"}
 {"n":"MeasureTheory.locallyIntegrableOn_const_eNorm","pf":"9979985004127354852","pi":"17861141940953390286","st":"16071769121522588253"}
 {"n":"MeasureTheory.locallyIntegrableOn_const_enorm","pf":"2629330794660535145","pi":"17861141940953390286","st":"16071769121522588253"}
 {"n":"MeasureTheory.locallyIntegrable_const_eNorm","pf":"32955628191504953","pi":"17155532780500450524","st":"5827404245996027782"}
@@ -601,6 +615,7 @@
 {"n":"MeasureTheory.memLp_const_eNorm","pf":"790740959503584989","pi":"6567175361990584430","st":"17357494967094049871"}
 {"n":"MeasureTheory.memLp_const_enorm","pf":"8278574543565178606","pi":"6567175361990584430","st":"17357494967094049871"}
 {"n":"MeasureTheory.memLp_const_iff_eNorm","pf":"11010313817848595707","pi":"15343422057118763331","st":"4881690736054044544"}
+{"n":"MeasureTheory.memLp_const_iff_enorm","pf":"11253405652646430143","pi":"15343422057118763331","st":"4881690736054044544"}
 {"n":"MeasureTheory.memLp_dirac","pf":"13869103793229840037","pi":"16429072569467093502","st":"1005345449277053983"}
 {"n":"MeasureTheory.memLp_eNorm_iff","pf":"8332922326249689534","pi":"16622465057211439735","st":"13849252986071196806"}
 {"n":"MeasureTheory.memLp_eNorm_rpow_iff","pf":"8291679163748457936","pi":"5274064570261479379","st":"5712116619919101886"}
@@ -626,6 +641,7 @@
 {"n":"MeasureTheory.tendsto_setIntegral_of_L1","pf":"3441343062170610429","pi":"455361507072353069","st":"8903029534506426274"}
 {"n":"MeasureTheory.tendsto_setToFun_of_L1","pf":"13414966978833252109","pi":"13030671274746291310","st":"2306287754802556350"}
 {"n":"MonotoneOn.exists_tendsto_deriv_liminf_lintegral_eNorm_le","pf":"13439909178159901183","pi":"5014663040406824356","st":"9942030171081128137"}
+{"n":"MonotoneOn.exists_tendsto_deriv_liminf_lintegral_enorm_le","pf":"13958825143910142746","pi":"5014663040406824356","st":"9942030171081128137"}
 {"n":"NNReal.eNorm_eq","pf":"12605270148358840996","pi":"14795238525011170737","st":"14320410318133230288"}
 {"n":"NNReal.eNorm_eq_coe","pf":"8956630991647531729","pi":"11157905332270271337","st":"18180557379497231247"}
 {"n":"NNReal.enorm_eq","pf":"11862405310585569733","pi":"14795238525011170737","st":"14320410318133230288"}
@@ -688,6 +704,7 @@
 {"n":"Seminorm.egauge_ball_le_of_one_lt_norm","pf":"13456107409925970019","pi":"15708296266591756736","st":"16781340122153654694"}
 {"n":"Seminorm.egauge_unitBall_le_of_one_lt_norm","pf":"15799846805235444970","pi":"223685301312892711","st":"5858602745677009939"}
 {"n":"Submodule.eNorm_starProjection_eq_infEDist","pf":"16916006644463674960","pi":"274924281183394339","st":"3690584417946752545"}
+{"n":"Submodule.enorm_starProjection_eq_infEDist","pf":"17484582155957743530","pi":"274924281183394339","st":"3690584417946752545"}
 {"n":"Summable.of_eNorm","pf":"8573573815422426023","pi":"21821710123354762","st":"12822347860462901300"}
 {"n":"Summable.of_enorm","pf":"15589518537768107708","pi":"21821710123354762","st":"12822347860462901300"}
 {"n":"TensorProduct.eNorm_assoc","pf":"9683617652394960765","pi":"7186804762502322863","st":"5266183025685520991"}
@@ -719,7 +736,9 @@
 {"n":"WithLp.enorm_fst_le","pf":"5658627686763562064","pi":"7674694979554611194","st":"10275943828537833881"}
 {"n":"WithLp.enorm_snd_le","pf":"661911705849086129","pi":"1346415552958210738","st":"15319735929406343450"}
 {"n":"coe_le_eNorm","pf":"1860510586826461313","pi":"11327686972459876864","st":"10057268588346550109"}
+{"n":"coe_le_enorm","pf":"14190069787608920680","pi":"11327686972459876864","st":"10057268588346550109"}
 {"n":"coe_lt_eNorm","pf":"18376188127996740840","pi":"11107744422500776301","st":"755453002862473295"}
+{"n":"coe_lt_enorm","pf":"13856585171736032010","pi":"11107744422500776301","st":"755453002862473295"}
 {"n":"continuous_eNorm","pf":"13361859984684054555","pi":"11729756039423510445","st":"15049167636432183844"}
 {"n":"continuous_enorm","pf":"13354056729947251081","pi":"11729756039423510445","st":"15049167636432183844"}
 {"n":"div_le_egauge_ball","pf":"7096944216961881727","pi":"5673997292989329676","st":"7840056716100674174"}
@@ -741,7 +760,6 @@
 {"n":"eNorm_eNorm","pf":"13804796313658634032","pi":"14110484262855601743","st":"242634278560681165"}
 {"n":"eNorm_eq_iff_norm_eq","pf":"18114768303690308172","pi":"9397216546969040110","st":"1119533858661545358"}
 {"n":"eNorm_eq_nnNorm","pf":"17189195947078748688","pi":"5942943890646829029","st":"15663112824431785255"}
-{"n":"eNorm_eq_nnnorm","pf":"15809912717231260394","pi":"5942943890646829029","st":"15663112824431785255"}
 {"n":"eNorm_eq_self","pf":"9841229658848251191","pi":"12649162149808292593","st":"2098214210741090909"}
 {"n":"eNorm_eq_zero","pf":"15403405778499540105","pi":"1331587125188599429","st":"5552313075350560805"}
 {"n":"eNorm_eq_zero'","pf":"13230566550775235286","pi":"5133167060054961988","st":"6287484606049561085"}
@@ -822,6 +840,7 @@
 {"n":"enorm_div_rev","pf":"7072044885824700729","pi":"14685090595658178111","st":"5203384757725570904"}
 {"n":"enorm_enorm","pf":"16417449676731307993","pi":"14110484262855601743","st":"242634278560681165"}
 {"n":"enorm_eq_iff_norm_eq","pf":"5075965322072265498","pi":"9397216546969040110","st":"1119533858661545358"}
+{"n":"enorm_eq_nnnorm","pf":"15809912717231260394","pi":"5942943890646829029","st":"15663112824431785255"}
 {"n":"enorm_eq_self","pf":"1275664763892680956","pi":"12649162149808292593","st":"2098214210741090909"}
 {"n":"enorm_eq_zero","pf":"4509211548160586389","pi":"1331587125188599429","st":"5552313075350560805"}
 {"n":"enorm_eq_zero'","pf":"3455317826018946767","pi":"5133167060054961988","st":"6287484606049561085"}
@@ -832,8 +851,9 @@
 {"n":"enorm_inner_le_enorm","pf":"14839502745331069904","pi":"5955314395536985931","st":"12885154549930021365"}
 {"n":"enorm_inv","pf":"17982174716326968714","pi":"11860741166411582140","st":"2654166563710235065"}
 {"n":"enorm_inv'","pf":"3633226816434889552","pi":"2301624751702287357","st":"3917314430510305911"}
+{"n":"enorm_le_coe","pf":"1415491605953357073","pi":"13044944154023605868","st":"1284793986335312679"}
 {"n":"enorm_le_iff_norm_le","pf":"15443619557383542639","pi":"3087047344463847101","st":"17958011355217474006"}
-{"n":"enorm_lt_coe","pf":"14190069787608920680","pi":"11327686972459876864","st":"10057268588346550109"}
+{"n":"enorm_lt_coe","pf":"17431562091282581966","pi":"4469339012165540614","st":"2684261211779325235"}
 {"n":"enorm_lt_top","pf":"7491978632586752054","pi":"8143497084792033383","st":"5570030565675501461"}
 {"n":"enorm_map'","pf":"7309341192867716991","pi":"10787072225284719854","st":"1181646339632807857"}
 {"n":"enorm_mul","pf":"12257146573345794478","pi":"10733767609989485954","st":"6288491673201545563"}
@@ -843,6 +863,7 @@
 {"n":"enorm_multisetSum_le","pf":"1317087478040662469","pi":"15813234932476300963","st":"6898638309380345039"}
 {"n":"enorm_mul₃_le'","pf":"6307349005060654417","pi":"7065532364365023750","st":"584024917430256405"}
 {"n":"enorm_mul₄_le'","pf":"12516496077205279475","pi":"9128740770517097120","st":"18068835602262698785"}
+{"n":"enorm_ne_top","pf":"7491978632586752054","pi":"8143497084792033383","st":"5570030565675501461"}
 {"n":"enorm_ne_zero","pf":"10073026881980319374","pi":"11403615057196128887","st":"6657790543699681999"}
 {"n":"enorm_ne_zero'","pf":"18298443886380418427","pi":"9159705086323199998","st":"16815886307354159232"}
 {"n":"enorm_neg","pf":"12316800923694936637","pi":"7542946229414449801","st":"14046881375637527794"}
@@ -913,8 +934,8 @@
 {"n":"mem_smul_of_egauge_lt","pf":"16683591209988129472","pi":"2824078572936029280","st":"9987251631855962188"}
 {"n":"ofReal_norm","pf":"1847043778415278863","pi":"5702277933816622686","st":"7035171036859753490"}
 {"n":"ofReal_norm'","pf":"10358839550890902213","pi":"2395911272851087122","st":"15866637115967461714"}
-{"n":"ofReal_norm_eq_eNorm","pf":"5706096263814268493","pi":"5702277933816622686","st":"7035171036859753490"}
-{"n":"ofReal_norm_eq_eNorm'","pf":"14744975047291330660","pi":"2395911272851087122","st":"15866637115967461714"}
+{"n":"ofReal_norm_eq_enorm","pf":"5706096263814268493","pi":"5702277933816622686","st":"7035171036859753490"}
+{"n":"ofReal_norm_eq_enorm'","pf":"14744975047291330660","pi":"2395911272851087122","st":"15866637115967461714"}
 {"n":"tendsto_iff_eNorm_div_tendsto_zero","pf":"11552476451461037703","pi":"2562555569644155901","st":"17731828878322321589"}
 {"n":"tendsto_iff_eNorm_inv_mul_tendsto_zero","pf":"2875312076058816917","pi":"15640908054055047703","st":"17433136677296361982"}
 {"n":"tendsto_iff_eNorm_neg_add_tendsto_zero","pf":"2391177641457609838","pi":"1016722506140055367","st":"12537089697503261487"}
