@@ -16,9 +16,13 @@ hand; a reviewer asked for the `protected` check in reply. Fixes to the two
 its plans are in `../mathlib4/HANDOFF-add-deprecations.md`. All of it is
 under *The third case study* below, with the next candidates.
 
-**#45735, as of 2026-11-07:** re-recorded at `d5a0234`, after the author's fixes: 7 items left
-of the 35, all real. `9b01678` is kept as `45735-9b01678`. The author asked on the PR at 18:49
-UTC for a re-run; nothing has been posted in reply (*Re-recorded on 2026-11-07*, below).
+**#45735, as of 2026-11-07 20:55 UTC:** recorded at `8624772`, the author's fix for the 7
+items left at `d5a0234`: nothing for attention, and all 35 of `9b01678`'s items fixed.
+`9b01678` is kept as `45735-9b01678`; `d5a0234`'s recording was replaced. The user posted
+`8624772`'s report on the PR at 20:46 and sent the PR to bors at 20:51 (`ready-to-merge`; not
+merged yet). Two slips the report only notes were judged fine for this PR, but the kind of
+thing that generally needs attention: flagging them is a candidate comparator change
+(*Re-recorded on 2026-11-07*, below).
 
 ## Step 1: JSONL in place of `decls.txt`
 
@@ -251,12 +255,42 @@ flagged: an alias with its neighbour's `since` (2026-09-16), and `IntervalIntegr
 3 of the 5. Steps: 324 items at step 2 (317 false), 11 at step 3 (4 false), 7 at step 4.
 
 * `9b01678`'s recording moved to `45735-9b01678` (copied, not re-run; regenerated identically),
-  with a short README; `Test45735At9b01678` keeps its tests. `Test45735` pins `d5a0234`: the 7,
-  the 28 fixed, the two notes. 220 tests.
+  with a short README; `Test45735At9b01678` keeps its tests.
 * `addDeprecations.sh`'s `Visibility.lean` toy, added on 2026-11-06, had a header that
   said what the fixed script does, not what REV's does: at the merge base its two mixed runs
   fall to the consecutive-lines bug. The header now says both.
-* **Not posted:** a reply to the author's request. Whether and what to post is the user's.
+* **Posted by the user:** at 19:08 UTC the report in the user's comment was replaced by
+  `d5a0234`'s `45735.md`, byte for byte, under a note "**edit**: re-ran 20206-11-07" (sic), and
+  at 19:09 a reply: "I've updated the comment with the latest results."
+
+**Re-recorded again on 2026-11-07** at `8624772` (`data/case-studies/45735/README.md`),
+"fix the remaining issues", pushed at 19:40 UTC with the reply "Thanks, the remaining warnings
+should now be fixed." Same merge base `71441a1`; Build succeeded at 20:18; 154 s, the base's
+oleans already on disk. **329 deprecations and nothing for attention**: the commit wrote each
+of the 7 as the report said (additive names on the `to_additive` aliases, the three field
+aliases, `protected alias`, `enorm_lt_top := eNorm_lt_top`). All 329 deprecations state what the
+old name did. CI's Lean diff says +329 −0, as the comparison does. Steps: 324 at step 2, 5 at
+step 3, all false; 0 at step 4. Rename chains: 332 records, 329 clean renames and 3 older
+deprecations re-pointed.
+
+* **The two slips noted at `d5a0234` are still there** (the `since` of 2026-09-16 and
+  `IntervalIntegrable.enorm` made `protected`), and **were never shown to the author.** The
+  comment lists a class's first 40 items in module order; of the 3 deprecations with a note
+  only `ESeminormedMonoid.enorm_mul_le` was among the 324's first 40 at `d5a0234`, and none is
+  among the 329's at `8624772`. `Test45735.test_notes_not_shown` pins it.
+* `d5a0234`'s recording was replaced, as planned: its 7 items are a subset of `9b01678`'s. It
+  stays in history at `a61bc17`. The README now has *The last 7, fixed at `8624772`* in place
+  of *The 7 items left*, a "fixed by" column on the 35, and the rollout steps at all three
+  commits. `Test45735` pins `8624772`: the counts, all 35 fixed (31 aliases and 4 restored
+  names), what the last commit wrote for the 7, the two notes, and that the notes are not
+  shown. 220 tests.
+* **Posted by the user:** at 20:46 UTC the report in the user's comment was replaced by
+  `8624772`'s `45735.md`, byte for byte, under "**edit**: re-ran 2026-11-07, again." (the date
+  typo fixed). At 20:51: "Thanks! bors r+". The PR has `ready-to-merge` and is not merged yet.
+* **The two slips are fine here, the user decided:** the `since` of 2026-09-16 and
+  `IntervalIntegrable.enorm` made `protected` stay as they are. In general, though, both
+  should need a reviewer's attention, not just a note (*Candidates for the comparator*,
+  below).
 
 **Decided on 2026-11-06:**
 
@@ -317,9 +351,37 @@ Not yet made, from #45735:
   `to_dual` translation maps;
 * at `9b01678` its section is 40.6 KB with every name linked, so it falls back to linking
   modules, and the 35 warning items have no line links. Linking the warning box alone would
-  add about 4 KB. At `d5a0234` it is 22.8 KB, fully linked;
-* a newly deprecated alias whose `since` is before the PR and whose target is new in it is
-  only noted ("`since` is 52 days before the PR"). It cannot be right, so it could be flagged.
+  add about 4 KB. At `d5a0234` it was 22.8 KB, and at `8624772` it is 18.9 KB, fully linked;
+* notes on items past a class's first 40 are never shown, so the two slips below never
+  reached the author.
+
+**Candidates for the comparator, from #45735's last round (2026-11-07).** The user's view:
+both of these generally need a reviewer's attention, though in #45735 both were fine and the
+PR went to bors with them. Today each is a note on its *newly deprecated* item, which nobody
+reads past the first 40. Either would move it into the warning box. Across every fixture and
+case study, only #45735 has either: 3 items at `8624772`, whose warning box would go from 0 to
+3, and 1 at `9b01678` (`ESeminormedMonoid.enorm_mul_le`, below).
+
+* **A deprecation dated before its target existed.** `check_since` (`compareApi.py`) notes any
+  `since` more than `STALE_SINCE_DAYS` (30) before the PR's date. Narrower, and always wrong:
+  an alias whose target this PR adds, dated before the PR began. The removal clock starts at
+  `since`, so a cleanup of old deprecations would delete it early. #45735's
+  `eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable`, 2026-09-16, copied
+  from the alias below it (`CompareExp.lean:245`). "The PR began" needs a date the dumps do
+  not have: the PR's creation or first commit, which CI has from the event and
+  `caseStudy.sh` could put in `meta.json`. The recording's date, the head's, is wrong for a
+  PR open for months, whose aliases were dated when written. Wording, for example: "`since`
+  2026-09-16 is before this PR, which adds its target; write the date of the rename".
+* **A deprecation that gains `protected`.** Noted today as "`protected` now, though the old
+  name was not" (`compareApi.py`, where the drop is flagged). Flagged, it could read:
+  "`protected` now, though the old name was not, so `open IntervalIntegrable` no longer
+  brings `enorm` into scope; write a plain `alias` unless that is meant". 2 items in #45735:
+  `IntervalIntegrable.enorm`, a slip, and `ESeminormedMonoid.enorm_mul_le`, deliberate:
+  `@[to_additive] protected alias` protects both copies to match the additive field, which
+  was protected at the base. A check that skips a declaration whose `to_additive` copy was
+  already protected would leave only the slip, but would also hide a slip of that shape.
+* **Short of flagging,** show noted items first when a class is cut off, so the note is at
+  least in the comment. This would have shown both slips at `d5a0234`.
 
 To pick up:
 
@@ -328,17 +390,19 @@ To pick up:
   18:27 UTC that the `protected` check would go into that PR; part 1 of it and `private` are
   now on the branch, with their toy (`Visibility.lean`) in the case study's `addDeprecations.sh`.
   For each further script change, add a toy there too.
-* **Reply on #45735**, if the user wants one: the 7 items left and what to write for each
-  are in the README's *The 7 items left*.
-* **If #45735 gets new commits:** re-run `caseStudy.sh 45735 WORKTREE OUTDIR` and
+* **When #45735 merges:** note the merge commit in the README's header and
+  `FINDINGS.md`'s table. If bors's batch changes nothing in its files, the recording at
+  `8624772` stands; otherwise re-run `caseStudy.sh 45735 WORKTREE OUTDIR` and
   `recordCaseStudy.py OUTDIR 45735`, then update `Test45735` and the README. `45735-9b01678`
-  stays. `d5a0234`'s 7 items are a subset of `9b01678`'s, so it need not be kept.
-* **The full dumps were not kept**, only the pruned ones (1.1 MB of about 13.5 MB, at either
-  commit). `caseStudy.sh` makes them again in 3½ minutes with the cache warm, or 7 with a
-  new base's oleans to fetch.
-* **Comparator changes**, in order of payoff: link the warning box's names even when the
-  section falls back (the comment posted on #45735 has none); word a rename whose alias went to
-  a neighbour as a rename.
+  stays. `8624772` has no items, so a later commit with none need not keep it.
+* **The full dumps were not kept**, only the pruned ones (1.1 MB of about 13.5 MB, at every
+  commit). `caseStudy.sh` makes them again in 2½ to 3½ minutes with the cache warm, or 7 with
+  a new base's oleans to fetch.
+* **Comparator changes**, in order of payoff: flag a `since` before the PR on an alias of a
+  new target, and a deprecation that gains `protected`, or at least show noted items first
+  (*Candidates for the comparator*, above); link the warning box's names even when the
+  section falls back (the first comment posted on #45735 has none); word a rename whose alias
+  went to a neighbour as a rename.
 
 ## Environment
 
@@ -347,8 +411,8 @@ To pick up:
 * **mathlib4 worktrees used by this work:**
   * `.worktrees/api-probe` at mathlib-ci's root (`/.worktrees/` is excluded there), detached.
     It had been removed after re-dumping every recording, and was made again on 2026-11-06 for
-    #45735, whose re-run on 2026-11-07 left it at that PR's head `d5a0234` (v4.36.0-rc2), 3.2 GB. `runPR.sh`,
-    `caseStudy.sh` and the `--entries` check reuse it.
+    #45735, whose second re-run on 2026-11-07 left it at that PR's head `8624772`
+    (v4.36.0-rc2), 3.2 GB. `runPR.sh`, `caseStudy.sh` and the `--entries` check reuse it.
   * `.worktrees/fix-add-deprecations` in `../mathlib4`, on branch `fix-add-deprecations`
     (above). Source only, no `.lake`.
   * `.worktrees/api-jsonl-check`, which held the full olean cache for step 1's checks, no
@@ -359,8 +423,9 @@ To pick up:
   Remove each with `git -C ../mathlib4 worktree remove --force PATH`. Phase 1's
   `dedup-probe` worktree no longer exists.
 * **`semantic_hash`** is checked out at `../semantic_hash`.
-* **Disk:** 22 GB free after #45735's re-run on 2026-11-07, with `~/.cache/mathlib` at 4.5 GB;
-  it varies with things outside this work (15 GB just before the run). 31 GB free at the end
+* **Disk:** 31 GB free after #45735's second re-run on 2026-11-07, with `~/.cache/mathlib` at
+  4.5 GB; it varies with things outside this work (22 GB after the first re-run, 15 GB just
+  before it). 31 GB free at the end
   of 2026-11-06; 5 to 11 GB that morning, with the cache at 11 GB.
 * **`semhash` builds** that `caseStudy.sh` makes live in `~/.cache/mathlib-api-fingerprint/`,
   one per toolchain and hasher version: v4.36.0-rc1 and v4.36.0-rc2 so far. Others were in

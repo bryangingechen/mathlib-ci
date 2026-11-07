@@ -1,27 +1,9 @@
 base 45735.base.jsonl: 639 declarations
-head 45735.head.jsonl: 963 declarations
-SHAPE: mixed: removals + deprecations + docstring changes
-       2 removals without deprecation; 3 renames without an alias; 324 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.
+head 45735.head.jsonl: 968 declarations
+SHAPE: mixed: deprecations + docstring changes
+       329 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.
 
-NEEDS ATTENTION: 7
-    !! enorm_map: removed without a deprecation (its translation enorm_map' did get one)
-    !! enorm_norm: removed without a deprecation (its translation enorm_norm' did get one)
-    !! ContinuousENorm.continuous_enorm: renamed to ContinuousENorm.continuous_eNorm with no deprecated alias left behind
-    !! ENormedAddCommMonoid.enorm_eq_zero: renamed to ENormedAddCommMonoid.eNorm_eq_zero with no deprecated alias left behind
-    !! ENormedCommMonoid.enorm_eq_zero: renamed to ENormedCommMonoid.eNorm_eq_zero with no deprecated alias left behind
-    !! MeasureTheory.IntegrableAtFilter.enorm: no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings `enorm` into scope; write `protected alias`
-    !! enorm_lt_top: alias of eNorm_ne_top, which states something else; eNorm_lt_top (new) states what the old name did
-
-removed without deprecation: 2
-    enorm_map
-    enorm_norm
-
-renamed without a deprecated alias: 3
-    ContinuousENorm.continuous_enorm  [now ContinuousENorm.continuous_eNorm]
-    ENormedAddCommMonoid.enorm_eq_zero  [now ENormedAddCommMonoid.eNorm_eq_zero]
-    ENormedCommMonoid.enorm_eq_zero  [now ENormedCommMonoid.eNorm_eq_zero]
-
-newly deprecated: 324
+newly deprecated: 329
     AEMeasurable.enorm  [alias → AEMeasurable.eNorm (new name)]
     BoundedContinuousFunction.enorm_eq_iSup_enorm  [alias → BoundedContinuousFunction.eNorm_eq_iSup_eNorm (new name)]
     Circle.enorm_coe  [alias → Circle.eNorm_coe (new name)]
@@ -35,13 +17,16 @@ newly deprecated: 324
     Continuous.enorm  [alias → Continuous.eNorm (new name)]
     ContinuousAlternatingMap.enorm_toContinuousMultilinearMap  [alias → ContinuousAlternatingMap.eNorm_toContinuousMultilinearMap (new name)]
     ContinuousAt.enorm  [alias → ContinuousAt.eNorm (new name)]
+    ContinuousENorm.continuous_enorm  [alias → ContinuousENorm.continuous_eNorm (new name)]
     ContinuousMap.enorm_eq_iSup_enorm  [alias → ContinuousMap.eNorm_eq_iSup_eNorm (new name)]
     ContinuousMultilinearMap.fin0_apply_enorm  [alias → ContinuousMultilinearMap.fin0_apply_eNorm (new name)]
     ContinuousOn.enorm  [alias → ContinuousOn.eNorm (new name)]
     ContinuousWithinAt.enorm  [alias → ContinuousWithinAt.eNorm (new name)]
     ENorm.enorm  [alias → ENorm.eNorm (new name)]
     ENormSMulClass.enorm_smul  [alias → ENormSMulClass.eNorm_smul (new name)]
+    ENormedAddCommMonoid.enorm_eq_zero  [alias → ENormedAddCommMonoid.eNorm_eq_zero (new name)]
     ENormedAddMonoid.enorm_eq_zero  [alias → ENormedAddMonoid.eNorm_eq_zero (new name)]
+    ENormedCommMonoid.enorm_eq_zero  [alias → ENormedCommMonoid.eNorm_eq_zero (new name)]
     ENormedMonoid.enorm_eq_zero  [alias → ENormedMonoid.eNorm_eq_zero (new name)]
     ESeminormedAddMonoid.enorm_add_le  [alias → ESeminormedAddMonoid.eNorm_add_le (new name)]
     ESeminormedAddMonoid.enorm_zero  [alias → ESeminormedAddMonoid.eNorm_zero (new name)]
@@ -295,9 +280,8 @@ newly deprecated: 324
     enorm_le_coe  [alias → eNorm_le_coe (new name)]
     enorm_le_iff_norm_le  [alias → eNorm_le_iff_norm_le (new name)]
     enorm_lt_coe  [alias → eNorm_lt_coe (new name)]
-    enorm_lt_top  [alias → eNorm_ne_top (new name)]
-        ∀ {E : Type u_4} [inst : NNNorm E] {x : E}, ‖x‖ₑ < ⊤
-        -> ∀ {E : Type u_4} [inst : NNNorm E] {x : E}, ‖x‖ₑ ≠ ⊤
+    enorm_lt_top  [alias → eNorm_lt_top (new name)]
+    enorm_map  [alias → eNorm_map (new name)]
     enorm_map'  [alias → eNorm_map' (new name)]
     enorm_mul  [alias → eNorm_mul (new name)]
     enorm_mul_le'  [alias → eNorm_mul_le' (new name)]
@@ -311,6 +295,7 @@ newly deprecated: 324
     enorm_ne_zero'  [alias → eNorm_ne_zero' (new name)]
     enorm_neg  [alias → eNorm_neg (new name)]
     enorm_neg_pow  [alias → eNorm_neg_pow (new name)]
+    enorm_norm  [alias → eNorm_norm (new name)]
     enorm_norm'  [alias → eNorm_norm' (new name)]
     enorm_one  [alias → eNorm_one (new name)]
     enorm_one'  [alias → eNorm_one' (new name)]
@@ -389,6 +374,4 @@ hand-written -> attribute-generated: 0
 
 ======================================================================
 VERDICT: not a pure de-duplication
-        2  declarations removed
-        3  declarations renamed
-      327  deprecations changed
+      332  deprecations changed

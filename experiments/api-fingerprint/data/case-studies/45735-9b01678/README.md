@@ -3,13 +3,14 @@
 The case study of [#45735](https://github.com/leanprover-community/mathlib4/pull/45735),
 `chore: rename enorm to eNorm`, at `9b01678adc54` (2026-11-06), against its merge base
 `9c8f67d65b5d`, before any review. The write-up is `../45735/README.md`, which records the PR at
-`d5a0234348dd`, where 7 items are left.
+`8624772259d2`, where nothing is left.
 
-This recording has the 35 items the comparator flags at `9b01678`, every one real, 28 of them
-fixed by `d5a0234`. They are the only real-world examples in the recorded data of what
-`add_deprecations.sh` does with a name that ends its line and with renamed declarations on
-consecutive lines, of a deprecated alias renamed by the find-and-replace, and of class fields
-copied from a second parent and never deprecated. So the recording is kept for them.
+This recording has the 35 items the comparator flags at `9b01678`, every one real: 28 of them
+fixed by `d5a0234`, and the other 7 by `8624772`. They are the only real-world examples in the
+recorded data of what `add_deprecations.sh` does with a name that ends its line and with
+renamed declarations on consecutive lines, of a deprecated alias renamed by the
+find-and-replace, and of class fields copied from a second parent and never deprecated. So the
+recording is kept for them.
 `Test45735At9b01678` in `tests/api_fingerprint/test_case_studies.py` pins what the comparator
 reports for each, and `renameChains.py` counts them in `FINDINGS.md`, *Rename chains*.
 

@@ -16,6 +16,7 @@ from conftest import DATA_DIR
 
 from compareApi import Delta, attach_sem, compare, headline, load, parse_date
 from pruneDumps import paths
+from renderDelta import render_markdown
 
 CASES = DATA_DIR / "case-studies"
 
@@ -300,7 +301,7 @@ FIELDS_AT_9B01678 = {
 }
 
 
-# The 7 of `9b01678`'s 35 items that were still there at `d5a0234`.
+# The 7 of `9b01678`'s 35 items that were still there at `d5a0234`, fixed at `8624772`.
 LEFT_AT_D5A0234 = {
     "enorm_map", "enorm_norm",
     "ContinuousENorm.continuous_enorm",
@@ -311,53 +312,35 @@ LEFT_AT_D5A0234 = {
 
 
 class Test45735:
-    """`chore: rename enorm to eNorm`, at `d5a0234348dd`, after the author's fixes for the report
-    posted at `9b01678` (`Test45735At9b01678`): 324 deprecations and 7 items that need a
-    reviewer, every one real. 28 of the 35 were fixed by hand in five commits. The 7 left are
-    all of kinds the report named: 2 additive names, 3 class fields, 1 alias that dropped
-    `protected`, and 1 alias still pointing at its neighbour (`45735/README.md`)."""
+    """`chore: rename enorm to eNorm`, at `8624772259d2`, after the author's fixes for the
+    reports posted at `9b01678` (`Test45735At9b01678`) and at `d5a0234`: 329 deprecations and
+    nothing that needs a reviewer. All 35 items flagged at `9b01678` were fixed by hand, 28 in
+    five commits and the last 7 in one (`45735/README.md`)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
         return delta("45735")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == "mixed: removals + deprecations + docstring changes"
+        assert d.shape() == "mixed: deprecations + docstring changes"
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "deprecated": 324, "removed": 2, "renamed": 3, "dep-retargeted": 3, "doc": 15,
-            "mod-doc": 7}
+            "deprecated": 329, "dep-retargeted": 3, "doc": 15, "mod-doc": 7}
         tiers = collections.Counter(it.tier for it in d.items["deprecated"])
-        assert tiers == {"T1s": 318, "T1": 5, "T4": 1}
-        assert not d.items.get("statement") and not d.items.get("added")
+        assert tiers == {"T1s": 324, "T1": 5}
+        assert d.warnings() == []
 
-    def test_the_seven_left(self, d: Delta) -> None:
-        warned = {it.name: it.warn for _, it in d.warnings()}
-        assert set(warned) == LEFT_AT_D5A0234
-        assert {it.name for it in d.items["renamed"]} == FIELDS_AT_9B01678 - {
-            "ENormSMulClass.enorm_smul"}
-        assert {it.name: it.refs for it in d.items["removed"]} == {
-            "enorm_map": ["enorm_map'"], "enorm_norm": ["enorm_norm'"]}
-        assert warned["MeasureTheory.IntegrableAtFilter.enorm"].startswith("no longer `protected`")
-
-    def test_one_alias_still_points_at_its_neighbour(self, d: Delta) -> None:
-        """`6050f2e` replaced the alias `enorm_lt_coe := coe_le_eNorm` with four right ones,
-        and added `enorm_ne_top` above `enorm_lt_top := eNorm_ne_top`, which it left."""
-        it = next(it for it in d.items["deprecated"] if it.name == "enorm_lt_top")
-        assert (d.head["enorm_lt_top"]["al"]["of"], it.old_stmt_at) == ("eNorm_ne_top",
-                                                                        "eNorm_lt_top")
-        assert st(d.base["enorm_lt_top"]) == st(d.head["eNorm_lt_top"])
-
-    def test_fixed_since_9b01678(self, d: Delta) -> None:
-        """28 items fixed by hand. The 21 names the script missed, the protected field, and the
-        aliases past a `protected` target now alias the lemma that states what they did,
-        keeping `protected` where they had it. The 4 older deprecated aliases have their old
-        names back, identical to the base, so they fall in no class."""
+    def test_all_35_fixed(self, d: Delta) -> None:
+        """31 of the 35 were renames left without a right alias. Each now aliases the
+        declaration that states what it did, keeping `protected` where it had it. The 4 older
+        deprecated aliases have their old names back, identical to the base, so they fall in
+        no class."""
         dep = {it.name: it for it in d.items["deprecated"]}
-        fixed = END_OF_LINE_AT_9B01678 | {
+        fixed = END_OF_LINE_AT_9B01678 | FIELDS_AT_9B01678 | {
             "coe_le_enorm", "enorm_le_coe", "coe_lt_enorm", "enorm_lt_coe", "enorm_ne_top",
-            "ENormSMulClass.enorm_smul",
-            "MeasureTheory.StronglyMeasurable.enorm", "MeasureTheory.AEStronglyMeasurable.enorm"}
-        assert len(fixed) == 24
+            "enorm_lt_top", "enorm_map", "enorm_norm",
+            "MeasureTheory.StronglyMeasurable.enorm", "MeasureTheory.AEStronglyMeasurable.enorm",
+            "MeasureTheory.IntegrableAtFilter.enorm"}
+        assert len(fixed) == 31 and LEFT_AT_D5A0234 < fixed
         for n in fixed:
             target = d.head[n]["al"]["of"]
             assert not dep[n].warn and not dep[n].old_stmt_at, n
@@ -369,12 +352,32 @@ class Test45735:
             assert {k: d.head[n][k] for k in ("dep", "al")} == {
                 k: d.base[n][k] for k in ("dep", "al")}, n
         assert not any(it.name in restored for its in d.items.values() for it in its)
-        assert not d.items.get("dep-renamed")
+
+    def test_the_last_seven(self, d: Delta) -> None:
+        """`8624772` wrote what the report at `d5a0234` said to: the additive names on the
+        multiplicative aliases, which `to_additive` then makes, as it does the field's additive
+        copy; aliases for the three fields, dated the day they were written; `protected alias`;
+        and `enorm_lt_top` pointed at `eNorm_lt_top` instead of its neighbour."""
+        h = d.head
+        assert {n: h[n]["al"]["of"] for n in LEFT_AT_D5A0234} == {
+            "enorm_map": "eNorm_map", "enorm_norm": "eNorm_norm",
+            "ContinuousENorm.continuous_enorm": "ContinuousENorm.continuous_eNorm",
+            "ENormedCommMonoid.enorm_eq_zero": "ENormedCommMonoid.eNorm_eq_zero",
+            "ENormedAddCommMonoid.enorm_eq_zero": "ENormedAddCommMonoid.eNorm_eq_zero",
+            "MeasureTheory.IntegrableAtFilter.enorm": "MeasureTheory.IntegrableAtFilter.eNorm",
+            "enorm_lt_top": "eNorm_lt_top"}
+        assert {n: h[n]["x"] for n in LEFT_AT_D5A0234 if h[n].get("x")} == {
+            "enorm_map": "enorm_map'", "enorm_norm": "enorm_norm'",
+            "ENormedAddCommMonoid.enorm_eq_zero": "ENormedCommMonoid.enorm_eq_zero"}
+        assert {n for n in LEFT_AT_D5A0234 if h[n]["dep"]["since"] == "2026-11-07"} == (
+            FIELDS_AT_9B01678 - {"ENormSMulClass.enorm_smul"})
+        assert h["MeasureTheory.IntegrableAtFilter.enorm"]["p"]
 
     def test_noted_not_flagged(self, d: Delta) -> None:
-        """Two things the author's fixes introduced, which the item notes and does not flag:
-        `IntervalIntegrable.enorm` made `protected`, though the theorem was not, and an alias
-        added by hand whose `since` was copied from its neighbour's, 52 days before the PR."""
+        """Two things the fixes at `9b01678` introduced, still there, which the item notes and
+        does not flag: `IntervalIntegrable.enorm` made `protected`, though the theorem was not,
+        and an alias added by hand whose `since` was copied from its neighbour's, 52 days
+        before the PR."""
         dep = {it.name: it for it in d.items["deprecated"]}
         gained = sorted(n for n in dep if d.head[n]["p"] and not d.base[n]["p"])
         assert gained == ["ESeminormedMonoid.enorm_mul_le", "IntervalIntegrable.enorm"]
@@ -382,6 +385,22 @@ class Test45735:
         assert d.head[stale]["dep"]["since"] == "2026-09-16"
         assert dep[stale].note.endswith("; `since` is 52 days before the PR")
         assert not dep[stale].warn and not dep["IntervalIntegrable.enorm"].warn
+
+    def test_notes_not_shown(self, d: Delta) -> None:
+        """The comment shows a class's first 40 items, in module order, and none of the three
+        deprecations with a note is among the 329's first 40. At `d5a0234` only
+        `ESeminormedMonoid.enorm_mul_le` was, so the two above were never in the comment the
+        author worked from. (The stale alias's name is shown, as the old target of an older
+        deprecation re-pointed, but not its note.) Showing noted items first should change
+        this test."""
+        noted = {it.name: it.note for it in d.items["deprecated"] if "; " in it.note}
+        assert sorted(noted) == [
+            "ESeminormedMonoid.enorm_mul_le", "IntervalIntegrable.enorm",
+            "MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable"]
+        section = render_markdown(d, headline(d), None)
+        assert "newly deprecated (329)" in section
+        assert not [n for n, note in noted.items()
+                    if f"`{n}` — " in section or note.split("; ")[1] in section]
 
 
 class Test45735At9b01678:

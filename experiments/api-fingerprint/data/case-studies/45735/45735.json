@@ -1,11 +1,11 @@
 {
- "sha": "d5a0234348dd7bf4088abf3e6b74f3c778b3761b",
- "shape": "mixed: removals + deprecations + docstring changes",
+ "sha": "8624772259d215c4eb1bc1f467549e8391e7caf1",
+ "shape": "mixed: deprecations + docstring changes",
  "shape_key": "mixed",
- "headline": "2 removals without deprecation; 3 renames without an alias; 324 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.",
+ "headline": "329 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.",
  "declarations": {
   "base": 639,
-  "head": 963
+  "head": 968
  },
  "classes": {
   "deprecated": [
@@ -127,6 +127,15 @@
     ]
    },
    {
+    "name": "ContinuousENorm.continuous_enorm",
+    "note": "alias → ContinuousENorm.continuous_eNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "ContinuousENorm.continuous_eNorm"
+    ]
+   },
+   {
     "name": "ContinuousMap.enorm_eq_iSup_enorm",
     "note": "alias → ContinuousMap.eNorm_eq_iSup_eNorm (new name)",
     "tier": "T1s",
@@ -181,12 +190,30 @@
     ]
    },
    {
+    "name": "ENormedAddCommMonoid.enorm_eq_zero",
+    "note": "alias → ENormedAddCommMonoid.eNorm_eq_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "ENormedAddCommMonoid.eNorm_eq_zero"
+    ]
+   },
+   {
     "name": "ENormedAddMonoid.enorm_eq_zero",
     "note": "alias → ENormedAddMonoid.eNorm_eq_zero (new name)",
     "tier": "T1s",
     "since": "2026-11-06",
     "refs": [
      "ENormedAddMonoid.eNorm_eq_zero"
+    ]
+   },
+   {
+    "name": "ENormedCommMonoid.enorm_eq_zero",
+    "note": "alias → ENormedCommMonoid.eNorm_eq_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "ENormedCommMonoid.eNorm_eq_zero"
     ]
    },
    {
@@ -624,7 +651,6 @@
    {
     "name": "MeasureTheory.IntegrableAtFilter.enorm",
     "note": "alias → MeasureTheory.IntegrableAtFilter.eNorm (new name)",
-    "warn": "no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings `enorm` into scope; write `protected alias`",
     "tier": "T1s",
     "since": "2026-11-06",
     "refs": [
@@ -2469,15 +2495,20 @@
    },
    {
     "name": "enorm_lt_top",
-    "note": "alias → eNorm_ne_top (new name)",
-    "warn": "alias of eNorm_ne_top, which states something else; eNorm_lt_top (new) states what the old name did",
-    "detail": "∀ {E : Type u_4} [inst : NNNorm E] {x : E}, ‖x‖ₑ < ⊤\n        -> ∀ {E : Type u_4} [inst : NNNorm E] {x : E}, ‖x‖ₑ ≠ ⊤",
-    "old_stmt_at": "eNorm_lt_top",
-    "tier": "T4",
+    "note": "alias → eNorm_lt_top (new name)",
+    "tier": "T1s",
     "since": "2026-11-06",
     "refs": [
-     "eNorm_ne_top",
      "eNorm_lt_top"
+    ]
+   },
+   {
+    "name": "enorm_map",
+    "note": "alias → eNorm_map (new name)",
+    "tier": "T1s",
+    "since": "2026-11-06",
+    "refs": [
+     "eNorm_map"
     ]
    },
    {
@@ -2595,6 +2626,15 @@
     "since": "2026-11-06",
     "refs": [
      "eNorm_neg_pow"
+    ]
+   },
+   {
+    "name": "enorm_norm",
+    "note": "alias → eNorm_norm (new name)",
+    "tier": "T1s",
+    "since": "2026-11-06",
+    "refs": [
+     "eNorm_norm"
     ]
    },
    {
@@ -2928,48 +2968,6 @@
     "since": "2026-11-06",
     "refs": [
      "tsum_of_eNorm_bounded"
-    ]
-   }
-  ],
-  "renamed": [
-   {
-    "name": "ContinuousENorm.continuous_enorm",
-    "note": "now ContinuousENorm.continuous_eNorm",
-    "warn": "renamed to ContinuousENorm.continuous_eNorm with no deprecated alias left behind",
-    "refs": [
-     "ContinuousENorm.continuous_eNorm"
-    ]
-   },
-   {
-    "name": "ENormedAddCommMonoid.enorm_eq_zero",
-    "note": "now ENormedAddCommMonoid.eNorm_eq_zero",
-    "warn": "renamed to ENormedAddCommMonoid.eNorm_eq_zero with no deprecated alias left behind",
-    "refs": [
-     "ENormedAddCommMonoid.eNorm_eq_zero"
-    ]
-   },
-   {
-    "name": "ENormedCommMonoid.enorm_eq_zero",
-    "note": "now ENormedCommMonoid.eNorm_eq_zero",
-    "warn": "renamed to ENormedCommMonoid.eNorm_eq_zero with no deprecated alias left behind",
-    "refs": [
-     "ENormedCommMonoid.eNorm_eq_zero"
-    ]
-   }
-  ],
-  "removed": [
-   {
-    "name": "enorm_map",
-    "warn": "removed without a deprecation (its translation enorm_map' did get one)",
-    "refs": [
-     "enorm_map'"
-    ]
-   },
-   {
-    "name": "enorm_norm",
-    "warn": "removed without a deprecation (its translation enorm_norm' did get one)",
-    "refs": [
-     "enorm_norm'"
     ]
    }
   ],
