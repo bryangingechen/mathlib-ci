@@ -24,6 +24,12 @@ merged yet). Two slips the report only notes were judged fine for this PR, but t
 thing that generally needs attention: flagging them is a candidate comparator change
 (*Re-recorded on 2026-11-07*, below).
 
+**#40964, as of 2026-11-10:** recorded at `1144844`, the fourth case study: "explicitly
+specify free universes in `TopCat` and friends", whose one review asks whether anything was
+de-generalised. Nothing was, but the report cannot say so: 128 changes, none real, all from
+universes declared in another order (*The fourth case study*, below). Nothing has been posted
+on the PR. The candidates it raised for the dumper and comparator are for the next session.
+
 ## Step 1: JSONL in place of `decls.txt`
 
 ### Where it is
@@ -404,15 +410,57 @@ To pick up:
   section falls back (the first comment posted on #45735 has none); word a rename whose alias
   went to a neighbour as a rename.
 
+## The fourth case study: #40964 (2026-11-10)
+
+#40964, "chore: explicitly specify free universes in `TopCat` and friends", by grunweg, open
+since 2026-06-23 with `merge-conflict`. Recorded at `1144844` (2026-10-09, the newest commit
+whose Build succeeded) against `a02a63c`, on v4.35.0-rc4, so with a copy of the dumper without
+`(log := .unlogged)` (`DEVELOPING.md`, *Gotchas*); 126 s. The write-up is
+`data/case-studies/40964/README.md`; `Test40964` pins it. 228 tests.
+
+The PR asks for this tool: the author asked on 2026-06-25 for a diff "flagging all the
+declarations where the pretty-printed form with universes changes", and the one review
+(felixpernegger, 2026-07-16) asked for "some easier/more automatic way to check nothing gets
+de-generalised". What was found:
+
+* **Nothing is de-generalised.** Every type and body in the six modules is the same up to
+  universe names, declared order and how a level is written, and none gained or lost a
+  universe. Checked by `data/case-studies/40964/univProbe.lean`, which hashes as the dumper does
+  but puts each constant's universe arguments in that constant's canonical order and
+  normalises levels; its output for the recorded names is in `40964.{base,head}.univ.jsonl`.
+* **45 declarations declare their universes in another order**, the module's now first, as in
+  `TopModuleCat.{v, u}`: `foo.{a, b}` changes meaning. Nothing in Mathlib used one with
+  explicit universes at the base; the PR adds three.
+* **The report gets it wrong**: 4 statement diffs that rename `u_1` to `u'`, 39 bodies changed,
+  85 T2s worded as instance paths. All come from the 45: `t` ignores a declaration's own
+  declared order, not that of the constants it mentions. `semhash` moved for the same ones.
+  In CI, four `ContCohomology` modules the PR does not touch would add 29 and 11 more.
+* **T2 hides de-generalisations by construction**: `s` has no universes, so `{X Y :
+  ModuleCat R}` → `{X Y : ModuleCat.{v} R}` prints the same.
+* **One `TopModuleCat` instance was missed**: `instModuleHom` (line 168), whose module universe
+  is still free. 209 declarations with a free universe at the base, 111 at the head, nearly
+  all in `Scheme` and `TopRep`, by a heuristic on the printed type.
+* **The docstring "reworded"** is a `-/` moved up a line; `d` hashes the raw text.
+
+Candidates for the dumper and comparator, in the README's *What it says about the tool*:
+hash universe arguments in canonical order and normalise levels (every recording then needs
+re-dumping, as after `166cab2`; `semhash` needs it too); record a declaration's declared order
+when it is not canonical, and report a change of it as a class like T3r, listed, not flagged;
+a second type hash with levels erased, to tell a universe change from an instance path; trim
+docstrings before hashing.
+
+To pick up: whether to post anything on #40964, and which of the candidates to make. The
+PR has a merge conflict, and its head is a month old.
+
 ## Environment
 
-* **Toolchains** in `~/.elan`: v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.1, v4.35.0-rc3,
-  v4.36.0-rc1, v4.36.0-rc2.
+* **Toolchains** in `~/.elan`: v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.0-rc2, v4.34.1,
+  v4.35.0-rc3, v4.35.0-rc4 (installed on 2026-11-10 for #40964), v4.36.0-rc1, v4.36.0-rc2.
 * **mathlib4 worktrees used by this work:**
   * `.worktrees/api-probe` at mathlib-ci's root (`/.worktrees/` is excluded there), detached.
     It had been removed after re-dumping every recording, and was made again on 2026-11-06 for
-    #45735, whose second re-run on 2026-11-07 left it at that PR's head `8624772`
-    (v4.36.0-rc2), 3.2 GB. `runPR.sh`, `caseStudy.sh` and the `--entries` check reuse it.
+    #45735, and left by #40964's case study on 2026-11-10 at that PR's base `a02a63c`
+    (v4.35.0-rc4), 3.7 GB. `runPR.sh`, `caseStudy.sh` and the `--entries` check reuse it.
   * `.worktrees/fix-add-deprecations` in `../mathlib4`, on branch `fix-add-deprecations`
     (above). Source only, no `.lake`.
   * `.worktrees/api-jsonl-check`, which held the full olean cache for step 1's checks, no
@@ -423,11 +471,12 @@ To pick up:
   Remove each with `git -C ../mathlib4 worktree remove --force PATH`. Phase 1's
   `dedup-probe` worktree no longer exists.
 * **`semantic_hash`** is checked out at `../semantic_hash`.
-* **Disk:** 31 GB free after #45735's second re-run on 2026-11-07, with `~/.cache/mathlib` at
-  4.5 GB; it varies with things outside this work (22 GB after the first re-run, 15 GB just
+* **Disk:** 10 GB free after #40964's case study on 2026-11-10 (14 GB before it), with
+  `~/.cache/mathlib` at 5.1 GB. 31 GB free after #45735's second re-run on 2026-11-07, with
+  `~/.cache/mathlib` at 4.5 GB; it varies with things outside this work (22 GB after the first re-run, 15 GB just
   before it). 31 GB free at the end
   of 2026-11-06; 5 to 11 GB that morning, with the cache at 11 GB.
 * **`semhash` builds** that `caseStudy.sh` makes live in `~/.cache/mathlib-api-fingerprint/`,
-  one per toolchain and hasher version: v4.36.0-rc1 and v4.36.0-rc2 so far. Others were in
+  one per toolchain and hasher version: v4.35.0-rc4, v4.36.0-rc1 and v4.36.0-rc2 so far. Others were in
   scratch directories; rebuild with
   `semhash/build.sh TOOLCHAIN DEST`.

@@ -1,0 +1,88 @@
+base 40964.base.jsonl: 97 declarations
+head 40964.head.jsonl: 97 declarations
+SHAPE: mixed: statement changes + docstring changes
+       4 statements changed; 39 definition bodies changed; 1 docstring change.
+
+statements changed under the same name: 4
+    TopModuleCat.hom_smul
+        ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : TopologicalSpace S] {M₁ M₂ : TopModuleCat S} (s : S) (φ : M₁ ⟶ M₂),
+  TopModuleCat.Hom.hom (s • φ) = s • TopModuleCat.Hom.hom φ
+        -> ∀ {S : Type u'} [inst : CommRing S] [inst_1 : TopologicalSpace S] {M₁ M₂ : TopModuleCat S} (s : S) (φ : M₁ ⟶ M₂),
+  TopModuleCat.Hom.hom (s • φ) = s • TopModuleCat.Hom.hom φ
+    TopModuleCat.instLinear
+        {S : Type u_1} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → CategoryTheory.Linear S (TopModuleCat S)
+        -> {S : Type u'} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → CategoryTheory.Linear S (TopModuleCat S)
+    TopModuleCat.instModuleHom
+        {S : Type u_1} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → Module S (X ⟶ Y)
+        -> {S : Type u'} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → Module S (X ⟶ Y)
+    TopModuleCat.instSMulHom
+        {S : Type u_1} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → SMul S (X ⟶ Y)
+        -> {S : Type u'} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → SMul S (X ⟶ Y)
+
+definition bodies changed: 39
+    CategoryTheory.Iso.toContinuousLinearEquiv
+    TopModuleCat.Hom.Simps.hom
+    TopModuleCat.Hom.hom
+    TopModuleCat.coker
+    TopModuleCat.cokerπ
+    TopModuleCat.endRingEquiv
+    TopModuleCat.free
+    TopModuleCat.freeAdj
+    TopModuleCat.freeMap
+    TopModuleCat.fromInduced
+    TopModuleCat.indiscrete
+    TopModuleCat.indiscreteAdj
+    TopModuleCat.instAddCommGroupHom
+    TopModuleCat.instConcreteCategoryContinuousLinearMapIdCarrier
+    TopModuleCat.instHasForget₂ContinuousLinearMapIdCarrierModuleCatLinearMap
+    TopModuleCat.instHasForget₂ContinuousLinearMapIdCarrierTopCatContinuousMapCarrier
+    TopModuleCat.instLinear
+    TopModuleCat.instModuleHom
+    TopModuleCat.instPreadditive
+    TopModuleCat.instSMulHom
+    TopModuleCat.isColimit
+    TopModuleCat.isColimitCoker
+    TopModuleCat.isLimit
+    TopModuleCat.isLimitKer
+    TopModuleCat.ker
+    TopModuleCat.kerι
+    TopModuleCat.ofCocone
+    TopModuleCat.ofCone
+    TopModuleCat.ofHom
+    TopModuleCat.ofIso
+    TopModuleCat.toCoinduced
+    TopModuleCat.withModuleTopology
+    TopModuleCat.withModuleTopologyAdj
+    TopRep.TopRepEquivActionTop
+    TopRep.fromActionToAction
+    TopRep.fromActionTopModFunc
+    TopRep.invariantsFunctor
+    TopRep.toActionFromAction
+    TopRep.toActionTopModFunc
+
+docstrings changed: 1
+    AlgebraicGeometry.Spec.topObj  [reworded]
+
+statements differing only in instance paths (T2): 85
+    CategoryTheory.Iso.toContinuousLinearEquiv  [pretty-prints identically (instance-path difference)]
+    TopModuleCat.coker  [pretty-prints identically (instance-path difference)]
+    TopModuleCat.cokerπ  [pretty-prints identically (instance-path difference)]
+    TopModuleCat.cokerπ_surjective  [pretty-prints identically (instance-path difference)]
+    TopModuleCat.comp_cokerπ  [pretty-prints identically (instance-path difference)]
+    TopModuleCat.endRingEquiv  [pretty-prints identically (instance-path difference)]
+    TopModuleCat.endRingEquiv_apply  [pretty-prints identically (instance-path difference)]
+    TopModuleCat.endRingEquiv_symm_apply_asHom  [pretty-prints identically (instance-path difference)]
+    TopModuleCat.forget₂_TopCat_obj  [pretty-prints identically (instance-path difference)]
+    TopModuleCat.free  [pretty-prints identically (instance-path difference)]
+    ... and 75 more (--verbose to list)
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 85
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 4
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        4  statements changed (T4)
+       39  values changed

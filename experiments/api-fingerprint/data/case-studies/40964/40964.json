@@ -1,0 +1,586 @@
+{
+ "sha": "1144844f8ec4c7d4bfcacb94b5a99f3518dcae1d",
+ "shape": "mixed: statement changes + docstring changes",
+ "shape_key": "mixed",
+ "headline": "4 statements changed; 39 definition bodies changed; 1 docstring change.",
+ "declarations": {
+  "base": 97,
+  "head": 97
+ },
+ "classes": {
+  "doc": [
+   {
+    "name": "AlgebraicGeometry.Spec.topObj",
+    "note": "reworded"
+   }
+  ],
+  "noise-stmt": [
+   {
+    "name": "CategoryTheory.Iso.toContinuousLinearEquiv",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.coker",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.cokerπ",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.cokerπ_surjective",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.comp_cokerπ",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.endRingEquiv",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.endRingEquiv_apply",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.endRingEquiv_symm_apply_asHom",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.forget₂_TopCat_obj",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.free",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.freeAdj",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.freeMap",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.freeMap_map",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.free_map",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.free_obj",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.fromInduced",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hasLimit_of_hasLimit_forget₂",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_add",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_cokerπ",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_comp",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_forget₂_TopCat_map",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_id",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_neg",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_nsmul",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_ofHom",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_sub",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_zero",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_zero_apply",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.hom_zsmul",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.indiscrete",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.indiscreteAdj",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instAddCommGroupHom",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instCategoryWithHomology",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instConcreteCategoryContinuousLinearMapIdCarrier",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instEpiCokerπ",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instHasColimitOfModuleCatCompForget₂ContinuousLinearMapIdCarrierLinearMap",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instHasColimits",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instHasColimitsOfShapeOfModuleCat",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instHasForget₂ContinuousLinearMapIdCarrierModuleCatLinearMap",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instHasForget₂ContinuousLinearMapIdCarrierTopCatContinuousMapCarrier",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instHasLimits",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instHasLimitsOfShapeOfModuleCat",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instIsLeftAdjointModuleCatForget₂ContinuousLinearMapIdCarrierLinearMap",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instIsLeftAdjointModuleCatWithModuleTopology",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instIsLeftAdjointTopCatFree",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instIsRightAdjointModuleCatForget₂ContinuousLinearMapIdCarrierLinearMap",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instIsRightAdjointModuleCatIndiscrete",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instIsRightAdjointTopCatForget₂ContinuousLinearMapIdCarrierContinuousMapCarrier",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instIsTopologicalAddGroupCarrier",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instMonoKerι",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instPreadditive",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instPreservesLimitTopCatForget₂ContinuousLinearMapIdCarrierContinuousMapCarrierOfHasLimitOfModuleCatCompLinearMapForget",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instPreservesLimitsOfShapeTopCatForget₂ContinuousLinearMapIdCarrierContinuousMapCarrierOfHasLimitsOfShapeOfModuleCatForgetLinearMap",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instPreservesLimitsTopCatForget₂ContinuousLinearMapIdCarrierContinuousMapCarrier",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.instReflectsIsomorphismsTopCatForget₂ContinuousLinearMapIdCarrierContinuousMapCarrier",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.isColimit",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.isColimitCoker",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.isLimit",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.isLimitKer",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.ker",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.kerι",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.kerι_apply",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.kerι_comp",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.ofCocone",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.ofCone",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.ofHom",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.ofHom_hom",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.ofIso",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.toCoinduced",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.withModuleTopology",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopModuleCat.withModuleTopologyAdj",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.Hom.toTopModuleCatHom",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.TopRepEquivActionTop",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.fromActionToAction",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.fromActionTopModFunc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.instAdditiveTopModuleCatInvariantsFunctor",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.instIsEquivalenceActionTopModuleCatFromActionTopModFunc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.instIsEquivalenceActionTopModuleCatToActionTopModFunc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.instLinearTopModuleCatInvariantsFunctor",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.invariantsFunctor",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.invariantsResMap",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.invariantsResMap_comp",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.invariantsResMap_map_comp",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.toActionFromAction",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "TopRep.toActionTopModFunc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   }
+  ],
+  "value": [
+   {
+    "name": "CategoryTheory.Iso.toContinuousLinearEquiv"
+   },
+   {
+    "name": "TopModuleCat.Hom.Simps.hom"
+   },
+   {
+    "name": "TopModuleCat.Hom.hom"
+   },
+   {
+    "name": "TopModuleCat.coker"
+   },
+   {
+    "name": "TopModuleCat.cokerπ"
+   },
+   {
+    "name": "TopModuleCat.endRingEquiv"
+   },
+   {
+    "name": "TopModuleCat.free"
+   },
+   {
+    "name": "TopModuleCat.freeAdj"
+   },
+   {
+    "name": "TopModuleCat.freeMap"
+   },
+   {
+    "name": "TopModuleCat.fromInduced"
+   },
+   {
+    "name": "TopModuleCat.indiscrete"
+   },
+   {
+    "name": "TopModuleCat.indiscreteAdj"
+   },
+   {
+    "name": "TopModuleCat.instAddCommGroupHom"
+   },
+   {
+    "name": "TopModuleCat.instConcreteCategoryContinuousLinearMapIdCarrier"
+   },
+   {
+    "name": "TopModuleCat.instHasForget₂ContinuousLinearMapIdCarrierModuleCatLinearMap"
+   },
+   {
+    "name": "TopModuleCat.instHasForget₂ContinuousLinearMapIdCarrierTopCatContinuousMapCarrier"
+   },
+   {
+    "name": "TopModuleCat.instLinear"
+   },
+   {
+    "name": "TopModuleCat.instModuleHom"
+   },
+   {
+    "name": "TopModuleCat.instPreadditive"
+   },
+   {
+    "name": "TopModuleCat.instSMulHom"
+   },
+   {
+    "name": "TopModuleCat.isColimit"
+   },
+   {
+    "name": "TopModuleCat.isColimitCoker"
+   },
+   {
+    "name": "TopModuleCat.isLimit"
+   },
+   {
+    "name": "TopModuleCat.isLimitKer"
+   },
+   {
+    "name": "TopModuleCat.ker"
+   },
+   {
+    "name": "TopModuleCat.kerι"
+   },
+   {
+    "name": "TopModuleCat.ofCocone"
+   },
+   {
+    "name": "TopModuleCat.ofCone"
+   },
+   {
+    "name": "TopModuleCat.ofHom"
+   },
+   {
+    "name": "TopModuleCat.ofIso"
+   },
+   {
+    "name": "TopModuleCat.toCoinduced"
+   },
+   {
+    "name": "TopModuleCat.withModuleTopology"
+   },
+   {
+    "name": "TopModuleCat.withModuleTopologyAdj"
+   },
+   {
+    "name": "TopRep.TopRepEquivActionTop"
+   },
+   {
+    "name": "TopRep.fromActionToAction"
+   },
+   {
+    "name": "TopRep.fromActionTopModFunc"
+   },
+   {
+    "name": "TopRep.invariantsFunctor"
+   },
+   {
+    "name": "TopRep.toActionFromAction"
+   },
+   {
+    "name": "TopRep.toActionTopModFunc"
+   }
+  ],
+  "statement": [
+   {
+    "name": "TopModuleCat.hom_smul",
+    "detail": "∀ {S : Type u_1} [inst : CommRing S] [inst_1 : TopologicalSpace S] {M₁ M₂ : TopModuleCat S} (s : S) (φ : M₁ ⟶ M₂),\n  TopModuleCat.Hom.hom (s • φ) = s • TopModuleCat.Hom.hom φ\n        -> ∀ {S : Type u'} [inst : CommRing S] [inst_1 : TopologicalSpace S] {M₁ M₂ : TopModuleCat S} (s : S) (φ : M₁ ⟶ M₂),\n  TopModuleCat.Hom.hom (s • φ) = s • TopModuleCat.Hom.hom φ",
+    "tier": "T4"
+   },
+   {
+    "name": "TopModuleCat.instLinear",
+    "detail": "{S : Type u_1} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → CategoryTheory.Linear S (TopModuleCat S)\n        -> {S : Type u'} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → CategoryTheory.Linear S (TopModuleCat S)",
+    "tier": "T4"
+   },
+   {
+    "name": "TopModuleCat.instModuleHom",
+    "detail": "{S : Type u_1} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → Module S (X ⟶ Y)\n        -> {S : Type u'} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → Module S (X ⟶ Y)",
+    "tier": "T4"
+   },
+   {
+    "name": "TopModuleCat.instSMulHom",
+    "detail": "{S : Type u_1} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → SMul S (X ⟶ Y)\n        -> {S : Type u'} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → SMul S (X ⟶ Y)",
+    "tier": "T4"
+   }
+  ]
+ }
+}

@@ -84,6 +84,13 @@ the names of the constants it mentions count. What it erases:
 The last two came from #45302 (`FINDINGS.md`, *Moves rename universes*). Binder explicitness
 is kept: `{a}` → `(a)` breaks callers.
 
+Not erased, though the same argument applies: the declared order of the universes of the
+constants a type mentions, which fixes the order of their universe arguments, and how a level
+is written (`(max u v) + 1` against `max (u + 1) (v + 1)`). #40964 reordered 45
+declarations' universes, and so moved the hashes of 128 declarations that mention them, with
+nothing else changed (`data/case-studies/40964/README.md`). And the declared order is not only
+noise: it is what `foo.{a, b}` binds, so a change to it is an API change that nothing reports.
+
 The hasher has no memoisation. That is fine for types and definition bodies, because Lean
 lifts nested proofs into `foo._proof_n`, so they appear as constant references. On `Mathlib`
 the walk takes about 1.1 ms per declaration, with no pathological tail (*Cost at library

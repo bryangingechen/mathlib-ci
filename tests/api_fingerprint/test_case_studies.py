@@ -9,6 +9,7 @@ so that a classifier change which loses it shows up here first.
 from __future__ import annotations
 
 import collections
+import json
 import re
 
 import pytest
@@ -31,6 +32,103 @@ def delta(label: str) -> Delta:
     attach_sem(base, files["base.sem"])
     attach_sem(head, files["head.sem"])
     return compare(base, head, bmods, hmods, parse_date(row["date"]))
+
+
+def univ_rows(label: str, side: str) -> dict[str, dict]:
+    """The #40964 universe probe's rows (`40964/univProbe.lean`), by name."""
+    path = CASES / label / f"{label}.{side}.univ.jsonl"
+    return {r["n"]: r for r in map(json.loads, path.read_text().splitlines())}
+
+
+def declared_order(row: dict) -> list[int]:
+    """Each universe in declared order, as its position by first appearance in the printed
+    type: what `foo.{a, b}` binds, up to the universes' names."""
+    seen = list(dict.fromkeys(w for w in re.findall(r"[\w'₀-₉]+", row["su"]) if w in row["lp"]))
+    return [seen.index(p) for p in row["lp"]]
+
+
+class Test40964:
+    """`chore: explicitly specify free universes in TopCat and friends`, at `1144844f8ec4`.
+    CI's Lean diff says "No declaration differences". The comparison lists 128 changes, none of
+    them real: every one comes from 45 declarations whose universes are declared in another
+    order, which `t` ignores for the declaration itself but not for those that mention it. With
+    universe arguments in canonical order and levels normalised (`univProbe.lean`), every type
+    and body is the same, so nothing is de-generalised (`40964/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("40964")
+
+    @pytest.fixture(scope="class")
+    def u(self) -> tuple[dict, dict]:
+        return univ_rows("40964", "base"), univ_rows("40964", "head")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "mixed: statement changes + docstring changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "statement": 4, "value": 39, "doc": 1, "noise-stmt": 85}
+        assert {t: len(ns) for t, ns in d.tiers.items() if ns} == {"T4": 4, "T2": 85}
+        assert headline(d) == ("4 statements changed; 39 definition bodies changed; "
+                               "1 docstring change.")
+        assert d.warnings() == []
+
+    def test_statement_diffs_are_a_universe_renamed(self, d: Delta) -> None:
+        """The four T4s print the same but for `S`'s universe, `u_1` at the base and `u'` at
+        the head, since `variable {S : Type*}` became `{S : Type u'}`."""
+        its = d.items["statement"]
+        assert {it.name for it in its} == {
+            "TopModuleCat.hom_smul", "TopModuleCat.instLinear", "TopModuleCat.instModuleHom",
+            "TopModuleCat.instSMulHom"}
+        for it in its:
+            b, h = d.base[it.name]["s"], d.head[it.name]["s"]
+            assert b != h and b.replace("Type u_1", "Type u'") == h, it.name
+
+    def test_nothing_de_generalised(self, d: Delta, u: tuple[dict, dict]) -> None:
+        """Every type and body that changed its hash is the same with each constant's universe
+        arguments in canonical order and levels normalised, and has as many universes."""
+        ub, uh = u
+        t = [n for n in d.base if n in d.head and d.base[n]["t"] != d.head[n]["t"]]
+        v = [n for n in d.base if n in d.head and d.base[n]["v"] != d.head[n]["v"]]
+        assert (len(t), len(v)) == (89, 39)
+        assert all(ub[n]["ct"] == uh[n]["ct"] and len(ub[n]["lp"]) == len(uh[n]["lp"]) for n in t)
+        assert all(ub[n]["cv"] == uh[n]["cv"] for n in v)
+        # `semhash` is no help: its hashes moved for the same declarations.
+        assert all(st(d.base[n]) != st(d.head[n]) for n in t)
+
+    def test_universes_reordered(self, u: tuple[dict, dict]) -> None:
+        """45 declarations declare their universes in another order, the module's now first,
+        as in `TopModuleCat.{v, u}`. The report shows none of them."""
+        ub, uh = u
+        moved = {n for n in ub if declared_order(ub[n]) != declared_order(uh[n])}
+        assert len(moved) == 45
+        assert (ub["TopModuleCat.Hom.hom"]["lp"], uh["TopModuleCat.Hom.hom"]["lp"]) == \
+               (["u", "u_1"], ["v", "u"])
+        assert all(uh[n]["lp"][0] in ("v", "w") for n in moved)
+        assert all(declared_order(ub[n])[0] == 0 for n in moved)  # the ring's, at the base
+
+    def test_instModuleHom_still_free(self, u: tuple[dict, dict]) -> None:
+        """The one `TopModuleCat` declaration the PR missed: its module universe is still an
+        auto-bound `u_1`, and its universes are still ring first."""
+        h = u[1]["TopModuleCat.instModuleHom"]
+        assert h["lp"] == ["u'", "u_1"] and "TopModuleCat.{u_1, u'} S" in h["su"]
+        assert u[1]["TopModuleCat.instSMulHom"]["lp"] == ["v", "u'"]
+
+    def test_docstring_is_whitespace(self, d: Delta) -> None:
+        """`/-- … space.\n-/` became `/-- … space. -/`; the hash covers the raw text."""
+        assert [(it.name, it.note) for it in d.items["doc"]] == \
+               [("AlgebraicGeometry.Spec.topObj", "reworded")]
+
+    def test_step_2(self) -> None:
+        """Without `s`, all 89 read as statement changes."""
+        files = paths(CASES / "40964" / "40964")
+        base, bmods = load(files["base"])
+        head, hmods = load(files["head"])
+        for r in (*base.values(), *head.values()):
+            r.pop("s", None)
+        d = compare(base, head, bmods, hmods, parse_date("2026-10-09"))
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "statement": 89, "value": 39, "doc": 1}
+        assert d.warnings() == []
 
 
 class Test45083:
