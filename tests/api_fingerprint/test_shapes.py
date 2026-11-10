@@ -568,6 +568,82 @@ class TestAttributes:
         assert names(cmp(base, head), "reordered") == ["f", "g"]
 
 
+class TestUniverseOrder:
+    """#40964: writing `TopModuleCat.{v} R` for `TopModuleCat R` declared 45 declarations'
+    universes in another order. The type hash ignores the declared order, and `uo` records it
+    where it is not the canonical one."""
+
+    def test_universes_reordered(self) -> None:
+        base = [rec("Hom.hom")]
+        head = [rec("Hom.hom", uo={"d": ["v", "u"], "p": [1, 0]})]
+        d = cmp(base, head)
+        assert d.shape() == "universe reorders"
+        it = d.items["univ-reordered"][0]
+        assert it.note == "universes `.{u, v}` → `.{v, u}`" and not it.warn
+        assert not d.items.get("statement") and not d.items.get("noise-stmt")
+
+    def test_the_same_order_under_other_names_is_no_change(self) -> None:
+        base = [rec("a", uo={"d": ["v_1", "u_1"], "p": [1, 0]})]
+        head = [rec("a", uo={"d": ["v", "u"], "p": [1, 0]})]
+        assert cmp(base, head).shape() == "no API change"
+
+    def test_back_to_canonical_order_is_written_in_the_base_names(self) -> None:
+        base = [rec("a", uo={"d": ["w", "u", "v"], "p": [2, 0, 1]})]
+        d = cmp(base, [rec("a")])
+        assert d.items["univ-reordered"][0].note == (
+            "universes `.{w, u, v}` → `.{u, v, w}` (in the base's names)")
+
+    def test_both_sides_out_of_canonical_order(self) -> None:
+        base = [rec("a", uo={"d": ["u_2", "u_1", "u_3"], "p": [1, 0, 2]})]
+        head = [rec("a", uo={"d": ["w", "u", "v"], "p": [2, 0, 1]})]
+        assert cmp(base, head).items["univ-reordered"][0].note == (
+            "universes `.{v, u, w}` → `.{w, u, v}` (in the head's names)")
+
+    def test_not_asked_when_the_statement_changed(self) -> None:
+        """Canonical positions follow the type, so they correspond only while it is the same:
+        reordering binders reorders them with no change to what `foo.{a, b}` binds."""
+        base = [rec("a", s="∀ {α : Type u} {β : Type v}, P α β")]
+        head = [rec("a", t=1001, s="∀ {β : Type v} {α : Type u}, P α β",
+                    uo={"d": ["u", "v"], "p": [1, 0]})]
+        d = cmp(base, head)
+        assert names(d, "reordered") == ["a"] and not d.items.get("univ-reordered")
+
+    def test_the_same_names_in_other_places_say_whose_names(self) -> None:
+        """#44647: `to_dual` made `ReflectsColimitsOfSize.{w', w}` of a hand-written
+        `ReflectsColimitsOfSize.{w, w'}`, both declared `.{w', w}`: `w'` changed meaning."""
+        base = [rec("a", uo={"d": ["w'", "w"], "p": [1, 0]})]
+        head = [rec("a")]
+        assert cmp(base, head).items["univ-reordered"][0].note == (
+            "universes `.{w', w}` → `.{w, w'}` (in the base's names)")
+        base = [rec("a", uo={"d": ["w'", "w", "u"], "p": [2, 1, 0]})]
+        head = [rec("a", uo={"d": ["w'", "w", "u"], "p": [1, 2, 0]})]
+        assert cmp(base, head).items["univ-reordered"][0].note == (
+            "universes `.{w, w', u}` → `.{w', w, u}` (in the head's names)")
+
+    def test_a_dedup_with_universes_reordered_is_still_dedup(self) -> None:
+        base = [rec("colim"), rec("lim")]
+        head = [rec("colim", g=True, x="lim", uo={"d": ["v", "u"], "p": [1, 0]}), rec("lim")]
+        d = cmp(base, head)
+        assert d.shape() == "de-duplication"
+        assert names(d, "univ-reordered") == ["colim"]
+
+    def test_counted_in_a_mixed_headline(self) -> None:
+        from compareApi import headline
+        base = [rec("a"), rec("b")]
+        head = [rec("a", uo={"d": ["v", "u"], "p": [1, 0]}), rec("b", d=7)]
+        d = cmp(base, head)
+        assert d.shape() == "mixed: universe reorders + docstring changes"
+        assert headline(d) == "1 declaration with its universes reordered; 1 docstring change."
+
+    def test_a_deprecated_alias_notes_its_universes_reordered(self) -> None:
+        base = [rec("old")]
+        head = [rec("old", dep=dep(to="new"), al={"k": "plain", "of": "new"},
+                    uo={"d": ["v", "u"], "p": [1, 0]}), rec("new", uo={"d": ["v", "u"], "p": [1, 0]})]
+        it = cmp(base, head).items["deprecated"][0]
+        assert it.note == "alias → new (new name); the old name's universes `.{u, v}` → `.{v, u}`"
+        assert not it.warn
+
+
 class TestRenameInvariance:
     def test_same_semantic_hash_is_t1s(self) -> None:
         """A statement that mentions a renamed definition changes its structural hash only."""

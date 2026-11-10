@@ -200,8 +200,8 @@ Each is pinned by tests in `tests/api_fingerprint/`.
 | #44239 | "delete deprecated modules to March 2026" | v4.35.0-rc3 | deprecation removal | 0 | 23 modules and the 5 declarations in them, all deprecated 2026-03-01 … 03-31: the title's claim, checked. Today's diff shows 6 names and no modules |
 | #44452 | delete old deprecations in `GroupTheory/Nilpotent` | v4.35.0-rc3 | deprecation removal | 0 | 70 removed, all `since` 2026-03-25 |
 | #43348 | split off the lower central series | v4.36.0-rc1 | mixed (deprecations + moves + docstrings) | 0 | 54 moves into one new module, one rename with an alias, 11 proofs elaborate differently after the move |
-| #45302 | move `LinearMap.proj` and `LinearMap.pi` | v4.36.0-rc1 | mixed (moves + docstrings) | 0 | 15 moves; before the universe fix, 13 spurious statement changes (see below) |
-| #44647 | "use `to_dual`" in `Limits/Preserves/Basic` | v4.36.0-rc1 | mixed (docstrings + de-duplication) | 1 | 51 declarations now generated; one docstring lost |
+| #45302 | move `LinearMap.proj` and `LinearMap.pi` | v4.36.0-rc1 | mixed (universe reorders + moves + docstrings) | 0 | 15 moves; before the universe fix, 13 spurious statement changes (see below); since 2026-11-10, `pi_comp`'s universes reordered |
+| #44647 | "use `to_dual`" in `Limits/Preserves/Basic` | v4.36.0-rc1 | mixed (universe reorders + docstrings + de-duplication) | 1 | 51 declarations now generated; one docstring lost; since 2026-11-10, the generated `reflectsColimits_of_natIso`'s universes reordered |
 | #45377 | "remove `simp` and `norm_cast` tags" | v4.36.0-rc1 | attribute changes | 0 | `−simp`, `−norm_cast` (with its `−push_cast`). Today's diff is empty |
 | #45118 | golf `IsHamiltonian.connected` | v4.36.0-rc1 | proof changes | 0 | exactly one proof changed |
 | #45097 | generalise measurability of `biUnion` | v4.36.0-rc1 | statement changes | 0 | 8 statements generalised from `s : Set β` to `p : β → Prop`; candidates for a "backwards compatible?" tier |
@@ -267,6 +267,29 @@ how a level is written, `(max u v) + 1` against `max (u + 1) (v + 1)`. With each
 universe arguments hashed in its canonical order, and levels normalised, all of them hash the
 same (`data/case-studies/40964/README.md`).
 
+The dumper has done so since 2026-11-10, and records a declaration's declared order as `uo`
+when it is not the canonical one, since that is what `foo.{a, b}` binds (`DESIGN.md`,
+*Hashing*). Every recording was dumped again. In 17 of the 20, nothing classifies differently.
+In #40964 the 128 items became the 45 reorders and the docstring. And two fixtures show a
+reorder that nothing had reported, both real:
+
+* **#45302**, the move into a file that uses `Type*`. `LinearMap.pi_comp` declared
+  `.{u, w, x, y, i}` by `universe u v w x y`, with `ι : Type x` and `M₃ : Type y`. Under
+  `variable {R M M₂ M₃ ι ι' : Type*}`, universes are numbered in binder order, so `M₃`'s now
+  comes before `ι`'s, and `pi_comp.{…, c, d, …}` swaps what `c` and `d` bind. The other 14
+  moved declarations kept their order.
+* **#44647**, a `to_dual` de-duplication. The hand-written `reflectsColimits_of_natIso` said
+  `ReflectsColimitsOfSize.{w, w'}`; the generated one translates `reflectsLimits_of_natIso`'s
+  `ReflectsLimitsOfSize.{w', w}`. Both declare `.{w', w, …}` from the file's `universe` line,
+  so the statement is the same, and `w'` went from its type's second universe to its first.
+  Like the binder permutations a generated dual makes (T3), this does not change the
+  de-duplication's shape on its own.
+
+`semantic_hash`'s statement hash still moves for the universe reorders of the constants a
+type mentions: 89 of #40964's declarations, and 216 of #44647's. The comparator reads it only
+when `t` differs, to pass T1s, and to decide that a proof changed under a statement that held,
+so this costs nothing at present. It belongs in the same upstream report as the `max` order.
+
 ### Case studies: open PRs, on demand
 
 The fixtures are merged commits. `caseStudy.sh` runs any PR as CI would see it, at its newest
@@ -275,7 +298,7 @@ study has a write-up in `data/case-studies/PR/README.md`, and tests pin what it 
 
 | PR | what it is | head | shape | attention | notes |
 |---|---|---|---|---|---|
-| #40964 | "explicitly specify free universes in `TopCat` and friends", 6 modules, open | `1144844` | mixed (statement changes + docstring changes) | 0 | **The PR's one review asks for exactly this check: whether writing `TopModuleCat.{v} R` for `TopModuleCat R` de-generalised anything. Nothing did, but the report cannot say so.** It lists 128 changes, none real: 4 statement diffs that rename one universe, 39 definition bodies, and 85 statements "differing only in instance paths", in modules where no instance path changed. All come from 45 declarations whose universes are now declared in another order, the module's first: `t` ignores a declaration's own declared order but not that of the constants it mentions, and `semhash` is no better. Those 45 reorders are the PR's real API change (`foo.{a, b}` now binds the module first), and the report does not show them. A universe probe, hashing each reference's universe arguments in canonical order with levels normalised, finds every type and body the same, and one instance the PR missed. A de-generalisation would print the same and land in T2, worded as an instance path. Dumped with the v4.35 patch |
+| #40964 | "explicitly specify free universes in `TopCat` and friends", 6 modules, open | `1144844` | mixed (universe reorders + docstring changes) | 0 | **The PR's one review asks for exactly this check: whether writing `TopModuleCat.{v} R` for `TopModuleCat R` de-generalised anything. Nothing did.** As first recorded, the report could not say so: 128 changes, none real, and not the 45 declarations whose universes are now declared in another order, the module's first, which is the PR's real API change (`foo.{a, b}` now binds the module first). `t` ignored a declaration's own declared order but not that of the constants it mentions, and `semhash` was no better. A universe probe, hashing each reference's universe arguments in canonical order with levels normalised, found every type and body the same, and one instance the PR missed. The dumper now hashes that way and records the declared order as `uo`, and the report lists the 45 reorders and the docstring, and nothing else. A de-generalisation would still print the same and land in T2, worded as an instance path. Dumped with the v4.35 patch |
 | #45083 | "lower prio of expensive instance", 1 module, open | `5a3accc` | mixed (binder permutations + attribute changes) | 0 | **CI's Lean diff says "No declaration differences", since every name survives.** The comparison finds 4 instances lowered to priority 90, two of them additive copies that `to_additive` gave the same priority. It also finds 4 `simp` lemmas whose binders came out in another order when a shadowing `variable` block was removed as "superfluous", which changes their `@`-explicit arguments. Those were filed as T4, a real statement change, because T3 recognises only two variables swapping roles. That led to a tier for reordered arguments, T3r, which names what moved; to "instance priority 1000 → 90" in place of two attributes; and to generated copies listed under their sources |
 | #45536 | "rename `nnnorm` -> `nnNorm`", 174 modules, open | `2b37ec6` | mixed (deprecations + docstrings + instance renames) | 0 | **24 items at `b30694d`, first recorded, then 16 at `c2a115f` and 9 at `72bf0a4`: all real but two named instances, now listed rather than flagged, and all since fixed.** The review thread asked for the full list of what went and had no way to get it. A diff of names, made by hand, led to 5 fixes. This report led to the last 9: 2 additive aliases under names that never existed, and 7 deprecated aliases that resolved to another declaration because their targets are `protected`, which no diff of names shows. The author first took those 7 for false positives, until a review comment said what the warning did not: why each alias resolves elsewhere, and what to write instead. `72bf0a4` is kept recorded too (`45536-72bf0a4`) |
 | #45735 | "rename `enorm` to `eNorm`", 145 modules, open | `8624772` | mixed (deprecations + docstrings) | 0 | **The follow-up to #45536. At `9b01678`, before any review, 35 items, all real.** 22 come from two bugs in mathlib's `add_deprecations.sh`: it lists but never writes the alias of a declaration whose name ends its line (16, with a `to_fun` copy), and it makes one alias, last old name → first new name, for a run of renamed declarations on consecutive lines (6). 4 are class fields, two of them copied from a second parent and declared nowhere. 4 are #45536's patterns again: 2 additive names left off, 2 aliases resolving past a `protected` target. 4 were missed when it was recorded: the find-and-replace renamed four older deprecated aliases, so their old names are gone, and neither half was flagged without `--cutoff`. *Deprecated alias renamed* now pairs and flags them. 1 alias dropped `protected`, flagged since a reviewer asked on the PR for that check. CI's Lean diff also says −30, the 30 flagged names that went. **The author fixed 28 from the posted report within a day; at `d5a0234` the 7 left were all real, all among the 35:** 2 additive names, 3 fields, 1 alias that dropped `protected`, and 1 alias still pointing at its neighbour. **The report at `d5a0234` was posted, and the 7 were fixed 32 minutes later.** Two slips from the first round of fixes, a wrong `since` and a `protected` added, are noted but were never shown: the comment lists a class's first 40 items, and the notes are past them. Fine here, the user judged, and the PR went to bors at `8624772`, but generally worth flagging. `9b01678` is kept recorded too (`45735-9b01678`) |

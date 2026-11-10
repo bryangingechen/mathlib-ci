@@ -137,6 +137,8 @@ label and always exiting 0. Classes:
 * removals with and without deprecation;
 * the deprecation checks, and deprecated modules;
 * attribute changes;
+* universe parameters reordered, from `uo`, which reads only the type, and so needs nothing
+  beyond the `--entries` import (`DESIGN.md`, *Hashing*);
 * generated declarations;
 * renames paired by type hash;
 * the noise folding.

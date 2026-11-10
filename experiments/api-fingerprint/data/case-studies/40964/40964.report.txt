@@ -1,88 +1,64 @@
-base 40964.base.jsonl: 97 declarations
-head 40964.head.jsonl: 97 declarations
-SHAPE: mixed: statement changes + docstring changes
-       4 statements changed; 39 definition bodies changed; 1 docstring change.
+base 40964.base.jsonl: 103 declarations
+head 40964.head.jsonl: 103 declarations
+SHAPE: mixed: universe reorders + docstring changes
+       45 declarations with their universes reordered; 1 docstring change.
 
-statements changed under the same name: 4
-    TopModuleCat.hom_smul
-        ∀ {S : Type u_1} [inst : CommRing S] [inst_1 : TopologicalSpace S] {M₁ M₂ : TopModuleCat S} (s : S) (φ : M₁ ⟶ M₂),
-  TopModuleCat.Hom.hom (s • φ) = s • TopModuleCat.Hom.hom φ
-        -> ∀ {S : Type u'} [inst : CommRing S] [inst_1 : TopologicalSpace S] {M₁ M₂ : TopModuleCat S} (s : S) (φ : M₁ ⟶ M₂),
-  TopModuleCat.Hom.hom (s • φ) = s • TopModuleCat.Hom.hom φ
-    TopModuleCat.instLinear
-        {S : Type u_1} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → CategoryTheory.Linear S (TopModuleCat S)
-        -> {S : Type u'} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → CategoryTheory.Linear S (TopModuleCat S)
-    TopModuleCat.instModuleHom
-        {S : Type u_1} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → Module S (X ⟶ Y)
-        -> {S : Type u'} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → Module S (X ⟶ Y)
-    TopModuleCat.instSMulHom
-        {S : Type u_1} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → SMul S (X ⟶ Y)
-        -> {S : Type u'} → [inst : CommRing S] → [inst_1 : TopologicalSpace S] → {X Y : TopModuleCat S} → SMul S (X ⟶ Y)
-
-definition bodies changed: 39
-    CategoryTheory.Iso.toContinuousLinearEquiv
-    TopModuleCat.Hom.Simps.hom
-    TopModuleCat.Hom.hom
-    TopModuleCat.coker
-    TopModuleCat.cokerπ
-    TopModuleCat.endRingEquiv
-    TopModuleCat.free
-    TopModuleCat.freeAdj
-    TopModuleCat.freeMap
-    TopModuleCat.fromInduced
-    TopModuleCat.indiscrete
-    TopModuleCat.indiscreteAdj
-    TopModuleCat.instAddCommGroupHom
-    TopModuleCat.instConcreteCategoryContinuousLinearMapIdCarrier
-    TopModuleCat.instHasForget₂ContinuousLinearMapIdCarrierModuleCatLinearMap
-    TopModuleCat.instHasForget₂ContinuousLinearMapIdCarrierTopCatContinuousMapCarrier
-    TopModuleCat.instLinear
-    TopModuleCat.instModuleHom
-    TopModuleCat.instPreadditive
-    TopModuleCat.instSMulHom
-    TopModuleCat.isColimit
-    TopModuleCat.isColimitCoker
-    TopModuleCat.isLimit
-    TopModuleCat.isLimitKer
-    TopModuleCat.ker
-    TopModuleCat.kerι
-    TopModuleCat.ofCocone
-    TopModuleCat.ofCone
-    TopModuleCat.ofHom
-    TopModuleCat.ofIso
-    TopModuleCat.toCoinduced
-    TopModuleCat.withModuleTopology
-    TopModuleCat.withModuleTopologyAdj
-    TopRep.TopRepEquivActionTop
-    TopRep.fromActionToAction
-    TopRep.fromActionTopModFunc
-    TopRep.invariantsFunctor
-    TopRep.toActionFromAction
-    TopRep.toActionTopModFunc
+universe parameters reordered under the same name: 45
+    CategoryTheory.Iso.toContinuousLinearEquiv  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.Hom.hom  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.coinduced  [universes `.{u, u_1, v}` → `.{v, u, u_1}` (in the head's names)]
+    TopModuleCat.endRingEquiv  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.endRingEquiv_apply  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.endRingEquiv_symm_apply_asHom  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.forget₂_TopCat_obj  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.fromInduced  [universes `.{u, u_1, v}` → `.{v, u, u_1}` (in the head's names)]
+    TopModuleCat.hom_add  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.hom_comp  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.hom_forget₂_TopCat_map  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.hom_id  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.hom_neg  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.hom_nsmul  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.hom_smul  [universes `.{u', v}` → `.{v, u'}`]
+    TopModuleCat.hom_sub  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.hom_zero  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.hom_zero_apply  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.hom_zsmul  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.induced  [universes `.{u, u_1, v}` → `.{v, u, u_1}` (in the head's names)]
+    TopModuleCat.instAddCommGroupHom  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.instCategory  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.instCategoryWithHomology  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.instConcreteCategoryContinuousLinearMapIdCarrier  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.instHasColimitOfModuleCatCompForget₂ContinuousLinearMapIdCarrierLinearMap  [universes `.{u, v_1, u_2, v}` → `.{v, u, v_1, u_2}` (in the head's names)]
+    TopModuleCat.instHasForget₂ContinuousLinearMapIdCarrierModuleCatLinearMap  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.instHasForget₂ContinuousLinearMapIdCarrierTopCatContinuousMapCarrier  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.instIsLeftAdjointModuleCatWithModuleTopology  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.instIsRightAdjointModuleCatForget₂ContinuousLinearMapIdCarrierLinearMap  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.instIsTopologicalAddGroupCarrier  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.instLinear  [universes `.{u', v}` → `.{v, u'}`]
+    TopModuleCat.instPreadditive  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.instReflectsIsomorphismsTopCatForget₂ContinuousLinearMapIdCarrierContinuousMapCarrier  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.instSMulHom  [universes `.{u', v}` → `.{v, u'}`]
+    TopModuleCat.instTopologicalSpaceCarrier  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.isColimit  [universes `.{u, v_1, u_2, v}` → `.{v, u, v_1, u_2}` (in the head's names)]
+    TopModuleCat.isLimit  [universes `.{u, v_1, u_2, v}` → `.{v, u, v_1, u_2}` (in the head's names)]
+    TopModuleCat.ofCocone  [universes `.{u, v_1, u_2, v}` → `.{v, u, v_1, u_2}` (in the head's names)]
+    TopModuleCat.ofCone  [universes `.{u, v_1, u_2, v}` → `.{v, u, v_1, u_2}` (in the head's names)]
+    TopModuleCat.ofHom_hom  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.ofIso  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.toCoinduced  [universes `.{u, u_1, v}` → `.{v, u, u_1}` (in the head's names)]
+    TopModuleCat.withModuleTopology  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.withModuleTopologyAdj  [universes `.{u, v}` → `.{v, u}`]
+    TopRep.toActionTopModFunc  [universes `.{u, v, w}` → `.{w, u, v}`]
 
 docstrings changed: 1
     AlgebraicGeometry.Spec.topObj  [reworded]
 
-statements differing only in instance paths (T2): 85
-    CategoryTheory.Iso.toContinuousLinearEquiv  [pretty-prints identically (instance-path difference)]
-    TopModuleCat.coker  [pretty-prints identically (instance-path difference)]
-    TopModuleCat.cokerπ  [pretty-prints identically (instance-path difference)]
-    TopModuleCat.cokerπ_surjective  [pretty-prints identically (instance-path difference)]
-    TopModuleCat.comp_cokerπ  [pretty-prints identically (instance-path difference)]
-    TopModuleCat.endRingEquiv  [pretty-prints identically (instance-path difference)]
-    TopModuleCat.endRingEquiv_apply  [pretty-prints identically (instance-path difference)]
-    TopModuleCat.endRingEquiv_symm_apply_asHom  [pretty-prints identically (instance-path difference)]
-    TopModuleCat.forget₂_TopCat_obj  [pretty-prints identically (instance-path difference)]
-    TopModuleCat.free  [pretty-prints identically (instance-path difference)]
-    ... and 75 more (--verbose to list)
-
 statement tiers:
-T2 statement differs, pretty-prints the same: 85
+T2 statement differs, pretty-prints the same: 0
 T3 statement differs by a binder permutation: 0
-T4 statement really changed: 4
+T4 statement really changed: 0
 hand-written -> attribute-generated: 0
 
 ======================================================================
-VERDICT: not a pure de-duplication
-        4  statements changed (T4)
-       39  values changed
+VERDICT: API-preserving, but nothing became attribute-generated
+         (a no-op for this check -- not a de-duplication)

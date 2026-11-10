@@ -77,16 +77,35 @@ def test_43348_split_is_moves_plus_one_rename() -> None:
 
 
 def test_45302_universe_renames_are_not_statement_changes() -> None:
-    """`Type u` → `Type*` swapped the arguments of a universe `max`."""
+    """`Type u` → `Type*` swapped the arguments of a universe `max`. It also numbered the
+    universes in binder order, so `pi_comp`, whose `ι : Type x` and `M₃ : Type y` were
+    declared `.{…, x, y, …}` by `universe u v w x y`, now declares `M₃`'s before `ι`'s."""
     d = delta("45302")
     assert not d.items.get("statement")
     assert d.count("moved") == 15
+    assert [(it.name, it.note) for it in d.items["univ-reordered"]] == [
+        ("LinearMap.pi_comp", "universes `.{u, w, x, y, i}` → `.{u, w, y, x, i}` "
+                              "(in the base's names)")]
 
 
 def test_44647_to_dual_loses_a_docstring() -> None:
     d = delta("44647")
     assert d.count("dedup") == 51
     assert [it.warn for _, it in d.warnings()] == ["docstring lost"]
+
+
+def test_44647_to_dual_reorders_one_lemmas_universes() -> None:
+    """The hand-written `reflectsColimits_of_natIso` said `ReflectsColimitsOfSize.{w, w'}`;
+    `to_dual` translates `ReflectsLimitsOfSize.{w', w}`. Both declare `.{w', w, …}`, so the
+    statement is the same and `w'` is now its type's first universe, not its second."""
+    d = delta("44647")
+    assert [(it.name, it.note) for it in d.items["univ-reordered"]] == [
+        ("CategoryTheory.Limits.reflectsColimits_of_natIso",
+         "universes `.{w, w', v₁, v₂, u₁, u₂}` → `.{w', w, v₁, v₂, u₁, u₂}` (in the head's names)")]
+    n = "CategoryTheory.Limits.reflectsColimits_of_natIso"
+    assert d.base[n]["uo"]["d"] == d.head[n]["uo"]["d"] and d.head[n]["g"]
+    assert "ReflectsColimitsOfSize.{w, w'," in d.base[n]["s"]
+    assert "ReflectsColimitsOfSize.{w', w," in d.head[n]["s"]
 
 
 def test_45377_sees_norm_cast() -> None:

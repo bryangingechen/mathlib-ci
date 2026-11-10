@@ -1,10 +1,13 @@
 base 44647.base.jsonl: 216 declarations
 head 44647.head.jsonl: 216 declarations
-SHAPE: mixed: docstring changes + de-duplication
-       10 docstring changes; 51 declarations now generated; 6 proofs changed.
+SHAPE: mixed: universe reorders + docstring changes + de-duplication
+       1 declaration with its universes reordered; 10 docstring changes; 51 declarations now generated; 6 proofs changed.
 
 NEEDS ATTENTION: 1
     !! CategoryTheory.Limits.reflectsSmallestColimits_of_reflectsColimits: docstring lost
+
+universe parameters reordered under the same name: 1
+    CategoryTheory.Limits.reflectsColimits_of_natIso  [universes `.{w, w', v₁, v₂, u₁, u₂}` → `.{w', w, v₁, v₂, u₁, u₂}` (in the head's names)]
 
 docstrings changed: 10
     CategoryTheory.Limits.PreservesColimits  [reworded]

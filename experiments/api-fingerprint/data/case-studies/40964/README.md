@@ -7,7 +7,7 @@
 | base | `a02a63c2100a` (2026-10-09), its merge base with master |
 | toolchain | v4.35.0-rc4 |
 | size | 6 modules modified and a test file; +117 −114 lines |
-| run | 126 s with `caseStudy.sh 40964 WORKTREE OUTDIR`, run from a copy of this directory whose `apiFingerprint.lean` drops `(log := .unlogged)`, which v4.35 does not have (`DEVELOPING.md`, *Gotchas*). A first run with the unpatched dumper failed at the dump, after fetching the base's 2,518 oleans from the cache |
+| run | 126 s with `caseStudy.sh 40964 WORKTREE OUTDIR`, run from a copy of this directory whose `apiFingerprint.lean` drops `(log := .unlogged)`, which v4.35 does not have (`DEVELOPING.md`, *Gotchas*). A first run with the unpatched dumper failed at the dump, after fetching the base's 2,518 oleans from the cache. Re-dumped the same day, in 201 s, with the hash change this case study led to (*After the hash change*) |
 
 The PR writes out universes that Lean used to infer: `TopModuleCat R` becomes
 `TopModuleCat.{v} R`, `Scheme` becomes `Scheme.{u}`, `TopCat` becomes `TopCat.{u}`, and so on,
@@ -49,14 +49,17 @@ free, though the author's commits say `TopModuleCat` is done (*What is still fre
 head*). Across the six modules, 209 declarations had a free universe at the base, and 111 do
 at the head, nearly all in `Scheme` and `TopRep`.
 
-**The report gets all of this wrong.** CI's Lean diff says "No declaration differences", which
-is true of names. The comparison says **"Shape: mixed (statement changes + docstring
-changes)"**: 4 statements changed, 39 definition bodies changed, 1 docstring change, and 85
-statements "differing only in instance paths", not counted. None of the 128 is a change, none
-involves an instance path, and the 45 reorders are not reported. The docstring change is a
-`-/` moved onto the line before. Nothing is flagged for attention, which is right. But had the
-PR de-generalised something, the report would have filed it among the 85 as an instance-path
-difference (*What the report says, and why*).
+**The report got all of this wrong, and now gets most of it right.** CI's Lean diff says "No
+declaration differences", which is true of names. As first recorded, the comparison said
+**"Shape: mixed (statement changes + docstring changes)"**: 4 statements changed, 39
+definition bodies changed, 1 docstring change, and 85 statements "differing only in instance
+paths", not counted. None of the 128 is a change, none involves an instance path, and the 45
+reorders were not reported (*What the report said, and why*). Since the dumper and comparator
+were changed the same day, it says **"Shape: mixed (universe reorders + docstring changes)"**:
+the 45 reorders, each as "universes `.{u, v}` → `.{v, u}`", and the docstring, which is a
+`-/` moved onto the line before. Nothing is flagged for attention, which is right. Nothing is
+filed under T2 either, and that is the answer to the review. But a de-generalisation would
+still be filed there, as an instance-path difference (*After the hash change*).
 
 ## How it was checked
 
@@ -67,17 +70,19 @@ constants. A type that mentions `TopModuleCat.instCategory.{u, u_1}` at the base
 `TopModuleCat.instCategory.{v, u}` at the head, because that instance's own universes were
 reordered. The universe arguments are the same, but in another order, so the hash differs.
 
-`univProbe.lean` (in this directory) hashes as the dumper does, but puts each constant's
+`univProbe.lean` (in this directory) hashes as the dumper did, but puts each constant's
 universe arguments in that constant's canonical order, first appearance in its type, and
-normalises each level first. On both sides, for every declaration in the six modules, it also
-records the universes in declared order (`lp`), and the type printed with `pp.universes`
-(`su`). `40964.{base,head}.univ.jsonl` are its output for the 97 declarations in the pruned
-dumps and the 3 reordered ones they leave out.
+normalises each level first. The dumper now does the same: on the 100 names below, its `t`
+and `v` equal the probe's `ct` and `cv` at both commits. On both sides, for every
+declaration in the six modules, the probe also records the universes in declared order
+(`lp`), and the type printed with `pp.universes` (`su`). `40964.{base,head}.univ.jsonl` are
+its output for the 97 declarations in the first recording's pruned dumps and the 3 reordered
+ones they left out.
 
 | | changed at the head |
 |---|---|
-| `t`, the dumper's type hash | 89 |
-| `v`, its value hash | 39 |
+| `t`, the dumper's type hash, before the change | 89 |
+| `v`, its value hash, before the change | 39 |
 | `st` and `pi`, `semhash`'s | 89 and 39, the same declarations |
 | with each constant's universe arguments in canonical order | 1 type and 1 body |
 | also with levels normalised | **none** |
@@ -152,9 +157,9 @@ so it is `{X Y : TopModuleCat.{u_1, u'} S}`, where its neighbours have `v`. Its 
 `structure Hom (X Y : Scheme)` (line 72) and `variable (X : Scheme)` (line 635) still leave the
 universe free, and so do the declarations that use them. The PR changes one line of `TopRep`.
 
-## What the report says, and why
+## What the report said, and why
 
-Each of the 128 items, and why it is there:
+As first recorded, before the hash change. Each of the 128 items, and why it is there:
 
 * **4 statements changed** (T4): `TopModuleCat.hom_smul`, `instLinear`, `instModuleHom` and
   `instSMulHom`. Each diff is one universe renamed, `{S : Type u_1}` → `{S : Type u'}`, since
@@ -171,25 +176,26 @@ Each of the 128 items, and why it is there:
   `/-- … topological space.\n-/` became `/-- … topological space. -/`. The hash covers the
   raw text, so the trailing newline counts.
 
-**T2 is where a de-generalisation would go.** T2 is "the pretty-printed types `s` are equal and
-the hashes differ" (`DESIGN.md`, *Statement tiers*). `s` is printed without universes, and
-`ModuleCat R` shows none. So the review's example, `{X Y : ModuleCat R}` with two universes
-becoming `{X Y : ModuleCat.{v} R}` with one, prints the same and hashes differently: it would
-be filed under *Not counted as changes*, worded as an instance-path difference. That is by the
-rule's construction; none of the recordings has such a case to test it on.
+**T2 is where a de-generalisation would go**, then and now. T2 is "the pretty-printed types `s`
+are equal and the hashes differ" (`DESIGN.md`, *Statement tiers*). `s` is printed without
+universes, and `ModuleCat R` shows none. So the review's example, `{X Y : ModuleCat R}` with
+two universes becoming `{X Y : ModuleCat.{v} R}` with one, prints the same and hashes
+differently: it would be filed under *Not counted as changes*, worded as an instance-path
+difference. That is by the rule's construction; none of the recordings has such a case to
+test it on.
 
 **`semhash` does not help.** Its statement hash moved for the same 89, and its body hash for
 the same 39: it is as sensitive to the order of universe arguments as `t`. It also does not
 canonicalise the order of a `max` (`FINDINGS.md`, *Moves rename universes*).
 
-**CI would show more.** The case study dumps only the modules the PR touches; CI dumps all of
-`Mathlib`. Four modules downstream mention `TopModuleCat` or `TopRep`, all in
+**CI would have shown more.** The case study dumps only the modules the PR touches; CI dumps
+all of `Mathlib`. Four modules downstream mention `TopModuleCat` or `TopRep`, all in
 `RepresentationTheory/Homological/ContCohomology/`, and the PR does not touch them. Dumped on
-both sides, they add 29 statements (T2) and 11 definition bodies, in files the PR does not
-change. With `univProbe.lean`'s hashes, none.
+both sides, they added 29 statements (T2) and 11 definition bodies, in files the PR does not
+change. With `univProbe.lean`'s hashes, which the dumper now computes, none.
 
 **The rollout steps.** The same dumps, with only the fields each step provides
-(`CI_INTEGRATION.md`, *Rollout*; `demo/buildDemo.py`, `at_step`). Nothing needs attention at
+(`CI_INTEGRATION.md`, *Rollout*; `demo/buildDemo.py`, `at_step`). Nothing needed attention at
 any step.
 
 | fields | statements changed | definition bodies changed | not counted (T2) | docstrings |
@@ -198,33 +204,72 @@ any step.
 | step 3: adds `s` | 4 | 39 | 85 | 1 |
 | step 4: adds `semhash` | 4 | 39 | 85 | 1 |
 
-At step 2, with no printed type to compare, every one of the 89 is a statement change.
+At step 2, with no printed type to compare, every one of the 89 was a statement change.
+
+## After the hash change
+
+The same day, the dumper took up the first two of the changes below, and every recording was
+dumped again (`STATUS.md`, *Universe order*). The dumper hashes each constant's universe
+arguments in that constant's canonical order, with every level normalised, and records a
+declaration's declared order as `uo` when it is not the canonical one. The comparator lists a
+change of `uo` under a statement that is otherwise the same as *universe parameters reordered
+under the same name*, its own shape component, not flagged (`DESIGN.md`, *Statement tiers*).
+
+For this PR, at every rollout step, since the class needs neither `s` nor `semhash`:
+
+```text
+SHAPE: mixed: universe reorders + docstring changes
+       45 declarations with their universes reordered; 1 docstring change.
+
+universe parameters reordered under the same name: 45
+    TopModuleCat.Hom.hom  [universes `.{u, v}` → `.{v, u}`]
+    TopModuleCat.coinduced  [universes `.{u, u_1, v}` → `.{v, u, u_1}` (in the head's names)]
+    TopRep.toActionTopModFunc  [universes `.{u, v, w}` → `.{w, u, v}`]
+    …
+```
+
+Both orders are written in the head's names, since the head is what a reviewer reads: under
+the PR, `u` is the ring's universe and `v` the module's. "(in the head's names)" is added when
+the base declared names of its own that would read otherwise, as `coinduced`'s `u_2` for the
+module. Every other type and body hashes the same on both sides, the four statements whose
+universe was renamed `u_1` → `u'` included. `instModuleHom`, which the PR missed, keeps its
+order, ring first, and is not listed.
+
+What is still missing for the review's question: a de-generalisation, which changes a type's
+universes without changing how it prints, would still be T2, *Not counted as changes*,
+worded as an instance path. For this PR, T2 is empty, so the report does answer it. Telling
+the two apart in general needs a hash with levels erased (*What it says about the tool*).
+
+The re-dump also found two reorders in the recorded fixtures that nothing had reported before,
+both real (`FINDINGS.md`, *Moves rename universes*): `LinearMap.pi_comp` in #45302, moved into
+a file that uses `Type*`, and `reflectsColimits_of_natIso` in #44647, now generated by
+`to_dual`.
 
 ## What it says about the tool
 
-* **It can answer the review's question, and today does not.** With the change to the hash
-  below, the report for this PR would list nothing but the docstring, and, with the class after
-  it, the 45 reorders. That nothing else is listed is the answer to the review.
-* **Hash each constant's universe arguments in its canonical order, and normalise levels.**
-  This is the declared-order rule the hash already applies to a declaration's own universes
-  (`DESIGN.md`, *Hashing*), applied to the constants it mentions. It needs each mentioned
-  constant's canonical order, which `univProbe.lean` computes per reference, and the dumper
-  would compute once per constant. Every recording's `t` and `v` would change, so they would
-  all need dumping again, as after the universe fix in `166cab2`. `semhash` needs the same,
-  as a report upstream beside the `max` order.
-* **Report a change of declared order as its own class.** Erasing the order from the hash
-  loses a real change, the one this PR makes. A field for each declaration whose declared
-  order is not its canonical one, and a class like T3r for when it changes: listed, not
-  flagged, worded like "universes now `.{v, u}`: the module's first; explicit `.{…}` uses are
-  affected". For this PR, 45 items.
-* **Tell a universe change from an instance path.** With the hash fixed, a T2 is either an
-  instance path or a real change of universes, a de-generalisation among them. A second type
-  hash that erases universe levels altogether would separate them: same erased hash and a
-  different `t` means only the universes changed. That is the class the review asked for, and
-  it should be listed with the statements changed, not hidden in T2. Printing `s` with
-  `pp.universes` would make the diff show it, but every T2 caused by universe names would then
-  print differently too.
-* **Hash docstrings with their whitespace trimmed**, so a `-/` moved is not "reworded".
+* **It can answer the review's question.** With the two changes below, made on 2026-11-10,
+  the report for this PR lists the 45 reorders and the docstring, and nothing else. That
+  nothing else is listed is the answer to the review.
+* **Done: hash each constant's universe arguments in its canonical order, and normalise
+  levels.** This is the declared-order rule the hash already applied to a declaration's own
+  universes (`DESIGN.md`, *Hashing*), applied to the constants it mentions. The dumper computes
+  each constant's canonical order once, for the 51,675 constants in this PR's import cone
+  whose two orders differ. Every recording was dumped again. `semhash` still needs the same,
+  as a report upstream beside the `max` order: its statement hash still moves for 89 of
+  this PR's declarations, which matters only where the comparator reads it.
+* **Done: report a change of declared order as its own class.** Erasing the order from the
+  hash would lose a real change, the one this PR makes, so the dump records it as `uo`, and
+  the comparator lists a change of it: "universes `.{u, v}` → `.{v, u}`", listed, not
+  flagged. For this PR, 45 items.
+* **Not yet made: tell a universe change from an instance path.** With the hash fixed, a T2
+  is either an instance path or a real change of universes, a de-generalisation among them.
+  A second type hash that erases universe levels altogether would separate them: the same
+  erased hash and a different `t` means only the universes changed. That is the class the
+  review asked for, and it should be listed with the statements changed, not hidden in T2.
+  Printing `s` with `pp.universes` would make the diff show it, but every T2 caused by
+  universe names would then print differently too.
+* **Not yet made: hash docstrings with their whitespace trimmed**, so a `-/` moved is not
+  "reworded".
 * **What is still free is a linter's question**, as the PR's description suggests: it is about
   the head alone, not the difference. The probe answers it here only by a heuristic on the
   printed type.
@@ -239,7 +284,9 @@ At step 2, with no printed type to compare, every one of the 89 is a statement c
 # the head is on v4.35.0-rc4; other files can be symlinks.
 COPY/caseStudy.sh 40964 WORKTREE OUTDIR 1144844f8ec4   # about 2 minutes with the base's oleans on disk
 recordCaseStudy.py OUTDIR 40964
-# Then, in WORKTREE at each side in turn (`runPR.sh` leaves it at the head):
+# Then, in WORKTREE at each side in turn (`runPR.sh` leaves it at the head), after
+# `lake exe cache get` for the six modules, since `--no-build` can miss stale oleans
+# (`DEVELOPING.md`, *Gotchas*):
 lake env lean --run data/case-studies/40964/univProbe.lean OUT.univ.jsonl \
   Mathlib.Algebra.Category.ModuleCat.Topology.Basic Mathlib.Algebra.Category.ModuleCat.Topology.Homology \
   Mathlib.AlgebraicGeometry.Scheme Mathlib.AlgebraicGeometry.Spec \
@@ -254,7 +301,13 @@ and not recorded.
 ## Files
 
 * `40964.{base,head}.jsonl`, `40964.{base,head}.sem.jsonl`: the dumps, pruned to the rows the
-  comparison reads (`pruneDumps.py`), 42 KB of 234 KB each.
+  comparison reads (`pruneDumps.py`), 47 KB of 239 KB each. Re-dumped with the hash change,
+  and pruned again from the full dumps: 103 declarations, which are the 100 below and the
+  three recursors of `Scheme`, kept because their universe was renamed. The first recording
+  had 97, and left out 3 of the 45 reordered declarations, whose rows differed only in what
+  the hash did not then see.
 * `40964.report.txt`, `40964.md`, `40964.json`: the comparison, derived from them by
   `regenFixtures.sh`.
-* `univProbe.lean` and `40964.{base,head}.univ.jsonl`: the universe probe and its output.
+* `univProbe.lean` and `40964.{base,head}.univ.jsonl`: the universe probe and its output, for
+  the 97 declarations of the first recording's pruned dumps and the 3 reordered ones they
+  left out.

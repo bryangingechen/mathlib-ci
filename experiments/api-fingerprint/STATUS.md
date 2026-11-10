@@ -26,9 +26,13 @@ thing that generally needs attention: flagging them is a candidate comparator ch
 
 **#40964, as of 2026-11-10:** recorded at `1144844`, the fourth case study: "explicitly
 specify free universes in `TopCat` and friends", whose one review asks whether anything was
-de-generalised. Nothing was, but the report cannot say so: 128 changes, none real, all from
-universes declared in another order (*The fourth case study*, below). Nothing has been posted
-on the PR. The candidates it raised for the dumper and comparator are for the next session.
+de-generalised. Nothing was, but the report could not say so: 128 changes, none real, all from
+universes declared in another order (*The fourth case study*, below). The user decided to post
+nothing on the PR. Two of the candidates it raised were then made the same day: the type and
+value hashes put each constant's universe arguments in canonical order and normalise levels,
+and a new field `uo` and class list a change of declared order. Every recording was dumped
+again. #40964's report is now the 45 reorders and a docstring, and #44647 and #45302 each show
+one real reorder that nothing had reported (*Universe order*, below).
 
 ## Step 1: JSONL in place of `decls.txt`
 
@@ -449,8 +453,58 @@ when it is not canonical, and report a change of it as a class like T3r, listed,
 a second type hash with levels erased, to tell a universe change from an instance path; trim
 docstrings before hashing.
 
-To pick up: whether to post anything on #40964, and which of the candidates to make. The
-PR has a merge conflict, and its head is a month old.
+Decided the same day: nothing is posted on #40964, and the first two candidates were made
+(*Universe order*, below).
+
+## Universe order (2026-11-10)
+
+The first two of #40964's candidates, made the same day, with every recording dumped again.
+The user chose these two and decided to post nothing on the PR.
+
+* **The hash.** `t` and `v` put each constant's universe arguments in that constant's
+  canonical order, and normalise every level before hashing it (`DESIGN.md`, *Hashing*). The
+  orders are built once over the whole environment (`canonicalArgOrders`): 51,675 constants
+  in #40964's import cone, 47,153 in #45536's. On #40964's 100 probed names, the new `t` and
+  `v` equal `univProbe.lean`'s `ct` and `cv` at both commits.
+* **The field `uo`**, `{d, p}`: the declared universe names and the canonical position of
+  each, when the two orders differ. A step-2 field, since it reads only the type
+  (`CI_INTEGRATION.md`). In the re-dumps it is on 863 of 17,282 distinct rows (5%), 46 bytes
+  each: about 0.8 MB on all of `Mathlib` at that rate, before compression. Not measured, and
+  category theory, where `universe v u` is the rule, will raise it.
+* **The class** *universe parameters reordered under the same name*, its own shape component
+  *universe reorders* (`--expect universe-reorders`), listed, not flagged. Asked only of
+  statements at T1 or T1s, where canonical positions correspond. Both orders are written in
+  the head's names, with "(in the head's names)" when the base's own would read otherwise,
+  or in the base's when the head is canonical. A new deprecation whose universes are
+  reordered gets a note. A de-duplication with only binder permutations and universe reorders
+  beside it keeps its shape.
+* **The re-dump**, by a scratch batch calling `runPR.sh` with each recording's own base, the
+  fork's cache for a case study, `semhash` for the case studies only, and `MATHLIB_CACHE_DIR`
+  in scratch. 42 minutes, #44826's bors-batch head included (828 s). Every recorded row
+  came back the same apart from `t`, `v` and `uo`, and every recorded `semhash` row the same.
+  The fixtures were replaced whole. The case studies were pruned again from the full dumps:
+  a reordered declaration whose hashes had not moved was pruned away before, as 3 of #40964's
+  45 were.
+* **What it changed.** 17 of the 20 recordings classify exactly as before, #45301 too, where
+  `t` moved on 104 rows. #40964's 128 items became the 45 reorders and the docstring. Two
+  fixtures each show one reorder that nothing had reported, both checked against the source
+  and real: `LinearMap.pi_comp` in #45302, from `Type*`, and `reflectsColimits_of_natIso` in
+  #44647, from `to_dual` (`FINDINGS.md`, *Moves rename universes*). `test_fixtures.py` pins
+  both, and `Test40964` the new report. 238 tests.
+
+Not done:
+
+* **T2 still hides a de-generalisation.** `{X Y : ModuleCat R}` → `{X Y : ModuleCat.{v} R}`
+  changes `t` and prints the same. The candidate is a second type hash with levels erased
+  (`data/case-studies/40964/README.md`, *What it says about the tool*).
+* Docstrings are still hashed untrimmed, so #40964's `-/` moved up a line is "reworded".
+* `semantic_hash` still moves for universe reorders of the constants a type mentions, as for
+  the `max` order: one upstream report for both. The comparator reads `st` only where `t`
+  differs, and for proof changes, so it costs nothing now.
+* The canonical order lists universes the type does not mention as declared, so reordering
+  only those goes unseen.
+* The demo page (`demo/demo.html`) was rebuilt with the re-dumped fixtures, but not
+  republished.
 
 ## Environment
 
@@ -459,8 +513,10 @@ PR has a merge conflict, and its head is a month old.
 * **mathlib4 worktrees used by this work:**
   * `.worktrees/api-probe` at mathlib-ci's root (`/.worktrees/` is excluded there), detached.
     It had been removed after re-dumping every recording, and was made again on 2026-11-06 for
-    #45735, and left by #40964's case study on 2026-11-10 at that PR's base `a02a63c`
-    (v4.35.0-rc4), 3.7 GB. `runPR.sh`, `caseStudy.sh` and the `--entries` check reuse it.
+    #45735. The re-dump of 2026-11-10 (*Universe order*) left it at #45735's head `8624772`
+    (v4.36.0-rc2), with that side's oleans, 5.6 GB. `runPR.sh`, `caseStudy.sh` and the
+    `--entries` check reuse it. Before that day's re-dump it was at #40964's base with some of
+    the head's oleans, which `--no-build` did not notice (`DEVELOPING.md`, *Gotchas*).
   * `.worktrees/fix-add-deprecations` in `../mathlib4`, on branch `fix-add-deprecations`
     (above). Source only, no `.lake`.
   * `.worktrees/api-jsonl-check`, which held the full olean cache for step 1's checks, no
@@ -471,8 +527,10 @@ PR has a merge conflict, and its head is a month old.
   Remove each with `git -C ../mathlib4 worktree remove --force PATH`. Phase 1's
   `dedup-probe` worktree no longer exists.
 * **`semantic_hash`** is checked out at `../semantic_hash`.
-* **Disk:** 10 GB free after #40964's case study on 2026-11-10 (14 GB before it), with
-  `~/.cache/mathlib` at 5.1 GB. 31 GB free after #45735's second re-run on 2026-11-07, with
+* **Disk:** 15 GB free after the re-dump of 2026-11-10, with `~/.cache/mathlib` at 5.5 GB
+  and untouched by it: the batch's own cache (2.3 GB) was in scratch, and is deleted. 4 to
+  14 GB free earlier that day, from things outside this work. 10 GB free after #40964's case
+  study on 2026-11-10 (14 GB before it), with `~/.cache/mathlib` at 5.1 GB. 31 GB free after #45735's second re-run on 2026-11-07, with
   `~/.cache/mathlib` at 4.5 GB; it varies with things outside this work (22 GB after the first re-run, 15 GB just
   before it). 31 GB free at the end
   of 2026-11-06; 5 to 11 GB that morning, with the cache at 11 GB.

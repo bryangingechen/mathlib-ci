@@ -49,11 +49,13 @@ def declared_order(row: dict) -> list[int]:
 
 class Test40964:
     """`chore: explicitly specify free universes in TopCat and friends`, at `1144844f8ec4`.
-    CI's Lean diff says "No declaration differences". The comparison lists 128 changes, none of
-    them real: every one comes from 45 declarations whose universes are declared in another
-    order, which `t` ignores for the declaration itself but not for those that mention it. With
-    universe arguments in canonical order and levels normalised (`univProbe.lean`), every type
-    and body is the same, so nothing is de-generalised (`40964/README.md`)."""
+    CI's Lean diff says "No declaration differences". The PR declares the universes of 45
+    declarations in another order, which changes what `foo.{a, b}` binds and is the PR's one
+    change to the API. Recorded with a hash that ignored the declared order of a declaration's
+    own universes but not of those it mentions, the comparison listed 128 changes, none of
+    them real, and not the 45. With universe arguments in canonical order and levels
+    normalised, it lists the 45 and a docstring, and every type and body is the same, so
+    nothing is de-generalised (`40964/README.md`)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
@@ -64,54 +66,60 @@ class Test40964:
         return univ_rows("40964", "base"), univ_rows("40964", "head")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == "mixed: statement changes + docstring changes"
+        assert d.shape() == "mixed: universe reorders + docstring changes"
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "statement": 4, "value": 39, "doc": 1, "noise-stmt": 85}
-        assert {t: len(ns) for t, ns in d.tiers.items() if ns} == {"T4": 4, "T2": 85}
-        assert headline(d) == ("4 statements changed; 39 definition bodies changed; "
-                               "1 docstring change.")
+            "univ-reordered": 45, "doc": 1}
+        assert not any(d.tiers.values())
+        assert headline(d) == "45 declarations with their universes reordered; 1 docstring change."
         assert d.warnings() == []
 
-    def test_statement_diffs_are_a_universe_renamed(self, d: Delta) -> None:
-        """The four T4s print the same but for `S`'s universe, `u_1` at the base and `u'` at
-        the head, since `variable {S : Type*}` became `{S : Type u'}`."""
-        its = d.items["statement"]
-        assert {it.name for it in its} == {
-            "TopModuleCat.hom_smul", "TopModuleCat.instLinear", "TopModuleCat.instModuleHom",
-            "TopModuleCat.instSMulHom"}
-        for it in its:
-            b, h = d.base[it.name]["s"], d.head[it.name]["s"]
-            assert b != h and b.replace("Type u_1", "Type u'") == h, it.name
-
     def test_nothing_de_generalised(self, d: Delta, u: tuple[dict, dict]) -> None:
-        """Every type and body that changed its hash is the same with each constant's universe
-        arguments in canonical order and levels normalised, and has as many universes."""
+        """Every type and body is the same, and each declaration has as many universes. The
+        hashes are `univProbe.lean`'s, which the dumper now computes."""
         ub, uh = u
-        t = [n for n in d.base if n in d.head and d.base[n]["t"] != d.head[n]["t"]]
-        v = [n for n in d.base if n in d.head and d.base[n]["v"] != d.head[n]["v"]]
-        assert (len(t), len(v)) == (89, 39)
-        assert all(ub[n]["ct"] == uh[n]["ct"] and len(ub[n]["lp"]) == len(uh[n]["lp"]) for n in t)
-        assert all(ub[n]["cv"] == uh[n]["cv"] for n in v)
-        # `semhash` is no help: its hashes moved for the same declarations.
-        assert all(st(d.base[n]) != st(d.head[n]) for n in t)
+        both = [n for n in d.base if n in d.head]
+        assert all(d.base[n]["t"] == d.head[n]["t"] and d.base[n]["v"] == d.head[n]["v"]
+                   for n in both)
+        for side, rows in (("base", d.base), ("head", d.head)):
+            pr = u[side == "head"]
+            assert all(rows[n]["t"] == pr[n]["ct"] and rows[n]["v"] == pr[n]["cv"]
+                       for n in rows if n in pr), side
+        assert all(len(ub[n]["lp"]) == len(uh[n]["lp"]) for n in ub)
+        # `semhash` is still no help: its statement hash moved for 89 of them.
+        assert sum(st(d.base[n]) != st(d.head[n]) for n in both) == 89
 
-    def test_universes_reordered(self, u: tuple[dict, dict]) -> None:
+    def test_former_statement_diffs_are_a_universe_renamed(self, d: Delta) -> None:
+        """Four statements were T4, printing the same but for `S`'s universe, `u_1` at the
+        base and `u'` at the head, since `variable {S : Type*}` became `{S : Type u'}`."""
+        for n in ("TopModuleCat.hom_smul", "TopModuleCat.instLinear",
+                  "TopModuleCat.instModuleHom", "TopModuleCat.instSMulHom"):
+            b, h = d.base[n]["s"], d.head[n]["s"]
+            assert b != h and b.replace("Type u_1", "Type u'") == h, n
+            assert d.base[n]["t"] == d.head[n]["t"], n
+
+    def test_universes_reordered(self, d: Delta, u: tuple[dict, dict]) -> None:
         """45 declarations declare their universes in another order, the module's now first,
-        as in `TopModuleCat.{v, u}`. The report shows none of them."""
+        as in `TopModuleCat.{v, u}`. The report lists exactly those the probe finds."""
         ub, uh = u
         moved = {n for n in ub if declared_order(ub[n]) != declared_order(uh[n])}
-        assert len(moved) == 45
+        its = {it.name: it for it in d.items["univ-reordered"]}
+        assert set(its) == moved and len(moved) == 45
         assert (ub["TopModuleCat.Hom.hom"]["lp"], uh["TopModuleCat.Hom.hom"]["lp"]) == \
                (["u", "u_1"], ["v", "u"])
+        assert its["TopModuleCat.Hom.hom"].note == "universes `.{u, v}` → `.{v, u}`"
+        assert its["TopRep.toActionTopModFunc"].note == "universes `.{u, v, w}` → `.{w, u, v}`"
         assert all(uh[n]["lp"][0] in ("v", "w") for n in moved)
         assert all(declared_order(ub[n])[0] == 0 for n in moved)  # the ring's, at the base
+        assert all(d.head[n].get("uo", {}).get("d", uh[n]["lp"]) == uh[n]["lp"] for n in uh)
 
-    def test_instModuleHom_still_free(self, u: tuple[dict, dict]) -> None:
+    def test_instModuleHom_still_free(self, d: Delta, u: tuple[dict, dict]) -> None:
         """The one `TopModuleCat` declaration the PR missed: its module universe is still an
-        auto-bound `u_1`, and its universes are still ring first."""
+        auto-bound `u_1`, and its universes are still ring first, so it is not reordered."""
         h = u[1]["TopModuleCat.instModuleHom"]
         assert h["lp"] == ["u'", "u_1"] and "TopModuleCat.{u_1, u'} S" in h["su"]
         assert u[1]["TopModuleCat.instSMulHom"]["lp"] == ["v", "u'"]
+        assert "TopModuleCat.instModuleHom" not in names_in(d, "univ-reordered")
+        assert "TopModuleCat.instSMulHom" in names_in(d, "univ-reordered")
 
     def test_docstring_is_whitespace(self, d: Delta) -> None:
         """`/-- … space.\n-/` became `/-- … space. -/`; the hash covers the raw text."""
@@ -119,7 +127,8 @@ class Test40964:
                [("AlgebraicGeometry.Spec.topObj", "reworded")]
 
     def test_step_2(self) -> None:
-        """Without `s`, all 89 read as statement changes."""
+        """Without `s`, the same: no statement tier is needed, and `uo` is a step-2 field.
+        With the old hash, all 89 types that moved read as statement changes here."""
         files = paths(CASES / "40964" / "40964")
         base, bmods = load(files["base"])
         head, hmods = load(files["head"])
@@ -127,8 +136,12 @@ class Test40964:
             r.pop("s", None)
         d = compare(base, head, bmods, hmods, parse_date("2026-10-09"))
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "statement": 89, "value": 39, "doc": 1}
+            "univ-reordered": 45, "doc": 1}
         assert d.warnings() == []
+
+
+def names_in(d: Delta, cls: str) -> set[str]:
+    return {it.name for it in d.items.get(cls, [])}
 
 
 class Test45083:

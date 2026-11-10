@@ -249,6 +249,15 @@ what moved.
   `lean -R DIR -o DIR/M.olean DIR/M.lean`, with `DIR` prepended to `lake env`'s `LEAN_PATH`.
   This is what `entriesCheck/check.sh` does.
 * **`nice` is refused in the Claude Code sandbox.**
+* **A worktree's oleans can disagree with its checkout while `lake build --no-build` says
+  everything is up to date.** On 2026-11-10 `.worktrees/api-probe` was checked out at
+  #40964's base, but some of the six modules' oleans were the head's, so a dump by hand read
+  the head's universe names and lines. `cache get` for those modules found 3 files not
+  decompressed and fixed it. `runPR.sh` runs `cache get` before every dump, so it was not
+  affected. Before a dump by hand, run `cache get` for the dumped modules first.
+* **To keep `cache get` off `~/.cache/mathlib`**, set `MATHLIB_CACHE_DIR` to a scratch
+  directory. `cache get` downloads only the files whose trace does not match, and the
+  directory can be emptied between runs. The re-dump of 2026-11-10 did this.
 * **The dumper no longer compiles on v4.35.0-rc3 or rc4**, which #44239 and #44452, and
   #40964's head, are on. Its `--entries` loader passes `setState (log := .unlogged)`, which
   v4.36 added. Those recordings use the full import, so to re-dump them, run a copy of

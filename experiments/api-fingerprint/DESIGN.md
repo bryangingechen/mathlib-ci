@@ -24,7 +24,7 @@ module it prefixes, or only itself with `--exact`.
 
 ### Fields
 
-One JSON object per line. The three optional keys `dep`, `al` and `rs` are left out rather
+One JSON object per line. The optional keys `dep`, `al`, `rs` and `uo` are left out rather
 than written as `null`, because they are rare and a full-`Mathlib` artifact pays for every
 byte 352k times.
 
@@ -43,6 +43,7 @@ byte 352k times.
 | `dep` | `{to, since, text}` from `@[deprecated]` | no | 2 |
 | `al` | `{k, of}` from Batteries' `alias` registry (`aliasExt`); `k` is `plain`, `forward` or `reverse` (`Iff` aliases) | no | 2 |
 | `rs` | `true` for a reserved name realised on demand (`foo.eq_1`, `foo.congr_simp`, …) | no, with `--entries` (see below) | 2 |
+| `uo` | `{d, p}`, when the universe parameters are not declared in canonical order (*Hashing*): the declared names `d`, which is what `foo.{a, b}` binds, and the canonical position of each, `p`. `TopModuleCat.Hom.hom.{v, u}`, whose type mentions `u` first, has `{"d": ["v", "u"], "p": [1, 0]}` | no | 2 |
 | `s` | pretty-printed type, with `--pp` only; feeds the T2 and T3 screens | **yes** | 3 |
 | `l` | the line of the declaration's name (its `selectionRange`); for a generated declaration, the line of the attribute that made it. Left out when there is no declaration range, as for `ctorIdx` and `noConfusionType` | no | 2 |
 
@@ -75,21 +76,29 @@ rename-invariant across declarations. Each declaration is compared with its own 
 the names of the constants it mentions count. What it erases:
 
 * binder names, and `mdata`;
-* universe parameter names. Parameters are numbered by **first appearance in the type**, not
-  by declared order, which `Type*` does not preserve;
+* universe parameter names. Parameters are numbered in **canonical order**: by first
+  appearance in the type, then, for any the type does not mention, as declared. The declared
+  order is not used, since `Type*` does not preserve it;
 * the order of the arguments in a nest of `max`es, hashed as a multiset. Lean orders those
   arguments by parameter *name* when it normalises a level, so renaming universes can swap
-  them. `imax` is not commutative and keeps its order.
+  them. `imax` is not commutative and keeps its order;
+* the declared order of the **constants a term mentions**. Their universe arguments are hashed
+  in each constant's canonical order (`canonicalArgOrders`, computed once for every constant
+  in the environment whose two orders differ);
+* how a level is written. Every level is normalised (`Level.normalize`) before it is hashed,
+  so `(max u v) + 1` and `max (u + 1) (v + 1)` hash alike.
 
-The last two came from #45302 (`FINDINGS.md`, *Moves rename universes*). Binder explicitness
-is kept: `{a}` → `(a)` breaks callers.
+The second and third came from #45302 (`FINDINGS.md`, *Moves rename universes*), the last two
+from #40964. Writing `TopModuleCat.{v} R` for `TopModuleCat R` reordered 45 declarations'
+universes, and moved the hashes of 128 declarations that mention them with nothing else
+changed (`data/case-studies/40964/README.md`). Binder explicitness is kept: `{a}` → `(a)`
+breaks callers.
 
-Not erased, though the same argument applies: the declared order of the universes of the
-constants a type mentions, which fixes the order of their universe arguments, and how a level
-is written (`(max u v) + 1` against `max (u + 1) (v + 1)`). #40964 reordered 45
-declarations' universes, and so moved the hashes of 128 declarations that mention them, with
-nothing else changed (`data/case-studies/40964/README.md`). And the declared order is not only
-noise: it is what `foo.{a, b}` binds, so a change to it is an API change that nothing reports.
+The declared order is erased from the hash but not from the dump, because it is what
+`foo.{a, b}` binds: `uo` records it wherever it is not the canonical order. That was 51,675 of
+the constants in #40964's import cone, and 132 of the 533 declarations in its six modules. A
+change to it is reported as its own class (*Change classes*). The canonical order lists
+universes the type does not mention as declared, so reordering only those is not seen.
 
 The hasher has no memoisation. That is fine for types and definition bodies, because Lean
 lifts nested proofs into `foo._proof_n`, so they appear as constant references. On `Mathlib`
@@ -310,6 +319,13 @@ Weaknesses, both found by the sweep (`FINDINGS.md`):
 The sound replacement is definitional equality. `CI_INTEGRATION.md`, *Open questions*, has the
 three routes.
 
+**Universe order.** A statement that passes T1 or T1s can still declare its universes in
+another order. That changes what explicit universe arguments, `foo.{a, b}`, bind, so it is
+listed (`universe_reorder`): "universes `.{u, v}` → `.{v, u}`", both orders written in the
+head's names, or in the base's when the head is in canonical order. It is not asked below
+T1s, because canonical positions follow the type: reordering binders (T3r) can reorder them
+while the declared order, and so what `foo.{a, b}` binds, stays the same.
+
 ### Change classes
 
 Every difference lands in exactly one class (`CLASSES` in `compareApi.py`). Each class
@@ -325,6 +341,7 @@ belongs to a shape component, or to none for noise.
 | statements changed under the same name (T4) | statement changes | when the old statement moved to another name; otherwise listed first, open, with a diff | 3 (held back in step 2) |
 | binders permuted under the same name (T3) | binder permutations | no | 3 |
 | arguments reordered under the same name (T3r) | binder permutations | no | 3 |
+| universe parameters reordered under the same name (*Statement tiers*) | universe reorders | no | 2 |
 | definition bodies changed | statement changes | no | 2 |
 | attribute-generated → hand-written | statement changes | no | 2 |
 | newly deprecated | deprecations | when a deprecation check fails (below) | 2 |
@@ -401,7 +418,8 @@ How differences are assigned:
 For each new deprecation, the comparator checks what a reviewer checks today:
 
 * **The old name still states what it stated at the merge base.** T1, T1s and T2 pass; T3r,
-  T3 and T4 are flagged. Lean's own `+typeChanged` warning cannot make this check: it compares the
+  T3 and T4 are flagged. Universes declared in another order are noted, not flagged: "the old
+  name's universes `.{u, v}` → `.{v, u}`". Lean's own `+typeChanged` warning cannot make this check: it compares the
   alias with its target, both in the head environment, so a rename that also changed the
   statement passes.
 * **For a plain `alias`, the old declaration's attributes and docstring reached the new name.**

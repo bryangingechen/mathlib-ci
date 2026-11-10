@@ -1,7 +1,10 @@
 base 45302.base.jsonl: 423 declarations
 head 45302.head.jsonl: 423 declarations
-SHAPE: mixed: moves + docstring changes
-       15 moves; 2 module docstring changes; 3 proofs changed.
+SHAPE: mixed: universe reorders + moves + docstring changes
+       1 declaration with its universes reordered; 15 moves; 2 module docstring changes; 3 proofs changed.
+
+universe parameters reordered under the same name: 1
+    LinearMap.pi_comp  [universes `.{u, w, x, y, i}` → `.{u, w, y, x, i}` (in the base's names)]
 
 moved to another module: 15
     LinearMap.coe_proj  [Mathlib.LinearAlgebra.Pi → Mathlib.Algebra.Module.Pi]

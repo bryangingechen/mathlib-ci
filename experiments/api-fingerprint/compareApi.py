@@ -27,12 +27,18 @@ in real `to_dual` work and neither is an API change worth failing on:
 
 T2 is a screen, not a proof; see CI_INTEGRATION.md, *Open questions*, for the exact (defeq)
 alternatives.
+
 T3 is detected textually here -- the pretty-printed types agree after swapping two
 single-letter variable names and re-sorting each binder group -- which is adequate for a
 prototype and not for a gate. So is T3r: the leading telescope of each pretty-printed type
 (`∀ …,` for a theorem, `… →` for a definition) is split into one binder per name, and the two
 must agree as multisets, with the same body, up to a renaming of universes and the automatic
 names of instance binders.
+
+A statement that passes T1 or T1s can still have its universe parameters declared in another
+order, which is what explicit universe arguments, `foo.{a, b}`, bind. The dump records that
+order as `uo` wherever it is not the canonical one that the type hash numbers by, and such a
+change is listed on its own (`universe_reorder`).
 
 Usage:
   compareApi.py BASE.jsonl HEAD.jsonl [--sem BASE.sem.jsonl HEAD.sem.jsonl]
@@ -317,6 +323,45 @@ def classify_statement(b, h):
     return "T4", f"{bp}\n        -> {hp}"
 
 
+def universe_reorder(b: dict, h: dict) -> tuple[list[str], list[str], str] | None:
+    """If `h` declares the universes of `b` in another order: both declared orders, written in
+    one side's names, and the side to name in the note ("" for none).
+
+    `uo` is `{d, p}`, the declared names and the canonical position of each, recorded only
+    when the declared order is not the canonical one. Positions in canonical order correspond
+    across the two sides only when the types agree, so this is asked only of statements that
+    passed T1 or T1s.
+
+    Both orders are written in the head's names, or in the base's when the head is canonical
+    and so records none. A name can change meaning while it keeps its place: in #44647 both
+    sides declare `.{w', w, …}`, and `w'` went from the second argument of
+    `ReflectsColimitsOfSize` to the first. So the note says "in the head's names" whenever the
+    base recorded names of its own that would read otherwise."""
+    bo, ho = b.get("uo"), h.get("uo")
+    if not (bo or ho) or (bo and ho and bo["p"] == ho["p"]):
+        return None
+    named, side = (ho, "head") if ho else (bo, "base")
+    n = len(named["p"])
+    if any(o and len(o["p"]) != n for o in (bo, ho)):
+        return None
+    canon = [""] * n
+    for name, pos in zip(named["d"], named["p"]):
+        canon[pos] = name
+    before, after = ([canon[p] for p in o["p"]] if o else canon for o in (bo, ho))
+    if before == after:
+        return None
+    if side == "head" and not (bo and bo["d"] != before):
+        side = ""  # the base's own names, if it recorded any, read the same
+    return before, after, side
+
+
+def describe_universe_reorder(before: list[str], after: list[str], side: str) -> str:
+    """"universes `.{u, v}` → `.{v, u}`", with "(in the head's names)" when the base's own
+    names would read otherwise."""
+    old, new = (", ".join(us) for us in (before, after))
+    return f"universes `.{{{old}}}` → `.{{{new}}}`" + (f" (in the {side}'s names)" if side else "")
+
+
 def sem_of(row: dict, key: str):
     return (row.get("sem") or {}).get(key)
 
@@ -366,6 +411,7 @@ CLASSES = {
     "statement":       ("statements changed under the same name", "statement changes"),
     "permuted":        ("binders permuted under the same name (T3)", "binder permutations"),
     "reordered":       ("arguments reordered under the same name (T3r)", "binder permutations"),
+    "univ-reordered":  ("universe parameters reordered under the same name", "universe reorders"),
     "value":           ("definition bodies changed", "statement changes"),
     "undedup":         ("attribute-generated -> hand-written", "statement changes"),
     "deprecated":      ("newly deprecated", "deprecations"),
@@ -402,6 +448,8 @@ COUNT_WORDS = {
     "statement": ("statement changed", "statements changed"),
     "permuted": ("binder permutation", "binder permutations"),
     "reordered": ("statement with arguments reordered", "statements with arguments reordered"),
+    "univ-reordered": ("declaration with its universes reordered",
+                       "declarations with their universes reordered"),
     "value": ("definition body changed", "definition bodies changed"),
     "undedup": ("generated declaration made hand-written", "generated declarations made hand-written"),
     "deprecated": ("deprecation", "deprecations"),
@@ -428,6 +476,7 @@ COMPONENTS = {
     "removals": "removals-without-deprecation",
     "statement changes": "statement-changes",
     "binder permutations": "binder-permutations",
+    "universe reorders": "universe-reorders",
     "deprecations": "deprecations",
     "deprecation removal": "deprecation-removal",
     "additions": "additions",
@@ -468,10 +517,11 @@ class Delta:
 
     def shape(self) -> str:
         comps = self.components()
-        # A generated dual binds its variables in swapped roles (DESIGN.md, T3), so
-        # permutations are part of what a de-duplication looks like rather than a second kind
-        # of change.
-        if set(comps) == {"de-duplication", "binder permutations"}:
+        # A generated dual binds its variables in swapped roles (DESIGN.md, T3), and can declare
+        # its universes in another order than the hand-written one did (#44647), so both are
+        # part of what a de-duplication looks like rather than a second kind of change.
+        if "de-duplication" in comps and set(comps) <= {"de-duplication", "binder permutations",
+                                                        "universe reorders"}:
             return "de-duplication"
         # Proofs change alongside almost anything; they shape a PR only when they are all of it.
         if len(comps) > 1 and "proof changes" in comps:
@@ -730,6 +780,8 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         wrote_protected = False  # the warning already says to write `protected alias`
         tier, detail = statement_tier(b, h)
         it.tier = tier
+        if tier in ("T1", "T1s") and (u := universe_reorder(b, h)):
+            it.note += f"; the old name's {describe_universe_reorder(*u)}"
         if tier == "T3":
             it.warn = f"statement under the old name has {detail}"
         elif tier == "T3r":
@@ -1005,6 +1057,8 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             delta.add("permuted", Item(n, detail, tier=tier))
         elif tier == "T3r":
             delta.add("reordered", Item(n, detail, tier=tier))
+        elif tier in ("T1", "T1s") and (u := universe_reorder(b, h)):
+            delta.add("univ-reordered", Item(n, describe_universe_reorder(*u), tier=tier))
         elif tier == "T4" and n in moved_to:
             a, k = moved_to[n], took_over.get(n)
             now = f"now states what {k} did" if k else "now states something else"

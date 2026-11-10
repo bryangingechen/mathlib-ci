@@ -22,7 +22,7 @@ Two such dumps (merge base and PR head) are compared by `compareApi.py`.
 |-----|---------|
 | `n` | declaration name |
 | `k` | kind: `thm` / `def` / `ax` / `ind` / `ctor` / `rec` / `opaq` / `quot` |
-| `t` | hash of the type, normalised up to binder names, universe-param names and `mdata` |
+| `t` | hash of the type, normalised up to binder names, universe-param names and their declared order, how a level is written, and `mdata` |
 | `v` | hash of the value; `null` for theorems (any proof that typechecks is as good) |
 | `d` | hash of the docstring; `null` if undocumented |
 | `a` | sorted list of load-bearing attributes (see `probeAttrs`) |
@@ -34,10 +34,13 @@ Two such dumps (merge base and PR head) are compared by `compareApi.py`.
 | `dep` | `{to, since, text}` from `@[deprecated]` — omitted when not deprecated |
 | `al` | `{k, of}` from Batteries' `alias` registry (`k` is `plain`/`forward`/`reverse`) — omitted when not an alias |
 | `rs` | `true` for a reserved name realised on demand (`foo.eq_1`, `foo.congr_simp`, …) — omitted otherwise |
+| `uo` | `{d, p}`: the universe parameters in declared order (`d`, what `foo.{a, b}` binds) and the position of each in canonical order (`p`) — omitted when the two orders agree |
 | `l` | line of the declaration's name in its module's source (its `selectionRange`); for an attribute-generated declaration, the line of the attribute — omitted when it has no declaration range. Not an API property: never compared, only used to link to the source |
 
 The optional keys are left out rather than written as `null` because they are rare (for `l`,
-its absence is), and a full-`Mathlib` artifact pays for every byte 352k times.
+its absence is), and a full-`Mathlib` artifact pays for every byte 352k times. A universe's
+canonical position is its order of first appearance in the type, then, for those the type
+does not mention, its declared order: `t` and `v` number universes by it.
 
 After the declarations, one line per *module* under the roots:
 
@@ -82,6 +85,14 @@ universe-parameter names and `mdata` are noise and are erased. So are the declar
 universe parameters and the order of arguments to a universe `max`, both of which change
 when `Type u` becomes `Type*` (see `hashLvl` and `collect`).
 
+The declared order of the *constants a term mentions* is erased too: their universe arguments
+are hashed in each constant's canonical order (`canonicalArgOrders`), and every level is
+normalised first, so that `(max u v) + 1` and `max (u + 1) (v + 1)` hash alike. #40964 wrote
+`TopModuleCat.{v} R` for `TopModuleCat R` and so reordered the universes of 45 declarations,
+which moved the hashes of 128 that mention them, with nothing else changed. The declared
+order is not noise, though, since it is what `foo.{a, b}` binds: it is recorded as `uo`, and a
+change to it is reported on its own.
+
 This is a naive recursive hasher with no memoisation. It is cheap on types and on the
 values of ordinary definitions (Lean lifts nested proofs out into `foo._proof_n`
 theorems, which appear here as plain constant references). It would need
@@ -108,20 +119,46 @@ private partial def hashLvl (lp : List Name) : Level → UInt64
   | .param n => mixHash 29 (hash ((lp.findIdx? (· == n)).getD 9999))
   | .mvar _ => 31
 
-private partial def hashE (lp : List Name) : Expr → UInt64
+/-- A constant's universe parameters in canonical order: first appearance in its type, then
+the rest as declared. The traversal order depends only on the term's structure. -/
+def canonicalLevelParams (ci : ConstantInfo) : List Name :=
+  let seen := (collectLevelParams {} ci.type).params.toList
+  seen ++ ci.levelParams.filter (!seen.contains ·)
+
+/-- For each constant whose declared and canonical orders differ, the declared position of each
+of its universe parameters, in canonical order. Built once over the whole environment, as for
+the simp set: per reference it would be a walk of the constant's type each time. -/
+def canonicalArgOrders (env : Environment) : NameMap (Array Nat) :=
+  env.constants.fold (init := {}) fun m n ci =>
+    if ci.levelParams.length < 2 then m else
+    let canon := canonicalLevelParams ci
+    if canon == ci.levelParams then m else m.insert n (canon.toArray.map ci.levelParams.idxOf)
+
+/-- `us`, the universe arguments of `n` in its declared order, in its canonical order. -/
+private def canonicalArgs (orders : NameMap (Array Nat)) (n : Name) (us : List Level) :
+    List Level :=
+  if us.length < 2 then us else
+  match orders.find? n with
+  | some o => if o.size == us.length then o.toList.map (us[·]!) else us
+  | none => us
+
+private partial def hashE (orders : NameMap (Array Nat)) (lp : List Name) : Expr → UInt64
   | .bvar i => mixHash 2 (hash i)
   | .fvar _ => 3
   | .mvar _ => 5
-  | .sort l => mixHash 7 (hashLvl lp l)
-  | .const n us =>
-    mixHash 11 (mixHash (hash n) (us.foldl (init := 0) fun h u => mixHash h (hashLvl lp u)))
-  | .app f a => mixHash 13 (mixHash (hashE lp f) (hashE lp a))
-  | .lam _ d b bi => mixHash 41 (mixHash (hashE lp d) (mixHash (hashE lp b) (hashBI bi)))
-  | .forallE _ d b bi => mixHash 43 (mixHash (hashE lp d) (mixHash (hashE lp b) (hashBI bi)))
-  | .letE _ t v b _ => mixHash 47 (mixHash (hashE lp t) (mixHash (hashE lp v) (hashE lp b)))
+  | .sort l => mixHash 7 (hashLvl lp l.normalize)
+  | .const n us => mixHash 11 (mixHash (hash n)
+      ((canonicalArgs orders n us).foldl (init := 0) fun h u => mixHash h (hashLvl lp u.normalize)))
+  | .app f a => mixHash 13 (mixHash (hashE orders lp f) (hashE orders lp a))
+  | .lam _ d b bi =>
+    mixHash 41 (mixHash (hashE orders lp d) (mixHash (hashE orders lp b) (hashBI bi)))
+  | .forallE _ d b bi =>
+    mixHash 43 (mixHash (hashE orders lp d) (mixHash (hashE orders lp b) (hashBI bi)))
+  | .letE _ t v b _ =>
+    mixHash 47 (mixHash (hashE orders lp t) (mixHash (hashE orders lp v) (hashE orders lp b)))
   | .lit l => mixHash 53 (hash l)
-  | .mdata _ e => hashE lp e
-  | .proj s i e => mixHash 59 (mixHash (hash s) (mixHash (hash i) (hashE lp e)))
+  | .mdata _ e => hashE orders lp e
+  | .proj s i e => mixHash 59 (mixHash (hash s) (mixHash (hash i) (hashE orders lp e)))
 
 /-! ## Attribute read-back
 
@@ -375,6 +412,9 @@ structure Fingerprint where
   aliasOf    : Option Json
   reserved   : Bool
   line       : Option Nat
+  /-- The universe parameters in declared order, and the canonical position of each, when the
+  two orders differ. -/
+  univOrder  : Option (List Name × List Nat)
 
 def declKind : ConstantInfo → String
   | .axiomInfo _ => "ax" | .defnInfo _ => "def" | .thmInfo _ => "thm"
@@ -423,21 +463,22 @@ def collect (roots : Array Name) (exact withPP entries : Bool) :
       pure (probeAttrs simpThms extNms simpSets)
   -- A full-`Mathlib` walk takes minutes and writes nothing until it ends; without this
   -- there is no way to tell a slow run from a hung one.
+  let orders := canonicalArgOrders env
   let t0 ← IO.monoMsNow
+  IO.eprintln s!"{orders.size} constants declare their universes out of canonical order"
   let mut seen := 0
   let mut out : Array (Name × Fingerprint) := #[]
   for (n, ci) in env.constants.toList do
     unless isReasonable n ci && inAnyRoot env roots exact n do continue
-    -- Number universe parameters by first appearance in the type, not by declared order:
-    -- `universe v u` and `universe u v` declare the same lemma, and `Type*` picks yet
-    -- another order. The traversal order depends only on the term's structure.
-    let seenInType := (collectLevelParams {} ci.type).params.toList
-    let lp := seenInType ++ ci.levelParams.filter (!seenInType.contains ·)
+    -- Number universe parameters canonically, not by declared order: `universe v u` and
+    -- `universe u v` declare the same lemma, and `Type*` picks yet another order. The declared
+    -- order is recorded on its own, as `uo`.
+    let lp := canonicalLevelParams ci
     let ppType ← if withPP then (some ∘ toString) <$> ppExpr ci.type else pure none
     out := out.push (n, {
       kind := declKind ci
-      typeHash := hashE lp ci.type
-      valHash := if ci.isTheorem then none else ci.value?.map (hashE lp)
+      typeHash := hashE orders lp ci.type
+      valHash := if ci.isTheorem then none else ci.value?.map (hashE orders lp)
       docHash := (← findDocString? env n).map hash
       attrs := ← attrsOf n
       isProt := isProtected env n
@@ -451,7 +492,9 @@ def collect (roots : Array Name) (exact withPP entries : Bool) :
       -- The name's line rather than the start of `range`, which is the docstring's: a link
       -- should land on `theorem foo …`, with the docstring and attributes just above it.
       -- `findDeclarationRanges?` gives a recursor or `noConfusion` its inductive's range.
-      line := (← findDeclarationRanges? n).map (·.selectionRange.pos.line) })
+      line := (← findDeclarationRanges? n).map (·.selectionRange.pos.line)
+      univOrder := if lp == ci.levelParams then none
+        else some (ci.levelParams, ci.levelParams.map lp.idxOf) })
     seen := seen + 1
     if seen % 25000 == 0 then
       IO.eprintln s!"  … {seen} declarations in {(← IO.monoMsNow) - t0} ms"
@@ -474,6 +517,8 @@ def render (n : Name) (f : Fingerprint) : String :=
     ++ (f.deprecation.map ("dep", ·)).toList
     ++ (f.aliasOf.map ("al", ·)).toList
     ++ (if f.reserved then [("rs", Json.bool true)] else [])
+    ++ (f.univOrder.map fun (d, p) =>
+        ("uo", Json.mkObj [("d", toJson (d.map toString)), ("p", toJson p)])).toList
     ++ (f.line.map (("l", toJson ·))).toList) |>.compress
 
 /-! ## Driver -/

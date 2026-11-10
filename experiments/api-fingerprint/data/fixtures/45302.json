@@ -1,8 +1,8 @@
 {
  "sha": "8000f01d29bcdc39ff67a1a4248cc10adcf9ebb0",
- "shape": "mixed: moves + docstring changes",
+ "shape": "mixed: universe reorders + moves + docstring changes",
  "shape_key": "mixed",
- "headline": "15 moves; 2 module docstring changes; 3 proofs changed.",
+ "headline": "1 declaration with its universes reordered; 15 moves; 2 module docstring changes; 3 proofs changed.",
  "declarations": {
   "base": 423,
   "head": 423
@@ -139,6 +139,13 @@
      "Mathlib.LinearAlgebra.Pi",
      "Mathlib.Algebra.Module.Pi"
     ]
+   }
+  ],
+  "univ-reordered": [
+   {
+    "name": "LinearMap.pi_comp",
+    "note": "universes `.{u, w, x, y, i}` → `.{u, w, y, x, i}` (in the base's names)",
+    "tier": "T1"
    }
   ],
   "mod-doc": [

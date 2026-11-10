@@ -1,8 +1,8 @@
 {
  "sha": "2141ed604fd7464c04eac5283a5ba2ea7123e226",
- "shape": "mixed: docstring changes + de-duplication",
+ "shape": "mixed: universe reorders + docstring changes + de-duplication",
  "shape_key": "mixed",
- "headline": "10 docstring changes; 51 declarations now generated; 6 proofs changed.",
+ "headline": "1 declaration with its universes reordered; 10 docstring changes; 51 declarations now generated; 6 proofs changed.",
  "declarations": {
   "base": 216,
   "head": 216
@@ -224,6 +224,13 @@
    },
    {
     "name": "CategoryTheory.Limits.reflectsColimit_of_iso_diagram"
+   }
+  ],
+  "univ-reordered": [
+   {
+    "name": "CategoryTheory.Limits.reflectsColimits_of_natIso",
+    "note": "universes `.{w, w', v₁, v₂, u₁, u₂}` → `.{w', w, v₁, v₂, u₁, u₂}` (in the head's names)",
+    "tier": "T1"
    }
   ]
  }
