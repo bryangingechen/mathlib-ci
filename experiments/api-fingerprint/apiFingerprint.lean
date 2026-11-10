@@ -23,8 +23,9 @@ Two such dumps (merge base and PR head) are compared by `compareApi.py`.
 | `n` | declaration name |
 | `k` | kind: `thm` / `def` / `ax` / `ind` / `ctor` / `rec` / `opaq` / `quot` |
 | `t` | hash of the type, normalised up to binder names, universe-param names and their declared order, how a level is written, and `mdata` |
+| `te` | hash of the type with every universe level erased: the same `te` and a different `t` mean that only the universes changed |
 | `v` | hash of the value; `null` for theorems (any proof that typechecks is as good) |
-| `d` | hash of the docstring; `null` if undocumented |
+| `d` | hash of the docstring, with leading and trailing whitespace trimmed; `null` if undocumented |
 | `a` | sorted list of load-bearing attributes (see `probeAttrs`) |
 | `p` | `protected`? |
 | `x` | translation provenance: the declaration this one is a translation of, if any |
@@ -35,12 +36,14 @@ Two such dumps (merge base and PR head) are compared by `compareApi.py`.
 | `al` | `{k, of}` from Batteries' `alias` registry (`k` is `plain`/`forward`/`reverse`) — omitted when not an alias |
 | `rs` | `true` for a reserved name realised on demand (`foo.eq_1`, `foo.congr_simp`, …) — omitted otherwise |
 | `uo` | `{d, p}`: the universe parameters in declared order (`d`, what `foo.{a, b}` binds) and the position of each in canonical order (`p`) — omitted when the two orders agree |
+| `nu` | the number of universe parameters — omitted when there are none |
 | `l` | line of the declaration's name in its module's source (its `selectionRange`); for an attribute-generated declaration, the line of the attribute — omitted when it has no declaration range. Not an API property: never compared, only used to link to the source |
 
 The optional keys are left out rather than written as `null` because they are rare (for `l`,
-its absence is), and a full-`Mathlib` artifact pays for every byte 352k times. A universe's
-canonical position is its order of first appearance in the type, then, for those the type
-does not mention, its declared order: `t` and `v` number universes by it.
+its absence is; `nu` is left out when it is 0), and a full-`Mathlib` artifact pays for every
+byte 352k times. A universe's canonical position is its order of first appearance in the type,
+then, for those the type does not mention, its declared order: `t` and `v` number universes by
+it.
 
 After the declarations, one line per *module* under the roots:
 
@@ -48,7 +51,7 @@ After the declarations, one line per *module* under the roots:
 |-----|---------|
 | `mod` | module name |
 | `dm` | `{since, text}` from `deprecated_module`, or `null` |
-| `md` | hash of the module docstrings, or `null` if there are none |
+| `md` | hash of the module docstrings, each trimmed, or `null` if there are none |
 | `imp` | the module's imports — only for deprecated modules, where they name the replacement |
 | `src` | hash of the module's source file, found through `LEAN_SRC_PATH`, or `null` if it is not there. Two sides' hashes differ exactly when the file is in the PR's diff. Never reported as a change |
 
@@ -92,6 +95,11 @@ normalised first, so that `(max u v) + 1` and `max (u + 1) (v + 1)` hash alike. 
 which moved the hashes of 128 that mention them, with nothing else changed. The declared
 order is not noise, though, since it is what `foo.{a, b}` binds: it is recorded as `uo`, and a
 change to it is reported on its own.
+
+A second type hash, `te`, erases universe levels altogether. Where `t` differs and `te` does
+not, only the universes changed: a de-generalisation such as `{X Y : ModuleCat R}` →
+`{X Y : ModuleCat.{v} R}`, which ties two universes together, pretty-prints the same, and
+would otherwise read as an instance-path difference.
 
 This is a naive recursive hasher with no memoisation. It is cheap on types and on the
 values of ordinary definitions (Lean lifts nested proofs out into `foo._proof_n`
@@ -142,23 +150,24 @@ private def canonicalArgs (orders : NameMap (Array Nat)) (n : Name) (us : List L
   | some o => if o.size == us.length then o.toList.map (us[·]!) else us
   | none => us
 
-private partial def hashE (orders : NameMap (Array Nat)) (lp : List Name) : Expr → UInt64
+/-- The structural hash. With `erase`, universe levels are left out altogether: sorts hash
+alike, and so do a constant's instances at any universes. -/
+private partial def hashE (orders : NameMap (Array Nat)) (lp : List Name) (erase : Bool) :
+    Expr → UInt64
   | .bvar i => mixHash 2 (hash i)
   | .fvar _ => 3
   | .mvar _ => 5
-  | .sort l => mixHash 7 (hashLvl lp l.normalize)
-  | .const n us => mixHash 11 (mixHash (hash n)
-      ((canonicalArgs orders n us).foldl (init := 0) fun h u => mixHash h (hashLvl lp u.normalize)))
-  | .app f a => mixHash 13 (mixHash (hashE orders lp f) (hashE orders lp a))
-  | .lam _ d b bi =>
-    mixHash 41 (mixHash (hashE orders lp d) (mixHash (hashE orders lp b) (hashBI bi)))
-  | .forallE _ d b bi =>
-    mixHash 43 (mixHash (hashE orders lp d) (mixHash (hashE orders lp b) (hashBI bi)))
-  | .letE _ t v b _ =>
-    mixHash 47 (mixHash (hashE orders lp t) (mixHash (hashE orders lp v) (hashE orders lp b)))
+  | .sort l => if erase then 7 else mixHash 7 (hashLvl lp l.normalize)
+  | .const n us => mixHash 11 (mixHash (hash n) <| if erase then 0 else
+      (canonicalArgs orders n us).foldl (init := 0) fun h u => mixHash h (hashLvl lp u.normalize))
+  | .app f a => mixHash 13 (mixHash (go f) (go a))
+  | .lam _ d b bi => mixHash 41 (mixHash (go d) (mixHash (go b) (hashBI bi)))
+  | .forallE _ d b bi => mixHash 43 (mixHash (go d) (mixHash (go b) (hashBI bi)))
+  | .letE _ t v b _ => mixHash 47 (mixHash (go t) (mixHash (go v) (go b)))
   | .lit l => mixHash 53 (hash l)
-  | .mdata _ e => hashE orders lp e
-  | .proj s i e => mixHash 59 (mixHash (hash s) (mixHash (hash i) (hashE orders lp e)))
+  | .mdata _ e => go e
+  | .proj s i e => mixHash 59 (mixHash (hash s) (mixHash (hash i) (go e)))
+where go := hashE orders lp erase
 
 /-! ## Attribute read-back
 
@@ -391,7 +400,8 @@ def moduleJson (env : Environment) (idx : ModuleIdx) (mod : Name) (src : Option 
      ("dm", match dm? with
        | some e => Json.mkObj [("since", opt e.since?), ("text", opt e.message?)]
        | none => .null),
-     ("md", if docs.isEmpty then .null else toJson (toString (hash (docs.map (·.doc)).toList))),
+     ("md", if docs.isEmpty then .null
+       else toJson (toString (hash (docs.map (·.doc.trimAscii.copy)).toList))),
      ("src", opt (src.map toString))]
     ++ if imps.isEmpty then [] else [("imp", Json.arr imps)]
 
@@ -400,6 +410,8 @@ def moduleJson (env : Environment) (idx : ModuleIdx) (mod : Name) (src : Option 
 structure Fingerprint where
   kind       : String
   typeHash   : UInt64
+  /-- `typeHash` with universe levels erased. -/
+  typeHashErased : UInt64
   valHash    : Option UInt64
   docHash    : Option UInt64
   attrs      : Array String
@@ -415,6 +427,7 @@ structure Fingerprint where
   /-- The universe parameters in declared order, and the canonical position of each, when the
   two orders differ. -/
   univOrder  : Option (List Name × List Nat)
+  univCount  : Nat
 
 def declKind : ConstantInfo → String
   | .axiomInfo _ => "ax" | .defnInfo _ => "def" | .thmInfo _ => "thm"
@@ -477,9 +490,12 @@ def collect (roots : Array Name) (exact withPP entries : Bool) :
     let ppType ← if withPP then (some ∘ toString) <$> ppExpr ci.type else pure none
     out := out.push (n, {
       kind := declKind ci
-      typeHash := hashE orders lp ci.type
-      valHash := if ci.isTheorem then none else ci.value?.map (hashE orders lp)
-      docHash := (← findDocString? env n).map hash
+      typeHash := hashE orders lp (erase := false) ci.type
+      typeHashErased := hashE orders lp (erase := true) ci.type
+      valHash := if ci.isTheorem then none else ci.value?.map (hashE orders lp (erase := false))
+      -- Trimmed: #40964 moved a docstring's `-/` up onto its last line, which changed only the
+      -- trailing whitespace. Lean keeps it on v4.35, and since v4.36 in a Verso docstring.
+      docHash := (← findDocString? env n).map (hash ·.trimAscii.copy)
       attrs := ← attrsOf n
       isProt := isProtected env n
       translFrom := back.find? n
@@ -494,7 +510,8 @@ def collect (roots : Array Name) (exact withPP entries : Bool) :
       -- `findDeclarationRanges?` gives a recursor or `noConfusion` its inductive's range.
       line := (← findDeclarationRanges? n).map (·.selectionRange.pos.line)
       univOrder := if lp == ci.levelParams then none
-        else some (ci.levelParams, ci.levelParams.map lp.idxOf) })
+        else some (ci.levelParams, ci.levelParams.map lp.idxOf)
+      univCount := ci.levelParams.length })
     seen := seen + 1
     if seen % 25000 == 0 then
       IO.eprintln s!"  … {seen} declarations in {(← IO.monoMsNow) - t0} ms"
@@ -506,6 +523,7 @@ def render (n : Name) (f : Fingerprint) : String :=
     ("n", toJson n.toString),
     ("k", toJson f.kind),
     ("t", toJson (toString f.typeHash)),
+    ("te", toJson (toString f.typeHashErased)),
     ("v", optStr (f.valHash.map toString)),
     ("d", optStr (f.docHash.map toString)),
     ("a", toJson f.attrs),
@@ -519,6 +537,7 @@ def render (n : Name) (f : Fingerprint) : String :=
     ++ (if f.reserved then [("rs", Json.bool true)] else [])
     ++ (f.univOrder.map fun (d, p) =>
         ("uo", Json.mkObj [("d", toJson (d.map toString)), ("p", toJson p)])).toList
+    ++ (if f.univCount == 0 then [] else [("nu", toJson f.univCount)])
     ++ (f.line.map (("l", toJson ·))).toList) |>.compress
 
 /-! ## Driver -/

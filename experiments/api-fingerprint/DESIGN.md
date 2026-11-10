@@ -26,7 +26,7 @@ module it prefixes, or only itself with `--exact`.
 
 One JSON object per line. The optional keys `dep`, `al`, `rs` and `uo` are left out rather
 than written as `null`, because they are rare and a full-`Mathlib` artifact pays for every
-byte 352k times.
+byte 352k times. So is `nu` when it is 0.
 
 | key | meaning | needs the full import? | rollout step |
 |---|---|---|---|
@@ -34,8 +34,9 @@ byte 352k times.
 | `k` | kind: `thm` / `def` / `ax` / `ind` / `ctor` / `rec` / `opaq` / `quot` | no | 1 |
 | `m` | defining module | no | 1 |
 | `t` | normalised type hash (*Hashing*) | no | 2 |
+| `te` | the type hash with every universe level erased (*Hashing*): the same `te` and a different `t` mean only the universes changed | no | 2 |
 | `v` | value hash; `null` for theorems, whose proofs are irrelevant here | no | 2 |
-| `d` | docstring hash; `null` if undocumented | no | 2 |
+| `d` | hash of the docstring with leading and trailing whitespace trimmed; `null` if undocumented | no | 2 |
 | `a` | sorted list of probed attributes, with their API-relevant parameters folded in (*Attributes*) | no, with `--entries` | 2 |
 | `p` | `protected`? | no | 2 |
 | `x` | translation provenance: the declaration this one is a translation of (*Provenance*) | no, with `--entries` | 2 |
@@ -43,6 +44,7 @@ byte 352k times.
 | `dep` | `{to, since, text}` from `@[deprecated]` | no | 2 |
 | `al` | `{k, of}` from Batteries' `alias` registry (`aliasExt`); `k` is `plain`, `forward` or `reverse` (`Iff` aliases) | no | 2 |
 | `rs` | `true` for a reserved name realised on demand (`foo.eq_1`, `foo.congr_simp`, …) | no, with `--entries` (see below) | 2 |
+| `nu` | the number of universe parameters, left out when 0 | no | 2 |
 | `uo` | `{d, p}`, when the universe parameters are not declared in canonical order (*Hashing*): the declared names `d`, which is what `foo.{a, b}` binds, and the canonical position of each, `p`. `TopModuleCat.Hom.hom.{v, u}`, whose type mentions `u` first, has `{"d": ["v", "u"], "p": [1, 0]}` | no | 2 |
 | `s` | pretty-printed type, with `--pp` only; feeds the T2 and T3 screens | **yes** | 3 |
 | `l` | the line of the declaration's name (its `selectionRange`); for a generated declaration, the line of the attribute that made it. Left out when there is no declaration range, as for `ctorIdx` and `noConfusionType` | no | 2 |
@@ -53,7 +55,7 @@ Then one row per module under the roots:
 |---|---|---|
 | `mod` | module name | 1 |
 | `dm` | `{since, text}` from `deprecated_module`, or `null` | 2 |
-| `md` | hash of the module docstrings, or `null` if there are none | 2 |
+| `md` | hash of the module docstrings, each trimmed, or `null` if there are none | 2 |
 | `imp` | the module's imports, for deprecated modules only, where they name the replacement | 2 |
 | `src` | hash of the module's source file, found through `LEAN_SRC_PATH`, or `null` if it is not there | 2 |
 
@@ -93,6 +95,20 @@ from #40964. Writing `TopModuleCat.{v} R` for `TopModuleCat R` reordered 45 decl
 universes, and moved the hashes of 128 declarations that mention them with nothing else
 changed (`data/case-studies/40964/README.md`). Binder explicitness is kept: `{a}` → `(a)`
 breaks callers.
+
+**`te` erases universe levels altogether**: a sort hashes alike at any level, and a constant
+alike at any universe arguments. Where `t` differs and `te` does not, only the universes
+changed. That is how a de-generalisation reads, such as `{X Y : ModuleCat R}` →
+`{X Y : ModuleCat.{v} R}` where `X` and `Y` were in two universes. It prints the same, since
+`s` shows no universe arguments, so without `te` it was a T2, worded as an instance path
+(*Statement tiers*). `nu` counts the universe parameters, so that the comparator can say
+whether there are fewer. #40964's review asked for this (`data/case-studies/40964/`).
+
+**Docstrings are hashed trimmed.** Lean keeps the whitespace at the end of a docstring on
+v4.35, and since v4.36 still keeps it in a Verso docstring (`set_option doc.verso true`, in
+many Mathlib files since #45466 on 2026-10-29); it trims a Markdown one. So
+`/-- … space.\n-/` and `/-- … space. -/` differ there, as in #40964, and so would every such
+docstring when a file switches to Verso, or the toolchain moves from v4.35.
 
 The declared order is erased from the hash but not from the dump, because it is what
 `foo.{a, b}` binds: `uo` records it wherever it is not the canonical order. That was 51,675 of
@@ -261,10 +277,23 @@ constantly and neither is an API change:
 |---|---|---|
 | T1 | same `t` | same statement |
 | T1s | same `st` (with `--sem`) | same statement up to renamed dependencies |
+| T4u | same `te`, `t` differs | a real change, of the universes only: listed with the number of universe parameters on each side, "2 universe parameters → 1", and a diff when the printed types differ |
 | T2 | `s` identical, `t` differs | an instance-path difference: noise |
 | T3r | `s` has the same binders and body, in another order, up to the names of universes and of instance binders | listed with what moved: `@`-explicit uses are affected, and so is positional use when explicit binders change order; named arguments are not |
 | T3 | `s` equal up to a permutation of the binder telescope that swaps two variables' roles | listed: named arguments and `@`-explicit uses are affected, and so is positional use when the swapped binders are explicit |
 | T4 | anything else | a real statement change |
+
+T4u is asked before T2, and needs no `s`. `s` has no universe arguments, so a change of
+universes alone can print the same: #40964's review asked whether writing `{X Y : ModuleCat.{v}
+R}` for `{X Y : ModuleCat R}` could tie two universes together, which would print the same.
+Erasing the levels tells that from an instance path, whose constants differ. Fewer universe
+parameters is how a de-generalisation usually reads, since it ties one universe to another or
+fixes it. With as many, a level changed in place, as `Type u` → `Type (u + 1)` would, which is
+less general too, so the item does not say which way it went. The test case is a commit made
+for the purpose on #40964's head (`data/case-studies/40964-degen/`):
+`Iso.toContinuousLinearEquiv` put in the ring's universe, "2 universe parameters → 1", and
+`hom_smul` in successor universes, "2 universe parameters, as before". Both print the same,
+and both were T2 before. A third, `coe_of`, prints `Type (v + 1)`, and gets a diff.
 
 T2: the two sides reach `LE` from `LinearOrder` through different but defeq paths (#40040).
 `to_dual` rebuilds instance chains through the dual side of every lattice structure, so T2
@@ -342,6 +371,7 @@ belongs to a shape component, or to none for noise.
 | binders permuted under the same name (T3) | binder permutations | no | 3 |
 | arguments reordered under the same name (T3r) | binder permutations | no | 3 |
 | universe parameters reordered under the same name (*Statement tiers*) | universe reorders | no | 2 |
+| statements changed only in their universes (T4u) | statement changes | no; listed open, with a diff when the printed types differ | 2 |
 | definition bodies changed | statement changes | no | 2 |
 | attribute-generated → hand-written | statement changes | no | 2 |
 | newly deprecated | deprecations | when a deprecation check fails (below) | 2 |
@@ -418,7 +448,7 @@ How differences are assigned:
 For each new deprecation, the comparator checks what a reviewer checks today:
 
 * **The old name still states what it stated at the merge base.** T1, T1s and T2 pass; T3r,
-  T3 and T4 are flagged. Universes declared in another order are noted, not flagged: "the old
+  T3, T4u and T4 are flagged. Universes declared in another order are noted, not flagged: "the old
   name's universes `.{u, v}` → `.{v, u}`". Lean's own `+typeChanged` warning cannot make this check: it compares the
   alias with its target, both in the head environment, so a rename that also changed the
   statement passes.

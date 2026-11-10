@@ -1,7 +1,7 @@
-base 40964.base.jsonl: 103 declarations
-head 40964.head.jsonl: 103 declarations
-SHAPE: mixed: universe reorders + docstring changes
-       45 declarations with their universes reordered; 1 docstring change.
+base 40964.base.jsonl: 102 declarations
+head 40964.head.jsonl: 102 declarations
+SHAPE: universe reorders
+       45 declarations with their universes reordered.
 
 universe parameters reordered under the same name: 45
     CategoryTheory.Iso.toContinuousLinearEquiv  [universes `.{u, v}` → `.{v, u}`]
@@ -49,9 +49,6 @@ universe parameters reordered under the same name: 45
     TopModuleCat.withModuleTopology  [universes `.{u, v}` → `.{v, u}`]
     TopModuleCat.withModuleTopologyAdj  [universes `.{u, v}` → `.{v, u}`]
     TopRep.toActionTopModFunc  [universes `.{u, v, w}` → `.{w, u, v}`]
-
-docstrings changed: 1
-    AlgebraicGeometry.Spec.topObj  [reworded]
 
 statement tiers:
 T2 statement differs, pretty-prints the same: 0

@@ -1,0 +1,31 @@
+diff --git a/Mathlib/Algebra/Category/ModuleCat/Topology/Basic.lean b/Mathlib/Algebra/Category/ModuleCat/Topology/Basic.lean
+index c3460589732..ebcec88217e 100644
+--- a/Mathlib/Algebra/Category/ModuleCat/Topology/Basic.lean
++++ b/Mathlib/Algebra/Category/ModuleCat/Topology/Basic.lean
+@@ -62,7 +62,7 @@ open Lean.PrettyPrinter.Delaborator in
+ @[app_delab TopModuleCat.of]
+ meta def delabOf : Delab := CategoryTheory.delabOf
+ 
+-lemma coe_of (M : Type v) [AddCommGroup M] [Module R M] [TopologicalSpace M] [ContinuousAdd M]
++lemma coe_of (M : Type (v + 1)) [AddCommGroup M] [Module R M] [TopologicalSpace M] [ContinuousAdd M]
+     [ContinuousSMul R M] : (of R M) = M := rfl
+ 
+ variable {R} in
+@@ -128,7 +128,7 @@ def ofIso {X Y : TopModuleCat.{v} R} (e : X ≃L[R] Y) : X ≅ Y :=
+ variable {R} in
+ /-- Cast an iso in `TopModuleCat` into a continuous linear equiv. -/
+ def _root_.CategoryTheory.Iso.toContinuousLinearEquiv
+-    {X Y : TopModuleCat.{v} R} (e : X ≅ Y) : X ≃L[R] Y where
++    {X Y : TopModuleCat.{u} R} (e : X ≅ Y) : X ≃L[R] Y where
+   __ := e.hom.hom
+   invFun := e.inv.hom
+   left_inv x := by cat_disch
+@@ -173,7 +173,7 @@ instance : Linear S (TopModuleCat.{v} S) where
+   comp_smul _ _ _ _ _ _ := ConcreteCategory.ext (ContinuousLinearMap.smul_comp _ _ _)
+ 
+ @[simp]
+-lemma hom_smul {M₁ M₂ : TopModuleCat.{v} S} (s : S) (φ : M₁ ⟶ M₂) : (s • φ).hom = s • φ.hom := rfl
++lemma hom_smul {M₁ M₂ : TopModuleCat.{v + 1} S} (s : S) (φ : M₁ ⟶ M₂) : (s • φ).hom = s • φ.hom := rfl
+ 
+ end CommRing
+ 

@@ -32,7 +32,13 @@ nothing on the PR. Two of the candidates it raised were then made the same day: 
 value hashes put each constant's universe arguments in canonical order and normalise levels,
 and a new field `uo` and class list a change of declared order. Every recording was dumped
 again. #40964's report is now the 45 reorders and a docstring, and #44647 and #45302 each show
-one real reorder that nothing had reported (*Universe order*, below).
+one real reorder that nothing had reported (*Universe order*, below). Later that day the last
+two candidates were made too: `te`, a type hash with universe levels erased, so that a
+de-generalisation is listed as a statement changed only in its universes (T4u) instead of an
+instance path, and docstrings hashed trimmed. Every recording was dumped again; #40964's
+report is now the 45 reorders alone. A commit made for the purpose on its head, recorded as
+`40964-degen`, shows three de-generalisations, two of which print the same (*Universe
+changes*, below). Not committed when this was written.
 
 ## Step 1: JSONL in place of `decls.txt`
 
@@ -494,10 +500,8 @@ The user chose these two and decided to post nothing on the PR.
 
 Not done:
 
-* **T2 still hides a de-generalisation.** `{X Y : ModuleCat R}` → `{X Y : ModuleCat.{v} R}`
-  changes `t` and prints the same. The candidate is a second type hash with levels erased
-  (`data/case-studies/40964/README.md`, *What it says about the tool*).
-* Docstrings are still hashed untrimmed, so #40964's `-/` moved up a line is "reworded".
+* ~~T2 still hides a de-generalisation~~ and ~~docstrings are still hashed untrimmed~~: both
+  made the same day (*Universe changes*, below).
 * `semantic_hash` still moves for universe reorders of the constants a type mentions, as for
   the `max` order: one upstream report for both. The comparator reads `st` only where `t`
   differs, and for proof changes, so it costs nothing now.
@@ -505,6 +509,59 @@ Not done:
   only those goes unseen.
 * The demo page (`demo/demo.html`) was rebuilt with the re-dumped fixtures, but not
   republished.
+
+## Universe changes (2026-11-10)
+
+#40964's last two candidates, made the same day as *Universe order*, with every recording
+dumped again. The user chose both, and to test the new class on a commit made for the purpose
+on #40964's head rather than on a real PR or unit tests alone.
+
+* **`te` and `nu`** (`apiFingerprint.lean`, `DESIGN.md`, *Hashing*). `te` hashes the type as
+  `t` does with every universe level erased; `nu` counts the universe parameters, left out
+  when 0. Both step-2 fields: they read only the type.
+* **T4u, "statements changed only in their universes"** (`compareApi.py`, `DESIGN.md`,
+  *Statement tiers*): the same `te` and another `t`. Asked after T1s and before T2, so it
+  needs no `s`. Listed open with the statement changes (component `statement changes`), not
+  flagged. The note is "2 universe parameters → 1", or "2 universe parameters, as before",
+  with a diff when the printed types differ. A deprecation whose old name is T4u is flagged:
+  "the old name's universes changed: …". It blocks a pure de-duplication.
+* **Docstrings hashed trimmed**, `d` and `md`. Lean keeps the whitespace at a docstring's end
+  on v4.35, and on v4.36 still in a Verso docstring (`set_option doc.verso true`, in many
+  Mathlib files since #45466 on 2026-10-29); it trims a Markdown one. Found when recorded `d`
+  moved on v4.36: 4 or 5 a side in each #45536 recording and 11 in each #45735 one, all in
+  the 8 modules of theirs that use Verso.
+* **The re-dump**, by the same scratch batch as *Universe order*, without `semhash` (its rows
+  do not change): 25 minutes, 696 s of them #44826's bors-batch head. Every recorded row came
+  back the same apart from `te`, `nu` and `d`: `d` moved for 404 recorded rows, 342 of them
+  in the v4.35 recordings (#40964, #44239, #44452) and 62 the Verso rows above. No recording has a statement whose universes
+  alone changed. Fixtures were replaced whole; case studies were pruned again from the full
+  dumps with their recorded `semhash` files, and kept exactly their rows, but #40964 lost
+  `Spec.topObj`, whose docstring no longer differs. Every report but #40964's regenerated
+  byte for byte; it is now "Shape: universe reorders", the 45 alone.
+* **`40964-degen`** (`data/case-studies/40964-degen/`): commit `154a08c5`, on #40964's head,
+  made with git's plumbing and held by no ref; its patch is kept. `Iso.toContinuousLinearEquiv`
+  in the ring's universe (2 → 1), `hom_smul` in successor universes (2, as before), both
+  printing the same, and `coe_of` at `Type (v + 1)`, with a diff. All three T4u, and the
+  definition's body changed. Before `te`, the first two were T2. Its index row has `-` for the
+  PR, and `regenFixtures.sh` then links nothing. A first try, `e53f3a49`, did not build:
+  `freeAdj`'s `simp` calls use the two `@[simp]` lemmas it changed (`DEVELOPING.md`, *Running a
+  case study*).
+* **Size.** On the fixtures' 6,109 declaration rows, `te` and `nu` add 34 bytes a row, 13
+  gzipped: +38% without `s`, +23% with it, about 4.5 MB gzipped on all of `Mathlib`, not
+  measured there (`CI_INTEGRATION.md`, *Step 2*). A 32-bit `te` would do.
+* `Test40964` pins the new report, and `Test40964Degen` the test commit; 9 unit tests in
+  `test_shapes.py`. 253 tests. The demo rebuilds unchanged.
+
+Not done:
+
+* **Which way a universe change goes.** Fewer universe parameters is how a de-generalisation
+  usually reads, but `hom_smul` keeps its count, and `Type (max u v)` → `Type w` has fewer
+  while each side is an instance of the other. Deciding it needs both sides' levels in the
+  dump and level matching in the comparator; the payoff is a note such as "the module's
+  universe `v` is now the ring's `u`". Worth it once a PR has T4u items among intended
+  universe changes; none recorded does. The user asked about this and has not decided.
+* A definition body changed only in its universes is not told apart (a `ve` would do it).
+* A T4u is not paired with a new name holding the old statement, as T4 is (`moved_to`).
 
 ## Environment
 
@@ -514,7 +571,10 @@ Not done:
   * `.worktrees/api-probe` at mathlib-ci's root (`/.worktrees/` is excluded there), detached.
     It had been removed after re-dumping every recording, and was made again on 2026-11-06 for
     #45735. The re-dump of 2026-11-10 (*Universe order*) left it at #45735's head `8624772`
-    (v4.36.0-rc2), with that side's oleans, 5.6 GB. `runPR.sh`, `caseStudy.sh` and the
+    (v4.36.0-rc2), with that side's oleans, 5.6 GB. The second re-dump that day ended with
+    `40964-degen` on v4.35, and it was put back at `8624772` with only the dumper's imports
+    fetched again, so most of its oleans are not that commit's. `runPR.sh` runs `cache get`
+    before each dump, so it is not affected; a dump by hand is (*Gotchas*). `runPR.sh`, `caseStudy.sh` and the
     `--entries` check reuse it. Before that day's re-dump it was at #40964's base with some of
     the head's oleans, which `--no-build` did not notice (`DEVELOPING.md`, *Gotchas*).
   * `.worktrees/fix-add-deprecations` in `../mathlib4`, on branch `fix-add-deprecations`
@@ -527,7 +587,12 @@ Not done:
   Remove each with `git -C ../mathlib4 worktree remove --force PATH`. Phase 1's
   `dedup-probe` worktree no longer exists.
 * **`semantic_hash`** is checked out at `../semantic_hash`.
-* **Disk:** 15 GB free after the re-dump of 2026-11-10, with `~/.cache/mathlib` at 5.5 GB
+* **Disk:** 18 GB free after the second re-dump of 2026-11-10 (*Universe changes*), with
+  `~/.cache/mathlib` at 0.5 GB, emptied by something outside this work; that batch's cache
+  was in its session's scratch directory.
+* **Local commits in `../mathlib4`** that no ref holds: `e53f3a49` and `154a08c5`, the two
+  tries at `40964-degen` (*Universe changes*). Harmless, and `git gc` will drop them.
+* 15 GB free after the first re-dump of 2026-11-10, with `~/.cache/mathlib` at 5.5 GB
   and untouched by it: the batch's own cache (2.3 GB) was in scratch, and is deleted. 4 to
   14 GB free earlier that day, from things outside this work. 10 GB free after #40964's case
   study on 2026-11-10 (14 GB before it), with `~/.cache/mathlib` at 5.1 GB. 31 GB free after #45735's second re-run on 2026-11-07, with

@@ -180,6 +180,27 @@ from the pruned dumps, so only their declaration counts differ from the run's. T
 stay in `OUTDIR`. If `compareApi.py` ever reads rows that are the same on both sides,
 re-run the case study.
 
+**A commit made for the purpose**, to see what the report says of a change no recording has,
+is recorded the same way, by hand. #40964's de-generalisation (`data/case-studies/40964-degen/`)
+was made without touching any checkout, with git's plumbing on the PR's head:
+
+```bash
+git hash-object -w EDITED.lean                    # → BLOB
+GIT_INDEX_FILE=/tmp/idx git read-tree HEADSHA
+GIT_INDEX_FILE=/tmp/idx git update-index --cacheinfo 100644,BLOB,Mathlib/PATH.lean
+GIT_INDEX_FILE=/tmp/idx git write-tree            # → TREE
+git commit-tree TREE -p HEADSHA -m "…"            # → SHA, which no ref holds
+BASE=HEADSHA CACHE_REPO=… runPR.sh WORKTREE OUTDIR SHA LABEL
+```
+
+`runPR.sh` builds only the edited module, since `cache get` finds every other olean. Keep
+the edit to declarations that nothing later in the module uses, `simp` included: #40964's
+first try de-generalised two `@[simp]` lemmas that no line names, and `freeAdj`'s `simp`
+calls needed them. Build the module in the worktree before making the commit. Keep every line
+where it was, so that the rows' `l` match the base's. Add the index row by hand, with `-` for the PR: GitHub
+does not have the commit, so `regenFixtures.sh` links nothing. Keep the patch beside the
+recording, since nothing keeps the commit from `git gc`.
+
 `recordCaseStudy.py` also starts `README.md`, the write-up, with the facts of the run and the
 items flagged for attention. To say what each item is, check it against the source at both
 commits. `showDecls.py data/case-studies/PR/PR --flagged` prints, for each item, both sides'
@@ -263,6 +284,10 @@ what moved.
   v4.36 added. Those recordings use the full import, so to re-dump them, run a copy of
   `runPR.sh` (or `caseStudy.sh`) beside a copy of `apiFingerprint.lean` with that argument
   deleted, as was done on 2026-11-06 and 2026-11-10. The other files can be symlinks.
+* **Not every docstring is stored trimmed.** On v4.35 a docstring keeps the whitespace at its
+  end: `/-- foo\n-/` is `"foo\n"`. Since v4.36 a Markdown docstring is trimmed, but a Verso
+  one, under `set_option doc.verso true`, still is not. The dumper trims before hashing, so `d`
+  and `md` do not depend on either.
 * **To add a field to the recorded dumps**, re-run each recording into a scratch directory,
   check that every recorded row is unchanged apart from the new field, and copy in the new
   rows for exactly the recorded names. A case study then stays pruned to the same rows. Then

@@ -1,0 +1,35 @@
+{
+ "sha": "154a08c5f3df0a6bfaa495c35d92b54a14dd84c2",
+ "shape": "statement changes",
+ "shape_key": "statement-changes",
+ "headline": "3 statements changed only in their universes; 1 definition body changed.",
+ "declarations": {
+  "base": 3,
+  "head": 3
+ },
+ "classes": {
+  "univ-changed": [
+   {
+    "name": "CategoryTheory.Iso.toContinuousLinearEquiv",
+    "note": "2 universe parameters → 1",
+    "tier": "T4u"
+   },
+   {
+    "name": "TopModuleCat.coe_of",
+    "note": "2 universe parameters, as before",
+    "detail": "∀ (R : Type u) [inst : Ring R] [inst_1 : TopologicalSpace R] (M : Type v) [inst_2 : AddCommGroup M]\n  [inst_3 : Module R M] [inst_4 : TopologicalSpace M] [inst_5 : ContinuousAdd M] [inst_6 : ContinuousSMul R M],\n  ↑(↧M).toModuleCat = M\n        -> ∀ (R : Type u) [inst : Ring R] [inst_1 : TopologicalSpace R] (M : Type (v + 1)) [inst_2 : AddCommGroup M]\n  [inst_3 : Module R M] [inst_4 : TopologicalSpace M] [inst_5 : ContinuousAdd M] [inst_6 : ContinuousSMul R M],\n  ↑(↧M).toModuleCat = M",
+    "tier": "T4u"
+   },
+   {
+    "name": "TopModuleCat.hom_smul",
+    "note": "2 universe parameters, as before",
+    "tier": "T4u"
+   }
+  ],
+  "value": [
+   {
+    "name": "CategoryTheory.Iso.toContinuousLinearEquiv"
+   }
+  ]
+ }
+}

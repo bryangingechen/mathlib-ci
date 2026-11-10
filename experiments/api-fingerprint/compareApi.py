@@ -14,6 +14,10 @@ in real `to_dual` work and neither is an API change worth failing on:
 
   T1  same normalised type hash                 -> silent pass
   T1s same rename-invariant hash (`--sem`)       -> silent pass (only dependencies renamed)
+  T4u same hash with universe levels erased      -> a real change, of its universes only: listed
+                                                    with the number of universe parameters on
+                                                    each side, since fewer is how a
+                                                    de-generalisation usually reads
   T2  pretty-prints identically, hash differs   -> silent pass (instance-path difference)
   T3r the same binders and body, in another      -> pass, but list them: `@`-explicit uses
       order                                         are affected, and so are positional ones
@@ -25,8 +29,10 @@ in real `to_dual` work and neither is an API change worth failing on:
                                                     are explicit
   T4  anything else                             -> a real statement change
 
-T2 is a screen, not a proof; see CI_INTEGRATION.md, *Open questions*, for the exact (defeq)
-alternatives.
+T4u is asked before T2 because the pretty-printed type has no universes: `{X Y : ModuleCat R}`
+→ `{X Y : ModuleCat.{v} R}` prints the same and ties two universes together. It needs no
+pretty-printed type, so it splits T4 too where there is none (rollout step 2). T2 is a screen,
+not a proof; see CI_INTEGRATION.md, *Open questions*, for the exact (defeq) alternatives.
 
 T3 is detected textually here -- the pretty-printed types agree after swapping two
 single-letter variable names and re-sorting each binder group -- which is adequate for a
@@ -377,12 +383,30 @@ def proof_key(b: dict, h: dict) -> str | None:
 
 
 def statement_tier(b: dict, h: dict) -> tuple[str, str]:
-    """The full ladder, including the two tiers `classify_statement` is not asked about."""
+    """The full ladder, including the three tiers `classify_statement` is not asked about."""
     if b["t"] == h["t"]:
         return "T1", ""
     if sem_of(b, "st") is not None and sem_of(b, "st") == sem_of(h, "st"):
         return "T1s", "same statement up to renamed dependencies"
+    if b.get("te") is not None and b.get("te") == h.get("te"):
+        return "T4u", describe_universe_change(b, h)
     return classify_statement(b, h)
+
+
+def describe_universe_change(b: dict, h: dict) -> str:
+    """The note on a statement whose universes alone changed (T4u): how many universe
+    parameters each side has (`nu`, left out of a row when 0). Fewer is how a
+    de-generalisation usually reads, since it ties a universe to another or fixes it; with as
+    many, a level was changed in place, as `Type u` → `Type (u + 1)` would."""
+    nb, nh = b.get("nu", 0), h.get("nu", 0)
+    word = "universe parameter" + "s" * (nb != 1)
+    return f"{nb} {word}, as before" if nb == nh else f"{nb} {word} → {nh}"
+
+
+def statement_detail(b: dict, h: dict) -> str:
+    """Both pretty-printed types, as `classify_statement` shows a T4, when they differ."""
+    bp, hp = b.get("s"), h.get("s")
+    return f"{bp}\n        -> {hp}" if bp and hp and bp != hp else ""
 
 
 # ------------------------------------------------------------------- the delta
@@ -412,6 +436,9 @@ CLASSES = {
     "permuted":        ("binders permuted under the same name (T3)", "binder permutations"),
     "reordered":       ("arguments reordered under the same name (T3r)", "binder permutations"),
     "univ-reordered":  ("universe parameters reordered under the same name", "universe reorders"),
+    # T4u: a real change, so listed with the statements changed, where a reviewer looks for
+    # one. Before `te`, these were T2, and worded as instance-path differences.
+    "univ-changed":    ("statements changed only in their universes (T4u)", "statement changes"),
     "value":           ("definition bodies changed", "statement changes"),
     "undedup":         ("attribute-generated -> hand-written", "statement changes"),
     "deprecated":      ("newly deprecated", "deprecations"),
@@ -450,6 +477,8 @@ COUNT_WORDS = {
     "reordered": ("statement with arguments reordered", "statements with arguments reordered"),
     "univ-reordered": ("declaration with its universes reordered",
                        "declarations with their universes reordered"),
+    "univ-changed": ("statement changed only in its universes",
+                     "statements changed only in their universes"),
     "value": ("definition body changed", "definition bodies changed"),
     "undedup": ("generated declaration made hand-written", "generated declarations made hand-written"),
     "deprecated": ("deprecation", "deprecations"),
@@ -786,6 +815,9 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             it.warn = f"statement under the old name has {detail}"
         elif tier == "T3r":
             it.warn = f"the old name's arguments are reordered: {detail}"
+        elif tier == "T4u":
+            it.warn = f"the old name's universes changed: {detail}"
+            it.detail = statement_detail(b, h)
         elif tier == "T4":
             it.detail = detail
             # If another name now states what the old name did, the deprecation most likely
@@ -1057,6 +1089,8 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             delta.add("permuted", Item(n, detail, tier=tier))
         elif tier == "T3r":
             delta.add("reordered", Item(n, detail, tier=tier))
+        elif tier == "T4u":
+            delta.add("univ-changed", Item(n, detail, detail=statement_detail(b, h), tier=tier))
         elif tier in ("T1", "T1s") and (u := universe_reorder(b, h)):
             delta.add("univ-reordered", Item(n, describe_universe_reorder(*u), tier=tier))
         elif tier == "T4" and n in moved_to:
@@ -1239,6 +1273,8 @@ def report(delta: Delta, args) -> None:
     if delta.tiers["T3r"]:
         print(f"T3r statement differs only in the order of its binders: {len(delta.tiers['T3r'])}")
     print(f"T4 statement really changed: {len(delta.tiers['T4'])}")
+    if delta.tiers["T4u"]:
+        print(f"T4u statement changed only in its universes: {len(delta.tiers['T4u'])}")
     if delta.tiers["T1s"]:
         print(f"T1s same up to renamed dependencies: {len(delta.tiers['T1s'])}")
     print(f"hand-written -> attribute-generated: {delta.count('dedup')}")
@@ -1251,6 +1287,7 @@ def dedup_verdict(delta: Delta) -> int:
         "declarations renamed": delta.count("renamed", "dep-misnamed", "dep-renamed", "inst-named"),
         "declarations added": delta.count("added"),
         "statements changed (T4)": len(delta.tiers["T4"]),
+        "statements changed in their universes (T4u)": len(delta.tiers["T4u"]),
         "values changed": delta.count("value"),
         "attributes changed": delta.count("attrs"),
         "docstrings lost": sum(it.warn == "docstring lost" for it in delta.items["doc"]),

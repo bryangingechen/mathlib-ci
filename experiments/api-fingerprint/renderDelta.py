@@ -288,8 +288,9 @@ def moves_section(title: str, items: list[Item], delta: Delta,
 
 def wants_diff(it: Item) -> bool:
     """A statement diff only for a real change whose old statement no other name holds:
-    where one does, the item names it, which says more."""
-    return it.tier == "T4" and bool(it.detail) and not it.old_stmt_at
+    where one does, the item names it, which says more. A change of universes alone (T4u) has
+    a diff only when the printed types differ, by a universe's name in `Type u`."""
+    return it.tier in ("T4", "T4u") and bool(it.detail) and not it.old_stmt_at
 
 
 def section(title: str, items: list[Item], delta: Delta, open_: bool = False,
@@ -379,7 +380,7 @@ def _render(delta: Delta, headline: str, sha: str | None, loc: Sources | None) -
         if not items or comp is None:
             continue
         title = heading(cls)
-        diffs = cls in ("statement", "deprecated")
+        diffs = cls in ("statement", "univ-changed", "deprecated")
         shown = items
         if cls == "deprecated":
             # Lead with the flagged ones, so that neither they nor their diffs are capped away.
@@ -387,8 +388,8 @@ def _render(delta: Delta, headline: str, sha: str | None, loc: Sources | None) -
         if cls == "moved":
             out += moves_section(title, items, delta, loc)
             continue
-        out += section(title, shown, delta, open_=cls in ("statement",), diffs=diffs, loc=loc,
-                       modules=cls.startswith("mod-"))
+        out += section(title, shown, delta, open_=cls in ("statement", "univ-changed"), diffs=diffs,
+                       loc=loc, modules=cls.startswith("mod-"))
     noise = [(c, delta.items[c]) for c in NOISE if delta.items.get(c)]
     if noise:
         total = sum(len(its) for _, its in noise)

@@ -1,19 +1,13 @@
 {
  "sha": "1144844f8ec4c7d4bfcacb94b5a99f3518dcae1d",
- "shape": "mixed: universe reorders + docstring changes",
- "shape_key": "mixed",
- "headline": "45 declarations with their universes reordered; 1 docstring change.",
+ "shape": "universe reorders",
+ "shape_key": "universe-reorders",
+ "headline": "45 declarations with their universes reordered.",
  "declarations": {
-  "base": 103,
-  "head": 103
+  "base": 102,
+  "head": 102
  },
  "classes": {
-  "doc": [
-   {
-    "name": "AlgebraicGeometry.Spec.topObj",
-    "note": "reworded"
-   }
-  ],
   "univ-reordered": [
    {
     "name": "CategoryTheory.Iso.toContinuousLinearEquiv",

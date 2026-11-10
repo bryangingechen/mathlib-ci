@@ -644,6 +644,86 @@ class TestUniverseOrder:
         assert not it.warn
 
 
+class TestUniverseChange:
+    """#40964's review: "it is hard to check by hand if this doesn't accidentally de-generalise
+    a declaration", as `{X Y : ModuleCat R}` → `{X Y : ModuleCat.{v} R}` would if `X` and `Y`
+    could live in different universes. The printed type has no universes, so it reads the same;
+    `te`, the type hash with universe levels erased, tells it from an instance path (T2)."""
+
+    def test_a_de_generalisation_that_prints_the_same(self) -> None:
+        s = "∀ {R : Type u} [Ring R] {X Y : ModuleCat R}, P X Y"
+        base = [rec("a", t=1, te=50, nu=3, s=s)]
+        head = [rec("a", t=2, te=50, nu=2, s=s)]
+        d = cmp(base, head)
+        assert d.shape() == "statement changes"
+        it = d.items["univ-changed"][0]
+        assert (it.tier, it.note, it.detail, it.warn) == ("T4u", "3 universe parameters → 2", "", "")
+        assert not d.items.get("noise-stmt") and not d.items.get("statement")
+
+    def test_without_te_it_is_an_instance_path_as_before(self) -> None:
+        """Dumps from before `te` was recorded read as they did."""
+        base = [rec("a", t=1, nu=3)]
+        head = [rec("a", t=2, nu=2)]
+        d = cmp(base, head)
+        assert names(d, "noise-stmt") == ["a"] and not d.items.get("univ-changed")
+
+    def test_an_instance_path_is_still_t2(self) -> None:
+        base = [rec("a", t=1, te=50, nu=1)]
+        head = [rec("a", t=2, te=51, nu=1)]
+        d = cmp(base, head)
+        assert names(d, "noise-stmt") == ["a"] and d.shape() == "no API change"
+
+    def test_as_many_universes(self) -> None:
+        base = [rec("a", t=1, te=50, nu=2)]
+        head = [rec("a", t=2, te=50, nu=2)]
+        assert cmp(base, head).items["univ-changed"][0].note == "2 universe parameters, as before"
+
+    def test_a_generalisation_shows_the_printed_types(self) -> None:
+        from compareApi import headline
+        from renderDelta import render_markdown
+        base = [rec("a", t=1, te=50, s="∀ (M : Type), P M")]
+        head = [rec("a", t=2, te=50, nu=1, s="∀ (M : Type u), P M")]
+        d = cmp(base, head)
+        it = d.items["univ-changed"][0]
+        assert it.note == "0 universe parameters → 1"
+        assert it.detail == "∀ (M : Type), P M\n        -> ∀ (M : Type u), P M"
+        md = render_markdown(d, headline(d), None)
+        assert "<details open><summary>statements changed only in their universes (1)</summary>" in md
+        assert "  - ∀ (M : Type), P M\n  + ∀ (M : Type u), P M" in md
+
+    def test_without_s_it_is_told_from_a_real_change(self) -> None:
+        """Rollout step 2 has no printed type, so every moved `t` was T4; `te` needs none."""
+        base = [rec("a", t=1, te=50, nu=2, s=None), rec("b", t=1, te=60, s=None)]
+        head = [rec("a", t=2, te=50, nu=1, s=None), rec("b", t=2, te=61, s=None)]
+        d = cmp(base, head)
+        assert names(d, "univ-changed") == ["a"] and names(d, "statement") == ["b"]
+
+    def test_counted_in_a_mixed_headline(self) -> None:
+        from compareApi import headline
+        base = [rec("a", t=1, te=50, nu=2), rec("b")]
+        head = [rec("a", t=2, te=50, nu=1), rec("b", d=7)]
+        d = cmp(base, head)
+        assert d.shape() == "mixed: statement changes + docstring changes"
+        assert headline(d) == "1 statement changed only in its universes; 1 docstring change."
+
+    def test_a_deprecated_alias_whose_universes_changed_is_flagged(self) -> None:
+        base = [rec("old", t=1, te=50, nu=2)]
+        head = [rec("old", t=2, te=50, nu=1, dep=dep(to="new"), al={"k": "plain", "of": "new"}),
+                rec("new", t=2, te=50, nu=1)]
+        it = cmp(base, head).items["deprecated"][0]
+        assert it.warn == "the old name's universes changed: 2 universe parameters → 1"
+
+    def test_it_blocks_a_de_duplication(self) -> None:
+        import contextlib
+        import io
+        from compareApi import dedup_verdict
+        base = [rec("a", t=1, te=50, nu=2), rec("b")]
+        head = [rec("a", t=2, te=50, nu=1, g=True, x="b"), rec("b")]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            assert dedup_verdict(cmp(base, head)) == 1
+        assert "statements changed in their universes (T4u)" in out.getvalue()
+
+
 class TestRenameInvariance:
     def test_same_semantic_hash_is_t1s(self) -> None:
         """A statement that mentions a renamed definition changes its structural hash only."""

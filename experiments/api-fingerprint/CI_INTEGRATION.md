@@ -139,12 +139,15 @@ label and always exiting 0. Classes:
 * attribute changes;
 * universe parameters reordered, from `uo`, which reads only the type, and so needs nothing
   beyond the `--entries` import (`DESIGN.md`, *Hashing*);
+* statements changed only in their universes (T4u), from `te` and `nu`, likewise: a
+  de-generalisation is listed from the first visible step;
 * generated declarations;
 * renames paired by type hash;
 * the noise folding.
 
 Hold back "statement changed under the same name". Without `s`, instance-path differences
-(T2) read as changes.
+(T2) read as changes. A statement whose `te` is the same is not one of them: it is listed as
+T4u at step 2.
 
 Two fields say where things are rather than what they are, for links from the comment into
 the PR's diff (`DESIGN.md`, *Links to the source*): `l`, the line of each declaration, and
@@ -152,6 +155,12 @@ the PR's diff (`DESIGN.md`, *Links to the source*): `l`, the line of each declar
 `pr_number.txt`), `--sha` and `--base-sha` to the comparison, which already knows both
 commits. `l` adds about 9 bytes to each of the 352k rows, about 3 MB before compression, and
 `src` reads every source file once. Neither has been measured on all of `Mathlib`.
+
+`te` and `nu`, for T4u, cost more. On the 6,109 declaration rows of the fixtures they add
+34 bytes a row, 13 gzipped: +38% on a dump without `s`, +23% with it. At 352k rows that is
+about 4.5 MB gzipped, not measured. `te` is only ever compared for equality between one
+declaration's two sides, so a shorter hash, 32 bits or fewer, would serve, at a small chance
+of a real change read as one of universes alone.
 
 **To resolve before deploying: definition bodies that mention a renamed constant.** `v`
 includes the names a body mentions, so renaming a constant changes `v` for every definition

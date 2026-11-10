@@ -10,7 +10,8 @@
 #
 # The Markdown links into the diff as CI's would: a fixture's into its commit's page, whose
 # diff is the fixture's because the base is the commit's parent, and a case study's into its
-# PR's Files changed tab.
+# PR's Files changed tab. A case study whose PR is `-` is a commit made locally, which GitHub
+# does not have, and gets no links.
 set -euo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 F=$HERE/data/fixtures; C=$HERE/data/case-studies
@@ -34,6 +35,7 @@ tail -n +2 "$F/index.tsv" | while IFS=$'\t' read -r label sha date _; do
 done
 # A case study keeps its files in a directory of its own, next to its write-up.
 [ -f "$C/index.tsv" ] && tail -n +2 "$C/index.tsv" | while IFS=$'\t' read -r label pr sha base date _; do
-  if selected "$label"; then regen "$C/$label" "$label" "$sha" "$date" --pr "$pr" --base-sha "$base"; fi
+  link=(--pr "$pr" --base-sha "$base"); [ "$pr" = - ] && link=()
+  if selected "$label"; then regen "$C/$label" "$label" "$sha" "$date" ${link[@]+"${link[@]}"}; fi
 done
 exit 0

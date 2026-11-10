@@ -29,8 +29,9 @@ def delta(label: str) -> Delta:
     files = paths(CASES / label / label)
     base, bmods = load(files["base"])
     head, hmods = load(files["head"])
-    attach_sem(base, files["base.sem"])
-    attach_sem(head, files["head.sem"])
+    if "base.sem" in files:
+        attach_sem(base, files["base.sem"])
+        attach_sem(head, files["head.sem"])
     return compare(base, head, bmods, hmods, parse_date(row["date"]))
 
 
@@ -54,8 +55,9 @@ class Test40964:
     change to the API. Recorded with a hash that ignored the declared order of a declaration's
     own universes but not of those it mentions, the comparison listed 128 changes, none of
     them real, and not the 45. With universe arguments in canonical order and levels
-    normalised, it lists the 45 and a docstring, and every type and body is the same, so
-    nothing is de-generalised (`40964/README.md`)."""
+    normalised, it lists the 45, and every type and body is the same, so nothing is
+    de-generalised. Docstrings are hashed trimmed, so a `-/` moved up a line is no change
+    (`40964/README.md`)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
@@ -66,11 +68,10 @@ class Test40964:
         return univ_rows("40964", "base"), univ_rows("40964", "head")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == "mixed: universe reorders + docstring changes"
-        assert {c: len(its) for c, its in d.items.items() if its} == {
-            "univ-reordered": 45, "doc": 1}
+        assert d.shape() == "universe reorders"
+        assert {c: len(its) for c, its in d.items.items() if its} == {"univ-reordered": 45}
         assert not any(d.tiers.values())
-        assert headline(d) == "45 declarations with their universes reordered; 1 docstring change."
+        assert headline(d) == "45 declarations with their universes reordered."
         assert d.warnings() == []
 
     def test_nothing_de_generalised(self, d: Delta, u: tuple[dict, dict]) -> None:
@@ -85,6 +86,11 @@ class Test40964:
             assert all(rows[n]["t"] == pr[n]["ct"] and rows[n]["v"] == pr[n]["cv"]
                        for n in rows if n in pr), side
         assert all(len(ub[n]["lp"]) == len(uh[n]["lp"]) for n in ub)
+        # The dumper's own say: the same erased-levels hash and as many universes, so nothing
+        # is a change of universes alone (T4u).
+        assert all(d.base[n]["te"] == d.head[n]["te"] and d.base[n].get("nu") == d.head[n].get("nu")
+                   for n in both)
+        assert all(d.base[n].get("nu", 0) == len(ub[n]["lp"]) for n in both if n in ub)
         # `semhash` is still no help: its statement hash moved for 89 of them.
         assert sum(st(d.base[n]) != st(d.head[n]) for n in both) == 89
 
@@ -110,7 +116,8 @@ class Test40964:
         assert its["TopRep.toActionTopModFunc"].note == "universes `.{u, v, w}` → `.{w, u, v}`"
         assert all(uh[n]["lp"][0] in ("v", "w") for n in moved)
         assert all(declared_order(ub[n])[0] == 0 for n in moved)  # the ring's, at the base
-        assert all(d.head[n].get("uo", {}).get("d", uh[n]["lp"]) == uh[n]["lp"] for n in uh)
+        assert all(d.head[n].get("uo", {}).get("d", uh[n]["lp"]) == uh[n]["lp"]
+                   for n in uh if n in d.head)
 
     def test_instModuleHom_still_free(self, d: Delta, u: tuple[dict, dict]) -> None:
         """The one `TopModuleCat` declaration the PR missed: its module universe is still an
@@ -121,10 +128,13 @@ class Test40964:
         assert "TopModuleCat.instModuleHom" not in names_in(d, "univ-reordered")
         assert "TopModuleCat.instSMulHom" in names_in(d, "univ-reordered")
 
-    def test_docstring_is_whitespace(self, d: Delta) -> None:
-        """`/-- … space.\n-/` became `/-- … space. -/`; the hash covers the raw text."""
-        assert [(it.name, it.note) for it in d.items["doc"]] == \
-               [("AlgebraicGeometry.Spec.topObj", "reworded")]
+    def test_docstring_whitespace_is_no_change(self, d: Delta) -> None:
+        """`/-- … space.\n-/` became `/-- … space. -/`, which read as "reworded" while the hash
+        covered the raw text. v4.35 keeps the whitespace, as v4.36 does in a Verso docstring;
+        the dumper now trims it. The row is then the same on both sides, so pruning drops it."""
+        assert "AlgebraicGeometry.Spec.topObj" not in d.base
+        assert "AlgebraicGeometry.Spec.topObj" in univ_rows("40964", "base")
+        assert not d.items.get("doc")
 
     def test_step_2(self) -> None:
         """Without `s`, the same: no statement tier is needed, and `uo` is a step-2 field.
@@ -135,9 +145,81 @@ class Test40964:
         for r in (*base.values(), *head.values()):
             r.pop("s", None)
         d = compare(base, head, bmods, hmods, parse_date("2026-10-09"))
-        assert {c: len(its) for c, its in d.items.items() if its} == {
-            "univ-reordered": 45, "doc": 1}
+        assert {c: len(its) for c, its in d.items.items() if its} == {"univ-reordered": 45}
         assert d.warnings() == []
+
+
+class Test40964Degen:
+    """No recording has a de-generalisation, so commit `154a08c5`, made for the purpose on
+    #40964's head, makes three: `Iso.toContinuousLinearEquiv` puts both modules in the ring's
+    universe (`TopModuleCat.{u} R`), and `hom_smul` and `coe_of` hold only in successor
+    universes (`.{v + 1}`, `Type (v + 1)`). The first two print as before. They were T2,
+    worded as instance paths and not counted; with `te`, the type hash with universe levels
+    erased, all three are statements changed only in their universes
+    (`40964-degen/README.md`)."""
+
+    ISO, SMUL, COE = ("CategoryTheory.Iso.toContinuousLinearEquiv", "TopModuleCat.hom_smul",
+                      "TopModuleCat.coe_of")
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("40964-degen")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "statement changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {"univ-changed": 3, "value": 1}
+        assert headline(d) == ("3 statements changed only in their universes; "
+                               "1 definition body changed.")
+        assert d.warnings() == []
+        its = {it.name: it for it in d.items["univ-changed"]}
+        assert {n: (it.tier, it.note, bool(it.detail)) for n, it in its.items()} == {
+            self.ISO: ("T4u", "2 universe parameters → 1", False),
+            self.SMUL: ("T4u", "2 universe parameters, as before", False),
+            self.COE: ("T4u", "2 universe parameters, as before", True)}
+        assert [it.name for it in d.items["value"]] == [self.ISO]
+
+    def test_two_print_the_same(self, d: Delta) -> None:
+        for n in (self.ISO, self.SMUL):
+            b, h = d.base[n], d.head[n]
+            assert b["s"] == h["s"] and b["te"] == h["te"] and b["t"] != h["t"], n
+        assert "{X Y : TopModuleCat R}" in d.head[self.ISO]["s"]
+        b, h = d.base[self.COE]["s"], d.head[self.COE]["s"]
+        assert b != h and b.replace("(M : Type v)", "(M : Type (v + 1))") == h
+
+    def test_the_base_is_40964s_head(self, d: Delta) -> None:
+        """The same commit, dumped in another run: the rows they share are identical, and so
+        is the module's. (#40964's rows carry `semhash`'s, which this recording has none of.)"""
+        other = delta("40964")
+        shared = [n for n in d.base if n in other.head]
+        assert shared and all(d.base[n] == {k: v for k, v in other.head[n].items() if k != "sem"}
+                              for n in shared)
+        m = "Mathlib.Algebra.Category.ModuleCat.Topology.Basic"
+        assert d.bmods[m] == other.hmods[m]
+
+    def test_before_te_two_were_instance_paths(self, d: Delta) -> None:
+        files = paths(CASES / "40964-degen" / "40964-degen")
+        base, bmods = load(files["base"])
+        head, hmods = load(files["head"])
+        for r in (*base.values(), *head.values()):
+            r.pop("te", None)
+        old = compare(base, head, bmods, hmods, parse_date("2026-11-10"))
+        assert names_in(old, "noise-stmt") == {self.ISO, self.SMUL}
+        assert names_in(old, "statement") == {self.COE}
+
+    def test_step_2(self) -> None:
+        """Without `s`, the same: T4u reads only `te`. Without `te` as well, all three would be
+        statement changes with nothing to say what changed."""
+        files = paths(CASES / "40964-degen" / "40964-degen")
+        base, bmods = load(files["base"])
+        head, hmods = load(files["head"])
+        for r in (*base.values(), *head.values()):
+            r.pop("s", None)
+        d = compare(base, head, bmods, hmods, parse_date("2026-11-10"))
+        assert {c: len(its) for c, its in d.items.items() if its} == {"univ-changed": 3, "value": 1}
+        for r in (*base.values(), *head.values()):
+            r.pop("te", None)
+        d = compare(base, head, bmods, hmods, parse_date("2026-11-10"))
+        assert {c: len(its) for c, its in d.items.items() if its} == {"statement": 3, "value": 1}
 
 
 def names_in(d: Delta, cls: str) -> set[str]:
