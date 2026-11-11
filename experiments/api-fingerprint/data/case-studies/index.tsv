@@ -3,6 +3,9 @@ label	pr	sha	base	date	toolchain	title
 45083	45083	5a3acccee3583c4a5430ca81c998837af390192a	bbe3db288201b39ef92689278906d3bf6d45c291	2026-10-20	v4.36.0-rc1	perf: lower prio of expensive instance
 45536	45536	2b37ec62a9aff0e09fc1a7d0773a40cca4fd7996	dd0b07efc4b3882225689e9dfaf85c1d83e01062	2026-11-05	v4.36.0-rc2	chore: rename `nnnorm` -> `nnNorm`
 45735	45735	8624772259d215c4eb1bc1f467549e8391e7caf1	71441a1480b01c1575b19676576a9363ea9b7dc3	2026-11-07	v4.36.0-rc2	chore: rename `enorm` to `eNorm`
+45865	45865	97d82f1d20d5c6110c5f69935a9b7ad9a54f5d61	a6d0337367044acc66858551f5da2899a5d774b4	2026-11-11	v4.36.0-rc2	chore: rename lemmas about Subtype.val using subtypeVal
+40964-degen	-	154a08c5f3df0a6bfaa495c35d92b54a14dd84c2	1144844f8ec4c7d4bfcacb94b5a99f3518dcae1d	2026-11-10	v4.35.0-rc4	test: de-generalise three TopModuleCat declarations (a commit made for the purpose on #40964's head)
 45536-72bf0a4	45536	72bf0a4ee871526cc6568ba967bcc60c4e96c96f	dd0b07efc4b3882225689e9dfaf85c1d83e01062	2026-11-03	v4.36.0-rc2	chore: rename `nnnorm` -> `nnNorm`
 45735-9b01678	45735	9b01678adc542bbbf4b0ff558d702c11d7e381ef	9c8f67d65b5d8c67f658e4666accdfa45fa57a76	2026-11-06	v4.36.0-rc2	chore: rename `enorm` to `eNorm`
-40964-degen	-	154a08c5f3df0a6bfaa495c35d92b54a14dd84c2	1144844f8ec4c7d4bfcacb94b5a99f3518dcae1d	2026-11-10	v4.35.0-rc4	test: de-generalise three TopModuleCat declarations (a commit made for the purpose on #40964's head)
+45865-dd66210	45865	dd66210c9c0b7b57a0555625ceed79ff43474aad	a6d0337367044acc66858551f5da2899a5d774b4	2026-11-10	v4.36.0-rc2	chore: rename lemmas about Subtype.val using subtypeVal
+45865-e9b576f	45865	e9b576f00452c1a637ff86953a5367cfba99a1fb	a6d0337367044acc66858551f5da2899a5d774b4	2026-11-11	v4.36.0-rc2	chore: rename lemmas about Subtype.val using subtypeVal

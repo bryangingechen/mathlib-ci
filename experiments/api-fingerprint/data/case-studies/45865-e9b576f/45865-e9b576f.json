@@ -1,0 +1,712 @@
+{
+ "sha": "e9b576f00452c1a637ff86953a5367cfba99a1fb",
+ "shape": "mixed: removals + deprecations + attribute changes + docstring changes",
+ "shape_key": "mixed",
+ "headline": "1 removal without deprecation; 75 deprecations; 1 attribute change; 2 docstring changes.",
+ "declarations": {
+  "base": 86,
+  "head": 160
+ },
+ "classes": {
+  "deprecated": [
+   {
+    "name": "AddAction.IsBlock.subtype_val_preimage",
+    "note": "alias → AddAction.IsBlock.subtypeVal_preimage (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "AddAction.IsBlock.subtypeVal_preimage"
+    ]
+   },
+   {
+    "name": "AntilipschitzWith.subtype_coe",
+    "note": "alias → AntilipschitzWith.subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "AntilipschitzWith.subtypeVal"
+    ]
+   },
+   {
+    "name": "Associates.map_subtype_coe_factors'",
+    "note": "alias → Associates.map_subtypeVal_factors' (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Associates.map_subtypeVal_factors'"
+    ]
+   },
+   {
+    "name": "Bornology.isBounded_image_subtype_val",
+    "note": "alias → Bornology.isBounded_image_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Bornology.isBounded_image_subtypeVal"
+    ]
+   },
+   {
+    "name": "Continuous.subtype_val",
+    "note": "alias → Continuous.subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Continuous.subtypeVal"
+    ]
+   },
+   {
+    "name": "Dense.denseRange_val",
+    "note": "alias → Dense.denseRange_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Dense.denseRange_subtypeVal"
+    ]
+   },
+   {
+    "name": "EuclideanGeometry.Cospherical.subtype_val",
+    "note": "alias → EuclideanGeometry.Cospherical.subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "EuclideanGeometry.Cospherical.subtypeVal"
+    ]
+   },
+   {
+    "name": "EuclideanGeometry.Cospherical.subtype_val_iff",
+    "note": "alias → EuclideanGeometry.Cospherical.subtypeVal_iff (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "EuclideanGeometry.Cospherical.subtypeVal_iff"
+    ]
+   },
+   {
+    "name": "Filter.subtype_coe_map_comap",
+    "note": "alias → Filter.subtypeVal_map_comap (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Filter.subtypeVal_map_comap"
+    ]
+   },
+   {
+    "name": "Finset.univ_val_map_subtype_val",
+    "note": "alias → Finset.univ_val_map_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Finset.univ_val_map_subtypeVal"
+    ]
+   },
+   {
+    "name": "FreeCommRing.map_subtype_val_restriction",
+    "note": "alias → FreeCommRing.map_subtypeVal_restriction (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "FreeCommRing.map_subtypeVal_restriction"
+    ]
+   },
+   {
+    "name": "IsClosed.isClosedMap_subtype_val",
+    "note": "alias → IsClosed.isClosedMap_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "IsClosed.isClosedMap_subtypeVal"
+    ]
+   },
+   {
+    "name": "IsOpen.isOpenMap_subtype_val",
+    "note": "alias → IsOpen.isOpenMap_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "IsOpen.isOpenMap_subtypeVal"
+    ]
+   },
+   {
+    "name": "LipschitzWith.subtype_val",
+    "note": "alias → LipschitzWith.subtypeVal (new name)",
+    "warn": "no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected alias`",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "LipschitzWith.subtypeVal"
+    ]
+   },
+   {
+    "name": "Measurable.subtype_coe",
+    "note": "alias → Measurable.subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Measurable.subtypeVal"
+    ]
+   },
+   {
+    "name": "MeasurableEmbedding.subtype_coe",
+    "note": "alias → MeasurableEmbedding.subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "MeasurableEmbedding.subtypeVal"
+    ]
+   },
+   {
+    "name": "MeasurableSet.map_coe_volume",
+    "note": "alias → MeasurableSet.map_subtypeVal_volume (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "MeasurableSet.map_subtypeVal_volume"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Measure.MeasurableSet.nullMeasurableSet_subtype_coe",
+    "note": "alias → MeasureTheory.Measure.MeasurableSet.nullMeasurableSet_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "MeasureTheory.Measure.MeasurableSet.nullMeasurableSet_subtypeVal"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Measure.NullMeasurableSet.subtype_coe",
+    "note": "alias → MeasureTheory.Measure.NullMeasurableSet.subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "MeasureTheory.Measure.NullMeasurableSet.subtypeVal"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Measure.measure_subtype_coe_eq_zero_of_comap_eq_zero",
+    "note": "alias → MeasureTheory.Measure.measure_subtypeVal_eq_zero_of_comap_eq_zero (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "MeasureTheory.Measure.measure_subtypeVal_eq_zero_of_comap_eq_zero"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Measure.measure_subtype_coe_le_comap",
+    "note": "alias → MeasureTheory.Measure.measure_subtypeVal_le_comap (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "MeasureTheory.Measure.measure_subtypeVal_le_comap"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Measure.volume_subtype_coe_eq_zero_of_volume_eq_zero",
+    "note": "alias → MeasureTheory.Measure.volume_subtypeVal_eq_zero_of_volume_eq_zero (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "MeasureTheory.Measure.volume_subtypeVal_eq_zero_of_volume_eq_zero"
+    ]
+   },
+   {
+    "name": "MeasureTheory.Measure.volume_subtype_coe_le_volume",
+    "note": "alias → MeasureTheory.Measure.volume_subtypeVal_le_volume (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "MeasureTheory.Measure.volume_subtypeVal_le_volume"
+    ]
+   },
+   {
+    "name": "MeasureTheory.measurePreserving_subtype_coe",
+    "note": "alias → MeasureTheory.measurePreserving_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "MeasureTheory.measurePreserving_subtypeVal"
+    ]
+   },
+   {
+    "name": "MulAction.IsBlock.subtype_val_preimage",
+    "note": "alias → MulAction.IsBlock.subtypeVal_preimage (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "MulAction.IsBlock.subtypeVal_preimage"
+    ]
+   },
+   {
+    "name": "Primrec.subtype_val",
+    "note": "alias → Primrec.subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Primrec.subtypeVal"
+    ]
+   },
+   {
+    "name": "Primrec.subtype_val_iff",
+    "note": "alias → Primrec.subtypeVal_iff (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Primrec.subtypeVal_iff"
+    ]
+   },
+   {
+    "name": "Set.eq_preimage_subtype_val_iff",
+    "note": "alias → Set.eq_preimage_subtypeVal_iff (new name)",
+    "tier": "T1",
+    "since": "2026-11-11",
+    "refs": [
+     "Set.eq_preimage_subtypeVal_iff"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Icc",
+    "note": "alias → Set.image_subtypeVal_Icc (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.image_subtypeVal_Icc"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Icc_subset",
+    "note": "alias → Set.image_subtypeVal_Icc_subset (new name)",
+    "tier": "T1",
+    "since": "2026-11-11",
+    "refs": [
+     "Set.image_subtypeVal_Icc_subset"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Ici_subset",
+    "note": "alias → Set.image_subtypeVal_Ici_subset (new name)",
+    "tier": "T1",
+    "since": "2026-11-11",
+    "refs": [
+     "Set.image_subtypeVal_Ici_subset"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Ico",
+    "note": "alias → Set.image_subtypeVal_Ico (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.image_subtypeVal_Ico"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Ico_subset",
+    "note": "alias → Set.image_subtypeVal_Ico_subset (new name)",
+    "tier": "T1",
+    "since": "2026-11-11",
+    "refs": [
+     "Set.image_subtypeVal_Ico_subset"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Iic_subset",
+    "note": "alias → Set.image_subtypeVal_Iic_subset (new name)",
+    "tier": "T1",
+    "since": "2026-11-11",
+    "refs": [
+     "Set.image_subtypeVal_Iic_subset"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Iio_subset",
+    "note": "alias → Set.image_subtypeVal_Iio_subset (new name)",
+    "tier": "T1",
+    "since": "2026-11-11",
+    "refs": [
+     "Set.image_subtypeVal_Iio_subset"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Ioc",
+    "note": "alias → Set.image_subtypeVal_Ioc (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.image_subtypeVal_Ioc"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Ioc_subset",
+    "note": "alias → Set.image_subtypeVal_Ioc_subset (new name)",
+    "tier": "T1",
+    "since": "2026-11-11",
+    "refs": [
+     "Set.image_subtypeVal_Ioc_subset"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Ioi_subset",
+    "note": "alias → Set.image_subtypeVal_Ioi_subset (new name)",
+    "tier": "T1",
+    "since": "2026-11-11",
+    "refs": [
+     "Set.image_subtypeVal_Ioi_subset"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Ioo",
+    "note": "alias → Set.image_subtypeVal_Ioo (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.image_subtypeVal_Ioo"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_Ioo_subset",
+    "note": "alias → Set.image_subtypeVal_Ioo_subset (new name)",
+    "tier": "T1",
+    "since": "2026-11-11",
+    "refs": [
+     "Set.image_subtypeVal_Ioo_subset"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_uIcc",
+    "note": "alias → Set.image_subtypeVal_uIcc (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.image_subtypeVal_uIcc"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_uIoc",
+    "note": "alias → Set.image_subtypeVal_uIoc (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.image_subtypeVal_uIoc"
+    ]
+   },
+   {
+    "name": "Set.image_subtype_val_uIoo",
+    "note": "alias → Set.image_subtypeVal_uIoo (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.image_subtypeVal_uIoo"
+    ]
+   },
+   {
+    "name": "Set.injOn_subtype_val",
+    "note": "alias → Set.injOn_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.injOn_subtypeVal"
+    ]
+   },
+   {
+    "name": "Set.preimage_subtype_coe_eq_compl",
+    "note": "alias → Set.preimage_subtypeVal_eq_compl (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.preimage_subtypeVal_eq_compl"
+    ]
+   },
+   {
+    "name": "Set.preimage_subtype_val_Icc",
+    "note": "alias → Set.preimage_subtypeVal_Icc (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.preimage_subtypeVal_Icc"
+    ]
+   },
+   {
+    "name": "Set.preimage_subtype_val_Ici",
+    "note": "alias → Set.preimage_subtypeVal_Ici (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.preimage_subtypeVal_Ici"
+    ]
+   },
+   {
+    "name": "Set.preimage_subtype_val_Ico",
+    "note": "alias → Set.preimage_subtypeVal_Ico (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.preimage_subtypeVal_Ico"
+    ]
+   },
+   {
+    "name": "Set.preimage_subtype_val_Iic",
+    "note": "alias → Set.preimage_subtypeVal_Iic (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.preimage_subtypeVal_Iic"
+    ]
+   },
+   {
+    "name": "Set.preimage_subtype_val_Iio",
+    "note": "alias → Set.preimage_subtypeVal_Iio (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.preimage_subtypeVal_Iio"
+    ]
+   },
+   {
+    "name": "Set.preimage_subtype_val_Ioc",
+    "note": "alias → Set.preimage_subtypeVal_Ioc (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.preimage_subtypeVal_Ioc"
+    ]
+   },
+   {
+    "name": "Set.preimage_subtype_val_Ioi",
+    "note": "alias → Set.preimage_subtypeVal_Ioi (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.preimage_subtypeVal_Ioi"
+    ]
+   },
+   {
+    "name": "Set.preimage_subtype_val_Ioo",
+    "note": "alias → Set.preimage_subtypeVal_Ioo (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "Set.preimage_subtypeVal_Ioo"
+    ]
+   },
+   {
+    "name": "StructureGroupoid.LocalInvariantProp.liftPropAt_iff_comp_subtype_val",
+    "note": "alias → StructureGroupoid.LocalInvariantProp.liftPropAt_iff_comp_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "StructureGroupoid.LocalInvariantProp.liftPropAt_iff_comp_subtypeVal"
+    ]
+   },
+   {
+    "name": "StructureGroupoid.LocalInvariantProp.liftProp_subtype_val",
+    "note": "alias → StructureGroupoid.LocalInvariantProp.liftProp_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "StructureGroupoid.LocalInvariantProp.liftProp_subtypeVal"
+    ]
+   },
+   {
+    "name": "TopologicalSpace.Opens.chartAt_subtype_val_symm_eventuallyEq",
+    "note": "alias → TopologicalSpace.Opens.chartAt_subtypeVal_symm_eventuallyEq (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "TopologicalSpace.Opens.chartAt_subtypeVal_symm_eventuallyEq"
+    ]
+   },
+   {
+    "name": "comap_subtype_coe_apply",
+    "note": "alias → comap_subtypeVal_apply (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "comap_subtypeVal_apply"
+    ]
+   },
+   {
+    "name": "contMDiff_subtype_val",
+    "note": "alias → contMDiff_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "contMDiff_subtypeVal"
+    ]
+   },
+   {
+    "name": "continuousAt_subtype_val",
+    "note": "alias → continuousAt_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "continuousAt_subtypeVal"
+    ]
+   },
+   {
+    "name": "continuous_subtype_val",
+    "note": "alias → continuous_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "continuous_subtypeVal"
+    ]
+   },
+   {
+    "name": "denseRange_subtype_val",
+    "note": "alias → denseRange_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "denseRange_subtypeVal"
+    ]
+   },
+   {
+    "name": "isUniformEmbedding_subtype_val",
+    "note": "alias → isUniformEmbedding_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "isUniformEmbedding_subtypeVal"
+    ]
+   },
+   {
+    "name": "isometry_subtype_coe",
+    "note": "alias → isometry_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "isometry_subtypeVal"
+    ]
+   },
+   {
+    "name": "map_comap_subtype_coe",
+    "note": "alias → map_comap_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "map_comap_subtypeVal"
+    ]
+   },
+   {
+    "name": "map_nhdsSet_subtype_val",
+    "note": "alias → map_nhdsSet_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "map_nhdsSet_subtypeVal"
+    ]
+   },
+   {
+    "name": "map_nhds_subtype_coe_eq_nhds",
+    "note": "alias → map_nhds_subtypeVal_eq_nhds (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "map_nhds_subtypeVal_eq_nhds"
+    ]
+   },
+   {
+    "name": "map_nhds_subtype_val",
+    "note": "alias → map_nhds_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "map_nhds_subtypeVal"
+    ]
+   },
+   {
+    "name": "measurable_subtype_coe",
+    "note": "alias → measurable_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "measurable_subtypeVal"
+    ]
+   },
+   {
+    "name": "nhdsWithin_eq_map_subtype_coe",
+    "note": "alias → nhdsWithin_eq_map_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "nhdsWithin_eq_map_subtypeVal"
+    ]
+   },
+   {
+    "name": "subtype_val_mono",
+    "note": "alias → subtypeVal_mono (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "subtypeVal_mono"
+    ]
+   },
+   {
+    "name": "uniformContinuous_subtype_val",
+    "note": "alias → uniformContinuous_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "uniformContinuous_subtypeVal"
+    ]
+   },
+   {
+    "name": "unitInterval.measurableEmbedding_coe",
+    "note": "alias → unitInterval.measurableEmbedding_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "unitInterval.measurableEmbedding_subtypeVal"
+    ]
+   },
+   {
+    "name": "unitInterval.measurePreserving_coe",
+    "note": "alias → unitInterval.measurePreserving_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "unitInterval.measurePreserving_subtypeVal"
+    ]
+   },
+   {
+    "name": "volume_image_subtype_coe",
+    "note": "alias → volume_image_subtypeVal (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "volume_image_subtypeVal"
+    ]
+   },
+   {
+    "name": "volume_set_coe_def",
+    "note": "alias → volume_set_subtypeVal_def (new name)",
+    "tier": "T1",
+    "since": "2026-11-10",
+    "refs": [
+     "volume_set_subtypeVal_def"
+    ]
+   }
+  ],
+  "removed": [
+   {
+    "name": "Set.image_subtype_val_Iic_Ici",
+    "warn": "removed without a deprecation"
+   }
+  ],
+  "doc": [
+   {
+    "name": "Measurable.subtype_val",
+    "note": "reworded"
+   },
+   {
+    "name": "MeasurableEmbedding",
+    "note": "reworded"
+   }
+  ],
+  "attrs": [
+   {
+    "name": "Set.image_subtype_val_Ici_Iic",
+    "note": "−simp"
+   }
+  ]
+ }
+}

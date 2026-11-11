@@ -1,0 +1,289 @@
+{"a":[],"d":null,"g":true,"k":"thm","l":363,"m":"Mathlib.GroupTheory.GroupAction.Blocks","n":"AddAction.IsBlock.subtype_val_preimage","nu":2,"p":false,"s":"∀ {G : Type u_1} [inst : AddGroup G] {X : Type u_2} [inst_1 : AddAction G X] {B : Set X} {C : SubAddAction G X},\n  AddAction.IsBlock G B → AddAction.IsBlock G (Subtype.val ⁻¹' B)","t":"8053346703786517262","te":"3957544172178171760","v":null,"x":"MulAction.IsBlock.subtype_val_preimage"}
+{"a":[],"d":null,"g":false,"k":"thm","l":699,"m":"Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme","n":"AlgebraicGeometry.ProjectiveSpectrum.Proj.toSpec_preimage_basicOpen","nu":2,"p":false,"s":"∀ {A : Type u_1} {σ : Type u_2} [inst : CommRing A] [inst_1 : SetLike σ A] [inst_2 : AddSubgroupClass σ A] (𝒜 : ℕ → σ)\n  [inst_3 : GradedRing 𝒜] {f : A} (t : HomogeneousLocalization.NumDenSameDeg 𝒜 (Submonoid.powers f)),\n  (TopologicalSpace.Opens.map (AlgebraicGeometry.ProjectiveSpectrum.Proj.toSpec 𝒜 f).base).obj\n      (PrimeSpectrum.basicOpen (HomogeneousLocalization.mk t)) =\n    (TopologicalSpace.Opens.comap { toFun := Subtype.val, continuous_toFun := ⋯ })\n      (ProjectiveSpectrum.basicOpen 𝒜 ↑t.num)","t":"18234646366634145951","te":"9637214933060558957","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":185,"m":"Mathlib.Topology.MetricSpace.Antilipschitz","n":"AntilipschitzWith.subtype_coe","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : PseudoEMetricSpace α] (s : Set α), AntilipschitzWith 1 Subtype.val","t":"6476573200095510276","te":"13408039636771488774","v":null,"x":null}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":193,"m":"Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet","n":"Associates.map_subtype_coe_factors'","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : CommMonoidWithZero α] [inst_1 : UniqueFactorizationMonoid α] {a : α},\n  Multiset.map Subtype.val (Associates.factors' a) = Multiset.map Associates.mk (UniqueFactorizationMonoid.factors a)","t":"11597450194157950272","te":"3388156933305783267","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":130,"m":"Mathlib.Topology.Bornology.Constructions","n":"Bornology.isBounded_image_subtype_val","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Bornology α] {p : α → Prop} {s : Set { x // p x }},\n  Bornology.IsBounded (Subtype.val '' s) ↔ Bornology.IsBounded s","t":"16655724685451251161","te":"6976624314879200523","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":389,"m":"Mathlib.Topology.Constructions","n":"Continuous.subtype_val","nu":2,"p":false,"s":"∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {p : X → Prop}\n  {f : Y → Subtype p}, Continuous f → Continuous fun x => ↑(f x)","t":"2676848935613597488","te":"8060281740710612514","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":281,"m":"Mathlib.Topology.Continuous","n":"Dense.denseRange_val","nu":1,"p":false,"s":"∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Set X}, Dense s → DenseRange Subtype.val","t":"6546871880784551049","te":"4775940439601004031","v":null,"x":null}
+{"a":[],"d":"6209947911772169996","g":false,"k":"thm","l":211,"m":"Mathlib.Geometry.Euclidean.Sphere.Basic","n":"EuclideanGeometry.Cospherical.subtype_val","nu":2,"p":false,"s":"∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : MetricSpace P]\n  [inst_3 : NormedAddTorsor V P] {S : AffineSubspace ℝ P} [Nonempty ↥S] {ps : Set ↥S},\n  EuclideanGeometry.Cospherical ps → EuclideanGeometry.Cospherical (Subtype.val '' ps)","t":"17179434886348939507","te":"7673856827402338042","v":null,"x":null}
+{"a":["simp"],"d":"7199348414249846896","g":false,"k":"thm","l":364,"m":"Mathlib.Geometry.Euclidean.Sphere.Basic","n":"EuclideanGeometry.Cospherical.subtype_val_iff","nu":2,"p":false,"s":"∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [inst_2 : MetricSpace P]\n  [inst_3 : NormedAddTorsor V P] {S : AffineSubspace ℝ P} [Nonempty ↥S] [S.direction.HasOrthogonalProjection]\n  {ps : Set ↥S}, EuclideanGeometry.Cospherical (Subtype.val '' ps) ↔ EuclideanGeometry.Cospherical ps","t":"13626200825277115105","te":"515931244286624133","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":497,"m":"Mathlib.Order.Filter.Map","n":"Filter.subtype_coe_map_comap","nu":1,"p":false,"s":"∀ {α : Type u_1} (s : Set α) (f : Filter α),\n  Filter.map Subtype.val (Filter.comap Subtype.val f) = f ⊓ Filter.principal s","t":"16429469377992909599","te":"2106792364079443032","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":267,"m":"Mathlib.Data.Finset.BooleanAlgebra","n":"Finset.univ_val_map_subtype_val","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Fintype α] (p : α → Prop) [inst_1 : DecidablePred p] [inst_2 : Fintype { a // p a }],\n  Multiset.map Subtype.val Finset.univ.val = (Finset.filter p Finset.univ).val","t":"7772085354487896116","te":"16218294578952834493","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":271,"m":"Mathlib.RingTheory.FreeCommRing","n":"FreeCommRing.map_subtype_val_restriction","nu":1,"p":false,"s":"∀ {α : Type u} {x : FreeCommRing α} (s : Set α) [inst : DecidablePred fun x => x ∈ s],\n  x.IsSupported s → (FreeCommRing.map Subtype.val) ((FreeCommRing.restriction s) x) = x","t":"14950989767421413906","te":"3143359446997048924","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":411,"m":"Mathlib.Topology.Constructions","n":"IsClosed.isClosedMap_subtype_val","nu":1,"p":false,"s":"∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X}, IsClosed s → IsClosedMap Subtype.val","t":"8440753092135176546","te":"2327587237995281947","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":398,"m":"Mathlib.Topology.Constructions","n":"IsOpen.isOpenMap_subtype_val","nu":1,"p":false,"s":"∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X}, IsOpen s → IsOpenMap Subtype.val","t":"8820420333719817720","te":"241139466189347291","v":null,"x":null}
+{"a":[],"d":"7572898567788730375","g":false,"k":"thm","l":210,"m":"Mathlib.Topology.EMetricSpace.Lipschitz","n":"LipschitzWith.subtype_val","nu":1,"p":true,"s":"∀ {α : Type u} [inst : PseudoEMetricSpace α] (s : Set α), LipschitzWith 1 Subtype.val","t":"6772387863364374499","te":"11352401442503255331","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":216,"m":"Mathlib.MeasureTheory.MeasurableSpace.Constructions","n":"Measurable.subtype_coe","nu":2,"p":false,"s":"∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {mβ : MeasurableSpace β} {p : β → Prop} {f : α → Subtype p},\n  Measurable f → Measurable fun a => ↑(f a)","t":"10986671264381616747","te":"3272972695633367568","v":null,"x":null}
+{"a":[],"al":{"k":"plain","of":"Measurable.subtype_coe"},"d":"13880541173818041124","g":false,"k":"thm","l":220,"m":"Mathlib.MeasureTheory.MeasurableSpace.Constructions","n":"Measurable.subtype_val","nu":2,"p":false,"s":"∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {mβ : MeasurableSpace β} {p : β → Prop} {f : α → Subtype p},\n  Measurable f → Measurable fun a => ↑(f a)","t":"10986671264381616747","te":"3272972695633367568","v":null,"x":null}
+{"a":[],"d":"9821155519323868218","g":false,"k":"ind","l":59,"m":"Mathlib.MeasureTheory.MeasurableSpace.Embedding","n":"MeasurableEmbedding","nu":2,"p":false,"s":"{α : Type u_1} → {β : Type u_2} → [MeasurableSpace α] → [MeasurableSpace β] → (α → β) → Prop","t":"4523605027264876179","te":"11371240228929032031","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":86,"m":"Mathlib.MeasureTheory.MeasurableSpace.Embedding","n":"MeasurableEmbedding.subtype_coe","nu":1,"p":false,"s":"∀ {α : Type u_1} {s : Set α} {mα : MeasurableSpace α}, MeasurableSet s → MeasurableEmbedding Subtype.val","t":"3799626891666036888","te":"400322669182745506","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":956,"m":"Mathlib.MeasureTheory.Measure.Restrict","n":"MeasurableSet.map_coe_volume","nu":1,"p":false,"s":"∀ {α : Type u_2} [inst : MeasureTheory.MeasureSpace α] {s : Set α},\n  MeasurableSet s → MeasureTheory.Measure.map Subtype.val MeasureTheory.volume = MeasureTheory.volume.restrict s","t":"15809111194396669931","te":"16535353968296425554","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":790,"m":"Mathlib.MeasureTheory.Measure.Restrict","n":"MeasureTheory.Measure.MeasurableSet.nullMeasurableSet_subtype_coe","nu":1,"p":false,"s":"∀ {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {s : Set α} {t : Set ↑s},\n  MeasureTheory.NullMeasurableSet s μ → MeasurableSet t → MeasureTheory.NullMeasurableSet (Subtype.val '' t) μ","t":"11668963764096558454","te":"17482519093924730991","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":806,"m":"Mathlib.MeasureTheory.Measure.Restrict","n":"MeasureTheory.Measure.NullMeasurableSet.subtype_coe","nu":1,"p":false,"s":"∀ {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {s : Set α} {t : Set ↑s},\n  MeasureTheory.NullMeasurableSet s μ →\n    MeasureTheory.NullMeasurableSet t (MeasureTheory.Measure.comap Subtype.val μ) →\n      MeasureTheory.NullMeasurableSet (Subtype.val '' t) μ","t":"15287943452259495289","te":"17129011308977747019","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":816,"m":"Mathlib.MeasureTheory.Measure.Restrict","n":"MeasureTheory.Measure.measure_subtype_coe_eq_zero_of_comap_eq_zero","nu":1,"p":false,"s":"∀ {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {s : Set α},\n  MeasureTheory.NullMeasurableSet s μ →\n    ∀ {t : Set ↑s}, (MeasureTheory.Measure.comap Subtype.val μ) t = 0 → μ (Subtype.val '' t) = 0","t":"4642510185638489494","te":"6399703444457314969","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":811,"m":"Mathlib.MeasureTheory.Measure.Restrict","n":"MeasureTheory.Measure.measure_subtype_coe_le_comap","nu":1,"p":false,"s":"∀ {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {s : Set α},\n  MeasureTheory.NullMeasurableSet s μ →\n    ∀ (t : Set ↑s), μ (Subtype.val '' t) ≤ (MeasureTheory.Measure.comap Subtype.val μ) t","t":"12656700608124961861","te":"10763269205036395076","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":849,"m":"Mathlib.MeasureTheory.Measure.Restrict","n":"MeasureTheory.Measure.volume_subtype_coe_eq_zero_of_volume_eq_zero","nu":1,"p":false,"s":"∀ {δ : Type u_4} {u : Set δ} [inst : MeasureTheory.MeasureSpace δ],\n  MeasureTheory.NullMeasurableSet u MeasureTheory.volume →\n    ∀ {t : Set ↑u}, MeasureTheory.volume t = 0 → MeasureTheory.volume (Subtype.val '' t) = 0","t":"2456903730268368122","te":"4894636794502118012","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":845,"m":"Mathlib.MeasureTheory.Measure.Restrict","n":"MeasureTheory.Measure.volume_subtype_coe_le_volume","nu":1,"p":false,"s":"∀ {δ : Type u_4} {u : Set δ} [inst : MeasureTheory.MeasureSpace δ],\n  MeasureTheory.NullMeasurableSet u MeasureTheory.volume →\n    ∀ (t : Set ↑u), MeasureTheory.volume (Subtype.val '' t) ≤ MeasureTheory.volume t","t":"9251686325170074642","te":"17974171574408453382","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":239,"m":"Mathlib.Dynamics.Ergodic.MeasurePreserving","n":"MeasureTheory.measurePreserving_subtype_coe","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : MeasurableSpace α] {μa : MeasureTheory.Measure α} {s : Set α},\n  MeasurableSet s →\n    MeasureTheory.MeasurePreserving Subtype.val (MeasureTheory.Measure.comap Subtype.val μa) (μa.restrict s)","t":"4043748169160836618","te":"11968058741556878490","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":364,"m":"Mathlib.GroupTheory.GroupAction.Blocks","n":"MulAction.IsBlock.subtype_val_preimage","nu":2,"p":false,"s":"∀ {G : Type u_1} [inst : Group G] {X : Type u_2} [inst_1 : MulAction G X] {B : Set X} {C : SubMulAction G X},\n  MulAction.IsBlock G B → MulAction.IsBlock G (Subtype.val ⁻¹' B)","t":"6276374064779371352","te":"8565218976632695441","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":852,"m":"Mathlib.Computability.Primrec.Basic","n":"Primrec.subtype_val","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Primcodable α] {p : α → Prop} [inst_1 : DecidablePred p] {hp : PrimrecPred p},\n  Primrec Subtype.val","t":"9232170104260235417","te":"992574249594565031","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":859,"m":"Mathlib.Computability.Primrec.Basic","n":"Primrec.subtype_val_iff","nu":2,"p":false,"s":"∀ {α : Type u_1} {β : Type u_2} [inst : Primcodable α] [inst_1 : Primcodable β] {p : β → Prop}\n  [inst_2 : DecidablePred p] {hp : PrimrecPred p} {f : α → Subtype p}, (Primrec fun a => ↑(f a)) ↔ Primrec f","t":"6511906703604350987","te":"773629756652457658","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":158,"m":"Mathlib.Data.Set.Image","n":"Set.eq_preimage_subtype_val_iff","nu":1,"p":false,"s":"∀ {α : Type u_1} {p : α → Prop} {s : Set (Subtype p)} {t : Set α},\n  s = Subtype.val ⁻¹' t ↔ ∀ (x : α) (h : p x), ⟨x, h⟩ ∈ s ↔ x ∈ t","t":"14232678603177285550","te":"16448458056256376857","v":null,"x":null}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":106,"m":"Mathlib.Order.Interval.Set.OrdConnected","n":"Set.image_subtype_val_Icc","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {s : Set α} [s.OrdConnected] (x y : ↑s), Subtype.val '' Set.Icc x y = Set.Icc ↑x ↑y","t":"3822754491550972214","te":"9261074056230204821","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":239,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.image_subtype_val_Icc_subset","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a b : { x // p x }), Subtype.val '' Set.Icc a b ⊆ Set.Icc ↑a ↑b","t":"9957440650001961054","te":"15590544468542639560","v":null,"x":"Set.image_subtype_val_Icc_subset"}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":262,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.image_subtype_val_Ici_Iic","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {a : α} (b : ↑(Set.Ici a)), Subtype.val '' Set.Iic b = Set.Icc a ↑b","t":"15068863314072961210","te":"16323285712830368147","v":null,"x":"Set.image_subtype_val_Iic_Ici"}
+{"a":[],"d":null,"g":true,"k":"thm","l":253,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.image_subtype_val_Ici_subset","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a : { x // p x }), Subtype.val '' Set.Ici a ⊆ Set.Ici ↑a","t":"10651722121048171068","te":"1483295494227634580","v":null,"x":"Set.image_subtype_val_Iic_subset"}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":111,"m":"Mathlib.Order.Interval.Set.OrdConnected","n":"Set.image_subtype_val_Ico","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {s : Set α} [s.OrdConnected] (x y : ↑s), Subtype.val '' Set.Ico x y = Set.Ico ↑x ↑y","t":"747437432688261494","te":"17540211974683671940","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":244,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.image_subtype_val_Ico_subset","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a b : { x // p x }), Subtype.val '' Set.Ico a b ⊆ Set.Ico ↑a ↑b","t":"15341362019178861687","te":"6199131696077961234","v":null,"x":"Set.image_subtype_val_Ioc_subset"}
+{"a":["simp"],"d":null,"g":true,"k":"thm","l":261,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.image_subtype_val_Iic_Ici","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {a : α} (b : ↑(Set.Iic a)), Subtype.val '' Set.Ici b = Set.Icc (↑b) a","t":"6727982459740430043","te":"2735864428765854679","v":null,"x":"Set.image_subtype_val_Ici_Iic"}
+{"a":[],"d":null,"g":false,"k":"thm","l":254,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.image_subtype_val_Iic_subset","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a : { x // p x }), Subtype.val '' Set.Iic a ⊆ Set.Iic ↑a","t":"3675565751171488844","te":"94014463376681033","v":null,"x":"Set.image_subtype_val_Ici_subset"}
+{"a":[],"d":null,"g":false,"k":"thm","l":258,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.image_subtype_val_Iio_subset","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a : { x // p x }), Subtype.val '' Set.Iio a ⊆ Set.Iio ↑a","t":"11207772151198848654","te":"9176338253504280396","v":null,"x":"Set.image_subtype_val_Ioi_subset"}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":116,"m":"Mathlib.Order.Interval.Set.OrdConnected","n":"Set.image_subtype_val_Ioc","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {s : Set α} [s.OrdConnected] (x y : ↑s), Subtype.val '' Set.Ioc x y = Set.Ioc ↑x ↑y","t":"9836632189791161169","te":"14565044732232211730","v":null,"x":null}
+{"a":[],"d":null,"g":true,"k":"thm","l":243,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.image_subtype_val_Ioc_subset","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a b : { x // p x }), Subtype.val '' Set.Ioc a b ⊆ Set.Ioc ↑a ↑b","t":"16097644305837185929","te":"3329817060240828183","v":null,"x":"Set.image_subtype_val_Ico_subset"}
+{"a":[],"d":null,"g":true,"k":"thm","l":257,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.image_subtype_val_Ioi_subset","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a : { x // p x }), Subtype.val '' Set.Ioi a ⊆ Set.Ioi ↑a","t":"16841430862467084560","te":"1540819660593524223","v":null,"x":"Set.image_subtype_val_Iio_subset"}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":121,"m":"Mathlib.Order.Interval.Set.OrdConnected","n":"Set.image_subtype_val_Ioo","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {s : Set α} [s.OrdConnected] (x y : ↑s), Subtype.val '' Set.Ioo x y = Set.Ioo ↑x ↑y","t":"18007361099884612974","te":"10530610385443413430","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":249,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.image_subtype_val_Ioo_subset","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a b : { x // p x }), Subtype.val '' Set.Ioo a b ⊆ Set.Ioo ↑a ↑b","t":"5159561299325321492","te":"2647859176978249173","v":null,"x":"Set.image_subtype_val_Ioo_subset"}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":322,"m":"Mathlib.Order.Interval.Set.OrdConnected","n":"Set.image_subtype_val_uIcc","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : LinearOrder α] {s : Set α} [s.OrdConnected] (a b : ↑s),\n  Subtype.val '' Set.uIcc a b = Set.uIcc ↑a ↑b","t":"8653068615390415248","te":"4334528661417287193","v":null,"x":null}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":327,"m":"Mathlib.Order.Interval.Set.OrdConnected","n":"Set.image_subtype_val_uIoc","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : LinearOrder α] {s : Set α} [s.OrdConnected] (a b : ↑s),\n  Subtype.val '' Set.uIoc a b = Set.uIoc ↑a ↑b","t":"2147299888380637141","te":"8603268876392625707","v":null,"x":null}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":332,"m":"Mathlib.Order.Interval.Set.OrdConnected","n":"Set.image_subtype_val_uIoo","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : LinearOrder α] {s : Set α} [s.OrdConnected] (a b : ↑s),\n  Subtype.val '' Set.uIoo a b = Set.uIoo ↑a ↑b","t":"15481890717626570065","te":"8112232684741650591","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":300,"m":"Mathlib.Data.Set.Function","n":"Set.injOn_subtype_val","nu":1,"p":false,"s":"∀ {α : Type u_1} {p : α → Prop} {s : Set { x // p x }}, Set.InjOn Subtype.val s","t":"8434559823141320693","te":"1831390845080634932","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":174,"m":"Mathlib.Data.Set.Image","n":"Set.preimage_subtype_coe_eq_compl","nu":1,"p":false,"s":"∀ {α : Type u_1} {s u v : Set α}, s ⊆ u ∪ v → s ∩ (u ∩ v) = ∅ → Subtype.val ⁻¹' u = (Subtype.val ⁻¹' v)ᶜ","t":"7737625882543281797","te":"11425901213494203823","v":null,"x":null}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":230,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.preimage_subtype_val_Icc","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a b : { x // p x }), Subtype.val ⁻¹' Set.Icc ↑a ↑b = Set.Icc a b","t":"976019725736483199","te":"9022213220680390870","v":null,"x":null}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":224,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.preimage_subtype_val_Ici","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a : { x // p x }), Subtype.val ⁻¹' Set.Ici ↑a = Set.Ici a","t":"4468746687738493786","te":"8498147234992418752","v":null,"x":"Set.preimage_subtype_val_Iic"}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":233,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.preimage_subtype_val_Ico","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a b : { x // p x }), Subtype.val ⁻¹' Set.Ico ↑a ↑b = Set.Ico a b","t":"6283645309400576850","te":"208554127623733046","v":null,"x":"Set.preimage_subtype_val_Ioc"}
+{"a":["simp"],"d":null,"g":true,"k":"thm","l":223,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.preimage_subtype_val_Iic","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a : { x // p x }), Subtype.val ⁻¹' Set.Iic ↑a = Set.Iic a","t":"12690984745325889182","te":"588524246049778302","v":null,"x":"Set.preimage_subtype_val_Ici"}
+{"a":["simp"],"d":null,"g":true,"k":"thm","l":226,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.preimage_subtype_val_Iio","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a : { x // p x }), Subtype.val ⁻¹' Set.Iio ↑a = Set.Iio a","t":"8054224353472350457","te":"7012607253407365175","v":null,"x":"Set.preimage_subtype_val_Ioi"}
+{"a":["simp"],"d":null,"g":true,"k":"thm","l":232,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.preimage_subtype_val_Ioc","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a b : { x // p x }), Subtype.val ⁻¹' Set.Ioc ↑a ↑b = Set.Ioc a b","t":"4422526790465013527","te":"15142282182613058901","v":null,"x":"Set.preimage_subtype_val_Ico"}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":227,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.preimage_subtype_val_Ioi","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a : { x // p x }), Subtype.val ⁻¹' Set.Ioi ↑a = Set.Ioi a","t":"16541147960121049524","te":"3616744284283336556","v":null,"x":"Set.preimage_subtype_val_Iio"}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":236,"m":"Mathlib.Order.Interval.Set.Image","n":"Set.preimage_subtype_val_Ioo","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : Preorder α] {p : α → Prop} (a b : { x // p x }), Subtype.val ⁻¹' Set.Ioo ↑a ↑b = Set.Ioo a b","t":"3955580460672495255","te":"16077739985899793593","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":540,"m":"Mathlib.Geometry.Manifold.LocalInvariantProperties","n":"StructureGroupoid.LocalInvariantProp.liftPropAt_iff_comp_subtype_val","nu":4,"p":false,"s":"∀ {H : Type u_1} {M : Type u_2} {H' : Type u_3} {M' : Type u_4} [inst : TopologicalSpace H]\n  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] [inst_3 : TopologicalSpace H']\n  [inst_4 : TopologicalSpace M'] [inst_5 : ChartedSpace H' M'] {G : StructureGroupoid H} {G' : StructureGroupoid H'}\n  {P : (H → H') → Set H → H → Prop},\n  G.LocalInvariantProp G' P →\n    ∀ {U : TopologicalSpace.Opens M} (f : M → M') (x : ↥U),\n      ChartedSpace.LiftPropAt P f ↑x ↔ ChartedSpace.LiftPropAt P (f ∘ Subtype.val) x","t":"14318505659166704252","te":"5662811616697770322","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":560,"m":"Mathlib.Geometry.Manifold.LocalInvariantProperties","n":"StructureGroupoid.LocalInvariantProp.liftProp_subtype_val","nu":2,"p":false,"s":"∀ {H : Type u_1} {M : Type u_2} [inst : TopologicalSpace H] [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M]\n  {G : StructureGroupoid H} {Q : (H → H) → Set H → H → Prop},\n  G.LocalInvariantProp G Q →\n    (∀ (y : H), Q id Set.univ y) → ∀ (U : TopologicalSpace.Opens M), ChartedSpace.LiftProp Q Subtype.val","t":"8286131459861903734","te":"13410253945657293419","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":322,"m":"Mathlib.Geometry.Manifold.HasGroupoid","n":"TopologicalSpace.Opens.chartAt_subtype_val_symm_eventuallyEq","nu":2,"p":false,"s":"∀ {H : Type u} {M : Type u_2} [inst : TopologicalSpace H] [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M]\n  (U : TopologicalSpace.Opens M) {x : ↥U},\n  ↑(chartAt H ↑x).symm =ᶠ[nhds (↑(chartAt H ↑x) ↑x)] Subtype.val ∘ ↑(chartAt H x).symm","t":"1030943573646873381","te":"3483208737522475127","v":null,"x":null}
+{"a":[],"d":"16725559406544207108","g":false,"k":"def","l":41,"m":"Mathlib.CategoryTheory.Subobject.Types","n":"Types.monoOverEquivalenceSet","nu":1,"p":false,"s":"(α : Type u) → CategoryTheory.MonoOver α ≌ Set α","t":"2759631234926027307","te":"17217136116183246352","v":"14712076053357410756","x":null}
+{"a":["simp"],"d":null,"g":true,"k":"thm","l":40,"m":"Mathlib.CategoryTheory.Subobject.Types","n":"Types.monoOverEquivalenceSet_counitIso","nu":1,"p":false,"s":"∀ (α : Type u),\n  (Types.monoOverEquivalenceSet α).counitIso = CategoryTheory.NatIso.ofComponents (fun x => CategoryTheory.eqToIso ⋯) ⋯","t":"8448947378171613957","te":"15575244724078647358","v":null,"x":null}
+{"a":["simp"],"d":null,"g":true,"k":"thm","l":40,"m":"Mathlib.CategoryTheory.Subobject.Types","n":"Types.monoOverEquivalenceSet_inverse_map","nu":1,"p":false,"s":"∀ (α : Type u) {s t : Set α} (b : s ⟶ t),\n  (Types.monoOverEquivalenceSet α).inverse.map b = CategoryTheory.MonoOver.homMk (TypeCat.ofHom fun w => ⟨↑w, ⋯⟩) ⋯","t":"14122243230653060219","te":"5173268535831259347","v":null,"x":null}
+{"a":["simp"],"d":null,"g":true,"k":"thm","l":40,"m":"Mathlib.CategoryTheory.Subobject.Types","n":"Types.monoOverEquivalenceSet_inverse_obj","nu":1,"p":false,"s":"∀ (α : Type u) (s : Set α),\n  (Types.monoOverEquivalenceSet α).inverse.obj s = CategoryTheory.MonoOver.mk (TypeCat.ofHom Subtype.val)","t":"17956220115717329374","te":"9416156072172912694","v":null,"x":null}
+{"a":["simp"],"d":null,"g":true,"k":"thm","l":40,"m":"Mathlib.CategoryTheory.Subobject.Types","n":"Types.monoOverEquivalenceSet_unitIso","nu":1,"p":false,"s":"∀ (α : Type u),\n  (Types.monoOverEquivalenceSet α).unitIso =\n    CategoryTheory.NatIso.ofComponents\n      (fun f =>\n        CategoryTheory.MonoOver.isoMk (Equiv.ofInjective ⇑(CategoryTheory.ConcreteCategory.hom f.obj.hom) ⋯).toIso ⋯)\n      ⋯","t":"3349865833060458526","te":"10512458307842507112","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":931,"m":"Mathlib.MeasureTheory.Measure.Restrict","n":"comap_subtype_coe_apply","nu":1,"p":false,"s":"∀ {α : Type u_2} {_m0 : MeasurableSpace α} {s : Set α},\n  MeasurableSet s →\n    ∀ (μ : MeasureTheory.Measure α) (t : Set ↑s), (MeasureTheory.Measure.comap Subtype.val μ) t = μ (Subtype.val '' t)","t":"646053399793021362","te":"15261222680406093427","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":367,"m":"Mathlib.Geometry.Manifold.ContMDiff.Basic","n":"contMDiff_subtype_val","nu":4,"p":false,"s":"∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}\n  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {n : WithTop ℕ∞} {U : TopologicalSpace.Opens M},\n  ContMDiff I I n Subtype.val","t":"12556899622293450922","te":"5072614227020013397","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":483,"m":"Mathlib.Topology.Constructions","n":"continuousAt_subtype_val","nu":1,"p":false,"s":"∀ {X : Type u} [inst : TopologicalSpace X] {p : X → Prop} {x : Subtype p}, ContinuousAt Subtype.val x","t":"1616239379033825272","te":"4336666681261143834","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":386,"m":"Mathlib.Topology.Constructions","n":"continuous_subtype_val","nu":1,"p":false,"s":"∀ {X : Type u} [inst : TopologicalSpace X] {p : X → Prop}, Continuous Subtype.val","t":"3206813520677481432","te":"4331699136202314614","v":null,"x":null}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":278,"m":"Mathlib.Topology.Continuous","n":"denseRange_subtype_val","nu":1,"p":false,"s":"∀ {X : Type u_1} [inst : TopologicalSpace X] {p : X → Prop}, DenseRange Subtype.val ↔ Dense {x | p x}","t":"8874934351255390673","te":"6330113224446231426","v":null,"x":null}
+{"a":["instance:1000"],"d":null,"g":false,"k":"thm","l":195,"m":"Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace","n":"instIsOpenImmersionLocallyRingedSpaceMapSubtypeMemOpensVal","nu":3,"p":false,"s":"∀ {𝕜 : Type u} [inst : NontriviallyNormedField 𝕜] {EM : Type u_1} [inst_1 : NormedAddCommGroup EM]\n  [inst_2 : NormedSpace 𝕜 EM] {HM : Type u_2} [inst_3 : TopologicalSpace HM] {IM : ModelWithCorners 𝕜 EM HM}\n  {M : Type u} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace HM M] (U : TopologicalSpace.Opens M),\n  AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion (ChartedSpace.locallyRingedSpaceMap Subtype.val ⋯)","t":"14935952189221339661","te":"1810244928771149504","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":141,"m":"Mathlib.Topology.UniformSpace.UniformEmbedding","n":"isUniformEmbedding_subtype_val","nu":1,"p":false,"s":"∀ {α : Type u} [inst : UniformSpace α] {p : α → Prop}, IsUniformEmbedding Subtype.val","t":"16120194712582228219","te":"15320786896085220368","v":null,"x":null}
+{"a":[],"d":"16004936687366167753","g":false,"k":"thm","l":178,"m":"Mathlib.Topology.MetricSpace.Isometry","n":"isometry_subtype_coe","nu":1,"p":false,"s":"∀ {α : Type u} [inst : PseudoEMetricSpace α] {s : Set α}, Isometry Subtype.val","t":"16693271503862967585","te":"18277890850979954848","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":935,"m":"Mathlib.MeasureTheory.Measure.Restrict","n":"map_comap_subtype_coe","nu":1,"p":false,"s":"∀ {α : Type u_2} {m0 : MeasurableSpace α} {s : Set α},\n  MeasurableSet s →\n    ∀ (μ : MeasureTheory.Measure α),\n      MeasureTheory.Measure.map Subtype.val (MeasureTheory.Measure.comap Subtype.val μ) = μ.restrict s","t":"17765861840601345401","te":"264487222662414937","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":642,"m":"Mathlib.Topology.NhdsWithin","n":"map_nhdsSet_subtype_val","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : TopologicalSpace α] {s : Set α} (t : Set ↑s),\n  Filter.map Subtype.val (nhdsSet t) = nhdsSetWithin (Subtype.val '' t) s","t":"5194324811051340279","te":"8143694393625130192","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":510,"m":"Mathlib.Topology.Constructions","n":"map_nhds_subtype_coe_eq_nhds","nu":1,"p":false,"s":"∀ {X : Type u} [inst : TopologicalSpace X] {p : X → Prop} {x : X} (hx : p x),\n  (∀ᶠ (x : X) in nhds x, p x) → Filter.map Subtype.val (nhds ⟨x, hx⟩) = nhds x","t":"4941412477621991240","te":"3357023625651256485","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":507,"m":"Mathlib.Topology.Constructions","n":"map_nhds_subtype_val","nu":1,"p":false,"s":"∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X} (x : ↑s), Filter.map Subtype.val (nhds x) = nhdsWithin (↑x) s","t":"12628587020397931149","te":"13782693478092213554","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":192,"m":"Mathlib.MeasureTheory.MeasurableSpace.Constructions","n":"measurable_subtype_coe","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : MeasurableSpace α] {p : α → Prop}, Measurable Subtype.val","t":"18136294134998765088","te":"3064598111394456711","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":512,"m":"Mathlib.Topology.NhdsWithin","n":"nhdsWithin_eq_map_subtype_coe","nu":1,"p":false,"s":"∀ {α : Type u_1} [inst : TopologicalSpace α] {s : Set α} {a : α} (h : a ∈ s),\n  nhdsWithin a s = Filter.map Subtype.val (nhds ⟨a, h⟩)","t":"17499226116740791681","te":"11356838025666594419","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":33,"m":"Mathlib.CategoryTheory.Subobject.Types","n":"subtype_val_mono","nu":1,"p":false,"s":"∀ {α : Type u} (s : Set α), CategoryTheory.Mono (TypeCat.ofHom Subtype.val)","t":"10044041632576395164","te":"10757527552850171159","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":796,"m":"Mathlib.Topology.UniformSpace.Basic","n":"uniformContinuous_subtype_val","nu":1,"p":false,"s":"∀ {α : Type ua} {p : α → Prop} [inst : UniformSpace α], UniformContinuous Subtype.val","t":"1447447041647295372","te":"353030121353054419","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":38,"m":"Mathlib.MeasureTheory.Constructions.UnitInterval","n":"unitInterval.measurableEmbedding_coe","p":false,"s":"MeasurableEmbedding Subtype.val","t":"12049530847474433535","te":"9233388589908249588","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":46,"m":"Mathlib.MeasureTheory.Constructions.UnitInterval","n":"unitInterval.measurePreserving_coe","p":false,"s":"MeasureTheory.MeasurePreserving Subtype.val MeasureTheory.volume (MeasureTheory.volume.restrict unitInterval)","t":"6298261564209529780","te":"10505200900066402005","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":960,"m":"Mathlib.MeasureTheory.Measure.Restrict","n":"volume_image_subtype_coe","nu":1,"p":false,"s":"∀ {α : Type u_2} [inst : MeasureTheory.MeasureSpace α] {s : Set α},\n  MeasurableSet s → ∀ (t : Set ↑s), MeasureTheory.volume (Subtype.val '' t) = MeasureTheory.volume t","t":"4302907907764018859","te":"574624113198043262","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":953,"m":"Mathlib.MeasureTheory.Measure.Restrict","n":"volume_set_coe_def","nu":1,"p":false,"s":"∀ {α : Type u_2} [inst : MeasureTheory.MeasureSpace α] (s : Set α),\n  MeasureTheory.volume = MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume","t":"5583819036656247374","te":"8282461723971425045","v":null,"x":null}
+{"dm":null,"md":"5765736098294052682","mod":"Mathlib.Data.Set.Image","src":"10748622746409043502"}
+{"dm":null,"md":"6638108566348703986","mod":"Mathlib.Data.Set.Function","src":"16775918421469647499"}
+{"dm":null,"md":"7070101476095805323","mod":"Mathlib.Data.Finset.BooleanAlgebra","src":"9817197511455141941"}
+{"dm":null,"md":"9975309257532600310","mod":"Mathlib.Order.Interval.Set.Image","src":"12088047890922174735"}
+{"dm":null,"md":null,"mod":"Mathlib.Order.Interval.Set.OrdConnected","src":"6962746068441770428"}
+{"dm":null,"md":"17511572718019928100","mod":"Mathlib.Order.Filter.Map","src":"17933447129490055586"}
+{"dm":null,"md":"16276640969981200172","mod":"Mathlib.Topology.Continuous","src":"541304476698864865"}
+{"dm":null,"md":"14349515859312264435","mod":"Mathlib.Topology.Constructions","src":"5478796760045007728"}
+{"dm":null,"md":"5574180166845044406","mod":"Mathlib.Topology.NhdsWithin","src":"14594314394545320535"}
+{"dm":null,"md":"12799019629451247720","mod":"Mathlib.Topology.ContinuousOn","src":"2652656654866876143"}
+{"dm":null,"md":"8335421892950391719","mod":"Mathlib.Topology.Bases","src":"7027309010671288691"}
+{"dm":null,"md":"7678004965987021124","mod":"Mathlib.Topology.LocallyClosed","src":"3728485628987202849"}
+{"dm":null,"md":"9689820908060850998","mod":"Mathlib.Topology.Separation.Basic","src":"18113956056780425911"}
+{"dm":null,"md":"5222402648033399318","mod":"Mathlib.Topology.DiscreteSubset","src":"4971443107889522337"}
+{"dm":null,"md":"7878501663087048715","mod":"Mathlib.Topology.Irreducible","src":"4223619717916079690"}
+{"dm":null,"md":"1651782199968506063","mod":"Mathlib.Topology.Order.OrderClosed","src":"8102123086984548373"}
+{"dm":null,"md":"16477238895634096806","mod":"Mathlib.Topology.Connected.Basic","src":"6307829683186665718"}
+{"dm":null,"md":"2107087763789096868","mod":"Mathlib.Topology.Connected.Clopen","src":"15943580196034201451"}
+{"dm":null,"md":"4049021276701493827","mod":"Mathlib.Topology.Separation.Regular","src":"5352875498819958752"}
+{"dm":null,"md":"15074898748379522362","mod":"Mathlib.Topology.DenseEmbedding","src":"16084311512615999659"}
+{"dm":null,"md":"13159533057853482919","mod":"Mathlib.Topology.Homeomorph.Lemmas","src":"6122490144915517939"}
+{"dm":null,"md":"7639526159620547611","mod":"Mathlib.Topology.Algebra.Support","src":"2922704222656237635"}
+{"dm":null,"md":"2484095837304409382","mod":"Mathlib.Topology.Algebra.MulAction","src":"11687553241934523545"}
+{"dm":null,"md":"10309596502460086665","mod":"Mathlib.Topology.ContinuousMap.Basic","src":"518736791866745187"}
+{"dm":null,"md":"15832317651712533024","mod":"Mathlib.Topology.UniformSpace.Basic","src":"16457253132338804423"}
+{"dm":null,"md":"17825655357764292352","mod":"Mathlib.Topology.UniformSpace.Cauchy","src":"12245319194079264803"}
+{"dm":null,"md":"5792439467996549892","mod":"Mathlib.Topology.UniformSpace.UniformEmbedding","src":"6103099716934225510"}
+{"dm":null,"md":"14613000786986609007","mod":"Mathlib.Topology.Algebra.Module.Equiv.Pi","src":"11538448120890597747"}
+{"dm":null,"md":"16870415473031902697","mod":"Mathlib.Topology.Category.TopCat.Limits.Basic","src":"5080032452205151204"}
+{"dm":null,"md":"15058144972346932326","mod":"Mathlib.Algebra.Category.ModuleCat.Topology.Homology","src":"6901850228521337491"}
+{"dm":null,"md":"6245974611514507432","mod":"Mathlib.RingTheory.FreeCommRing","src":"1470794819123431437"}
+{"dm":null,"md":"9293075314793589185","mod":"Mathlib.Topology.Sets.Opens","src":"15733735763215879039"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.Category.TopCat.Opens","src":"14231630136432740396"}
+{"dm":null,"md":"5046278069812395425","mod":"Mathlib.Topology.Category.TopCat.Limits.Products","src":"1711321891149767582"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.Category.TopCat.Limits.Pullbacks","src":"2729418392471064864"}
+{"dm":null,"md":"17070314674380978019","mod":"Mathlib.Topology.Sheaves.SheafCondition.Sites","src":"15096644076920763953"}
+{"dm":null,"md":"4648511779665214157","mod":"Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet","src":"2459359239016250513"}
+{"dm":null,"md":"17585162454382004555","mod":"Mathlib.Topology.LocalAtTarget","src":"17684754764935082260"}
+{"dm":null,"md":"7735225065006285032","mod":"Mathlib.Topology.Spectral.Prespectral","src":"8179486577076518724"}
+{"dm":null,"md":"5548550580877426279","mod":"Mathlib.Topology.Constructible","src":"8624331179614915971"}
+{"dm":null,"md":"11818596790916437703","mod":"Mathlib.Topology.Sober","src":"14117521978305440706"}
+{"dm":null,"md":"800379855853423490","mod":"Mathlib.Topology.CompactOpen","src":"15908192240175862579"}
+{"dm":null,"md":"9081820324601256533","mod":"Mathlib.Topology.Coherent","src":"5285248359475381609"}
+{"dm":null,"md":"846122256136093773","mod":"Mathlib.Topology.Compactness.CompactlyCoherentSpace","src":"14276286363404383245"}
+{"dm":null,"md":"10741295568978072939","mod":"Mathlib.Topology.UniformSpace.Equiv","src":"4092419023196126948"}
+{"dm":null,"md":"7380475489850918473","mod":"Mathlib.Topology.UniformSpace.LocallyUniformConvergence","src":"9235969215965476269"}
+{"dm":null,"md":"3587524218417944755","mod":"Mathlib.Topology.UniformSpace.UniformConvergenceTopology","src":"9269779742419660480"}
+{"dm":null,"md":"9361121440738430085","mod":"Mathlib.AlgebraicGeometry.Morphisms.Preimmersion","src":"4837957270317216489"}
+{"dm":null,"md":"10594681003166747999","mod":"Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme","src":"5240778757796912282"}
+{"dm":null,"md":"792540592558297266","mod":"Mathlib.Topology.Algebra.Field","src":"12202517504704373059"}
+{"dm":null,"md":"4111274628309949192","mod":"Mathlib.Topology.Bornology.Constructions","src":"18346138910693475631"}
+{"dm":null,"md":"7326724249838465289","mod":"Mathlib.Topology.MetricSpace.Basic","src":"16761011972265073086"}
+{"dm":null,"md":"6709017720798343151","mod":"Mathlib.Topology.MetricSpace.ProperSpace","src":"10369416900687004575"}
+{"dm":null,"md":"9244754832335398001","mod":"Mathlib.Topology.UniformSpace.Real","src":"11342087462596860867"}
+{"dm":null,"md":"17982816306553958694","mod":"Mathlib.Topology.UnitInterval","src":"17174607495151745298"}
+{"dm":null,"md":"17425160076263431709","mod":"Mathlib.Topology.Path","src":"10700708656351413621"}
+{"dm":null,"md":"18334635426558904376","mod":"Mathlib.Topology.Connected.PathConnected","src":"13962801309007974942"}
+{"dm":null,"md":"3880224535632879460","mod":"Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected","src":"13608779365750938547"}
+{"dm":null,"md":"12661403784469449527","mod":"Mathlib.Basic.NNReal.Basic","src":"16917584839551967214"}
+{"dm":null,"md":"340161411497548379","mod":"Mathlib.Topology.Instances.NNReal.Lemmas","src":"4107988333729683063"}
+{"dm":null,"md":"15130240354757486250","mod":"Mathlib.Topology.EMetricSpace.Lipschitz","src":"9359798565102567003"}
+{"dm":null,"md":"14745588183969092056","mod":"Mathlib.Topology.MetricSpace.Antilipschitz","src":"15113954312544585437"}
+{"dm":null,"md":"2490937998431441468","mod":"Mathlib.Topology.MetricSpace.Isometry","src":"9693178572882520254"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.Instances.ENNReal.Lemmas","src":"16911642442540280001"}
+{"dm":null,"md":"13493270752949201715","mod":"Mathlib.Topology.Maps.Proper.CompactlyGenerated","src":"13765869773792624165"}
+{"dm":null,"md":"7077350411625595096","mod":"Mathlib.Topology.Algebra.Module.Star","src":"9469450420124862246"}
+{"dm":null,"md":null,"mod":"Mathlib.Analysis.Convex.PathConnected","src":"17010849414511509264"}
+{"dm":null,"md":"641965526375667057","mod":"Mathlib.Analysis.Convex.StdSimplex","src":"15007570060149975257"}
+{"dm":null,"md":"442183082616637108","mod":"Mathlib.Topology.Algebra.Module.LocallyConvex","src":"18030627800196600683"}
+{"dm":null,"md":"14560701321251059806","mod":"Mathlib.Topology.Algebra.Algebra","src":"11216832870976011407"}
+{"dm":null,"md":"17873912174217563503","mod":"Mathlib.Topology.Semicontinuity.Defs","src":"5682889435794720835"}
+{"dm":null,"md":"8628697921286682381","mod":"Mathlib.Topology.ContinuousMap.StoneWeierstrass","src":"16526602688916252488"}
+{"dm":null,"md":"5174433312508063946","mod":"Mathlib.Topology.OpenPartialHomeomorph.Basic","src":"4058516093763659491"}
+{"dm":null,"md":"12842271196783288512","mod":"Mathlib.Topology.Instances.AddCircle.Defs","src":"15940907019105104764"}
+{"dm":null,"md":"15115502394619116957","mod":"Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse","src":"8494354270634985387"}
+{"dm":null,"md":"18201833221987443634","mod":"Mathlib.Analysis.SpecialFunctions.Log.Basic","src":"15282564692038819652"}
+{"dm":null,"md":"17536442858753536584","mod":"Mathlib.Analysis.Normed.Algebra.Spectrum","src":"804656896175053759"}
+{"dm":null,"md":"3167136691281751858","mod":"Mathlib.Topology.Algebra.AffineSubspace","src":"5112178889600132005"}
+{"dm":null,"md":"10500485368939735559","mod":"Mathlib.Topology.Algebra.Module.Complement","src":"11490526077561481913"}
+{"dm":null,"md":"13879476687370324555","mod":"Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric","src":"17740807683902304310"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.Algebra.UniformField","src":"6643971667411728994"}
+{"dm":null,"md":"10481662543698248062","mod":"Mathlib.Topology.LocallyConstant.Basic","src":"872178681673096391"}
+{"dm":null,"md":"9368562006126663658","mod":"Mathlib.Analysis.Calculus.MeanValue","src":"12479734746962441123"}
+{"dm":null,"md":"286038857492623555","mod":"Mathlib.MeasureTheory.MeasurableSpace.Constructions","src":"15028681219357347512"}
+{"dm":null,"md":"14379171918969006623","mod":"Mathlib.MeasureTheory.MeasurableSpace.Embedding","src":"12230549405489114465"}
+{"dm":null,"md":"18078217312399404295","mod":"Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated","src":"5828464458701854801"}
+{"dm":null,"md":"8911513972186951668","mod":"Mathlib.MeasureTheory.Measure.Restrict","src":"5898453235345554037"}
+{"dm":null,"md":null,"mod":"Mathlib.MeasureTheory.Measure.AEMeasurable","src":"12210464033328820261"}
+{"dm":null,"md":"15449679489229074813","mod":"Mathlib.MeasureTheory.Group.Arithmetic","src":"11657944356761732572"}
+{"dm":null,"md":"10728366473740714435","mod":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic","src":"7567351324134053738"}
+{"dm":null,"md":"6976969534174990560","mod":"Mathlib.MeasureTheory.Function.SimpleFuncDense","src":"14873489825338018547"}
+{"dm":null,"md":"3982825322694131833","mod":"Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic","src":"4584413093038340037"}
+{"dm":null,"md":"11920268148435698664","mod":"Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable","src":"3243123458888360087"}
+{"dm":null,"md":"5588562790883990462","mod":"Mathlib.Dynamics.Ergodic.MeasurePreserving","src":"8046719878534899756"}
+{"dm":null,"md":"12452505992867943023","mod":"Mathlib.Topology.MetricSpace.CantorScheme","src":"13650618194148509972"}
+{"dm":null,"md":"18246659519088598319","mod":"Mathlib.Topology.MetricSpace.Polish","src":"1056219568567284627"}
+{"dm":null,"md":"17948461046333138940","mod":"Mathlib.MeasureTheory.Constructions.Polish.Basic","src":"1382841919135337075"}
+{"dm":null,"md":null,"mod":"Mathlib.MeasureTheory.Integral.Lebesgue.Map","src":"6068410032169105262"}
+{"dm":null,"md":"16734012096180249548","mod":"Mathlib.MeasureTheory.Integral.IntegrableOn","src":"15154382657513583928"}
+{"dm":null,"md":"14347336239548718653","mod":"Mathlib.MeasureTheory.Function.LocallyIntegrable","src":"13554556430125739554"}
+{"dm":null,"md":"18257099189989246123","mod":"Mathlib.Analysis.Normed.Operator.Extend","src":"1321538648739094372"}
+{"dm":null,"md":"1007974642094872297","mod":"Mathlib.MeasureTheory.Function.SimpleFuncDenseLp","src":"17980009085638871823"}
+{"dm":null,"md":null,"mod":"Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable","src":"7750484966618013520"}
+{"dm":null,"md":"7189234235610126216","mod":"Mathlib.MeasureTheory.Integral.Bochner.Basic","src":"6168894072060337751"}
+{"dm":null,"md":"4572196128823503706","mod":"Mathlib.MeasureTheory.Integral.Bochner.SumMeasure","src":"3689072723315359447"}
+{"dm":null,"md":"14139746544289936233","mod":"Mathlib.Analysis.Normed.Operator.Banach","src":"3782447346341040508"}
+{"dm":null,"md":"254689755245943848","mod":"Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic","src":"6615999385018284308"}
+{"dm":null,"md":"7800842248610212431","mod":"Mathlib.MeasureTheory.Function.Jacobian","src":"16041917517769877671"}
+{"dm":null,"md":"4656232352656095209","mod":"Mathlib.Analysis.Normed.Module.WeakDual","src":"13114717250150811045"}
+{"dm":null,"md":"17688196891063948818","mod":"Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic","src":"16134992282726664908"}
+{"dm":null,"md":"842302350290463708","mod":"Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity","src":"1926925467100139097"}
+{"dm":null,"md":"8018949833727766081","mod":"Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order","src":"10698774682675189238"}
+{"dm":null,"md":"978926043413843200","mod":"Mathlib.Analysis.Normed.Field.UnitBall","src":"14722811983529696563"}
+{"dm":null,"md":"2028175327998306866","mod":"Mathlib.Topology.FiberBundle.Trivialization","src":"10365673173256252855"}
+{"dm":null,"md":"16921460215994505370","mod":"Mathlib.Topology.SeparatedMap","src":"17016304754441025172"}
+{"dm":null,"md":"16543202311238940198","mod":"Mathlib.Topology.IsLocalHomeomorph","src":"2999742439624486921"}
+{"dm":null,"md":"9835038564509494933","mod":"Mathlib.Topology.Covering.Basic","src":"581153849562785092"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.Covering.Quotient","src":"18255635359160909959"}
+{"dm":null,"md":"15210495364075211507","mod":"Mathlib.Analysis.SpecialFunctions.Complex.Circle","src":"13721859804652128921"}
+{"dm":null,"md":"15131331085139876485","mod":"Mathlib.Analysis.CStarAlgebra.Unitary.Connected","src":"11183235227366370745"}
+{"dm":null,"md":"2998163291187772913","mod":"Mathlib.Analysis.Complex.OpenMapping","src":"9838252192219729090"}
+{"dm":null,"md":null,"mod":"Mathlib.Analysis.Complex.UpperHalfPlane.Topology","src":"15239665118096275964"}
+{"dm":null,"md":"8821999873583316755","mod":"Mathlib.Analysis.Convex.Intrinsic","src":"2045708389454611371"}
+{"dm":null,"md":null,"mod":"Mathlib.Analysis.Convex.Continuous","src":"1410966560097154775"}
+{"dm":null,"md":"5496648953605094315","mod":"Mathlib.Analysis.Convex.MetricSpace","src":"2123414239755643705"}
+{"dm":null,"md":"9008327726983357592","mod":"Mathlib.Geometry.Manifold.HasGroupoid","src":"14648307330488407611"}
+{"dm":null,"md":"17173799972792161197","mod":"Mathlib.Geometry.Manifold.LocalInvariantProperties","src":"3352696274864547188"}
+{"dm":null,"md":"14310915990187692683","mod":"Mathlib.Geometry.Manifold.ContMDiff.Basic","src":"372241819202429523"}
+{"dm":null,"md":"6028698055631618270","mod":"Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff","src":"12327727483357292651"}
+{"dm":null,"md":null,"mod":"Mathlib.Analysis.Fourier.AddCircleMulti","src":"1213669698600403155"}
+{"dm":null,"md":"369416307726962734","mod":"Mathlib.Analysis.InnerProductSpace.LinearPMap","src":"1083237593973612748"}
+{"dm":null,"md":"1252047645437652740","mod":"Mathlib.Analysis.Meromorphic.Basic","src":"3386063338978589024"}
+{"dm":null,"md":null,"mod":"Mathlib.Analysis.Normed.Module.Ball.RadialEquiv","src":"10903642869100725430"}
+{"dm":null,"md":"17776426579818451116","mod":"Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass","src":"1763063439022203559"}
+{"dm":null,"md":null,"mod":"Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan","src":"5988895603097854843"}
+{"dm":null,"md":"16519866612936422191","mod":"Mathlib.CategoryTheory.Subobject.Types","src":"15572865610750923245"}
+{"dm":null,"md":"14043071632472873062","mod":"Mathlib.Computability.Primrec.Basic","src":"9731834565449535379"}
+{"dm":null,"md":"10408042615037929146","mod":"Mathlib.Computability.Primrec.List","src":"3331505191015551550"}
+{"dm":null,"md":"13638050164770964039","mod":"Mathlib.Topology.Category.CompHausLike.Limits","src":"1309172132824080063"}
+{"dm":null,"md":"14107915653511525269","mod":"Mathlib.Condensed.Light.Sequence","src":"8508048082042901810"}
+{"dm":null,"md":"15878254838324624983","mod":"Mathlib.MeasureTheory.Measure.FiniteMeasure","src":"15874439778482319912"}
+{"dm":null,"md":"13191564754868109707","mod":"Mathlib.MeasureTheory.Measure.ProbabilityMeasure","src":"3137025487973673555"}
+{"dm":null,"md":"6762609592546225616","mod":"Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real","src":"16243702191950500834"}
+{"dm":null,"md":"13738863380261347435","mod":"Mathlib.Topology.Separation.CompletelyRegular","src":"18203461802556667583"}
+{"dm":null,"md":"5456316108756474043","mod":"Mathlib.MeasureTheory.Measure.DiracProba","src":"8503490593201911581"}
+{"dm":null,"md":"18132681326889741487","mod":"Mathlib.MeasureTheory.Measure.Prokhorov","src":"3541043380095580606"}
+{"dm":null,"md":"10838379311644489690","mod":"Mathlib.Dynamics.Ergodic.EmpiricalMeasure","src":"7213478497701167823"}
+{"dm":null,"md":"5822497526222432570","mod":"Mathlib.Geometry.Euclidean.Sphere.Basic","src":"15651726619588331162"}
+{"dm":null,"md":"6888057754439273172","mod":"Mathlib.Geometry.Euclidean.Sphere.Power","src":"15183497436062375773"}
+{"dm":null,"md":"13944589601301035591","mod":"Mathlib.Geometry.Euclidean.Volume.Measure","src":"11209115210733937052"}
+{"dm":null,"md":"15005353391108813191","mod":"Mathlib.Geometry.Manifold.Instances.Real","src":"5911445861338262557"}
+{"dm":null,"md":"14037866163500876165","mod":"Mathlib.Geometry.Manifold.Instances.Sphere","src":"7506196481111158887"}
+{"dm":null,"md":"1581115027512550900","mod":"Mathlib.Topology.MetricSpace.Contracting","src":"16444261485253915686"}
+{"dm":null,"md":"10566955497819505314","mod":"Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique","src":"5492687464260576069"}
+{"dm":null,"md":null,"mod":"Mathlib.MeasureTheory.Constructions.UnitInterval","src":"2010881204112287309"}
+{"dm":null,"md":"7732214542293173500","mod":"Mathlib.Geometry.Manifold.Riemannian.PathELength","src":"1840027928776099829"}
+{"dm":null,"md":"3615481656322341398","mod":"Mathlib.Geometry.Manifold.Sheaf.Smooth","src":"8375870855259853853"}
+{"dm":null,"md":"8981830830043893719","mod":"Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace","src":"3856077871191318719"}
+{"dm":null,"md":"16278276410439424515","mod":"Mathlib.GroupTheory.GroupAction.Blocks","src":"8786027973244093162"}
+{"dm":null,"md":"10897774363411082021","mod":"Mathlib.Topology.ContinuousMap.SecondCountableSpace","src":"14692000796517694544"}
+{"dm":null,"md":"912504317185333231","mod":"Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap","src":"263697103532506548"}
+{"dm":null,"md":"17127792700119460986","mod":"Mathlib.MeasureTheory.Constructions.HaarToSphere","src":"17846817080152507617"}
+{"dm":null,"md":null,"mod":"Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal","src":"12720726759382970860"}
+{"dm":null,"md":null,"mod":"Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving","src":"9470635063839199604"}
+{"dm":null,"md":"11791714782734167198","mod":"Mathlib.MeasureTheory.Function.UniformIntegrable","src":"5505533390135911619"}
+{"dm":null,"md":null,"mod":"Mathlib.MeasureTheory.Group.Circle","src":"14844010758516138033"}
+{"dm":null,"md":"16118739548729783735","mod":"Mathlib.Probability.CDF","src":"8960983246367405272"}
+{"dm":null,"md":"8548723495042627312","mod":"Mathlib.Probability.Kernel.Representation","src":"17519069045377641196"}
+{"dm":null,"md":"6425313155768157719","mod":"Mathlib.Probability.Process.PartitionFiltration","src":"13532099437463759689"}
+{"dm":null,"md":"16129503071673002537","mod":"Mathlib.Probability.Process.Predictable","src":"5607147466050659072"}
+{"dm":null,"md":"17926723814166768130","mod":"Mathlib.Probability.Process.Stopping","src":"14485506100233225371"}
+{"dm":null,"md":"18347153427272555195","mod":"Mathlib.RepresentationTheory.Continuous.Basic","src":"13664439097540116254"}
+{"dm":null,"md":null,"mod":"Mathlib.RepresentationTheory.Homological.ContCohomology.LowDegree","src":"15292244344431045003"}
+{"dm":null,"md":"557164365179642591","mod":"Mathlib.Topology.JacobsonSpace","src":"15109555484354131565"}
+{"dm":null,"md":"6691342502971934605","mod":"Mathlib.RingTheory.DedekindDomain.Factorization","src":"1163273833044297501"}
+{"dm":null,"md":"14026279773646288052","mod":"Mathlib.RingTheory.Spectrum.Prime.FreeLocus","src":"1959865607993064529"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup","src":"18103285528528128280"}
+{"dm":null,"md":"15813781394150249521","mod":"Mathlib.Topology.Algebra.Group.Matrix","src":"7916685982009928023"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.Algebra.Order.Module","src":"15031110886671655409"}
+{"dm":null,"md":"7602336626333649279","mod":"Mathlib.Topology.Algebra.Projectivization","src":"8209464716432804702"}
+{"dm":null,"md":"12731976487869655622","mod":"Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace","src":"18442726670658823978"}
+{"dm":null,"md":"9720976581641058434","mod":"Mathlib.Topology.Algebra.Semigroup","src":"664234869998672635"}
+{"dm":null,"md":"13199622544272304446","mod":"Mathlib.Topology.Algebra.Star.Unitary","src":"15965631942627271339"}
+{"dm":null,"md":"2608201648552913287","mod":"Mathlib.Topology.Baire.LocallyCompactRegular","src":"2570452091443139318"}
+{"dm":null,"md":"8702493692857156566","mod":"Mathlib.Topology.Category.Profinite.Nobeling.Basic","src":"145572257901088825"}
+{"dm":null,"md":"3010398610070447858","mod":"Mathlib.Topology.Category.Profinite.Nobeling.Successor","src":"10318579122719448045"}
+{"dm":null,"md":"6180086573049167843","mod":"Mathlib.Topology.Compactness.CompactlyGeneratedSpace","src":"15692607007635692755"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli","src":"10237122976568153965"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.ContinuousMap.Interval","src":"1345985762177519811"}
+{"dm":null,"md":"2386207196716107065","mod":"Mathlib.Topology.Convenient.OpenClosed","src":"8622935913554786563"}
+{"dm":null,"md":"4669540095209207489","mod":"Mathlib.Topology.ExtremallyDisconnected","src":"15674929119949022489"}
+{"dm":null,"md":"9921403552412320811","mod":"Mathlib.Topology.Germ","src":"119158932603778766"}
+{"dm":null,"md":"10415356015628150381","mod":"Mathlib.Topology.Homotopy.HomotopyGroup","src":"4228273502614532832"}
+{"dm":null,"md":"5814822078454563408","mod":"Mathlib.Topology.Homotopy.Lifting","src":"59695923900809523"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.Instances.PNat","src":"10635580871623261099"}
+{"dm":null,"md":"14911842207673673379","mod":"Mathlib.Topology.IsClosedRestrict","src":"6149214491590247741"}
+{"dm":null,"md":"9797650393762172165","mod":"Mathlib.Topology.List","src":"3170818506253418096"}
+{"dm":null,"md":"9509031104910316183","mod":"Mathlib.Topology.MetricSpace.GromovHausdorff","src":"12769652682462487807"}
+{"dm":null,"md":"6000095573337668314","mod":"Mathlib.Topology.MetricSpace.HausdorffDimension","src":"17590555565701318431"}
+{"dm":null,"md":"9950790958916570206","mod":"Mathlib.Topology.Order.Separable","src":"4295790306195337438"}
+{"dm":null,"md":"10713225720015119880","mod":"Mathlib.Topology.Separation.NotNormal","src":"14049526825522572206"}
+{"dm":null,"md":"1655930046509810563","mod":"Mathlib.Topology.Sheaves.EtaleSpace","src":"3625191542477888371"}
+{"dm":null,"md":"17136493788787575689","mod":"Mathlib.Topology.Sheaves.Over","src":"6771750660036764108"}

@@ -723,3 +723,199 @@ class Test45735At9b01678:
         gained = [it.name for it in d.items["deprecated"]
                   if d.head[it.name]["p"] and not d.base[it.name]["p"]]
         assert gained == ["ESeminormedMonoid.enorm_mul_le"]
+
+
+def at_step(label: str, date: str, step: int) -> Delta:
+    """A case study compared with only the fields of rollout step 2 (no `s`) or 3 (`s`, and
+    no `semhash`)."""
+    files = paths(CASES / label / label)
+    base, bmods = load(files["base"])
+    head, hmods = load(files["head"])
+    if step == 2:
+        for r in (*base.values(), *head.values()):
+            r.pop("s", None)
+    return compare(base, head, bmods, hmods, parse_date(date))
+
+
+def names_diff(d: Delta) -> tuple[int, int]:
+    """What CI's Lean diff of names says: new declarations, removed declarations."""
+    return len(set(d.head) - set(d.base)), len(set(d.base) - set(d.head))
+
+
+PROTECTED_WARNING = ("no longer `protected`, so `open LipschitzWith` now brings `subtype_val` "
+                     "into scope; write `protected alias`")
+# The 15 old names of #45865 that `to_additive` or `to_dual` paired at the base.
+TRANSLATIONS_45865 = (
+    {"AddAction.IsBlock.subtype_val_preimage"}
+    | {f"Set.preimage_subtype_val_{i}" for i in ("Ici", "Iic", "Ioi", "Iio", "Ico", "Ioc")}
+    | {f"Set.image_subtype_val_{i}_subset"
+       for i in ("Icc", "Ico", "Ioc", "Ioo", "Ici", "Iic", "Ioi", "Iio")})
+
+
+class Test45865:
+    """`chore: rename lemmas about Subtype.val using subtypeVal`, at `97d82f1d20d5`, approved
+    by a reviewer: 75 deprecations and one item, an alias that dropped `protected`, which a
+    diff of names cannot show and the review did not mention. The seven other mistakes the PR
+    made on the way were removed names, found from CI's diff of names
+    (`Test45865AtDd66210`, `Test45865AtE9b576f`; `45865/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("45865")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "mixed: deprecations + docstring changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {"deprecated": 75, "doc": 2}
+        assert names_diff(d) == (75, 0)
+
+    def test_every_deprecation_states_the_same_exactly(self, d: Delta) -> None:
+        """T1, not T1s: the renamed lemmas are about `Subtype.val`, and none states anything
+        about another renamed lemma. Each is dated the day it was written, and each target
+        has the old name's attributes and docstring."""
+        dep = d.items["deprecated"]
+        assert {it.tier for it in dep} == {"T1"}
+        assert collections.Counter(it.since for it in dep) == {"2026-11-10": 66, "2026-11-11": 9}
+        for it in dep:
+            old, new = d.base[it.name], d.head[d.head[it.name]["al"]["of"]]
+            assert it.note == f"alias → {new['n']} (new name)", it.name
+            assert (old["a"], old["d"]) == (new["a"], new["d"]), it.name
+
+    def test_the_one_item(self, d: Delta) -> None:
+        """`LipschitzWith.subtype_val` was the only protected name of the 75. Its alias points
+        at the right theorem, which is protected, and is not protected itself."""
+        assert [(c, it.name, it.warn) for c, it in d.warnings()] == [
+            ("deprecated", "LipschitzWith.subtype_val", PROTECTED_WARNING)]
+        assert [n for n in (it.name for it in d.items["deprecated"]) if d.base[n]["p"]] == [
+            "LipschitzWith.subtype_val"]
+        assert not d.head["LipschitzWith.subtype_val"]["p"]
+        assert d.head["LipschitzWith.subtypeVal"]["p"]
+
+    def test_an_alias_re_pointed_reads_as_a_docstring_reworded(self, d: Delta) -> None:
+        """`Measurable.subtype_val`, a plain alias of `Measurable.subtype_coe`, now aliases
+        `Measurable.subtypeVal` and is not deprecated, which the reviewer asked about. Its
+        only other change is the docstring `alias` generates, and that is all the report
+        says. Reporting the target should change this test."""
+        b, h = d.base["Measurable.subtype_val"], d.head["Measurable.subtype_val"]
+        assert (b["al"]["of"], h["al"]["of"]) == ("Measurable.subtype_coe", "Measurable.subtypeVal")
+        assert "dep" not in h and b["t"] == h["t"]
+        assert [(c, it.note) for c, its in d.items.items() for it in its
+                if it.name == "Measurable.subtype_val"] == [("doc", "reworded")]
+
+    def test_aliases_of_translations_are_not_translations(self, d: Delta) -> None:
+        """15 old names were `to_additive` or `to_dual` translations of each other. Each has
+        an alias of its own, so the deprecated names are no longer paired. Not noted."""
+        dep = {it.name for it in d.items["deprecated"]}
+        assert {n for n in dep if d.base[n].get("x")} == TRANSLATIONS_45865
+        assert not [n for n in dep if d.head[n].get("x")]
+
+    @pytest.mark.parametrize("step", [2, 3])
+    def test_steps_2_and_3(self, step: int) -> None:
+        """The same one item without `semhash`, and without `s`. Without `semhash`, six
+        statements and a definition body that use a renamed lemma, as an instance or in a
+        proof term, read as changed; step 3 lists the six as printing the same."""
+        s = at_step("45865", "2026-11-11", step)
+        assert [it.name for _, it in s.warnings()] == ["LipschitzWith.subtype_val"]
+        assert {c: len(its) for c, its in s.items.items() if its} == {
+            "deprecated": 75, "doc": 2, "value": 1, "statement" if step == 2 else "noise-stmt": 6}
+
+
+class Test45865AtDd66210:
+    """#45865 at `dd66210c9c0b`, the first commit that built with every rename in: 62
+    deprecations and 7 items, all real. Six are removed names, which `fc664bf` fixed the next
+    day (`45865-dd66210/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("45865-dd66210")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "mixed: removals + deprecations + docstring changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "deprecated": 62, "renamed": 2, "removed": 4, "doc": 2}
+        assert len(d.warnings()) == 7
+        assert names_diff(d) == (68, 6)
+
+    def test_six_of_seven_are_removed_names(self, d: Delta) -> None:
+        """What CI's "−6" showed, and exactly what the head has an alias for since."""
+        flagged = {it.name for _, it in d.warnings()}
+        gone = set(d.base) - set(d.head)
+        assert flagged - gone == {"LipschitzWith.subtype_val"} and gone < flagged
+        head = delta("45865")
+        assert all(head.head[n]["dep"]["to"] == head.head[n]["al"]["of"] for n in gone)
+        assert gone < {it.name for it in head.items["deprecated"] if not it.warn}
+
+    def test_generated_names_left_without_an_alias(self, d: Delta) -> None:
+        """Three `to_dual` translations, the first recorded, and one `to_additive`: the
+        written name got an alias and the generated one did not."""
+        assert {it.name: it.warn for it in d.items["removed"]} == {
+            gen: f"removed without a deprecation (its translation {src} did get one)"
+            for gen, src in {
+                "AddAction.IsBlock.subtype_val_preimage": "MulAction.IsBlock.subtype_val_preimage",
+                "Set.preimage_subtype_val_Iic": "Set.preimage_subtype_val_Ici",
+                "Set.preimage_subtype_val_Iio": "Set.preimage_subtype_val_Ioi",
+                "Set.preimage_subtype_val_Ioc": "Set.preimage_subtype_val_Ico"}.items()}
+        assert all(d.base[n]["g"] and d.base[n]["x"] in d.head for n in names_in(d, "removed"))
+
+    def test_an_alias_under_a_name_that_never_existed(self, d: Delta) -> None:
+        """`Dense.denseRange_val`'s alias was written as `Dense.denseRange_subtype_val`. The
+        old name is flagged as renamed with no alias. The alias is the one deprecation that
+        is not a rename, nothing ties the two, and the comment's first 40 of 62 do not
+        include it. Pairing them, or showing it, should change this test."""
+        it = next(it for it in d.items["renamed"] if it.name == "Dense.denseRange_val")
+        assert it.warn == ("renamed to Dense.denseRange_subtypeVal with no deprecated alias "
+                           "left behind")
+        odd = [it for it in d.items["deprecated"] if "(new name)" not in it.note]
+        assert [(o.name, o.note, o.warn) for o in odd] == [(
+            "Dense.denseRange_subtype_val",
+            "new deprecated alias → Dense.denseRange_subtypeVal", "")]
+        assert "Dense.denseRange_subtype_val" not in d.base
+        section = render_markdown(d, headline(d), None)
+        assert "newly deprecated (62)" in section
+        assert "`Dense.denseRange_subtype_val`" not in section
+
+    @pytest.mark.parametrize("step", [2, 3])
+    def test_steps_2_and_3(self, d: Delta, step: int) -> None:
+        s = at_step("45865-dd66210", "2026-11-10", step)
+        assert [it.name for _, it in s.warnings()] == [it.name for _, it in d.warnings()]
+
+
+class Test45865AtE9b576f:
+    """#45865 at `e9b576f00452`, the commit the reviewer read, since force-pushed away: the
+    aliases for five more renames replaced the line `@[to_dual (attr := simp)]` above
+    `Set.image_subtype_val_Ici_Iic`. The report has the edit as two unrelated items
+    (`45865-e9b576f/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("45865-e9b576f")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == ("mixed: removals + deprecations + attribute changes + "
+                             "docstring changes")
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "deprecated": 75, "removed": 1, "doc": 2, "attrs": 1}
+        assert names_diff(d) == (75, 1)
+
+    def test_an_attribute_line_lost(self, d: Delta) -> None:
+        """The dual is flagged as removed, with no word of where it came from; its source is
+        listed as losing `simp`, and not flagged. The base's rows tie them. Saying so in one
+        item should change this test."""
+        gone, src = "Set.image_subtype_val_Iic_Ici", "Set.image_subtype_val_Ici_Iic"
+        assert [(c, it.name, it.warn) for c, it in d.warnings()] == [
+            ("removed", gone, "removed without a deprecation"),
+            ("deprecated", "LipschitzWith.subtype_val", PROTECTED_WARNING)]
+        assert [(it.name, it.note, it.warn) for it in d.items["attrs"]] == [(src, "−simp", "")]
+        assert d.base[gone]["g"] and d.base[gone]["x"] == src and d.base[src]["x"] == gone
+        assert not d.head[src].get("x") and gone not in d.head
+
+    def test_the_head_put_it_back(self, d: Delta) -> None:
+        head = delta("45865")
+        assert not [it for c, its in head.items.items() if c != "deprecated" for it in its
+                    if "image_subtype_val_I" in it.name]
+        assert {it.name for it in d.items["deprecated"]} == {
+            it.name for it in head.items["deprecated"]}
+
+    @pytest.mark.parametrize("step", [2, 3])
+    def test_steps_2_and_3(self, d: Delta, step: int) -> None:
+        s = at_step("45865-e9b576f", "2026-11-11", step)
+        assert [it.name for _, it in s.warnings()] == [it.name for _, it in d.warnings()]

@@ -40,6 +40,13 @@ report is now the 45 reorders alone. A commit made for the purpose on its head, 
 `40964-degen`, shows three de-generalisations, two of which print the same (*Universe
 changes*, below). Not committed when this was written.
 
+**#45865, as of 2026-11-11:** recorded at `97d82f1`, the fifth case study: "rename lemmas
+about Subtype.val using subtypeVal", approved by a reviewer that day. 75 deprecations and one
+item, real and still there: `LipschitzWith.subtype_val`'s alias dropped `protected`. Two
+earlier commits are recorded beside it, `dd66210` (7 items) and `e9b576f` (2), the commit the
+reviewer read. Nothing is posted on the PR, and whether to post is the user's to decide
+(*The fifth case study*, below). Not committed when this was written.
+
 ## Step 1: JSONL in place of `decls.txt`
 
 ### Where it is
@@ -563,6 +570,40 @@ Not done:
 * A definition body changed only in its universes is not told apart (a `ve` would do it).
 * A T4u is not paired with a new name holding the old statement, as T4 is (`moved_to`).
 
+## The fifth case study: #45865 (2026-11-11)
+
+#45865, "chore: rename lemmas about Subtype.val using subtypeVal", by grunweg, from a fork,
+opened 2026-11-10 and approved by Multramate on 2026-11-11 ("LGTM otherwise"). Recorded at
+`97d82f1` (the newest commit, whose Build succeeded) against `a6d0337`, on v4.36.0-rc2; 456 s.
+The write-up is `data/case-studies/45865/README.md`; `Test45865` pins it. 274 tests.
+
+* **One item, real, which nobody has mentioned:** the deprecated alias
+  `LipschitzWith.subtype_val` is not `protected`, and the theorem was. The report says to
+  write `protected alias`. All 75 deprecations are T1.
+* **The PR's seven other mistakes were removed names**, which CI's diff of names showed and
+  the author and the reviewer fixed from. `45865-dd66210` (2026-11-10 22:53, 7 items; names
+  +68 −6) has 3 `to_dual` and 1 `to_additive` translations left without an alias, a rename by
+  hand with none, and an alias written under a name that never existed. `45865-e9b576f`
+  (2026-11-11 17:13, 2 items; +75 −1) is the commit the reviewer read, since force-pushed
+  away, so it is fetched by its full hash: eight new aliases replaced an
+  `@[to_dual (attr := simp)]` line. `Test45865AtDd66210` and `Test45865AtE9b576f` pin them.
+* **The reviewer asked about something the report has only as "docstring reworded":**
+  `alias Measurable.subtype_val`, a plain alias re-pointed at the new name and not deprecated.
+
+Candidates for the comparator, in the README's *What it says about the tool*, none made:
+
+* an attribute line lost: tie a removed generated name to its source that lost the attribute
+  (`x` and `g` at the base say it), as one item;
+* a renamed name with no alias, and a new name born deprecated that points at its new name:
+  pair them (also #45536 at `72bf0a4`, twice);
+* a plain alias re-pointed: say so, from `al.of`, in place of the generated docstring's
+  "reworded";
+* show items that are not plain renames first, before the cut at 40 (#45735's candidate
+  again: the misnamed alias at `dd66210` is not in the comment).
+
+**To decide:** whether to post the head's report on the PR, or just the one line. The PR is
+approved and not yet sent to bors.
+
 ## Environment
 
 * **Toolchains** in `~/.elan`: v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.0-rc2, v4.34.1,
@@ -570,7 +611,8 @@ Not done:
 * **mathlib4 worktrees used by this work:**
   * `.worktrees/api-probe` at mathlib-ci's root (`/.worktrees/` is excluded there), detached.
     It had been removed after re-dumping every recording, and was made again on 2026-11-06 for
-    #45735. The re-dump of 2026-11-10 (*Universe order*) left it at #45735's head `8624772`
+    #45735. Since 2026-11-11 it is at #45865's `e9b576f`, with that side's oleans for the
+    203 modules the PR touches. The re-dump of 2026-11-10 (*Universe order*) left it at #45735's head `8624772`
     (v4.36.0-rc2), with that side's oleans, 5.6 GB. The second re-dump that day ended with
     `40964-degen` on v4.35, and it was put back at `8624772` with only the dumper's imports
     fetched again, so most of its oleans are not that commit's. `runPR.sh` runs `cache get`
@@ -587,7 +629,8 @@ Not done:
   Remove each with `git -C ../mathlib4 worktree remove --force PATH`. Phase 1's
   `dedup-probe` worktree no longer exists.
 * **`semantic_hash`** is checked out at `../semantic_hash`.
-* **Disk:** 18 GB free after the second re-dump of 2026-11-10 (*Universe changes*), with
+* **Disk:** 23 GB free after #45865's three runs on 2026-11-11, with `~/.cache/mathlib` at
+  1.2 GB. 18 GB free after the second re-dump of 2026-11-10 (*Universe changes*), with
   `~/.cache/mathlib` at 0.5 GB, emptied by something outside this work; that batch's cache
   was in its session's scratch directory.
 * **Local commits in `../mathlib4`** that no ref holds: `e53f3a49` and `154a08c5`, the two

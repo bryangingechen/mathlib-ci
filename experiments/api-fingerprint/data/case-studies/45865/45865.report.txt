@@ -1,0 +1,99 @@
+base 45865.base.jsonl: 84 declarations
+head 45865.head.jsonl: 159 declarations
+SHAPE: mixed: deprecations + docstring changes
+       75 deprecations; 2 docstring changes.
+
+NEEDS ATTENTION: 1
+    !! LipschitzWith.subtype_val: no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected alias`
+
+newly deprecated: 75
+    AddAction.IsBlock.subtype_val_preimage  [alias → AddAction.IsBlock.subtypeVal_preimage (new name)]
+    AntilipschitzWith.subtype_coe  [alias → AntilipschitzWith.subtypeVal (new name)]
+    Associates.map_subtype_coe_factors'  [alias → Associates.map_subtypeVal_factors' (new name)]
+    Bornology.isBounded_image_subtype_val  [alias → Bornology.isBounded_image_subtypeVal (new name)]
+    Continuous.subtype_val  [alias → Continuous.subtypeVal (new name)]
+    Dense.denseRange_val  [alias → Dense.denseRange_subtypeVal (new name)]
+    EuclideanGeometry.Cospherical.subtype_val  [alias → EuclideanGeometry.Cospherical.subtypeVal (new name)]
+    EuclideanGeometry.Cospherical.subtype_val_iff  [alias → EuclideanGeometry.Cospherical.subtypeVal_iff (new name)]
+    Filter.subtype_coe_map_comap  [alias → Filter.subtypeVal_map_comap (new name)]
+    Finset.univ_val_map_subtype_val  [alias → Finset.univ_val_map_subtypeVal (new name)]
+    FreeCommRing.map_subtype_val_restriction  [alias → FreeCommRing.map_subtypeVal_restriction (new name)]
+    IsClosed.isClosedMap_subtype_val  [alias → IsClosed.isClosedMap_subtypeVal (new name)]
+    IsOpen.isOpenMap_subtype_val  [alias → IsOpen.isOpenMap_subtypeVal (new name)]
+    LipschitzWith.subtype_val  [alias → LipschitzWith.subtypeVal (new name)]
+    Measurable.subtype_coe  [alias → Measurable.subtypeVal (new name)]
+    MeasurableEmbedding.subtype_coe  [alias → MeasurableEmbedding.subtypeVal (new name)]
+    MeasurableSet.map_coe_volume  [alias → MeasurableSet.map_subtypeVal_volume (new name)]
+    MeasureTheory.Measure.MeasurableSet.nullMeasurableSet_subtype_coe  [alias → MeasureTheory.Measure.MeasurableSet.nullMeasurableSet_subtypeVal (new name)]
+    MeasureTheory.Measure.NullMeasurableSet.subtype_coe  [alias → MeasureTheory.Measure.NullMeasurableSet.subtypeVal (new name)]
+    MeasureTheory.Measure.measure_subtype_coe_eq_zero_of_comap_eq_zero  [alias → MeasureTheory.Measure.measure_subtypeVal_eq_zero_of_comap_eq_zero (new name)]
+    MeasureTheory.Measure.measure_subtype_coe_le_comap  [alias → MeasureTheory.Measure.measure_subtypeVal_le_comap (new name)]
+    MeasureTheory.Measure.volume_subtype_coe_eq_zero_of_volume_eq_zero  [alias → MeasureTheory.Measure.volume_subtypeVal_eq_zero_of_volume_eq_zero (new name)]
+    MeasureTheory.Measure.volume_subtype_coe_le_volume  [alias → MeasureTheory.Measure.volume_subtypeVal_le_volume (new name)]
+    MeasureTheory.measurePreserving_subtype_coe  [alias → MeasureTheory.measurePreserving_subtypeVal (new name)]
+    MulAction.IsBlock.subtype_val_preimage  [alias → MulAction.IsBlock.subtypeVal_preimage (new name)]
+    Primrec.subtype_val  [alias → Primrec.subtypeVal (new name)]
+    Primrec.subtype_val_iff  [alias → Primrec.subtypeVal_iff (new name)]
+    Set.eq_preimage_subtype_val_iff  [alias → Set.eq_preimage_subtypeVal_iff (new name)]
+    Set.image_subtype_val_Icc  [alias → Set.image_subtypeVal_Icc (new name)]
+    Set.image_subtype_val_Icc_subset  [alias → Set.image_subtypeVal_Icc_subset (new name)]
+    Set.image_subtype_val_Ici_subset  [alias → Set.image_subtypeVal_Ici_subset (new name)]
+    Set.image_subtype_val_Ico  [alias → Set.image_subtypeVal_Ico (new name)]
+    Set.image_subtype_val_Ico_subset  [alias → Set.image_subtypeVal_Ico_subset (new name)]
+    Set.image_subtype_val_Iic_subset  [alias → Set.image_subtypeVal_Iic_subset (new name)]
+    Set.image_subtype_val_Iio_subset  [alias → Set.image_subtypeVal_Iio_subset (new name)]
+    Set.image_subtype_val_Ioc  [alias → Set.image_subtypeVal_Ioc (new name)]
+    Set.image_subtype_val_Ioc_subset  [alias → Set.image_subtypeVal_Ioc_subset (new name)]
+    Set.image_subtype_val_Ioi_subset  [alias → Set.image_subtypeVal_Ioi_subset (new name)]
+    Set.image_subtype_val_Ioo  [alias → Set.image_subtypeVal_Ioo (new name)]
+    Set.image_subtype_val_Ioo_subset  [alias → Set.image_subtypeVal_Ioo_subset (new name)]
+    Set.image_subtype_val_uIcc  [alias → Set.image_subtypeVal_uIcc (new name)]
+    Set.image_subtype_val_uIoc  [alias → Set.image_subtypeVal_uIoc (new name)]
+    Set.image_subtype_val_uIoo  [alias → Set.image_subtypeVal_uIoo (new name)]
+    Set.injOn_subtype_val  [alias → Set.injOn_subtypeVal (new name)]
+    Set.preimage_subtype_coe_eq_compl  [alias → Set.preimage_subtypeVal_eq_compl (new name)]
+    Set.preimage_subtype_val_Icc  [alias → Set.preimage_subtypeVal_Icc (new name)]
+    Set.preimage_subtype_val_Ici  [alias → Set.preimage_subtypeVal_Ici (new name)]
+    Set.preimage_subtype_val_Ico  [alias → Set.preimage_subtypeVal_Ico (new name)]
+    Set.preimage_subtype_val_Iic  [alias → Set.preimage_subtypeVal_Iic (new name)]
+    Set.preimage_subtype_val_Iio  [alias → Set.preimage_subtypeVal_Iio (new name)]
+    Set.preimage_subtype_val_Ioc  [alias → Set.preimage_subtypeVal_Ioc (new name)]
+    Set.preimage_subtype_val_Ioi  [alias → Set.preimage_subtypeVal_Ioi (new name)]
+    Set.preimage_subtype_val_Ioo  [alias → Set.preimage_subtypeVal_Ioo (new name)]
+    StructureGroupoid.LocalInvariantProp.liftPropAt_iff_comp_subtype_val  [alias → StructureGroupoid.LocalInvariantProp.liftPropAt_iff_comp_subtypeVal (new name)]
+    StructureGroupoid.LocalInvariantProp.liftProp_subtype_val  [alias → StructureGroupoid.LocalInvariantProp.liftProp_subtypeVal (new name)]
+    TopologicalSpace.Opens.chartAt_subtype_val_symm_eventuallyEq  [alias → TopologicalSpace.Opens.chartAt_subtypeVal_symm_eventuallyEq (new name)]
+    comap_subtype_coe_apply  [alias → comap_subtypeVal_apply (new name)]
+    contMDiff_subtype_val  [alias → contMDiff_subtypeVal (new name)]
+    continuousAt_subtype_val  [alias → continuousAt_subtypeVal (new name)]
+    continuous_subtype_val  [alias → continuous_subtypeVal (new name)]
+    denseRange_subtype_val  [alias → denseRange_subtypeVal (new name)]
+    isUniformEmbedding_subtype_val  [alias → isUniformEmbedding_subtypeVal (new name)]
+    isometry_subtype_coe  [alias → isometry_subtypeVal (new name)]
+    map_comap_subtype_coe  [alias → map_comap_subtypeVal (new name)]
+    map_nhdsSet_subtype_val  [alias → map_nhdsSet_subtypeVal (new name)]
+    map_nhds_subtype_coe_eq_nhds  [alias → map_nhds_subtypeVal_eq_nhds (new name)]
+    map_nhds_subtype_val  [alias → map_nhds_subtypeVal (new name)]
+    measurable_subtype_coe  [alias → measurable_subtypeVal (new name)]
+    nhdsWithin_eq_map_subtype_coe  [alias → nhdsWithin_eq_map_subtypeVal (new name)]
+    subtype_val_mono  [alias → subtypeVal_mono (new name)]
+    uniformContinuous_subtype_val  [alias → uniformContinuous_subtypeVal (new name)]
+    unitInterval.measurableEmbedding_coe  [alias → unitInterval.measurableEmbedding_subtypeVal (new name)]
+    unitInterval.measurePreserving_coe  [alias → unitInterval.measurePreserving_subtypeVal (new name)]
+    volume_image_subtype_coe  [alias → volume_image_subtypeVal (new name)]
+    volume_set_coe_def  [alias → volume_set_subtypeVal_def (new name)]
+
+docstrings changed: 2
+    Measurable.subtype_val  [reworded]
+    MeasurableEmbedding  [reworded]
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+T1s same up to renamed dependencies: 6
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+       75  deprecations changed
