@@ -1,0 +1,194 @@
+base 44011.base.jsonl: 174 declarations
+head 44011.head.jsonl: 181 declarations
+SHAPE: mixed: statement changes + additions + moves + attribute changes
+       3 definition bodies changed; 7 new declarations; 1 move; 84 attribute changes; 70 proofs changed.
+
+definition bodies changed: 3
+    CategoryTheory.ShortComplex.LeftHomologyMapData.op
+    CategoryTheory.ShortComplex.RightHomologyMapData.op
+    CategoryTheory.ShortComplex.SnakeInput.functorP
+
+new declarations: 7
+    CategoryTheory.ShortComplex.SnakeInput.L₀'_X₁
+    CategoryTheory.ShortComplex.SnakeInput.L₀'_X₂
+    CategoryTheory.ShortComplex.SnakeInput.L₀'_X₃
+    CategoryTheory.ShortComplex.SnakeInput.L₀'_f
+    CategoryTheory.ShortComplex.SnakeInput.L₀'_g
+    CategoryTheory.ShortComplex.leftHomologyMap_op_assoc
+    CategoryTheory.ShortComplex.rightHomologyMap_op_assoc
+
+moved to another module: 1
+    CategoryTheory.Limits.Fork.ext.congr_simp  [Mathlib.Algebra.Homology.ShortComplex.Exact → Mathlib.Algebra.Homology.ShortComplex.LeftHomology]
+
+attributes changed: 84
+    CategoryTheory.ShortComplex.Exact.leftHomologyDataOfIsLimitKernelFork  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.Exact.rightHomologyDataOfIsColimitCokernelCofork  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.FunctorEquivalence.functor  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.FunctorEquivalence.inverse  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.canonical  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.map  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.leftHomologyData  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.rightHomologyData  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.ofEpiOfIsIsoOfMono'  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.ofHasCokernel  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.ofHasKernel  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.ofIsColimitCokernelCofork  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.ofIsIsoLeftRightHomologyComparison'  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.ofIsLimitKernelFork  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.ofIso  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.ofZeros  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.op  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.HomologyData.unop  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.canonical  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.copy  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.map  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.ofAbelian  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.ofEpiOfIsIsoOfMono  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.ofEpiOfIsIsoOfMono'  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.ofHasCokernel  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.ofHasKernel  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.ofHasKernelOfHasCokernel  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.ofIsColimitCokernelCofork  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.ofIsLimitKernelFork  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.ofZeros  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.op  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.LeftHomologyData.unop  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.canonical  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.copy  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.map  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.ofAbelian  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.ofEpiOfIsIsoOfMono  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.ofEpiOfIsIsoOfMono'  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.ofHasCokernel  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.ofHasCokernelOfHasKernel  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.ofHasKernel  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.ofIsColimitCokernelCofork  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.ofIsLimitKernelFork  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.ofIso  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.ofZeros  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.op  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.RightHomologyData.unop  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.SnakeInput.L₀'  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.SnakeInput.L₁'  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.SnakeInput.L₁_f_φ₁  [−simp]
+    CategoryTheory.ShortComplex.SnakeInput.L₁_f_φ₁_assoc  [−simp]
+    CategoryTheory.ShortComplex.SnakeInput.L₂'  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.SnakeInput.P  [reducibility semireducible → reducible]
+    CategoryTheory.ShortComplex.SnakeInput.P'  [reducibility semireducible → reducible]
+    CategoryTheory.ShortComplex.SnakeInput.composableArrowsFunctor  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.SnakeInput.functorL₁  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.SnakeInput.functorL₁'  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.SnakeInput.functorL₂  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.SnakeInput.functorL₂'  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.SnakeInput.functorL₃  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.SnakeInput.functorP  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.SnakeInput.op  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.Splitting.homologyData  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.Splitting.leftHomologyData  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.Splitting.rightHomologyData  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.abLeftHomologyData  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.colimitCocone  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.cycles  [reducibility implicit_reducible → semireducible]
+    CategoryTheory.ShortComplex.fFunctor  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.functorEquivalence  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.gFunctor  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.leftHomology  [reducibility implicit_reducible → semireducible]
+    CategoryTheory.ShortComplex.limitCone  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.op  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.opEquiv  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.opFunctor  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.opMap  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.unop  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.unopFunctor  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ShortComplex.unopMap  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex.cyclesFunctor  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex.gradedHomologyFunctor  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex.homologyFunctor  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex.opcyclesFunctor  [reducibility semireducible → implicit_reducible]
+
+proofs changed (statement unchanged): 70
+    CategoryTheory.ShortComplex.Exact.op
+    CategoryTheory.ShortComplex.Homotopy.eq_add_nullHomotopic
+    CategoryTheory.ShortComplex.LeftHomologyData.cyclesIso_hom_comp_i
+    CategoryTheory.ShortComplex.LeftHomologyData.homologyIso_leftHomologyData
+    CategoryTheory.ShortComplex.LeftHomologyData.leftHomologyIso_hom_naturality
+    CategoryTheory.ShortComplex.LeftHomologyData.leftHomologyIso_inv_naturality
+    CategoryTheory.ShortComplex.LeftHomologyData.mapCyclesIso_eq
+    CategoryTheory.ShortComplex.LeftHomologyData.mapHomologyIso_eq
+    CategoryTheory.ShortComplex.LeftHomologyData.mapLeftHomologyIso_eq
+    CategoryTheory.ShortComplex.LeftHomologyMapData.homologyMap_eq
+    CategoryTheory.ShortComplex.RightHomologyData.mapHomologyIso'_eq
+    CategoryTheory.ShortComplex.RightHomologyData.mapOpcyclesIso_eq
+    CategoryTheory.ShortComplex.RightHomologyData.mapRightHomologyIso_eq
+    CategoryTheory.ShortComplex.RightHomologyData.ofEpiOfIsIsoOfMono_g'
+    CategoryTheory.ShortComplex.RightHomologyData.p_comp_opcyclesIso_inv
+    CategoryTheory.ShortComplex.RightHomologyMapData.homologyMap_eq
+    CategoryTheory.ShortComplex.RightHomologyMapData.opcyclesMap_eq
+    CategoryTheory.ShortComplex.SnakeInput.naturality_δ
+    CategoryTheory.ShortComplex.SnakeInput.δ_L₃_f
+    CategoryTheory.ShortComplex.cyclesOpIso_inv_op_iCycles
+    CategoryTheory.ShortComplex.homologyMap_op
+    CategoryTheory.ShortComplex.instCategoryWithHomologyOpposite
+    CategoryTheory.ShortComplex.instEpiGCokernelSequence
+    CategoryTheory.ShortComplex.instEpiLeftHomologyπ
+    CategoryTheory.ShortComplex.instEpiPOpcycles
+    CategoryTheory.ShortComplex.instHasHomologyOppositeOp
+    CategoryTheory.ShortComplex.instIsIsoLeftHomologyMap'OfEpiτ₁Ofτ₂OfMonoτ₃
+    CategoryTheory.ShortComplex.instIsIsoLeftHomologyMapOfEpiτ₁Ofτ₂OfMonoτ₃
+    CategoryTheory.ShortComplex.instIsIsoRightHomologyMap'OfEpiτ₁Ofτ₂OfMonoτ₃
+    CategoryTheory.ShortComplex.instIsIsoRightHomologyMapOfEpiτ₁Ofτ₂OfMonoτ₃
+    CategoryTheory.ShortComplex.instMonoFKernelSequence
+    CategoryTheory.ShortComplex.instMonoICycles
+    CategoryTheory.ShortComplex.instMonoRightHomologyι
+    CategoryTheory.ShortComplex.isIso_homologyMap_of_epi_of_isIso_of_mono'
+    CategoryTheory.ShortComplex.isIso_homologyMap_of_isIso
+    CategoryTheory.ShortComplex.isIso_leftRightHomologyComparison
+    CategoryTheory.ShortComplex.leftHomologyIso_hom_naturality
+    CategoryTheory.ShortComplex.leftHomologyMap'_op
+    CategoryTheory.ShortComplex.leftHomologyMap_op
+    CategoryTheory.ShortComplex.leftRightHomologyComparison_fac
+    CategoryTheory.ShortComplex.mapCyclesIso_hom_naturality
+    CategoryTheory.ShortComplex.mapHomologyIso'_eq_mapHomologyIso
+    CategoryTheory.ShortComplex.mapHomologyIso'_hom_naturality
+    CategoryTheory.ShortComplex.mapHomologyIso_hom_naturality
+    CategoryTheory.ShortComplex.mapLeftHomologyIso_hom_naturality
+    CategoryTheory.ShortComplex.mapOpcyclesIso_hom_naturality
+    CategoryTheory.ShortComplex.mapRightHomologyIso_hom_naturality
+    CategoryTheory.ShortComplex.map_leftRightHomologyComparison'
+    CategoryTheory.ShortComplex.op_pOpcycles_opcyclesOpIso_hom
+    CategoryTheory.ShortComplex.quasiIso_opMap_iff
+    CategoryTheory.ShortComplex.rightHomologyMap'_op
+    CategoryTheory.ShortComplex.rightHomologyMap_op
+    HomologicalComplex.cyclesIsoSc'_hom_iCycles
+    HomologicalComplex.cyclesIsoSc'_inv_iCycles
+    HomologicalComplex.cyclesMap_comp
+    HomologicalComplex.epi_homologyMap_of_epi_of_not_rel
+    HomologicalComplex.homologyMap_comp
+    HomologicalComplex.instAdditiveHomologyFunctor
+    HomologicalComplex.instEpiHomologyπ
+    HomologicalComplex.instEpiPOpcycles
+    HomologicalComplex.instMonoHomologyι
+    HomologicalComplex.instMonoICycles
+    HomologicalComplex.instPreservesZeroMorphismsCyclesFunctor
+    HomologicalComplex.instPreservesZeroMorphismsHomologyFunctor
+    HomologicalComplex.instPreservesZeroMorphismsOpcyclesFunctor
+    HomologicalComplex.liftCycles_i
+    HomologicalComplex.mono_homologyMap_of_mono_of_not_rel
+    HomologicalComplex.opcyclesMap_comp
+    HomologicalComplex.pOpcycles_opcyclesIsoSc'_hom
+    HomologicalComplex.pOpcycles_opcyclesIsoSc'_inv
+
+statements differing only in instance paths (T2): 1
+    CategoryTheory.ShortComplex.SnakeInput.functorP_map  [pretty-prints identically (instance-path difference)]
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 1
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        7  declarations added
+        3  values changed
+       84  attributes changed

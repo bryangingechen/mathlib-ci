@@ -222,6 +222,115 @@ class Test40964Degen:
         assert {c: len(its) for c, its in d.items.items() if its} == {"statement": 3, "value": 1}
 
 
+SC = "CategoryTheory.ShortComplex."
+
+
+def side_rows(label: str, side: str, kind: str) -> dict[str, dict]:
+    """A case study's probe output, `LABEL.SIDE.KIND.jsonl`, by name."""
+    path = CASES / label / f"{label}.{side}.{kind}.jsonl"
+    return {r["n"]: r for r in map(json.loads, path.read_text().splitlines())}
+
+
+class Test44011:
+    """`chore(Algebra/Homology/ShortComplex): remove set_option`, at `0552d38155a4`. It
+    removes 205 `set_option backward.…` lines by making 78 definitions `implicit_reducible`,
+    and takes back two of #45589's. No statement changes. Every attribute change is real; the
+    three definition bodies, the move and the T2 are noise. What the report cannot say is the
+    effect, which `defeqProbe.lean` records: 251 `simps` lemmas that `dsimp` now uses, and none
+    it stopped using (`44011/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("44011")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "mixed: statement changes + additions + moves + attribute changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "added": 7, "moved": 1, "attrs": 84, "proof": 70, "value": 3, "noise-stmt": 1}
+        assert d.warnings() == []
+        assert names_diff(d) == (7, 0)
+
+    def test_attribute_changes(self, d: Delta) -> None:
+        """78 definitions made `implicit_reducible`; `leftHomology` and `cycles` back to
+        semireducible; `P` and `P'` made `abbrev`; `L₁_f_φ₁` loses `simp`, its left side no
+        longer simp-normal now that `L₀'` has `@[simps]`. The 38 local attributes do not show."""
+        notes = collections.Counter(it.note for it in d.items["attrs"])
+        assert notes == {"reducibility semireducible → implicit_reducible": 78,
+                         "reducibility implicit_reducible → semireducible": 2,
+                         "reducibility semireducible → reducible": 2, "−simp": 2}
+        by_note = collections.defaultdict(set)
+        for it in d.items["attrs"]:
+            by_note[it.note].add(it.name.removeprefix(SC))
+        assert by_note["reducibility implicit_reducible → semireducible"] == {
+            "leftHomology", "cycles"}
+        assert by_note["reducibility semireducible → reducible"] == {"SnakeInput.P",
+                                                                      "SnakeInput.P'"}
+        assert by_note["−simp"] == {"SnakeInput.L₁_f_φ₁", "SnakeInput.L₁_f_φ₁_assoc"}
+        assert "simp" in d.head[SC + "SnakeInput.L₀'_f"]["a"]
+        assert not {n for n in names_in(d, "attrs")
+                    if n.removeprefix(SC) in ("rightHomology", "opcycles", "homology")}
+
+    def test_new_names_are_cis(self, d: Delta) -> None:
+        """The same 7 as CI's Lean diff: `L₀'`'s new `@[simps]`, and two new `@[reassoc]`."""
+        assert {n.removeprefix(SC) for n in names_in(d, "added")} == {
+            *(f"SnakeInput.L₀'_{p}" for p in ("X₁", "X₂", "X₃", "f", "g")),
+            "leftHomologyMap_op_assoc", "rightHomologyMap_op_assoc"}
+
+    def test_noise(self, d: Delta) -> None:
+        """The three bodies changed only in their proofs: `bodyProbe.lean` hashes the 7 whose
+        raw hashes differ alike once proofs are erased, and the comparator lists exactly those 7
+        without `semhash`. The move is a reserved name realised in another module. The T2 is a
+        renumbered proof that the statement cites."""
+        assert names_in(d, "value") == {SC + "LeftHomologyMapData.op",
+                                        SC + "RightHomologyMapData.op",
+                                        SC + "SnakeInput.functorP"}
+        bodies = {s: dict(ln.split("\t", 1) for ln in
+                          (CASES / "44011" / f"44011.{s}.bodies.tsv").read_text().splitlines())
+                  for s in ("base", "head")}
+        assert len(bodies["base"]) == 7 and bodies["base"].keys() == bodies["head"].keys()
+        for n, b in bodies["base"].items():
+            (be, br), (he, hr) = b.split("\t"), bodies["head"][n].split("\t")
+            assert be == he and br != hr, n
+        assert names_in(at_step("44011", "2026-11-10", 2), "value") == set(bodies["base"])
+        [mv] = d.items["moved"]
+        b, h = d.base[mv.name], d.head[mv.name]
+        assert mv.name.endswith(".congr_simp") and b["rs"] and h["rs"] and b["t"] == h["t"]
+        assert names_in(d, "noise-stmt") == {SC + "SnakeInput.functorP_map"}
+
+    def test_dsimp_lemmas(self, d: Delta) -> None:
+        """251 lemmas went from `@[backward_defeq]` to `@[defeq]`, all `@[simps]` lemmas of 69 of
+        the 78 definitions made `implicit_reducible`. The 5 new ones are `@[defeq]`. None lost
+        it, in the 18 modules or the 22 downstream ones probed."""
+        b, h = side_rows("44011", "base", "defeq"), side_rows("44011", "head", "defeq")
+        assert (len(b), len(h)) == (961, 966) and set(b) <= set(h)
+        assert all(r["bd"] for r in (*b.values(), *h.values()))
+        gained = {n for n in b if h[n]["df"] and not b[n]["df"]}
+        assert len(gained) == 251
+        assert not {n for n in b if b[n]["df"] and not h[n]["df"]}
+        assert {n for n in set(h) - set(b)} == {
+            SC + f"SnakeInput.L₀'_{p}" for p in ("X₁", "X₂", "X₃", "f", "g")}
+        assert all(h[n]["df"] for n in set(h) - set(b))
+        made = {it.name for it in d.items["attrs"]
+                if it.note == "reducibility semireducible → implicit_reducible"}
+        owners = {max((m for m in made if n.startswith(m + "_")), key=len) for n in gained}
+        assert len(owners) == 69
+        # 16 of the 22 downstream modules have a tagged theorem: 253 of them, the same on both
+        # sides
+        down = {n: r for n, r in b.items() if r["m"] not in d.bmods}
+        assert len(down) == 253 and len({r["m"] for r in down.values()}) == 16
+        assert all(h[n] == r for n, r in down.items())
+
+    @pytest.mark.parametrize("step", [2, 3])
+    def test_steps_2_and_3(self, step: int) -> None:
+        """Nothing flagged at either step. Without `semhash`, 7 bodies read as changed, and at
+        step 2 the T2 is a statement change."""
+        s = at_step("44011", "2026-11-10", step)
+        assert s.warnings() == []
+        assert {c: len(its) for c, its in s.items.items() if its} == {
+            "added": 7, "moved": 1, "attrs": 84, "value": 7,
+            "statement" if step == 2 else "noise-stmt": 1}
+
+
 def names_in(d: Delta, cls: str) -> set[str]:
     return {it.name for it in d.items.get(cls, [])}
 

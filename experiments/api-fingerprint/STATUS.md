@@ -15,7 +15,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   Definition bodies changed, and the first deprecation check where `te` differs, wait for
   step 4; the user chose that "to keep the reviewing surface smaller". **Next: tier 1 below.**
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  10 case-study recordings of 5 PRs, 284 tests. `demo/demo.html` is current; the published
+  11 case-study recordings of 6 PRs, 292 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -39,6 +39,13 @@ before making it. Commit each item when it is done, with this file updated in th
 * **The dumper:** `apiFingerprint.lean`'s `--entries` path into `dumpReasonableDecls.lean` on a
   mathlib-ci branch, each field in the header with a version, `apiDump.py` reading them, and
   the test dump recorded again (`DEVELOPING.md`, *The shipped scripts*).
+* **From #44011** (`data/case-studies/44011/README.md`, *What it says about the tool*), two
+  field changes, cheapest before the PR since both fields ship in it:
+  * `defeq` in `a`, so that the report can say which `simp` lemmas `dsimp` now uses, or no
+    longer uses, which is what a PR removing `useBackward` changes. **Not decided.** Proposed:
+    yes, with a lost one flagged on a `simp` lemma;
+  * proofs erased before hashing `v`, `t` and `te`: #44011's three bodies and its T2 were
+    renumbered `_proof_n` constants. **Not decided.** Proposed: yes.
 * **Measure** on all of `Mathlib`, on the laptop and then on a hosted runner; decide `l` and
   `src` from it. Before the PR merges in mathlib-ci.
 * **Open the PR.** mathlib4's half is the pin move alone.
@@ -59,6 +66,8 @@ before making it. Commit each item when it is done, with this file updated in th
   * a deprecation that gains `protected`. **Not decided.** Proposed: leave it a note, since
     noted items now lead their class in the comment, and one of the two recorded is
     deliberate.
+* **Comparator change from #44011:** a reserved name (`rs`) realised in another module is
+  listed with the auxiliary declarations, not as a move. Proposed: yes; small.
 * **Run it on dumps of all of `Mathlib`**, from live PRs' artifacts once the dumper has
   landed: its time and memory on 352k rows a side, and what unchanged downstream modules add.
 * **Headers for the fixtures.** `read_api` requires a header line, and the fixtures have none.
@@ -120,7 +129,11 @@ What was made, briefly; the commits and the write-ups have the rest.
   was dumped again for each.
 * **2026-11-11: #45865** (`subtype_val` → `subtypeVal`), one real item, posted on the PR
   (`9636eb1`); four comparator changes from it (`599e4bd`); #98 merged, #45710 to bors, and
-  step 2 planned (`f1b691c`).
+  step 2 planned (`f1b691c`). **#44011** (`set_option` removed from `ShortComplex`, 78
+  definitions made `implicit_reducible`): nothing flagged, all 84 attribute changes real, and
+  5 items of noise from `_proof_n` renumbering and a `congr_simp` realised elsewhere. Probes of
+  `defeq` tags and of bodies with proofs erased, kept beside it, show 251 lemmas that `dsimp`
+  now uses, none it stopped using, and no body changed but in its proofs. Not posted.
 
 ## Environment
 
@@ -128,8 +141,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   v4.35.0-rc3, v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2.
 * **Worktrees.** Remove a mathlib4 one with `git -C ../mathlib4 worktree remove --force PATH`.
   * `.worktrees/api-probe`, at this repository's root (`/.worktrees/` is in
-    `.git/info/exclude`), is a **mathlib4** worktree: detached at #45865's `e9b576f`, with that
-    side's oleans for the 203 modules the PR touches and other commits' for the rest.
+    `.git/info/exclude`), is a **mathlib4** worktree: detached at #44011's `0552d38`, with that
+    side's oleans for the 18 modules the PR touches and 22 downstream of them, and other
+    commits' for the rest.
     `runPR.sh` and `caseStudy.sh` run `cache get` before each dump; before a dump by hand, do
     the same (`DEVELOPING.md`, *Gotchas*).
   * `.worktrees/api-jsonl`: this repository's `api-fingerprint/api-jsonl` at `c5bdb69`, #98's
@@ -143,5 +157,5 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1 and v4.36.0-rc2. Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 22 GB free on 2026-11-11, with `~/.cache/mathlib` at 1.2 GB. It has swung between
+* **Disk:** 21 GB free on 2026-11-11, with `~/.cache/mathlib` at 1.2 GB. It has swung between
   4 and 31 GB with things outside this work, so check before a batch of runs.

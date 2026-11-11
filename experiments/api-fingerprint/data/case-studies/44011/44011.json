@@ -1,0 +1,613 @@
+{
+ "sha": "0552d38155a40a1a64b56f8ef72002fb51106638",
+ "shape": "mixed: statement changes + additions + moves + attribute changes",
+ "shape_key": "mixed",
+ "headline": "3 definition bodies changed; 7 new declarations; 1 move; 84 attribute changes; 70 proofs changed.",
+ "declarations": {
+  "base": 174,
+  "head": 181
+ },
+ "classes": {
+  "added": [
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.L₀'_X₁"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.L₀'_X₂"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.L₀'_X₃"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.L₀'_f"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.L₀'_g"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.leftHomologyMap_op_assoc"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.rightHomologyMap_op_assoc"
+   }
+  ],
+  "moved": [
+   {
+    "name": "CategoryTheory.Limits.Fork.ext.congr_simp",
+    "note": "Mathlib.Algebra.Homology.ShortComplex.Exact → Mathlib.Algebra.Homology.ShortComplex.LeftHomology",
+    "refs": [
+     "Mathlib.Algebra.Homology.ShortComplex.Exact",
+     "Mathlib.Algebra.Homology.ShortComplex.LeftHomology"
+    ]
+   }
+  ],
+  "attrs": [
+   {
+    "name": "CategoryTheory.ShortComplex.Exact.leftHomologyDataOfIsLimitKernelFork",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.Exact.rightHomologyDataOfIsColimitCokernelCofork",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.FunctorEquivalence.functor",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.FunctorEquivalence.inverse",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.canonical",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.map",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.leftHomologyData",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.rightHomologyData",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.ofEpiOfIsIsoOfMono'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.ofHasCokernel",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.ofHasKernel",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.ofIsColimitCokernelCofork",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.ofIsIsoLeftRightHomologyComparison'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.ofIsLimitKernelFork",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.ofIso",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.ofZeros",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.op",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.unop",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.canonical",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.copy",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.map",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.ofAbelian",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.ofEpiOfIsIsoOfMono",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.ofEpiOfIsIsoOfMono'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.ofHasCokernel",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.ofHasKernel",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.ofHasKernelOfHasCokernel",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.ofIsColimitCokernelCofork",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.ofIsLimitKernelFork",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.ofZeros",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.op",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.unop",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.canonical",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.copy",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.map",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.ofAbelian",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.ofEpiOfIsIsoOfMono",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.ofEpiOfIsIsoOfMono'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.ofHasCokernel",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.ofHasCokernelOfHasKernel",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.ofHasKernel",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.ofIsColimitCokernelCofork",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.ofIsLimitKernelFork",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.ofIso",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.ofZeros",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.op",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.unop",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.L₀'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.L₁'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.L₁_f_φ₁",
+    "note": "−simp"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.L₁_f_φ₁_assoc",
+    "note": "−simp"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.L₂'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.P",
+    "note": "reducibility semireducible → reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.P'",
+    "note": "reducibility semireducible → reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.composableArrowsFunctor",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.functorL₁",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.functorL₁'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.functorL₂",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.functorL₂'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.functorL₃",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.functorP",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.op",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.Splitting.homologyData",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.Splitting.leftHomologyData",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.Splitting.rightHomologyData",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.abLeftHomologyData",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.colimitCocone",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.cycles",
+    "note": "reducibility implicit_reducible → semireducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.fFunctor",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.functorEquivalence",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.gFunctor",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.leftHomology",
+    "note": "reducibility implicit_reducible → semireducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.limitCone",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.op",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.opEquiv",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.opFunctor",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.opMap",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.unop",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.unopFunctor",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.unopMap",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex.cyclesFunctor",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex.gradedHomologyFunctor",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex.homologyFunctor",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex.opcyclesFunctor",
+    "note": "reducibility semireducible → implicit_reducible"
+   }
+  ],
+  "proof": [
+   {
+    "name": "CategoryTheory.ShortComplex.Exact.op"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.Homotopy.eq_add_nullHomotopic"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.cyclesIso_hom_comp_i"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.homologyIso_leftHomologyData"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.leftHomologyIso_hom_naturality"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.leftHomologyIso_inv_naturality"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.mapCyclesIso_eq"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.mapHomologyIso_eq"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyData.mapLeftHomologyIso_eq"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyMapData.homologyMap_eq"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.mapHomologyIso'_eq"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.mapOpcyclesIso_eq"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.mapRightHomologyIso_eq"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.ofEpiOfIsIsoOfMono_g'"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyData.p_comp_opcyclesIso_inv"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyMapData.homologyMap_eq"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyMapData.opcyclesMap_eq"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.naturality_δ"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.δ_L₃_f"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.cyclesOpIso_inv_op_iCycles"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.homologyMap_op"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instCategoryWithHomologyOpposite"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instEpiGCokernelSequence"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instEpiLeftHomologyπ"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instEpiPOpcycles"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instHasHomologyOppositeOp"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instIsIsoLeftHomologyMap'OfEpiτ₁Ofτ₂OfMonoτ₃"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instIsIsoLeftHomologyMapOfEpiτ₁Ofτ₂OfMonoτ₃"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instIsIsoRightHomologyMap'OfEpiτ₁Ofτ₂OfMonoτ₃"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instIsIsoRightHomologyMapOfEpiτ₁Ofτ₂OfMonoτ₃"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instMonoFKernelSequence"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instMonoICycles"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.instMonoRightHomologyι"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.isIso_homologyMap_of_epi_of_isIso_of_mono'"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.isIso_homologyMap_of_isIso"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.isIso_leftRightHomologyComparison"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.leftHomologyIso_hom_naturality"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.leftHomologyMap'_op"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.leftHomologyMap_op"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.leftRightHomologyComparison_fac"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.mapCyclesIso_hom_naturality"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.mapHomologyIso'_eq_mapHomologyIso"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.mapHomologyIso'_hom_naturality"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.mapHomologyIso_hom_naturality"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.mapLeftHomologyIso_hom_naturality"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.mapOpcyclesIso_hom_naturality"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.mapRightHomologyIso_hom_naturality"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.map_leftRightHomologyComparison'"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.op_pOpcycles_opcyclesOpIso_hom"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.quasiIso_opMap_iff"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.rightHomologyMap'_op"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.rightHomologyMap_op"
+   },
+   {
+    "name": "HomologicalComplex.cyclesIsoSc'_hom_iCycles"
+   },
+   {
+    "name": "HomologicalComplex.cyclesIsoSc'_inv_iCycles"
+   },
+   {
+    "name": "HomologicalComplex.cyclesMap_comp"
+   },
+   {
+    "name": "HomologicalComplex.epi_homologyMap_of_epi_of_not_rel"
+   },
+   {
+    "name": "HomologicalComplex.homologyMap_comp"
+   },
+   {
+    "name": "HomologicalComplex.instAdditiveHomologyFunctor"
+   },
+   {
+    "name": "HomologicalComplex.instEpiHomologyπ"
+   },
+   {
+    "name": "HomologicalComplex.instEpiPOpcycles"
+   },
+   {
+    "name": "HomologicalComplex.instMonoHomologyι"
+   },
+   {
+    "name": "HomologicalComplex.instMonoICycles"
+   },
+   {
+    "name": "HomologicalComplex.instPreservesZeroMorphismsCyclesFunctor"
+   },
+   {
+    "name": "HomologicalComplex.instPreservesZeroMorphismsHomologyFunctor"
+   },
+   {
+    "name": "HomologicalComplex.instPreservesZeroMorphismsOpcyclesFunctor"
+   },
+   {
+    "name": "HomologicalComplex.liftCycles_i"
+   },
+   {
+    "name": "HomologicalComplex.mono_homologyMap_of_mono_of_not_rel"
+   },
+   {
+    "name": "HomologicalComplex.opcyclesMap_comp"
+   },
+   {
+    "name": "HomologicalComplex.pOpcycles_opcyclesIsoSc'_hom"
+   },
+   {
+    "name": "HomologicalComplex.pOpcycles_opcyclesIsoSc'_inv"
+   }
+  ],
+  "value": [
+   {
+    "name": "CategoryTheory.ShortComplex.LeftHomologyMapData.op"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.RightHomologyMapData.op"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.functorP"
+   }
+  ],
+  "noise-stmt": [
+   {
+    "name": "CategoryTheory.ShortComplex.SnakeInput.functorP_map",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   }
+  ]
+ }
+}
