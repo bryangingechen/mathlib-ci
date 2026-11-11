@@ -38,21 +38,29 @@ de-generalisation is listed as a statement changed only in its universes (T4u) i
 instance path, and docstrings hashed trimmed. Every recording was dumped again; #40964's
 report is now the 45 reorders alone. A commit made for the purpose on its head, recorded as
 `40964-degen`, shows three de-generalisations, two of which print the same (*Universe
-changes*, below). Not committed when this was written.
+changes*, below). Committed as `bdb501a` and `c11b0ec`.
 
 **#45865, as of 2026-11-11:** recorded at `97d82f1`, the fifth case study: "rename lemmas
 about Subtype.val using subtypeVal", approved by a reviewer that day. 75 deprecations and one
 item, real: `LipschitzWith.subtype_val`'s alias dropped `protected`. Two earlier commits are
 recorded beside it, `dd66210` (7 items) and `e9b576f` (2), the commit the reviewer read.
 Committed as `9636eb1`. The user posted the head's report on the PR at 21:04 UTC, by hand; the
-item was not fixed when this was written. **Next: *To do, in order*, just below.**
+item was not fixed when this was written.
+
+**Tier 2, as of 2026-11-11:** the four comparator changes are made (*Made on 2026-11-11*,
+under *The fifth case study*), the recordings regenerated, the write-ups and `FINDINGS.md`
+brought up to date, and the demo rebuilt, not republished. 284 tests. Committed with this
+file's update, and from now on each change is committed as it is made (`DEVELOPING.md`,
+*Committing*). **Next: tier 3 of *To do, in order*, just below.**
 
 ## To do, in order (2026-11-11)
 
 Every open item in this file, gathered from the sections that raised them, which keep the
 detail. The user accepted this order on 2026-11-11 ("This looks good"), and had agreed to
 tier 2's changes before. The answers marked "Proposed" in tier 3 were shown with it and not
-objected to, which is not the same as decided: confirm each before making it.
+objected to, which is not the same as decided: confirm each before making it. Commit each
+item when it is done, with this file updated in the same commit (`DEVELOPING.md`,
+*Committing*).
 
 **1. Bring this file up to date.** Done on 2026-11-11: step 1's PRs are in the opening
 paragraph and *Where it is*; #45735's and #45536's merges are in their write-ups and
@@ -60,10 +68,11 @@ paragraph and *Where it is*; #45735's and #45536's merges are in their write-ups
 handoff file has a line for #45772 and #45774. Left: #45865 was still at `97d82f1` with the
 alias not fixed; if that changes, re-run and record over `45865` (*The fifth case study*).
 
-**2. The four comparator changes agreed on 2026-11-11** (*Queued for the comparator*): show
-items that are not plain renames first; a plain alias re-pointed; pair a rename with no alias
-with a misnamed new alias; say when a removed generated name's source lost its attribute.
-Then rebuild the demo page, which already predates earlier changes (*Case studies*).
+**2. The four comparator changes agreed on 2026-11-11.** Done on 2026-11-11 (*Made on
+2026-11-11*): items that are not plain renames shown first; a plain alias re-pointed listed
+as that, in a class and shape component of its own; a rename with no alias paired with a
+misnamed new alias; a removed generated name's source said to have lost its attribute. The
+demo page is rebuilt, not republished.
 
 **3. Comparator changes that fit the same pass**, each small, from #45735:
 
@@ -431,7 +440,7 @@ Not yet made, from #45735:
   modules, and the 35 warning items have no line links. Linking the warning box alone would
   add about 4 KB. At `d5a0234` it was 22.8 KB, and at `8624772` it is 18.9 KB, fully linked;
 * notes on items past a class's first 40 are never shown, so the two slips below never
-  reached the author.
+  reached the author. Made on 2026-11-11: such items now go ahead of the plain renames.
 
 **Candidates for the comparator, from #45735's last round (2026-11-07).** The user's view:
 both of these generally need a reviewer's attention, though in #45735 both were fine and the
@@ -459,7 +468,8 @@ case study, only #45735 has either: 3 items at `8624772`, whose warning box woul
   was protected at the base. A check that skips a declaration whose `to_additive` copy was
   already protected would leave only the slip, but would also hide a slip of that shape.
 * **Short of flagging,** show noted items first when a class is cut off, so the note is at
-  least in the comment. This would have shown both slips at `d5a0234`.
+  least in the comment. This would have shown both slips at `d5a0234`. Made on 2026-11-11
+  (*Made on 2026-11-11*, below): all three notes now lead `8624772`'s 329.
 
 To pick up:
 
@@ -476,8 +486,8 @@ To pick up:
   commit). `caseStudy.sh` makes them again in 2½ to 3½ minutes with the cache warm, or 7 with
   a new base's oleans to fetch.
 * **Comparator changes**, in order of payoff: flag a `since` before the PR on an alias of a
-  new target, and a deprecation that gains `protected`, or at least show noted items first
-  (*Candidates for the comparator*, above); link the warning box's names even when the
+  new target, and a deprecation that gains `protected` (*Candidates for the comparator*,
+  above; showing noted items first is made); link the warning box's names even when the
   section falls back (the first comment posted on #45735 has none); word a rename whose alias
   went to a neighbour as a rename.
 
@@ -646,49 +656,63 @@ The write-up is `data/case-studies/45865/README.md`; `Test45865` pins it. 274 te
 
 **Posted:** the user posted `45865.md` on the PR at 21:04 UTC on 2026-11-11, by hand ("Looks
 like there's one item left"), run at adomani's request. The write-ups and the commit message
-of `9636eb1` say nothing was posted, which was so when they were written. If the author fixes
+of `9636eb1` said nothing was posted, which was so when they were written; `45865/README.md`
+now says it was, and that the posted copy predates tier 2's changes. If the author fixes
 the alias, re-run `caseStudy.sh 45865 WORKTREE OUTDIR` and record over `45865`, as #45735's
 re-runs did; `Test45865.test_the_one_item` then changes.
 
-### Queued for the comparator (2026-11-11)
+### Made on 2026-11-11
 
-From the README's *What it says about the tool*. The user agreed to all four on 2026-11-11;
-none is started. In the order to make them:
+From the README's *What it says about the tool*, the four the user agreed to that day, made
+in this order. Each was checked by `regenFixtures.sh` over all 20 recordings: nothing changed
+but what is listed. Every case study re-prunes to the same classification (`pruneDumps.py` on
+the recorded dumps, into scratch), so none of them reads a row pruning drops. 284 tests.
 
-1. **Show items that are not plain renames first, before the cut at 40.** `renderDelta.py`,
-   `section`: within a class, put items with a `warn`, or whose note is more than a plain
-   "alias → X (new name)", ahead of the rest, before `MAX_ITEMS_PER_CLASS` is applied. No
-   classification changes. Third time the cut hid the item that mattered: #45735's two notes,
-   and `Dense.denseRange_subtype_val` at `45865-dd66210`. Changes
-   `Test45735.test_notes_not_shown` and
-   `Test45865AtDd66210.test_an_alias_under_a_name_that_never_existed` (its last assertion).
-2. **A plain alias re-pointed is listed as that, not as "docstring reworded".**
-   `compareApi.py` near line 1123 already drops the generated docstring when a *deprecated*
-   alias is re-pointed (`retargeted and h.get("al")`). Do the same when `al.of` differs on a
-   name deprecated on neither side, and list "alias of `X` → `Y`", not flagged: whether it
-   should have been deprecated is a naming call. Two recorded: `Measurable.subtype_val` in all
-   three #45865 recordings, `spectrum.gelfand_formula` in both #45536 recordings. Needs a
-   class, or a note in an existing one; decide which. Changes
-   `Test45865.test_an_alias_re_pointed_reads_as_a_docstring_reworded` and the `doc` counts of
-   those five recordings.
-3. **Pair a rename with no alias with a new deprecated name that points at its target.** When
-   an item is flagged "renamed to N with no deprecated alias left behind" and a name new in
-   the head is already deprecated with target N, add to the warning: "`M`, new and already
-   deprecated, points there: was that meant to be this name?", with M in `refs`. It only adds
-   words to an item flagged anyway. One recorded, at `45865-dd66210`. #45536's two at
-   `72bf0a4` are classified another way (`Test45536At72bf0a4.test_additive_aliases_under_other_names`):
-   check they still read well. #45070's born-deprecated alias has no rename to pair with and
-   must not change.
-4. **A removed generated name whose source survives without its translation: say so.** In the
-   `removed` loop (`compareApi.py` near line 1026), when the base row has `g` true and its `x`
-   is in the head, not deprecated, and has no `x` there, word the warning "removed without a
-   deprecation; it was generated by `to_dual` from X, which no longer has the attribute". Only
-   the wording: the "−simp" item stays where it is. One recorded, at `45865-e9b576f`
-   (`Test45865AtE9b576f.test_an_attribute_line_lost`). Say `to_additive` or `to_dual` as the
-   existing partner note can tell, or neither.
+1. **Items that are not plain renames are shown first, before the cut at 40.**
+   `renderDelta.py`: `routine` is a deprecation whose note is "alias → X (new name)" and
+   nothing more, with no flag; `lead` ranks flagged, then not routine, then routine, and
+   `section` sorts by it before the cut; `by_module` puts each module where its first item
+   is. An item of another class is never routine, so there only flagged items move. Reports
+   that moved: #45735 (its 3 notes and their 3 modules now lead the 329), `45735-9b01678`
+   (one item up within its module), `45865-dd66210` (`Dense.denseRange_subtype_val` now shown),
+   and fixture #44647 (its flagged "docstring lost" leads its class). `Test45735` now has
+   `test_notes_shown_first`; 2 unit tests in `test_render.py`.
+2. **A plain alias re-pointed is a class of its own,** `alias-retargeted`, *aliases
+   re-pointed*, next to *older deprecations re-pointed* and worded like it: "now alias of
+   `Measurable.subtypeVal` (was of `Measurable.subtype_coe`, which this PR deprecates)".
+   Listed, not flagged; its generated docstring change is left out. **Decided here, as the
+   queue asked:** a class rather than a note, since a note under *docstrings changed* is where
+   the reviewer did not look; and a shape component of its own, `alias changes`
+   (`--expect alias-changes`), after `deprecations`, since a plain alias is not a deprecation,
+   and a PR that only re-points one would otherwise read as "deprecations … nothing else
+   changed". The wording follows its sibling rather than the queue's "alias of `X` → `Y`",
+   so that the "which this PR deprecates" has somewhere to go. Exactly the two expected:
+   `Measurable.subtype_val` in the three #45865 recordings and `spectrum.gelfand_formula` in
+   the two #45536 ones, whose shapes gain `alias changes` and `doc` counts drop by 1.
+   `Test45865.test_an_alias_re_pointed`; 2 unit tests in `test_shapes.py`.
+3. **A rename with no alias names a misnamed new alias.** After the matching, each
+   *renamed* item whose target a still-unmatched new deprecated name points at gets
+   "; `M`, new and already deprecated, points there: was that meant to be this name?", with
+   `M` in `refs`. Only `Dense.denseRange_val` at `45865-dd66210`. #45536's two at `72bf0a4` are
+   *deprecated alias made under another name* and unchanged, and #45070's alias too. Which of
+   the two classes such a pair lands in depends on which new name sorts first: the target
+   here, the alias in #45536. Both name the alias, so it was left. 2 unit tests.
+4. **A removed generated name says its source lost the attribute.** In the `removed` loop,
+   when the base row has `g` and its `x` is in the head, not deprecated, with no `x` of its
+   own there, and no new name is translated from it: "…; it was generated from `X`, which no
+   longer has the translation attribute that made it". **One condition beyond the queue's:**
+   `to_additive` records `x` only on the generated name, so the source's own `x` says nothing
+   for it; a source that kept the attribute would translate to a new name, so that is
+   checked. Every row read is kept by pruning (the source as this row's `x`, new names
+   always). It names neither attribute, as `x` cannot tell. Only
+   `Set.image_subtype_val_Iic_Ici` at `45865-e9b576f`; its source's "−simp" stays apart.
+   4 unit tests.
 
-After each: `regenFixtures.sh`, the tests, the write-ups' quoted lines and *What it says about
-the tool*, `FINDINGS.md`'s rows, and the demo page if a fixture's report moved.
+After the four: the write-ups' quoted lines and *What it says about the tool* (#45865's
+three, #45735's, #45536's), `FINDINGS.md`'s rows and `DESIGN.md` (*Change classes*,
+*Rendering*), and `demo/demo.html` rebuilt (only #44647's section moved). The demo is not
+republished: <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi> still predates this and
+earlier changes.
 
 Left alone, on purpose: whether a lost attribute should be flagged (a deleted plain `@[simp]`
 removes no name and is only listed; one example does not settle it); deprecated aliases of

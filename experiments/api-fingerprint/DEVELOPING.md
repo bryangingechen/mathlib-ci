@@ -57,6 +57,24 @@ tests cover the tiers, the classes, the shapes and the rendering. `test_fixtures
 shape and counts of the recorded PRs, so a classifier change that re-shapes a real PR shows up
 there first. CI runs them through `.github/workflows/test_api_fingerprint.yml`.
 
+## Committing
+
+Commit as you go, on `prototype/api-fingerprint`: one commit per change, made as soon as the
+change is done and checked, not at the end of a session.
+
+* **Done means everything that quotes it is current.** For a comparator change: the code,
+  its tests, `regenFixtures.sh` run, the write-ups' quoted lines, `FINDINGS.md`'s rows,
+  `DESIGN.md`, the demo page if a fixture's report moved, and `STATUS.md`. All of it goes in
+  the one commit, so that on any commit `regenFixtures.sh` and the tests change nothing.
+* **Update `STATUS.md` in the same commit.** It then never needs "not committed when this
+  was written". It cannot name its own commit's hash; a later update can.
+* **Stage by path**, never `git add -A`: the repository root can hold untracked files that
+  are not this work's.
+* **The message** is a `feat:`, `fix:` or `docs:` subject, and a body saying what changed in
+  the reports and the test count, as the log does.
+* **Commit only; do not push.** The branch is local, with no upstream. Pushing, and anything
+  on step 1's PR branches, is still asked for each time.
+
 ## Recording a fixture
 
 `runPR.sh` fingerprints both sides of one merged mathlib commit and compares them:

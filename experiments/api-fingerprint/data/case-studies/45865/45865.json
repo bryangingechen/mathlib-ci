@@ -1,8 +1,8 @@
 {
  "sha": "97d82f1d20d5c6110c5f69935a9b7ad9a54f5d61",
- "shape": "mixed: deprecations + docstring changes",
+ "shape": "mixed: deprecations + alias changes + docstring changes",
  "shape_key": "mixed",
- "headline": "75 deprecations; 2 docstring changes.",
+ "headline": "75 deprecations; 1 alias re-pointed; 1 docstring change.",
  "declarations": {
   "base": 84,
   "head": 159
@@ -686,11 +686,17 @@
     ]
    }
   ],
-  "doc": [
+  "alias-retargeted": [
    {
     "name": "Measurable.subtype_val",
-    "note": "reworded"
-   },
+    "note": "now alias of Measurable.subtypeVal (was of Measurable.subtype_coe, which this PR deprecates)",
+    "refs": [
+     "Measurable.subtypeVal",
+     "Measurable.subtype_coe"
+    ]
+   }
+  ],
+  "doc": [
    {
     "name": "MeasurableEmbedding",
     "note": "reworded"

@@ -1,8 +1,8 @@
 {
  "sha": "e9b576f00452c1a637ff86953a5367cfba99a1fb",
- "shape": "mixed: removals + deprecations + attribute changes + docstring changes",
+ "shape": "mixed: removals + deprecations + alias changes + attribute changes + docstring changes",
  "shape_key": "mixed",
- "headline": "1 removal without deprecation; 75 deprecations; 1 attribute change; 2 docstring changes.",
+ "headline": "1 removal without deprecation; 75 deprecations; 1 alias re-pointed; 1 attribute change; 1 docstring change.",
  "declarations": {
   "base": 86,
   "head": 160
@@ -689,14 +689,23 @@
   "removed": [
    {
     "name": "Set.image_subtype_val_Iic_Ici",
-    "warn": "removed without a deprecation"
+    "warn": "removed without a deprecation; it was generated from Set.image_subtype_val_Ici_Iic, which no longer has the translation attribute that made it",
+    "refs": [
+     "Set.image_subtype_val_Ici_Iic"
+    ]
+   }
+  ],
+  "alias-retargeted": [
+   {
+    "name": "Measurable.subtype_val",
+    "note": "now alias of Measurable.subtypeVal (was of Measurable.subtype_coe, which this PR deprecates)",
+    "refs": [
+     "Measurable.subtypeVal",
+     "Measurable.subtype_coe"
+    ]
    }
   ],
   "doc": [
-   {
-    "name": "Measurable.subtype_val",
-    "note": "reworded"
-   },
    {
     "name": "MeasurableEmbedding",
     "note": "reworded"

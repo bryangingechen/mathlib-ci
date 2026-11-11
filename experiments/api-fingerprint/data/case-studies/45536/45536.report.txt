@@ -1,7 +1,7 @@
 base 45536.base.jsonl: 839 declarations
 head 45536.head.jsonl: 1409 declarations
-SHAPE: mixed: deprecations + docstring changes + instance renames
-       570 deprecations; 6 older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.
+SHAPE: mixed: deprecations + alias changes + docstring changes + instance renames
+       570 deprecations; 6 older deprecations re-pointed; 1 alias re-pointed; 10 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.
 
 newly deprecated: 570
     AEMeasurable.nnnorm  [alias → AEMeasurable.nnNorm (new name)]
@@ -583,7 +583,10 @@ older deprecations re-pointed: 6
     Matrix.nnnorm_entry_le_entrywise_sup_nnnorm  [now → Matrix.nnNorm_apply_le_nnNorm (was → Matrix.nnnorm_apply_le_nnnorm, which this PR deprecates)]
     spectrum.spectralRadius_le_nnnorm  [now → spectralRadius_le_nnNorm (was → spectralRadius_le_nnnorm, which this PR deprecates)]
 
-docstrings changed: 11
+aliases re-pointed: 1
+    spectrum.gelfand_formula  [now alias of spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius (was of spectrum.pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius, which this PR deprecates)]
+
+docstrings changed: 10
     CStarAlgebra.norm_sub_mul_self_le  [reworded]
     ContinuousAlternatingMap.le_opNNNorm  [reworded]
     ContinuousMultilinearMap.le_opNNNorm  [reworded]
@@ -594,7 +597,6 @@ docstrings changed: 11
     NNNorm  [reworded]
     NormedField.valuation  [reworded]
     spectralRadius  [reworded]
-    spectrum.gelfand_formula  [reworded]
 
 module docstrings changed: 10
     Mathlib.Algebra.Order.Floor.Defs  [changed]

@@ -303,11 +303,14 @@ class Test45536:
         return delta("45536")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == "mixed: deprecations + docstring changes + instance renames"
+        assert d.shape() == ("mixed: deprecations + alias changes + docstring changes"
+                             " + instance renames")
         counts = {c: d.count(c) for c in ("removed", "renamed", "dep-misnamed", "deprecated",
-                                          "dep-retargeted", "added", "inst-named", "doc")}
+                                          "dep-retargeted", "alias-retargeted", "added",
+                                          "inst-named", "doc")}
         assert counts == {"removed": 0, "renamed": 0, "dep-misnamed": 0, "deprecated": 570,
-                          "dep-retargeted": 6, "added": 0, "inst-named": 2, "doc": 11}
+                          "dep-retargeted": 6, "alias-retargeted": 1, "added": 0,
+                          "inst-named": 2, "doc": 10}
         assert d.warnings() == []
         assert not d.items.get("statement")
 
@@ -401,12 +404,14 @@ class Test45536At72bf0a4:
         return delta("45536-72bf0a4")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == ("mixed: removals + deprecations + docstring changes"
-                             " + instance renames")
+        assert d.shape() == ("mixed: removals + deprecations + alias changes + docstring"
+                             " changes + instance renames")
         counts = {c: d.count(c) for c in ("removed", "renamed", "dep-misnamed", "deprecated",
-                                          "dep-retargeted", "added", "inst-named", "doc")}
+                                          "dep-retargeted", "alias-retargeted", "added",
+                                          "inst-named", "doc")}
         assert counts == {"removed": 0, "renamed": 0, "dep-misnamed": 2, "deprecated": 568,
-                          "dep-retargeted": 6, "added": 0, "inst-named": 2, "doc": 11}
+                          "dep-retargeted": 6, "alias-retargeted": 1, "added": 0,
+                          "inst-named": 2, "doc": 10}
         assert len(d.warnings()) == 9
         assert not d.items.get("statement")
 
@@ -579,21 +584,20 @@ class Test45735:
         assert dep[stale].note.endswith("; `since` is 52 days before the PR")
         assert not dep[stale].warn and not dep["IntervalIntegrable.enorm"].warn
 
-    def test_notes_not_shown(self, d: Delta) -> None:
-        """The comment shows a class's first 40 items, in module order, and none of the three
-        deprecations with a note is among the 329's first 40. At `d5a0234` only
+    def test_notes_shown_first(self, d: Delta) -> None:
+        """The comment shows a class's first 40 items. In module order, none of the three
+        deprecations with a note was among the 329's first 40, and at `d5a0234` only
         `ESeminormedMonoid.enorm_mul_le` was, so the two above were never in the comment the
-        author worked from. (The stale alias's name is shown, as the old target of an older
-        deprecation re-pointed, but not its note.) Showing noted items first should change
-        this test."""
+        author worked from. Now an item with a note goes ahead of the plain renames, and its
+        module with it."""
         noted = {it.name: it.note for it in d.items["deprecated"] if "; " in it.note}
         assert sorted(noted) == [
             "ESeminormedMonoid.enorm_mul_le", "IntervalIntegrable.enorm",
             "MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm_of_not_aestronglyMeasurable"]
         section = render_markdown(d, headline(d), None)
         assert "newly deprecated (329)" in section
-        assert not [n for n, note in noted.items()
-                    if f"`{n}` — " in section or note.split("; ")[1] in section]
+        for n, note in noted.items():
+            assert f"`{n}` — " in section and note.split("; ")[1] in section, n
 
 
 class Test45735At9b01678:
@@ -764,8 +768,9 @@ class Test45865:
         return delta("45865")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == "mixed: deprecations + docstring changes"
-        assert {c: len(its) for c, its in d.items.items() if its} == {"deprecated": 75, "doc": 2}
+        assert d.shape() == "mixed: deprecations + alias changes + docstring changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "deprecated": 75, "alias-retargeted": 1, "doc": 1}
         assert names_diff(d) == (75, 0)
 
     def test_every_deprecation_states_the_same_exactly(self, d: Delta) -> None:
@@ -790,16 +795,19 @@ class Test45865:
         assert not d.head["LipschitzWith.subtype_val"]["p"]
         assert d.head["LipschitzWith.subtypeVal"]["p"]
 
-    def test_an_alias_re_pointed_reads_as_a_docstring_reworded(self, d: Delta) -> None:
+    def test_an_alias_re_pointed(self, d: Delta) -> None:
         """`Measurable.subtype_val`, a plain alias of `Measurable.subtype_coe`, now aliases
         `Measurable.subtypeVal` and is not deprecated, which the reviewer asked about. Its
-        only other change is the docstring `alias` generates, and that is all the report
-        says. Reporting the target should change this test."""
+        only other change is the docstring `alias` generates. It read as "docstring reworded"
+        until aliases re-pointed were listed as such; whether it should have been deprecated
+        is a naming call, so it is not flagged."""
         b, h = d.base["Measurable.subtype_val"], d.head["Measurable.subtype_val"]
         assert (b["al"]["of"], h["al"]["of"]) == ("Measurable.subtype_coe", "Measurable.subtypeVal")
-        assert "dep" not in h and b["t"] == h["t"]
-        assert [(c, it.note) for c, its in d.items.items() for it in its
-                if it.name == "Measurable.subtype_val"] == [("doc", "reworded")]
+        assert "dep" not in h and b["t"] == h["t"] and b["d"] != h["d"]
+        assert [(c, it.note, it.warn) for c, its in d.items.items() for it in its
+                if it.name == "Measurable.subtype_val"] == [(
+                    "alias-retargeted", "now alias of Measurable.subtypeVal (was of "
+                    "Measurable.subtype_coe, which this PR deprecates)", "")]
 
     def test_aliases_of_translations_are_not_translations(self, d: Delta) -> None:
         """15 old names were `to_additive` or `to_dual` translations of each other. Each has
@@ -816,7 +824,8 @@ class Test45865:
         s = at_step("45865", "2026-11-11", step)
         assert [it.name for _, it in s.warnings()] == ["LipschitzWith.subtype_val"]
         assert {c: len(its) for c, its in s.items.items() if its} == {
-            "deprecated": 75, "doc": 2, "value": 1, "statement" if step == 2 else "noise-stmt": 6}
+            "deprecated": 75, "alias-retargeted": 1, "doc": 1, "value": 1,
+            "statement" if step == 2 else "noise-stmt": 6}
 
 
 class Test45865AtDd66210:
@@ -829,9 +838,9 @@ class Test45865AtDd66210:
         return delta("45865-dd66210")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == "mixed: removals + deprecations + docstring changes"
+        assert d.shape() == "mixed: removals + deprecations + alias changes + docstring changes"
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "deprecated": 62, "renamed": 2, "removed": 4, "doc": 2}
+            "deprecated": 62, "renamed": 2, "removed": 4, "alias-retargeted": 1, "doc": 1}
         assert len(d.warnings()) == 7
         assert names_diff(d) == (68, 6)
 
@@ -858,12 +867,13 @@ class Test45865AtDd66210:
 
     def test_an_alias_under_a_name_that_never_existed(self, d: Delta) -> None:
         """`Dense.denseRange_val`'s alias was written as `Dense.denseRange_subtype_val`. The
-        old name is flagged as renamed with no alias. The alias is the one deprecation that
-        is not a rename, nothing ties the two, and the comment's first 40 of 62 do not
-        include it. Pairing them, or showing it, should change this test."""
+        old name is flagged as renamed with no alias, and the warning names the alias and asks
+        whether it was meant for this name. The alias is the one deprecation that is not a
+        rename. The comment's first 40 of 62 did not include it, and now lead with it."""
         it = next(it for it in d.items["renamed"] if it.name == "Dense.denseRange_val")
         assert it.warn == ("renamed to Dense.denseRange_subtypeVal with no deprecated alias "
-                           "left behind")
+                           "left behind; Dense.denseRange_subtype_val, new and already "
+                           "deprecated, points there: was that meant to be this name?")
         odd = [it for it in d.items["deprecated"] if "(new name)" not in it.note]
         assert [(o.name, o.note, o.warn) for o in odd] == [(
             "Dense.denseRange_subtype_val",
@@ -871,7 +881,8 @@ class Test45865AtDd66210:
         assert "Dense.denseRange_subtype_val" not in d.base
         section = render_markdown(d, headline(d), None)
         assert "newly deprecated (62)" in section
-        assert "`Dense.denseRange_subtype_val`" not in section
+        assert ("* `Dense.denseRange_subtype_val` — new deprecated alias → "
+                "`Dense.denseRange_subtypeVal`") in section
 
     @pytest.mark.parametrize("step", [2, 3])
     def test_steps_2_and_3(self, d: Delta, step: int) -> None:
@@ -890,19 +901,20 @@ class Test45865AtE9b576f:
         return delta("45865-e9b576f")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == ("mixed: removals + deprecations + attribute changes + "
-                             "docstring changes")
+        assert d.shape() == ("mixed: removals + deprecations + alias changes + attribute "
+                             "changes + docstring changes")
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "deprecated": 75, "removed": 1, "doc": 2, "attrs": 1}
+            "deprecated": 75, "removed": 1, "alias-retargeted": 1, "doc": 1, "attrs": 1}
         assert names_diff(d) == (75, 1)
 
     def test_an_attribute_line_lost(self, d: Delta) -> None:
-        """The dual is flagged as removed, with no word of where it came from; its source is
-        listed as losing `simp`, and not flagged. The base's rows tie them. Saying so in one
-        item should change this test."""
+        """The dual is flagged as removed, and the warning says where it came from: a source
+        that survives with no translation. The source is still listed as losing `simp`, and
+        not flagged. The base's rows tie them."""
         gone, src = "Set.image_subtype_val_Iic_Ici", "Set.image_subtype_val_Ici_Iic"
         assert [(c, it.name, it.warn) for c, it in d.warnings()] == [
-            ("removed", gone, "removed without a deprecation"),
+            ("removed", gone, f"removed without a deprecation; it was generated from {src}, "
+             "which no longer has the translation attribute that made it"),
             ("deprecated", "LipschitzWith.subtype_val", PROTECTED_WARNING)]
         assert [(it.name, it.note, it.warn) for it in d.items["attrs"]] == [(src, "−simp", "")]
         assert d.base[gone]["g"] and d.base[gone]["x"] == src and d.base[src]["x"] == gone

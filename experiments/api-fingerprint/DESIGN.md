@@ -362,8 +362,8 @@ belongs to a shape component, or to none for noise.
 
 | class | component | flagged for attention | rollout step |
 |---|---|---|---|
-| removed without deprecation | removals | always; worded as a decision for instances | 2 |
-| renamed without a deprecated alias | removals | always | 2 |
+| removed without deprecation | removals | always; worded as a decision for instances, and says so when a generated name's source lost its attribute | 2 |
+| renamed without a deprecated alias | removals | always; names a new, already deprecated name that points at the rename's target | 2 |
 | deprecated alias made under another name (the old name has none) | removals | always | 2 |
 | deprecated alias renamed (an older alias's name is gone, and a new one arrives deprecated) | removals | always; past the `--cutoff`, worded as removing the new name | 2 |
 | modules deleted without `deprecated_module` | removals | always | 2 |
@@ -376,6 +376,7 @@ belongs to a shape component, or to none for noise.
 | attribute-generated → hand-written | statement changes | no | 2 |
 | newly deprecated | deprecations | when a deprecation check fails (below) | 2 |
 | older deprecations re-pointed | deprecations | no | 2 |
+| aliases re-pointed (plain aliases, deprecated on neither side) | alias changes | no | 2 |
 | deprecation withdrawn | deprecations | always | 2 |
 | modules newly deprecated | deprecations | when the `since` check fails | 2 |
 | removed, were deprecated | deprecation removal | with `--cutoff`, if deprecated after it | 2 |
@@ -439,6 +440,27 @@ How differences are assigned:
   does. An alias's docstring is generated from its target's name, so its docstring change is
   not reported separately. Only hashes are recorded, so a hand-written alias docstring reworded
   in the same PR is missed.
+* **A plain alias whose target changed, deprecated on neither side,** is *aliases re-pointed*,
+  worded as the older deprecations are: "now alias of `Measurable.subtypeVal` (was of
+  `Measurable.subtype_coe`, which this PR deprecates)". Its docstring change is left out in
+  the same way. It is listed, not flagged: whether a name in the form a rename retires should
+  have been deprecated is a naming call, though #45865's reviewer asked. Its shape component
+  is *alias changes*, not *deprecations*, so that a PR that only re-points an alias does not
+  read as deprecations. Before, it read as a docstring reworded (#45865, #45536).
+* **A rename left with no alias, beside a new name that arrives deprecated in favour of the
+  rename's target,** keeps its class, and its warning adds "`M`, new and already deprecated,
+  points there: was that meant to be this name?". #45865 at `dd66210` wrote the alias of
+  `Dense.denseRange_val` as `Dense.denseRange_subtype_val`. The new name is still listed as
+  newly deprecated. Had the rename been matched with the alias rather than its target, which
+  sorts first, it would be *deprecated alias made under another name*, which says as much.
+* **A removed generated name whose source survives and translates to nothing** is still
+  *removed without deprecation*, worded "…; it was generated from `X`, which no longer has the
+  translation attribute that made it". The source must not be deprecated, must have no `x` of
+  its own (`to_dual` records both directions), and no new name may be translated from it
+  (`to_additive` records only the generated side's `x`, so that is how a source that kept
+  the attribute shows). It does not say which attribute: `x` does not tell. #45865 at
+  `e9b576f` deleted an `@[to_dual (attr := simp)]` line; the source's "−simp" is still listed
+  apart, under *attributes changed*.
 * **Instances renamed** are listed but not flagged. They are rarely used by name, and the
   style guide does not require deprecating them. A *removed* instance is still flagged, since
   that can change what typeclass inference finds.
@@ -495,14 +517,21 @@ In CI, the step will always exit 0 (`CI_INTEGRATION.md`, *What ships*).
 * one collapsible list per class, capped at 40 items, headed by the class without its
   statement tier: "arguments reordered under the same name", not "… (T3r)", since the tiers
   are this document's vocabulary rather than a reviewer's. Statement changes are open. Under
-  statement changes and newly deprecated, flagged items come first, and up to 10 statement
-  diffs are shown, each for a real change (T4) whose old statement no other name holds. Where
-  another name holds it, the item names it instead: a line diff of two unrelated statements is
-  all `-` then all `+`, and says less.
+  statement changes and newly deprecated, up to 10 statement diffs are shown, each for a real
+  change (T4) whose old statement no other name holds. Where another name holds it, the item
+  names it instead: a line diff of two unrelated statements is all `-` then all `+`, and says
+  less.
+* within a class, flagged items first, then those with something to say, then the routine
+  ones, before the cap of 40 (`lead`). Routine means a deprecation that is a plain rename,
+  "alias → `X` (new name)" and nothing more; an item of any other class is never routine, so
+  only flagged items move there. A rename PR has hundreds of plain renames, and three times
+  the cap hid the one item that mattered behind them: #45735's two notes, never shown to its
+  author, and #45865's alias under a name that never existed at `dd66210`. Under newly
+  deprecated, flagged items with a diff lead the flagged ones, so that no diff is capped away.
 * within a class, the items grouped by module when they span more than one, as moves already
   were by module pair. A name is listed under the module it is in now, or was in if it is
-  gone. The modules holding flagged items come first, then the rest by name, and the cap of
-  40 counts across them: #45536's 570 deprecations, in 101 modules, show the first 40 under 8
+  gone. The modules come in the order of their first item, then by name, and the cap of 40
+  counts across them: #45536's 570 deprecations, in 101 modules, show the first 40 under 8
   modules and then "…and 517 more in 93 other modules".
 
 ### Links to the source

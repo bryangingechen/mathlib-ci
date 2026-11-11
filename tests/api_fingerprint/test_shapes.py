@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import datetime
 
-from compareApi import compare, describe_attrs, normalise
+from compareApi import compare, describe_attrs, headline, normalise
 
 
 def rec(name: str, **over: object) -> dict:
@@ -212,6 +212,25 @@ class TestDeprecations:
         assert it.note == "now → new (was → old, which this PR deprecates)" and not it.warn
         assert not d.items.get("doc")
 
+    def test_a_plain_alias_re_pointed(self) -> None:
+        """The same find-and-replace re-points an alias that is not deprecated (#45865's
+        `Measurable.subtype_val`). Listed as that, with its own shape component, and not
+        flagged: whether it should have been deprecated is a naming call."""
+        base = [rec("other", al={"k": "plain", "of": "old"}, d=1), rec("old")]
+        head = [rec("other", al={"k": "plain", "of": "new"}, d=2),
+                rec("old", dep=dep(to="new"), al={"k": "plain", "of": "new"}), rec("new")]
+        d = cmp(base, head)
+        assert d.shape() == "mixed: deprecations + alias changes"
+        assert [(it.name, it.note, it.warn) for it in d.items["alias-retargeted"]] == [
+            ("other", "now alias of new (was of old, which this PR deprecates)", "")]
+        assert not d.items.get("doc") and not d.items.get("dep-retargeted")
+        assert headline(d) == "1 deprecation; 1 alias re-pointed."
+
+    def test_a_plain_alias_re_pointed_alone_is_not_deprecations(self) -> None:
+        base = [rec("a", al={"k": "plain", "of": "x"}), rec("x", t=1), rec("y", t=1)]
+        head = [rec("a", al={"k": "plain", "of": "y"}), rec("x", t=1), rec("y", t=1)]
+        assert cmp(base, head).shape() == "alias changes"
+
     def test_attributes_must_follow_the_new_name(self) -> None:
         base = [rec("old", a=["simp"])]
         head = [rec("old", dep=dep(to="new"), al={"k": "plain", "of": "new"}), rec("new")]
@@ -311,6 +330,59 @@ class TestRemovals:
                            "instead, generated from nnnorm_mul_le'")
         assert d.shape() == "mixed: removals + deprecations"
         assert not d.items.get("added") and not d.items.get("renamed")
+
+    def test_a_rename_beside_an_alias_under_a_name_that_never_existed(self) -> None:
+        """#45865 at `dd66210`: `Dense.denseRange_val` renamed to `…subtypeVal`, and its alias
+        written as `…subtype_val`. The rename's warning asks whether the alias was meant for
+        it, and the alias is still listed as newly deprecated."""
+        old, new, odd = ("Dense.denseRange_val", "Dense.denseRange_subtypeVal",
+                         "Dense.denseRange_subtype_val")
+        head = [rec(new, t=1), rec(odd, t=1, dep=dep(to=new), al={"k": "plain", "of": new})]
+        d = cmp([rec(old, t=1)], head)
+        it = d.items["renamed"][0]
+        assert it.warn == (f"renamed to {new} with no deprecated alias left behind; {odd}, new "
+                           "and already deprecated, points there: was that meant to be this name?")
+        assert it.refs == [new, odd]
+        assert names(d, "deprecated") == [odd]
+
+    def test_a_rename_is_not_paired_with_an_alias_of_another_name(self) -> None:
+        head = [rec("new", t=1), rec("other", t=2),
+                rec("odd", t=2, dep=dep(to="other"), al={"k": "plain", "of": "other"})]
+        it = cmp([rec("old", t=1), rec("other", t=2)], head).items["renamed"][0]
+        assert it.warn == "renamed to new with no deprecated alias left behind"
+
+    def test_a_to_dual_line_deleted(self) -> None:
+        """#45865 at `e9b576f` deleted `@[to_dual (attr := simp)]`. `to_dual` records both
+        directions, so the source's own `x` goes with it. The "−simp" stays where it is."""
+        base = [rec("dual", t=1, g=True, x="src", a=["simp"]),
+                rec("src", t=2, x="dual", a=["simp"])]
+        d = cmp(base, [rec("src", t=2)])
+        it = d.items["removed"][0]
+        assert it.warn == ("removed without a deprecation; it was generated from src, which no "
+                           "longer has the translation attribute that made it")
+        assert it.refs == ["src"]
+        assert [(i.name, i.note) for i in d.items["attrs"]] == [("src", "−simp")]
+
+    def test_a_to_additive_attribute_deleted(self) -> None:
+        """`to_additive` records only the generated name's `x`, so the source's row is the same
+        whether or not it kept the attribute."""
+        base = [rec("add_foo", t=1, g=True, x="mul_foo"), rec("mul_foo", t=2)]
+        it = cmp(base, [rec("mul_foo", t=2)]).items["removed"][0]
+        assert it.warn.endswith("it was generated from mul_foo, which no longer has the "
+                                "translation attribute that made it")
+
+    def test_a_source_that_translates_to_a_new_name_kept_its_attribute(self) -> None:
+        base = [rec("add_foo", t=1, g=True, x="mul_foo"), rec("mul_foo", t=2)]
+        head = [rec("mul_foo", t=2), rec("add_bar", t=3, g=True, x="mul_foo")]
+        it = cmp(base, head).items["removed"][0]
+        assert it.warn == "removed without a deprecation"
+
+    def test_a_deprecated_source_is_not_said_to_have_lost_its_attribute(self) -> None:
+        base = [rec("dual", t=1, g=True, x="src"), rec("src", t=2, x="dual")]
+        head = [rec("src", t=2, dep=dep(to="new"), al={"k": "plain", "of": "new"}),
+                rec("new", t=2)]
+        it = cmp(base, head).items["removed"][0]
+        assert "no longer has" not in it.warn
 
     def test_auto_named_instance_rename_is_noise(self) -> None:
         base = [rec("instFoo", k="def", t=5, a=["instance:1000"])]

@@ -7,10 +7,12 @@ records the PR at `97d82f1d20d5`, this commit amended.
 
 `e9b576f` is the commit the reviewer read. It built, and was force-pushed away 48 minutes
 later; the PR no longer holds it, so `caseStudy.sh` fetches it by its full hash. **Shape:
-mixed (removals + deprecations + attribute changes + docstring changes).** 75 deprecations,
-and 2 items for attention, both real:
+mixed (removals + deprecations + alias changes + attribute changes + docstring changes).** 75
+deprecations, and 2 items for attention, both real:
 
-* `Set.image_subtype_val_Iic_Ici`: "removed without a deprecation";
+* `Set.image_subtype_val_Iic_Ici`: "removed without a deprecation; it was generated from
+  `Set.image_subtype_val_Ici_Iic`, which no longer has the translation attribute that made
+  it";
 * `LipschitzWith.subtype_val`: no longer `protected`, as at the head.
 
 The first is not a rename. The commit renamed five `image_subtype_val_I__subset` theorems and
@@ -30,9 +32,11 @@ lemma image_subtype_val_Ici_Iic {a : α} (b : Ici a) : Subtype.val '' Iic b = Ic
 
 So `image_subtype_val_Ici_Iic` is no longer a `simp` lemma, and its dual
 `image_subtype_val_Iic_Ici`, which the attribute made, is gone. The report has both, in two
-classes that do not refer to each other: the removal in the warning box, and "`Set.image_subtype_val_Ici_Iic`
-— −simp" under *attributes changed*, listed and not flagged. The base's row for the removed
-name has `g` true and `x` naming the other, which is enough to say it in one item.
+classes: the removal in the warning box, and "`Set.image_subtype_val_Ici_Iic` — −simp" under
+*attributes changed*, listed and not flagged. The base's row for the removed name has `g` true
+and `x` naming the other, and the other has no `x` at the head. Until 2026-11-11 the removal
+said no more than "removed without a deprecation"; it now says where the name came from, as
+above. It cannot say `to_dual`: `x` does not tell it from `to_additive`.
 
 A diff of names for this commit is +75 −1. The reviewer and the author both found the line
 from that "−1" (`../45865/README.md`, *How it got here*), and `97d82f1` put it back. Had the

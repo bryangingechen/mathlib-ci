@@ -258,13 +258,37 @@ def module_of(delta: Delta, name: str) -> str:
     return (delta.head.get(name) or delta.base.get(name) or {}).get("m", "")
 
 
+# A deprecation that renames and says nothing more, as nearly all of a rename PR's do.
+PLAIN_RENAME = re.compile(r"alias → (?:\(\.mpr?\) )?\S+ \(new name\)")
+
+
+def routine(it: Item) -> bool:
+    """Is the item a plain rename's deprecation, with no flag and no note of its own?
+
+    A class shows its first `MAX_ITEMS_PER_CLASS` items, so these go after every other item:
+    one with a note (`protected` gained, a `since` long before the PR, a target itself
+    deprecated) or that is not a rename (in favour of an existing name, born deprecated). Three
+    times the cut hid the one item that mattered among hundreds of plain renames: #45735's two
+    notes, never shown to its author, and #45865's alias written under a name that never
+    existed, at `dd66210`. Every item of another class has a note that is its content, so none
+    is routine."""
+    return not it.warn and bool(PLAIN_RENAME.fullmatch(it.note))
+
+
+def lead(it: Item) -> tuple[bool, bool]:
+    """Where an item goes in its class: flagged ones first, then those with something to say,
+    then the routine ones, each in the order given."""
+    return (not it.warn, routine(it))
+
+
 def by_module(items: list[Item], delta: Delta) -> list[tuple[str, list[Item]]]:
-    """Items grouped by module, each group in the order given. Flagged items lead a class, so
-    the modules holding them lead too; the rest follow in the order of their names."""
+    """Items grouped by module, each group in the order given. The modules holding flagged
+    items lead, then those holding items with something to say (`lead`), then the rest, each
+    in the order of their names."""
     groups: dict[str, list[Item]] = {}
     for it in items:
         groups.setdefault(module_of(delta, it.name), []).append(it)
-    return sorted(groups.items(), key=lambda g: (not any(it.warn for it in g[1]), g[0]))
+    return sorted(groups.items(), key=lambda g: (min(map(lead, g[1])), g[0]))
 
 
 def moves_section(title: str, items: list[Item], delta: Delta,
@@ -297,8 +321,10 @@ def section(title: str, items: list[Item], delta: Delta, open_: bool = False,
             diffs: bool = False, loc: Sources | None = None, modules: bool = False) -> list[str]:
     """One class. Its items are grouped by module when they span more than one, and when only
     modules are linked, so that every module gets its link; at most `MAX_ITEMS_PER_CLASS` are
-    shown in all. `modules`: the items are modules themselves, and are not grouped."""
+    shown in all, flagged ones and those with something to say first (`lead`). `modules`: the
+    items are modules themselves, and are not grouped."""
     out = [f"<details{' open' if open_ else ''}><summary>{title} ({len(items)})</summary>", ""]
+    items = sorted(items, key=lead)  # stable: the caller's order holds within each rank
     shown_diffs = 0
 
     def emit(it: Item, indent: str) -> None:
@@ -383,7 +409,8 @@ def _render(delta: Delta, headline: str, sha: str | None, loc: Sources | None) -
         diffs = cls in ("statement", "univ-changed", "deprecated")
         shown = items
         if cls == "deprecated":
-            # Lead with the flagged ones, so that neither they nor their diffs are capped away.
+            # Flagged items lead every class (`lead`); here, those with a diff lead them, so
+            # that no diff is capped away.
             shown = sorted(items, key=lambda it: (not it.warn, not wants_diff(it)))
         if cls == "moved":
             out += moves_section(title, items, delta, loc)

@@ -127,6 +127,32 @@ class TestGrouping:
         section = out[out.index("newly deprecated"):]
         assert section.index("`Mathlib.Z`") < section.index("`Mathlib.A`")
 
+    def test_flagged_items_lead_a_class_in_one_module(self) -> None:
+        out = md([rec("a", d="1"), rec("b", d="1")], [rec("a", d="2"), rec("b")])
+        section = out[out.index("docstrings changed (2)"):]
+        assert section.index("`b` — lost") < section.index("`a` — reworded")
+
+    def test_items_with_something_to_say_lead_the_plain_renames(
+            self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """A class shows its first 40 items, and a rename PR has hundreds of plain renames:
+        #45735's two notes and #45865's alias under a name that never existed fell past them.
+        A deprecation with a note, or that is not a rename, comes first, its module with it."""
+        monkeypatch.setattr(renderDelta, "MAX_ITEMS_PER_CLASS", 2)
+
+        def alias(n: str, to: str, **kw: object) -> dict:
+            return rec(n, dep=dep(to=to), al={"k": "plain", "of": to}, **kw)
+
+        base = [rec(f"a{i}", m="Mathlib.A") for i in range(3)] + [rec("z", m="Mathlib.Z")]
+        head = ([alias(f"a{i}", f"b{i}", m="Mathlib.A") for i in range(3)]
+                + [rec(f"b{i}", m="Mathlib.A") for i in range(3)]
+                + [alias("z", "z2", m="Mathlib.Z", p=True), rec("z2", m="Mathlib.Z"),
+                   alias("m", "b0", m="Mathlib.M")])
+        out = md(base, head)
+        section = out[out.index("newly deprecated (5)"):]
+        assert "  * `m` — new deprecated alias → `b0`" in section
+        assert "  * `z` — alias → `z2` (new name); `protected` now" in section
+        assert "`a0`" not in section and "* _…and 3 more in 1 other module_" in section
+
     def test_the_cap_counts_across_modules(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(renderDelta, "MAX_ITEMS_PER_CLASS", 3)
         base = [rec(f"{m}{i}", m=f"Mathlib.{m}") for m in "ABC" for i in range(2)]

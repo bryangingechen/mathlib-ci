@@ -1,7 +1,7 @@
 base 45865.base.jsonl: 84 declarations
 head 45865.head.jsonl: 159 declarations
-SHAPE: mixed: deprecations + docstring changes
-       75 deprecations; 2 docstring changes.
+SHAPE: mixed: deprecations + alias changes + docstring changes
+       75 deprecations; 1 alias re-pointed; 1 docstring change.
 
 NEEDS ATTENTION: 1
     !! LipschitzWith.subtype_val: no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected alias`
@@ -83,8 +83,10 @@ newly deprecated: 75
     volume_image_subtype_coe  [alias → volume_image_subtypeVal (new name)]
     volume_set_coe_def  [alias → volume_set_subtypeVal_def (new name)]
 
-docstrings changed: 2
-    Measurable.subtype_val  [reworded]
+aliases re-pointed: 1
+    Measurable.subtype_val  [now alias of Measurable.subtypeVal (was of Measurable.subtype_coe, which this PR deprecates)]
+
+docstrings changed: 1
     MeasurableEmbedding  [reworded]
 
 statement tiers:

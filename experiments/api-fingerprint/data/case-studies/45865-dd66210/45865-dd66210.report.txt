@@ -1,14 +1,14 @@
 base 45865-dd66210.base.jsonl: 76 declarations
 head 45865-dd66210.head.jsonl: 138 declarations
-SHAPE: mixed: removals + deprecations + docstring changes
-       4 removals without deprecation; 2 renames without an alias; 62 deprecations; 2 docstring changes.
+SHAPE: mixed: removals + deprecations + alias changes + docstring changes
+       4 removals without deprecation; 2 renames without an alias; 62 deprecations; 1 alias re-pointed; 1 docstring change.
 
 NEEDS ATTENTION: 7
     !! AddAction.IsBlock.subtype_val_preimage: removed without a deprecation (its translation MulAction.IsBlock.subtype_val_preimage did get one)
     !! Set.preimage_subtype_val_Iic: removed without a deprecation (its translation Set.preimage_subtype_val_Ici did get one)
     !! Set.preimage_subtype_val_Iio: removed without a deprecation (its translation Set.preimage_subtype_val_Ioi did get one)
     !! Set.preimage_subtype_val_Ioc: removed without a deprecation (its translation Set.preimage_subtype_val_Ico did get one)
-    !! Dense.denseRange_val: renamed to Dense.denseRange_subtypeVal with no deprecated alias left behind
+    !! Dense.denseRange_val: renamed to Dense.denseRange_subtypeVal with no deprecated alias left behind; Dense.denseRange_subtype_val, new and already deprecated, points there: was that meant to be this name?
     !! Set.eq_preimage_subtype_val_iff: renamed to Set.eq_preimage_subtypeVal_iff with no deprecated alias left behind
     !! LipschitzWith.subtype_val: no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected alias`
 
@@ -86,8 +86,10 @@ newly deprecated: 62
     volume_set_coe_def  [alias → volume_set_subtypeVal_def (new name)]
     Dense.denseRange_subtype_val  [new deprecated alias → Dense.denseRange_subtypeVal]
 
-docstrings changed: 2
-    Measurable.subtype_val  [reworded]
+aliases re-pointed: 1
+    Measurable.subtype_val  [now alias of Measurable.subtypeVal (was of Measurable.subtype_coe, which this PR deprecates)]
+
+docstrings changed: 1
     MeasurableEmbedding  [reworded]
 
 statement tiers:

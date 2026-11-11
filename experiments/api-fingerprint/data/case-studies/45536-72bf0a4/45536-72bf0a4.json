@@ -1,8 +1,8 @@
 {
  "sha": "72bf0a4ee871526cc6568ba967bcc60c4e96c96f",
- "shape": "mixed: removals + deprecations + docstring changes + instance renames",
+ "shape": "mixed: removals + deprecations + alias changes + docstring changes + instance renames",
  "shape_key": "mixed",
- "headline": "2 aliases made under other names; 568 deprecations; 6 older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.",
+ "headline": "2 aliases made under other names; 568 deprecations; 6 older deprecations re-pointed; 1 alias re-pointed; 10 docstring changes; 10 module docstring changes; 2 instances renamed without an alias.",
  "declarations": {
   "base": 839,
   "head": 1409
@@ -5278,10 +5278,16 @@
    {
     "name": "spectralRadius",
     "note": "reworded"
-   },
+   }
+  ],
+  "alias-retargeted": [
    {
     "name": "spectrum.gelfand_formula",
-    "note": "reworded"
+    "note": "now alias of spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius (was of spectrum.pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius, which this PR deprecates)",
+    "refs": [
+     "spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius",
+     "spectrum.pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius"
+    ]
    }
   ],
   "mod-doc": [

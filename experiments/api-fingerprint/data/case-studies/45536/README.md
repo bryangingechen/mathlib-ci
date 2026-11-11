@@ -20,9 +20,12 @@ put in the PR's summary comment.
 
 ## Result
 
-**Shape: mixed (deprecations + docstring changes + instance renames).** 570 deprecations; 6
-older deprecations re-pointed; 11 docstring changes; 10 module docstring changes; 2 instances
-renamed without an alias. **Nothing needs attention.**
+**Shape: mixed (deprecations + alias changes + docstring changes + instance renames).** 570
+deprecations; 6 older deprecations re-pointed; 1 alias re-pointed; 10 docstring changes; 10
+module docstring changes; 2 instances renamed without an alias. **Nothing needs attention.**
+The alias re-pointed is `spectrum.gelfand_formula`, a plain alias, not deprecated, now of
+`spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius`; until 2026-11-11 it read as a
+docstring reworded, the 11th.
 
 The name counts, +572 and −2, are exactly those of CI's Lean declarations diff for the same
 commit, in the PR's summary comment. That diff lists the 574 names and stops there. This one
@@ -31,7 +34,7 @@ new names, and that the 2 removed are those instances.
 
 All 570 deprecated aliases pass every deprecation check (`DESIGN.md`, *Deprecation checks*).
 564 of them state what the old name stated only up to renamed dependencies, which `semhash`
-sees through (T1s); the other 6 state exactly what it did (T1). The 11 changed docstrings are
+sees through (T1s); the other 6 state exactly what it did (T1). The 10 changed docstrings are
 the same rename in prose. The 6 older deprecations re-pointed are aliases deprecated before
 this PR, whose targets the rename's find-and-replace moved past the names it deprecates
 (`Complex.conjCLE_nnorm` → `conjCLE_nnnorm` became → `conjCLE_nnNorm`). That is right, and

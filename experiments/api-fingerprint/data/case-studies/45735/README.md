@@ -337,8 +337,9 @@ days before the PR", and in the comment three of the four were behind "…and 22
   which breaks nothing likely.
 
 Neither of the last two notes was in the comment posted at `d5a0234`, which showed the first 40
-of its 324 deprecations, nor is either in the report at `8624772` (*What it says about the
-tool*). Both were found by checking the items against the source. The user judged both fine
+of its 324 deprecations, nor in the one posted at `8624772`; `45735.md` has them since
+2026-11-11 (*What it says about the tool*). Both were found by checking the items against the
+source. The user judged both fine
 for this PR, and sent it to bors with them, but either is the kind of thing that generally
 needs a reviewer's attention.
 
@@ -373,8 +374,11 @@ needs a reviewer's attention.
   items, in module order, and then "…and N more". At `d5a0234`, of the 3 deprecations with a
   note, only `ESeminormedMonoid.enorm_mul_le` was among the first 40. The wrong `since` and
   `IntervalIntegrable.enorm` were not, so the author never saw them, and both are still there.
-  At `8624772` none of the 3 is shown. Showing noted items first would put them in front of
-  the author without flagging them. `Test45735.test_notes_not_shown` pins this.
+  At `8624772` none of the 3 was shown. Showing noted items first would put them in front of
+  the author without flagging them. **Made on 2026-11-11:** within a class, flagged items
+  come first, then any that is not a plain rename's deprecation, then the plain renames, and
+  the modules holding the first two lead. The 3 now lead the 329, with their modules' 26
+  plain renames after them. `Test45735.test_notes_shown_first` pins this.
 * **It missed a renamed deprecated alias, and now flags one.** When recorded, the old name was
   *removed, were deprecated* and the new one *newly deprecated*, neither flagged without
   `--cutoff`. `renameChains.py` showed the new names as "born deprecated → existing name" (4).

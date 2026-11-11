@@ -443,7 +443,10 @@ CLASSES = {
     "undedup":         ("attribute-generated -> hand-written", "statement changes"),
     "deprecated":      ("newly deprecated", "deprecations"),
     "dep-retargeted":  ("older deprecations re-pointed", "deprecations"),
-    "undeprecated":    ("deprecation withdrawn", "deprecations"),
+    # A plain alias is not a deprecation, so it shapes a PR apart: re-pointing one alone is not
+    # "deprecations", and a rename PR that does it reads "deprecations + alias changes".
+    "alias-retargeted": ("aliases re-pointed", "alias changes"),
+    "undeprecated":   ("deprecation withdrawn", "deprecations"),
     "mod-deprecated":  ("modules newly deprecated", "deprecations"),
     "dep-removed":     ("removed, were deprecated", "deprecation removal"),
     "mod-dep-removed": ("deprecated modules deleted", "deprecation removal"),
@@ -483,6 +486,7 @@ COUNT_WORDS = {
     "undedup": ("generated declaration made hand-written", "generated declarations made hand-written"),
     "deprecated": ("deprecation", "deprecations"),
     "dep-retargeted": ("older deprecation re-pointed", "older deprecations re-pointed"),
+    "alias-retargeted": ("alias re-pointed", "aliases re-pointed"),
     "undeprecated": ("deprecation withdrawn", "deprecations withdrawn"),
     "mod-deprecated": ("module deprecated", "modules deprecated"),
     "dep-removed": ("deprecated declaration removed", "deprecated declarations removed"),
@@ -507,6 +511,7 @@ COMPONENTS = {
     "binder permutations": "binder-permutations",
     "universe reorders": "universe-reorders",
     "deprecations": "deprecations",
+    "alias changes": "alias-changes",
     "deprecation removal": "deprecation-removal",
     "additions": "additions",
     "moves": "moves",
@@ -1022,14 +1027,46 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         else:
             still.append(n)
     kept = still
+    # Sources that translate to a name new in the head: their attribute makes another name now.
+    new_sources = {head[a]["x"] for a in added if head[a].get("x")}
     for n in kept:
         it = Item(n, "", warn="instance removed without a deprecation; decide whether one is "
                   "needed" if is_instance(base[n]) else "removed without a deprecation")
         dep_partners = sorted(p for p in partners.get(n, ()) if head.get(p, {}).get("dep"))
+        src = base[n].get("x") if base[n].get("g") else None
         if dep_partners:
             it.warn += f" (its translation {dep_partners[0]} did get one)"
             it.refs = dep_partners[:1]
+        elif (src in head and not head[src].get("dep") and not head[src].get("x")
+              and src not in new_sources):
+            # A generated name whose source survives and translates to nothing: the attribute
+            # line was deleted. #45865 at `e9b576f` deleted `@[to_dual (attr := simp)]`, which
+            # reads as this removal and a "−simp" on the source. `to_dual` records both
+            # directions, so its source loses its own `x`; `to_additive` records only the
+            # generated name's, so a source that still has the attribute would translate to a
+            # new name. Which of the two it was, `x` does not say. Every row read here is kept
+            # by `pruneDumps.py`: the source, as this row's `x`, and every new name.
+            it.warn += (f"; it was generated from {src}, which no longer has the translation "
+                        "attribute that made it")
+            it.refs = [src]
         delta.add("removed", it)
+
+    # A rename left with no alias, beside a new name that arrives deprecated in favour of the
+    # rename's target: most likely the alias, written under a name that never existed. #45865
+    # at `dd66210` renamed `Dense.denseRange_val` to `Dense.denseRange_subtypeVal` and wrote
+    # `alias Dense.denseRange_subtype_val`. Only the warning, which already flags the rename,
+    # asks; the new name is still listed as newly deprecated. Had the rename been matched with
+    # the alias rather than with its target, it would read as an alias made under another name.
+    born_to = defaultdict(list)
+    for a in sorted(unmatched):
+        if head[a].get("dep") and (t := dep_target(head[a])):
+            born_to[t].append(a)
+    for it in delta.items.get("renamed", []):
+        if born_to.get(it.refs[0]):
+            m = born_to[it.refs[0]].pop(0)
+            it.warn += (f"; {m}, new and already deprecated, points there: was that meant to be "
+                        "this name?")
+            it.refs.append(m)
 
     # -- additions
     added_parents = set(unmatched)
@@ -1067,19 +1104,24 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         if bd and not hd:
             delta.add("undeprecated", Item(n, f"was deprecated {bd.get('since')}",
                                            warn="deprecation withdrawn"))
-        retargeted = False
+        # An alias re-pointed past a name this PR deprecates or removes, as a rename's
+        # find-and-replace does: `foo_old → foo` becomes `foo_old → foo_new`. Whether the name
+        # still states the same thing is checked below as for any surviving name.
+        retargeted = None  # the class it is listed in
+        ba, ha = b.get("al"), h.get("al")
         if bd and hd and dep_target(b) != dep_target(h):
-            # An older deprecation re-pointed past a name this PR deprecates or removes, as a
-            # rename's find-and-replace does: `foo_old → foo` becomes `foo_old → foo_new`.
-            # Whether the old name still states the same thing is checked below as for any
-            # surviving name.
-            retargeted = True
-            bt, ht = dep_target(b), dep_target(h)
+            retargeted, bt, ht = "dep-retargeted", dep_target(b), dep_target(h)
+        elif not bd and not hd and ba and ha and ba["of"] != ha["of"]:
+            # Not deprecated. Whether its name should have been, as one the rename retires, is
+            # a naming call: listed, not flagged. #45865's `Measurable.subtype_val`, which a
+            # reviewer asked about, read as a docstring reworded until this.
+            retargeted, bt, ht = "alias-retargeted", ba["of"], ha["of"]
+        if retargeted:
             why = (", which this PR deprecates" if bt in newly else
                    ", which this PR removes" if bt in removed else "")
-            delta.add("dep-retargeted", Item(
-                n, f"now → {ht or 'no replacement'} (was → {bt or 'no replacement'}{why})",
-                refs=[r for r in (ht, bt) if r]))
+            note = (f"now → {ht or 'no replacement'} (was → {bt or 'no replacement'}{why})"
+                    if retargeted == "dep-retargeted" else f"now alias of {ht} (was of {bt}{why})")
+            delta.add(retargeted, Item(n, note, refs=[r for r in (ht, bt) if r]))
         tier, detail = statement_tier(b, h)
         if tier != "T1":
             delta.tiers[tier].append((n, detail))
