@@ -4,12 +4,12 @@ The work in progress, and the local environment it lives in. This is the file to
 the end of a session. The plan is in `CI_INTEGRATION.md`; how to work on the prototype is in
 `DEVELOPING.md`.
 
-**As of 2026-11-02:** rollout step 1 is implemented on two branches. Nothing is pushed, and
-both are waiting for review. The next move after review is step 2, starting from *Step 2
-starts here* below.
+**Step 1, as of 2026-11-11:** rollout step 1 is two open PRs, mathlib-ci #98 and mathlib4
+#45710, both opened on 2026-11-05 and neither reviewed yet. The next move after review is
+step 2, starting from *Step 2 starts here* below.
 
 **The prototype, as of 2026-11-06:** `prototype/api-fingerprint` (local only, no upstream) has
-the links into the diff, three case studies, the last #45735, a class for deprecated aliases
+the links into the diff, three case studies (five by 2026-11-11), the last then #45735, a class for deprecated aliases
 renamed, and deprecation checks for `protected`. The user posted #45735's report on the PR by
 hand; a reviewer asked for the `protected` check in reply. Fixes to the two
 `add_deprecations.sh` bugs are on a local mathlib4 branch waiting for review; that work and
@@ -19,8 +19,8 @@ under *The third case study* below, with the next candidates.
 **#45735, as of 2026-11-07 20:55 UTC:** recorded at `8624772`, the author's fix for the 7
 items left at `d5a0234`: nothing for attention, and all 35 of `9b01678`'s items fixed.
 `9b01678` is kept as `45735-9b01678`; `d5a0234`'s recording was replaced. The user posted
-`8624772`'s report on the PR at 20:46 and sent the PR to bors at 20:51 (`ready-to-merge`; not
-merged yet). Two slips the report only notes were judged fine for this PR, but the kind of
+`8624772`'s report on the PR at 20:46 and sent the PR to bors at 20:51. It merged at 20:53 as
+`cdb2d388bcd`, with exactly the recorded diff. Two slips the report only notes were judged fine for this PR, but the kind of
 thing that generally needs attention: flagging them is a candidate comparator change
 (*Re-recorded on 2026-11-07*, below).
 
@@ -42,10 +42,61 @@ changes*, below). Not committed when this was written.
 
 **#45865, as of 2026-11-11:** recorded at `97d82f1`, the fifth case study: "rename lemmas
 about Subtype.val using subtypeVal", approved by a reviewer that day. 75 deprecations and one
-item, real and still there: `LipschitzWith.subtype_val`'s alias dropped `protected`. Two
-earlier commits are recorded beside it, `dd66210` (7 items) and `e9b576f` (2), the commit the
-reviewer read. Nothing is posted on the PR, and whether to post is the user's to decide
-(*The fifth case study*, below). Not committed when this was written.
+item, real: `LipschitzWith.subtype_val`'s alias dropped `protected`. Two earlier commits are
+recorded beside it, `dd66210` (7 items) and `e9b576f` (2), the commit the reviewer read.
+Committed as `9636eb1`. The user posted the head's report on the PR at 21:04 UTC, by hand; the
+item was not fixed when this was written. **Next: *To do, in order*, just below.**
+
+## To do, in order (2026-11-11)
+
+Every open item in this file, gathered from the sections that raised them, which keep the
+detail. The user accepted this order on 2026-11-11 ("This looks good"), and had agreed to
+tier 2's changes before. The answers marked "Proposed" in tier 3 were shown with it and not
+objected to, which is not the same as decided: confirm each before making it.
+
+**1. Bring this file up to date.** Done on 2026-11-11: step 1's PRs are in the opening
+paragraph and *Where it is*; #45735's and #45536's merges are in their write-ups and
+`FINDINGS.md`, and both merged with exactly the recorded diff, so both recordings stand; the
+handoff file has a line for #45772 and #45774. Left: #45865 was still at `97d82f1` with the
+alias not fixed; if that changes, re-run and record over `45865` (*The fifth case study*).
+
+**2. The four comparator changes agreed on 2026-11-11** (*Queued for the comparator*): show
+items that are not plain renames first; a plain alias re-pointed; pair a rename with no alias
+with a misnamed new alias; say when a removed generated name's source lost its attribute.
+Then rebuild the demo page, which already predates earlier changes (*Case studies*).
+
+**3. Comparator changes that fit the same pass**, each small, from #45735:
+
+* word a rename whose alias went to a neighbour as a rename (the same loop as tier 2's third);
+* link the warning box's names when the section falls back to module links (about 4 KB);
+* flag a deprecation dated before its target existed. Always wrong, but needs the PR's
+  creation date, which `caseStudy.sh` would add to `meta.json` (*Candidates for the
+  comparator*). **The user has not decided.** Proposed: yes;
+* a deprecation that gains `protected`. **Not decided.** Proposed: leave it a note, since tier
+  2's first change puts the note in the comment, and one of the two recorded is deliberate.
+
+**4. Waiting on someone else**
+
+* Step 1's review (#98, #45710). After it, *Step 2 starts here*: headers for the fixtures,
+  `--entries` against the full import measured on a hosted runner, and a decision on
+  definition bodies that mention a renamed constant. #45865 adds a data point for that
+  decision: steps 2 and 3 flag what step 4 does when no statement mentions a renamed name.
+* `add_deprecations.sh`: branch `fix-add-deprecations` in `../mathlib4` was cut before #45772
+  and #45774 merged. Rebase it and see what is left: runs of renames on consecutive lines,
+  `protected`, and names made by `to_additive` and `to_dual`, which #45865 hit again (4 of
+  its 7 items at `dd66210`). Update the handoff file.
+
+**5. When a PR calls for it** (each needs the dumper changed or every recording dumped again,
+and no recorded PR is waiting on one)
+
+* `@[to_fun]` copies tied to their source (#45735);
+* `simp` priority and phase, `@[simp ←]`, `ext` priority recorded (*Case studies*, *Not yet
+  made*); with it, whether a lost attribute is flagged (#45865 at `e9b576f`);
+* generated copies folded in the docstring and proof classes too;
+* T4 statement diffs printing universe names as they are (#45083);
+* universes (*Universe changes*, *Not done*): which way a change goes, **which the user asked
+  about and has not decided**; a `ve` for definition bodies; pairing a T4u with a new name;
+  a 32-bit `te`.
 
 ## Step 1: JSONL in place of `decls.txt`
 
@@ -53,8 +104,12 @@ reviewer read. Nothing is posted on the PR, and whether to post is the user's to
 
 | repository | branch | commits | checkout |
 |---|---|---|---|
-| mathlib-ci | `api-fingerprint/api-jsonl`, on `origin/master` `a7fb38d`, which is mathlib4's current pin | `d35ac39` the dumper; `b710962` the reader, `declsDiff.py`, the action, tests; `f39ace3` the dumper's docstrings rewritten; `974f576`, `c9d5a94`, `08865db` (2026-11-05) the Python docstrings | worktree `.worktrees/api-jsonl`, kept out of `git status` by `/.worktrees/` in `.git/info/exclude` |
-| mathlib4 | `ci/api-jsonl`, on `master` `079459b1486` | `75036a1b0e7` `build_template.yml` and `decls-diff.yml`; `fb64d09bfd1` (2026-11-05) a comment shortened | not checked out: the main checkout `../mathlib4` was back on `master` on 2026-11-06 |
+| mathlib-ci | `api-fingerprint/api-jsonl`, on `origin/master` `a7fb38d`; [mathlib-ci #98](https://github.com/leanprover-community/mathlib-ci/pull/98), "dumpReasonableDecls writes a versioned API dump to a directory", opened 2026-11-05, not reviewed on 2026-11-11 | `d35ac39` the dumper; `b710962` the reader, `declsDiff.py`, the action, tests; `f39ace3` the dumper's docstrings rewritten; `974f576`, `c9d5a94`, `08865db` (2026-11-05) the Python docstrings; `c5bdb69` (2026-11-11) rejects a dump with no declarations or a re-versioned name key, and documents the schema rules | worktree `.worktrees/api-jsonl`, kept out of `git status` by `/.worktrees/` in `.git/info/exclude` |
+| mathlib4 | `ci/api-jsonl`, on `master` `079459b1486`, from the user's fork; [mathlib4 #45710](https://github.com/leanprover-community/mathlib4/pull/45710), "upload the declarations dump as one directory, with api.jsonl in place of decls.txt", opened 2026-11-05, labelled `blocked-by-other-PR`, not reviewed on 2026-11-11 | `75036a1b0e7` `build_template.yml` and `decls-diff.yml`; `fb64d09bfd1` (2026-11-05) a comment shortened; `e58a1135823` fails the build if an import-graph output is missing | worktree `../mathlib4/.worktrees/ci-api-jsonl` |
+
+This table was brought up to date on 2026-11-11 from GitHub and the branches' logs. The rest
+of *Step 1* is as written on 2026-11-02 to 2026-11-05, before the PRs were opened and before
+`c5bdb69` and `e58a1135823`: check it against the PRs' descriptions before relying on it.
 
 On the mathlib-ci branch:
 
@@ -309,7 +364,7 @@ deprecations re-pointed.
   shown. 220 tests.
 * **Posted by the user:** at 20:46 UTC the report in the user's comment was replaced by
   `8624772`'s `45735.md`, byte for byte, under "**edit**: re-ran 2026-11-07, again." (the date
-  typo fixed). At 20:51: "Thanks! bors r+". The PR has `ready-to-merge` and is not merged yet.
+  typo fixed). At 20:51: "Thanks! bors r+". It merged at 20:53 as `cdb2d388bcd`.
 * **The two slips are fine here, the user decided:** the `since` of 2026-09-16 and
   `IntervalIntegrable.enorm` made `protected` stay as they are. In general, though, both
   should need a reviewer's attention, not just a note (*Candidates for the comparator*,
@@ -413,11 +468,10 @@ To pick up:
   18:27 UTC that the `protected` check would go into that PR; part 1 of it and `private` are
   now on the branch, with their toy (`Visibility.lean`) in the case study's `addDeprecations.sh`.
   For each further script change, add a toy there too.
-* **When #45735 merges:** note the merge commit in the README's header and
-  `FINDINGS.md`'s table. If bors's batch changes nothing in its files, the recording at
-  `8624772` stands; otherwise re-run `caseStudy.sh 45735 WORKTREE OUTDIR` and
-  `recordCaseStudy.py OUTDIR 45735`, then update `Test45735` and the README. `45735-9b01678`
-  stays. `8624772` has no items, so a later commit with none need not keep it.
+* **#45735 merged** on 2026-11-07 at 20:53 UTC as `cdb2d388bcd`. Its diff from its parent is
+  line for line the diff of `8624772` from its merge base (145 files, +1,921 −1,160), so the
+  recording at `8624772` stands. Noted in the README's header and `FINDINGS.md`'s table on
+  2026-11-11. `45735-9b01678` stays.
 * **The full dumps were not kept**, only the pruned ones (1.1 MB of about 13.5 MB, at every
   commit). `caseStudy.sh` makes them again in 2½ to 3½ minutes with the cache warm, or 7 with
   a new base's oleans to fetch.
@@ -590,19 +644,56 @@ The write-up is `data/case-studies/45865/README.md`; `Test45865` pins it. 274 te
 * **The reviewer asked about something the report has only as "docstring reworded":**
   `alias Measurable.subtype_val`, a plain alias re-pointed at the new name and not deprecated.
 
-Candidates for the comparator, in the README's *What it says about the tool*, none made:
+**Posted:** the user posted `45865.md` on the PR at 21:04 UTC on 2026-11-11, by hand ("Looks
+like there's one item left"), run at adomani's request. The write-ups and the commit message
+of `9636eb1` say nothing was posted, which was so when they were written. If the author fixes
+the alias, re-run `caseStudy.sh 45865 WORKTREE OUTDIR` and record over `45865`, as #45735's
+re-runs did; `Test45865.test_the_one_item` then changes.
 
-* an attribute line lost: tie a removed generated name to its source that lost the attribute
-  (`x` and `g` at the base say it), as one item;
-* a renamed name with no alias, and a new name born deprecated that points at its new name:
-  pair them (also #45536 at `72bf0a4`, twice);
-* a plain alias re-pointed: say so, from `al.of`, in place of the generated docstring's
-  "reworded";
-* show items that are not plain renames first, before the cut at 40 (#45735's candidate
-  again: the misnamed alias at `dd66210` is not in the comment).
+### Queued for the comparator (2026-11-11)
 
-**To decide:** whether to post the head's report on the PR, or just the one line. The PR is
-approved and not yet sent to bors.
+From the README's *What it says about the tool*. The user agreed to all four on 2026-11-11;
+none is started. In the order to make them:
+
+1. **Show items that are not plain renames first, before the cut at 40.** `renderDelta.py`,
+   `section`: within a class, put items with a `warn`, or whose note is more than a plain
+   "alias → X (new name)", ahead of the rest, before `MAX_ITEMS_PER_CLASS` is applied. No
+   classification changes. Third time the cut hid the item that mattered: #45735's two notes,
+   and `Dense.denseRange_subtype_val` at `45865-dd66210`. Changes
+   `Test45735.test_notes_not_shown` and
+   `Test45865AtDd66210.test_an_alias_under_a_name_that_never_existed` (its last assertion).
+2. **A plain alias re-pointed is listed as that, not as "docstring reworded".**
+   `compareApi.py` near line 1123 already drops the generated docstring when a *deprecated*
+   alias is re-pointed (`retargeted and h.get("al")`). Do the same when `al.of` differs on a
+   name deprecated on neither side, and list "alias of `X` → `Y`", not flagged: whether it
+   should have been deprecated is a naming call. Two recorded: `Measurable.subtype_val` in all
+   three #45865 recordings, `spectrum.gelfand_formula` in both #45536 recordings. Needs a
+   class, or a note in an existing one; decide which. Changes
+   `Test45865.test_an_alias_re_pointed_reads_as_a_docstring_reworded` and the `doc` counts of
+   those five recordings.
+3. **Pair a rename with no alias with a new deprecated name that points at its target.** When
+   an item is flagged "renamed to N with no deprecated alias left behind" and a name new in
+   the head is already deprecated with target N, add to the warning: "`M`, new and already
+   deprecated, points there: was that meant to be this name?", with M in `refs`. It only adds
+   words to an item flagged anyway. One recorded, at `45865-dd66210`. #45536's two at
+   `72bf0a4` are classified another way (`Test45536At72bf0a4.test_additive_aliases_under_other_names`):
+   check they still read well. #45070's born-deprecated alias has no rename to pair with and
+   must not change.
+4. **A removed generated name whose source survives without its translation: say so.** In the
+   `removed` loop (`compareApi.py` near line 1026), when the base row has `g` true and its `x`
+   is in the head, not deprecated, and has no `x` there, word the warning "removed without a
+   deprecation; it was generated by `to_dual` from X, which no longer has the attribute". Only
+   the wording: the "−simp" item stays where it is. One recorded, at `45865-e9b576f`
+   (`Test45865AtE9b576f.test_an_attribute_line_lost`). Say `to_additive` or `to_dual` as the
+   existing partner note can tell, or neither.
+
+After each: `regenFixtures.sh`, the tests, the write-ups' quoted lines and *What it says about
+the tool*, `FINDINGS.md`'s rows, and the demo page if a fixture's report moved.
+
+Left alone, on purpose: whether a lost attribute should be flagged (a deleted plain `@[simp]`
+removes no name and is only listed; one example does not settle it); deprecated aliases of
+translations not being translations of each other; and #45735's two candidates (*Candidates
+for the comparator*, above), which this PR did not exercise.
 
 ## Environment
 

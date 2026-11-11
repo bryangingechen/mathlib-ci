@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| PR | [#45536](https://github.com/leanprover-community/mathlib4/pull/45536), by JovanGerb; open when recorded on 2026-11-05 |
+| PR | [#45536](https://github.com/leanprover-community/mathlib4/pull/45536), by JovanGerb; open when recorded on 2026-11-05, and merged that day at 20:58 UTC as `c58c2001591`, whose diff from its parent is line for line this recording's |
 | head | `2b37ec62a9af` (2026-11-05): the PR's newest commit, and the newest whose `Build` succeeded |
 | base | `dd0b07efc4b3` (2026-11-03), its merge base with master |
 | toolchain | v4.36.0-rc2 |
