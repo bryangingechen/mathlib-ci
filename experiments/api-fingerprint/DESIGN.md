@@ -69,7 +69,7 @@ when deciding whether a row changed.
 
 The production format adds a header line, holding a line-format `schema` and a version for
 each field. A field is compared only when both headers list it at the same version.
-The prototype's dumps and fixtures have no header; see `STATUS.md`, *Step 2 starts here*.
+The prototype's dumps and fixtures have no header yet (`STATUS.md`, *To do*).
 
 ### Hashing
 
@@ -542,6 +542,11 @@ SHA-256 of its path, `#diff-…`, and a line by its side and number, `R12` in th
 in the base. A name that survives is linked on the head side, and one that is gone on the
 base side. Checked on #45083 and #44772 (2026-11-06): the anchors land on the line, a line
 outside the changed regions lands on its file, and a renamed file is anchored by its new path.
+`l` was checked against the source at every recorded commit the same day: of 10,499
+declarations with a line, 9,564 are on a line that names them. The rest are anonymous
+instances (on `instance`), sub-declarations on their parent's line, declarations made by an
+attribute (on it), notations (on their docstring) and library notes. Those with no line are
+auto-generated helpers or realised on demand, and never listed.
 
 The link has to go somewhere else in two cases:
 
@@ -590,4 +595,7 @@ Beyond the tier weaknesses above:
   Without `--sem` it also fires for a body that only mentions a renamed constant (#44826,
   #45301), which matters for rollout step 2 (`CI_INTEGRATION.md`).
 * There is no axiom or `sorryAx` check.
+* Names inside a note (an alias's target, "now states what `foo` did") are not linked.
+* Deprecated aliases of names that were `to_additive` or `to_dual` translations of each other
+  are not checked to be translations too (#45865, 15 of them).
 * Fixtures dump only the modules a commit touches (`DEVELOPING.md`); CI dumps everything.

@@ -17,9 +17,8 @@ de-duplication PR changes nothing in the API?
 `demo/demo.html` (open it in a browser) and published at
 <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>.
 
-**Status, 2026-11-11:** step 1 of the rollout (JSONL in place of `decls.txt`, with no visible
-change) merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half, #45710, is on the bors
-queue. Step 2 is planned as two PRs, the dumper first (`CI_INTEGRATION.md`). See `STATUS.md`.
+**Status:** step 1 of the rollout, JSONL in place of `decls.txt` with no visible change, has
+shipped; step 2 is next. Where the work stands is in `STATUS.md`.
 
 ## Where to read next
 
@@ -29,7 +28,7 @@ queue. Step 2 is planned as two PRs, the dumper first (`CI_INTEGRATION.md`). See
 | `DESIGN.md` | **how it works now**: every dump field, the import modes, the hashes, the statement tiers, the change classes, rendering, known limits |
 | `FINDINGS.md` | **the evidence**: both phases of the experiment, the sweep, the 14 fixtures, the #38489 miss, all measurements |
 | `DEVELOPING.md` | **how to work on it**: editing the Lean files, tests, recording a fixture, running a case study, checks after a toolchain bump, gotchas |
-| `STATUS.md` | **work in progress**: the step 1 branches, landing order, review notes, where step 2 starts, the local environment |
+| `STATUS.md` | **where it stands**: the to-do list, a short log, the local environment |
 
 ## Files
 

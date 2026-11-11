@@ -367,7 +367,7 @@ needs a reviewer's attention.
   right. A deprecation that gains `protected` takes the short name out of `open`, which is
   rarely meant. The comparator says so on each item but does not flag either. Both generally
   need attention, though here both were fine, so flagging them is a candidate change
-  (`STATUS.md`, *Candidates for the comparator*). Here it would put 3 items in the warning
+  (`STATUS.md`, *To do*). Here it would put 3 items in the warning
   box, one of them deliberate: `ESeminormedMonoid.enorm_mul_le`, protected to match its
   additive copy.
 * **Notes on deprecations are cut off with the list.** The comment shows a class's first 40

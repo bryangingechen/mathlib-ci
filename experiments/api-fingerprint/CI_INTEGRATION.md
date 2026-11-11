@@ -1,9 +1,8 @@
 # API fingerprints in CI: the plan
 
-**Status, 2026-11-11:** step 1 of the *Rollout* merged in mathlib-ci as `42b31a4` (#98), and
-its mathlib4 half, #45710, went on the bors queue the same day (`STATUS.md`). Step 2 was
-planned that day as two PRs, the dumper first (*Step 2*). Steps 3–5 are proposed. How the
-prototype works is in `DESIGN.md`; the evidence is in `FINDINGS.md`.
+**Status, 2026-11-11:** step 1 of the *Rollout* has shipped, step 2 is planned, and steps 3–5
+are proposed. Where the work stands is in `STATUS.md`, how the prototype works in
+`DESIGN.md`, and the evidence in `FINDINGS.md`.
 
 ## In short
 
@@ -24,11 +23,10 @@ prototype works is in `DESIGN.md`; the evidence is in `FINDINGS.md`.
 
 ## The pipeline it plugs into
 
-Two mathlib4 jobs, both already running on every PR (as of mathlib4 `70078b363d0`,
-2026-10-30):
+Two mathlib4 jobs, both already running on every PR:
 
-1. **The dump job**: `post_steps` ("Post-Build Step") in `.github/workflows/build_template.yml`
-   (the dump step is at about line 1034 at `70078b363d0`), not the build job. It runs after
+1. **The dump job**: `post_steps` ("Post-Build Step") in `.github/workflows/build_template.yml`,
+   not the build job. It runs after
    `build` and `upload_cache`, on a GitHub-hosted `ubuntu-latest` runner with
    `timeout-minutes: 30` and `contents: read`. It checks out the PR and fetches the oleans the
    build just uploaded (`lake exe cache get`). Then it starts the step *dump declarations and
@@ -37,18 +35,20 @@ Two mathlib4 jobs, both already running on every PR (as of mathlib4 `70078b363d0
 
    ```bash
    lake env lean --run "${CI_SCRIPTS_DIR}/pr_summary/dumpReasonableDecls.lean" \
-     --out decls.txt --imports-out imports.json Mathlib
+     --out-dir "$RUNNER_TEMP/import-graph" Mathlib
    ```
 
-   A later step waits for it, checks that each output is a regular file, and uploads them as
-   the `import-graph` artifact. The artifact is kept 90 days for master pushes and 7 days
-   otherwise. Until step 1 lands, both steps name every file: `decls.txt imports.json
-   import_graph.dot pr_number.txt`. After it, they handle one directory.
+   A later step waits for it, checks that everything in the directory is a regular file and
+   that none of the expected outputs is missing, and uploads the directory as the
+   `import-graph` artifact. The artifact is kept 90 days for master pushes and 7 days
+   otherwise. (This is #45710's version; before it, the dump wrote `decls.txt` and
+   `imports.json`, and each step named every file.)
 2. **The comparison workflow**: `.github/workflows/decls-diff.yml`, triggered by `workflow_run`
    when either CI workflow (`continuous integration`, or its fork variant) completes. It runs
    on `ubuntu-latest` with no Lean toolchain. It downloads the PR's `import-graph` artifact and
-   the merge base's from an earlier master run. It runs `.github/actions/decls-diff`, which
-   calls `declsDiff.py`, and patches the PR-summary comment with `updateDeclsDiffSection.py`.
+   the merge base's from an earlier master run, and passes both to
+   `.github/actions/decls-diff` as directories. The action calls `declsDiff.py`, and the
+   workflow patches the PR-summary comment with `updateDeclsDiffSection.py`.
 
 The second fires once, when the whole CI workflow has finished. So the Lean-aware section
 arrives when CI does, however long the dump takes. A slower dump delays it only if it makes
@@ -164,7 +164,9 @@ commits. `l` adds about 9 bytes to each of the 352k rows, about 3 MB before comp
 34 bytes a row, 13 gzipped: +38% on a dump without `s`, +23% with it. At 352k rows that is
 about 4.5 MB gzipped, not measured. `te` is only ever compared for equality between one
 declaration's two sides, so a shorter hash, 32 bits or fewer, would serve, at a small chance
-of a real change read as one of universes alone.
+of a real change read as one of universes alone. `uo` is smaller: on 863 of the recordings'
+17,282 distinct rows (5%), 46 bytes each, about 0.8 MB raw on all of `Mathlib` at that rate,
+more where `universe v u` is the rule, as in category theory.
 
 **Definition bodies that mention a renamed constant: held back until step 4** (decided
 2026-11-11; below). `v` includes the names a body mentions, so renaming a constant changes `v` for every definition
@@ -247,7 +249,7 @@ Before the comparator PR:
   modules add. Once the dumper has landed, live PRs' artifacts serve.
 * **The hold-backs above**, and the comparator changes queued in `STATUS.md` (*To do, in
   order*). The `since` check against the PR's start needs that date from `decls-diff.yml`.
-* **Headers for the fixtures** (`STATUS.md`, *Step 2 starts here*).
+* **Headers for the fixtures** (`STATUS.md`, *To do*).
 * **The label's name**, and whether to show the demo to contributors first: maintainers'
   calls.
 
@@ -263,7 +265,8 @@ Upstream into `semantic_hash`'s `export` first:
 * a statement hash;
 * the own-proof hash `pf`;
 * a module-root filter like the one `duplicates` has;
-* a report of the universe `max` ordering (`FINDINGS.md`, *Moves rename universes*).
+* a report that its hashes move with the order of a `max`'s arguments and of a constant's
+  universe arguments, which `t` now ignores (`FINDINGS.md`, *Moves rename universes*).
 
 Then build it per toolchain in `post_steps`. Skip it, saying so in the comment, when it does
 not build: `semantic_hash` pins v4.32.0 and mathlib moves faster. This step unlocks T1s,

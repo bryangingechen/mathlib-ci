@@ -211,7 +211,7 @@ At step 2, with no printed type to compare, every one of the 89 was a statement 
 ## After the hash change
 
 The same day, the dumper took up the first two of the changes below, and every recording was
-dumped again (`STATUS.md`, *Universe order*). The dumper hashes each constant's universe
+dumped again (`bdb501a`; `DESIGN.md`, *Hashing*). The dumper hashes each constant's universe
 arguments in that constant's canonical order, with every level normalised, and records a
 declaration's declared order as `uo` when it is not the canonical one. The comparator lists a
 change of `uo` under a statement that is otherwise the same as *universe parameters reordered
@@ -250,7 +250,7 @@ a file that uses `Type*`, and `reflectsColimits_of_natIso` in #44647, now genera
 ## Universe changes told apart
 
 Also on 2026-11-10, the last two candidates below were made, and every recording was dumped
-again (`STATUS.md`, *Universe changes*):
+again (`c11b0ec`; `DESIGN.md`, *Hashing*):
 
 * **`te`, a second type hash with every universe level erased**, and `nu`, the number of
   universe parameters. A statement whose `t` differs and whose `te` does not changed only in

@@ -57,6 +57,25 @@ tests cover the tiers, the classes, the shapes and the rendering. `test_fixtures
 shape and counts of the recorded PRs, so a classifier change that re-shapes a real PR shows up
 there first. CI runs them through `.github/workflows/test_api_fingerprint.yml`.
 
+## The shipped scripts
+
+What has shipped lives outside this directory: `dumpReasonableDecls.lean`, `apiDump.py` and
+`declsDiff.py` in `scripts/pr_summary/`, the action in `.github/actions/decls-diff/`, and their
+tests in `tests/decls_diff/`.
+
+* **Tests:** `.venv/bin/python -m pytest tests/decls_diff` from the repository root, or with
+  `../../.venv/bin/python` from a worktree.
+* **After changing the dumper's fields, record the test dump again.** Run the dumper with
+  `--out-dir` on `Mathlib.Order.Bounds.Basic` and copy `api.jsonl` into
+  `tests/decls_diff/data/order-bounds-basic/`. `test_lean_and_python_agree` fails until then.
+* **actionlint** checks a mathlib4 workflow's call to `./ci-tools/.github/actions/decls-diff`
+  against the action in that checkout's `ci-tools/`. `../mathlib4/ci-tools` is at `b286c7e`,
+  whose action predates step 1, so to lint against a newer one, point a `ci-tools` symlink in
+  another checkout at a mathlib-ci worktree.
+* **A mathlib4 PR from a fork runs master's workflows**, so its own CI never tries a workflow
+  change. Push a branch to leanprover-community/mathlib4 with the change and the pin at the
+  mathlib-ci branch instead, as `ci-api-jsonl-dry-run` did for #45710.
+
 ## Committing
 
 Commit as you go, on `prototype/api-fingerprint`: one commit per change, made as soon as the
@@ -311,4 +330,9 @@ what moved.
 * **To add a field to the recorded dumps**, re-run each recording into a scratch directory,
   check that every recorded row is unchanged apart from the new field, and copy in the new
   rows for exactly the recorded names. A case study then stays pruned to the same rows. Then
-  run `regenFixtures.sh`.
+  run `regenFixtures.sh`. Every recording took 25 to 42 minutes on 2026-11-10, 12 to 14 of
+  them #44826's bors-batch head.
+* **Git over SSH fails from Claude Code here**: the key cannot be read, sandboxed or not. So
+  remote refs fetched over SSH may be stale. Fetch and push over HTTPS with `gh`'s
+  credentials: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push
+  https://github.com/OWNER/REPO.git BRANCH`.
