@@ -309,8 +309,8 @@ fields, 564 of its 570 deprecated aliases fail the check that the old name still
 it did, because a renamed constant changes the type hash of every statement that mentions it.
 565 items need attention; with step 3's `s`, 53; with step 4's `semhash`, none, which is
 right. At `72bf0a4` it was 565, 62 and the 9 real ones.
-`CI_INTEGRATION.md`, *To resolve before deploying*, raises this for definition bodies. The
-deprecation check has the same problem.
+`CI_INTEGRATION.md`, *Step 2*, raises this for definition bodies and the deprecation check,
+and holds both back until step 4 (decided 2026-11-11).
 
 #45735 is the second, and it reads quite differently at step 3. At `9b01678`: 330 items at
 step 2 (the 5 real deprecation failures among 300), **38 at step 3** (all 35 real ones, 3
@@ -495,6 +495,27 @@ Measured 2026-11-01 on all of `Mathlib` at mathlib4 `079459b1486`, with step 1's
 * no measurable cost on the laptop: 81–101 s against 86–95 s for the old dumper, with run to
   run noise of about ±10 s;
 * `declsDiff.py` reads both sides in 1.3 s, peaking at 581 MB.
+
+### Constants a statement mentions
+
+Measured 2026-11-11 for the option not taken in `CI_INTEGRATION.md`, *Step 2*: a list per row
+of the constants a type mentions, so that the comparator could excuse references to names the
+PR renamed. In `.worktrees/api-probe` at #45865's `e9b576f` (v4.36.0-rc2), `loadExts :=
+false`, by a throwaway script calling `Expr.getUsedConstants` on each type and body (not
+kept). Eight modules, chosen to spread across the library: `Algebra.Group.Defs`,
+`Order.Bounds.Basic`, `Analysis.Normed.Group.Basic`, `Topology.Algebra.Module.Basic`,
+`CategoryTheory.Limits.Shapes.Pullback.HasPullback`, `LinearAlgebra.Matrix.Determinant.Basic`,
+`MeasureTheory.Integral.Lebesgue.Basic` and `RingTheory.Ideal.Operations`. Their 1,545
+declarations pass the dumper's `isReasonable`; 128 are definitions.
+
+* A type mentions 14.4 distinct constants on average, 11.3 of them defined in `Mathlib`, and
+  at most 44. Mathlib constants per type: none for 9 declarations, 1–2 for 33, 3–5 for 151,
+  6–10 for 559, 11–20 for 692, 21–40 for 99, 41–44 for 2.
+* A definition's body mentions 15.8, 12.3 of them in `Mathlib`.
+* The `Mathlib` ones as a list of names, `"tc":[…]`, with rows sorted by name: 254 bytes a
+  row raw and 12.9 gzipped (`gzip -9`, against the same rows with only `n`).
+* At 352k rows, about 90 MB raw and 4.5 MB gzipped for the types alone, against 35.9 MB and
+  2.7 MB for all of step 1's `api.jsonl`. A sample this small gives an order of magnitude.
 
 ## Reference
 

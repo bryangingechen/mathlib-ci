@@ -250,8 +250,8 @@ it. This comparator's report led to the other 9 fixes.
   ones left name it outright (`⇑f.nnnorm = nnnorm ∘ ⇑f`), or name an auto-param helper that is
   renamed with its lemma (`CFC.nnnorm_rpow._auto_1`). The remaining item at steps 2 and 3 is
   the instance `NormedField.denselyOrdered_range_nnnorm`, whose rename is not paired without
-  `semhash`. `CI_INTEGRATION.md`, *To resolve before deploying*, raised this for definition
-  bodies and now records it for the deprecation check too. A rename is where it is worst.
+  `semhash`. `CI_INTEGRATION.md`, *Step 2*, raised this for definition
+  bodies and the deprecation check, and since 2026-11-11 holds both back until step 4. A rename is where it is worst.
 * **Its output was changed after the first write-up** (2026-11-03), from the patterns in
   `FINDINGS.md`, *Rename chains*. Each item now says where the old name points and where its
   old statement went:

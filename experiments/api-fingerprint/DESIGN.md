@@ -3,9 +3,9 @@
 What `apiFingerprint.lean`, `semhash/`, `compareApi.py` and `renderDelta.py` compute, as of
 2026-11-02. This is the behaviour the *Rollout* in `CI_INTEGRATION.md` ports into mathlib's
 CI. Each field and class below says which rollout step brings it there. For the evidence
-behind each choice, see `FINDINGS.md`. The production format of step 1, implemented and
-awaiting review, is specified in `scripts/pr_summary/dumpReasonableDecls.lean`, section *The
-API dump*, on mathlib-ci branch `api-fingerprint/api-jsonl`.
+behind each choice, see `FINDINGS.md`. The production format of step 1, merged in
+mathlib-ci as `42b31a4`, is specified in `scripts/pr_summary/dumpReasonableDecls.lean`,
+section *The API dump*.
 
 In one paragraph: each side of a PR (its merge base and its head) is dumped to JSONL, one row
 per declaration and one per module. `compareApi.py` joins the two dumps by name and puts every

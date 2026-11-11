@@ -17,9 +17,9 @@ de-duplication PR changes nothing in the API?
 `demo/demo.html` (open it in a browser) and published at
 <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>.
 
-**Status, 2026-11-02:** step 1 of the rollout (JSONL in place of `decls.txt`, with no visible
-change) is implemented on mathlib-ci `api-fingerprint/api-jsonl` and mathlib4 `ci/api-jsonl`,
-awaiting review. See `STATUS.md`.
+**Status, 2026-11-11:** step 1 of the rollout (JSONL in place of `decls.txt`, with no visible
+change) merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half, #45710, is on the bors
+queue. Step 2 is planned as two PRs, the dumper first (`CI_INTEGRATION.md`). See `STATUS.md`.
 
 ## Where to read next
 

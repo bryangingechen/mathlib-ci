@@ -1,8 +1,9 @@
 # API fingerprints in CI: the plan
 
-**Status, 2026-11-02:** step 1 of the *Rollout* is implemented and awaiting review (branches,
-landing order and review notes in `STATUS.md`). Steps 2–5 are proposed. How the prototype
-works is in `DESIGN.md`; the evidence is in `FINDINGS.md`.
+**Status, 2026-11-11:** step 1 of the *Rollout* merged in mathlib-ci as `42b31a4` (#98), and
+its mathlib4 half, #45710, went on the bors queue the same day (`STATUS.md`). Step 2 was
+planned that day as two PRs, the dumper first (*Step 2*). Steps 3–5 are proposed. How the
+prototype works is in `DESIGN.md`; the evidence is in `FINDINGS.md`.
 
 ## In short
 
@@ -97,12 +98,15 @@ Two behaviours change on the way:
 ## Rollout
 
 Each step is a mathlib-ci PR, plus a mathlib4 PR that moves the pinned commit in
-`get-mathlib-ci`. Every step after the first ships something a reviewer can see. Each lands
-the comparator classes its fields support, rather than leaving the comparator for the end.
+`get-mathlib-ci`. Step 2 is two such pairs, and the first pair's mathlib4 half is the pin move
+alone. Every step after the first ships something a reviewer can see. Each lands the
+comparator classes its fields support, rather than leaving the comparator for the end.
 
 ### Step 1: JSONL in place of `decls.txt`, with no visible change
 
-Implemented and awaiting review (`STATUS.md`). `dumpReasonableDecls.lean` writes
+Merged in mathlib-ci on 2026-11-11 as `42b31a4` (#98). mathlib4 #45710, on the bors queue
+that day, moves the pin and switches both workflows to the directory (`STATUS.md`).
+`dumpReasonableDecls.lean` writes
 `api.jsonl`: a row per declaration with the names `decls.txt` had (`n`), their kind (`k`)
 and module (`m`), and a row per module (`mod`). `declsDiff.py` takes each side's names from
 it.
@@ -162,8 +166,8 @@ about 4.5 MB gzipped, not measured. `te` is only ever compared for equality betw
 declaration's two sides, so a shorter hash, 32 bits or fewer, would serve, at a small chance
 of a real change read as one of universes alone.
 
-**To resolve before deploying: definition bodies that mention a renamed constant.** `v`
-includes the names a body mentions, so renaming a constant changes `v` for every definition
+**Definition bodies that mention a renamed constant: held back until step 4** (decided
+2026-11-11; below). `v` includes the names a body mentions, so renaming a constant changes `v` for every definition
 that uses it. Only step 4's `pi` excuses that. Until then those definitions read as
 "definition bodies changed". That class belongs to the statement-changes component, so the
 shape is wrong too. Two fixtures show it when re-run with step 2's fields
@@ -175,20 +179,77 @@ shape is wrong too. Two fixtures show it when re-run with step 2's fields
   four `instInhabited` definitions, which adds `statement changes` to the shape.
 
 In both, `semhash` agrees that each body is unchanged apart from the names it mentions.
-There are two options. One is to hold the class back until step 4, as statement changes wait
-for step 3. The other is to record the constants each body mentions, so that the comparator
-can excuse references to names the PR renamed.
 
 The type hash `t` has the same problem, and the first deprecation check depends on it. In the
 case study of #45536, a rename of `nnnorm` across 174 modules (`data/case-studies/45536/`),
 564 of the 570 deprecated aliases fail "the old name still states what it did" with step 2's
 fields. That puts 565 items in the warning box of a PR where review has fixed everything and
 step 4 flags nothing. At `72bf0a4`, with 9 real items, it was also 565, and the 9 were lost
-among them. The same two options apply: hold that check back until step 4, or excuse renamed
-constants in `t` as in `v`.
+among them.
 
-First, measure the pass on all of `Mathlib` on a hosted runner, against the full import, field
-by field.
+There were two options: hold both back until step 4, or record the constants each type and
+body mentions, so that the comparator can excuse references to names the PR renamed. The
+second was measured (`FINDINGS.md`, *Constants a statement mentions*): about 4.5 MB gzipped
+for the types alone, against 2.7 MB for all of step 1's `api.jsonl`, and step 4's `semhash`
+would supersede it. **The user chose the first on 2026-11-11, to keep the PRs smaller to
+review.** At step 2, then:
+
+* "definition bodies changed" is not reported;
+* **proposed:** the first deprecation check still passes T1 and flags T4u, since neither can
+  come from a renamed name (`te` hashes names too), and says nothing only when `te` differs as
+  well;
+* **proposed:** the comment says which checks wait for step 4.
+
+**Two PRs, the dumper first** (decided 2026-11-11):
+
+1. **The dumper** (mathlib-ci): the `--entries` fields in `dumpReasonableDecls.lean`, each in
+   the header with a version, and `apiDump.py` reading them. Nothing compares them yet, so
+   nothing visible changes. mathlib4 needs only the pin moved, since `--out-dir` already
+   uploads whatever the dumper writes.
+2. **The comparator** (mathlib-ci): `compareApi.py` and `renderDelta.py` beside
+   `declsDiff.py`, the fixtures in `tests/` with headers, and the action running them when
+   asked and exiting 0. In mathlib4, `decls-diff.yml` checks the label and passes `--pr`,
+   `--sha` and `--base-sha`, and the pin moves. The two scripts are about 1,900 lines before
+   tests, so this may be two PRs: the comparator with its tests, then the renderer and the
+   wiring.
+
+The dumper goes first because a comparison's base side is master's artifact: the sooner master
+writes the fields, the sooner a PR's merge base has them. And from then on every PR's artifact
+is a dump of all of `Mathlib` with step 2's fields, to try the comparator on without building
+anything.
+
+Before the dumper PR:
+
+* **Measure** on all of `Mathlib`: `--entries` against the full import, and the walk timed
+  field by field. First on the laptop, then on a hosted runner, from a mathlib4 branch with
+  the pin at the dumper's branch, as #45710's dry run did. It has to fit `post_steps`'s
+  30-minute timeout without making `post_steps` the CI workflow's slowest path (*Cost*).
+  Measure `declsDiff.py`'s memory too, since it reads the larger rows from then on (581 MB
+  for step 1's three fields). Whether `l` and `src` ship in this PR depends on it. Measure
+  before merging in mathlib-ci, not before the mathlib4 PR: `update_dependencies.yml` moves
+  mathlib4's pin every week by itself.
+* **Proposed: two cheap changes first.** The 46 s prologue (*Cost*), and a 32-bit `te`, which
+  is only compared for equality (above).
+* **Proposed: an extension that reads as empty drops the fields it feeds.** After a toolchain
+  bump, an `--entries` read can silently return nothing (`DESIGN.md`, *Two ways to import*).
+  Failing the dump would fail mathlib's toolchain-bump PRs. Instead the dumper leaves those
+  fields out of the header, so they are not compared, and this repository's smoke check
+  (*A compile check in this repository*) reports it.
+* **Not needed first:** the dumper changes in `STATUS.md`'s *When a PR calls for it*
+  (`@[to_fun]` in `x`; `simp` priority, phase and `←`, and `ext` priority, in `a`). Each can
+  follow as a version bump of its field.
+
+Before the comparator PR:
+
+* **Run it on dumps of all of `Mathlib`.** Every recording dumps only the modules its PR
+  touches (`DEVELOPING.md`, *Recording a fixture*). How long `compareApi.py` takes and how
+  much memory it needs on 352k rows a side are unmeasured, and so is what unchanged downstream
+  modules add. Once the dumper has landed, live PRs' artifacts serve.
+* **The hold-backs above**, and the comparator changes queued in `STATUS.md` (*To do, in
+  order*). The `since` check against the PR's start needs that date from `decls-diff.yml`.
+* **Headers for the fixtures** (`STATUS.md`, *Step 2 starts here*).
+* **The label's name**, and whether to show the demo to contributors first: maintainers'
+  calls.
 
 ### Step 3: `--pp`
 
@@ -206,7 +267,9 @@ Upstream into `semantic_hash`'s `export` first:
 
 Then build it per toolchain in `post_steps`. Skip it, saying so in the comment, when it does
 not build: `semantic_hash` pins v4.32.0 and mathlib moves faster. This step unlocks T1s,
-rename pairing across renamed dependencies (#38489) and the proof-only shape. The upstream
+rename pairing across renamed dependencies (#38489) and the proof-only shape, and the two
+checks step 2 holds back: definition bodies changed, and the first deprecation check where
+`te` differs. The upstream
 work can start now.
 
 ### Step 5: cleanup

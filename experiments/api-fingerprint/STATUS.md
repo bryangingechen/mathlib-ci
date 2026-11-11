@@ -4,9 +4,16 @@ The work in progress, and the local environment it lives in. This is the file to
 the end of a session. The plan is in `CI_INTEGRATION.md`; how to work on the prototype is in
 `DEVELOPING.md`.
 
-**Step 1, as of 2026-11-11:** rollout step 1 is two open PRs, mathlib-ci #98 and mathlib4
-#45710, both opened on 2026-11-05 and neither reviewed yet. The next move after review is
-step 2, starting from *Step 2 starts here* below.
+**Step 1, as of 2026-11-11:** mathlib-ci #98 merged on 2026-11-11 at 21:28 UTC as
+`42b31a4`. mathlib4 #45710 now has master merged in and the `get-mathlib-ci` pin moved to
+`42b31a4` (`707e53b3dc6`), its description's to-do list ticked, and its `blocked-by-other-PR`
+label gone; the user put it on the bors queue the same day.
+
+**Step 2, as of 2026-11-11:** planned that day (`CI_INTEGRATION.md`, *Step 2*). Two PRs, the
+dumper first, then the comparator; definition bodies changed, and the first deprecation check
+where `te` differs, are held back until step 4 (option (a); the user's reason: "to keep the
+reviewing surface smaller"). Tiers 3 and 4 of *To do, in order* are the work before each PR.
+**Next: tier 3.**
 
 **The prototype, as of 2026-11-06:** `prototype/api-fingerprint` (local only, no upstream) has
 the links into the diff, three case studies (five by 2026-11-11), the last then #45735, a class for deprecated aliases
@@ -51,22 +58,26 @@ item was not fixed when this was written.
 under *The fifth case study*), the recordings regenerated, the write-ups and `FINDINGS.md`
 brought up to date, and the demo rebuilt, not republished. 284 tests. Committed with this
 file's update, and from now on each change is committed as it is made (`DEVELOPING.md`,
-*Committing*). **Next: tier 3 of *To do, in order*, just below.**
+*Committing*). Tier 3 of *To do, in order* was then the comparator changes; since step 2's
+plan it is the dumper PR's work, and those changes are in tier 4.
 
 ## To do, in order (2026-11-11)
 
 Every open item in this file, gathered from the sections that raised them, which keep the
 detail. The user accepted this order on 2026-11-11 ("This looks good"), and had agreed to
-tier 2's changes before. The answers marked "Proposed" in tier 3 were shown with it and not
-objected to, which is not the same as decided: confirm each before making it. Commit each
-item when it is done, with this file updated in the same commit (`DEVELOPING.md`,
+tier 2's changes before. Later that day tiers 3 and 4 were rewritten for step 2's plan, which
+the user agreed to (`CI_INTEGRATION.md`, *Step 2*): the comparator changes that were tier 3
+are now in tier 4, the work before the comparator PR. The answers marked "Proposed" were shown
+and not objected to, which is not the same as decided: confirm each before making it. Commit
+each item when it is done, with this file updated in the same commit (`DEVELOPING.md`,
 *Committing*).
 
 **1. Bring this file up to date.** Done on 2026-11-11: step 1's PRs are in the opening
 paragraph and *Where it is*; #45735's and #45536's merges are in their write-ups and
 `FINDINGS.md`, and both merged with exactly the recorded diff, so both recordings stand; the
-handoff file has a line for #45772 and #45774. Left: #45865 was still at `97d82f1` with the
-alias not fixed; if that changes, re-run and record over `45865` (*The fifth case study*).
+handoff file has a line for #45772 and #45774. Left: #45865's head moved from `97d82f1` to
+`63b3dea` later that day, not looked at; re-run and record over `45865` (*The fifth case
+study*).
 
 **2. The four comparator changes agreed on 2026-11-11.** Done on 2026-11-11 (*Made on
 2026-11-11*): items that are not plain renames shown first; a plain alias re-pointed listed
@@ -74,29 +85,60 @@ as that, in a class and shape component of its own; a rename with no alias paire
 misnamed new alias; a removed generated name's source said to have lost its attribute. The
 demo page is rebuilt, not republished.
 
-**3. Comparator changes that fit the same pass**, each small, from #45735:
+**3. Before step 2's dumper PR** (`CI_INTEGRATION.md`, *Step 2*):
 
-* word a rename whose alias went to a neighbour as a rename (the same loop as tier 2's third);
-* link the warning box's names when the section falls back to module links (about 4 KB);
-* flag a deprecation dated before its target existed. Always wrong, but needs the PR's
-  creation date, which `caseStudy.sh` would add to `meta.json` (*Candidates for the
-  comparator*). **The user has not decided.** Proposed: yes;
-* a deprecation that gains `protected`. **Not decided.** Proposed: leave it a note, since tier
-  2's first change puts the note in the comment, and one of the two recorded is deliberate.
+* **Proposed: two cheap changes.** The prologue of about 46 s in `collect`, probably
+  `env.constants.toList` (`FINDINGS.md`, *Cost at library scale*), which must leave the dump
+  byte-identical; and a 32-bit `te`. If that is the 64-bit hash truncated, the recordings can
+  be converted without dumping them again.
+* **Proposed: an extension that reads as empty drops the fields it feeds** from the header,
+  rather than failing the dump; with it, this repository's smoke check (`CI_INTEGRATION.md`,
+  *A compile check in this repository*), in the PR or just after.
+* **The dumper:** `apiFingerprint.lean`'s `--entries` path into `dumpReasonableDecls.lean` on a
+  mathlib-ci branch, each field in the header with a version, `apiDump.py` reading them, and
+  the test dump recorded again (*Step 1*, *To check it*).
+* **Measure** on all of `Mathlib`, on the laptop and then on a hosted runner, from a mathlib4
+  branch with the pin at the dumper's branch, as #45710's dry run did; decide `l` and `src`
+  from it. Before the PR merges in mathlib-ci, since `update_dependencies.yml` moves
+  mathlib4's pin weekly.
+* **Open the PR.** mathlib4's half is the pin move alone.
 
-**4. Waiting on someone else**
+**4. Before step 2's comparator PR:**
 
-* Step 1's review (#98, #45710). After it, *Step 2 starts here*: headers for the fixtures,
-  `--entries` against the full import measured on a hosted runner, and a decision on
-  definition bodies that mention a renamed constant. #45865 adds a data point for that
-  decision: steps 2 and 3 flag what step 4 does when no statement mentions a renamed name.
+* **The hold-backs** in `compareApi.py`: no "definition bodies changed" without `semhash`;
+  **proposed**, the first deprecation check silent only where `te` differs too, and the
+  comment saying which checks wait for step 4. The step-2 counts in `FINDINGS.md` and the
+  write-ups change with it.
+* **Comparator changes that fit the same pass**, each small, from #45735:
+  * word a rename whose alias went to a neighbour as a rename (the same loop as tier 2's
+    third);
+  * link the warning box's names when the section falls back to module links (about 4 KB);
+  * flag a deprecation dated before its target existed. Always wrong, but needs the PR's
+    creation date, which `caseStudy.sh` would add to `meta.json` (*Candidates for the
+    comparator*), and `decls-diff.yml` would pass. **The user has not decided.** Proposed:
+    yes;
+  * a deprecation that gains `protected`. **Not decided.** Proposed: leave it a note, since
+    tier 2's first change puts the note in the comment, and one of the two recorded is
+    deliberate.
+* **Run it on dumps of all of `Mathlib`**, from live PRs' artifacts once the dumper has
+  landed: its time and memory on 352k rows a side, and what unchanged downstream modules add.
+* **Headers for the fixtures** (*Step 2 starts here*).
+* **The label's name**, and whether to show the demo to contributors first: maintainers'
+  calls.
+
+**5. Waiting on someone else**
+
+* #45710, on the bors queue since 2026-11-11. Once it merges, master's artifacts have
+  `api.jsonl` and step 1 needs nothing more. Step 5 (`CI_INTEGRATION.md`) waits from then
+  until no open PR's merge base predates it.
 * `add_deprecations.sh`: branch `fix-add-deprecations` in `../mathlib4` was cut before #45772
   and #45774 merged. Rebase it and see what is left: runs of renames on consecutive lines,
   `protected`, and names made by `to_additive` and `to_dual`, which #45865 hit again (4 of
   its 7 items at `dd66210`). Update the handoff file.
 
-**5. When a PR calls for it** (each needs the dumper changed or every recording dumped again,
-and no recorded PR is waiting on one)
+**6. When a PR calls for it** (each needs the dumper changed or every recording dumped again,
+and no recorded PR is waiting on one; once the dumper PR has landed, each dumper change here
+is also a mathlib-ci PR and a version bump of its field)
 
 * `@[to_fun]` copies tied to their source (#45735);
 * `simp` priority and phase, `@[simp ←]`, `ext` priority recorded (*Case studies*, *Not yet
@@ -104,8 +146,8 @@ and no recorded PR is waiting on one)
 * generated copies folded in the docstring and proof classes too;
 * T4 statement diffs printing universe names as they are (#45083);
 * universes (*Universe changes*, *Not done*): which way a change goes, **which the user asked
-  about and has not decided**; a `ve` for definition bodies; pairing a T4u with a new name;
-  a 32-bit `te`.
+  about and has not decided**; a `ve` for definition bodies; pairing a T4u with a new name.
+  (A 32-bit `te` moved to tier 3.)
 
 ## Step 1: JSONL in place of `decls.txt`
 
@@ -113,8 +155,8 @@ and no recorded PR is waiting on one)
 
 | repository | branch | commits | checkout |
 |---|---|---|---|
-| mathlib-ci | `api-fingerprint/api-jsonl`, on `origin/master` `a7fb38d`; [mathlib-ci #98](https://github.com/leanprover-community/mathlib-ci/pull/98), "dumpReasonableDecls writes a versioned API dump to a directory", opened 2026-11-05, not reviewed on 2026-11-11 | `d35ac39` the dumper; `b710962` the reader, `declsDiff.py`, the action, tests; `f39ace3` the dumper's docstrings rewritten; `974f576`, `c9d5a94`, `08865db` (2026-11-05) the Python docstrings; `c5bdb69` (2026-11-11) rejects a dump with no declarations or a re-versioned name key, and documents the schema rules | worktree `.worktrees/api-jsonl`, kept out of `git status` by `/.worktrees/` in `.git/info/exclude` |
-| mathlib4 | `ci/api-jsonl`, on `master` `079459b1486`, from the user's fork; [mathlib4 #45710](https://github.com/leanprover-community/mathlib4/pull/45710), "upload the declarations dump as one directory, with api.jsonl in place of decls.txt", opened 2026-11-05, labelled `blocked-by-other-PR`, not reviewed on 2026-11-11 | `75036a1b0e7` `build_template.yml` and `decls-diff.yml`; `fb64d09bfd1` (2026-11-05) a comment shortened; `e58a1135823` fails the build if an import-graph output is missing | worktree `../mathlib4/.worktrees/ci-api-jsonl` |
+| mathlib-ci | `api-fingerprint/api-jsonl`, on `origin/master` `a7fb38d`; [mathlib-ci #98](https://github.com/leanprover-community/mathlib-ci/pull/98), "dumpReasonableDecls writes a versioned API dump to a directory", opened 2026-11-05, merged 2026-11-11 as `42b31a4` (squashed) | `d35ac39` the dumper; `b710962` the reader, `declsDiff.py`, the action, tests; `f39ace3` the dumper's docstrings rewritten; `974f576`, `c9d5a94`, `08865db` (2026-11-05) the Python docstrings; `c5bdb69` (2026-11-11) rejects a dump with no declarations or a re-versioned name key, and documents the schema rules | worktree `.worktrees/api-jsonl`, kept out of `git status` by `/.worktrees/` in `.git/info/exclude` |
+| mathlib4 | `ci/api-jsonl`, from the user's fork, with `master` `25af27fb704` merged in; [mathlib4 #45710](https://github.com/leanprover-community/mathlib4/pull/45710), "upload the declarations dump as one directory, with api.jsonl in place of decls.txt", opened 2026-11-05, not reviewed on 2026-11-11 | `75036a1b0e7` `build_template.yml` and `decls-diff.yml`; `fb64d09bfd1` (2026-11-05) a comment shortened; `e58a1135823` fails the build if an import-graph output is missing; `91c8cfca197` (2026-11-11) merges master; `707e53b3dc6` moves the `get-mathlib-ci` pin from `117add59` to `42b31a4` | worktree `../mathlib4/.worktrees/ci-api-jsonl` |
 
 This table was brought up to date on 2026-11-11 from GitHub and the branches' logs. The rest
 of *Step 1* is as written on 2026-11-02 to 2026-11-05, before the PRs were opened and before
@@ -196,17 +238,24 @@ These belong in the PR description once the PRs are opened.
 
 ### Step 2 starts here
 
+Planned on 2026-11-11 (`CI_INTEGRATION.md`, *Step 2*): the dumper PR, then the comparator
+PR, with tiers 3 and 4 of *To do, in order* as the work before each. Notes for them:
+
 * **The fixtures need headers.** The prototype's fixtures have no header line, and `read_api`
   requires one. When moving each fixture, give it a header listing exactly the fields it has,
   which is also how a stripped fixture tests degraded output. Alternatively, synthesize the
   header in a test helper.
 * **`comparable_fields`** decides which classes a pair of dumps supports.
-* **Measure first** (`CI_INTEGRATION.md`, *Rollout*, step 2): `--entries` against the full
-  import on all of `Mathlib`, ideally on a GitHub-hosted runner, and the walk timed field by
-  field.
-* **Decide what to do about definition bodies that mention a renamed constant** before
-  deploying (`CI_INTEGRATION.md`, *Rollout*, step 2). Without `semhash`, they read as
-  "definition bodies changed" and put `statement changes` into the shape (#44826, #45301).
+  With the hold-backs, it also decides that "definition bodies changed" needs `semhash`'s
+  fields, not only `v`.
+* **Definition bodies that mention a renamed constant: held back until step 4**, decided on
+  2026-11-11, with the first deprecation check where `te` differs. Without `semhash`, they
+  read as "definition bodies changed" and put `statement changes` into the shape (#44826,
+  #45301), and #45536's 564 aliases fail the check. The other option, a list of the constants
+  each type and body mentions, was measured and not taken (`FINDINGS.md`, *Constants a
+  statement mentions*).
+* **The dumper's measurements** are tier 3's: `--entries` against the full import on all of
+  `Mathlib`, on the laptop and on a GitHub-hosted runner, and the walk timed field by field.
 
 ## Case studies (2026-11-05)
 
