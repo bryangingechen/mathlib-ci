@@ -24,9 +24,9 @@ put in the PR's summary comment. Not posted.
 
 ## Result
 
-**Shape: mixed (statement changes + additions + moves + attribute changes).** 3 definition
-bodies changed; 7 new declarations; 1 move; 84 attribute changes; 70 proofs changed.
-**Nothing needs attention.** Every class, checked against the source at both commits:
+**Shape: mixed (statement changes + additions + attribute changes).** 3 definition bodies
+changed; 7 new declarations; 84 attribute changes; 70 proofs changed. **Nothing needs
+attention.** Every class, checked against the source at both commits:
 
 * **84 attribute changes, all real.**
   * **78 definitions semireducible → `implicit_reducible`**: 71 written `@[simps,
@@ -52,10 +52,11 @@ bodies changed; 7 new declarations; 1 move; 84 attribute changes; 70 proofs chan
 * **3 definition bodies changed**, `LeftHomologyMapData.op`, `RightHomologyMapData.op` and
   `SnakeInput.functorP`: **not real**. Only their proofs differ (*Three bodies changed, in their
   proofs*).
-* **1 move**, `CategoryTheory.Limits.Fork.ext.congr_simp`, from `ShortComplex.Exact` to
-  `ShortComplex.LeftHomology`: **not real**. It is a reserved name, realised on demand (`rs` on
-  both sides) in the first module whose `simp` call needs it. A proof in `LeftHomology` now
-  does. Its statement is the same.
+* **`CategoryTheory.Limits.Fork.ext.congr_simp`, "realised in `ShortComplex.LeftHomology`
+  (was `ShortComplex.Exact`)"**, under *Not counted as changes*: right. It is a reserved name,
+  realised on demand (`rs` on both sides) in the first module whose `simp` call needs it. A
+  proof in `LeftHomology` now does. Its statement is the same. As first recorded, the report
+  listed it as a move, which put "moves" in the shape.
 * **1 statement differing only in instance paths** (T2), `SnakeInput.functorP_map`: **not an
   instance path**. The statement cites the proofs `functorP` passes to `pullback.map`, which are
   `functorP._proof_2` and `_proof_4` at the base and `_proof_1` and `_proof_3` at the head. That
@@ -129,8 +130,9 @@ instructions for `ShortComplex.RightHomology`.
 ## What it says about the tool
 
 * **A PR that changes no statement reads correctly**: every attribute change is real, and the
-  new names are exactly CI's. What it gets wrong is the five items of noise below, which make
-  the shape "statement changes + … + moves" for a PR that changed neither.
+  new names are exactly CI's. What it gets wrong is four items of noise, the three bodies and
+  the T2, which make the shape "statement changes + …" for a PR that changed no statement. As
+  first recorded there was a fifth, the move below, and "moves" in the shape too.
 * **It records the cause and not the effect.** The 78 reducibility changes are listed; the 251
   lemmas that `dsimp` now uses are not, and a lemma that stopped being a `dsimp` lemma would
   not be either. That is the change a reviewer of this kind of PR wants to see, and there are
@@ -148,9 +150,9 @@ instructions for `ShortComplex.RightHomology`.
   Proposed for `v`, and for `t` and `te`, with the same timing as the last item. **Not
   decided.** Definition bodies are held back until step 4 in any case (`CI_INTEGRATION.md`,
   *Step 2*), and step 4's `pi` would still report these three.
-* **A reserved name realised in another module is reported as a move.** `rs` names are
-  collapsed as noise when added or removed, but not when moved, and the one here puts "moves"
-  in the shape. Proposed: list it with the auxiliary declarations, as "realised in
+* **A reserved name realised in another module was reported as a move.** `rs` names were
+  collapsed as noise when added or removed, but not when moved, and the one here put "moves"
+  in the shape. Now it is listed with the auxiliary declarations, as "realised in
   `…LeftHomology` (was `…Exact`)".
 * **The T2's wording is wrong here.** "pretty-prints identically (instance-path difference)"
   is what T2 says of every statement whose `t` differs and whose `s` does not, but this one is a

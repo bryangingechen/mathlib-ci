@@ -559,6 +559,17 @@ class TestOtherShapes:
         assert d.shape() == "no API change"
         assert names(d, "aux") == ["a.eq_1"]
 
+    def test_a_reserved_name_realised_elsewhere_is_not_a_move(self) -> None:
+        """#44011: `Fork.ext.congr_simp` is realised in the first module whose `simp` call
+        needs it, so it follows the proofs, not the source."""
+        d = cmp([rec("a.congr_simp", rs=True, m="M.A")], [rec("a.congr_simp", rs=True, m="M.B")])
+        assert d.shape() == "no API change"
+        [it] = d.items["aux"]
+        assert it.note == "realised in M.B (was M.A)" and it.refs == ["M.B", "M.A"]
+        # A name that is reserved on one side only is a declaration written by hand there.
+        d = cmp([rec("a.congr_simp", m="M.A")], [rec("a.congr_simp", rs=True, m="M.B")])
+        assert names(d, "moved") == ["a.congr_simp"]
+
 
 class TestAttributes:
     """Attribute changes, in words where a tag carries a parameter, and generated copies

@@ -1,7 +1,7 @@
 base 44011.base.jsonl: 174 declarations
 head 44011.head.jsonl: 181 declarations
-SHAPE: mixed: statement changes + additions + moves + attribute changes
-       3 definition bodies changed; 7 new declarations; 1 move; 84 attribute changes; 70 proofs changed.
+SHAPE: mixed: statement changes + additions + attribute changes
+       3 definition bodies changed; 7 new declarations; 84 attribute changes; 70 proofs changed.
 
 definition bodies changed: 3
     CategoryTheory.ShortComplex.LeftHomologyMapData.op
@@ -16,9 +16,6 @@ new declarations: 7
     CategoryTheory.ShortComplex.SnakeInput.L₀'_g
     CategoryTheory.ShortComplex.leftHomologyMap_op_assoc
     CategoryTheory.ShortComplex.rightHomologyMap_op_assoc
-
-moved to another module: 1
-    CategoryTheory.Limits.Fork.ext.congr_simp  [Mathlib.Algebra.Homology.ShortComplex.Exact → Mathlib.Algebra.Homology.ShortComplex.LeftHomology]
 
 attributes changed: 84
     CategoryTheory.ShortComplex.Exact.leftHomologyDataOfIsLimitKernelFork  [reducibility semireducible → implicit_reducible]
@@ -180,6 +177,9 @@ proofs changed (statement unchanged): 70
 
 statements differing only in instance paths (T2): 1
     CategoryTheory.ShortComplex.SnakeInput.functorP_map  [pretty-prints identically (instance-path difference)]
+
+auxiliary declarations realised on demand: 1
+    CategoryTheory.Limits.Fork.ext.congr_simp  [realised in Mathlib.Algebra.Homology.ShortComplex.LeftHomology (was Mathlib.Algebra.Homology.ShortComplex.Exact)]
 
 statement tiers:
 T2 statement differs, pretty-prints the same: 1

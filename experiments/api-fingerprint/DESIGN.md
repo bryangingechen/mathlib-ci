@@ -461,6 +461,11 @@ How differences are assigned:
   the attribute shows). It does not say which attribute: `x` does not tell. #45865 at
   `e9b576f` deleted an `@[to_dual (attr := simp)]` line; the source's "−simp" is still listed
   apart, under *attributes changed*.
+* **A reserved name in another module on each side** (`rs` on both) is an auxiliary
+  declaration, not a move: "realised in `…LeftHomology` (was `…Exact`)". Lean realises
+  `foo.congr_simp` and the rest in the first module that needs one, so it follows the proofs
+  that use it, not `foo`. #44011's `Fork.ext.congr_simp` put "moves" in the shape of a PR that
+  moved nothing.
 * **Instances renamed** are listed but not flagged. They are rarely used by name, and the
   style guide does not require deprecating them. A *removed* instance is still flagged, since
   that can change what typeclass inference finds.

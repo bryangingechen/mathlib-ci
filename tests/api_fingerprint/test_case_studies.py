@@ -235,7 +235,7 @@ class Test44011:
     """`chore(Algebra/Homology/ShortComplex): remove set_option`, at `0552d38155a4`. It
     removes 205 `set_option backward.…` lines by making 78 definitions `implicit_reducible`,
     and takes back two of #45589's. No statement changes. Every attribute change is real; the
-    three definition bodies, the move and the T2 are noise. What the report cannot say is the
+    three definition bodies and the T2 are noise. What the report cannot say is the
     effect, which `defeqProbe.lean` records: 251 `simps` lemmas that `dsimp` now uses, and none
     it stopped using (`44011/README.md`)."""
 
@@ -244,9 +244,9 @@ class Test44011:
         return delta("44011")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == "mixed: statement changes + additions + moves + attribute changes"
+        assert d.shape() == "mixed: statement changes + additions + attribute changes"
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "added": 7, "moved": 1, "attrs": 84, "proof": 70, "value": 3, "noise-stmt": 1}
+            "added": 7, "aux": 1, "attrs": 84, "proof": 70, "value": 3, "noise-stmt": 1}
         assert d.warnings() == []
         assert names_diff(d) == (7, 0)
 
@@ -279,8 +279,9 @@ class Test44011:
     def test_noise(self, d: Delta) -> None:
         """The three bodies changed only in their proofs: `bodyProbe.lean` hashes the 7 whose
         raw hashes differ alike once proofs are erased, and the comparator lists exactly those 7
-        without `semhash`. The move is a reserved name realised in another module. The T2 is a
-        renumbered proof that the statement cites."""
+        without `semhash`. A reserved name realised in another module is listed with the
+        auxiliary declarations, not as a move. The T2 is a renumbered proof that the statement
+        cites."""
         assert names_in(d, "value") == {SC + "LeftHomologyMapData.op",
                                         SC + "RightHomologyMapData.op",
                                         SC + "SnakeInput.functorP"}
@@ -292,9 +293,11 @@ class Test44011:
             (be, br), (he, hr) = b.split("\t"), bodies["head"][n].split("\t")
             assert be == he and br != hr, n
         assert names_in(at_step("44011", "2026-11-10", 2), "value") == set(bodies["base"])
-        [mv] = d.items["moved"]
+        [mv] = d.items["aux"]
         b, h = d.base[mv.name], d.head[mv.name]
         assert mv.name.endswith(".congr_simp") and b["rs"] and h["rs"] and b["t"] == h["t"]
+        assert mv.note == ("realised in Mathlib.Algebra.Homology.ShortComplex.LeftHomology "
+                           "(was Mathlib.Algebra.Homology.ShortComplex.Exact)")
         assert names_in(d, "noise-stmt") == {SC + "SnakeInput.functorP_map"}
 
     def test_dsimp_lemmas(self, d: Delta) -> None:
@@ -327,7 +330,7 @@ class Test44011:
         s = at_step("44011", "2026-11-10", step)
         assert s.warnings() == []
         assert {c: len(its) for c, its in s.items.items() if its} == {
-            "added": 7, "moved": 1, "attrs": 84, "value": 7,
+            "added": 7, "aux": 1, "attrs": 84, "value": 7,
             "statement" if step == 2 else "noise-stmt": 1}
 
 

@@ -16,7 +16,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   step 4; the user chose that "to keep the reviewing surface smaller". **Next: the noise
   #44011 showed, first below; then tier 1.**
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  11 case-study recordings of 6 PRs, 292 tests. `demo/demo.html` is current; the published
+  11 case-study recordings of 6 PRs, 293 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -28,15 +28,11 @@ marks an answer shown and not objected to, which is not the same as decided: con
 before making it. Commit each item when it is done, with this file updated in the same commit
 (`DEVELOPING.md`, *Committing*).
 
-**Next: the noise #44011 showed** (agreed 2026-11-11). Its report has five items that are not
+**Next: the noise #44011 showed** (agreed 2026-11-11). Its report had five items that are not
 changes, and two fixes clear all five, measured on its dumps
-(`data/case-studies/44011/README.md`, *What it says about the tool*). The comparator first, as
-a commit of its own:
+(`data/case-studies/44011/README.md`, *What it says about the tool*). The comparator's fix,
+for the move, is done; the dumper's clears the other four:
 
-* **The comparator:** a reserved name (`rs` on both sides) whose `m` differs goes to the
-  auxiliary declarations realised on demand, as "realised in `…` (was `…`)", not to *moved to
-  another module*. That clears #44011's `Fork.ext.congr_simp`, and "moves" from its shape. No
-  dump changes. `Test44011` and the write-up change with it.
 * **The dumper:** erase proofs before hashing `t`, `te` and `v`. An application headed by a
   theorem, or a `fun` whose body is one, hashes as one constant, as
   `data/case-studies/44011/bodyProbe.lean` does. On #44011 no body differs then, of 672 (7
@@ -152,7 +148,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   definitions made `implicit_reducible`): nothing flagged, all 84 attribute changes real, and
   5 items of noise from `_proof_n` renumbering and a `congr_simp` realised elsewhere. Probes of
   `defeq` tags and of bodies with proofs erased, kept beside it, show 251 lemmas that `dsimp`
-  now uses, none it stopped using, and no body changed but in its proofs. Not posted.
+  now uses, none it stopped using, and no body changed but in its proofs. Not posted. A
+  reserved name realised in another module is listed with the auxiliary declarations, not as
+  a move, which takes "moves" out of #44011's shape.
 
 ## Environment
 

@@ -1,8 +1,8 @@
 {
  "sha": "0552d38155a40a1a64b56f8ef72002fb51106638",
- "shape": "mixed: statement changes + additions + moves + attribute changes",
+ "shape": "mixed: statement changes + additions + attribute changes",
  "shape_key": "mixed",
- "headline": "3 definition bodies changed; 7 new declarations; 1 move; 84 attribute changes; 70 proofs changed.",
+ "headline": "3 definition bodies changed; 7 new declarations; 84 attribute changes; 70 proofs changed.",
  "declarations": {
   "base": 174,
   "head": 181
@@ -31,13 +31,13 @@
     "name": "CategoryTheory.ShortComplex.rightHomologyMap_op_assoc"
    }
   ],
-  "moved": [
+  "aux": [
    {
     "name": "CategoryTheory.Limits.Fork.ext.congr_simp",
-    "note": "Mathlib.Algebra.Homology.ShortComplex.Exact → Mathlib.Algebra.Homology.ShortComplex.LeftHomology",
+    "note": "realised in Mathlib.Algebra.Homology.ShortComplex.LeftHomology (was Mathlib.Algebra.Homology.ShortComplex.Exact)",
     "refs": [
-     "Mathlib.Algebra.Homology.ShortComplex.Exact",
-     "Mathlib.Algebra.Homology.ShortComplex.LeftHomology"
+     "Mathlib.Algebra.Homology.ShortComplex.LeftHomology",
+     "Mathlib.Algebra.Homology.ShortComplex.Exact"
     ]
    }
   ],

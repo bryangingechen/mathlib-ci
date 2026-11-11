@@ -1173,7 +1173,12 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
             delta.add("undedup", Item(n))
         if b["p"] != h["p"]:
             delta.add("visibility", Item(n, "now protected" if h["p"] else "no longer protected"))
-        if b["m"] != h["m"]:
+        if b["m"] != h["m"] and b.get("rs") and h.get("rs"):
+            # A reserved name is realised in the first module that needs it, so it follows the
+            # proofs that use it, not the source (#44011's `Fork.ext.congr_simp`).
+            delta.add("aux", Item(n, f"realised in {h['m']} (was {b['m']})",
+                                  refs=[h["m"], b["m"]]))
+        elif b["m"] != h["m"]:
             delta.add("moved", Item(n, f"{b['m']} → {h['m']}", refs=[b["m"], h["m"]]))
 
     # -- modules
