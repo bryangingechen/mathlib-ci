@@ -18,7 +18,7 @@ de-duplication PR changes nothing in the API?
 <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>.
 
 **Status:** step 1 of the rollout, JSONL in place of `decls.txt` with no visible change, has
-shipped; step 2 is next. Where the work stands is in `STATUS.md`.
+shipped; step 2, in two halves, is next. Where the work stands is in `STATUS.md`.
 
 ## Where to read next
 
@@ -34,9 +34,9 @@ shipped; step 2 is next. Where the work stands is in `STATUS.md`.
 
 | file | what it is | in production |
 |---|---|---|
-| `apiFingerprint.lean` | the dumper: one JSON line per declaration and per module (`DESIGN.md`, *Fields*). `--entries` imports with `loadExts := false`; `--pp` adds pretty-printed types and needs the full import | `--entries` merges into `dumpReasonableDecls.lean` (steps 1–2); `--pp` maybe a separate script (step 3); the rest stays here as the reference for `entriesCheck/` |
-| `compareApi.py` | the comparator: puts every difference between two dumps into a change class, names the shape, flags what needs a reviewer | `scripts/pr_summary/` (step 2) |
-| `renderDelta.py` | renders the classified delta as the Markdown of the `#### Declarations diff (Lean)` section | `scripts/pr_summary/` (step 2) |
+| `apiFingerprint.lean` | the dumper: one JSON line per declaration and per module (`DESIGN.md`, *Fields*). `--entries` imports with `loadExts := false`; `--pp` adds pretty-printed types and needs the full import | `--entries` merges into `dumpReasonableDecls.lean` (steps 1, 2a and 2b); `--pp` maybe a separate script (step 3); the rest stays here as the reference for `entriesCheck/` |
+| `compareApi.py` | the comparator: puts every difference between two dumps into a change class, names the shape, flags what needs a reviewer | `scripts/pr_summary/` (step 2a) |
+| `renderDelta.py` | renders the classified delta as the Markdown of the `#### Declarations diff (Lean)` section | `scripts/pr_summary/` (step 2a) |
 | `semhash/` | a small Lake package around [`semantic_hash`](https://github.com/mathlib-initiative/semantic_hash): rename-invariant statement and proof hashes. `build.sh TOOLCHAIN DEST` builds one copy per toolchain | upstreamed into `semantic_hash` (step 4) |
 | `entriesCheck/` | `check.sh WORKTREE [ROOT …]`: dumps two edge-case modules with and without `--entries`, and fails on any difference | this repository's smoke check |
 | `runPR.sh` | one commit end to end, against its parent or a given base: touched modules, `cache get`, build, dump both sides, compare, render | stays: records fixtures |
@@ -50,6 +50,7 @@ shipped; step 2 is next. Where the work stands is in `STATUS.md`.
 | `demo/` | `buildDemo.py demo/demo.html` builds `demo.html` from the fixtures and `template.html` | stays |
 | `probeExtensions.lean` | reproduces the `loadExts` and declaration-range traps; run it first if anything looks empty | stays |
 | `importProbe.lean` | times `loadExts := false` against `true` on a whole environment | record |
+| `stepSplit.py` | what steps 2a and 2b would flag on every fixture and case study, against every field, with the hold-backs and the 2a choices modelled outside `compareApi.py` (`FINDINGS.md`, *Step 2 without the structural hashes*) | stays until the comparator gates its classes by the headers' fields |
 | `renameChains.py` | surveys rename and deprecation chains in every recorded dump: for each name whose meaning changed, where it points and where its old statement went, grouped into patterns with the comparator's class for each (`FINDINGS.md`, *Rename chains*) | stays |
 | `sweep.sh`, `summarize.py` | run a list of commits through one worktree; fold the reports into one table | record |
 | `classifyDiffs.py` | a **negative result**: line-level classification of `git diff` output (`FINDINGS.md`) | record |

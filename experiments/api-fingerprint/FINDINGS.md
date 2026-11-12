@@ -321,6 +321,54 @@ At `8624772`, with nothing left: 324, **5** (all false), 0. The e-norm is nearly
 auto-param helper. How much step 3 needs `semhash` depends on whether the renamed constant
 hides behind notation.
 
+### Step 2 without the structural hashes
+
+Measured 2026-11-11 with `stepSplit.py`, on every fixture and case study, to decide whether
+step 2 could ship in two halves (`CI_INTEGRATION.md`, *Step 2*): 2a without `t`, `te`, `nu`
+and `uo`, and 2b with them. Both are modelled with step 2's hold-backs, and set against the
+comparison with every field. In the two case studies reviewed item by item, #45536 at
+`72bf0a4` and #45735 at `9b01678`, every item that comparison flags was real.
+
+| | every field | 2b | 2a |
+|---|---|---|---|
+| flagged | 60 | 54 | 51 |
+| of those, flagged with every field too | 60 | 52 | 51 |
+
+**2a flags nothing that every field does not, and misses one item more than 2b.** Both miss
+8: the 7 aliases that resolve to the wrong declaration (5 in #45536 at `72bf0a4`, 2 in #45735
+at `9b01678`), which only `s` or `semhash` can see, and #38489's shuffle, which the hold-back
+silences. Without the hold-back step 2 flags the shuffle, since another name stating the old
+statement exactly is evidence, not noise; whether the hold-back keeps such a T4 is open.
+
+The ninth, which 2a alone misses, is #44425's `FP.instInhabitedRMode`, a derived instance that
+disappeared. Without `t`, a removed instance cannot be told from a renamed one, so 2a lists
+removed instances rather than flagging them (decided 2026-11-11). Flagged, they were 7 items, 6
+of them instances renamed: #45301's `SemigroupPEmpty` and `AddSemigroupPEmpty`, renamed into
+another module, and #45536's `ULift.nnnorm` and `NormedField.denselyOrdered_range_nnnorm`, in
+both of its recordings. 2b's `t` pairs all but the last, whose type mentions `nnnorm`; those two
+are 2b's extra flags. A removed instance beside an added one in the same module would miss
+#45301, and the attributes do not tell instances apart: nearly all have `instance:1000` and
+`instance_reducible`.
+
+**Pairing deprecated names by target alone** recovers 4 flags: #45735's deprecated aliases
+renamed at `9b01678`, `enorm_eq_nnnorm` → `eNorm_eq_nnnorm` and three more. Step 2 also asks
+that the two state the same, which needs `t`; without that test they read as deprecated names
+removed, flagged only past `--cutoff`. Without it, the pairing changes nothing in any other
+recording.
+
+**What 2a words differently, or does not list:**
+
+* 25 of its 27 "removed without a deprecation" are renames without an alias, which 2a cannot
+  name. #45865 at `dd66210` loses the hint that a new, already deprecated name was the alias
+  meant for one.
+* On 4 names, its deprecation warning (`protected` dropped, and on one also attributes not
+  carried over) is right but not the cause every field finds: an alias that resolves past a
+  `protected` target, so "write `protected alias`" fixes half of it. 2b says the same.
+* Universe reorders need `t`, since canonical positions correspond only where the types agree:
+  47 in 3 recordings, 45 of them #40964's. So does T4u: 3 in `40964-degen`. Both read as "no API
+  change" at 2a.
+* Instance renames, listed at 2b, are removals and additions at 2a.
+
 ### Rename chains
 
 Review of #45536's report turned up two problems with how it showed renames. Some statement
@@ -483,6 +531,24 @@ value, which saved 21% raw on `Mathlib.Order.Bounds.Basic`.
 Before the probes were hoisted, the dump took 13 s on the 273-declaration
 `Mathlib.Order.Bounds.Basic`, which looked fine, and was quadratic on `Mathlib`. The hoist was
 checked to leave the dump byte-identical.
+
+Step 2a's fields alone, from the first port's times: about 45 s more than step 1's dump (`l`
+25 s, `a` 7 s, `d` 4 s, the rest of the walk under 3 s, module rows 5 s), and about 6 MB
+gzipped against 2.7 MB. The structural hashes and the prologue are the rest. Not measured.
+
+### Where the dump's time lands in CI
+
+From mathlib4's own runs, 2026-11-11. `post_steps` starts the dump in the background, runs its
+other checks, and then waits for it. In #45710's dry run (`ci-api-jsonl-dry-run`, run
+43084283531), the other checks took 71 s from the dump's start, and step 1's dump had finished
+by then: at most 71 s on the runner, against 81–188 s on the laptop in different sessions.
+
+"Test and lint" starts when `post_steps` does, after the build. In 8 recent successful CI runs,
+`post_steps` finished between 112 s before and 23 s after it, 28 s before in the middle. So
+any dump that runs past the other checks by more than that slack makes `post_steps` the
+workflow's slowest job, and every second more lands on every run. Scaled as step 1's was,
+step 2's whole dumper (409 s) would make `post_steps` roughly 1.5 to 5 minutes longer, and
+2a's fields 15–40 s. Neither is measured on a runner yet.
 
 ### `semhash`
 

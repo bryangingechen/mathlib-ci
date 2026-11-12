@@ -1,8 +1,8 @@
 # API fingerprints in CI: the plan
 
-**Status, 2026-11-11:** step 1 of the *Rollout* has shipped, step 2 is planned, and steps 3–5
-are proposed. Where the work stands is in `STATUS.md`, how the prototype works in
-`DESIGN.md`, and the evidence in `FINDINGS.md`.
+**Status, 2026-11-11:** step 1 of the *Rollout* has shipped, step 2 is planned in two halves,
+2a and 2b, and steps 3–5 are proposed. Where the work stands is in `STATUS.md`, how the
+prototype works in `DESIGN.md`, and the evidence in `FINDINGS.md`.
 
 ## In short
 
@@ -98,9 +98,10 @@ Two behaviours change on the way:
 ## Rollout
 
 Each step is a mathlib-ci PR, plus a mathlib4 PR that moves the pinned commit in
-`get-mathlib-ci`. Step 2 is two such pairs, and the first pair's mathlib4 half is the pin move
-alone. Every step after the first ships something a reviewer can see. Each lands the
-comparator classes its fields support, rather than leaving the comparator for the end.
+`get-mathlib-ci`. Step 2 is two halves and four mathlib-ci PRs, of which only the wiring
+needs more in mathlib4 than the pin move. Every step after the first ships something a
+reviewer can see. Each lands the comparator classes its fields support, rather than leaving
+the comparator for the end.
 
 ### Step 1: JSONL in place of `decls.txt`, with no visible change
 
@@ -133,32 +134,66 @@ Decided here, because later steps depend on it:
   fails the comparison, as a missing or empty `decls.txt` does today. So a `schema` bump must
   keep reading the old schema for 90 days; a field-version bump needs nothing.
 
-### Step 2: the cheap tier, every field but `s`
+### Step 2: the cheap tier, every field but `s`, in two halves
 
 The `--entries` fields go into `dumpReasonableDecls.lean`, with `renderDelta.py` behind a
-label and always exiting 0. Classes:
+label and always exiting 0. **In two halves, split at the structural hashes** (decided
+2026-11-11):
 
-* removals with and without deprecation;
-* the deprecation checks, and deprecated modules;
-* attribute changes;
+* **2a:** `d`, `a`, `p`, `x`, `g`, `dep`, `al`, `rs` and `l`, and the module fields `dm`, `md`,
+  `imp` and `src`. Each is a read of an environment extension or a hash of a string.
+* **2b:** `t`, `te`, `nu` and `uo`, from the structural hasher and its prologue
+  (`canonicalArgOrders`): about 185 of the dumper's lines, its subtlest Lean, and nearly all
+  of its cost.
+* **Proposed:** `v` waits for step 4. The only class that reads it, definition bodies
+  changed, is held back until then (below), and it costs about 45 s of the walk and 1.0 MB
+  gzipped.
+
+Three reasons. The hasher is reviewed on its own. 2a's fields roughly fit in `post_steps`'s
+slack, and the hasher does not (`FINDINGS.md`, *Where the dump's time lands in CI*), so 2b's
+cost becomes a decision of its own, with time to make the hasher faster. And on every fixture
+and case study, 2a flags nothing that the comparison with every field does not, and 51 of the
+52 items that 2b flags and every field confirms (`FINDINGS.md`, *Step 2 without the
+structural hashes*; `stepSplit.py`).
+
+The comparator is written once, for both halves: a class runs only when both sides' headers
+list the fields it reads (`apiDump.comparable_fields`), so 2b's classes start when master's
+dump has 2b's fields and a PR's merge base does too. Classes at 2a:
+
+* removals with and without deprecation. A removed instance is listed, not flagged, since
+  without `t` it cannot be told from a renamed one (decided 2026-11-11), and **proposed:** the
+  heading says "removed or renamed", since 25 of the 27 in the recordings were renames;
+* the deprecation checks but the first, and deprecated modules. **Proposed:** a deprecated
+  alias renamed is paired by deprecation target alone, which needs no `t` and recovers all 4
+  recorded;
+* attribute changes, docstring changes and `protected`;
+* generated declarations, and auxiliary declarations among the noise;
+* additions and moves.
+
+Added at 2b:
+
+* renames paired by type hash, with the classes that need the pairing: renamed without an
+  alias, an alias made under another name, instances renamed, auto-named instances renamed
+  (noise). A removed instance is flagged again;
 * universe parameters reordered, from `uo`, which reads only the type, and so needs nothing
-  beyond the `--entries` import (`DESIGN.md`, *Hashing*);
+  beyond the `--entries` import (`DESIGN.md`, *Hashing*). It needs `t` all the same: canonical
+  positions correspond only where the types agree;
 * statements changed only in their universes (T4u), from `te` and `nu`, likewise: a
-  de-generalisation is listed from the first visible step;
-* generated declarations;
-* renames paired by type hash;
+  de-generalisation is listed from 2b;
+* the first deprecation check, where it does not wait for step 4 (below);
 * the noise folding.
 
 Hold back "statement changed under the same name". Without `s`, instance-path differences
 (T2) read as changes. A statement whose `te` is the same is not one of them: it is listed as
-T4u at step 2.
+T4u at step 2b.
 
 Two fields say where things are rather than what they are, for links from the comment into
 the PR's diff (`DESIGN.md`, *Links to the source*): `l`, the line of each declaration, and
-`src`, a hash of each module's source file. `decls-diff.yml` then passes `--pr` (from
-`pr_number.txt`), `--sha` and `--base-sha` to the comparison, which already knows both
-commits. `l` adds about 9 bytes to each of the 352k rows, about 3 MB before compression, and
-`src` reads every source file once. Neither has been measured on all of `Mathlib`.
+`src`, a hash of each module's source file. They ship at 2a (decided 2026-11-11). `decls-diff.yml` then passes
+`--pr` (from `pr_number.txt`), `--sha` and `--base-sha` to the comparison, which already knows
+both commits. `l` adds about 9 bytes to each of the 352k rows, about 3 MB before compression,
+and `src` reads every source file once: on all of `Mathlib`, `l` 1.1 MB gzipped and no time
+of its own, `src` about 5 s and 0.1 MB (`FINDINGS.md`, *The step-2 dumper on `Mathlib`*).
 
 `te` and `nu`, for T4u, cost more. On the 6,109 declaration rows of the fixtures they added
 34 bytes a row, 13 gzipped: +38% on a dump without `s`, +23% with it. At 352k rows that is
@@ -192,61 +227,73 @@ body mentions, so that the comparator can excuse references to names the PR rena
 second was measured (`FINDINGS.md`, *Constants a statement mentions*): about 4.5 MB gzipped
 for the types alone, against 2.7 MB for all of step 1's `api.jsonl`, and step 4's `semhash`
 would supersede it. **The user chose the first on 2026-11-11, to keep the PRs smaller to
-review.** At step 2, then:
+review.** At step 2b, then:
 
 * "definition bodies changed" is not reported;
 * **proposed:** the first deprecation check still passes T1 and flags T4u, since neither can
   come from a renamed name (`te` hashes names too), and says nothing only when `te` differs as
-  well;
-* **proposed:** the comment says which checks wait for step 4.
+  well. Modelled so, it also silences #38489's shuffle, which another name stating the old
+  statement exactly makes evidence rather than noise; whether such a T4 is kept is open;
+* **proposed:** the comment says which checks wait for step 2b or step 4.
 
-**Two PRs, the dumper first** (decided 2026-11-11):
+**The PRs, in order** (decided 2026-11-11, from the two of the first plan):
 
-1. **The dumper** (mathlib-ci): the `--entries` fields in `dumpReasonableDecls.lean`, each in
-   the header with a version, and `apiDump.py` reading them. Nothing compares them yet, so
-   nothing visible changes. mathlib4 needs only the pin moved, since `--out-dir` already
-   uploads whatever the dumper writes.
-2. **The comparator** (mathlib-ci): `compareApi.py` and `renderDelta.py` beside
-   `declsDiff.py`, the fixtures in `tests/` with headers, and the action running them when
-   asked and exiting 0. In mathlib4, `decls-diff.yml` checks the label and passes `--pr`,
-   `--sha` and `--base-sha`, and the pin moves. The two scripts are about 1,900 lines before
-   tests, so this may be two PRs: the comparator with its tests, then the renderer and the
-   wiring.
+1. **2a's dumper** (mathlib-ci): 2a's fields in `dumpReasonableDecls.lean`, each in the header
+   with a version, and `apiDump.py` reading them. Nothing compares them yet, so nothing
+   visible changes. mathlib4 needs only the pin moved, since `--out-dir` already uploads
+   whatever the dumper writes, and `update_dependencies.yml` moves it every week anyway.
+2. **The comparator** (mathlib-ci): `compareApi.py` beside `declsDiff.py`, with its classes
+   gated by the headers' fields, and the fixtures in `tests/` with headers. Not yet called.
+3. **The renderer and the wiring**: `renderDelta.py`, and the action running both when asked
+   and exiting 0. In mathlib4, `decls-diff.yml` checks the label and passes `--pr`, `--sha`
+   and `--base-sha`, and the pin moves. The first visible step. 2 and 3 may be one PR: the two
+   scripts are about 1,900 lines before tests.
+4. **2b's dumper** (mathlib-ci): the hasher, with whatever makes it fast enough. Any time
+   after 1, and needing no comparator change. If it lands before 3, universe changes are in
+   the first visible step after all.
 
-The dumper goes first because a comparison's base side is master's artifact: the sooner master
+The dumpers go first because a comparison's base side is master's artifact: the sooner master
 writes the fields, the sooner a PR's merge base has them. And from then on every PR's artifact
-is a dump of all of `Mathlib` with step 2's fields, to try the comparator on without building
+is a dump of all of `Mathlib` with those fields, to try the comparator on without building
 anything.
 
-Before the dumper PR:
+Before 2a's dumper PR:
 
+* **Split the branch.** `api-fingerprint/dumper` has every field (`STATUS.md`): take 2b's out
+  of it, and record the test dump again.
 * **Measure** on all of `Mathlib`, first on the laptop, then on a hosted runner, from a
   mathlib4 branch with the pin at the dumper's branch, as #45710's dry run did. It has to fit
   `post_steps`'s 30-minute timeout without making `post_steps` the CI workflow's slowest path
-  (*Cost*). `l` and `src` ship in this PR (decided 2026-11-11, from the laptop's numbers). Measure before merging in
-  mathlib-ci, not before the mathlib4 PR: `update_dependencies.yml` moves mathlib4's pin
-  every week by itself. The laptop's numbers are in (*Cost*); the hosted runner's are not.
-* **Two cheap changes first.** The prologue (*Cost*), and a 32-bit `te`, which is only
-  compared for equality (above). Both agreed on 2026-11-11, and both done: the prologue was
-  `canonicalArgOrders`, 95 s on `Mathlib`; with the hasher's memo, the dump went from 641 s
-  to 409 s, byte-identical (`FINDINGS.md`).
+  (*Cost*). Measure before merging in mathlib-ci, not before the mathlib4 PR:
+  `update_dependencies.yml` moves mathlib4's pin every week by itself.
 * **Proposed: an extension that reads as empty drops the fields it feeds.** After a toolchain
   bump, an `--entries` read can silently return nothing (`DESIGN.md`, *Two ways to import*).
   Failing the dump would fail mathlib's toolchain-bump PRs. Instead the dumper leaves those
   fields out of the header, so they are not compared, and this repository's smoke check
-  (*A compile check in this repository*) reports it.
+  (*A compile check in this repository*) reports it. The branch already does this.
 * **Not needed first:** the dumper changes in `STATUS.md`'s *When a PR calls for it*
   (`@[to_fun]` in `x`; `simp` priority, phase and `←`, and `ext` priority, in `a`). Each can
   follow as a version bump of its field.
+
+Before 2b's dumper PR:
+
+* **Make the hasher cheaper.** Two changes are done: the prologue was `canonicalArgOrders`, 95 s
+  on `Mathlib`, and with a memo in the hasher the whole dump went from 641 s to 409 s,
+  byte-identical (`FINDINGS.md`). Next, a profile: `semantic_hash` hashes all 753k constants,
+  proofs included, in 65 s on one core and 19 s on four, by its own benchmarks on another
+  machine, and this hasher spends several times longer on half as many without proofs. Then,
+  if needed, hashing declarations in parallel: the runner has four cores.
+* **Measure** as for 2a, and decide what its cost is worth.
 
 Before the comparator PR:
 
 * **Run it on dumps of all of `Mathlib`.** Every recording dumps only the modules its PR
   touches (`DEVELOPING.md`, *Recording a fixture*). How long `compareApi.py` takes and how
   much memory it needs on 352k rows a side are unmeasured, and so is what unchanged downstream
-  modules add. Once the dumper has landed, live PRs' artifacts serve.
-* **The hold-backs above**, and the comparator changes queued in `STATUS.md` (*To do, in
-  order*). The `since` check against the PR's start needs that date from `decls-diff.yml`.
+  modules add. Once 2a's dumper has landed, live PRs' artifacts serve.
+* **The gating by fields**, which `stepSplit.py` models, and the hold-backs above, and the
+  comparator changes queued in `STATUS.md` (*To do, in order*). The `since` check against the
+  PR's start needs that date from `decls-diff.yml`.
 * **Headers for the fixtures** (`STATUS.md`, *To do*).
 * **The label's name**, and whether to show the demo to contributors first: maintainers'
   calls.
@@ -265,11 +312,22 @@ Upstream into `semantic_hash`'s `export` first:
 * a module-root filter like the one `duplicates` has;
 * a report that its hashes move with the order of a `max`'s arguments and of a constant's
   universe arguments, which `t` now ignores (`FINDINGS.md`, *Moves rename universes*).
+  **Proposed:** the `max` half as a PR rather than a report. `semantic_hash` says its hashes
+  do not move when universe parameters are renamed, and #45302 shows they do; `t` already
+  hashes a `max`'s arguments as a multiset. The order of a constant's universe arguments is
+  arguable, since callers write `foo.{u, v}`, so that half stays a question.
+
+**Discussed, not decided:** `semantic_hash`'s `HashOptions` could take this repository's other
+choices as options rather than hooks, which would sit in its inner loop: a constant mentioned
+hashed by its name, as `t` and `v` do, rather than by its own hash; universe levels erased, as
+`te` does; and proofs erased wherever they occur. `t`, `te` and `v` would then be settings of
+one engine, which hashes in parallel. They stay in the dumper even so: anything from
+`semantic_hash` is skipped when it does not build, and `t` is what step 2b has without it.
 
 Then build it per toolchain in `post_steps`. Skip it, saying so in the comment, when it does
 not build: `semantic_hash` pins v4.32.0 and mathlib moves faster. This step unlocks T1s,
 rename pairing across renamed dependencies (#38489) and the proof-only shape, and the two
-checks step 2 holds back: definition bodies changed, and the first deprecation check where
+checks step 2b holds back: definition bodies changed, and the first deprecation check where
 `te` differs. The upstream
 work can start now.
 
@@ -297,16 +355,24 @@ measurable (2.7 MB gzipped).
 
 **The step-2 dumper, measured on the laptop** (`FINDINGS.md`, *The step-2 dumper on
 `Mathlib`*): 409 s against step 1's 188 s, with the import still 40 s; 14.4 MB gzipped
-against 2.7 MB; `declsDiff.py` at 807 MB against 404 MB. Not yet on a hosted runner.
+against 2.7 MB; `declsDiff.py` at 807 MB against 404 MB. Not yet on a hosted runner. Step
+2a's fields alone, from the same run's times: about 45 s more than step 1's, and about 6 MB
+gzipped, not measured.
 
 **Where the time lands.** The dump already runs in a job of its own after the build, fetching
 the PR's oleans from the cache: that job is `post_steps`. The limits are:
 
 * that job's 30-minute timeout;
-* a GitHub-hosted runner, slower per core than the laptop these numbers come from;
-* the CI workflow's total duration, which gates the comment.
+* a GitHub-hosted runner. It did step 1's dump in at most 71 s, against 81–188 s on the
+  laptop, so it may not be slower;
+* the CI workflow's total duration, which gates the comment. `post_steps` starts the dump in the
+  background and waits for it after its other checks, which take about 71 s; in 8 recent runs
+  it then finished between 112 s before and 23 s after "Test and lint", which starts with it.
+  Past that slack, every second of dump lands on every run (`FINDINGS.md`, *Where the dump's
+  time lands in CI*). Scaled as step 1's was, all of step 2's fields would add roughly 1.5 to 5
+  minutes to `post_steps`, and 2a's 15–40 s.
 
-So measure on a hosted runner before choosing.
+So measure on a hosted runner before choosing. That is why step 2 is split at the hasher.
 
 **`--pp` on PRs could be scoped.** It is needed only for declarations whose type hash
 differs. Master pushes would dump `s` for everything, since any master commit may become a

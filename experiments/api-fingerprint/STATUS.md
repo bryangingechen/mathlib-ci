@@ -11,11 +11,13 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
   #45710, as `7b1df80a1fe` on 2026-11-11, which moves the `get-mathlib-ci` pin to `42b31a4` and
   switches both workflows to the dump directory.
-* **Step 2** is planned as two PRs, the dumper first (`CI_INTEGRATION.md`, *Step 2*).
-  Definition bodies changed, and the first deprecation check where `te` differs, wait for
-  step 4; the user chose that "to keep the reviewing surface smaller". The dumper PR is ready
-  on a local branch (tier 1). **Next:** its hosted-runner measurement and the PR itself wait
-  on the user's go-ahead to push; meanwhile tier 2, from the warning box's links.
+* **Step 2** is planned in two halves, split at the structural hashes (decided 2026-11-11;
+  `CI_INTEGRATION.md`, *Step 2*): 2a, every `--entries` field but `t`, `te`, `nu`, `uo` and
+  `v`, then 2b with the hasher. Four mathlib-ci PRs: 2a's dumper, the comparator, the renderer
+  and wiring, and 2b's dumper. Definition bodies changed, and the first deprecation check where
+  `te` differs, wait for step 4; the user chose that "to keep the reviewing surface smaller".
+  The dumper branch has every field (tier 1). **Next:** split it, then measure 2a and open its
+  PR, which wait on the user's go-ahead to push.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   11 case-study recordings of 6 PRs, 300 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
@@ -24,33 +26,67 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
 
 ## To do, in order
 
-Agreed with the user on 2026-11-11, and rewritten the same day for step 2's plan. **Proposed**
+Agreed with the user on 2026-11-11, and rewritten the same day for step 2's plan and again
+for its split. **Proposed**
 marks an answer shown and not objected to, which is not the same as decided: confirm it
 before making it. Commit each item when it is done, with this file updated in the same commit
 (`DEVELOPING.md`, *Committing*).
 
-**1. Before step 2's dumper PR.** The reasons are in `CI_INTEGRATION.md`, *Step 2*.
+**1. Before step 2a's dumper PR.** The reasons are in `CI_INTEGRATION.md`, *Step 2*.
 
 * **The dumper is on mathlib-ci's `api-fingerprint/dumper`**, local, in
   `.worktrees/api-dumper`: `b4182b8`, every `--entries` field in `dumpReasonableDecls.lean` at
   version 1, empty values left out (`apiDump.EMPTY`, `apiDump.value`), an extension read as
   empty leaving its fields out of the header, the test dump recorded again at `079459b1486`;
   and `2df934b`, a weekly smoke check against mathlib4 master. 117 tests. On
-  `Order.Bounds.Basic` every field agrees with the prototype's `--entries` dump.
-* **Measured on the laptop** (`FINDINGS.md`, *The step-2 dumper on `Mathlib`*): 409 s against
-  step 1's 188 s, 14.4 MB gzipped against 2.7 MB. The prologue, `canonicalArgOrders`, and the
-  hasher are made fast there, byte-identical; `apiFingerprint.lean` keeps the naive versions.
-  `l` and `src` ship in it (decided 2026-11-11): `l` costs no measurable time and 1.1 MB
-  gzipped (its 25 s in the timing was first-touch cost the walk pays anyway), `src` about 5 s
-  and 0.1 MB. **Next:** a hosted runner, from a mathlib4 branch with the pin at the dumper's
-  branch, which needs both branches pushed. Asked on 2026-11-11: not yet.
-* **Open the PR.** mathlib4's half is the pin move alone.
+  `Order.Bounds.Basic` every field agrees with the prototype's `--entries` dump. mathlib-ci's
+  master is still `42b31a4`, and mathlib4's toolchain still v4.36.0-rc2.
+* **Split it.** 2a keeps `d`, `a`, `p`, `x`, `g`, `dep`, `al`, `rs`, `l` and the module fields;
+  `t`, `te`, `nu`, `uo`, the hasher and `canonicalArgOrders` go to a branch of their own for
+  2b. **Proposed:** `v` waits for step 4 rather than ship in 2b, since only a class held back
+  until then reads it. Record the test dump again, and check every field still agrees with
+  the prototype's.
+* **Measure 2a** on the laptop (from the first port's times about 45 s more than step 1's
+  dump and about 6 MB gzipped), then on a hosted runner, from a mathlib4 branch with the pin
+  at the dumper's branch, which needs both branches pushed. Asked on 2026-11-11: not yet.
+  `FINDINGS.md`, *Where the dump's time lands in CI*, says what to compare against.
+* **Proposed, and already in the branch:** an extension read as empty leaves its fields out of
+  the header (`CI_INTEGRATION.md`, *Step 2*).
+* **Open the PR.** mathlib4's half is the pin move alone, and `update_dependencies.yml` moves
+  the pin every week anyway.
+
+**1b. Before step 2b's dumper PR.**
+
+* **Measured on the laptop** with every field (`FINDINGS.md`, *The step-2 dumper on
+  `Mathlib`*): 409 s against step 1's 188 s, 14.4 MB gzipped against 2.7 MB. The prologue,
+  `canonicalArgOrders`, and the hasher are made fast there, byte-identical;
+  `apiFingerprint.lean` keeps the naive versions. `l` and `src` ship in 2a (decided
+  2026-11-11): `l` costs no measurable time and 1.1 MB gzipped (its 25 s in the timing was
+  first-touch cost the walk pays anyway), `src` about 5 s and 0.1 MB.
+* **Profile the hasher.** `semantic_hash` hashes all 753k constants, proofs included, in 65 s
+  on one core by its own benchmarks, on another machine; this hasher spends several times
+  longer on half as many. Find out whether it is the memo's scope, the level normalisation or
+  the proof-erasure lookup, then hash declarations in parallel if it is still too slow: the
+  runner has four cores.
+* **Measure on a hosted runner** as for 2a. Scaled as step 1's was, the whole dumper would make
+  `post_steps` roughly 1.5 to 5 minutes longer, past its slack in every recent run.
 
 **2. Before step 2's comparator PR.**
 
-* **The hold-backs** in `compareApi.py`, with the proposed parts as `CI_INTEGRATION.md`
-  marks them. `comparable_fields` (`apiDump.py`) decides which classes a pair of dumps
-  supports. The step-2 counts in `FINDINGS.md` and the write-ups change with it.
+* **The gating by fields, and the hold-backs,** in `compareApi.py`, with the proposed parts as
+  `CI_INTEGRATION.md` marks them. `comparable_fields` (`apiDump.py`) decides which classes a
+  pair of dumps supports, so that the one comparator serves 2a and 2b. `stepSplit.py` models
+  what it should do, outside `compareApi.py`; once it is code, the script can go. The step-2
+  counts in `FINDINGS.md` and the write-ups change with it. At 2a:
+  * a removed instance is listed, not flagged, since without `t` it cannot be told from a
+    renamed one. **Decided** 2026-11-11: its flag comes with 2b. #44425's
+    `FP.instInhabitedRMode` waits for it;
+  * a deprecated alias renamed is paired by deprecation target alone. **Not decided.**
+    Proposed: yes; it recovers the 4 recorded and changes nothing else;
+  * "removed without a deprecation" reads "removed or renamed". **Not decided.** Proposed: yes;
+    25 of the 27 recorded are renames;
+  * whether step 2b's hold-back keeps a T4 when another name states the old statement exactly,
+    as #38489's shuffle does. **Not decided**, and no answer proposed.
 * **Comparator changes from #45735**, each small (`data/case-studies/45735/README.md`, *What
   it says about the tool*):
   * word a rename whose alias went to a neighbour as a rename, in the loop that pairs a
@@ -101,12 +137,18 @@ before making it. Commit each item when it is done, with this file updated in th
 **4. Small, any time.**
 
 * **Check in the re-dump tools.** Every recording was dumped again on 2026-11-11 with scripts
-  kept only in that session's scratch directory, which `/private/tmp` does not keep:
-  `redump.sh` (runs `runPR.sh` per recording from frozen copies of the scripts, the v4.35 ones
-  with the patched dumper) and `rebuild.py` (checks a recording against its re-dump, field by
-  field, prunes a case study again with `pruneDumps.keep_set`, and checks that the pair
-  classifies as the full re-dump does). `DEVELOPING.md`, *Gotchas*, describes the method;
-  the next re-dump would be quicker with them in this directory.
+  kept only in that session's scratch directory: `redump.sh` (runs `runPR.sh` per recording
+  from frozen copies of the scripts, the v4.35 ones with the patched dumper) and `rebuild.py`
+  (checks a recording against its re-dump, field by field, prunes a case study again with
+  `pruneDumps.keep_set`, and checks that the pair classifies as the full re-dump does). Late on
+  2026-11-11 both were still in
+  `/private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/5be41e25-864f-46a6-8eb6-d6a90802a4e3/scratchpad/`,
+  which is not kept. `DEVELOPING.md`, *Gotchas*, describes the method; the next re-dump would
+  be quicker with them in this directory.
+* **`semantic_hash`'s `max`.** Its hashes move when universe parameters are renamed, because
+  Lean orders a `max`'s arguments by name (#45302). **Proposed:** a PR there rather than the
+  report `CI_INTEGRATION.md`'s step 4 lists. Its `HashOptions` taking this repository's
+  choices as options was discussed, not decided (*Step 4*).
 
 **5. When a PR calls for it.** Each needs the dumper changed, or every recording dumped again,
 and no recorded PR is waiting on one. Once the dumper PR has landed, each dumper change is also
@@ -162,7 +204,12 @@ What was made, briefly; the commits and the write-ups have the rest.
   on a mathlib-ci branch, with the smoke check, and measured on all of `Mathlib`: 641 s, then
   409 s with a memoising hasher. #45865 re-recorded at `63b3dea`, after a reviewer turned the posted
   item into a suggestion and the author applied it: 76 deprecations, the one item noise, an
-  alias's generated docstring read as one not carried over.
+  alias's generated docstring read as one not carried over. Step 2 split at the structural
+  hashes into 2a and 2b, from `stepSplit.py`: on every recording, 2a flags nothing that every
+  field does not, and 51 of the 52 items 2b flags that every field also does. Removed
+  instances wait for 2b to be flagged. From mathlib4's runs, `post_steps` finishes up to 2
+  minutes before "Test and lint", and after it in 3 of 8, so step 2's whole dumper would slow
+  every run.
 
 ## Environment
 

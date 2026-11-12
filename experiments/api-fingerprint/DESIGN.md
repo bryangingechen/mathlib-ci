@@ -33,31 +33,31 @@ byte 352k times. So is `nu` when it is 0.
 | `n` | declaration name | no | 1 |
 | `k` | kind: `thm` / `def` / `ax` / `ind` / `ctor` / `rec` / `opaq` / `quot` | no | 1 |
 | `m` | defining module | no | 1 |
-| `t` | normalised type hash (*Hashing*) | no | 2 |
-| `te` | the type hash with every universe level erased (*Hashing*), 32 bits: the same `te` and a different `t` mean only the universes changed | no | 2 |
-| `v` | value hash, normalised as `t` is; `null` for theorems, whose proofs are irrelevant here | no | 2 |
-| `d` | hash of the docstring with leading and trailing whitespace trimmed; `null` if undocumented | no | 2 |
-| `a` | sorted list of probed attributes, with their API-relevant parameters folded in (*Attributes*) | no, with `--entries` | 2 |
-| `p` | `protected`? | no | 2 |
-| `x` | translation provenance: the declaration this one is a translation of (*Provenance*) | no, with `--entries` | 2 |
-| `g` | looks attribute-generated (*Provenance*) | no | 2 |
-| `dep` | `{to, since, text}` from `@[deprecated]` | no | 2 |
-| `al` | `{k, of}` from Batteries' `alias` registry (`aliasExt`); `k` is `plain`, `forward` or `reverse` (`Iff` aliases) | no | 2 |
-| `rs` | `true` for a reserved name realised on demand (`foo.eq_1`, `foo.congr_simp`, …) | no, with `--entries` (see below) | 2 |
-| `nu` | the number of universe parameters, left out when 0 | no | 2 |
-| `uo` | `{d, p}`, when the universe parameters are not declared in canonical order (*Hashing*): the declared names `d`, which is what `foo.{a, b}` binds, and the canonical position of each, `p`. `TopModuleCat.Hom.hom.{v, u}`, whose type mentions `u` first, has `{"d": ["v", "u"], "p": [1, 0]}` | no | 2 |
+| `t` | normalised type hash (*Hashing*) | no | 2b |
+| `te` | the type hash with every universe level erased (*Hashing*), 32 bits: the same `te` and a different `t` mean only the universes changed | no | 2b |
+| `v` | value hash, normalised as `t` is; `null` for theorems, whose proofs are irrelevant here | no | 4 (proposed) |
+| `d` | hash of the docstring with leading and trailing whitespace trimmed; `null` if undocumented | no | 2a |
+| `a` | sorted list of probed attributes, with their API-relevant parameters folded in (*Attributes*) | no, with `--entries` | 2a |
+| `p` | `protected`? | no | 2a |
+| `x` | translation provenance: the declaration this one is a translation of (*Provenance*) | no, with `--entries` | 2a |
+| `g` | looks attribute-generated (*Provenance*) | no | 2a |
+| `dep` | `{to, since, text}` from `@[deprecated]` | no | 2a |
+| `al` | `{k, of}` from Batteries' `alias` registry (`aliasExt`); `k` is `plain`, `forward` or `reverse` (`Iff` aliases) | no | 2a |
+| `rs` | `true` for a reserved name realised on demand (`foo.eq_1`, `foo.congr_simp`, …) | no, with `--entries` (see below) | 2a |
+| `nu` | the number of universe parameters, left out when 0 | no | 2b |
+| `uo` | `{d, p}`, when the universe parameters are not declared in canonical order (*Hashing*): the declared names `d`, which is what `foo.{a, b}` binds, and the canonical position of each, `p`. `TopModuleCat.Hom.hom.{v, u}`, whose type mentions `u` first, has `{"d": ["v", "u"], "p": [1, 0]}` | no | 2b |
 | `s` | pretty-printed type, with `--pp` only; feeds the T2 and T3 screens | **yes** | 3 |
-| `l` | the line of the declaration's name (its `selectionRange`); for a generated declaration, the line of the attribute that made it. Left out when there is no declaration range, as for `ctorIdx` and `noConfusionType` | no | 2 |
+| `l` | the line of the declaration's name (its `selectionRange`); for a generated declaration, the line of the attribute that made it. Left out when there is no declaration range, as for `ctorIdx` and `noConfusionType` | no | 2a |
 
 Then one row per module under the roots:
 
 | key | meaning | rollout step |
 |---|---|---|
 | `mod` | module name | 1 |
-| `dm` | `{since, text}` from `deprecated_module`, or `null` | 2 |
-| `md` | hash of the module docstrings, each trimmed, or `null` if there are none | 2 |
-| `imp` | the module's imports, for deprecated modules only, where they name the replacement | 2 |
-| `src` | hash of the module's source file, found through `LEAN_SRC_PATH`, or `null` if it is not there | 2 |
+| `dm` | `{since, text}` from `deprecated_module`, or `null` | 2a |
+| `md` | hash of the module docstrings, each trimmed, or `null` if there are none | 2a |
+| `imp` | the module's imports, for deprecated modules only, where they name the replacement | 2a |
+| `src` | hash of the module's source file, found through `LEAN_SRC_PATH`, or `null` if it is not there | 2a |
 
 `l` and `src` say where a declaration is, not what it is (`LOCATION_FIELDS` in
 `compareApi.py`). Nothing compares them, since any edit above a declaration moves its line.
@@ -396,34 +396,34 @@ belongs to a shape component, or to none for noise.
 
 | class | component | flagged for attention | rollout step |
 |---|---|---|---|
-| removed without deprecation | removals | always; worded as a decision for instances, and says so when a generated name's source lost its attribute | 2 |
-| renamed without a deprecated alias | removals | always; names a new, already deprecated name that points at the rename's target | 2 |
-| deprecated alias made under another name (the old name has none) | removals | always | 2 |
-| deprecated alias renamed (an older alias's name is gone, and a new one arrives deprecated) | removals | always; past the `--cutoff`, worded as removing the new name | 2 |
-| modules deleted without `deprecated_module` | removals | always | 2 |
+| removed without deprecation | removals | always; worded as a decision for instances, and says so when a generated name's source lost its attribute | 2a; instances flagged from 2b |
+| renamed without a deprecated alias | removals | always; names a new, already deprecated name that points at the rename's target | 2b |
+| deprecated alias made under another name (the old name has none) | removals | always | 2b |
+| deprecated alias renamed (an older alias's name is gone, and a new one arrives deprecated) | removals | always; past the `--cutoff`, worded as removing the new name | 2a, paired by target alone (proposed); 2b |
+| modules deleted without `deprecated_module` | removals | always | 2a |
 | statements changed under the same name (T4) | statement changes | when the old statement moved to another name; otherwise listed first, open, with a diff | 3 (held back in step 2) |
 | binders permuted under the same name (T3) | binder permutations | no | 3 |
 | arguments reordered under the same name (T3r) | binder permutations | no | 3 |
-| universe parameters reordered under the same name (*Statement tiers*) | universe reorders | no | 2 |
-| statements changed only in their universes (T4u) | statement changes | no; listed open, with a diff when the printed types differ | 2 |
-| definition bodies changed | statement changes | no | 2 |
-| attribute-generated → hand-written | statement changes | no | 2 |
-| newly deprecated | deprecations | when a deprecation check fails (below) | 2 |
-| older deprecations re-pointed | deprecations | no | 2 |
-| aliases re-pointed (plain aliases, deprecated on neither side) | alias changes | no | 2 |
-| deprecation withdrawn | deprecations | always | 2 |
-| modules newly deprecated | deprecations | when the `since` check fails | 2 |
-| removed, were deprecated | deprecation removal | with `--cutoff`, if deprecated after it | 2 |
-| deprecated modules deleted | deprecation removal | no | 2 |
-| new declarations, new modules | additions | no | 2 |
-| new modules made of moved declarations; moved to another module | moves | no | 2 |
-| attributes changed | attribute changes | no | 2 |
-| docstrings changed; module docstrings changed | docstring changes | a lost declaration docstring (a lost module docstring is not flagged) | 2 |
-| `protected` changed | visibility changes | no | 2 |
-| instances renamed without a deprecated alias (hand-named before or after) | instance renames | no | 2 |
-| hand-written → attribute-generated | de-duplication | no | 2 |
+| universe parameters reordered under the same name (*Statement tiers*) | universe reorders | no | 2b |
+| statements changed only in their universes (T4u) | statement changes | no; listed open, with a diff when the printed types differ | 2b |
+| definition bodies changed | statement changes | no | 4 (held back until then) |
+| attribute-generated → hand-written | statement changes | no | 2a |
+| newly deprecated | deprecations | when a deprecation check fails (below) | 2a; the first check 2b |
+| older deprecations re-pointed | deprecations | no | 2a |
+| aliases re-pointed (plain aliases, deprecated on neither side) | alias changes | no | 2a |
+| deprecation withdrawn | deprecations | always | 2a |
+| modules newly deprecated | deprecations | when the `since` check fails | 2a |
+| removed, were deprecated | deprecation removal | with `--cutoff`, if deprecated after it | 2a |
+| deprecated modules deleted | deprecation removal | no | 2a |
+| new declarations, new modules | additions | no | 2a |
+| new modules made of moved declarations; moved to another module | moves | no | 2a |
+| attributes changed | attribute changes | no | 2a |
+| docstrings changed; module docstrings changed | docstring changes | a lost declaration docstring (a lost module docstring is not flagged) | 2a |
+| `protected` changed | visibility changes | no | 2a |
+| instances renamed without a deprecated alias (hand-named before or after) | instance renames | no | 2b |
+| hand-written → attribute-generated | de-duplication | no | 2a |
 | proofs changed (statement unchanged) | proof changes | no | 4 |
-| auto-named instances renamed (`instFoo → instFooBar`); T2 differences; auxiliary declarations realised on demand | — (noise, collapsed) | never | 2; T2 differences 3 |
+| auto-named instances renamed (`instFoo → instFooBar`); T2 differences; auxiliary declarations realised on demand | — (noise, collapsed) | never | 2b; auxiliary declarations 2a; T2 differences 3 |
 
 How differences are assigned:
 
@@ -453,9 +453,10 @@ How differences are assigned:
   and states the same. A rename's find-and-replace does this to older aliases whose own names
   hold the old word: #45735 renamed `enorm_eq_nnnorm`, deprecated six days before, to
   `eNorm_eq_nnnorm`. The item is the old name's, and neither half is counted elsewhere. At
-  rollout step 2 the halves never state the same, since the rename changes the type hash, so
-  two plain aliases each with its target's type hash on its own side also pair. Of two
-  candidates, the one with the old `since` is taken.
+  rollout step 2b the halves never state the same, since the rename changes the type hash, so
+  two plain aliases each with its target's type hash on its own side also pair. At 2a, with no
+  type hash, the target alone would pair them (**proposed**; `FINDINGS.md`, *Step 2 without
+  the structural hashes*). Of two candidates, the one with the old `since` is taken.
 * **Each old name is described by two pointers** (`FINDINGS.md`, *Rename chains*): where it
   points now, and which name states its old statement. When a deprecated alias's statement
   changed (T4) and a new name states the old one, that name is the likely intended target.
@@ -508,7 +509,8 @@ How differences are assigned:
 
 For each new deprecation, the comparator checks what a reviewer checks today:
 
-* **The old name still states what it stated at the merge base.** T1, T1s and T2 pass; T3r,
+* **The old name still states what it stated at the merge base** (from rollout step 2b, and
+  where `te` differs, step 4). T1, T1s and T2 pass; T3r,
   T3, T4u and T4 are flagged. Universes declared in another order are noted, not flagged: "the old
   name's universes `.{u, v}` → `.{v, u}`". Lean's own `+typeChanged` warning cannot make this check: it compares the
   alias with its target, both in the head environment, so a rename that also changed the
@@ -632,7 +634,7 @@ Beyond the tier weaknesses above:
   docstring is *correct* is not.
 * "Definition bodies changed" cannot tell a defeq rebuild through the dual from a real change.
   Without `--sem` it also fires for a body that mentions a renamed constant outside a proof
-  (#45301), which matters for rollout step 2 (`CI_INTEGRATION.md`).
+  (#45301), which is why rollout step 2b holds it back (`CI_INTEGRATION.md`).
 * There is no axiom or `sorryAx` check.
 * Names inside a note (an alias's target, "now states what `foo` did") are not linked.
 * Deprecated aliases of names that were `to_additive` or `to_dual` translations of each other
