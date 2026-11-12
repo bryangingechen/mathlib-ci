@@ -149,8 +149,9 @@ label and always exiting 0. **In two halves, split at the structural hashes** (d
   changed, is held back until then (below), and it costs about 45 s of the walk and 1.0 MB
   gzipped.
 
-Three reasons. The hasher is reviewed on its own. 2a's fields roughly fit in `post_steps`'s
-slack, and the hasher does not (`FINDINGS.md`, *Where the dump's time lands in CI*), so 2b's
+Three reasons. The hasher is reviewed on its own. 2a's fields fit in `post_steps`'s slack,
+and the hasher does not, measured on hosted runners (`FINDINGS.md`, *Where the dump's time
+lands in CI*), so 2b's
 cost becomes a decision of its own, with time to make the hasher faster. And on every fixture
 and case study, 2a flags nothing that the comparison with every field does not, and 51 of the
 52 items that 2b flags and every field confirms (`FINDINGS.md`, *Step 2 without the
@@ -261,11 +262,10 @@ Before 2a's dumper PR:
 
 * **Split the branch.** Done 2026-11-12: `api-fingerprint/dumper` has 2a's fields, and
   `api-fingerprint/hasher`, stacked on it, 2b's, with `v` its last commit (`STATUS.md`).
-* **Measure** on all of `Mathlib`, first on the laptop, then on a hosted runner, from a
-  mathlib4 branch with the pin at the dumper's branch, as #45710's dry run did. It has to fit
-  `post_steps`'s 30-minute timeout without making `post_steps` the CI workflow's slowest path
-  (*Cost*). Measure before merging in mathlib-ci, not before the mathlib4 PR:
-  `update_dependencies.yml` moves mathlib4's pin every week by itself.
+* **Measure.** Done 2026-11-12, on the laptop and on hosted runners, from mathlib4 branches
+  with the pin at the dumper's branches, as #45710's dry run did (*Cost*). 2a's dump took
+  28–41 s on the runner against step 1's 22–31 s, and finished inside `post_steps`'s other
+  checks every time, so `post_steps` took no longer; 5.8 MB gzipped against 2.7 MB.
 * **Proposed: an extension that reads as empty drops the fields it feeds.** After a toolchain
   bump, an `--entries` read can silently return nothing (`DESIGN.md`, *Two ways to import*).
   Failing the dump would fail mathlib's toolchain-bump PRs. Instead the dumper leaves those
@@ -284,6 +284,10 @@ Before 2a's dumper PR:
 
 Before 2b's dumper PR:
 
+* **Its cost, measured** on hosted runners (*Cost*): `post_steps` waits 2 to 4 minutes for
+  the dump without `v`, and 4 to 5 with it, on every run. To fit, the hasher has to finish
+  inside the other checks, about 70 s: 3 to 5 times as fast without `v`. Decide what it is
+  worth once it is as fast as it will get.
 * **Make the hasher cheaper.** Two changes are done: the prologue was `canonicalArgOrders`, 95 s
   on `Mathlib`, and with a memo in the hasher the whole dump went from 641 s to 409 s,
   byte-identical (`FINDINGS.md`). Next, a profile: `semantic_hash` hashes all 753k constants,
@@ -365,26 +369,30 @@ From `FINDINGS.md`, *Cost at library scale*, on an M-series laptop:
 That cost lands on every PR build and on every master push. Step 1's `api.jsonl` costs nothing
 measurable (2.7 MB gzipped).
 
-**The step-2 dumper, measured on the laptop** (`FINDINGS.md`, *The step-2 dumper on
-`Mathlib`*): 409 s against step 1's 188 s, with the import still 40 s; 14.4 MB gzipped
-against 2.7 MB; `declsDiff.py` at 807 MB against 404 MB. Not yet on a hosted runner. Step
-2a's fields alone, from the same run's times: about 45 s more than step 1's, and about 6 MB
-gzipped, not measured.
+**Steps 2a and 2b, measured** on the laptop and on hosted runners (`FINDINGS.md`, *Steps 2a
+and 2b, split*, and *Where the dump's time lands in CI*):
+
+| | step 1 | 2a | 2b without `v` | 2b |
+|---|---|---|---|---|
+| the dump on the runner | 22–31 s | 28–41 s | 200–329 s | 329–406 s |
+| `post_steps` waits for it | 0 | 0 | 129–236 s | 244–312 s |
+| `api.jsonl`, gzipped | 2.7 MB | 5.8 MB | 13.3 MB | 14.3 MB |
+| `declsDiff.py`, peak RSS | 411 MB | 512 MB | 807 MB | 821 MB |
 
 **Where the time lands.** The dump already runs in a job of its own after the build, fetching
 the PR's oleans from the cache: that job is `post_steps`. The limits are:
 
 * that job's 30-minute timeout;
-* a GitHub-hosted runner. It did step 1's dump in at most 71 s, against 81–188 s on the
-  laptop, so it may not be slower;
+* a GitHub-hosted runner, with four cores and 16 GB. It runs step 1's and 2a's dumps as
+  fast as the laptop, and the hasher 1.2 to 2 times slower, varying by up to 1.6 times from
+  run to run;
 * the CI workflow's total duration, which gates the comment. `post_steps` starts the dump in the
-  background and waits for it after its other checks, which take about 71 s; in 8 recent runs
-  it then finished between 112 s before and 23 s after "Test and lint", which starts with it.
-  Past that slack, every second of dump lands on every run (`FINDINGS.md`, *Where the dump's
-  time lands in CI*). Scaled as step 1's was, all of step 2's fields would add roughly 1.5 to 5
-  minutes to `post_steps`, and 2a's 15–40 s.
+  background and waits for it after its other checks, which take 67–95 s; in 12 recent master
+  runs it then finished between 112 s before and 30 s after "Test and lint", which starts with
+  it. Past that slack, every second of dump lands on every run (`FINDINGS.md`, *Where the
+  dump's time lands in CI*).
 
-So measure on a hosted runner before choosing. That is why step 2 is split at the hasher.
+So 2a fits and 2b does not yet. That is why step 2 is split at the hasher.
 
 **`--pp` on PRs could be scoped.** It is needed only for declarations whose type hash
 differs. Master pushes would dump `s` for everything, since any master commit may become a

@@ -532,23 +532,77 @@ Before the probes were hoisted, the dump took 13 s on the 273-declaration
 `Mathlib.Order.Bounds.Basic`, which looked fine, and was quadratic on `Mathlib`. The hoist was
 checked to leave the dump byte-identical.
 
-Step 2a's fields alone, from the first port's times: about 45 s more than step 1's dump (`l`
-25 s, `a` 7 s, `d` 4 s, the rest of the walk under 3 s, module rows 5 s), and about 6 MB
-gzipped against 2.7 MB. The structural hashes and the prologue are the rest. Not measured.
+Step 2a's fields alone were estimated from the first port's times at about 45 s more than
+step 1's dump, and about 6 MB gzipped. Measured after the split, they cost 6 to 10 s
+(*Steps 2a and 2b, split*).
+
+### Steps 2a and 2b, split, on `Mathlib`
+
+Measured 2026-11-12, after the dumper branch was split (`STATUS.md`): step 1's dumper
+(mathlib-ci `42b31a4`), 2a's (`95abf9e`), 2b's without `v` (`fc02166`) and 2b's (`9ea43d4`,
+every field). On the laptop, at mathlib4 `079459b1486`, in two interleaved rounds, running
+`lean` directly with `LEAN_SRC_PATH` set as `lake env` sets it:
+
+| | step 1 | 2a | 2b without `v` | 2b |
+|---|---|---|---|---|
+| total, two rounds | 40 s, 21 s | 31 s, 27 s | 169 s, 155 s | 198 s, 198 s |
+| peak RSS | 6.5–6.7 GB | 6.4–6.6 GB | 6.5–6.7 GB | 6.7 GB |
+| `api.jsonl`, raw | 35.9 MB | 47.3 MB | 68.9 MB | 71.0 MB |
+| `api.jsonl`, gzipped | 2.7 MB | 5.8 MB | 13.3 MB | 14.3 MB |
+| `declsDiff.py`, peak RSS | 411 MB | 512 MB | 807 MB | 821 MB |
+
+The first run, step 1's, seems to have paid for reading the oleans in. These times are half
+of the 2026-11-11 session's or less (188 s and 409 s for step 1's and every field's), and
+the peak RSS two to three times as high, for dumps with the same contents. The machine has 16 GB, of which
+66% was free this time, so the mapped oleans stayed resident. The 11-11 session was most
+likely under memory pressure. So laptop times compare only within one session, and the
+runner's are the ones that count.
+
+On all of `Mathlib`, each dump is the full one with the fields it lacks deleted, byte for
+byte, step 1's included. That holds on the laptop, and on the runner at mathlib4
+`1d2d28f3e26`, where step 1's dump is master's own (run 43144654321). So the split changed no
+value anywhere in `Mathlib`.
+
+On the runner, from dry runs (*Where the dump's time lands in CI*): step 1's dump 22–31 s,
+2a's 28–41 s, 2b's 200–329 s without `v` and 329–406 s with it. The hasher is 1.2 to 2 times
+slower there than on the laptop, and varies by up to 1.6 times from run to run; the other
+dumps are as fast as on the laptop. `v` costs 29–43 s on the laptop and, by the medians,
+about 70 s on the runner.
 
 ### Where the dump's time lands in CI
 
-From mathlib4's own runs, 2026-11-11. `post_steps` starts the dump in the background, runs its
-other checks, and then waits for it. In #45710's dry run (`ci-api-jsonl-dry-run`, run
-43084283531), the other checks took 71 s from the dump's start, and step 1's dump had finished
-by then: at most 71 s on the runner, against 81–188 s on the laptop in different sessions.
+From mathlib4's own runs, 2026-11-11 and 11-12. `post_steps` starts the dump in the
+background, runs its other checks, and then waits for it. The background step's
+`completed_at` is when the dump finished, so the jobs API gives the dump's own time.
 
-"Test and lint" starts when `post_steps` does, after the build. In 8 recent successful CI runs,
-`post_steps` finished between 112 s before and 23 s after it, 28 s before in the middle. So
-any dump that runs past the other checks by more than that slack makes `post_steps` the
-workflow's slowest job, and every second more lands on every run. Scaled as step 1's was,
-step 2's whole dumper (409 s) would make `post_steps` roughly 1.5 to 5 minutes longer, and
-2a's fields 15–40 s. Neither is measured on a runner yet.
+"Test and lint" starts when `post_steps` does, after the build. In 12 recent successful
+master runs, `post_steps` finished between 112 s before and 30 s after it, 26 s before in the
+middle. So any dump that runs past the other checks by more than that slack makes
+`post_steps` the workflow's slowest job, and every second more lands on every run.
+
+Step 2a and 2b were measured on dry runs (2026-11-12): mathlib4 branches at master
+`1d2d28f3e26` with only the `get-mathlib-ci` pin moved (`ci-api-dump-2a-dry-run`,
+`ci-api-dump-2b-nov-dry-run`, `ci-api-dump-2b-dry-run`; runs 43165397023, 43165397265 and
+43165396964), each `post_steps` run three times. Step 1 is the three master runs since #45710
+and #45710's own dry run (`ci-api-jsonl-dry-run`, run 43084283531).
+
+| | step 1 | 2a | 2b without `v` | 2b |
+|---|---|---|---|---|
+| the dump | 22, 22, 26, 31 s | 28, 36, 41 s | 200, 328, 329 s | 329, 401, 406 s |
+| the other checks | 67–81 s | 68–85 s | 71–93 s | 85–95 s |
+| waited for after them | 0 | 0 | 129–236 s | 244–312 s |
+| `post_steps` | 192–209 s | 190–229 s | 317–482 s | 465–542 s |
+| artifact, zipped | 3.1 MB | 6.2 MB | 13.4 MB | 14.4 MB |
+
+**2a fits.** Its dump finished inside the other checks every time, and `post_steps` took no
+longer than step 1's. On its first attempt, alongside "Test and lint", it finished 15 s after
+it, within master's range.
+
+**2b does not.** `post_steps` waits 2 to 4 minutes for it without `v`, and 4 to 5 with it, on
+every run, as the estimate from the laptop had it (1.5 to 5). On the first attempts
+`post_steps` finished 48 s and 350 s after "Test and lint", against at most 30 s on master.
+To fit, the hasher would have to finish within the other checks, about 70 s: 3 to 5 times as
+fast without `v`.
 
 ### `semhash`
 
