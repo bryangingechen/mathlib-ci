@@ -66,8 +66,9 @@ tests in `tests/decls_diff/`.
 * **Tests:** `.venv/bin/python -m pytest tests/decls_diff` from the repository root, or with
   `../../.venv/bin/python` from a worktree.
 * **After changing the dumper's fields, record the test dump again.** Run the dumper with
-  `--out-dir` on `Mathlib.Order.Bounds.Basic` and copy `api.jsonl` into
-  `tests/decls_diff/data/order-bounds-basic/`. `test_lean_and_python_agree` fails until then.
+  `--out-dir` on `Mathlib.Order.Bounds.Basic Mathlib.Order.Defs.PartialOrder` (the second for
+  a structure) and copy `api.jsonl` into `tests/decls_diff/data/order-bounds-basic/`.
+  `test_lean_and_python_agree` fails until then.
 * **actionlint** checks a mathlib4 workflow's call to `./ci-tools/.github/actions/decls-diff`
   against the action in that checkout's `ci-tools/`. `../mathlib4/ci-tools` is at `b286c7e`,
   whose action predates step 1, so to lint against a newer one, point a `ci-tools` symlink in

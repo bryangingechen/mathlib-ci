@@ -39,7 +39,7 @@ byte 352k times. So is `nu` when it is 0.
 | `d` | hash of the docstring with leading and trailing whitespace trimmed; `null` if undocumented, or if the docstring is the one `alias` generates | no | 2a |
 | `a` | sorted list of probed attributes, with their API-relevant parameters folded in (*Attributes*) | no, with `--entries` | 2a |
 | `p` | `protected`? | no | 2a |
-| `x` | translation provenance: the declaration this one is a translation of (*Provenance*) | no, with `--entries` | 2a |
+| `x` | translation provenance: the declaration whose `to_additive` or `to_dual` attribute made or names this one (*Provenance*) | no, with `--entries` | 2a |
 | `g` | looks attribute-generated (*Provenance*) | no | 2a |
 | `dep` | `{to, since, text}` from `@[deprecated]` | no | 2a |
 | `al` | `{k, of}` from Batteries' `alias` registry (`aliasExt`); `k` is `plain`, `forward` or `reverse` (`Iff` aliases) | no | 2a |
@@ -219,18 +219,27 @@ losing `instance`.
 ### Provenance: `x` and `g`
 
 `x` comes from the translation maps of `to_additive` and `to_dual`, inverted to map target to
-source. `to_dual` is symmetric and records both directions, so `x` alone does not say which
-side was generated.
+source. `to_additive` stores one entry per translation, but `to_dual` stores one in each
+direction, so its map alone does not say which side was generated. The prototype here
+(`apiFingerprint.lean`) gives both sides an `x`, and `compareApi.py` reads `x` together with
+`g`. The shipped dumper (2a, mathlib-ci #99) reads `to_dual`'s entries in the order they were
+stored instead: `insertTranslation` stores the side that carries the attribute first, so only
+the side the attribute made or names gets an `x`. It checks that order against `g` and leaves
+`x` out if they ever disagree (`REVIEW_99.md`).
 
 `g` is a heuristic based on declaration ranges (`generatedHeuristic`). `Translate/Core.lean`
-registers a generated declaration with `addDeclarationRangesFromSyntax tgt (← getRef) cfg.ref`,
-from the attribute's own syntax, so its `range` and `selectionRange` coincide. A hand-written
-declaration's `selectionRange` (its `declId`) sits strictly inside its `range`. The heuristic
-has false negatives, notably `@[to_dual (attr := simp)]`. A first-class `generatedBy` extension
-in mathlib would replace it (`CI_INTEGRATION.md`, *Open questions*).
+registers a generated declaration with `addDeclarationRangesFromSyntax tgt (← getRef)`, from
+the attribute's own syntax, so its `range` and `selectionRange` coincide. A hand-written
+declaration's `selectionRange` (its `declId`) sits strictly inside its `range`. Two kinds of
+hand-written declaration get one syntax for both too: a structure's constructor and fields
+(`Lean.Elab.Structure`), and what `infixl`, `notation` or `macro` define. The shipped dumper
+gives a constructor or field its structure's `g`; the prototype flags them all. A first-class
+`generatedBy` extension in mathlib would replace the heuristic (`CI_INTEGRATION.md`, *Open
+questions*).
 
-`@[to_dual none]` and `@[to_dual self (reorder := …)]` add no declaration at all. They are
-pure metadata, and the delta rightly ignores them.
+`@[to_dual none]` and `@[to_dual self (reorder := …)]` add no declaration that the dump lists:
+`none` gives its translation an internal name (`…._to_dual_1`). They are pure metadata, and the
+delta rightly ignores them.
 
 ### Two ways to import
 
@@ -643,7 +652,8 @@ through `code`, `esc` or `fenced`, never straight into the Markdown:
 Beyond the tier weaknesses above:
 
 * Attributes outside the curated list go unchecked, and `scoped` attributes are invisible.
-* `g` has false negatives.
+* `g` flags what `infixl` and `macro` define (*Provenance*), and in the prototype every
+  structure's constructor and fields. Its false negatives have not been surveyed.
 * A docstring's presence and verbatim preservation are checkable. Whether a transliterated
   docstring is *correct* is not.
 * "Definition bodies changed" cannot tell a defeq rebuild through the dual from a real change.
