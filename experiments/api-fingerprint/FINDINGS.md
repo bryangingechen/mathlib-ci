@@ -437,9 +437,44 @@ What follows:
   Only 42 of 352,230 declarations exceeded 250 ms (48 with `--pp`); the worst was
   `SheafOfModules.Presentation.map_relations_I` at 4.65 s. The un-memoised hasher is not a
   scaling problem in practice.
-* **About 46 s of the walk is a prologue in `collect`**, almost certainly
-  `env.constants.toList` materialising ~500k pairs. How the rest of the 388 s splits by field
-  has never been measured.
+* **About 46 s of the walk looked like a prologue in `collect`**, guessed to be
+  `env.constants.toList`. It is not: on 2026-11-11 `toList` took 40 ms on #44011's 398,654
+  constants. See *The step-2 dumper on `Mathlib`*.
+
+### The step-2 dumper on `Mathlib`
+
+Measured 2026-11-11 on mathlib4 `079459b1486` (v4.36.0-rc2, 360,406 declarations, 804,965
+constants including dependencies), same laptop, running `lean` directly. The dumper is
+`dumpReasonableDecls.lean` on mathlib-ci's `api-fingerprint/dumper` branch: step 1's dump with
+every `--entries` field added, from the same `loadExts := false` import.
+
+| | step 1 | step 2, first port | step 2 |
+|---|---|---|---|
+| total | 188 s | 641 s | **409 s** |
+| peak RSS | 2.0 GB | 2.9 GB | 2.9 GB |
+| `api.jsonl`, raw | 35.9 MB | 71.1 MB | 71.1 MB |
+| `api.jsonl`, gzipped | 2.7 MB | 14.4 MB | 14.4 MB |
+| `declsDiff.py`, peak RSS | 404 MB | | 807 MB |
+
+The first port, timed field by field: import 40 s; the name fold step 1 already had, 31 s;
+`canonicalArgOrders` 95 s; the walk 388 s, of which `t` 174 s, `te` 72 s, `v` 89 s, `l` 25 s,
+`lp` 8 s, `a` 7 s, `d` 4 s and the rest under 3 s together; module rows 5 s; writing 3 s.
+Hashing `t` a second time took as long as the first, so it is CPU, not page faults.
+
+Two changes, which leave the dump byte-identical on all of `Mathlib`, took it to 409 s:
+
+* **The hasher memoises by address**, within one declaration, and computes `t` and `te` in
+  one walk. Measured apart: `t` 198 s → 84 s, `v` 103 s → 45 s, and `t` and `te` together
+  314 s → 226 s in one naive walk. The naive `hashE` stays as the definition, and the fast one
+  is its `implemented_by`.
+* **`canonicalLevelParams` stops once it has found every universe**, walking the type in
+  `collectLevelParams`' order with a visited set by address. `collectLevelParams` puts every
+  subterm into a structural hash set, which made `canonicalArgOrders`, over all 804,965
+  constants, 95 to 110 s. That was the prologue.
+
+By field, gzipped: `t` 4.4 MB, `te` 2.5 MB, `d` 1.2 MB, `l` 1.1 MB, `v` 1.0 MB, `uo` 0.3 MB,
+`a` 0.2 MB, `nu` 0.2 MB, `x` 0.2 MB, `src` 0.1 MB. A row leaves out a field with its empty
+value, which saved 21% raw on `Mathlib.Order.Bounds.Basic`.
 
 Before the probes were hoisted, the dump took 13 s on the 273-declaration
 `Mathlib.Order.Bounds.Basic`, which looked fine, and was quadratic on `Mathlib`. The hoist was

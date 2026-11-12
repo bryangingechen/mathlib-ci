@@ -220,16 +220,16 @@ anything.
 
 Before the dumper PR:
 
-* **Measure** on all of `Mathlib`: `--entries` against the full import, and the walk timed
-  field by field. First on the laptop, then on a hosted runner, from a mathlib4 branch with
-  the pin at the dumper's branch, as #45710's dry run did. It has to fit `post_steps`'s
-  30-minute timeout without making `post_steps` the CI workflow's slowest path (*Cost*).
-  Measure `declsDiff.py`'s memory too, since it reads the larger rows from then on (581 MB
-  for step 1's three fields). Whether `l` and `src` ship in this PR depends on it. Measure
-  before merging in mathlib-ci, not before the mathlib4 PR: `update_dependencies.yml` moves
-  mathlib4's pin every week by itself.
-* **Two cheap changes first.** The 46 s prologue (*Cost*), and a 32-bit `te`, which is only
-  compared for equality (above). Both agreed on 2026-11-11; `te` is done.
+* **Measure** on all of `Mathlib`, first on the laptop, then on a hosted runner, from a
+  mathlib4 branch with the pin at the dumper's branch, as #45710's dry run did. It has to fit
+  `post_steps`'s 30-minute timeout without making `post_steps` the CI workflow's slowest path
+  (*Cost*). Whether `l` and `src` ship in this PR depends on it. Measure before merging in
+  mathlib-ci, not before the mathlib4 PR: `update_dependencies.yml` moves mathlib4's pin
+  every week by itself. The laptop's numbers are in (*Cost*); the hosted runner's are not.
+* **Two cheap changes first.** The prologue (*Cost*), and a 32-bit `te`, which is only
+  compared for equality (above). Both agreed on 2026-11-11, and both done: the prologue was
+  `canonicalArgOrders`, 95 s on `Mathlib`; with the hasher's memo, the dump went from 641 s
+  to 409 s, byte-identical (`FINDINGS.md`).
 * **Proposed: an extension that reads as empty drops the fields it feeds.** After a toolchain
   bump, an `--entries` read can silently return nothing (`DESIGN.md`, *Two ways to import*).
   Failing the dump would fail mathlib's toolchain-bump PRs. Instead the dumper leaves those
@@ -295,10 +295,9 @@ From `FINDINGS.md`, *Cost at library scale*, on an M-series laptop:
 That cost lands on every PR build and on every master push. Step 1's `api.jsonl` costs nothing
 measurable (2.7 MB gzipped).
 
-**What `--entries` changes has not been measured yet.** The import should stay at today's 39 s
-instead of 95 s, and only `--pp` would still need the full import. The walk (388 s, or 688 s
-with `--pp`) has never been split by field, and its hashing is in every tier. About 46 s of it
-is a prologue that is probably cheap to remove (`FINDINGS.md`).
+**The step-2 dumper, measured on the laptop** (`FINDINGS.md`, *The step-2 dumper on
+`Mathlib`*): 409 s against step 1's 188 s, with the import still 40 s; 14.4 MB gzipped
+against 2.7 MB; `declsDiff.py` at 807 MB against 404 MB. Not yet on a hosted runner.
 
 **Where the time lands.** The dump already runs in a job of its own after the build, fetching
 the PR's oleans from the cache: that job is `post_steps`. The limits are:

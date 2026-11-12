@@ -29,15 +29,18 @@ before making it. Commit each item when it is done, with this file updated in th
 
 **1. Before step 2's dumper PR.** The reasons are in `CI_INTEGRATION.md`, *Step 2*.
 
-* **Remove the prologue of about 46 s in `collect`**, leaving the dump byte-identical. Agreed
-  2026-11-11.
-* **An extension that reads as empty drops the fields it feeds from the header**, rather than
-  failing the dump, with this repository's smoke check in the same PR. Agreed 2026-11-11.
-* **The dumper:** `apiFingerprint.lean`'s `--entries` path into `dumpReasonableDecls.lean` on a
-  mathlib-ci branch, each field in the header with a version, `apiDump.py` reading them, and
-  the test dump recorded again (`DEVELOPING.md`, *The shipped scripts*).
-* **Measure** on all of `Mathlib`, on the laptop and then on a hosted runner; decide `l` and
-  `src` from it. Before the PR merges in mathlib-ci.
+* **The dumper is on mathlib-ci's `api-fingerprint/dumper`**, local, in
+  `.worktrees/api-dumper`: `b4182b8`, every `--entries` field in `dumpReasonableDecls.lean` at
+  version 1, empty values left out (`apiDump.EMPTY`, `apiDump.value`), an extension read as
+  empty leaving its fields out of the header, the test dump recorded again at `079459b1486`;
+  and `2df934b`, a weekly smoke check against mathlib4 master. 117 tests. On
+  `Order.Bounds.Basic` every field agrees with the prototype's `--entries` dump.
+* **Measured on the laptop** (`FINDINGS.md`, *The step-2 dumper on `Mathlib`*): 409 s against
+  step 1's 188 s, 14.4 MB gzipped against 2.7 MB. The prologue, `canonicalArgOrders`, and the
+  hasher are made fast there, byte-identical; `apiFingerprint.lean` keeps the naive versions.
+  **Next:** a hosted runner, from a mathlib4 branch with the pin at the dumper's branch, which
+  needs both branches pushed: asked for each time. Then decide `l` (25 s, 1.1 MB gzipped) and
+  `src` (about 5 s, 0.1 MB).
 * **Open the PR.** mathlib4's half is the pin move alone.
 
 **2. Before step 2's comparator PR.**
@@ -128,7 +131,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   changes", and #45865 without `semhash` loses 6 statements and a body that differed only in
   a renamed lemma used in a proof (`19ef251`). The dumper records `defeq` in `a`: #44011's
   report lists the 251 lemmas that `dsimp` now uses under their 69 definitions, and a `simp`
-  lemma that loses it is flagged.
+  lemma that loses it is flagged (`2b1d413`). The dumper ported to `dumpReasonableDecls.lean`
+  on a mathlib-ci branch, with the smoke check, and measured on all of `Mathlib`: 641 s, then
+  409 s with a memoising hasher.
 
 ## Environment
 
@@ -136,13 +141,14 @@ What was made, briefly; the commits and the write-ups have the rest.
   v4.35.0-rc3, v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2.
 * **Worktrees.** Remove a mathlib4 one with `git -C ../mathlib4 worktree remove --force PATH`.
   * `.worktrees/api-probe`, at this repository's root (`/.worktrees/` is in
-    `.git/info/exclude`), is a **mathlib4** worktree: detached at #44011's `0552d38`, with that
-    side's oleans for the 18 modules the PR touches and 22 downstream of them, and other
-    commits' for the rest.
+    `.git/info/exclude`), is a **mathlib4** worktree: detached at `079459b1486`, with all of
+    `Mathlib`'s oleans for that commit (8.2 GB), for the measurements.
     `runPR.sh` and `caseStudy.sh` run `cache get` before each dump; before a dump by hand, do
     the same (`DEVELOPING.md`, *Gotchas*).
   * `.worktrees/api-jsonl`: this repository's `api-fingerprint/api-jsonl` at `c5bdb69`, #98's
     branch, now merged. It can go.
+  * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2's dumper PR,
+    from master at `42b31a4`.
   * `.worktrees/related-dependency-prs`: not this work's.
   * `../mathlib4/.worktrees/ci-api-jsonl`: `ci/api-jsonl`, #45710's branch. It can go once
     #45710 merges.
@@ -152,5 +158,6 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1 and v4.36.0-rc2. Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 21 GB free on 2026-11-11, with `~/.cache/mathlib` at 1.2 GB. It has swung between
+* **Disk:** 14 GB free late on 2026-11-11, after all of `Mathlib`'s oleans went into
+  `.worktrees/api-probe` (8.2 GB); `~/.cache/mathlib` at 1.2 GB. It has swung between
   4 and 31 GB with things outside this work, so check before a batch of runs.
