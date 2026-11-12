@@ -19,7 +19,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The dumper branch has every field (tier 1). **Next:** split it, then measure 2a and open its
   PR, which wait on the user's go-ahead to push.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  11 case-study recordings of 6 PRs, 306 tests. `demo/demo.html` is current; the published
+  11 case-study recordings of 6 PRs, 309 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -38,7 +38,8 @@ before making it. Commit each item when it is done, with this file updated in th
   `.worktrees/api-dumper`: `b4182b8`, every `--entries` field in `dumpReasonableDecls.lean` at
   version 1, empty values left out (`apiDump.EMPTY`, `apiDump.value`), an extension read as
   empty leaving its fields out of the header, the test dump recorded again at `079459b1486`;
-  and `2df934b`, a weekly smoke check against mathlib4 master. 117 tests. On
+  `2df934b`, a weekly smoke check against mathlib4 master; and `de71b29`, an alias's
+  generated docstring left out of `d`, the test dump recorded again. 117 tests. On
   `Order.Bounds.Basic` every field agrees with the prototype's `--entries` dump. mathlib-ci's
   master is still `42b31a4`, and mathlib4's toolchain still v4.36.0-rc2.
 * **Split it.** 2a keeps `d`, `a`, `p`, `x`, `g`, `dep`, `al`, `rs`, `l` and the module fields;
@@ -97,16 +98,7 @@ before making it. Commit each item when it is done, with this file updated in th
     (`renderDelta.py`, `> ` lines from `line(..., show_warn=True)`) could keep a per-declaration
     `Sources`. #45735 at `9b01678` is the recording that shows it;
   * from #45865 at `63b3dea` (`data/case-studies/45865/README.md`, *What it says about the
-    tool*): skip the docstring carry-over check when the old name's `d` at the base is the
-    hash of the docstring `alias` generates from its `al`: "**Alias** of `X`.", or its
-    forward and reverse forms. `d` is Lean's `hash` on a `String`, the runtime's
-    MurmurHash64A with seed 11; ported to Python, it gives both of `Measurable.subtype_val`'s
-    recorded values. It removes that recording's one item, which is noise, and changes no
-    other recording. The same test could replace the guess *aliases re-pointed* makes in the
-    docstring check (`retargeted and h.get("al")`). **Not decided.** Proposed: yes. First
-    proposed as a guess from `of` and `d` both changing, which misses an alias deprecated in
-    place;
-  * the `protected` warning writing the whole line, `write `protected alias subtype_val :=
+    tool*): the `protected` warning writing the whole line, `write `protected alias subtype_val :=
     LipschitzWith.subtypeVal``, as the reviewer's suggestion did and as #45536's
     protected-target warning does. **Not decided.** Proposed: yes;
   * flag a deprecation dated before its target existed. Always wrong, but needs the PR's
@@ -202,7 +194,12 @@ What was made, briefly; the commits and the write-ups have the rest.
   minutes before "Test and lint", and after it in 3 of 8, so step 2's whole dumper would slow
   every run.
 * **2026-11-12:** the re-dump tools checked in, `redump.sh` and `rebuildDumps.py`
-  (`DEVELOPING.md`, *Dumping the recordings again*).
+  (`DEVELOPING.md`, *Dumping the recordings again*; `d43d1e3`). An alias's generated docstring
+  left out of `d`, by the dumper, here and on the dumper branch (`de71b29`), and the
+  comparator's guess at re-pointed aliases gone: 2325 rows lost their `d`, every one an
+  alias's. #45865 at `63b3dea` still has one item, but now a real one, its last deprecation's
+  `since` a day ahead, which the noise had hidden; #45735 has 14 docstring changes, not 15.
+  Every recording dumped again in 56 minutes.
 
 ## Environment
 
@@ -211,8 +208,10 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **Worktrees.** Remove a mathlib4 one with `git -C ../mathlib4 worktree remove --force PATH`.
   * `.worktrees/api-probe`, at this repository's root (`/.worktrees/` is in
     `.git/info/exclude`), is a **mathlib4** worktree. It had all of `Mathlib`'s oleans at
-    `079459b1486` (8.2 GB) for the measurements; #45865's re-run then left it at that PR's
-    head, `63b3dea`, so check `git log -1` before using it.
+    `079459b1486` (8.6 GB) for the measurements. The re-dump of 2026-11-12 checked it out at
+    every recording's two sides, and it is back at `079459b1486`, but with only
+    `Order.Bounds.Basic`'s oleans fetched again there: `cache get` all of `Mathlib` before
+    measuring. Check `git log -1` before using it.
     `runPR.sh` and `caseStudy.sh` run `cache get` before each dump; before a dump by hand, do
     the same (`DEVELOPING.md`, *Gotchas*).
   * `.worktrees/api-jsonl`: this repository's `api-fingerprint/api-jsonl` at `c5bdb69`, #98's
@@ -228,6 +227,6 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1 and v4.36.0-rc2. Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 14 GB free late on 2026-11-11, after all of `Mathlib`'s oleans went into
-  `.worktrees/api-probe` (8.2 GB); `~/.cache/mathlib` at 1.2 GB. It has swung between
+* **Disk:** 14 GB free on 2026-11-12, with `.worktrees/api-probe` at 8.6 GB and
+  `~/.cache/mathlib` at 3.5 GB. It has swung between
   4 and 31 GB with things outside this work, so check before a batch of runs.

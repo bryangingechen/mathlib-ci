@@ -30,7 +30,7 @@ put in the PR's summary comment.
 ## Result
 
 **Shape: mixed (deprecations + docstring changes).** 329 deprecations; 3 older deprecations
-re-pointed; 15 docstring changes; 7 module docstring changes. **Nothing needs attention, and
+re-pointed; 14 docstring changes; 7 module docstring changes. **Nothing needs attention, and
 nothing should:** each of the 35 items flagged at `9b01678` has been fixed, 28 by `d5a0234` and
 the last 7 by `8624772`.
 
@@ -38,7 +38,10 @@ All 329 deprecations state what the old name stated: 324 up to renamed dependenc
 5 exactly (T1). None drops `protected`. Two slips from the first round of fixes are noted on
 their items, not flagged, and neither has ever been in the comment the author worked from
 (*Smaller things*). The docstring changes are the rename in prose, and the 3 older deprecations
-re-pointed are right.
+re-pointed are right. Until 2026-11-12 there were 15: the older deprecated alias
+`MeasureTheory.IntegrableOn.of_ae_diff_eq_zero` read as reworded, since the docstring `alias`
+generated for it ends with its target's, which the rename edited. The dumper now leaves a
+generated docstring out of `d`.
 
 CI's Lean declarations diff for the same commit, in the PR's summary comment, says
 "**+329** new declarations, **−0** removed declarations", as this comparison does: the 329 new

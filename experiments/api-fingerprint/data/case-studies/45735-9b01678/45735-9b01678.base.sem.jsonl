@@ -187,7 +187,6 @@
 {"n":"MeasureTheory.Integrable.smul_essSup","pf":"12705650227515626802","pi":"2163752985650300231","st":"8444030965658942261"}
 {"n":"MeasureTheory.IntegrableAtFilter.congr'_enorm","pf":"14599602917794461046","pi":"6239611443133132190","st":"3723710674740270407"}
 {"n":"MeasureTheory.IntegrableAtFilter.enorm","pf":"16798233350653311697","pi":"9994362502529611031","st":"10558402744096140908"}
-{"n":"MeasureTheory.IntegrableOn.of_ae_diff_eq_zero","pf":"987241251774779725","pi":"6096079126359398970","st":"4388796219188587209"}
 {"n":"MeasureTheory.IntegrableOn.of_ae_sdiff_eq_zero","pf":"7106580073579438271","pi":"6096079126359398970","st":"4388796219188587209"}
 {"n":"MeasureTheory.IntegrableOn.restrict_toMeasurable","pf":"17945368991065010087","pi":"1042978515948404758","st":"5647874460097077942"}
 {"n":"MeasureTheory.L1.norm_def","pf":"15378839879086744061","pi":"17413043361866943030","st":"13118289574462398131"}

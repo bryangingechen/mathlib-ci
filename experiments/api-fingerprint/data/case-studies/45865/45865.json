@@ -147,7 +147,7 @@
    {
     "name": "Measurable.subtype_val",
     "note": "alias → Measurable.subtypeVal (new name)",
-    "warn": "docstring not carried over to Measurable.subtypeVal",
+    "warn": "`since` 2026-11-12 is after the PR's date 2026-11-11",
     "tier": "T1",
     "since": "2026-11-12",
     "refs": [

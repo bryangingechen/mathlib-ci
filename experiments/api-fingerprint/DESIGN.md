@@ -36,7 +36,7 @@ byte 352k times. So is `nu` when it is 0.
 | `t` | normalised type hash (*Hashing*) | no | 2b |
 | `te` | the type hash with every universe level erased (*Hashing*), 32 bits: the same `te` and a different `t` mean only the universes changed | no | 2b |
 | `v` | value hash, normalised as `t` is; `null` for theorems, whose proofs are irrelevant here | no | 4 (proposed) |
-| `d` | hash of the docstring with leading and trailing whitespace trimmed; `null` if undocumented | no | 2a |
+| `d` | hash of the docstring with leading and trailing whitespace trimmed; `null` if undocumented, or if the docstring is the one `alias` generates | no | 2a |
 | `a` | sorted list of probed attributes, with their API-relevant parameters folded in (*Attributes*) | no, with `--entries` | 2a |
 | `p` | `protected`? | no | 2a |
 | `x` | translation provenance: the declaration this one is a translation of (*Provenance*) | no, with `--entries` | 2a |
@@ -122,6 +122,19 @@ v4.35, and since v4.36 still keeps it in a Verso docstring (`set_option doc.vers
 many Mathlib files since #45466 on 2026-10-29); it trims a Markdown one. So
 `/-- … space.\n-/` and `/-- … space. -/` differ there, as in #40964, and so would every such
 docstring when a file switches to Verso, or the toolchain moves from v4.35.
+
+**An alias's generated docstring has no `d`.** `alias` gives an alias written without a
+docstring one of its own, "**Alias** of `X`." (or of the forward or reverse direction of
+`X`), with `X`'s docstring after a `---` if it has one. Nobody wrote it, and it changes
+whenever the alias is re-pointed. Read as a docstring, it was a "docstring not carried over"
+when an alias of an undocumented lemma was deprecated (#45865), and the comparator had to guess
+at re-pointed aliases, which left out a written docstring reworded with them. The dumper has
+the text and Batteries' alias registry, so it decides (`isAliasDocstring`): it leaves out `d`
+when the docstring is exactly the generated one, or starts with it and the `---`. The
+comparator could instead have hashed the generated text in Python and compared it with `d`,
+but then a hash would no longer be opaque to it, and the appended docstring, recorded only as
+a hash, could not be rebuilt. An alias with `al` and no `d` has the generated docstring, since
+Batteries gives one to every alias written without one.
 
 The declared order is erased from the hash but not from the dump, because it is what
 `foo.{a, b}` binds: `uo` records it wherever it is not the canonical order. That was 51,675 of
@@ -472,13 +485,13 @@ How differences are assigned:
   reads the same way from both ends: "now states what `foo'` did; its old statement moved to
   `foo_univ`".
 * **An older deprecation whose target changed** is re-pointed, as a rename's find-and-replace
-  does. An alias's docstring is generated from its target's name, so its docstring change is
-  not reported separately. Only hashes are recorded, so a hand-written alias docstring reworded
-  in the same PR is missed.
+  does. An alias written without a docstring gets one generated from its target's name, which
+  changes with it; the dumper leaves such a docstring out of `d`, so only a written one is
+  compared, and one reworded in the same PR is reported.
 * **A plain alias whose target changed, deprecated on neither side,** is *aliases re-pointed*,
   worded as the older deprecations are: "now alias of `Measurable.subtypeVal` (was of
-  `Measurable.subtype_coe`, which this PR deprecates)". Its docstring change is left out in
-  the same way. It is listed, not flagged: whether a name in the form a rename retires should
+  `Measurable.subtype_coe`, which this PR deprecates)". Its generated docstring has no `d`
+  either. It is listed, not flagged: whether a name in the form a rename retires should
   have been deprecated is a naming call, though #45865's reviewer asked. Its shape component
   is *alias changes*, not *deprecations*, so that a PR that only re-points an alias does not
   read as deprecations. Before, it read as a docstring reworded (#45865, #45536).

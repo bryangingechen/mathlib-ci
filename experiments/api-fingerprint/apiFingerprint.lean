@@ -25,7 +25,7 @@ Two such dumps (merge base and PR head) are compared by `compareApi.py`.
 | `t` | hash of the type, normalised up to binder names, universe-param names and their declared order, how a level is written, `mdata`, and the proofs in it |
 | `te` | hash of the type with every universe level erased, 32 bits: the same `te` and a different `t` mean that only the universes changed |
 | `v` | hash of the value, normalised as `t` is; `null` for theorems (any proof that typechecks is as good) |
-| `d` | hash of the docstring, with leading and trailing whitespace trimmed; `null` if undocumented |
+| `d` | hash of the docstring, with leading and trailing whitespace trimmed; `null` if undocumented, or if the docstring is the one `alias` generates (`isAliasDocstring`) |
 | `a` | sorted list of load-bearing attributes (see `probeAttrs`) |
 | `p` | `protected`? |
 | `x` | translation provenance: the declaration this one is a translation of, if any |
@@ -423,6 +423,18 @@ def aliasJson? (env : Environment) (n : Name) : Option Json :=
     | .forward t => Json.mkObj [("k", "forward"), ("of", toJson t.toString)]
     | .reverse t => Json.mkObj [("k", "reverse"), ("of", toJson t.toString)]
 
+/-- Whether `doc` is the docstring `alias` gives an alias written without one. Batteries'
+`addAliasDocstring` writes "**Alias** of `X`." (or "…of the forward direction of…", "…of the
+reverse direction of…"), followed by `X`'s own docstring after a `---` when `X` has one.
+`to_additive` and `to_dual` give their copies of an alias the same. `d` leaves such a
+docstring out: nobody wrote it, and it changes whenever the alias is re-pointed. -/
+def isAliasDocstring (env : Environment) (n : Name) (doc : String) : Bool :=
+  match Batteries.Tactic.Alias.aliasExt.find? env n with
+  | some info =>
+    let gen := info.toString
+    doc.trimAscii.copy == gen || doc.startsWith s!"{gen}\n\n---\n\n"
+  | none => false
+
 /-- The hash of a module's source file, found through `LEAN_SRC_PATH` as the language server
 finds it, or `none` if it is not there. Comparing it across the two sides says whether the
 file is in the PR's diff, which decides where a link to one of its declarations goes. -/
@@ -540,7 +552,9 @@ def collect (roots : Array Name) (exact withPP entries : Bool) :
       valHash := if ci.isTheorem then none else ci.value?.map (hashE env orders lp (erase := false))
       -- Trimmed: #40964 moved a docstring's `-/` up onto its last line, which changed only the
       -- trailing whitespace. Lean keeps it on v4.35, and since v4.36 in a Verso docstring.
-      docHash := (← findDocString? env n).map (hash ·.trimAscii.copy)
+      -- An alias's generated docstring is left out (`isAliasDocstring`).
+      docHash := ((← findDocString? env n).filter (!isAliasDocstring env n ·)).map
+        (hash ·.trimAscii.copy)
       attrs := ← attrsOf n
       isProt := isProtected env n
       translFrom := back.find? n

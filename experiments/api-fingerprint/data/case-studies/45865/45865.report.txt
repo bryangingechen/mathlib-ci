@@ -4,7 +4,7 @@ SHAPE: mixed: deprecations + docstring changes
        76 deprecations; 1 docstring change.
 
 NEEDS ATTENTION: 1
-    !! Measurable.subtype_val: docstring not carried over to Measurable.subtypeVal
+    !! Measurable.subtype_val: `since` 2026-11-12 is after the PR's date 2026-11-11
 
 newly deprecated: 76
     AddAction.IsBlock.subtype_val_preimage  [alias → AddAction.IsBlock.subtypeVal_preimage (new name)]

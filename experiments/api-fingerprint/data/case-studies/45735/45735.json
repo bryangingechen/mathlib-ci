@@ -2,10 +2,10 @@
  "sha": "8624772259d215c4eb1bc1f467549e8391e7caf1",
  "shape": "mixed: deprecations + docstring changes",
  "shape_key": "mixed",
- "headline": "329 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.",
+ "headline": "329 deprecations; 3 older deprecations re-pointed; 14 docstring changes; 7 module docstring changes.",
  "declarations": {
-  "base": 636,
-  "head": 965
+  "base": 635,
+  "head": 964
  },
  "classes": {
   "deprecated": [
@@ -3014,10 +3014,6 @@
    },
    {
     "name": "ESeminormedMonoid",
-    "note": "reworded"
-   },
-   {
-    "name": "MeasureTheory.IntegrableOn.of_ae_diff_eq_zero",
     "note": "reworded"
    },
    {

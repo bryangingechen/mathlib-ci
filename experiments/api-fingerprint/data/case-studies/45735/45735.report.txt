@@ -1,7 +1,7 @@
-base 45735.base.jsonl: 636 declarations
-head 45735.head.jsonl: 965 declarations
+base 45735.base.jsonl: 635 declarations
+head 45735.head.jsonl: 964 declarations
 SHAPE: mixed: deprecations + docstring changes
-       329 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.
+       329 deprecations; 3 older deprecations re-pointed; 14 docstring changes; 7 module docstring changes.
 
 newly deprecated: 329
     AEMeasurable.enorm  [alias → AEMeasurable.eNorm (new name)]
@@ -339,7 +339,7 @@ older deprecations re-pointed: 3
     MeasureTheory.eLpNorm_mono_ae'  [now → MeasureTheory.eLpNorm_mono_eNorm_ae (was → MeasureTheory.eLpNorm_mono_enorm_ae, which this PR deprecates)]
     tsum_enorm_ne_top_iff_summable_nnnorm  [now → tsum_eNorm_ne_top_iff_summable_nnNorm (was → tsum_enorm_ne_top_iff_summable_nnNorm, which this PR deprecates)]
 
-docstrings changed: 15
+docstrings changed: 14
     ContinuousENorm  [reworded]
     ContinuousLinearMap.opENorm_le_bound  [reworded]
     ENorm  [reworded]
@@ -351,7 +351,6 @@ docstrings changed: 15
     ESeminormedAddMonoid  [reworded]
     ESeminormedCommMonoid  [reworded]
     ESeminormedMonoid  [reworded]
-    MeasureTheory.IntegrableOn.of_ae_diff_eq_zero  [reworded]
     MeasureTheory.IntegrableOn.of_ae_sdiff_eq_zero  [reworded]
     SchauderBasis.enormProjBound  [reworded]
     UnconditionalSchauderBasis.enormProjBound  [reworded]

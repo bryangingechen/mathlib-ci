@@ -25,9 +25,9 @@ re-pointed. Its one item was fixed from it (*How it got here*).
 ## Result
 
 **Shape: mixed (deprecations + docstring changes).** 76 deprecations; 1 docstring change.
-**One item needs attention, and it is noise:**
+**One item needs attention, and it is real, if minor:**
 
-> * `Measurable.subtype_val` — docstring not carried over to `Measurable.subtypeVal`
+> * `Measurable.subtype_val` — `since` 2026-11-12 is after the PR's date 2026-11-11
 
 ```lean
 -- MeasureTheory/MeasurableSpace/Constructions.lean, :220 at the base
@@ -37,13 +37,16 @@ alias Measurable.subtype_val := Measurable.subtype_coe
 alias Measurable.subtype_val := Measurable.subtypeVal
 ```
 
-No docstring was written on either side. `alias` gives an alias without one a docstring of its
-own, "**Alias** of `Measurable.subtype_coe`.", and `d` hashes it, so the base row has a `d`
-and the target, `Measurable.subtypeVal`, which has no docstring, as `Measurable.subtype_coe`
-had none, does not. The check that a deprecated name's docstring follows it to the target
-reads that as a docstring lost. No target should carry a generated one. The base row's `d` is
-exactly the hash of the generated text, which the comparator could check (*What it says about
-the tool*).
+The deprecation was written at 21:41 UTC on 2026-11-11, and dated the next day. The comparison
+is given the head commit's date. A date in the future is what the check is for, though one day
+ahead only lets the name be removed a day later than it could be.
+
+Until 2026-11-12 the item read "docstring not carried over to `Measurable.subtypeVal`", and the
+date was hidden behind it, since an item shows one warning. That was noise. No docstring was
+written on either side: `alias` gives an alias without one a docstring of its own, "**Alias**
+of `Measurable.subtype_coe`.", which no target should carry, and the dump hashed it as if it
+were written. The dumper now leaves such a docstring out of `d` (*What it says about the
+tool*).
 
 The posted item, `LipschitzWith.subtype_val`, is gone: the alias is now `protected alias`
 (`be30f53`), as the report said to write. It was the only one of the old names that was
@@ -52,8 +55,8 @@ protected.
 All 76 deprecations state exactly what the old name stated (T1): the renamed lemmas are about
 `Subtype.val`, and no statement among them mentions a renamed lemma. 66 are dated 2026-11-10
 and 9 dated 2026-11-11, the days they were written; `Measurable.subtype_val`, written at 21:41
-UTC on 2026-11-11, is dated 2026-11-12. Every target carries the old name's attributes, and
-its docstring but for `Measurable.subtype_val`'s generated one.
+UTC on 2026-11-11, is dated 2026-11-12. Every target carries the old name's attributes and
+docstring.
 
 The docstring change is `MeasurableEmbedding`'s, which names `MeasurableEmbedding.subtypeVal`
 for `MeasurableEmbedding.subtype_coe`.
@@ -74,7 +77,7 @@ diff would have said at each commit.
 | `e9b576f` "Last ones for this PR" | 17:13 | +75 −1 | 2 | 5 more theorems renamed, with 8 aliases, one block of which replaced an attribute line; recorded in `../45865-e9b576f/` |
 | `97d82f1`, the same commit amended | 18:01 | +75 −0 | 1 | the attribute line put back; the report posted on it at 21:04 |
 | `be30f53` "Update Mathlib/Topology/EMetricSpace/Lipschitz.lean" | 21:38 | | | a reviewer's suggestion from the report, applied: `protected alias`. Its Build was cancelled |
-| `63b3dea` "Update Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean" | 21:41 | +75 −0 | 1 | the author's suggestion, applied: `Measurable.subtype_val` deprecated. The item is noise |
+| `63b3dea` "Update Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean" | 21:41 | +75 −0 | 1 | the author's suggestion, applied: `Measurable.subtype_val` deprecated, and dated the next day, which is the item |
 
 At 18:01:13 Multramate commented on `e9b576f`, at the missing line: "I think this might be
 accidentally deleted, hence the missing deprecation `Set.image_subtype_val_Iic_Ici`?" The
@@ -127,9 +130,6 @@ Multramate's approval came with three more comments, all on the head:
   the run's full dumps; the recorded ones keep only rows that changed): the
   `Set.image_subtype_val_Ici_Iic` "and friends" that the description sets aside. At `97d82f1`
   there were 33, with `Measurable.subtype_val`.
-* **`Measurable.subtype_val` is dated 2026-11-12**, the day after it was written (21:41 UTC on
-  2026-11-11). A date after the PR's is harmless; the check proposed for a date before its
-  target existed (`STATUS.md`) would not flag it.
 * **15 old names were `to_additive` or `to_dual` translations of each other, and their aliases
   are not.** `AddAction.IsBlock.subtype_val_preimage`, the 6 `Set.preimage_subtype_val_I__` and
   the 8 `Set.image_subtype_val_I__subset` each have an alias written out, where
@@ -152,26 +152,22 @@ Multramate's approval came with three more comments, all on the head:
   `protected alias nnnorm_map := LinearIsometry.nnNorm_map`". Better here: "write
   `protected alias subtype_val := LipschitzWith.subtypeVal`", which is what the suggestion
   says. **Not made.**
-* **An alias's generated docstring is read as one written.** At `63b3dea` the one item is
+* **An alias's generated docstring is read as one written.** At `63b3dea` the one item was
   `Measurable.subtype_val`'s "docstring not carried over", when the docstring was the one
   `alias` generates (*Result*). Any PR that deprecates an existing plain alias and leaves it
-  pointing at an undocumented declaration says it, whether it re-points the alias or not.
+  pointing at an undocumented declaration said it, whether it re-pointed the alias or not.
   Batteries' `addAliasDocstring` gives an alias written without a docstring "**Alias** of
   `X`." (or "…of the forward direction of…", "…of the reverse direction of…"), followed by
-  `X`'s own docstring after a `---` if `X` has one. `d` is Lean's `hash` of the trimmed text,
-  the runtime's `hash_str`, MurmurHash64A with seed 11. Ported to Python, it gives both of
-  `Measurable.subtype_val`'s recorded `d`s from the generated text. Better: skip the check
-  when the old name's `d` at the base is the hash of the text generated from its `al`. That
-  is exact: it never skips a written docstring. It misses a generated docstring with the
-  target's appended, which hashes cannot rebuild; then the target's own rename usually shows
-  the same loss. If Lean's hash or Batteries' wording changes, nothing matches and the warning
-  comes back: noise, not a miss. The same test could replace the guess *aliases re-pointed*
-  makes, which leaves out any re-pointed alias's docstring change, a written one reworded
-  included (the comment above `compareApi.py`'s docstring check). Of the 15 deprecations in
-  the recordings whose old name was an alias at the base, it changes only this one: the other
-  14, #45536's 7 in each of its two recordings, have documented targets. **Not made.** First
-  proposed as skipping the check when the alias's `of` and `d` both changed, which misses an
-  alias deprecated in place and skips a written docstring reworded while re-pointed.
+  `X`'s own docstring after a `---` if `X` has one. **Made on 2026-11-12, in the dumper:** `d`
+  leaves out a docstring that is exactly the generated text, or starts with it and the `---`
+  (`isAliasDocstring`). The comparator's guess at re-pointed aliases went with it, so a written
+  alias docstring reworded while re-pointed is now reported. Across the recordings, 2325 rows
+  lost their `d`, every one an alias's. Besides this item, it removed #45735's one noise
+  docstring change, an older alias whose target's docstring the rename edited. First proposed
+  as a guess in the comparator from `of` and `d` both changing, which missed an alias
+  deprecated in place, then as hashing the generated text in Python and comparing it with the
+  base's `d`, which could not rebuild a target's docstring appended after the `---`
+  (`DESIGN.md`, *An alias's generated docstring has no `d`*).
 * **A removed name whose statement is nowhere, beside a declaration that lost `simp`, is an
   attribute line lost.** At `e9b576f` the report says "`Set.image_subtype_val_Iic_Ici` —
   removed without a deprecation", and under *attributes changed*, "`Set.image_subtype_val_Ici_Iic`

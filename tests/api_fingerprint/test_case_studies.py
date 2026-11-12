@@ -493,8 +493,8 @@ class Test45536:
 
     def test_older_deprecations_re_pointed(self, d: Delta) -> None:
         """The rename's find-and-replace re-pointed six older aliases past the names this PR
-        deprecates. Their generated docstrings changed with them, and are not reported as
-        reworded."""
+        deprecates. Their generated docstrings changed with them, but have no `d`, so are not
+        reported as reworded."""
         rp = {it.name: tuple(it.refs) for it in d.items["dep-retargeted"]}
         assert rp["Complex.conjCLE_nnorm"] == ("Complex.conjCLE_nnNorm", "Complex.conjCLE_nnnorm")
         assert len(rp) == 6 and all(d.head[old]["dep"] for _, old in rp.values())
@@ -642,7 +642,7 @@ class Test45735:
     def test_shape_and_counts(self, d: Delta) -> None:
         assert d.shape() == "mixed: deprecations + docstring changes"
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "deprecated": 329, "dep-retargeted": 3, "doc": 15, "mod-doc": 7}
+            "deprecated": 329, "dep-retargeted": 3, "doc": 14, "mod-doc": 7}
         tiers = collections.Counter(it.tier for it in d.items["deprecated"])
         assert tiers == {"T1s": 324, "T1": 5}
         assert d.warnings() == []
@@ -719,6 +719,17 @@ class Test45735:
         for n, note in noted.items():
             assert f"`{n}` — " in section and note.split("; ")[1] in section, n
 
+    def test_a_generated_docstring_that_ends_with_its_targets_is_not_reworded(
+            self, d: Delta) -> None:
+        """`MeasureTheory.IntegrableOn.of_ae_diff_eq_zero`, an alias deprecated before this PR,
+        has the docstring `alias` generates, which ends with its target's after a `---`. The
+        rename edited the target's, so the alias's changed, and it read as reworded until the
+        dumper left generated docstrings out of `d`. Its rows are now the same on both sides,
+        so the recording no longer keeps them."""
+        name = "MeasureTheory.IntegrableOn.of_ae_diff_eq_zero"
+        assert name not in {it.name for it in d.items["doc"]}
+        assert name not in d.base and name not in d.head
+
 
 class Test45735At9b01678:
     """`chore: rename enorm to eNorm`, at `9b01678adc54`, the follow-up to #45536, recorded
@@ -737,7 +748,7 @@ class Test45735At9b01678:
         assert d.shape() == "mixed: removals + deprecations + docstring changes"
         assert {c: len(its) for c, its in d.items.items() if its} == {
             "deprecated": 303, "removed": 4, "renamed": 22, "dep-renamed": 4,
-            "dep-retargeted": 3, "doc": 15, "mod-doc": 7}
+            "dep-retargeted": 3, "doc": 14, "mod-doc": 7}
         assert len(d.warnings()) == 35
         tiers = collections.Counter(it.tier for it in d.items["deprecated"])
         assert tiers == {"T1s": 296, "T1": 3, "T4": 4}
@@ -878,7 +889,8 @@ TRANSLATIONS_45865 = (
 
 class Test45865:
     """`chore: rename lemmas about Subtype.val using subtypeVal`, at `63b3dea6c552`, after the
-    author applied two suggestions: 76 deprecations and one item, which is noise. The item
+    author applied two suggestions: 76 deprecations and one item, a `since` dated the day
+    after it was written. The item
     posted at `97d82f1`, an alias that dropped `protected`, is fixed: a reviewer turned it into
     a suggestion. The plain alias the first reviewer asked about is now deprecated too. The
     seven other mistakes the PR made on the way were removed names, found from CI's diff of
@@ -898,7 +910,7 @@ class Test45865:
         """T1, not T1s: the renamed lemmas are about `Subtype.val`, and none states anything
         about another renamed lemma. 66 are dated 2026-11-10 and 9 2026-11-11, the days they
         were written; `Measurable.subtype_val`, written on 2026-11-11, is dated 2026-11-12.
-        Each target has the old name's attributes, and its docstring but for that one."""
+        Each target has the old name's attributes and docstring."""
         dep = d.items["deprecated"]
         assert {it.tier for it in dep} == {"T1"}
         assert collections.Counter(it.since for it in dep) == {
@@ -907,23 +919,22 @@ class Test45865:
         for it in dep:
             old, new = d.base[it.name], d.head[d.head[it.name]["al"]["of"]]
             assert it.note == f"alias → {new['n']} (new name)", it.name
-            assert old["a"] == new["a"], it.name
-            if it.name != "Measurable.subtype_val":
-                assert old["d"] == new["d"], it.name
+            assert old["a"] == new["a"] and old["d"] == new["d"], it.name
 
-    def test_the_one_item_is_an_aliass_generated_docstring(self, d: Delta) -> None:
-        """`Measurable.subtype_val` was a plain alias of `Measurable.subtype_coe` at the base,
-        with no docstring written. Its docstring was the one `alias` generates, "**Alias** of
-        `Measurable.subtype_coe`.", which changed with its target, and which no target should
-        carry. Noise: the check reads a generated docstring as written."""
+    def test_the_one_item_is_a_since_after_the_prs_date(self, d: Delta) -> None:
+        """`Measurable.subtype_val`, deprecated at 21:41 UTC on 2026-11-11, is dated
+        2026-11-12. An item shows one warning, and until the dumper left generated docstrings
+        out of `d` this one was hidden behind "docstring not carried over to
+        `Measurable.subtypeVal`": its docstring was the one `alias` generates, "**Alias** of
+        `Measurable.subtype_coe`.", which no target should carry."""
         assert [(c, it.name, it.warn) for c, it in d.warnings()] == [
             ("deprecated", "Measurable.subtype_val",
-             "docstring not carried over to Measurable.subtypeVal")]
+             "`since` 2026-11-12 is after the PR's date 2026-11-11")]
         b, h = d.base["Measurable.subtype_val"], d.head["Measurable.subtype_val"]
         assert b["al"] == {"k": "plain", "of": "Measurable.subtype_coe"} and "dep" not in b
         assert h["al"] == {"k": "plain", "of": "Measurable.subtypeVal"}
         assert h["dep"]["to"] == "Measurable.subtypeVal"
-        assert b["d"] and b["d"] != h["d"]
+        assert b["d"] is None and h["d"] is None
         assert d.base["Measurable.subtype_coe"]["d"] is None
         assert d.head["Measurable.subtypeVal"]["d"] is None
 
@@ -1059,12 +1070,12 @@ class Test45865AtE9b576f:
         """`Measurable.subtype_val`, a plain alias of `Measurable.subtype_coe`, aliases
         `Measurable.subtypeVal` here and at `97d82f1`, and is not deprecated, which the
         reviewer asked about on `97d82f1`. Its only other change is the docstring `alias`
-        generates. It read as "docstring reworded" until aliases re-pointed were listed as
-        such; whether it should have been deprecated is a naming call, so it is not flagged.
-        `63b3dea` deprecated it."""
+        generates, which has no `d`. It read as "docstring reworded" until aliases re-pointed
+        were listed as such; whether it should have been deprecated is a naming call, so it is
+        not flagged. `63b3dea` deprecated it."""
         b, h = d.base["Measurable.subtype_val"], d.head["Measurable.subtype_val"]
         assert (b["al"]["of"], h["al"]["of"]) == ("Measurable.subtype_coe", "Measurable.subtypeVal")
-        assert "dep" not in h and b["t"] == h["t"] and b["d"] != h["d"]
+        assert "dep" not in h and b["t"] == h["t"] and b["d"] is None and h["d"] is None
         assert [(c, it.note, it.warn) for c, its in d.items.items() for it in its
                 if it.name == "Measurable.subtype_val"] == [(
                     "alias-retargeted", "now alias of Measurable.subtypeVal (was of "

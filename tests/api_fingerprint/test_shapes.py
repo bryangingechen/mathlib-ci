@@ -200,12 +200,11 @@ class TestDeprecations:
 
     def test_an_older_deprecation_re_pointed(self) -> None:
         """A rename's find-and-replace re-points `older → old` to `older → new`. The alias's
-        generated docstring names its target, so it changes too: not a rewording."""
-        base = [rec("older", dep=dep("2026-01-01", to="old"), al={"k": "plain", "of": "old"},
-                    d=1), rec("old")]
-        head = [rec("older", dep=dep("2026-01-01", to="new"), al={"k": "plain", "of": "new"},
-                    d=2), rec("old", dep=dep(to="new"), al={"k": "plain", "of": "new"}),
-                rec("new")]
+        generated docstring changes with it, but the dumper leaves it out of `d`."""
+        base = [rec("older", dep=dep("2026-01-01", to="old"), al={"k": "plain", "of": "old"}),
+                rec("old")]
+        head = [rec("older", dep=dep("2026-01-01", to="new"), al={"k": "plain", "of": "new"}),
+                rec("old", dep=dep(to="new"), al={"k": "plain", "of": "new"}), rec("new")]
         d = cmp(base, head)
         assert d.shape() == "deprecations"
         it = d.items["dep-retargeted"][0]
@@ -216,8 +215,8 @@ class TestDeprecations:
         """The same find-and-replace re-points an alias that is not deprecated (#45865's
         `Measurable.subtype_val`). Listed as that, with its own shape component, and not
         flagged: whether it should have been deprecated is a naming call."""
-        base = [rec("other", al={"k": "plain", "of": "old"}, d=1), rec("old")]
-        head = [rec("other", al={"k": "plain", "of": "new"}, d=2),
+        base = [rec("other", al={"k": "plain", "of": "old"}), rec("old")]
+        head = [rec("other", al={"k": "plain", "of": "new"}),
                 rec("old", dep=dep(to="new"), al={"k": "plain", "of": "new"}), rec("new")]
         d = cmp(base, head)
         assert d.shape() == "mixed: deprecations + alias changes"
@@ -225,6 +224,29 @@ class TestDeprecations:
             ("other", "now alias of new (was of old, which this PR deprecates)", "")]
         assert not d.items.get("doc") and not d.items.get("dep-retargeted")
         assert headline(d) == "1 deprecation; 1 alias re-pointed."
+
+    def test_a_written_alias_docstring_reworded_while_re_pointed(self) -> None:
+        """Only a written docstring has a `d`, so one reworded in the PR that re-points its
+        alias is reported, as on any other name."""
+        base = [rec("other", al={"k": "plain", "of": "old"}, d=1), rec("old")]
+        head = [rec("other", al={"k": "plain", "of": "new"}, d=2),
+                rec("old", dep=dep(to="new"), al={"k": "plain", "of": "new"}), rec("new")]
+        d = cmp(base, head)
+        assert [(it.name, it.note) for it in d.items["doc"]] == [("other", "reworded")]
+
+    def test_a_deprecated_alias_with_a_generated_docstring_carries_none(self) -> None:
+        """#45865's `Measurable.subtype_val`: a plain alias of an undocumented lemma,
+        deprecated in place. Its docstring was the generated one, which has no `d`, so there
+        is nothing for the target to carry."""
+        base = [rec("Foo.subtype_val", al={"k": "plain", "of": "Foo.subtype_coe"}),
+                rec("Foo.subtype_coe")]
+        head = [rec("Foo.subtype_val", dep=dep(to="Foo.subtypeVal"),
+                    al={"k": "plain", "of": "Foo.subtypeVal"}),
+                rec("Foo.subtype_coe", dep=dep(to="Foo.subtypeVal"),
+                    al={"k": "plain", "of": "Foo.subtypeVal"}),
+                rec("Foo.subtypeVal")]
+        d = cmp(base, head)
+        assert not [it for it in d.items["deprecated"] if it.warn]
 
     def test_a_plain_alias_re_pointed_alone_is_not_deprecations(self) -> None:
         base = [rec("a", al={"k": "plain", "of": "x"}), rec("x", t=1), rec("y", t=1)]

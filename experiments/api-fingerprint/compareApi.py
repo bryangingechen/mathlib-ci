@@ -1196,10 +1196,9 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         if b["a"] != h["a"] and (note := describe_attrs(b["a"], h["a"])):
             lost = "defeq" in b["a"] and "defeq" not in h["a"] and "simp" in h["a"]
             delta.add("attrs", Item(n, note, warn=DSIMP_LOST_WARNING if lost else ""))
-        # An alias's docstring is generated from its target's name unless written by hand, so
-        # re-pointing one changes it. Only hashes are recorded, so a hand-written alias
-        # docstring reworded in the same PR goes unreported.
-        if b["d"] != h["d"] and not (retargeted and h.get("al")):
+        # An alias's generated docstring, which names its target and so changes when it is
+        # re-pointed, has no `d`: only a docstring someone wrote is compared.
+        if b["d"] != h["d"]:
             if h["d"] is None:
                 delta.add("doc", Item(n, "lost", warn="docstring lost"))
             else:

@@ -3,7 +3,7 @@
 The case study of [#45865](https://github.com/leanprover-community/mathlib4/pull/45865),
 `chore: rename lemmas about Subtype.val using subtypeVal`, at `dd66210c9c0b` (2026-11-10
 22:53 UTC), against its merge base `a6d033736704`. The write-up is `../45865/README.md`, which
-records the PR at `63b3dea6c552`, where the one item left is noise.
+records the PR at `63b3dea6c552`, where the one item left is a `since` dated a day ahead.
 
 `dd66210` is the first commit that built with every rename in, the evening before the author
 went back to the deprecations. **Shape: mixed (removals + deprecations + alias changes +
