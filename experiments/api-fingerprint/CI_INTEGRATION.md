@@ -223,7 +223,7 @@ Before the dumper PR:
 * **Measure** on all of `Mathlib`, first on the laptop, then on a hosted runner, from a
   mathlib4 branch with the pin at the dumper's branch, as #45710's dry run did. It has to fit
   `post_steps`'s 30-minute timeout without making `post_steps` the CI workflow's slowest path
-  (*Cost*). Whether `l` and `src` ship in this PR depends on it. Measure before merging in
+  (*Cost*). `l` and `src` ship in this PR (decided 2026-11-11, from the laptop's numbers). Measure before merging in
   mathlib-ci, not before the mathlib4 PR: `update_dependencies.yml` moves mathlib4's pin
   every week by itself. The laptop's numbers are in (*Cost*); the hosted runner's are not.
 * **Two cheap changes first.** The prologue (*Cost*), and a 32-bit `te`, which is only

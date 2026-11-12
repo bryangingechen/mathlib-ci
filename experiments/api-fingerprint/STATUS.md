@@ -38,10 +38,10 @@ before making it. Commit each item when it is done, with this file updated in th
 * **Measured on the laptop** (`FINDINGS.md`, *The step-2 dumper on `Mathlib`*): 409 s against
   step 1's 188 s, 14.4 MB gzipped against 2.7 MB. The prologue, `canonicalArgOrders`, and the
   hasher are made fast there, byte-identical; `apiFingerprint.lean` keeps the naive versions.
-  **Next:** a hosted runner, from a mathlib4 branch with the pin at the dumper's branch, which
-  needs both branches pushed: asked for each time. Then decide `l` (no measurable time, 1.1 MB
-  gzipped: its 25 s in the timing was first-touch cost the walk pays anyway) and `src` (about
-  5 s, 0.1 MB).
+  `l` and `src` ship in it (decided 2026-11-11): `l` costs no measurable time and 1.1 MB
+  gzipped (its 25 s in the timing was first-touch cost the walk pays anyway), `src` about 5 s
+  and 0.1 MB. **Next:** a hosted runner, from a mathlib4 branch with the pin at the dumper's
+  branch, which needs both branches pushed. Asked on 2026-11-11: not yet.
 * **Open the PR.** mathlib4's half is the pin move alone.
 
 **2. Before step 2's comparator PR.**
