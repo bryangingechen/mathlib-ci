@@ -331,7 +331,10 @@ what moved.
   check that every recorded row is unchanged apart from the new field, and copy in the new
   rows for exactly the recorded names. A case study then stays pruned to the same rows. Then
   run `regenFixtures.sh`. Every recording took 25 to 42 minutes on 2026-11-10, 12 to 14 of
-  them #44826's bors-batch head.
+  them #44826's bors-batch head, and 61 on 2026-11-11, 18 of them #44826's. A field whose
+  change makes rows differ that were the same, or the same that differed, changes which rows
+  a case study keeps: prune again (`pruneDumps.keep_set`) from the new dumps and the recorded
+  `semhash` rows, and check that the pair classifies as the full one does.
 * **Git over SSH fails from Claude Code here**: the key cannot be read, sandboxed or not. So
   remote refs fetched over SSH may be stale. Fetch and push over HTTPS with `gh`'s
   credentials: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push

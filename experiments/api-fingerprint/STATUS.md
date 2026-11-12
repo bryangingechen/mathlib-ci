@@ -13,8 +13,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   to the dump directory.
 * **Step 2** is planned as two PRs, the dumper first (`CI_INTEGRATION.md`, *Step 2*).
   Definition bodies changed, and the first deprecation check where `te` differs, wait for
-  step 4; the user chose that "to keep the reviewing surface smaller". **Next: the noise
-  #44011 showed, first below; then tier 1.**
+  step 4; the user chose that "to keep the reviewing surface smaller". **Next: tier 1.**
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   11 case-study recordings of 6 PRs, 293 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
@@ -28,41 +27,19 @@ marks an answer shown and not objected to, which is not the same as decided: con
 before making it. Commit each item when it is done, with this file updated in the same commit
 (`DEVELOPING.md`, *Committing*).
 
-**Next: the noise #44011 showed** (agreed 2026-11-11). Its report had five items that are not
-changes, and two fixes clear all five, measured on its dumps
-(`data/case-studies/44011/README.md`, *What it says about the tool*). The comparator's fix,
-for the move, is done; the dumper's clears the other four:
-
-* **The dumper:** erase proofs before hashing `t`, `te` and `v`. An application headed by a
-  theorem, or a `fun` whose body is one, hashes as one constant, as
-  `data/case-studies/44011/bodyProbe.lean` does. On #44011 no body differs then, of 672 (7
-  raw), and no type, of 2,873 (1 raw, `functorP_map`; measured with a copy of `bodyProbe.lean`
-  hashing types instead). It is sound, since terms that differ only in proofs are
-  definitionally equal, and it makes `t` agree with `s`, which prints proofs as `⋯`. It costs a
-  `find?` for each constant at the head of an application. Then dump every recording again (25
-  to 42 minutes on 2026-11-10; the v4.35 ones with the patched copy, `DEVELOPING.md`,
-  *Gotchas*), check that only `t`, `te` and `v` moved, run `regenFixtures.sh`, and bring the
-  write-ups, tests and `FINDINGS.md` up to date wherever a count moves. Add it to `DESIGN.md`,
-  *Hashing*, under what the hasher erases. #44011 should then read "additions + attribute
-  changes". It goes into `dumpReasonableDecls.lean` with the dumper (tier 1), so no field needs
-  a version bump for it.
-
 **1. Before step 2's dumper PR.** The reasons are in `CI_INTEGRATION.md`, *Step 2*.
 
-* **Proposed:** remove the prologue of about 46 s in `collect`, probably
-  `env.constants.toList`, leaving the dump byte-identical.
-* **Proposed:** a 32-bit `te`. If it is the 64-bit hash truncated, the recordings can be
-  converted without dumping them again.
-* **Proposed:** an extension that reads as empty drops the fields it feeds from the header,
-  rather than failing the dump; with it, this repository's smoke check, in the PR or just
-  after.
+* **Remove the prologue of about 46 s in `collect`**, leaving the dump byte-identical. Agreed
+  2026-11-11.
+* **An extension that reads as empty drops the fields it feeds from the header**, rather than
+  failing the dump, with this repository's smoke check in the same PR. Agreed 2026-11-11.
 * **The dumper:** `apiFingerprint.lean`'s `--entries` path into `dumpReasonableDecls.lean` on a
   mathlib-ci branch, each field in the header with a version, `apiDump.py` reading them, and
   the test dump recorded again (`DEVELOPING.md`, *The shipped scripts*).
 * **`defeq` in `a`, from #44011** (`data/case-studies/44011/README.md`, *What it says about the
   tool*), so that the report can say which `simp` lemmas `dsimp` now uses, or no longer uses,
-  which is what a PR removing `useBackward` changes. Cheapest before the PR, since `a` ships in
-  it. **Not decided.** Proposed: yes, with a lost one flagged on a `simp` lemma.
+  which is what a PR removing `useBackward` changes. Decided 2026-11-11: yes, with a lost one
+  flagged on a `simp` lemma, and gains collapsed when there are many.
 * **Measure** on all of `Mathlib`, on the laptop and then on a hosted runner; decide `l` and
   `src` from it. Before the PR merges in mathlib-ci.
 * **Open the PR.** mathlib4's half is the pin move alone.
@@ -150,7 +127,10 @@ What was made, briefly; the commits and the write-ups have the rest.
   `defeq` tags and of bodies with proofs erased, kept beside it, show 251 lemmas that `dsimp`
   now uses, none it stopped using, and no body changed but in its proofs. Not posted. A
   reserved name realised in another module is listed with the auxiliary declarations, not as
-  a move, which takes "moves" out of #44011's shape.
+  a move (`59d5adb`). The hasher erases proofs and `te` is 32 bits: every recording dumped
+  again in 61 minutes, of which #44826's head 18. #44011 now reads "additions + attribute
+  changes", and #45865 without `semhash` loses 6 statements and a body that differed only in
+  a renamed lemma used in a proof.
 
 ## Environment
 

@@ -34,8 +34,8 @@ byte 352k times. So is `nu` when it is 0.
 | `k` | kind: `thm` / `def` / `ax` / `ind` / `ctor` / `rec` / `opaq` / `quot` | no | 1 |
 | `m` | defining module | no | 1 |
 | `t` | normalised type hash (*Hashing*) | no | 2 |
-| `te` | the type hash with every universe level erased (*Hashing*): the same `te` and a different `t` mean only the universes changed | no | 2 |
-| `v` | value hash; `null` for theorems, whose proofs are irrelevant here | no | 2 |
+| `te` | the type hash with every universe level erased (*Hashing*), 32 bits: the same `te` and a different `t` mean only the universes changed | no | 2 |
+| `v` | value hash, normalised as `t` is; `null` for theorems, whose proofs are irrelevant here | no | 2 |
 | `d` | hash of the docstring with leading and trailing whitespace trimmed; `null` if undocumented | no | 2 |
 | `a` | sorted list of probed attributes, with their API-relevant parameters folded in (*Attributes*) | no, with `--entries` | 2 |
 | `p` | `protected`? | no | 2 |
@@ -88,16 +88,29 @@ the names of the constants it mentions count. What it erases:
   in each constant's canonical order (`canonicalArgOrders`, computed once for every constant
   in the environment whose two orders differ);
 * how a level is written. Every level is normalised (`Level.normalize`) before it is hashed,
-  so `(max u v) + 1` and `max (u + 1) (v + 1)` hash alike.
+  so `(max u v) + 1` and `max (u + 1) (v + 1)` hash alike;
+* **proofs.** An application headed by a theorem, or a `fun` whose body is one, hashes as one
+  constant (`isErasedProof`). Lean lifts a proof inside a definition or a statement out into a
+  theorem `foo._proof_n`, numbered by position in `foo`, so dropping one proof renumbers the
+  rest, and the statements that cite them. #44011 changed 3 definition bodies and the
+  statement of `functorP_map` only so, which read as "definition bodies changed" and a T2
+  (`data/case-studies/44011/`). Two terms that differ only in proofs are definitionally
+  equal, since the context fixes each proof's type, so this hides no change a caller could
+  see. It also takes renamed lemmas out of `t` and `v` where they are only used in a proof:
+  without `semhash`, #45865 had 6 statements and a body read as changed for that, and now has
+  none. A term with no proof in it hashes as before. It costs a lookup for each constant, once
+  per application spine. `semhash`'s `pi` does not do this: it resolves `foo._proof_n` by its
+  statement, which can differ in an instance path, as three of #44011's did.
 
-The second and third came from #45302 (`FINDINGS.md`, *Moves rename universes*), the last two
-from #40964. Writing `TopModuleCat.{v} R` for `TopModuleCat R` reordered 45 declarations'
+The second and third came from #45302 (`FINDINGS.md`, *Moves rename universes*), the fourth
+and fifth from #40964, the last from #44011. Writing `TopModuleCat.{v} R` for `TopModuleCat R` reordered 45 declarations'
 universes, and moved the hashes of 128 declarations that mention them with nothing else
 changed (`data/case-studies/40964/README.md`). Binder explicitness is kept: `{a}` → `(a)`
 breaks callers.
 
 **`te` erases universe levels altogether**: a sort hashes alike at any level, and a constant
-alike at any universe arguments. Where `t` differs and `te` does not, only the universes
+alike at any universe arguments. It is the low 32 bits of that hash, since it is only ever
+compared for equality between one declaration's two sides. Where `t` differs and `te` does not, only the universes
 changed. That is how a de-generalisation reads, such as `{X Y : ModuleCat R}` →
 `{X Y : ModuleCat.{v} R}` where `X` and `Y` were in two universes. It prints the same, since
 `s` shows no universe arguments, so without `te` it was a T2, worded as an instance path
@@ -117,7 +130,7 @@ change to it is reported as its own class (*Change classes*). The canonical orde
 universes the type does not mention as declared, so reordering only those is not seen.
 
 The hasher has no memoisation. That is fine for types and definition bodies, because Lean
-lifts nested proofs into `foo._proof_n`, so they appear as constant references. On `Mathlib`
+lifts nested proofs into `foo._proof_n`, which are erased. On `Mathlib`
 the walk takes about 1.1 ms per declaration, with no pathological tail (*Cost at library
 scale*). Hashing whole proof terms is `semhash`'s job instead.
 
@@ -597,8 +610,8 @@ Beyond the tier weaknesses above:
 * A docstring's presence and verbatim preservation are checkable. Whether a transliterated
   docstring is *correct* is not.
 * "Definition bodies changed" cannot tell a defeq rebuild through the dual from a real change.
-  Without `--sem` it also fires for a body that only mentions a renamed constant (#44826,
-  #45301), which matters for rollout step 2 (`CI_INTEGRATION.md`).
+  Without `--sem` it also fires for a body that mentions a renamed constant outside a proof
+  (#45301), which matters for rollout step 2 (`CI_INTEGRATION.md`).
 * There is no axiom or `sorryAx` check.
 * Names inside a note (an alias's target, "now states what `foo` did") are not linked.
 * Deprecated aliases of names that were `to_additive` or `to_dual` translations of each other

@@ -4,8 +4,8 @@
  "shape_key": "mixed",
  "headline": "329 deprecations; 3 older deprecations re-pointed; 15 docstring changes; 7 module docstring changes.",
  "declarations": {
-  "base": 639,
-  "head": 968
+  "base": 636,
+  "head": 965
  },
  "classes": {
   "deprecated": [

@@ -153,10 +153,11 @@ Multramate's approval came with three more comments, all on the head:
   that only re-pointed one would otherwise read as "deprecations".
 * **`semhash` was not needed for the deprecations, and little elsewhere.** With step 2's
   fields, or step 3's, the items for attention are the same at all three commits: 1, 7 and 2.
-  Without `semhash`, 6 statements and 1 definition body in two modules read as changed, since
-  they use the renamed `subtypeVal_mono` or another renamed lemma as an instance or in a
-  proof term; step 3 lists the 6 as printing the same. Compare #45536, where 564 of 570
-  deprecations failed at step 2: there the renamed constant was in every statement.
+  As first recorded, 6 statements and 1 definition body in two modules read as changed without
+  `semhash`, since they use the renamed `subtypeVal_mono` or another renamed lemma in a proof
+  term; step 3 listed the 6 as printing the same. Since the hasher erases proofs (2026-11-11),
+  none does. Compare #45536, where 564 of 570 deprecations fail at step 2: there the renamed
+  constant is in every statement.
 * **The report is 14.9 KB**, every name linked.
 
 ## Files

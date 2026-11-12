@@ -160,27 +160,25 @@ the PR's diff (`DESIGN.md`, *Links to the source*): `l`, the line of each declar
 commits. `l` adds about 9 bytes to each of the 352k rows, about 3 MB before compression, and
 `src` reads every source file once. Neither has been measured on all of `Mathlib`.
 
-`te` and `nu`, for T4u, cost more. On the 6,109 declaration rows of the fixtures they add
+`te` and `nu`, for T4u, cost more. On the 6,109 declaration rows of the fixtures they added
 34 bytes a row, 13 gzipped: +38% on a dump without `s`, +23% with it. At 352k rows that is
 about 4.5 MB gzipped, not measured. `te` is only ever compared for equality between one
-declaration's two sides, so a shorter hash, 32 bits or fewer, would serve, at a small chance
-of a real change read as one of universes alone. `uo` is smaller: on 863 of the recordings'
+declaration's two sides, so since 2026-11-11 it is 32 bits, the low half of the 64-bit hash, at
+a one-in-four-billion chance of a real change read as one of universes alone. On the fixtures'
+6,224 rows that saved 9.7 bytes a row, 5.2 gzipped. `uo` is smaller: on 863 of the recordings'
 17,282 distinct rows (5%), 46 bytes each, about 0.8 MB raw on all of `Mathlib` at that rate,
 more where `universe v u` is the rule, as in category theory.
 
 **Definition bodies that mention a renamed constant: held back until step 4** (decided
 2026-11-11; below). `v` includes the names a body mentions, so renaming a constant changes `v` for every definition
-that uses it. Only step 4's `pi` excuses that. Until then those definitions read as
-"definition bodies changed". That class belongs to the statement-changes component, so the
-shape is wrong too. Two fixtures show it when re-run with step 2's fields
-(`demo/buildDemo.py`, `at_step`):
-
-* #44826: the `coe_int` → `intCast` renames make `ZMod.unitOfIsCoprime` read as changed. The
-  shape becomes `mixed: statement changes + deprecations` instead of `deprecations`.
-* #45301: renaming `SemigroupPEmpty` and `AddSemigroupPEmpty` to `inst…` does the same to
-  four `instInhabited` definitions, which adds `statement changes` to the shape.
-
-In both, `semhash` agrees that each body is unchanged apart from the names it mentions.
+that uses it, unless only a proof in it does, since proofs are erased. Only step 4's `pi`
+excuses that. Until then those definitions read as "definition bodies changed". That class
+belongs to the statement-changes component, so the shape is wrong too. One fixture shows it
+when re-run with step 2's fields (`demo/buildDemo.py`, `at_step`): in #45301, renaming
+`SemigroupPEmpty` and `AddSemigroupPEmpty` to `inst…` changes four `instInhabited`
+definitions, which adds `statement changes` to the shape. `semhash` agrees that each body is
+unchanged apart from the names it mentions. #44826 did the same to `ZMod.unitOfIsCoprime`
+until proofs were erased: the renamed lemma was only in a proof.
 
 The type hash `t` has the same problem, and the first deprecation check depends on it. In the
 case study of #45536, a rename of `nnnorm` across 174 modules (`data/case-studies/45536/`),
@@ -230,8 +228,8 @@ Before the dumper PR:
   for step 1's three fields). Whether `l` and `src` ship in this PR depends on it. Measure
   before merging in mathlib-ci, not before the mathlib4 PR: `update_dependencies.yml` moves
   mathlib4's pin every week by itself.
-* **Proposed: two cheap changes first.** The 46 s prologue (*Cost*), and a 32-bit `te`, which
-  is only compared for equality (above).
+* **Two cheap changes first.** The 46 s prologue (*Cost*), and a 32-bit `te`, which is only
+  compared for equality (above). Both agreed on 2026-11-11; `te` is done.
 * **Proposed: an extension that reads as empty drops the fields it feeds.** After a toolchain
   bump, an `--entries` read can silently return nothing (`DESIGN.md`, *Two ways to import*).
   Failing the dump would fail mathlib's toolchain-bump PRs. Instead the dumper leaves those

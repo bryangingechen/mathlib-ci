@@ -1,12 +1,7 @@
 base 44011.base.jsonl: 174 declarations
 head 44011.head.jsonl: 181 declarations
-SHAPE: mixed: statement changes + additions + attribute changes
-       3 definition bodies changed; 7 new declarations; 84 attribute changes; 70 proofs changed.
-
-definition bodies changed: 3
-    CategoryTheory.ShortComplex.LeftHomologyMapData.op
-    CategoryTheory.ShortComplex.RightHomologyMapData.op
-    CategoryTheory.ShortComplex.SnakeInput.functorP
+SHAPE: mixed: additions + attribute changes
+       7 new declarations; 84 attribute changes; 70 proofs changed.
 
 new declarations: 7
     CategoryTheory.ShortComplex.SnakeInput.L₀'_X₁
@@ -175,14 +170,11 @@ proofs changed (statement unchanged): 70
     HomologicalComplex.pOpcycles_opcyclesIsoSc'_hom
     HomologicalComplex.pOpcycles_opcyclesIsoSc'_inv
 
-statements differing only in instance paths (T2): 1
-    CategoryTheory.ShortComplex.SnakeInput.functorP_map  [pretty-prints identically (instance-path difference)]
-
 auxiliary declarations realised on demand: 1
     CategoryTheory.Limits.Fork.ext.congr_simp  [realised in Mathlib.Algebra.Homology.ShortComplex.LeftHomology (was Mathlib.Algebra.Homology.ShortComplex.Exact)]
 
 statement tiers:
-T2 statement differs, pretty-prints the same: 1
+T2 statement differs, pretty-prints the same: 0
 T3 statement differs by a binder permutation: 0
 T4 statement really changed: 0
 hand-written -> attribute-generated: 0
@@ -190,5 +182,4 @@ hand-written -> attribute-generated: 0
 ======================================================================
 VERDICT: not a pure de-duplication
         7  declarations added
-        3  values changed
        84  attributes changed

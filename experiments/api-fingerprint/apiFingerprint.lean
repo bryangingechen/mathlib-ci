@@ -22,9 +22,9 @@ Two such dumps (merge base and PR head) are compared by `compareApi.py`.
 |-----|---------|
 | `n` | declaration name |
 | `k` | kind: `thm` / `def` / `ax` / `ind` / `ctor` / `rec` / `opaq` / `quot` |
-| `t` | hash of the type, normalised up to binder names, universe-param names and their declared order, how a level is written, and `mdata` |
-| `te` | hash of the type with every universe level erased: the same `te` and a different `t` mean that only the universes changed |
-| `v` | hash of the value; `null` for theorems (any proof that typechecks is as good) |
+| `t` | hash of the type, normalised up to binder names, universe-param names and their declared order, how a level is written, `mdata`, and the proofs in it |
+| `te` | hash of the type with every universe level erased, 32 bits: the same `te` and a different `t` mean that only the universes changed |
+| `v` | hash of the value, normalised as `t` is; `null` for theorems (any proof that typechecks is as good) |
 | `d` | hash of the docstring, with leading and trailing whitespace trimmed; `null` if undocumented |
 | `a` | sorted list of load-bearing attributes (see `probeAttrs`) |
 | `p` | `protected`? |
@@ -101,9 +101,14 @@ not, only the universes changed: a de-generalisation such as `{X Y : ModuleCat R
 `{X Y : ModuleCat.{v} R}`, which ties two universes together, pretty-prints the same, and
 would otherwise read as an instance-path difference.
 
+Proofs are erased too: any two proofs of a proposition are as good as each other. Lean lifts a proof inside a definition or a statement out into a theorem
+`foo._proof_n`, numbered by position in `foo`, so dropping one proof renumbers the rest, and
+the statements that cite them. #44011 changed 3 definition bodies and 1 statement only so.
+An application headed by a theorem, or a `fun` whose body is one, hashes as one constant
+(`isErasedProof`). It costs a lookup for each constant, once per application spine.
+
 This is a naive recursive hasher with no memoisation. It is cheap on types and on the
-values of ordinary definitions (Lean lifts nested proofs out into `foo._proof_n`
-theorems, which appear here as plain constant references). It would need
+values of ordinary definitions, whose proofs are lifted out. It would need
 sharing-awareness — or the `semantic_hash` package, which already has it — to hash
 whole proof terms. -/
 
@@ -150,24 +155,56 @@ private def canonicalArgs (orders : NameMap (Array Nat)) (n : Name) (us : List L
   | some o => if o.size == us.length then o.toList.map (us[·]!) else us
   | none => us
 
+/-- Is `n` a theorem? Then any application of it is a proof. -/
+private def isTheorem (env : Environment) (n : Name) : Bool :=
+  (env.find? n).any (·.isTheorem)
+
+/-- Is `e` a proof the hasher erases: a theorem, applied or not, or a `fun` whose body is one?
+A field such as `map_id` comes out as `fun x => foo._proof_1 x` or as `foo._proof_2` alone. -/
+private def isErasedProof (env : Environment) : Expr → Bool
+  | .lam _ _ b _ => isErasedProof env b
+  | e => match e.getAppFn with
+    | .const c _ => isTheorem env c
+    | _ => false
+
+/-- The hash an erased proof is given, whatever the proof. -/
+private def proofHash : UInt64 := 61
+
 /-- The structural hash. With `erase`, universe levels are left out altogether: sorts hash
-alike, and so do a constant's instances at any universes. -/
-private partial def hashE (orders : NameMap (Array Nat)) (lp : List Name) (erase : Bool) :
-    Expr → UInt64
+alike, and so do a constant's instances at any universes.
+
+Proofs are erased (`isErasedProof`): Lean abstracts a proof inside a definition or a statement
+as `foo._proof_n`, numbered by position, so a proof added or removed elsewhere in `foo`
+renumbers the rest (#44011). Two terms that differ only in proofs are definitionally equal by
+proof irrelevance, since the context fixes each proof's type. A term with no proof in it
+hashes as it did before proofs were erased. -/
+private partial def hashE (env : Environment) (orders : NameMap (Array Nat)) (lp : List Name)
+    (erase : Bool) : Expr → UInt64
   | .bvar i => mixHash 2 (hash i)
   | .fvar _ => 3
   | .mvar _ => 5
   | .sort l => if erase then 7 else mixHash 7 (hashLvl lp l.normalize)
-  | .const n us => mixHash 11 (mixHash (hash n) <| if erase then 0 else
-      (canonicalArgs orders n us).foldl (init := 0) fun h u => mixHash h (hashLvl lp u.normalize))
-  | .app f a => mixHash 13 (mixHash (go f) (go a))
-  | .lam _ d b bi => mixHash 41 (mixHash (go d) (mixHash (go b) (hashBI bi)))
+  | .const n us => if isTheorem env n then proofHash else
+      mixHash 11 (mixHash (hash n) <| if erase then 0 else
+        (canonicalArgs orders n us).foldl (init := 0) fun h u => mixHash h (hashLvl lp u.normalize))
+  | e@(.app ..) => if isErasedProof env e then proofHash else spine e
+  | e@(.lam ..) => if isErasedProof env e then proofHash else lams e
   | .forallE _ d b bi => mixHash 43 (mixHash (go d) (mixHash (go b) (hashBI bi)))
   | .letE _ t v b _ => mixHash 47 (mixHash (go t) (mixHash (go v) (go b)))
   | .lit l => mixHash 53 (hash l)
   | .mdata _ e => go e
   | .proj s i e => mixHash 59 (mixHash (hash s) (mixHash (hash i) (go e)))
-where go := hashE orders lp erase
+where
+  go := hashE env orders lp erase
+  /-- An application whose head is not a theorem: so neither is any prefix of it, and only the
+  head and the arguments need checking. -/
+  spine : Expr → UInt64
+    | .app f a => mixHash 13 (mixHash (spine f) (go a))
+    | e => go e
+  /-- A `fun` whose body is not a proof: nor is that of any `fun` inside it. -/
+  lams : Expr → UInt64
+    | .lam _ d b bi => mixHash 41 (mixHash (go d) (mixHash (lams b) (hashBI bi)))
+    | e => go e
 
 /-! ## Attribute read-back
 
@@ -410,8 +447,9 @@ def moduleJson (env : Environment) (idx : ModuleIdx) (mod : Name) (src : Option 
 structure Fingerprint where
   kind       : String
   typeHash   : UInt64
-  /-- `typeHash` with universe levels erased. -/
-  typeHashErased : UInt64
+  /-- `typeHash` with universe levels erased, truncated: only ever compared for equality
+  between one declaration's two sides. -/
+  typeHashErased : UInt32
   valHash    : Option UInt64
   docHash    : Option UInt64
   attrs      : Array String
@@ -490,9 +528,9 @@ def collect (roots : Array Name) (exact withPP entries : Bool) :
     let ppType ← if withPP then (some ∘ toString) <$> ppExpr ci.type else pure none
     out := out.push (n, {
       kind := declKind ci
-      typeHash := hashE orders lp (erase := false) ci.type
-      typeHashErased := hashE orders lp (erase := true) ci.type
-      valHash := if ci.isTheorem then none else ci.value?.map (hashE orders lp (erase := false))
+      typeHash := hashE env orders lp (erase := false) ci.type
+      typeHashErased := (hashE env orders lp (erase := true) ci.type).toUInt32
+      valHash := if ci.isTheorem then none else ci.value?.map (hashE env orders lp (erase := false))
       -- Trimmed: #40964 moved a docstring's `-/` up onto its last line, which changed only the
       -- trailing whitespace. Lean keeps it on v4.35, and since v4.36 in a Verso docstring.
       docHash := (← findDocString? env n).map (hash ·.trimAscii.copy)

@@ -4,8 +4,8 @@
  "shape_key": "mixed",
  "headline": "4 removals without deprecation; 2 renames without an alias; 62 deprecations; 1 alias re-pointed; 1 docstring change.",
  "declarations": {
-  "base": 76,
-  "head": 138
+  "base": 69,
+  "head": 131
  },
  "classes": {
   "deprecated": [

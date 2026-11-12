@@ -1,5 +1,5 @@
-base 45865.base.jsonl: 84 declarations
-head 45865.head.jsonl: 159 declarations
+base 45865.base.jsonl: 77 declarations
+head 45865.head.jsonl: 152 declarations
 SHAPE: mixed: deprecations + alias changes + docstring changes
        75 deprecations; 1 alias re-pointed; 1 docstring change.
 
@@ -93,7 +93,6 @@ statement tiers:
 T2 statement differs, pretty-prints the same: 0
 T3 statement differs by a binder permutation: 0
 T4 statement really changed: 0
-T1s same up to renamed dependencies: 6
 hand-written -> attribute-generated: 0
 
 ======================================================================

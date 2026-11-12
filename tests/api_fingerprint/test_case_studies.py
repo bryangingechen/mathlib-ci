@@ -75,16 +75,14 @@ class Test40964:
         assert d.warnings() == []
 
     def test_nothing_de_generalised(self, d: Delta, u: tuple[dict, dict]) -> None:
-        """Every type and body is the same, and each declaration has as many universes. The
-        hashes are `univProbe.lean`'s, which the dumper now computes."""
+        """Every type and body is the same, and each declaration has as many universes, by the
+        dumper's hashes and by `univProbe.lean`'s, which the dumper computed until it erased
+        proofs."""
         ub, uh = u
         both = [n for n in d.base if n in d.head]
         assert all(d.base[n]["t"] == d.head[n]["t"] and d.base[n]["v"] == d.head[n]["v"]
                    for n in both)
-        for side, rows in (("base", d.base), ("head", d.head)):
-            pr = u[side == "head"]
-            assert all(rows[n]["t"] == pr[n]["ct"] and rows[n]["v"] == pr[n]["cv"]
-                       for n in rows if n in pr), side
+        assert all(ub[n]["ct"] == uh[n]["ct"] and ub[n]["cv"] == uh[n]["cv"] for n in ub if n in uh)
         assert all(len(ub[n]["lp"]) == len(uh[n]["lp"]) for n in ub)
         # The dumper's own say: the same erased-levels hash and as many universes, so nothing
         # is a change of universes alone (T4u).
@@ -234,19 +232,19 @@ def side_rows(label: str, side: str, kind: str) -> dict[str, dict]:
 class Test44011:
     """`chore(Algebra/Homology/ShortComplex): remove set_option`, at `0552d38155a4`. It
     removes 205 `set_option backward.…` lines by making 78 definitions `implicit_reducible`,
-    and takes back two of #45589's. No statement changes. Every attribute change is real; the
-    three definition bodies and the T2 are noise. What the report cannot say is the
-    effect, which `defeqProbe.lean` records: 251 `simps` lemmas that `dsimp` now uses, and none
-    it stopped using (`44011/README.md`)."""
+    and takes back two of #45589's. No statement changes. Every attribute change is real. Three
+    definition bodies and a statement differed only in renumbered proofs, which the hasher now
+    erases. What the report cannot say is the effect, which `defeqProbe.lean` records: 251
+    `simps` lemmas that `dsimp` now uses, and none it stopped using (`44011/README.md`)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
         return delta("44011")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == "mixed: statement changes + additions + attribute changes"
+        assert d.shape() == "mixed: additions + attribute changes"
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "added": 7, "aux": 1, "attrs": 84, "proof": 70, "value": 3, "noise-stmt": 1}
+            "added": 7, "aux": 1, "attrs": 84, "proof": 70}
         assert d.warnings() == []
         assert names_diff(d) == (7, 0)
 
@@ -276,15 +274,11 @@ class Test44011:
             *(f"SnakeInput.L₀'_{p}" for p in ("X₁", "X₂", "X₃", "f", "g")),
             "leftHomologyMap_op_assoc", "rightHomologyMap_op_assoc"}
 
-    def test_noise(self, d: Delta) -> None:
-        """The three bodies changed only in their proofs: `bodyProbe.lean` hashes the 7 whose
-        raw hashes differ alike once proofs are erased, and the comparator lists exactly those 7
-        without `semhash`. A reserved name realised in another module is listed with the
-        auxiliary declarations, not as a move. The T2 is a renumbered proof that the statement
-        cites."""
-        assert names_in(d, "value") == {SC + "LeftHomologyMapData.op",
-                                        SC + "RightHomologyMapData.op",
-                                        SC + "SnakeInput.functorP"}
+    def test_no_noise(self, d: Delta) -> None:
+        """`bodyProbe.lean` found 7 bodies whose raw hashes differ and that agree once proofs
+        are erased; the dumper now erases them, and so do the hashes `v` and `t` here: no body
+        changed, and `functorP_map`, which cites `functorP`'s proofs, was a T2. A reserved name
+        realised in another module is listed with the auxiliary declarations, not as a move."""
         bodies = {s: dict(ln.split("\t", 1) for ln in
                           (CASES / "44011" / f"44011.{s}.bodies.tsv").read_text().splitlines())
                   for s in ("base", "head")}
@@ -292,13 +286,15 @@ class Test44011:
         for n, b in bodies["base"].items():
             (be, br), (he, hr) = b.split("\t"), bodies["head"][n].split("\t")
             assert be == he and br != hr, n
-        assert names_in(at_step("44011", "2026-11-10", 2), "value") == set(bodies["base"])
+            assert d.base[n]["v"] == d.head[n]["v"], n
+        assert not d.items.get("value") and not d.items.get("noise-stmt")
+        fp = SC + "SnakeInput.functorP_map"
+        assert d.base[fp]["t"] == d.head[fp]["t"]
         [mv] = d.items["aux"]
         b, h = d.base[mv.name], d.head[mv.name]
         assert mv.name.endswith(".congr_simp") and b["rs"] and h["rs"] and b["t"] == h["t"]
         assert mv.note == ("realised in Mathlib.Algebra.Homology.ShortComplex.LeftHomology "
                            "(was Mathlib.Algebra.Homology.ShortComplex.Exact)")
-        assert names_in(d, "noise-stmt") == {SC + "SnakeInput.functorP_map"}
 
     def test_dsimp_lemmas(self, d: Delta) -> None:
         """251 lemmas went from `@[backward_defeq]` to `@[defeq]`, all `@[simps]` lemmas of 69 of
@@ -325,13 +321,13 @@ class Test44011:
 
     @pytest.mark.parametrize("step", [2, 3])
     def test_steps_2_and_3(self, step: int) -> None:
-        """Nothing flagged at either step. Without `semhash`, 7 bodies read as changed, and at
-        step 2 the T2 is a statement change."""
+        """Nothing flagged at either step, and nothing but the additions and the attribute
+        changes: the 7 bodies and the T2 that differed only in proofs no longer do, even
+        without `semhash`."""
         s = at_step("44011", "2026-11-10", step)
         assert s.warnings() == []
         assert {c: len(its) for c, its in s.items.items() if its} == {
-            "added": 7, "aux": 1, "attrs": 84, "value": 7,
-            "statement" if step == 2 else "noise-stmt": 1}
+            "added": 7, "aux": 1, "attrs": 84}
 
 
 def names_in(d: Delta, cls: str) -> set[str]:
@@ -930,14 +926,13 @@ class Test45865:
 
     @pytest.mark.parametrize("step", [2, 3])
     def test_steps_2_and_3(self, step: int) -> None:
-        """The same one item without `semhash`, and without `s`. Without `semhash`, six
-        statements and a definition body that use a renamed lemma, as an instance or in a
-        proof term, read as changed; step 3 lists the six as printing the same."""
+        """The same one item without `semhash`, and without `s`, and nothing else. Six
+        statements and a definition body use a renamed lemma in a proof term, and read as
+        changed until the hasher erased proofs."""
         s = at_step("45865", "2026-11-11", step)
         assert [it.name for _, it in s.warnings()] == ["LipschitzWith.subtype_val"]
         assert {c: len(its) for c, its in s.items.items() if its} == {
-            "deprecated": 75, "alias-retargeted": 1, "doc": 1, "value": 1,
-            "statement" if step == 2 else "noise-stmt": 6}
+            "deprecated": 75, "alias-retargeted": 1, "doc": 1}
 
 
 class Test45865AtDd66210:

@@ -194,7 +194,8 @@ canonicalise the order of a `max` (`FINDINGS.md`, *Moves rename universes*).
 all of `Mathlib`. Four modules downstream mention `TopModuleCat` or `TopRep`, all in
 `RepresentationTheory/Homological/ContCohomology/`, and the PR does not touch them. Dumped on
 both sides, they added 29 statements (T2) and 11 definition bodies, in files the PR does not
-change. With `univProbe.lean`'s hashes, which the dumper now computes, none.
+change. With `univProbe.lean`'s hashes, which the dumper went on to compute (and since 2026-11-11
+computes with proofs erased), none.
 
 **The rollout steps.** The same dumps, with only the fields each step provides
 (`CI_INTEGRATION.md`, *Rollout*; `demo/buildDemo.py`, `at_step`). Nothing needed attention at

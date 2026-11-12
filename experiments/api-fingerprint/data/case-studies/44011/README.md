@@ -24,9 +24,9 @@ put in the PR's summary comment. Not posted.
 
 ## Result
 
-**Shape: mixed (statement changes + additions + attribute changes).** 3 definition bodies
-changed; 7 new declarations; 84 attribute changes; 70 proofs changed. **Nothing needs
-attention.** Every class, checked against the source at both commits:
+**Shape: mixed (additions + attribute changes).** 7 new declarations; 84 attribute changes;
+70 proofs changed. **Nothing needs attention.** Every class, checked against the source at
+both commits:
 
 * **84 attribute changes, all real.**
   * **78 definitions semireducible → `implicit_reducible`**: 71 written `@[simps,
@@ -49,18 +49,18 @@ attention.** Every class, checked against the source at both commits:
   `@[simps]`, and `leftHomologyMap_op_assoc` and `rightHomologyMap_op_assoc` from a new
   `@[reassoc]` on each. CI's Lean diff says "**+7** new declarations, **−0** removed
   declarations", the same 7.
-* **3 definition bodies changed**, `LeftHomologyMapData.op`, `RightHomologyMapData.op` and
-  `SnakeInput.functorP`: **not real**. Only their proofs differ (*Three bodies changed, in their
-  proofs*).
+* **No definition body changed**, rightly. As first recorded, the report listed three,
+  `LeftHomologyMapData.op`, `RightHomologyMapData.op` and `SnakeInput.functorP`, which differ
+  only in their proofs (*Three bodies changed, in their proofs*). The hasher now erases proofs.
 * **`CategoryTheory.Limits.Fork.ext.congr_simp`, "realised in `ShortComplex.LeftHomology`
   (was `ShortComplex.Exact`)"**, under *Not counted as changes*: right. It is a reserved name,
   realised on demand (`rs` on both sides) in the first module whose `simp` call needs it. A
   proof in `LeftHomology` now does. Its statement is the same. As first recorded, the report
   listed it as a move, which put "moves" in the shape.
-* **1 statement differing only in instance paths** (T2), `SnakeInput.functorP_map`: **not an
-  instance path**. The statement cites the proofs `functorP` passes to `pullback.map`, which are
-  `functorP._proof_2` and `_proof_4` at the base and `_proof_1` and `_proof_3` at the head. That
-  is all that differs, as for the bodies.
+* **No statement changed**, rightly. As first recorded, `SnakeInput.functorP_map` was a T2,
+  "pretty-prints identically (instance-path difference)", which it is not: the statement cites
+  the proofs `functorP` passes to `pullback.map`, which are `functorP._proof_2` and `_proof_4`
+  at the base and `_proof_1` and `_proof_3` at the head. That was all that differed.
 * **70 proofs changed**, among them the 10 `Mono` and `Epi` instances CI's regex diff lists,
   whose `by dsimp …; infer_instance` became `inferInstanceAs …`.
 
@@ -111,8 +111,9 @@ application headed by a theorem, or a `fun` whose body is one. That is sound: tw
 differ only in proofs are definitionally equal. Of the 672 definitions in the 18 modules, 7
 have different raw hashes, and **none differs once proofs are erased**
 (`44011.{base,head}.bodies.tsv` keep the 7). At steps 2 and 3, without `semhash`, the report
-lists the same 7 as definition bodies changed. `semhash` excuses four, `LeftHomologyData.copy`
-and three `…OfIsLimitKernelFork`, whose `pi` agrees.
+listed the same 7 as definition bodies changed, and `semhash` excused four,
+`LeftHomologyData.copy` and three `…OfIsLimitKernelFork`, whose `pi` agrees. The dumper now
+hashes `v` and `t` with proofs erased in the same way, and none of the 7 differs.
 
 ## What the review asked
 
@@ -130,9 +131,9 @@ instructions for `ShortComplex.RightHomology`.
 ## What it says about the tool
 
 * **A PR that changes no statement reads correctly**: every attribute change is real, and the
-  new names are exactly CI's. What it gets wrong is four items of noise, the three bodies and
-  the T2, which make the shape "statement changes + …" for a PR that changed no statement. As
-  first recorded there was a fifth, the move below, and "moves" in the shape too.
+  new names are exactly CI's. As first recorded it also had five items of noise, the three
+  bodies, the T2 and the move below, which made the shape "statement changes + … + moves" for a
+  PR that changed neither. Two changes cleared them, below.
 * **It records the cause and not the effect.** The 78 reducibility changes are listed; the 251
   lemmas that `dsimp` now uses are not, and a lemma that stopped being a `dsimp` lemma would
   not be either. That is the change a reviewer of this kind of PR wants to see, and there are
@@ -142,21 +143,20 @@ instructions for `ShortComplex.RightHomology`.
   collapsing: "251 `simps` lemmas of the definitions made `implicit_reducible` are now used by
   `dsimp`". A field change, so best made before the dumper PR, or later with a version bump.
   **Not decided.**
-* **Proofs inside definitions and statements make noise.** Lean abstracts them as
-  `foo._proof_n`, and both `v` and `t` hash the names, so the three bodies and the T2 here are a
-  renumbering. `semhash` does not help where the auxiliary proof's statement changed in an
-  instance path. Erasing proofs before hashing, as `bodyProbe.lean` does, clears all of them,
-  at step 2 already. It is sound by proof irrelevance and costs a `find?` per constant head.
-  Proposed for `v`, and for `t` and `te`, with the same timing as the last item. **Not
-  decided.** Definition bodies are held back until step 4 in any case (`CI_INTEGRATION.md`,
-  *Step 2*), and step 4's `pi` would still report these three.
+* **Proofs inside definitions and statements made noise.** Lean abstracts them as
+  `foo._proof_n`, and both `v` and `t` hashed the names, so the three bodies and the T2 here
+  were a renumbering. `semhash` does not help where the auxiliary proof's statement changed in
+  an instance path. The hasher now erases proofs before hashing `t`, `te` and `v`, as
+  `bodyProbe.lean` does, which clears all four at every step. It is sound by proof irrelevance
+  and costs a lookup per constant, once per application spine. Every recording was dumped
+  again; no other report moved.
 * **A reserved name realised in another module was reported as a move.** `rs` names were
   collapsed as noise when added or removed, but not when moved, and the one here put "moves"
   in the shape. Now it is listed with the auxiliary declarations, as "realised in
   `…LeftHomology` (was `…Exact`)".
-* **The T2's wording is wrong here.** "pretty-prints identically (instance-path difference)"
-  is what T2 says of every statement whose `t` differs and whose `s` does not, but this one is a
-  renumbered proof. With proofs erased it would not be a T2 at all.
+* **The T2's wording was wrong here.** "pretty-prints identically (instance-path difference)"
+  is what T2 says of every statement whose `t` differs and whose `s` does not, but this one was
+  a renumbered proof. With proofs erased it is not a T2 at all.
 * **"−simp" could say why.** `L₁_f_φ₁` lost `simp` because the new `simp` lemma `L₀'_f`
   rewrites a subterm of its left side. The comparator could check whether an added `simp`
   lemma's left side is the head of a subterm of the lost one's, but has no terms to match
@@ -164,7 +164,7 @@ instructions for `ShortComplex.RightHomology`.
 * **84 attribute changes in a flat list** are mostly one line repeated, "reducibility
   semireducible → implicit_reducible", 78 times across 12 modules. Grouping a class's items by
   note when one note covers most of them would read better. Not proposed yet: one PR.
-* **The report is 25.2 KB**, every name linked.
+* **The report is 23.5 KB**, every name linked.
 
 ## Files
 

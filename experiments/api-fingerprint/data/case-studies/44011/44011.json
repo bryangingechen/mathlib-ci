@@ -1,8 +1,8 @@
 {
  "sha": "0552d38155a40a1a64b56f8ef72002fb51106638",
- "shape": "mixed: statement changes + additions + attribute changes",
+ "shape": "mixed: additions + attribute changes",
  "shape_key": "mixed",
- "headline": "3 definition bodies changed; 7 new declarations; 84 attribute changes; 70 proofs changed.",
+ "headline": "7 new declarations; 84 attribute changes; 70 proofs changed.",
  "declarations": {
   "base": 174,
   "head": 181
@@ -589,24 +589,6 @@
    },
    {
     "name": "HomologicalComplex.pOpcycles_opcyclesIsoSc'_inv"
-   }
-  ],
-  "value": [
-   {
-    "name": "CategoryTheory.ShortComplex.LeftHomologyMapData.op"
-   },
-   {
-    "name": "CategoryTheory.ShortComplex.RightHomologyMapData.op"
-   },
-   {
-    "name": "CategoryTheory.ShortComplex.SnakeInput.functorP"
-   }
-  ],
-  "noise-stmt": [
-   {
-    "name": "CategoryTheory.ShortComplex.SnakeInput.functorP_map",
-    "note": "pretty-prints identically (instance-path difference)",
-    "tier": "T2"
    }
   ]
  }
