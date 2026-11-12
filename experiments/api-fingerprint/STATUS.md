@@ -61,9 +61,15 @@ before making it. Commit each item when it is done, with this file updated in th
     (`renderDelta.py`, `> ` lines from `line(..., show_warn=True)`) could keep a per-declaration
     `Sources`. #45735 at `9b01678` is the recording that shows it;
   * from #45865 at `63b3dea` (`data/case-studies/45865/README.md`, *What it says about the
-    tool*): skip the docstring carry-over check for an old name that was an alias at the base
-    and whose `of` and `d` both changed, since its docstring was the one `alias` generates.
-    It is that recording's one item, and noise. **Not decided.** Proposed: yes;
+    tool*): skip the docstring carry-over check when the old name's `d` at the base is the
+    hash of the docstring `alias` generates from its `al`: "**Alias** of `X`.", or its
+    forward and reverse forms. `d` is Lean's `hash` on a `String`, the runtime's
+    MurmurHash64A with seed 11; ported to Python, it gives both of `Measurable.subtype_val`'s
+    recorded values. It removes that recording's one item, which is noise, and changes no
+    other recording. The same test could replace the guess *aliases re-pointed* makes in the
+    docstring check (`retargeted and h.get("al")`). **Not decided.** Proposed: yes. First
+    proposed as a guess from `of` and `d` both changing, which misses an alias deprecated in
+    place;
   * the `protected` warning writing the whole line, `write `protected alias subtype_val :=
     LipschitzWith.subtypeVal``, as the reviewer's suggestion did and as #45536's
     protected-target warning does. **Not decided.** Proposed: yes;

@@ -41,9 +41,9 @@ No docstring was written on either side. `alias` gives an alias without one a do
 own, "**Alias** of `Measurable.subtype_coe`.", and `d` hashes it, so the base row has a `d`
 and the target, `Measurable.subtypeVal`, which has no docstring, as `Measurable.subtype_coe`
 had none, does not. The check that a deprecated name's docstring follows it to the target
-reads that as a docstring lost. No target should carry a generated one. The base row shows it:
-an alias whose `of` changed, and whose `d` changed with it, as a written docstring would not
-(*What it says about the tool*).
+reads that as a docstring lost. No target should carry a generated one. The base row's `d` is
+exactly the hash of the generated text, which the comparator could check (*What it says about
+the tool*).
 
 The posted item, `LipschitzWith.subtype_val`, is gone: the alias is now `protected alias`
 (`be30f53`), as the report said to write. It was the only one of the old names that was
@@ -154,12 +154,24 @@ Multramate's approval came with three more comments, all on the head:
   says. **Not made.**
 * **An alias's generated docstring is read as one written.** At `63b3dea` the one item is
   `Measurable.subtype_val`'s "docstring not carried over", when the docstring was the one
-  `alias` generates (*Result*). Any rename that deprecates an existing plain alias of an
-  undocumented lemma says it. The dump cannot tell the two kinds of docstring apart, but the
-  old name's rows can: an alias at the base whose `of` and `d` both changed had the generated
-  one, since a written docstring does not change with the target. *Aliases re-pointed* already
-  leaves out the docstring change of such an alias. Better: skip the check for such a name.
-  **Not made.**
+  `alias` generates (*Result*). Any PR that deprecates an existing plain alias and leaves it
+  pointing at an undocumented declaration says it, whether it re-points the alias or not.
+  Batteries' `addAliasDocstring` gives an alias written without a docstring "**Alias** of
+  `X`." (or "…of the forward direction of…", "…of the reverse direction of…"), followed by
+  `X`'s own docstring after a `---` if `X` has one. `d` is Lean's `hash` of the trimmed text,
+  the runtime's `hash_str`, MurmurHash64A with seed 11. Ported to Python, it gives both of
+  `Measurable.subtype_val`'s recorded `d`s from the generated text. Better: skip the check
+  when the old name's `d` at the base is the hash of the text generated from its `al`. That
+  is exact: it never skips a written docstring. It misses a generated docstring with the
+  target's appended, which hashes cannot rebuild; then the target's own rename usually shows
+  the same loss. If Lean's hash or Batteries' wording changes, nothing matches and the warning
+  comes back: noise, not a miss. The same test could replace the guess *aliases re-pointed*
+  makes, which leaves out any re-pointed alias's docstring change, a written one reworded
+  included (the comment above `compareApi.py`'s docstring check). Of the 15 deprecations in
+  the recordings whose old name was an alias at the base, it changes only this one: the other
+  14, #45536's 7 in each of its two recordings, have documented targets. **Not made.** First
+  proposed as skipping the check when the alias's `of` and `d` both changed, which misses an
+  alias deprecated in place and skips a written docstring reworded while re-pointed.
 * **A removed name whose statement is nowhere, beside a declaration that lost `simp`, is an
   attribute line lost.** At `e9b576f` the report says "`Set.image_subtype_val_Iic_Ici` —
   removed without a deprecation", and under *attributes changed*, "`Set.image_subtype_val_Ici_Iic`
