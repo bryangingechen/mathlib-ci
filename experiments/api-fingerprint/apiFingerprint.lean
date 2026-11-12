@@ -217,7 +217,7 @@ environment is unchecked, and a real gate should fail when an unchecked attribut
 that has not been explicitly classified as irrelevant. -/
 def coveredAttrs : Array Name :=
   #[`simp, `instance, `reducible, `irreducible, `semireducible, `implicit_reducible,
-    `instance_reducible, `deprecated, `ext, `norm_cast, `push_cast]
+    `instance_reducible, `deprecated, `ext, `norm_cast, `push_cast, `defeq]
 
 /-- Probe the curated attribute list. Parameters that are part of the API (instance
 priority, deprecation target, reducibility level) are folded into the tag.
@@ -239,6 +239,11 @@ def probeAttrs (simpThms : Meta.SimpTheorems) (extNms : NameSet)
   | s => out := out.push s!"reducibility:{s.toAttrString}"
   -- `deprecated` is recorded separately, with its date and message: see `dep`.
   if extNms.contains n then out := out.push "ext"
+  -- What `dsimp` uses. Lean tags a generated `rfl` lemma (`@[simps]`, equation lemmas) when it
+  -- holds at the transparency `dsimp` unfolds, so making a definition `implicit_reducible`
+  -- adds it, and taking that away removes it, silently (#44011). `backward_defeq` is not
+  -- recorded: `dsimp` uses it only under `backward.defeqAttrib.useBackward`.
+  if defeqAttr.hasTag (← getEnv) n then out := out.push "defeq"
   return out.qsort (· < ·)
 
 /-- Declarations tagged `@[ext]`, flattened once. The `ext` extension exposes only a
@@ -368,6 +373,8 @@ def entryAttrs (env : Environment) (ix : EntryIndex) (n : Name) : Array String :
   | .semireducible => pure ()
   | s => out := out.push s!"reducibility:{s.toAttrString}"
   if ix.ext.contains n then out := out.push "ext"
+  -- A tag attribute: its entries are read per module, with or without `loadExts`.
+  if defeqAttr.hasTag env n then out := out.push "defeq"
   return out.qsort (· < ·)
 
 /-! ## Provenance -/

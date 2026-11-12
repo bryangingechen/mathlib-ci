@@ -319,6 +319,18 @@ class Test44011:
         assert len(down) == 253 and len({r["m"] for r in down.values()}) == 16
         assert all(h[n] == r for n, r in down.items())
 
+    def test_the_report_says_which_lemmas_dsimp_now_uses(self, d: Delta) -> None:
+        """Since the dumper records `defeq`: the probe's 251, each listed under the definition
+        it is named after, 69 of them, and none lost."""
+        b, h = side_rows("44011", "base", "defeq"), side_rows("44011", "head", "defeq")
+        gained = {n for n in b if h[n]["df"] and not b[n]["df"]}
+        under = {it.name: it.dsimp for it in d.items["attrs"] if it.dsimp}
+        assert {n for ns in under.values() for n in ns} == gained
+        assert len(under) == 69
+        assert headline(d) == ("7 new declarations; 84 attribute changes (+251 lemmas now used "
+                               "by `dsimp`); 70 proofs changed.")
+        assert not any("dsimp" in it.note for it in d.items["attrs"])
+
     @pytest.mark.parametrize("step", [2, 3])
     def test_steps_2_and_3(self, step: int) -> None:
         """Nothing flagged at either step, and nothing but the additions and the attribute

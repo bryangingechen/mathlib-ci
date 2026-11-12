@@ -15,7 +15,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   Definition bodies changed, and the first deprecation check where `te` differs, wait for
   step 4; the user chose that "to keep the reviewing surface smaller". **Next: tier 1.**
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  11 case-study recordings of 6 PRs, 293 tests. `demo/demo.html` is current; the published
+  11 case-study recordings of 6 PRs, 299 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -36,10 +36,6 @@ before making it. Commit each item when it is done, with this file updated in th
 * **The dumper:** `apiFingerprint.lean`'s `--entries` path into `dumpReasonableDecls.lean` on a
   mathlib-ci branch, each field in the header with a version, `apiDump.py` reading them, and
   the test dump recorded again (`DEVELOPING.md`, *The shipped scripts*).
-* **`defeq` in `a`, from #44011** (`data/case-studies/44011/README.md`, *What it says about the
-  tool*), so that the report can say which `simp` lemmas `dsimp` now uses, or no longer uses,
-  which is what a PR removing `useBackward` changes. Decided 2026-11-11: yes, with a lost one
-  flagged on a `simp` lemma, and gains collapsed when there are many.
 * **Measure** on all of `Mathlib`, on the laptop and then on a hosted runner; decide `l` and
   `src` from it. Before the PR merges in mathlib-ci.
 * **Open the PR.** mathlib4's half is the pin move alone.
@@ -130,7 +126,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   a move (`59d5adb`). The hasher erases proofs and `te` is 32 bits: every recording dumped
   again in 61 minutes, of which #44826's head 18. #44011 now reads "additions + attribute
   changes", and #45865 without `semhash` loses 6 statements and a body that differed only in
-  a renamed lemma used in a proof.
+  a renamed lemma used in a proof (`19ef251`). The dumper records `defeq` in `a`: #44011's
+  report lists the 251 lemmas that `dsimp` now uses under their 69 definitions, and a `simp`
+  lemma that loses it is flagged.
 
 ## Environment
 

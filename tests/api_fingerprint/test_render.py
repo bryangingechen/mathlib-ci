@@ -105,6 +105,14 @@ class TestLayout:
                 "from it)_") in out
         assert "attributes changed (1)" in out
 
+    def test_lemmas_now_used_by_dsimp_are_counted_under_their_definition(self) -> None:
+        made = "reducibility:[implicit_reducible]"
+        out = md([rec("A.opMap", k="def"), rec("A.opMap_τ₁", a=["simp"])],
+                 [rec("A.opMap", k="def", a=[made]), rec("A.opMap_τ₁", a=["defeq", "simp"])])
+        assert ("* `A.opMap` — reducibility semireducible → implicit_reducible _(and 1 lemma "
+                "`opMap_…`, now used by `dsimp`)_") in out
+        assert "attributes changed (1)" in out
+
 
 class TestGrouping:
     def test_one_module_is_not_a_group(self) -> None:

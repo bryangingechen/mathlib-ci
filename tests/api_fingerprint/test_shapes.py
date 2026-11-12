@@ -651,6 +651,49 @@ class TestAttributes:
         assert names(cmp(base, head), "reordered") == ["f", "g"]
 
 
+class TestDsimp:
+    """`defeq` in `a`, the tag `dsimp` reads (#44011)."""
+
+    def test_defeq_reads_as_what_dsimp_uses(self) -> None:
+        assert describe_attrs(["simp"], ["defeq", "simp"]) == "now used by `dsimp`"
+        assert describe_attrs(["defeq"], []) == "no longer used by `dsimp`"
+        assert describe_attrs(["defeq"], ["simp"]) == "+simp; no longer used by `dsimp`"
+
+    def test_a_simp_lemma_that_loses_defeq_is_flagged(self) -> None:
+        """It stays in the simp set, so nothing fails: `dsimp` just stops using it."""
+        d = cmp([rec("f_x", a=["defeq", "simp"])], [rec("f_x", a=["simp"])])
+        [it] = d.items["attrs"]
+        assert it.warn.startswith("no longer used by `dsimp`, though still `simp`")
+        # Not a `simp` lemma: `dsimp [f_x]` names it, and stops compiling if it cannot be used.
+        d = cmp([rec("f_x", a=["defeq"])], [rec("f_x", a=[])])
+        assert d.warnings() == []
+        # Losing `simp` with it: no longer in the simp set at all, which the note says.
+        d = cmp([rec("f_x", a=["defeq", "simp"])], [rec("f_x", a=[])])
+        assert d.warnings() == [] and d.items["attrs"][0].note == "−simp; no longer used by `dsimp`"
+
+    def test_gains_fold_under_the_definition_whose_reducibility_changed(self) -> None:
+        """`opMap_τ₁` under `opMap`, the longest name it extends, and not under `op`."""
+        made = "reducibility:[implicit_reducible]"
+        base = [rec("op", k="def"), rec("opMap", k="def"), rec("opMap_τ₁", a=["simp"]),
+                rec("opMap_τ₂", a=["simp"]), rec("op_X", a=["simp"]), rec("other", a=["simp"])]
+        head = [rec("op", k="def", a=[made]), rec("opMap", k="def", a=[made]),
+                rec("opMap_τ₁", a=["defeq", "simp"]), rec("opMap_τ₂", a=["defeq", "simp"]),
+                rec("op_X", a=["defeq", "simp"]), rec("other", a=["defeq", "simp"])]
+        d = cmp(base, head)
+        assert {it.name: it.dsimp for it in d.items["attrs"]} == {
+            "op": ["op_X"], "opMap": ["opMap_τ₁", "opMap_τ₂"], "other": []}
+        assert headline(d) == ("3 attribute changes (+3 lemmas now used by `dsimp`).")
+
+    def test_a_loss_or_another_change_is_never_folded(self) -> None:
+        made = "reducibility:[implicit_reducible]"
+        base = [rec("f", k="def", a=[made]), rec("f_x", a=["defeq", "simp"]),
+                rec("f_y", a=["simp"])]
+        head = [rec("f", k="def"), rec("f_x", a=["simp"]), rec("f_y", a=["defeq"])]
+        d = cmp(base, head)
+        assert sorted(names(d, "attrs")) == ["f", "f_x", "f_y"]
+        assert d.items["attrs"][0].dsimp == []
+
+
 class TestUniverseOrder:
     """#40964: writing `TopModuleCat.{v} R` for `TopModuleCat R` declared 45 declarations'
     universes in another order. The type hash ignores the declared order, and `uo` records it

@@ -145,7 +145,14 @@ Lean has no generic way to ask which attributes a declaration has: `AttributeImp
 * `norm_cast` and `push_cast`, which are simp sets of their own;
 * `instance`, as `instance:PRIO`;
 * reducibility other than `semireducible`, as `reducibility:LEVEL`;
-* `ext`.
+* `ext`;
+* `defeq`, the tag `dsimp` reads. Lean gives it to a generated `rfl` lemma (`@[simps]`, an
+  equation lemma) when the lemma holds at the transparency `dsimp` unfolds, which takes in
+  `@[reducible]` and `@[implicit_reducible]` definitions and instances only, so a
+  definition's reducibility decides it for its `simps` lemmas. A hand-written `rfl` lemma has
+  it whatever the reducibility. `backward_defeq`, which `dsimp` uses only under
+  `backward.defeqAttrib.useBackward`, is not recorded. From #44011, which made 78 definitions
+  `implicit_reducible` and so 251 lemmas `@[defeq]`.
 
 `deprecated` is recorded as `dep`, not in `a`, so a deprecation is never an attribute change.
 
@@ -155,6 +162,20 @@ attribute added and another removed (#45083). An instance gained or lost is "now
 instance" or "no longer a global instance", since `scoped` instances are not recorded. A
 reducibility change names both levels, `semireducible` being what no tag means: "reducibility
 reducible → semireducible" for an `abbrev` made a `def`. Other attributes read `+simp −ext`.
+`defeq` reads "now used by `dsimp`" or "no longer used by `dsimp`".
+
+**A `simp` lemma that loses `defeq` is flagged**: "no longer used by `dsimp`, though still
+`simp`". It stays in the simp set, so nothing fails, but `dsimp` calls that rewrote with it
+stop doing so. That is what taking `implicit_reducible` off a definition does to the `simps`
+lemmas that unfold it; #44011 took it off two and lost none. A lemma that is not `simp` is not
+flagged: a `dsimp [foo]` that names it stops compiling.
+
+**A lemma now used by `dsimp`, and changed in nothing else, is listed under the definition it
+is named after** when that definition's reducibility changed, the longest such name winning:
+`opMap_τ₁` under `opMap`, not `op`. The line reads "reducibility semireducible →
+implicit_reducible _(and 3 lemmas `opMap_…`, now used by `dsimp`)_", and the headline "84
+attribute changes (+251 lemmas now used by `dsimp`)". Without it, #44011's 84 attribute
+changes would be 335, most of them that one line. A loss is never folded.
 
 Not recorded, so a change to any of these goes unseen: a `simp` lemma's priority
 (`@[simp high]`, about 290 uses in Mathlib on 2026-11-05) and its phase (`@[simp ↓]`, none);

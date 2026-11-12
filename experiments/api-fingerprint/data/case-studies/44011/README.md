@@ -24,16 +24,18 @@ put in the PR's summary comment. Not posted.
 
 ## Result
 
-**Shape: mixed (additions + attribute changes).** 7 new declarations; 84 attribute changes;
-70 proofs changed. **Nothing needs attention.** Every class, checked against the source at
-both commits:
+**Shape: mixed (additions + attribute changes).** 7 new declarations; 84 attribute changes
+(+251 lemmas now used by `dsimp`); 70 proofs changed. **Nothing needs attention.** Every
+class, checked against the source at both commits:
 
 * **84 attribute changes, all real.**
   * **78 definitions semireducible → `implicit_reducible`**: 71 written `@[simps,
     implicit_reducible]` or `@[simps!, implicit_reducible]`, and `LeftHomologyData.ofHasKernel`,
     `RightHomologyData.ofHasCokernel`, `limitCone`, `colimitCocone`,
     `RightHomologyData.ofEpiOfIsIsoOfMono`, `RightHomologyData.ofEpiOfIsIsoOfMono'` and
-    `RightHomologyData.ofIso`.
+    `RightHomologyData.ofIso`. 69 of them list the lemmas named after them that `dsimp` now
+    uses, 251 in all, such as "_(and 3 lemmas `opMap_…`, now used by `dsimp`)_" (*256 lemmas
+    `dsimp` now uses*).
   * **`ShortComplex.leftHomology` and `ShortComplex.cycles`, `implicit_reducible` →
     semireducible**: the two of #45589's attributes in these files that it takes back. Its
     others, on `HomologicalComplex.cycles` and the rest, are in files this PR does not touch.
@@ -64,16 +66,17 @@ both commits:
 * **70 proofs changed**, among them the 10 `Mono` and `Epi` instances CI's regex diff lists,
   whose `by dsimp …; infer_instance` became `inferInstanceAs …`.
 
-## What the report does not say: 256 lemmas `dsimp` now uses
+## 256 lemmas `dsimp` now uses
 
 Lean tags a generated `rfl` lemma, such as a `@[simps]` projection, `@[defeq]` when it holds at
 implicit transparency, which unfolds only reducible and `implicit_reducible` definitions and
 instances. `dsimp` uses `@[defeq]` lemmas. One that holds only at default transparency is
 tagged `@[backward_defeq]` alone, and `dsimp` uses it only under `set_option
 backward.defeqAttrib.useBackward true`, the option this PR removes 86 times. So the PR's real
-change to the API is to the lemmas: which ones `dsimp` uses. The dumper records the cause,
-reducibility, but not the tag. `defeqProbe.lean`, in this directory, records the tags
-(`44011.{base,head}.defeq.jsonl`):
+change to the API is to the lemmas: which ones `dsimp` uses. As first recorded, the dumper
+recorded the cause, reducibility, but not the tag. `defeqProbe.lean`, in this directory,
+records the tags (`44011.{base,head}.defeq.jsonl`), and since 2026-11-11 the dumper records
+`defeq` in `a` too, from which the report lists the 251 under their definitions:
 
 * **251 lemmas went from `@[backward_defeq]` to `@[defeq]`**: the `@[simps]` lemmas of 69 of
   the 78 definitions made `implicit_reducible` (`opMap_τ₁`, `HomologyData.ofZeros_left`,
@@ -134,15 +137,14 @@ instructions for `ShortComplex.RightHomology`.
   new names are exactly CI's. As first recorded it also had five items of noise, the three
   bodies, the T2 and the move below, which made the shape "statement changes + … + moves" for a
   PR that changed neither. Two changes cleared them, below.
-* **It records the cause and not the effect.** The 78 reducibility changes are listed; the 251
-  lemmas that `dsimp` now uses are not, and a lemma that stopped being a `dsimp` lemma would
-  not be either. That is the change a reviewer of this kind of PR wants to see, and there are
-  many: mathlib still has 2141 `useBackward` options. Proposed: record `defeq` in `a`, as the
-  dumper records `simp`, one tag lookup per theorem, and report "now used by `dsimp`" and "no
-  longer used by `dsimp`", the second flagged on a `simp` lemma. With 251, the first needs
-  collapsing: "251 `simps` lemmas of the definitions made `implicit_reducible` are now used by
-  `dsimp`". A field change, so best made before the dumper PR, or later with a version bump.
-  **Not decided.**
+* **It recorded the cause and not the effect.** The 78 reducibility changes were listed; the
+  251 lemmas that `dsimp` now uses were not, and a lemma that stopped being a `dsimp` lemma
+  would not have been either. That is the change a reviewer of this kind of PR wants to see,
+  and there are many: mathlib still has 2141 `useBackward` options. Now the dumper records
+  `defeq` in `a`, one tag lookup per theorem, and the report says "now used by `dsimp`" or "no
+  longer used by `dsimp`", flagging the second on a `simp` lemma. A gain is listed under the
+  definition it is named after, when that definition's reducibility changed, so the 251 add
+  no lines: "84 attribute changes (+251 lemmas now used by `dsimp`)".
 * **Proofs inside definitions and statements made noise.** Lean abstracts them as
   `foo._proof_n`, and both `v` and `t` hashed the names, so the three bodies and the T2 here
   were a renumbering. `semhash` does not help where the auxiliary proof's statement changed in
@@ -164,13 +166,14 @@ instructions for `ShortComplex.RightHomology`.
 * **84 attribute changes in a flat list** are mostly one line repeated, "reducibility
   semireducible → implicit_reducible", 78 times across 12 modules. Grouping a class's items by
   note when one note covers most of them would read better. Not proposed yet: one PR.
-* **The report is 23.5 KB**, every name linked.
+* **The report is 25.8 KB**, every name linked.
 
 ## Files
 
 * `44011.md`: the report.
 * `44011.{base,head}.jsonl`, `44011.{base,head}.sem.jsonl`: the dumps, pruned to the rows the
-  comparison reads (`pruneDumps.py`).
+  comparison reads (`pruneDumps.py`). The 246 lemmas newly `@[defeq]` that were not already
+  in them were added with `defeq`; they have no `semhash` rows.
 * `44011.report.txt`, `44011.json`: the comparison in full, derived from the dumps by
   `regenFixtures.sh`.
 * `defeqProbe.lean` and `44011.{base,head}.defeq.jsonl`: the `defeq` probe, run on the 18
