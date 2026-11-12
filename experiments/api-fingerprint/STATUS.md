@@ -19,8 +19,9 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The dumper branch is split (tier 1): 2a on `api-fingerprint/dumper`, 2b stacked on it on
   `api-fingerprint/hasher`, both pushed to mathlib-ci and measured on hosted runners on
   2026-11-12. 2a fits in `post_steps`'s slack; 2b makes it 2 to 5 minutes longer. 2a's PR
-  is mathlib-ci #99, opened 2026-11-12, reviewed, with four fixes made but not committed.
-  **Next:** commit those, the comparator (item 2), and a faster hasher for 2b (item 1b).
+  is mathlib-ci #99, opened 2026-11-12, reviewed, and four fixes pushed (`4fa379f`).
+  **Next:** those fixes onto 2b's branch, the comparator (item 2), and a faster hasher for 2b
+  (item 1b).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   11 case-study recordings of 6 PRs, 309 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
@@ -59,12 +60,12 @@ before making it. Commit each item when it is done, with this file updated in th
   `update_dependencies.yml` makes every week; nothing to open there. The dry-run branches stay
   until review is done (below, *Environment*).
 * **Reviewed** 2026-11-12, and the review checked against real dumps: `REVIEW_99.md` has the
-  review as received, what held up, and what was changed. The user agreed four fixes, made in
-  `.worktrees/api-dumper` on top of `31353a1` and **not committed**: `x` directional, from the
-  order of `to_dual`'s entries checked against `g`; a constructor or structure field takes its
-  type's `g`; `l` and `src` out of `comparable_fields`; `Mathlib.Order.Defs.PartialOrder` added
-  to the test dump's roots. Nothing is posted to the PR. **Next:** commit and push them (ask
-  first), then carry them onto `api-fingerprint/hasher`, which is stacked on this branch.
+  review as received, what held up, and what was changed. The user agreed four fixes, pushed to
+  #99 as `4fa379f`: `x` directional, from the order of `to_dual`'s entries checked against
+  `g`; a constructor or structure field takes its type's `g`; `l` and `src` out of
+  `comparable_fields`; `Mathlib.Order.Defs.PartialOrder` added to the test dump's roots. No
+  comment is posted on the PR. **Next:** carry them onto `api-fingerprint/hasher`, which is
+  stacked on this branch.
 
 **1b. Before step 2b's dumper PR.**
 
@@ -245,7 +246,7 @@ What was made, briefly; the commits and the write-ups have the rest.
   2a's dumper opened as mathlib-ci #99, an extension read as empty leaving its fields out of
   the header decided.
 * **2026-11-12: #99's review** checked against dumps (`REVIEW_99.md`, `902dabf`), and four
-  fixes made on the dumper branch, not committed. `x` is now directional: the order of
+  fixes pushed to #99 (`4fa379f`). `x` is now directional: the order of
   `to_dual`'s entries says which side carries the attribute, and it agrees with `g` on every
   pair `g` can decide; on all of `Mathlib` 6230 rows lose `x`, among them 646 that named an
   internal `…._to_dual_1`. A structure's constructor and fields take its `g`: 11171 rows lose

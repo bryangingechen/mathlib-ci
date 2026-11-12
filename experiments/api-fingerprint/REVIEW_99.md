@@ -3,13 +3,13 @@
 Recorded 2026-11-12. The review is copied as received. It was not posted to the PR. The
 response was checked against the branch at `31353a1` (`api-fingerprint/dumper`, in
 `.worktrees/api-dumper`) and a mathlib4 checkout at v4.36.0-rc2 with all of `Mathlib` built.
-Four fixes were then made on top of `31353a1`, not yet committed (*What was changed*).
+Four fixes were then made on top of `31353a1` and pushed as `4fa379f` (*What was changed*).
 
 ## Where to pick up
 
-Agreed by the user and made in `.worktrees/api-dumper`, **not committed** on
-`api-fingerprint/dumper` (*What was changed*, below). The user chose the shape of 1 and 2 after
-seeing the measurements:
+Agreed by the user, committed on `api-fingerprint/dumper` as `4fa379f` and pushed to #99
+(*What was changed*, below). The user chose the shape of 1 and 2 after seeing the
+measurements:
 
 1. **`x` is directional**, from the order of `to_dual`'s entries, checked against `g`.
 2. **A constructor or structure field takes its type's `g`.**
@@ -17,7 +17,7 @@ seeing the measurements:
    `EMPTY` lists.
 4. **The test dump also has `Mathlib.Order.Defs.PartialOrder`** as a root, for a structure.
 
-Next: commit them on the PR branch and push (ask first: it is #99's branch).
+Next: carry them onto `api-fingerprint/hasher`, which is stacked on this branch.
 
 Open, with no proposal yet:
 
@@ -235,8 +235,9 @@ Accurate as read from the code. Not measured: the memory cost of holding the row
 
 ## What was changed
 
-On top of `31353a1` in `.worktrees/api-dumper`, **not committed**. `tests/decls_diff` passes
-(120 tests). Both dumpers were run on all of `Mathlib` at mathlib4 `724f52a7e07` (362288
+`4fa379f` on `api-fingerprint/dumper`, on top of `31353a1`. `tests/decls_diff` passes
+(120 tests), and so do #99's checks, the smoke check against mathlib4 master included: no
+warning, every field in the header. Both dumpers were run on all of `Mathlib` at mathlib4 `724f52a7e07` (362288
 declarations): the headers are the same, and no field but `x` and `g` changed in any row.
 `DESIGN.md` (*Fields*, *Provenance*) and `DEVELOPING.md` (*The shipped scripts*) are updated to
 match.
