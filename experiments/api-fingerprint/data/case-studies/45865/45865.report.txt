@@ -1,12 +1,12 @@
 base 45865.base.jsonl: 77 declarations
 head 45865.head.jsonl: 152 declarations
-SHAPE: mixed: deprecations + alias changes + docstring changes
-       75 deprecations; 1 alias re-pointed; 1 docstring change.
+SHAPE: mixed: deprecations + docstring changes
+       76 deprecations; 1 docstring change.
 
 NEEDS ATTENTION: 1
-    !! LipschitzWith.subtype_val: no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected alias`
+    !! Measurable.subtype_val: docstring not carried over to Measurable.subtypeVal
 
-newly deprecated: 75
+newly deprecated: 76
     AddAction.IsBlock.subtype_val_preimage  [alias → AddAction.IsBlock.subtypeVal_preimage (new name)]
     AntilipschitzWith.subtype_coe  [alias → AntilipschitzWith.subtypeVal (new name)]
     Associates.map_subtype_coe_factors'  [alias → Associates.map_subtypeVal_factors' (new name)]
@@ -22,6 +22,7 @@ newly deprecated: 75
     IsOpen.isOpenMap_subtype_val  [alias → IsOpen.isOpenMap_subtypeVal (new name)]
     LipschitzWith.subtype_val  [alias → LipschitzWith.subtypeVal (new name)]
     Measurable.subtype_coe  [alias → Measurable.subtypeVal (new name)]
+    Measurable.subtype_val  [alias → Measurable.subtypeVal (new name)]
     MeasurableEmbedding.subtype_coe  [alias → MeasurableEmbedding.subtypeVal (new name)]
     MeasurableSet.map_coe_volume  [alias → MeasurableSet.map_subtypeVal_volume (new name)]
     MeasureTheory.Measure.MeasurableSet.nullMeasurableSet_subtype_coe  [alias → MeasureTheory.Measure.MeasurableSet.nullMeasurableSet_subtypeVal (new name)]
@@ -83,9 +84,6 @@ newly deprecated: 75
     volume_image_subtype_coe  [alias → volume_image_subtypeVal (new name)]
     volume_set_coe_def  [alias → volume_set_subtypeVal_def (new name)]
 
-aliases re-pointed: 1
-    Measurable.subtype_val  [now alias of Measurable.subtypeVal (was of Measurable.subtype_coe, which this PR deprecates)]
-
 docstrings changed: 1
     MeasurableEmbedding  [reworded]
 
@@ -97,4 +95,4 @@ hand-written -> attribute-generated: 0
 
 ======================================================================
 VERDICT: not a pure de-duplication
-       75  deprecations changed
+       76  deprecations changed

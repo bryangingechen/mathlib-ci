@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| PR | [#45865](https://github.com/leanprover-community/mathlib4/pull/45865), by grunweg, from a fork; opened 2026-11-10 as WIP, and open, approved by Multramate ("LGTM otherwise", 18:11 UTC), when recorded on 2026-11-11 |
-| head | `97d82f1d20d5` (2026-11-11), the PR's newest commit, whose `Build` succeeded |
+| PR | [#45865](https://github.com/leanprover-community/mathlib4/pull/45865), by grunweg, from a fork; opened 2026-11-10 as WIP, and open, approved by Multramate ("LGTM otherwise", 18:11 UTC, on `97d82f1`), when recorded on 2026-11-11 |
+| head | `63b3dea6c552` (2026-11-11), the PR's newest commit, whose `Build` succeeded |
 | base | `a6d033736704` (2026-11-10), its merge base with master |
 | toolchain | v4.36.0-rc2 |
 | size | 203 modules modified, none added or deleted; +715 −541 lines |
-| run | 456 s with `caseStudy.sh 45865 WORKTREE OUTDIR`; nothing compiled locally |
-| earlier recordings | `../45865-dd66210/`, the first commit with every rename in that built, 7 items; `../45865-e9b576f/`, the commit the reviewer read, 2 items |
+| run | 469 s with `caseStudy.sh 45865 WORKTREE OUTDIR`; nothing compiled locally |
+| earlier recordings | `../45865-dd66210/`, the first commit with every rename in that built, 7 items; `../45865-e9b576f/`, the commit the reviewer read, 2 items; `97d82f1`, the commit the posted report is of, 1 item, was recorded here until 2026-11-11 (`git show 31e4040:experiments/api-fingerprint/data/case-studies/45865/45865.md`) |
 
 The PR renames lemmas with `subtype_val` or `subtype_coe` in their names to `subtypeVal`, and
 a few that said `coe` or `val` alone (`Dense.denseRange_val`, `volume_set_coe_def`). It has 21
@@ -17,41 +17,49 @@ fixes by hand. Its description leaves two things for later: core's `attach_map_s
 and `image_subtype_val_Ici_Iic` "and friends", whose names want an `eq` too.
 
 `45865.md` is the report: the `#### Declarations diff (Lean)` section that the comparison would
-put in the PR's summary comment. The user posted it on the PR by hand at 21:04 UTC on
-2026-11-11, before the changes made that day (*What it says about the tool*), so the posted
-copy has "docstring reworded" where `45865.md` now lists an alias re-pointed.
+put in the PR's summary comment. The user posted the report at `97d82f1` on the PR by hand at
+21:04 UTC on 2026-11-11, before the changes made that day (*What it says about the tool*), so
+the posted copy has "docstring reworded" where the report at `97d82f1` came to list an alias
+re-pointed. Its one item was fixed from it (*How it got here*).
 
 ## Result
 
-**Shape: mixed (deprecations + alias changes + docstring changes).** 75 deprecations; 1
-alias re-pointed; 1 docstring change.
-**One item needs attention, and it is real:**
+**Shape: mixed (deprecations + docstring changes).** 76 deprecations; 1 docstring change.
+**One item needs attention, and it is noise:**
 
-> * `LipschitzWith.subtype_val` — no longer `protected`, so `open LipschitzWith` now brings
->   `subtype_val` into scope; write `protected alias`
+> * `Measurable.subtype_val` — docstring not carried over to `Measurable.subtypeVal`
 
 ```lean
--- Topology/EMetricSpace/Lipschitz.lean, in namespace LipschitzWith; :210 at the base
-protected theorem subtype_val (s : Set α) : LipschitzWith 1 (Subtype.val : s → α) :=
--- :210 and :213 at the head
-protected theorem subtypeVal (s : Set α) : LipschitzWith 1 (Subtype.val : s → α) :=
-@[deprecated (since := "2026-11-10")] alias subtype_val := LipschitzWith.subtypeVal
+-- MeasureTheory/MeasurableSpace/Constructions.lean, :220 at the base
+alias Measurable.subtype_val := Measurable.subtype_coe
+-- :224 and :225 at the head, from the author's suggestion in `63b3dea`
+@[deprecated (since := "2026-11-12")]
+alias Measurable.subtype_val := Measurable.subtypeVal
 ```
 
-The target is right, and written in full because the short name would not resolve to a
-protected theorem. The alias itself is not protected. It is the only one of the 75 old names
-that was. It has been there since `94a4d79` (2026-11-10 18:52), through both earlier
-recordings, and the review does not mention it. This is #45735's `IntegrableAtFilter.enorm`
-again (`../45735/README.md`, *An alias that dropped `protected`*).
+No docstring was written on either side. `alias` gives an alias without one a docstring of its
+own, "**Alias** of `Measurable.subtype_coe`.", and `d` hashes it, so the base row has a `d`
+and the target, `Measurable.subtypeVal`, which has no docstring, as `Measurable.subtype_coe`
+had none, does not. The check that a deprecated name's docstring follows it to the target
+reads that as a docstring lost. No target should carry a generated one. The base row shows it:
+an alias whose `of` changed, and whose `d` changed with it, as a written docstring would not
+(*What it says about the tool*).
 
-All 75 deprecations state exactly what the old name stated (T1): the renamed lemmas are about
+The posted item, `LipschitzWith.subtype_val`, is gone: the alias is now `protected alias`
+(`be30f53`), as the report said to write. It was the only one of the old names that was
+protected.
+
+All 76 deprecations state exactly what the old name stated (T1): the renamed lemmas are about
 `Subtype.val`, and no statement among them mentions a renamed lemma. 66 are dated 2026-11-10
-and 9 dated 2026-11-11, the days they were written. Every target carries the old name's
-attributes and docstring.
+and 9 dated 2026-11-11, the days they were written; `Measurable.subtype_val`, written at 21:41
+UTC on 2026-11-11, is dated 2026-11-12. Every target carries the old name's attributes, and
+its docstring but for `Measurable.subtype_val`'s generated one.
+
+The docstring change is `MeasurableEmbedding`'s, which names `MeasurableEmbedding.subtypeVal`
+for `MeasurableEmbedding.subtype_coe`.
 
 CI's Lean declarations diff for the same commit says "**+75** new declarations, **−0**
-removed declarations", as this comparison does. A diff of names cannot show the item: the
-name is on both sides.
+removed declarations", as this comparison does: `Measurable.subtype_val` is on both sides.
 
 ## How it got here
 
@@ -64,7 +72,9 @@ diff would have said at each commit.
 | `fc664bf` "Fix deprecations/add missing ones" | 11-11 17:07 | | | six aliases: the 6 removed names of `dd66210`, and nothing else. Its Build was cancelled |
 | `c4cef39` "Rename two private lemmas" | 17:10 | | | no Build |
 | `e9b576f` "Last ones for this PR" | 17:13 | +75 −1 | 2 | 5 more theorems renamed, with 8 aliases, one block of which replaced an attribute line; recorded in `../45865-e9b576f/` |
-| `97d82f1`, the same commit amended | 18:01 | +75 −0 | 1 | the attribute line put back |
+| `97d82f1`, the same commit amended | 18:01 | +75 −0 | 1 | the attribute line put back; the report posted on it at 21:04 |
+| `be30f53` "Update Mathlib/Topology/EMetricSpace/Lipschitz.lean" | 21:38 | | | a reviewer's suggestion from the report, applied: `protected alias`. Its Build was cancelled |
+| `63b3dea` "Update Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean" | 21:41 | +75 −0 | 1 | the author's suggestion, applied: `Measurable.subtype_val` deprecated. The item is noise |
 
 At 18:01:13 Multramate commented on `e9b576f`, at the missing line: "I think this might be
 accidentally deleted, hence the missing deprecation `Set.image_subtype_val_Iic_Ici`?" The
@@ -72,8 +82,23 @@ author force-pushed `97d82f1` 41 seconds later, took the PR out of WIP, and repl
 that's what I also figured out." Both had the name from CI's "−1".
 
 Six of the seven items at `dd66210` and one of the two at `e9b576f` were names removed, so
-CI's diff of names showed them, and they were fixed from it. The one item it cannot show is
-the one left.
+CI's diff of names showed them, and they were fixed from it. The one item it cannot show was
+the one left at `97d82f1`.
+
+The report on `97d82f1` was posted at 21:04, at adomani's request. At 21:10 adomani left a
+suggestion on the line its item links to, `Lipschitz.lean:213`:
+
+```lean
+@[deprecated (since := "2026-11-10")]
+protected alias subtype_val := LipschitzWith.subtypeVal
+```
+
+with "I think that this is what the diff is saying!". It is the report's item written out,
+with the attribute put on a line of its own. The author replied at 21:37, "Yes, good catch!
+(I'm so happy about our tooling; I don't say this enough yet!)", and applied it, unchanged, as
+`be30f53`. At 21:40 they answered Multramate's question about `Measurable.subtype_val` with a
+suggestion of their own, applied as `63b3dea`, and at 21:45 said they had responded to every
+point.
 
 ## What the review asked that the report does not say
 
@@ -81,24 +106,30 @@ Multramate's approval came with three more comments, all on the head:
 
 * **`alias Measurable.subtype_val := Measurable.subtypeVal`: "Is this meant to be a
   deprecation?"** At the base `Measurable.subtype_val` was a plain alias of
-  `Measurable.subtype_coe`, and the PR re-pointed it at the new name without deprecating it
-  (`MeasureTheory/MeasurableSpace/Constructions.lean:224`). So a name in the form the PR is
-  retiring stays, undeprecated, beside `Measurable.subtypeVal`. The report had it only as
-  "`Measurable.subtype_val` — docstring reworded", which is the docstring `alias` generates,
-  "**Alias** of `Measurable.subtype_coe`", following the target. It now lists it under
-  *aliases re-pointed*, not flagged: "now alias of `Measurable.subtypeVal` (was of
-  `Measurable.subtype_coe`, which this PR deprecates)" (*What it says about the tool*).
+  `Measurable.subtype_coe`, and at `97d82f1` the PR had re-pointed it at the new name without
+  deprecating it (`MeasureTheory/MeasurableSpace/Constructions.lean:224`). So a name in the
+  form the PR is retiring stayed, undeprecated, beside `Measurable.subtypeVal`. The posted
+  report had it only as "`Measurable.subtype_val` — docstring reworded", which is the
+  docstring `alias` generates, "**Alias** of `Measurable.subtype_coe`", following the target.
+  The report at `97d82f1` came to list it under *aliases re-pointed*, not flagged: "now alias
+  of `Measurable.subtypeVal` (was of `Measurable.subtype_coe`, which this PR deprecates)"
+  (*What it says about the tool*). The author: "This is pre-existing, was added a year ago,
+  and indeed looks like it was meant to be a deprecation", and `63b3dea` deprecated it.
 * **`unitInterval.measurePreserving_subtypeVal`: "I'd imagine there would be `volume` in the
   name?"** and a `-- XXX: should this be named subtypeVal instead?` left in
   `MeasureTheory/Measure/Restrict.lean`. Both are about which name is right, which the
-  comparison does not judge.
+  comparison does not judge. The author asked j-loreaux, who wrote the first, and Zulip about
+  the second.
 
 ## Smaller things, not flagged
 
-* **33 names with `subtype_val` are left, undeprecated**, in the modules the PR touches (from
-  the run's full dumps; the recorded ones keep only rows that changed):
-  `Measurable.subtype_val` above, and the 32 `Set.image_subtype_val_Ici_Iic` "and friends"
-  that the description sets aside.
+* **32 names with `subtype_val` are left, undeprecated**, in the modules the PR touches (from
+  the run's full dumps; the recorded ones keep only rows that changed): the
+  `Set.image_subtype_val_Ici_Iic` "and friends" that the description sets aside. At `97d82f1`
+  there were 33, with `Measurable.subtype_val`.
+* **`Measurable.subtype_val` is dated 2026-11-12**, the day after it was written (21:41 UTC on
+  2026-11-11). A date after the PR's is harmless; the check proposed for a date before its
+  target existed (`STATUS.md`) would not flag it.
 * **15 old names were `to_additive` or `to_dual` translations of each other, and their aliases
   are not.** `AddAction.IsBlock.subtype_val_preimage`, the 6 `Set.preimage_subtype_val_I__` and
   the 8 `Set.image_subtype_val_I__subset` each have an alias written out, where
@@ -110,9 +141,25 @@ Multramate's approval came with three more comments, all on the head:
 
 ## What it says about the tool
 
-* **The one item it flags is the one that names cannot show.** The seven other mistakes this
-  PR made on the way were removed names, found from CI's "−6" and "−1" without this report.
-  What the report adds at the head is the `protected`, with the line to write.
+* **The one item it flagged at `97d82f1` is the one that names cannot show, and it was fixed
+  from the report.** The seven other mistakes this PR made on the way were removed names,
+  found from CI's "−6" and "−1" without this report. What the report added was the
+  `protected`. A reviewer read the item, wrote it as a suggestion on the line it links, and
+  the author applied it 27 minutes later.
+* **"write `protected alias`" names the keyword, not the line.** The reviewer wrote the line:
+  "I think that this is what the diff is saying!". The warning for an alias whose protected
+  target its short name skips (#45536 at `72bf0a4`) already writes the whole line: "write
+  `protected alias nnnorm_map := LinearIsometry.nnNorm_map`". Better here: "write
+  `protected alias subtype_val := LipschitzWith.subtypeVal`", which is what the suggestion
+  says. **Not made.**
+* **An alias's generated docstring is read as one written.** At `63b3dea` the one item is
+  `Measurable.subtype_val`'s "docstring not carried over", when the docstring was the one
+  `alias` generates (*Result*). Any rename that deprecates an existing plain alias of an
+  undocumented lemma says it. The dump cannot tell the two kinds of docstring apart, but the
+  old name's rows can: an alias at the base whose `of` and `d` both changed had the generated
+  one, since a written docstring does not change with the target. *Aliases re-pointed* already
+  leaves out the docstring change of such an alias. Better: skip the check for such a name.
+  **Not made.**
 * **A removed name whose statement is nowhere, beside a declaration that lost `simp`, is an
   attribute line lost.** At `e9b576f` the report says "`Set.image_subtype_val_Iic_Ici` —
   removed without a deprecation", and under *attributes changed*, "`Set.image_subtype_val_Ici_Iic`
@@ -141,16 +188,19 @@ Multramate's approval came with three more comments, all on the head:
   the comment, as a deprecation that is not a plain rename. Had the rename been matched with
   the alias rather than with its target, which sorts first, it would read as *deprecated
   alias made under another name*, as #45536's two do.
-* **An alias re-pointed is reported as a docstring reworded.** `Measurable.subtype_val`'s only
-  change is its target. The dump has `al.of` on both sides, so the item could read "alias of
-  `Measurable.subtype_coe` → `Measurable.subtypeVal`", with the generated docstring left out.
+* **An alias re-pointed is reported as a docstring reworded.** At `97d82f1`,
+  `Measurable.subtype_val`'s only change is its target. The dump has `al.of` on both sides,
+  so the item could read "alias of `Measurable.subtype_coe` → `Measurable.subtypeVal`", with
+  the generated docstring left out.
   Whether to flag a plain alias left pointing at a renamed declaration from a name the
   rename retires is a question of naming, but the report could put it where a reviewer looks:
   one did ask. **Made on 2026-11-11:** a class of its own, *aliases re-pointed*, beside
   *older deprecations re-pointed* and worded like it: "now alias of `Measurable.subtypeVal`
   (was of `Measurable.subtype_coe`, which this PR deprecates)". Listed, not flagged. It has
   its own shape component, *alias changes*, since a plain alias is not a deprecation: a PR
-  that only re-pointed one would otherwise read as "deprecations".
+  that only re-pointed one would otherwise read as "deprecations". `63b3dea` deprecated the
+  alias, so `Test45865AtE9b576f` pins the class, at the commit where it is re-pointed as at
+  `97d82f1`.
 * **`semhash` was not needed for the deprecations, and little elsewhere.** With step 2's
   fields, or step 3's, the items for attention are the same at all three commits: 1, 7 and 2.
   As first recorded, 6 statements and 1 definition body in two modules read as changed without
@@ -158,7 +208,7 @@ Multramate's approval came with three more comments, all on the head:
   term; step 3 listed the 6 as printing the same. Since the hasher erases proofs (2026-11-11),
   none does. Compare #45536, where 564 of 570 deprecations fail at step 2: there the renamed
   constant is in every statement.
-* **The report is 14.9 KB**, every name linked.
+* **The report is 14.1 KB**, every name linked.
 
 ## Files
 
@@ -169,4 +219,5 @@ Multramate's approval came with three more comments, all on the head:
   `regenFixtures.sh`.
 
 `Test45865`, `Test45865AtDd66210` and `Test45865AtE9b576f` in
-`tests/api_fingerprint/test_case_studies.py` pin what is said here.
+`tests/api_fingerprint/test_case_studies.py` pin what is said here; the last also pins the
+alias re-pointed.

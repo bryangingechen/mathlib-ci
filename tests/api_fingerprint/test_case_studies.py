@@ -877,57 +877,65 @@ TRANSLATIONS_45865 = (
 
 
 class Test45865:
-    """`chore: rename lemmas about Subtype.val using subtypeVal`, at `97d82f1d20d5`, approved
-    by a reviewer: 75 deprecations and one item, an alias that dropped `protected`, which a
-    diff of names cannot show and the review did not mention. The seven other mistakes the PR
-    made on the way were removed names, found from CI's diff of names
-    (`Test45865AtDd66210`, `Test45865AtE9b576f`; `45865/README.md`)."""
+    """`chore: rename lemmas about Subtype.val using subtypeVal`, at `63b3dea6c552`, after the
+    author applied two suggestions: 76 deprecations and one item, which is noise. The item
+    posted at `97d82f1`, an alias that dropped `protected`, is fixed: a reviewer turned it into
+    a suggestion. The plain alias the first reviewer asked about is now deprecated too. The
+    seven other mistakes the PR made on the way were removed names, found from CI's diff of
+    names (`Test45865AtDd66210`, `Test45865AtE9b576f`; `45865/README.md`)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
         return delta("45865")
 
     def test_shape_and_counts(self, d: Delta) -> None:
-        assert d.shape() == "mixed: deprecations + alias changes + docstring changes"
+        assert d.shape() == "mixed: deprecations + docstring changes"
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "deprecated": 75, "alias-retargeted": 1, "doc": 1}
+            "deprecated": 76, "doc": 1}
         assert names_diff(d) == (75, 0)
 
     def test_every_deprecation_states_the_same_exactly(self, d: Delta) -> None:
         """T1, not T1s: the renamed lemmas are about `Subtype.val`, and none states anything
-        about another renamed lemma. Each is dated the day it was written, and each target
-        has the old name's attributes and docstring."""
+        about another renamed lemma. 66 are dated 2026-11-10 and 9 2026-11-11, the days they
+        were written; `Measurable.subtype_val`, written on 2026-11-11, is dated 2026-11-12.
+        Each target has the old name's attributes, and its docstring but for that one."""
         dep = d.items["deprecated"]
         assert {it.tier for it in dep} == {"T1"}
-        assert collections.Counter(it.since for it in dep) == {"2026-11-10": 66, "2026-11-11": 9}
+        assert collections.Counter(it.since for it in dep) == {
+            "2026-11-10": 66, "2026-11-11": 9, "2026-11-12": 1}
+        assert [it.name for it in dep if it.since == "2026-11-12"] == ["Measurable.subtype_val"]
         for it in dep:
             old, new = d.base[it.name], d.head[d.head[it.name]["al"]["of"]]
             assert it.note == f"alias → {new['n']} (new name)", it.name
-            assert (old["a"], old["d"]) == (new["a"], new["d"]), it.name
+            assert old["a"] == new["a"], it.name
+            if it.name != "Measurable.subtype_val":
+                assert old["d"] == new["d"], it.name
 
-    def test_the_one_item(self, d: Delta) -> None:
-        """`LipschitzWith.subtype_val` was the only protected name of the 75. Its alias points
-        at the right theorem, which is protected, and is not protected itself."""
+    def test_the_one_item_is_an_aliass_generated_docstring(self, d: Delta) -> None:
+        """`Measurable.subtype_val` was a plain alias of `Measurable.subtype_coe` at the base,
+        with no docstring written. Its docstring was the one `alias` generates, "**Alias** of
+        `Measurable.subtype_coe`.", which changed with its target, and which no target should
+        carry. Noise: the check reads a generated docstring as written."""
         assert [(c, it.name, it.warn) for c, it in d.warnings()] == [
-            ("deprecated", "LipschitzWith.subtype_val", PROTECTED_WARNING)]
+            ("deprecated", "Measurable.subtype_val",
+             "docstring not carried over to Measurable.subtypeVal")]
+        b, h = d.base["Measurable.subtype_val"], d.head["Measurable.subtype_val"]
+        assert b["al"] == {"k": "plain", "of": "Measurable.subtype_coe"} and "dep" not in b
+        assert h["al"] == {"k": "plain", "of": "Measurable.subtypeVal"}
+        assert h["dep"]["to"] == "Measurable.subtypeVal"
+        assert b["d"] and b["d"] != h["d"]
+        assert d.base["Measurable.subtype_coe"]["d"] is None
+        assert d.head["Measurable.subtypeVal"]["d"] is None
+
+    def test_the_posted_item_is_fixed(self, d: Delta) -> None:
+        """`LipschitzWith.subtype_val` was the only protected name among the old names. At
+        `97d82f1` its alias was not protected; `be30f53` applied a reviewer's suggestion,
+        `protected alias`."""
         assert [n for n in (it.name for it in d.items["deprecated"]) if d.base[n]["p"]] == [
             "LipschitzWith.subtype_val"]
-        assert not d.head["LipschitzWith.subtype_val"]["p"]
+        assert d.head["LipschitzWith.subtype_val"]["p"]
         assert d.head["LipschitzWith.subtypeVal"]["p"]
-
-    def test_an_alias_re_pointed(self, d: Delta) -> None:
-        """`Measurable.subtype_val`, a plain alias of `Measurable.subtype_coe`, now aliases
-        `Measurable.subtypeVal` and is not deprecated, which the reviewer asked about. Its
-        only other change is the docstring `alias` generates. It read as "docstring reworded"
-        until aliases re-pointed were listed as such; whether it should have been deprecated
-        is a naming call, so it is not flagged."""
-        b, h = d.base["Measurable.subtype_val"], d.head["Measurable.subtype_val"]
-        assert (b["al"]["of"], h["al"]["of"]) == ("Measurable.subtype_coe", "Measurable.subtypeVal")
-        assert "dep" not in h and b["t"] == h["t"] and b["d"] != h["d"]
-        assert [(c, it.note, it.warn) for c, its in d.items.items() for it in its
-                if it.name == "Measurable.subtype_val"] == [(
-                    "alias-retargeted", "now alias of Measurable.subtypeVal (was of "
-                    "Measurable.subtype_coe, which this PR deprecates)", "")]
+        assert not [it for _, it in d.warnings() if it.name == "LipschitzWith.subtype_val"]
 
     def test_aliases_of_translations_are_not_translations(self, d: Delta) -> None:
         """15 old names were `to_additive` or `to_dual` translations of each other. Each has
@@ -942,9 +950,9 @@ class Test45865:
         statements and a definition body use a renamed lemma in a proof term, and read as
         changed until the hasher erased proofs."""
         s = at_step("45865", "2026-11-11", step)
-        assert [it.name for _, it in s.warnings()] == ["LipschitzWith.subtype_val"]
+        assert [it.name for _, it in s.warnings()] == ["Measurable.subtype_val"]
         assert {c: len(its) for c, its in s.items.items() if its} == {
-            "deprecated": 75, "alias-retargeted": 1, "doc": 1}
+            "deprecated": 76, "doc": 1}
 
 
 class Test45865AtDd66210:
@@ -1040,11 +1048,27 @@ class Test45865AtE9b576f:
         assert not d.head[src].get("x") and gone not in d.head
 
     def test_the_head_put_it_back(self, d: Delta) -> None:
+        """The head has the same deprecations, and `Measurable.subtype_val`'s since."""
         head = delta("45865")
         assert not [it for c, its in head.items.items() if c != "deprecated" for it in its
                     if "image_subtype_val_I" in it.name]
-        assert {it.name for it in d.items["deprecated"]} == {
+        assert {it.name for it in d.items["deprecated"]} | {"Measurable.subtype_val"} == {
             it.name for it in head.items["deprecated"]}
+
+    def test_an_alias_re_pointed(self, d: Delta) -> None:
+        """`Measurable.subtype_val`, a plain alias of `Measurable.subtype_coe`, aliases
+        `Measurable.subtypeVal` here and at `97d82f1`, and is not deprecated, which the
+        reviewer asked about on `97d82f1`. Its only other change is the docstring `alias`
+        generates. It read as "docstring reworded" until aliases re-pointed were listed as
+        such; whether it should have been deprecated is a naming call, so it is not flagged.
+        `63b3dea` deprecated it."""
+        b, h = d.base["Measurable.subtype_val"], d.head["Measurable.subtype_val"]
+        assert (b["al"]["of"], h["al"]["of"]) == ("Measurable.subtype_coe", "Measurable.subtypeVal")
+        assert "dep" not in h and b["t"] == h["t"] and b["d"] != h["d"]
+        assert [(c, it.note, it.warn) for c, its in d.items.items() for it in its
+                if it.name == "Measurable.subtype_val"] == [(
+                    "alias-retargeted", "now alias of Measurable.subtypeVal (was of "
+                    "Measurable.subtype_coe, which this PR deprecates)", "")]
 
     @pytest.mark.parametrize("step", [2, 3])
     def test_steps_2_and_3(self, d: Delta, step: int) -> None:

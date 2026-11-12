@@ -1,8 +1,8 @@
 {
- "sha": "97d82f1d20d5c6110c5f69935a9b7ad9a54f5d61",
- "shape": "mixed: deprecations + alias changes + docstring changes",
+ "sha": "63b3dea6c552e429e2792129a15022b03a9293de",
+ "shape": "mixed: deprecations + docstring changes",
  "shape_key": "mixed",
- "headline": "75 deprecations; 1 alias re-pointed; 1 docstring change.",
+ "headline": "76 deprecations; 1 docstring change.",
  "declarations": {
   "base": 77,
   "head": 152
@@ -129,7 +129,6 @@
    {
     "name": "LipschitzWith.subtype_val",
     "note": "alias → LipschitzWith.subtypeVal (new name)",
-    "warn": "no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected alias`",
     "tier": "T1",
     "since": "2026-11-10",
     "refs": [
@@ -141,6 +140,16 @@
     "note": "alias → Measurable.subtypeVal (new name)",
     "tier": "T1",
     "since": "2026-11-10",
+    "refs": [
+     "Measurable.subtypeVal"
+    ]
+   },
+   {
+    "name": "Measurable.subtype_val",
+    "note": "alias → Measurable.subtypeVal (new name)",
+    "warn": "docstring not carried over to Measurable.subtypeVal",
+    "tier": "T1",
+    "since": "2026-11-12",
     "refs": [
      "Measurable.subtypeVal"
     ]
@@ -683,16 +692,6 @@
     "since": "2026-11-10",
     "refs": [
      "volume_set_subtypeVal_def"
-    ]
-   }
-  ],
-  "alias-retargeted": [
-   {
-    "name": "Measurable.subtype_val",
-    "note": "now alias of Measurable.subtypeVal (was of Measurable.subtype_coe, which this PR deprecates)",
-    "refs": [
-     "Measurable.subtypeVal",
-     "Measurable.subtype_coe"
     ]
    }
   ],

@@ -3,7 +3,7 @@
 The case study of [#45865](https://github.com/leanprover-community/mathlib4/pull/45865),
 `chore: rename lemmas about Subtype.val using subtypeVal`, at `dd66210c9c0b` (2026-11-10
 22:53 UTC), against its merge base `a6d033736704`. The write-up is `../45865/README.md`, which
-records the PR at `97d82f1d20d5`, where one item is left.
+records the PR at `63b3dea6c552`, where the one item left is noise.
 
 `dd66210` is the first commit that built with every rename in, the evening before the author
 went back to the deprecations. **Shape: mixed (removals + deprecations + alias changes +
@@ -15,7 +15,7 @@ docstring changes).** 62 deprecations, and 7 items for attention, every one real
 | `AddAction.IsBlock.subtype_val_preimage`: the same, with `MulAction.…` | made by `@[to_additive]`, likewise | `fc664bf` |
 | `Set.eq_preimage_subtype_val_iff`: "renamed to `Set.eq_preimage_subtypeVal_iff` with no deprecated alias left behind" | renamed by `ded22c8` "Manual search and replace", after the script's runs | `fc664bf` |
 | `Dense.denseRange_val`: "renamed to `Dense.denseRange_subtypeVal` with no deprecated alias left behind; `Dense.denseRange_subtype_val`, new and already deprecated, points there: was that meant to be this name?" | the same commit wrote its alias as `Dense.denseRange_subtype_val`, a name that never existed | `fc664bf` renamed the alias |
-| `LipschitzWith.subtype_val`: "no longer `protected` …; write `protected alias`" | the alias is not `protected` | not fixed at `97d82f1` |
+| `LipschitzWith.subtype_val`: "no longer `protected` …; write `protected alias`" | the alias is not `protected` | `be30f53`, from the report posted on `97d82f1` |
 
 The first six are names removed: a diff of names for this commit is +68 −6, and `fc664bf`
 "Fix deprecations/add missing ones" (2026-11-11 17:07) fixed exactly those six.

@@ -17,7 +17,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   on a local branch (tier 1). **Next:** its hosted-runner measurement and the PR itself wait
   on the user's go-ahead to push; meanwhile tier 2, from the warning box's links.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  11 case-study recordings of 6 PRs, 299 tests. `demo/demo.html` is current; the published
+  11 case-study recordings of 6 PRs, 300 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -60,6 +60,13 @@ before making it. Commit each item when it is done, with this file updated in th
     `Sources(per_decl=False)` past `LINKED_SECTION_LIMIT`; the warning box
     (`renderDelta.py`, `> ` lines from `line(..., show_warn=True)`) could keep a per-declaration
     `Sources`. #45735 at `9b01678` is the recording that shows it;
+  * from #45865 at `63b3dea` (`data/case-studies/45865/README.md`, *What it says about the
+    tool*): skip the docstring carry-over check for an old name that was an alias at the base
+    and whose `of` and `d` both changed, since its docstring was the one `alias` generates.
+    It is that recording's one item, and noise. **Not decided.** Proposed: yes;
+  * the `protected` warning writing the whole line, `write `protected alias subtype_val :=
+    LipschitzWith.subtypeVal``, as the reviewer's suggestion did and as #45536's
+    protected-target warning does. **Not decided.** Proposed: yes;
   * flag a deprecation dated before its target existed. Always wrong, but needs the PR's
     creation date, which `caseStudy.sh` would add to `meta.json` and `decls-diff.yml` would
     pass. **Not decided.** Proposed: yes;
@@ -87,13 +94,6 @@ before making it. Commit each item when it is done, with this file updated in th
 
 **4. Small, any time.**
 
-* **#45865's head moved from `97d82f1` to `63b3dea`.** A re-run was started at a handoff late
-  on 2026-11-11: `caseStudy.sh 45865 .worktrees/api-probe /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/5be41e25-864f-46a6-8eb6-d6a90802a4e3/scratchpad/cs45865`. If that directory
-  has `45865.report.txt`, record it over `45865` with `recordCaseStudy.py`; otherwise run it
-  again. It finished (469 s): "mixed: deprecations + docstring changes", 76 deprecations and
-  one item, `Measurable.subtype_val`: "docstring not carried over to `Measurable.subtypeVal`".
-  The `protected` item is gone, and the re-pointed alias is now a deprecation. Recording it
-  changes `Test45865` and the write-up; check the new item against the source first.
 * **Check in the re-dump tools.** Every recording was dumped again on 2026-11-11 with scripts
   kept only in that session's scratch directory, which `/private/tmp` does not keep:
   `redump.sh` (runs `runPR.sh` per recording from frozen copies of the scripts, the v4.35 ones
@@ -154,7 +154,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   report lists the 251 lemmas that `dsimp` now uses under their 69 definitions, and a `simp`
   lemma that loses it is flagged (`2b1d413`). The dumper ported to `dumpReasonableDecls.lean`
   on a mathlib-ci branch, with the smoke check, and measured on all of `Mathlib`: 641 s, then
-  409 s with a memoising hasher.
+  409 s with a memoising hasher. #45865 re-recorded at `63b3dea`, after a reviewer turned the posted
+  item into a suggestion and the author applied it: 76 deprecations, the one item noise, an
+  alias's generated docstring read as one not carried over.
 
 ## Environment
 
@@ -163,8 +165,8 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **Worktrees.** Remove a mathlib4 one with `git -C ../mathlib4 worktree remove --force PATH`.
   * `.worktrees/api-probe`, at this repository's root (`/.worktrees/` is in
     `.git/info/exclude`), is a **mathlib4** worktree. It had all of `Mathlib`'s oleans at
-    `079459b1486` (8.2 GB) for the measurements; #45865's re-run (tier 4) then checks it out
-    at that PR's base and head, so check `git log -1` before using it.
+    `079459b1486` (8.2 GB) for the measurements; #45865's re-run then left it at that PR's
+    head, `63b3dea`, so check `git log -1` before using it.
     `runPR.sh` and `caseStudy.sh` run `cache get` before each dump; before a dump by hand, do
     the same (`DEVELOPING.md`, *Gotchas*).
   * `.worktrees/api-jsonl`: this repository's `api-fingerprint/api-jsonl` at `c5bdb69`, #98's

@@ -3,7 +3,7 @@
 The case study of [#45865](https://github.com/leanprover-community/mathlib4/pull/45865),
 `chore: rename lemmas about Subtype.val using subtypeVal`, at `e9b576f00452` (2026-11-11
 17:13 UTC), against its merge base `a6d033736704`. The write-up is `../45865/README.md`, which
-records the PR at `97d82f1d20d5`, this commit amended.
+records the PR at `63b3dea6c552`, two commits after `97d82f1d20d5`, this commit amended.
 
 `e9b576f` is the commit the reviewer read. It built, and was force-pushed away 48 minutes
 later; the PR no longer holds it, so `caseStudy.sh` fetches it by its full hash. **Shape:
@@ -13,7 +13,7 @@ deprecations, and 2 items for attention, both real:
 * `Set.image_subtype_val_Iic_Ici`: "removed without a deprecation; it was generated from
   `Set.image_subtype_val_Ici_Iic`, which no longer has the translation attribute that made
   it";
-* `LipschitzWith.subtype_val`: no longer `protected`, as at the head.
+* `LipschitzWith.subtype_val`: no longer `protected`, as at `97d82f1`; `be30f53` fixed it.
 
 The first is not a rename. The commit renamed five `image_subtype_val_I__subset` theorems and
 put their eight aliases where an attribute line had been:
