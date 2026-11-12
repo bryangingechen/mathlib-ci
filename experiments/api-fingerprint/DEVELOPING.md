@@ -259,6 +259,35 @@ and the roots. It also prints the `entries:` counts from the dumper's stderr: on
 zero means an extension that is not registered by the dumper's own imports
 (`DESIGN.md`, *Two ways to import*).
 
+## Dumping the recordings again
+
+A change to what the dumper writes, a field added or one redefined, has to reach the
+recorded dumps, or the tests read rows the dumper no longer writes. Dump every recording
+again, then rebuild each from its re-dump:
+
+```bash
+redump.sh WORKTREE OUTDIR [LABEL …]            # every recording if no LABEL
+rebuildDumps.py OUTDIR --copy FIELD,…          # check; then again with --write
+regenFixtures.sh
+```
+
+* **`redump.sh`** runs `runPR.sh` on each recording's two sides, as recorded, without
+  `semhash`, from copies of the scripts in `OUTDIR`, so the working files can be edited
+  meanwhile. It runs the v4.35 recordings with the patched dumper (*Gotchas*), reads a fork
+  PR's oleans from the fork, lets #44826's bors-batch head build, and keeps `cache get`'s
+  downloads in `OUTDIR`. `WORKTREE` is checked out at each side in turn, so it should not be
+  one whose oleans you need. Every recording took 25 to 42 minutes on 2026-11-10 and 61 on
+  2026-11-11, 12 to 18 of them #44826's head.
+* **`rebuildDumps.py`** checks that every recorded row is in the re-dump and differs only in
+  the fields `--copy` names, the ones the change was meant to move, and prints how many rows
+  each moved. Run it without `--write` first, and read those counts: a field that moved in
+  rows it should not have is the bug to find. Without `--copy`, a re-dump must match the
+  recording exactly, which checks a change meant to move nothing.
+* **A case study stays pruned.** A change that makes rows differ that were the same, or the
+  same that differed, changes which rows a case study keeps, so `rebuildDumps.py` prunes it
+  again (`pruneDumps.keep_set`) from the re-dump and the recorded `semhash` rows, and refuses
+  unless the rebuilt pair classifies as the full re-dump does.
+
 ## After a toolchain bump
 
 The two things most likely to break fail **silently**:
@@ -317,24 +346,18 @@ what moved.
   affected. Before a dump by hand, run `cache get` for the dumped modules first.
 * **To keep `cache get` off `~/.cache/mathlib`**, set `MATHLIB_CACHE_DIR` to a scratch
   directory. `cache get` downloads only the files whose trace does not match, and the
-  directory can be emptied between runs. The re-dump of 2026-11-10 did this.
+  directory can be emptied between runs. `redump.sh` does this. Never set it to the empty
+  string: `cache` takes any value as the path (`Cache/IO.lean`), so that is the directory it
+  runs in.
 * **The dumper no longer compiles on v4.35.0-rc3 or rc4**, which #44239 and #44452, and
   #40964's head, are on. Its `--entries` loader passes `setState (log := .unlogged)`, which
   v4.36 added. Those recordings use the full import, so to re-dump them, run a copy of
   `runPR.sh` (or `caseStudy.sh`) beside a copy of `apiFingerprint.lean` with that argument
-  deleted, as was done on 2026-11-06 and 2026-11-10. The other files can be symlinks.
+  deleted. `redump.sh` does this; by hand, the other files can be symlinks.
 * **Not every docstring is stored trimmed.** On v4.35 a docstring keeps the whitespace at its
   end: `/-- foo\n-/` is `"foo\n"`. Since v4.36 a Markdown docstring is trimmed, but a Verso
   one, under `set_option doc.verso true`, still is not. The dumper trims before hashing, so `d`
   and `md` do not depend on either.
-* **To add a field to the recorded dumps**, re-run each recording into a scratch directory,
-  check that every recorded row is unchanged apart from the new field, and copy in the new
-  rows for exactly the recorded names. A case study then stays pruned to the same rows. Then
-  run `regenFixtures.sh`. Every recording took 25 to 42 minutes on 2026-11-10, 12 to 14 of
-  them #44826's bors-batch head, and 61 on 2026-11-11, 18 of them #44826's. A field whose
-  change makes rows differ that were the same, or the same that differed, changes which rows
-  a case study keeps: prune again (`pruneDumps.keep_set`) from the new dumps and the recorded
-  `semhash` rows, and check that the pair classifies as the full one does.
 * **Git over SSH fails from Claude Code here**: the key cannot be read, sandboxed or not. So
   remote refs fetched over SSH may be stale. Fetch and push over HTTPS with `gh`'s
   credentials: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push

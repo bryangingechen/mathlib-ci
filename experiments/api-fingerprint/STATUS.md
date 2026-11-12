@@ -19,7 +19,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The dumper branch has every field (tier 1). **Next:** split it, then measure 2a and open its
   PR, which wait on the user's go-ahead to push.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  11 case-study recordings of 6 PRs, 300 tests. `demo/demo.html` is current; the published
+  11 case-study recordings of 6 PRs, 306 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -136,15 +136,6 @@ before making it. Commit each item when it is done, with this file updated in th
 
 **4. Small, any time.**
 
-* **Check in the re-dump tools.** Every recording was dumped again on 2026-11-11 with scripts
-  kept only in that session's scratch directory: `redump.sh` (runs `runPR.sh` per recording
-  from frozen copies of the scripts, the v4.35 ones with the patched dumper) and `rebuild.py`
-  (checks a recording against its re-dump, field by field, prunes a case study again with
-  `pruneDumps.keep_set`, and checks that the pair classifies as the full re-dump does). Late on
-  2026-11-11 both were still in
-  `/private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/5be41e25-864f-46a6-8eb6-d6a90802a4e3/scratchpad/`,
-  which is not kept. `DEVELOPING.md`, *Gotchas*, describes the method; the next re-dump would
-  be quicker with them in this directory.
 * **`semantic_hash`'s `max`.** Its hashes move when universe parameters are renamed, because
   Lean orders a `max`'s arguments by name (#45302). **Proposed:** a PR there rather than the
   report `CI_INTEGRATION.md`'s step 4 lists. Its `HashOptions` taking this repository's
@@ -210,6 +201,8 @@ What was made, briefly; the commits and the write-ups have the rest.
   instances wait for 2b to be flagged. From mathlib4's runs, `post_steps` finishes up to 2
   minutes before "Test and lint", and after it in 3 of 8, so step 2's whole dumper would slow
   every run.
+* **2026-11-12:** the re-dump tools checked in, `redump.sh` and `rebuildDumps.py`
+  (`DEVELOPING.md`, *Dumping the recordings again*).
 
 ## Environment
 
