@@ -90,7 +90,10 @@ before making it. Commit each item when it is done, with this file updated in th
 * **#45865's head moved from `97d82f1` to `63b3dea`.** A re-run was started at a handoff late
   on 2026-11-11: `caseStudy.sh 45865 .worktrees/api-probe /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/5be41e25-864f-46a6-8eb6-d6a90802a4e3/scratchpad/cs45865`. If that directory
   has `45865.report.txt`, record it over `45865` with `recordCaseStudy.py`; otherwise run it
-  again. If the alias is fixed, `Test45865.test_the_one_item` changes.
+  again. It finished (469 s): "mixed: deprecations + docstring changes", 76 deprecations and
+  one item, `Measurable.subtype_val`: "docstring not carried over to `Measurable.subtypeVal`".
+  The `protected` item is gone, and the re-pointed alias is now a deprecation. Recording it
+  changes `Test45865` and the write-up; check the new item against the source first.
 * **Check in the re-dump tools.** Every recording was dumped again on 2026-11-11 with scripts
   kept only in that session's scratch directory, which `/private/tmp` does not keep:
   `redump.sh` (runs `runPR.sh` per recording from frozen copies of the scripts, the v4.35 ones
