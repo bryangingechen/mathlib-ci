@@ -58,6 +58,11 @@ before making it. Commit each item when it is done, with this file updated in th
 * **Opened as #99** on 2026-11-12. mathlib4's half is the pin move alone, which
   `update_dependencies.yml` makes every week; nothing to open there. The dry-run branches stay
   until review is done (below, *Environment*).
+* **Reviewed** 2026-11-12, and the review checked against real dumps: `REVIEW_99.md` has the
+  review as received, what held up, and the fixes **proposed** (reword `x`, clear `g` for
+  constructors and structure fields, `l` and `src` out of `comparable_fields`, a structure and
+  an alias in the test module). Nothing is changed on the branch yet, and nothing is posted to
+  the PR. The branch is at `31353a1`, with the user's two comment rewrites pulled.
 
 **1b. Before step 2b's dumper PR.**
 
