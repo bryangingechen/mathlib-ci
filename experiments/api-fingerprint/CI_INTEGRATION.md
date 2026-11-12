@@ -272,8 +272,15 @@ Before 2a's dumper PR:
   fields out of the header, so they are not compared, and this repository's smoke check
   (*A compile check in this repository*) reports it. The branch already does this.
 * **Not needed first:** the dumper changes in `STATUS.md`'s *When a PR calls for it*
-  (`@[to_fun]` in `x`; `simp` priority, phase and `←`, and `ext` priority, in `a`). Each can
-  follow as a version bump of its field.
+  (`@[to_fun]` in `x`; more of each attribute in `a`). Each can follow as a version bump of its
+  field (decided 2026-11-12). A bump has a cost: a field is compared only at the same version
+  on both sides, and the base side is master's dump at the PR's merge base, so the bumped field
+  goes uncompared on every PR based before the bump until it merges master. `a` will be bumped
+  most, since every attribute or parameter added to it changes its values: `fun_prop`, `grind`
+  and `gcongr` alone are on about 4,600 declarations, against 387 for `simp`'s and `ext`'s
+  priorities and `simp ←` (Mathlib at `63b3dea6c55`). So the comparator compares `a` across
+  versions instead (*Before the comparator PR*), and a later version of `a` only adds tags or
+  parameters, never changes what one already means.
 
 Before 2b's dumper PR:
 
@@ -292,7 +299,12 @@ Before the comparator PR:
   much memory it needs on 352k rows a side are unmeasured, and so is what unchanged downstream
   modules add. Once 2a's dumper has landed, live PRs' artifacts serve.
 * **The gating by fields**, which `stepSplit.py` models, and the hold-backs above, and the
-  comparator changes queued in `STATUS.md` (*To do, in order*). The `since` check against the
+  comparator changes queued in `STATUS.md` (*To do, in order*).
+* **`a` compared across versions.** A table in the comparator of the tags each version of `a`
+  records. When the two sides' versions differ, both are compared on the older one's: a tag it
+  lacks is dropped (`grind`, a `scoped` tag, `simp ←`), and a parameter it lacks is stripped
+  (`simp:high` → `simp`). Nothing in 2a's dumper is needed for it: version 1's tags are fixed,
+  and listed in `dumpReasonableDecls.lean`'s docstring. Decided 2026-11-12. The `since` check against the
   PR's start needs that date from `decls-diff.yml`.
 * **Headers for the fixtures** (`STATUS.md`, *To do*).
 * **The label's name**, and whether to show the demo to contributors first: maintainers'

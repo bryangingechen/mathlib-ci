@@ -192,7 +192,8 @@ changes would be 335, most of them that one line. A loss is never folded.
 
 Not recorded, so a change to any of these goes unseen: a `simp` lemma's priority
 (`@[simp high]`, about 290 uses in Mathlib on 2026-11-05) and its phase (`@[simp ↓]`, none);
-`@[simp ←]` (17), which is not a forward lemma, so `@[simp]` → `@[simp ←]` reads as `−simp`;
+`@[simp ←]` (11 global, besides 6 `local`), which is not a forward lemma, so `@[simp]` →
+`@[simp ←]` reads as `−simp`;
 and `ext`'s priority (about 100). `probeAttrs` asks the simp set only whether it has a name.
 The priority and phase are fields of each `SimpTheorem`, so reading them means walking the
 simp set's trees once, as `extNames` does for `ext`; with `--entries`, each `SimpEntry`

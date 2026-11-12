@@ -88,6 +88,9 @@ before making it. Commit each item when it is done, with this file updated in th
     25 of the 27 recorded are renames;
   * whether step 2b's hold-back keeps a T4 when another name states the old statement exactly,
     as #38489's shuffle does. **Not decided**, and no answer proposed.
+* **`a` compared across versions**, so that a version bump of `a` does not leave attributes
+  uncompared on PRs based before it (`CI_INTEGRATION.md`, *Before the comparator PR*).
+  **Decided** 2026-11-12: a table of each version's tags, both sides compared on the older's.
 * **Comparator changes from #45735**, each small (`data/case-studies/45735/README.md`, *What
   it says about the tool*):
   * word a rename whose alias went to a neighbour as a rename, in the loop that pairs a
@@ -138,8 +141,21 @@ and no recorded PR is waiting on one. Once the dumper PR has landed, each dumper
 a mathlib-ci PR and a version bump of its field.
 
 * `@[to_fun]` copies tied to their source (#45735);
-* `simp` priority and phase, `@[simp ←]`, `ext` priority recorded (`DESIGN.md`,
-  *Attributes*); with it, whether a lost attribute is flagged (#45865 at `e9b576f`);
+* **More of each attribute in `a`**, each a version bump of `a`, which `a` compared across
+  versions makes cheap (item 2). Left until after 2a (decided 2026-11-12). Uses in Mathlib at
+  `63b3dea6c55`, counted by `git grep`, so approximate:
+  * attributes not probed: `fun_prop` about 2,600; `grind` about 1,000, whose modifiers matter
+    (748 `grind =`, 93 `grind →`, 21 `grind _=_`, …); `gcongr` about 1,000; `aesop` 386, with
+    its rule sets `continuity` 318 and `measurability` 73; `mono`, `coe`, `push`, `positivity`
+    and `bound` 150 to 290 each; `induction_eliminator` 83 and `cases_eliminator` 62. Dropping
+    one breaks a downstream proof as dropping `simp` does. Generating attributes (`simps`,
+    `reassoc`, …) need no probe: what they make is in the dump;
+  * `scoped` entries: 73 `scoped simp` and 193 scoped instances. Only global entries are read,
+    so making one scoped reads `−simp` or "no longer a global instance";
+  * parameters: `simp` priority 291 and phase (none), `@[simp ←]` 11, which reads as `−simp`
+    although the dumper already tracks it (`SimpNames.bwd`), `ext` priority 85 (`DESIGN.md`,
+    *Attributes*);
+  * with these, whether a lost attribute is flagged (#45865 at `e9b576f`);
 * generated copies folded in the docstring and proof classes too;
 * T4 statement diffs printing universe names as they are (#45083);
 * universes (`data/case-studies/40964/README.md`, *What it says about the tool*): which way a
