@@ -459,7 +459,11 @@ every `--entries` field added, from the same `loadExts := false` import.
 The first port, timed field by field: import 40 s; the name fold step 1 already had, 31 s;
 `canonicalArgOrders` 95 s; the walk 388 s, of which `t` 174 s, `te` 72 s, `v` 89 s, `l` 25 s,
 `lp` 8 s, `a` 7 s, `d` 4 s and the rest under 3 s together; module rows 5 s; writing 3 s.
-Hashing `t` a second time took as long as the first, so it is CPU, not page faults.
+Hashing `t` a second time took as long as the first, so it is CPU, not page faults. `l`'s 25 s
+is not its own: without `l` the walk took as long (391 s), the time moving to the fields after
+it (`d` +5 s, `t` +4 s, `lp` +2.5 s, …). It is the cost of first touching each declaration's
+data, which whatever reads it first pays. Reading the ranges without `findDeclarationRanges?`
+gave the same dump and saved 3 s.
 
 Two changes, which leave the dump byte-identical on all of `Mathlib`, took it to 409 s:
 
