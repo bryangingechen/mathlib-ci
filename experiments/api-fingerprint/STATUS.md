@@ -13,7 +13,9 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   switches both workflows to the dump directory.
 * **Step 2** is planned as two PRs, the dumper first (`CI_INTEGRATION.md`, *Step 2*).
   Definition bodies changed, and the first deprecation check where `te` differs, wait for
-  step 4; the user chose that "to keep the reviewing surface smaller". **Next: tier 1.**
+  step 4; the user chose that "to keep the reviewing surface smaller". The dumper PR is ready
+  on a local branch (tier 1). **Next:** its hosted-runner measurement and the PR itself wait
+  on the user's go-ahead to push; meanwhile tier 2, from the warning box's links.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   11 case-study recordings of 6 PRs, 299 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
@@ -53,7 +55,11 @@ before making it. Commit each item when it is done, with this file updated in th
   it says about the tool*):
   * word a rename whose alias went to a neighbour as a rename, in the loop that pairs a
     rename with a misnamed new alias;
-  * link the warning box's names when the section falls back to module links (about 4 KB);
+  * link the warning box's names when the section falls back to module links (about 4 KB).
+    **Next, started and dropped at a handoff:** `render_markdown` re-renders with
+    `Sources(per_decl=False)` past `LINKED_SECTION_LIMIT`; the warning box
+    (`renderDelta.py`, `> ` lines from `line(..., show_warn=True)`) could keep a per-declaration
+    `Sources`. #45735 at `9b01678` is the recording that shows it;
   * flag a deprecation dated before its target existed. Always wrong, but needs the PR's
     creation date, which `caseStudy.sh` would add to `meta.json` and `decls-diff.yml` would
     pass. **Not decided.** Proposed: yes;
@@ -61,7 +67,8 @@ before making it. Commit each item when it is done, with this file updated in th
     noted items now lead their class in the comment, and one of the two recorded is
     deliberate.
 * **Run it on dumps of all of `Mathlib`**, from live PRs' artifacts once the dumper has
-  landed: its time and memory on 352k rows a side, and what unchanged downstream modules add.
+  landed. The shipped dump leaves out empty values, and `compareApi.py` indexes rows
+  directly (`b["a"]`, `b["d"]`, …), so it must read them through `apiDump.value` first: its time and memory on 352k rows a side, and what unchanged downstream modules add.
 * **Headers for the fixtures.** `read_api` requires a header line, and the fixtures have none.
   Give each moved fixture a header listing exactly the fields it has, which is also how a
   stripped fixture tests degraded output; or synthesize the header in a test helper.
@@ -78,9 +85,19 @@ before making it. Commit each item when it is done, with this file updated in th
   of its 7 items at `dd66210`). Everything about it is in
   `../mathlib4/HANDOFF-add-deprecations.md`; update that too.
 
-**4. Small, any time.** #45865's head moved from `97d82f1` to `63b3dea` on 2026-11-11, not
-looked at. Run `caseStudy.sh 45865 WORKTREE OUTDIR` again and record over `45865`; if the
-alias is fixed, `Test45865.test_the_one_item` changes.
+**4. Small, any time.**
+
+* **#45865's head moved from `97d82f1` to `63b3dea`.** A re-run was started at a handoff late
+  on 2026-11-11: `caseStudy.sh 45865 .worktrees/api-probe /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/5be41e25-864f-46a6-8eb6-d6a90802a4e3/scratchpad/cs45865`. If that directory
+  has `45865.report.txt`, record it over `45865` with `recordCaseStudy.py`; otherwise run it
+  again. If the alias is fixed, `Test45865.test_the_one_item` changes.
+* **Check in the re-dump tools.** Every recording was dumped again on 2026-11-11 with scripts
+  kept only in that session's scratch directory, which `/private/tmp` does not keep:
+  `redump.sh` (runs `runPR.sh` per recording from frozen copies of the scripts, the v4.35 ones
+  with the patched dumper) and `rebuild.py` (checks a recording against its re-dump, field by
+  field, prunes a case study again with `pruneDumps.keep_set`, and checks that the pair
+  classifies as the full re-dump does). `DEVELOPING.md`, *Gotchas*, describes the method;
+  the next re-dump would be quicker with them in this directory.
 
 **5. When a PR calls for it.** Each needs the dumper changed, or every recording dumped again,
 and no recorded PR is waiting on one. Once the dumper PR has landed, each dumper change is also
@@ -142,8 +159,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   v4.35.0-rc3, v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2.
 * **Worktrees.** Remove a mathlib4 one with `git -C ../mathlib4 worktree remove --force PATH`.
   * `.worktrees/api-probe`, at this repository's root (`/.worktrees/` is in
-    `.git/info/exclude`), is a **mathlib4** worktree: detached at `079459b1486`, with all of
-    `Mathlib`'s oleans for that commit (8.2 GB), for the measurements.
+    `.git/info/exclude`), is a **mathlib4** worktree. It had all of `Mathlib`'s oleans at
+    `079459b1486` (8.2 GB) for the measurements; #45865's re-run (tier 4) then checks it out
+    at that PR's base and head, so check `git log -1` before using it.
     `runPR.sh` and `caseStudy.sh` run `cache get` before each dump; before a dump by hand, do
     the same (`DEVELOPING.md`, *Gotchas*).
   * `.worktrees/api-jsonl`: this repository's `api-fingerprint/api-jsonl` at `c5bdb69`, #98's
