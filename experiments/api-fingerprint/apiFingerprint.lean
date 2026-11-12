@@ -28,8 +28,8 @@ Two such dumps (merge base and PR head) are compared by `compareApi.py`.
 | `d` | hash of the docstring, with leading and trailing whitespace trimmed; `null` if undocumented, or if the docstring is the one `alias` generates (`isAliasDocstring`) |
 | `a` | sorted list of load-bearing attributes (see `probeAttrs`) |
 | `p` | `protected`? |
-| `x` | translation provenance: the declaration this one is a translation of, if any |
-| `g` | looks attribute-generated (see `generatedHeuristic`) |
+| `x` | translation provenance: the declaration whose `to_additive` or `to_dual` attribute made this one, or names it as an existing translation; itself if `to_dual self`. The side that carries the attribute gets no `x` from it (`translationSources`) |
+| `g` | looks attribute-generated: its declaration range is its attribute's; a constructor or structure field takes its type's (`generatedHeuristic`) |
 | `m` | defining module |
 | `s` | pretty-printed type — only with `--pp`; screens out instance-path-only differences |
 | `dep` | `{to, since, text}` from `@[deprecated]` — omitted when not deprecated |
@@ -73,8 +73,8 @@ need the full import.
 
 * `probeAttrs` is a curated list — Lean has no generic attribute read-back. `--attrs-out`
   writes every registered attribute the list does not cover, for triage.
-* `g` has false negatives (notably `@[to_dual (attr := simp)]`). Wants first-class
-  provenance in `Mathlib/Tactic/Translate/Core.lean`.
+* `g` flags what `infixl` and `macro` define. Wants first-class provenance in
+  `Mathlib/Tactic/Translate/Core.lean`.
 * No `sorryAx` / axiom-dependency check yet.
 -/
 
@@ -379,28 +379,62 @@ def entryAttrs (env : Environment) (ix : EntryIndex) (n : Name) : Array String :
 
 /-! ## Provenance -/
 
-/-- A *hand-written* declaration's `selectionRange` (its `declId`) sits strictly inside its
-`range`, which starts at the docstring or attributes. An attribute-*generated* declaration
-is registered with `addDeclarationRangesFromSyntax tgt ref`, using the attribute's own
-syntax, so its `range` and `selectionRange` coincide.
+/-- The inductive type `n` is a constructor or structure field of. -/
+def ownerType? (env : Environment) (n : Name) : Option Name :=
+  match env.find? n with
+  | some (.ctorInfo c) => some c.induct
+  | _ => do
+    let p ← env.getProjectionFnInfo? n
+    let .ctorInfo c ← env.find? p.ctorName | none
+    return c.induct
 
-False negatives: fails for `@[to_dual (attr := simp)]`, where the attribute's reference
-syntax differs from the surrounding one. -/
+/-- Whether `n` looks made by an attribute, from its declaration range, or `none` if it has no
+range. A hand-written declaration's `selectionRange` (its `declId`) sits strictly inside its
+`range`, which starts at the docstring or attributes. A declaration made by an attribute is
+given the attribute's syntax for both (`addDeclarationRangesFromSyntax tgt (← getRef)`). So is
+a structure's constructor or field, even when written by hand (`Lean.Elab.Structure`), so those
+take their type's. Still flagged: what `infixl`, `notation` or `macro` define, which also gets
+one syntax for both. As in `dumpReasonableDecls.lean`. -/
+def generatedByRange? (env : Environment) (n : Name) : Option Bool :=
+  (declRangeExt.find? env ((ownerType? env n).getD n)).map fun r =>
+    r.range.pos == r.selectionRange.pos && r.range.endPos == r.selectionRange.endPos
+
+/-- `g`: `generatedByRange?`, false without a range. -/
 def generatedHeuristic (env : Environment) (n : Name) : Bool :=
-  match declRangeExt.find? env n with
-  | some r => r.range.pos == r.selectionRange.pos && r.range.endPos == r.selectionRange.endPos
-  | none => false
+  (generatedByRange? env n).getD false
 
-/-- Target ↦ source, over both translation attributes. `to_dual` is symmetric and records
-both directions, so this does not by itself identify which side was generated — combine
-with `generatedHeuristic`. -/
-def translationSources (env : Environment) : NameMap Name := Id.run do
+/-- `x`, as translation ↦ source, and how many `to_dual` pairs the guard below rejects. As in
+`dumpReasonableDecls.lean`. `to_additive` stores one entry, source ↦ translation. `to_dual`
+stores two (`insertTranslation`): the declaration carrying the attribute ↦ the one it makes or
+names, then the reverse; and a module's entries are exported in the order they were added. So
+the first entry seen for a pair gives its direction. `to_dual self` stores `n ↦ n`. The entries
+are stored whether or not `loadExts` is set, so this reads the same under `--entries`.
+
+That order is an implementation detail, so it is checked against `generatedByRange?` on pairs
+of public declarations: one whose source looks generated and whose translation has a range
+that does not is counted, and any such pair leaves out `x`. A side with no range proves
+nothing. An internal side, such as the `…._to_dual_1` that `to_dual none` makes, has no row,
+and its range is not to be trusted: v4.35's Mathlib gave the one made from the `@[simps]` lemma
+`Arrow.homMk_left` a selection range of its own, which reads as hand-written. On all of
+`Mathlib` at v4.36.0-rc2 none is counted. -/
+def translationSources (env : Environment) : NameMap Name × Nat := Id.run do
   let mut back : NameMap Name := {}
+  let mut conflicts := 0
   for t in [Mathlib.Tactic.ToAdditive.data, Mathlib.Tactic.ToDual.data] do
-    for (src, info) in (t.translations.getState env).get do
-      unless back.contains info.translation do
-        back := back.insert info.translation src
-  return back
+    let mut seen : NameMap Name := {}
+    for i in [:env.header.moduleNames.size] do
+      for (src, info) in t.translations.getModuleEntries env i do
+        let tgt := info.translation
+        -- The reverse of a pair already seen, or a translation already recorded.
+        if seen.find? src == some tgt || seen.contains tgt then continue
+        seen := seen.insert tgt src
+        if t.isDual && src != tgt && !src.isInternalDetail && !tgt.isInternalDetail &&
+            generatedByRange? env src == some true && generatedByRange? env tgt == some false then
+          conflicts := conflicts + 1
+    for (tgt, src) in seen do
+      unless back.contains tgt do
+        back := back.insert tgt src
+  return (back, conflicts)
 
 /-! ## Deprecations and aliases
 
@@ -513,7 +547,11 @@ def inAnyRoot (env : Environment) (roots : Array Name) (exact : Bool) (n : Name)
 def collect (roots : Array Name) (exact withPP entries : Bool) :
     MetaM (Array (Name × Fingerprint)) := do
   let env ← getEnv
-  let back := translationSources env
+  let (back, conflicts) := translationSources env
+  let back ← if conflicts == 0 then pure back else do
+    IO.eprintln s!"warning: to_dual's entry order disagrees with the declaration ranges on \
+      {conflicts} pairs; leaving out x"
+    pure {}
   let attrsOf : Name → CoreM (Array String) ← if entries then
       let ix := EntryIndex.build env
       -- An empty set here means a read went wrong, not that the library has none.

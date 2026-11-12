@@ -19,11 +19,12 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The dumper branch is split (tier 1): 2a on `api-fingerprint/dumper`, 2b stacked on it on
   `api-fingerprint/hasher`, both pushed to mathlib-ci and measured on hosted runners on
   2026-11-12. 2a fits in `post_steps`'s slack; 2b makes it 2 to 5 minutes longer. 2a's PR
-  is mathlib-ci #99, opened 2026-11-12, reviewed, and four fixes pushed (`4fa379f`).
+  is mathlib-ci #99, opened 2026-11-12, reviewed, and four fixes pushed (`4fa379f`,
+  `099bcb0`); the prototype's dumper and comparator match it.
   **Next:** those fixes onto 2b's branch, the comparator (item 2), and a faster hasher for 2b
   (item 1b).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  11 case-study recordings of 6 PRs, 309 tests. `demo/demo.html` is current; the published
+  11 case-study recordings of 6 PRs, 311 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -63,9 +64,10 @@ before making it. Commit each item when it is done, with this file updated in th
   review as received, what held up, and what was changed. The user agreed four fixes, pushed to
   #99 as `4fa379f`: `x` directional, from the order of `to_dual`'s entries checked against
   `g`; a constructor or structure field takes its type's `g`; `l` and `src` out of
-  `comparable_fields`; `Mathlib.Order.Defs.PartialOrder` added to the test dump's roots. No
-  comment is posted on the PR. **Next:** carry them onto `api-fingerprint/hasher`, which is
-  stacked on this branch.
+  `comparable_fields`; `Mathlib.Order.Defs.PartialOrder` added to the test dump's roots. Then
+  `099bcb0`: the check against `g` looks only at pairs of public declarations. No reply on the
+  PR (the user). **Next:** carry them onto `api-fingerprint/hasher`, which is stacked on this
+  branch.
 
 **1b. Before step 2b's dumper PR.**
 
@@ -252,6 +254,13 @@ What was made, briefly; the commits and the write-ups have the rest.
   internal `…._to_dual_1`. A structure's constructor and fields take its `g`: 11171 rows lose
   it. `l` and `src` are never compared. The test dump gains `Mathlib.Order.Defs.PartialOrder`
   for a structure. The stats in `REVIEW_99.md` were re-run to record their exact output.
+* **2026-11-12: the prototype matches #99** (`REVIEW_99.md`, *The prototype*). Its dumper has
+  #99's `x` and `g`, and its comparator no longer needs the source of a removed translation
+  to have lost its own `x`. Every recording dumped again: only `x` and `g` moved, in 17 of
+  25, and no report changed. The first run's check on `x` fired on the three recordings on
+  v4.35, where Mathlib gave an internal `…._to_dual_1` a selection range of its own (before
+  mathlib4 #44835); `099bcb0` on #99, and the prototype, now skip internal names. #45865 had
+  16 deprecated names in translation pairs, not 15. 311 tests.
 
 ## Environment
 
@@ -259,9 +268,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   v4.35.0-rc3, v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2.
 * **Worktrees.** Remove a mathlib4 one with `git -C ../mathlib4 worktree remove --force PATH`.
   * `.worktrees/api-probe`, at this repository's root (`/.worktrees/` is in
-    `.git/info/exclude`), is a **mathlib4** worktree, at `079459b1486` with all of
-    `Mathlib`'s oleans (8.1 GB), fetched again for the measurements of 2026-11-12. Check
-    `git log -1` before using it.
+    `.git/info/exclude`), is a **mathlib4** worktree, left by `redump.sh` and the v4.35 checks
+    of 2026-11-12 at `8438360df5a` (#44239's base, v4.35.0-rc3), with 8.5 GB of oleans from
+    many commits. Check `git log -1` before using it.
     `runPR.sh` and `caseStudy.sh` run `cache get` before each dump; before a dump by hand, do
     the same (`DEVELOPING.md`, *Gotchas*).
   * `.worktrees/api-jsonl`: this repository's `api-fingerprint/api-jsonl` at `c5bdb69`, #98's
@@ -282,6 +291,6 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1 and v4.36.0-rc2. Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 23 GB free on 2026-11-12, with `.worktrees/api-probe` at 8.1 GB and
+* **Disk:** 17 GB free on 2026-11-12, with `.worktrees/api-probe` at 8.5 GB and
   `~/.cache/mathlib` at 3.5 GB. It has swung between
   4 and 31 GB with things outside this work, so check before a batch of runs.

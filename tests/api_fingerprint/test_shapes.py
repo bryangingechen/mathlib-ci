@@ -374,10 +374,10 @@ class TestRemovals:
         assert it.warn == "renamed to new with no deprecated alias left behind"
 
     def test_a_to_dual_line_deleted(self) -> None:
-        """#45865 at `e9b576f` deleted `@[to_dual (attr := simp)]`. `to_dual` records both
-        directions, so the source's own `x` goes with it. The "−simp" stays where it is."""
-        base = [rec("dual", t=1, g=True, x="src", a=["simp"]),
-                rec("src", t=2, x="dual", a=["simp"])]
+        """#45865 at `e9b576f` deleted `@[to_dual (attr := simp)]`. Only the generated side
+        has the pair's `x`, so the source's row is the same whether or not it kept the
+        attribute. The "−simp" stays where it is."""
+        base = [rec("dual", t=1, g=True, x="src", a=["simp"]), rec("src", t=2, a=["simp"])]
         d = cmp(base, [rec("src", t=2)])
         it = d.items["removed"][0]
         assert it.warn == ("removed without a deprecation; it was generated from src, which no "
@@ -386,11 +386,18 @@ class TestRemovals:
         assert [(i.name, i.note) for i in d.items["attrs"]] == [("src", "−simp")]
 
     def test_a_to_additive_attribute_deleted(self) -> None:
-        """`to_additive` records only the generated name's `x`, so the source's row is the same
-        whether or not it kept the attribute."""
         base = [rec("add_foo", t=1, g=True, x="mul_foo"), rec("mul_foo", t=2)]
         it = cmp(base, [rec("mul_foo", t=2)]).items["removed"][0]
         assert it.warn.endswith("it was generated from mul_foo, which no longer has the "
+                                "translation attribute that made it")
+
+    def test_a_source_that_is_itself_a_translation(self) -> None:
+        """`src`'s own `x`, from `to_additive`, says nothing of its `to_dual` line."""
+        base = [rec("dual", t=1, g=True, x="src"), rec("src", t=2, g=True, x="mul_src"),
+                rec("mul_src", t=3)]
+        head = [rec("src", t=2, g=True, x="mul_src"), rec("mul_src", t=3)]
+        it = cmp(base, head).items["removed"][0]
+        assert it.warn.endswith("it was generated from src, which no longer has the "
                                 "translation attribute that made it")
 
     def test_a_source_that_translates_to_a_new_name_kept_its_attribute(self) -> None:
@@ -399,8 +406,15 @@ class TestRemovals:
         it = cmp(base, head).items["removed"][0]
         assert it.warn == "removed without a deprecation"
 
+    def test_a_source_that_now_names_an_existing_translation_kept_its_attribute(self) -> None:
+        """`@[to_dual existing other]`: `other` gains `src` as its `x`."""
+        base = [rec("dual", t=1, g=True, x="src"), rec("src", t=2), rec("other", t=4)]
+        head = [rec("src", t=2), rec("other", t=4, x="src")]
+        it = cmp(base, head).items["removed"][0]
+        assert it.warn == "removed without a deprecation"
+
     def test_a_deprecated_source_is_not_said_to_have_lost_its_attribute(self) -> None:
-        base = [rec("dual", t=1, g=True, x="src"), rec("src", t=2, x="dual")]
+        base = [rec("dual", t=1, g=True, x="src"), rec("src", t=2)]
         head = [rec("src", t=2, dep=dep(to="new"), al={"k": "plain", "of": "new"}),
                 rec("new", t=2)]
         it = cmp(base, head).items["removed"][0]
@@ -649,7 +663,8 @@ class TestAttributes:
             ("mul", ["add", "addDual"])]
 
     def test_duals_that_name_each_other_stay_apart(self) -> None:
-        """`to_dual` records both directions, and `g` can be wrong, so `x` can form a cycle."""
+        """Dumps from before `x` was directional give both sides of a `to_dual` pair an `x`,
+        and `g` can be wrong, so `x` can form a cycle. Folding must not loop on one."""
         rows = lambda a: [rec("le", a=a, g=True, x="ge"), rec("ge", a=a, g=True, x="le")]
         assert names(cmp(rows(["simp"]), rows([])), "attrs") == ["ge", "le"]
 

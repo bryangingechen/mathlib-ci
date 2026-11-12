@@ -34,14 +34,15 @@ states it needs from the per-module entries, which are stored either way. The se
 ## 2. Provenance is recoverable from declaration ranges, by coincidence
 
 `Mathlib/Tactic/Translate/Core.lean` registers a generated declaration with
-`addDeclarationRangesFromSyntax tgt (← getRef) cfg.ref`, i.e. from the *attribute's* own
+`addDeclarationRangesFromSyntax tgt (← getRef)`, i.e. from the *attribute's* own
 syntax. So a generated declaration's `range` and `selectionRange` coincide, whereas a
 hand-written one's `selectionRange` (its `declId`) sits strictly inside its `range`, which
 starts at the docstring or attributes.
 
-This works, but it has false negatives — notably `@[to_dual (attr := simp)]`, where the
-attribute's reference syntax differs from the surrounding one — and the translation map
-cannot supply the direction either, because `to_dual` is symmetric and stores both ways.
+This works, except that a structure's constructor and fields, and what `infixl` or `macro`
+define, also get one syntax for both (`generatedHeuristic` in `apiFingerprint.lean` gives
+the first their structure's). The translation map cannot supply the direction either,
+because `to_dual` stores both ways, but the order of its entries can (`translationSources`).
 The clean fix is a first-class `generatedBy` extension in the translation framework.
 -/
 

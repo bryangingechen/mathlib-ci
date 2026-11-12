@@ -15,7 +15,8 @@ import re
 import pytest
 from conftest import DATA_DIR
 
-from compareApi import Delta, attach_sem, compare, headline, load, parse_date
+from compareApi import (Delta, attach_sem, compare, headline, load, parse_date,
+                        translation_partners)
 from pruneDumps import paths
 from renderDelta import render_markdown
 
@@ -879,9 +880,10 @@ def names_diff(d: Delta) -> tuple[int, int]:
 
 PROTECTED_WARNING = ("no longer `protected`, so `open LipschitzWith` now brings `subtype_val` "
                      "into scope; write `protected alias`")
-# The 15 old names of #45865 that `to_additive` or `to_dual` paired at the base.
+# The 16 old names of #45865 that `to_additive` or `to_dual` paired at the base: 7 pairs and
+# 2 self-dual names.
 TRANSLATIONS_45865 = (
-    {"AddAction.IsBlock.subtype_val_preimage"}
+    {"AddAction.IsBlock.subtype_val_preimage", "MulAction.IsBlock.subtype_val_preimage"}
     | {f"Set.preimage_subtype_val_{i}" for i in ("Ici", "Iic", "Ioi", "Iio", "Ico", "Ioc")}
     | {f"Set.image_subtype_val_{i}_subset"
        for i in ("Icc", "Ico", "Ioc", "Ioo", "Ici", "Iic", "Ioi", "Iio")})
@@ -949,10 +951,11 @@ class Test45865:
         assert not [it for _, it in d.warnings() if it.name == "LipschitzWith.subtype_val"]
 
     def test_aliases_of_translations_are_not_translations(self, d: Delta) -> None:
-        """15 old names were `to_additive` or `to_dual` translations of each other. Each has
+        """16 old names were `to_additive` or `to_dual` translations of each other. Each has
         an alias of its own, so the deprecated names are no longer paired. Not noted."""
         dep = {it.name for it in d.items["deprecated"]}
-        assert {n for n in dep if d.base[n].get("x")} == TRANSLATIONS_45865
+        paired = translation_partners(d.base)
+        assert {n for n in dep if paired.get(n)} == TRANSLATIONS_45865
         assert not [n for n in dep if d.head[n].get("x")]
 
     @pytest.mark.parametrize("step", [2, 3])
@@ -1048,14 +1051,15 @@ class Test45865AtE9b576f:
     def test_an_attribute_line_lost(self, d: Delta) -> None:
         """The dual is flagged as removed, and the warning says where it came from: a source
         that survives with no translation. The source is still listed as losing `simp`, and
-        not flagged. The base's rows tie them."""
+        not flagged. The base's row for the dual ties them; the source, which carries the
+        attribute, has no `x` on either side."""
         gone, src = "Set.image_subtype_val_Iic_Ici", "Set.image_subtype_val_Ici_Iic"
         assert [(c, it.name, it.warn) for c, it in d.warnings()] == [
             ("removed", gone, f"removed without a deprecation; it was generated from {src}, "
              "which no longer has the translation attribute that made it"),
             ("deprecated", "LipschitzWith.subtype_val", PROTECTED_WARNING)]
         assert [(it.name, it.note, it.warn) for it in d.items["attrs"]] == [(src, "−simp", "")]
-        assert d.base[gone]["g"] and d.base[gone]["x"] == src and d.base[src]["x"] == gone
+        assert d.base[gone]["g"] and d.base[gone]["x"] == src and not d.base[src].get("x")
         assert not d.head[src].get("x") and gone not in d.head
 
     def test_the_head_put_it_back(self, d: Delta) -> None:

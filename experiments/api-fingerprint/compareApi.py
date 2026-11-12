@@ -753,8 +753,8 @@ def fold_copies(delta: "Delta", cls: str) -> None:
     """List each generated translation (`g`, with `x` its source) under its source when both
     are in `cls` and changed the same way: `@[to_additive]` copies an instance's priority, so
     lowering one lowers both, and it translates a statement, so reordering one's arguments
-    reorders both (#45083). A chain of translations folds into its first source. `to_dual`
-    records both directions, so two names that are each other's `x` stay apart."""
+    reorders both (#45083). A chain of translations folds into its first source. A self-dual
+    name, whose `x` is itself, folds into nothing."""
     its = {it.name: it for it in delta.items.get(cls, [])}
     if not its:
         return
@@ -1063,8 +1063,11 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         else:
             still.append(n)
     kept = still
-    # Sources that translate to a name new in the head: their attribute makes another name now.
-    new_sources = {head[a]["x"] for a in added if head[a].get("x")}
+    # Sources that are a head row's new `x`: their attribute makes or names another name now,
+    # a new one or one that existed. A row whose `x` changed differs, so `pruneDumps.py`
+    # keeps it.
+    new_sources = {r["x"] for k, r in head.items()
+                   if r.get("x") and r["x"] != base.get(k, {}).get("x")}
     for n in kept:
         it = Item(n, "", warn="instance removed without a deprecation; decide whether one is "
                   "needed" if is_instance(base[n]) else "removed without a deprecation")
@@ -1073,15 +1076,13 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         if dep_partners:
             it.warn += f" (its translation {dep_partners[0]} did get one)"
             it.refs = dep_partners[:1]
-        elif (src in head and not head[src].get("dep") and not head[src].get("x")
-              and src not in new_sources):
+        elif src in head and not head[src].get("dep") and src not in new_sources:
             # A generated name whose source survives and translates to nothing: the attribute
             # line was deleted. #45865 at `e9b576f` deleted `@[to_dual (attr := simp)]`, which
-            # reads as this removal and a "−simp" on the source. `to_dual` records both
-            # directions, so its source loses its own `x`; `to_additive` records only the
-            # generated name's, so a source that still has the attribute would translate to a
-            # new name. Which of the two it was, `x` does not say. Every row read here is kept
-            # by `pruneDumps.py`: the source, as this row's `x`, and every new name.
+            # reads as this removal and a "−simp" on the source. Only the generated side has
+            # the pair's `x`, so a source that still had the attribute would be some head row's
+            # new `x`. Which attribute it was, `x` does not say. Every row read here is kept by
+            # `pruneDumps.py`: the source, as this row's `x`, and every row whose `x` changed.
             it.warn += (f"; it was generated from {src}, which no longer has the translation "
                         "attribute that made it")
             it.refs = [src]

@@ -130,12 +130,15 @@ Multramate's approval came with three more comments, all on the head:
   the run's full dumps; the recorded ones keep only rows that changed): the
   `Set.image_subtype_val_Ici_Iic` "and friends" that the description sets aside. At `97d82f1`
   there were 33, with `Measurable.subtype_val`.
-* **15 old names were `to_additive` or `to_dual` translations of each other, and their aliases
-  are not.** `AddAction.IsBlock.subtype_val_preimage`, the 6 `Set.preimage_subtype_val_I__` and
-  the 8 `Set.image_subtype_val_I__subset` each have an alias written out, where
+* **16 old names were `to_additive` or `to_dual` translations of each other, and their aliases
+  are not.** `AddAction.IsBlock.subtype_val_preimage` and `MulAction.IsBlock.subtype_val_preimage`,
+  the 6 `Set.preimage_subtype_val_I__` and the 8 `Set.image_subtype_val_I__subset` (two of them
+  self-dual) each have an alias written out, where
   `@[to_dual (attr := deprecated (since := …))] alias` on one would have made both and
   recorded the pair. Nothing depends on it for a deprecated name; #45735's last fixes wrote
-  the attribute form.
+  the attribute form. This said 15 until `x` named only the generated side of a pair
+  (`REVIEW_99.md`): the count had been of names with an `x`, which then took in both sides of
+  each `to_dual` pair but only the additive side of the `to_additive` one.
 * **The two private lemmas renamed by `c4cef39`** are in neither dump, as private names never
   are.
 

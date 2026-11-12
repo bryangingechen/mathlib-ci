@@ -220,20 +220,20 @@ losing `instance`.
 
 `x` comes from the translation maps of `to_additive` and `to_dual`, inverted to map target to
 source. `to_additive` stores one entry per translation, but `to_dual` stores one in each
-direction, so its map alone does not say which side was generated. The prototype here
-(`apiFingerprint.lean`) gives both sides an `x`, and `compareApi.py` reads `x` together with
-`g`. The shipped dumper (2a, mathlib-ci #99) reads `to_dual`'s entries in the order they were
-stored instead: `insertTranslation` stores the side that carries the attribute first, so only
-the side the attribute made or names gets an `x`. It checks that order against `g` and leaves
-`x` out if they ever disagree (`REVIEW_99.md`).
+direction, so its map alone does not say which side was generated. Both dumpers, the
+prototype's and the shipped one (2a, mathlib-ci #99), read `to_dual`'s entries in the order
+they were stored instead: `insertTranslation` stores the side that carries the attribute first,
+so only the side the attribute made or names gets an `x`. They check that order against `g`
+and leave `x` out if they ever disagree (`REVIEW_99.md`). The phase-1 dumps `data/42362-*` and
+`data/40040-*`, on v4.33, are older than this and still give both sides an `x`.
 
 `g` is a heuristic based on declaration ranges (`generatedHeuristic`). `Translate/Core.lean`
 registers a generated declaration with `addDeclarationRangesFromSyntax tgt (← getRef)`, from
 the attribute's own syntax, so its `range` and `selectionRange` coincide. A hand-written
 declaration's `selectionRange` (its `declId`) sits strictly inside its `range`. Two kinds of
 hand-written declaration get one syntax for both too: a structure's constructor and fields
-(`Lean.Elab.Structure`), and what `infixl`, `notation` or `macro` define. The shipped dumper
-gives a constructor or field its structure's `g`; the prototype flags them all. A first-class
+(`Lean.Elab.Structure`), and what `infixl`, `notation` or `macro` define. Both dumpers give a
+constructor or field its structure's `g`. A first-class
 `generatedBy` extension in mathlib would replace the heuristic (`CI_INTEGRATION.md`, *Open
 questions*).
 
@@ -513,10 +513,10 @@ How differences are assigned:
   sorts first, it would be *deprecated alias made under another name*, which says as much.
 * **A removed generated name whose source survives and translates to nothing** is still
   *removed without deprecation*, worded "…; it was generated from `X`, which no longer has the
-  translation attribute that made it". The source must not be deprecated, must have no `x` of
-  its own (`to_dual` records both directions), and no new name may be translated from it
-  (`to_additive` records only the generated side's `x`, so that is how a source that kept
-  the attribute shows). It does not say which attribute: `x` does not tell. #45865 at
+  translation attribute that made it". The source must not be deprecated, and must not be any
+  head row's new `x`: only the generated side has the pair's `x`, so a source that kept the
+  attribute shows as the `x` of a new name, or of an existing one it now names. It does not say
+  which attribute: `x` does not tell. #45865 at
   `e9b576f` deleted an `@[to_dual (attr := simp)]` line; the source's "−simp" is still listed
   apart, under *attributes changed*.
 * **A reserved name in another module on each side** (`rs` on both) is an auxiliary
@@ -652,8 +652,10 @@ through `code`, `esc` or `fenced`, never straight into the Markdown:
 Beyond the tier weaknesses above:
 
 * Attributes outside the curated list go unchecked, and `scoped` attributes are invisible.
-* `g` flags what `infixl` and `macro` define (*Provenance*), and in the prototype every
-  structure's constructor and fields. Its false negatives have not been surveyed.
+* `g` flags what `infixl` and `macro` define (*Provenance*). Before mathlib4 #44835
+  (2026-10-16), a translation whose attribute has arguments, such as
+  `@[to_dual (attr := simp)]`, got a selection range of its own, so recordings older than that
+  read it as hand-written. Its other false negatives have not been surveyed.
 * A docstring's presence and verbatim preservation are checkable. Whether a transliterated
   docstring is *correct* is not.
 * "Definition bodies changed" cannot tell a defeq rebuild through the dual from a real change.
@@ -662,5 +664,5 @@ Beyond the tier weaknesses above:
 * There is no axiom or `sorryAx` check.
 * Names inside a note (an alias's target, "now states what `foo` did") are not linked.
 * Deprecated aliases of names that were `to_additive` or `to_dual` translations of each other
-  are not checked to be translations too (#45865, 15 of them).
+  are not checked to be translations too (#45865, 16 of them).
 * Fixtures dump only the modules a commit touches (`DEVELOPING.md`); CI dumps everything.

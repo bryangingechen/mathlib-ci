@@ -3,12 +3,13 @@
 Recorded 2026-11-12. The review is copied as received. It was not posted to the PR. The
 response was checked against the branch at `31353a1` (`api-fingerprint/dumper`, in
 `.worktrees/api-dumper`) and a mathlib4 checkout at v4.36.0-rc2 with all of `Mathlib` built.
-Four fixes were then made on top of `31353a1` and pushed as `4fa379f` (*What was changed*).
+Four fixes were then made on top of `31353a1` and pushed as `4fa379f`, and the guard on `x`
+narrowed as `099bcb0` (*What was changed*).
 
 ## Where to pick up
 
-Agreed by the user, committed on `api-fingerprint/dumper` as `4fa379f` and pushed to #99
-(*What was changed*, below). The user chose the shape of 1 and 2 after seeing the
+Agreed by the user, committed on `api-fingerprint/dumper` as `4fa379f` and pushed to #99,
+with the guard on `x` narrowed in `099bcb0` (*What was changed*, below). The user chose the shape of 1 and 2 after seeing the
 measurements:
 
 1. **`x` is directional**, from the order of `to_dual`'s entries, checked against `g`.
@@ -24,9 +25,12 @@ Open, with no proposal yet:
 * What the empty-extension check should cover beyond what it does (item 4 below).
 * Whether to stream rows again (count ranges in a first pass).
 * Whether `x` should drop when only one of the two translation maps is empty.
-* Whether the prototype (`apiFingerprint.lean`, `compareApi.py`) should take the directional
-  `x` and the new `g`. It still has the old ones (`DESIGN.md`, *Provenance*).
-* Whether to reply on the PR, and with which of this.
+
+Decided by the user, 2026-11-12:
+
+* **No reply on the PR.**
+* **The prototype matches #99**: `apiFingerprint.lean` has the same `x` and `g`, and
+  `compareApi.py` reads them (*The prototype*, below).
 
 ## The review, as received
 
@@ -143,9 +147,13 @@ On `Mathlib.Order.Defs.PartialOrder`, `Mathlib.Order.Defs.LinearOrder` and
   `addDeclarationRangesFromSyntax` defaulting the selection range to the range).
 * `deriving` instances: not checked.
 
-**3. The docstring is backwards: confirmed.** `lowerBounds_union` is made by
-`@[to_dual (attr := simp)]` at `Mathlib/Order/Bounds/Basic.lean:323` and has `g: true`.
-`DESIGN.md` has the same claim in *Provenance* and *Known limits*.
+**3. The docstring is backwards: confirmed,** for Mathlib since mathlib4 #44835 (2026-10-16).
+`lowerBounds_union` is made by `@[to_dual (attr := simp)]` at
+`Mathlib/Order/Bounds/Basic.lean:323` and has `g: true`. `DESIGN.md` has the same claim in
+*Provenance* and *Known limits*. Before #44835, `Translate/Core.lean` called
+`addDeclarationRangesFromSyntax tgt (← getRef) cfg.ref`, giving a translation whose attribute
+has arguments a selection range of its own, so the false negative was real then; the docstring
+was written against that Mathlib.
 
 **4. The empty-extension check: partly.**
 
@@ -202,6 +210,14 @@ a probe (below, *How it was checked*) using `g` as at `31353a1`.
   lemmas such as `CategoryTheory.Limits.Cone.ext_hom_hom` (and `ext_inv_hom`, for `Cone`,
   `Cocone`, `Fan`, `Cofan`), whose `to_dual none` translation `…._to_dual_1` has no range.
   The probe had set internal translations aside, so it did not show this.
+* **And it must skip an internal side.** Re-dumping the prototype's recordings, on older
+  Mathlib, the check still fired on the three on v4.35 (#40964, its `-degen` and #44239), on 7
+  or 8 pairs each: `@[simps]` lemmas such as `CategoryTheory.Arrow.homMk_left`, whose
+  `to_dual none` translation there has a range, with a selection range of its own (before
+  #44835, above), so it read as hand-written. The order was right about every one. An
+  internal name has no row, so the check now looks only at pairs of public declarations
+  (`099bcb0`, pushed to #99 with the user's agreement). On current Mathlib it counts none
+  either way.
 
 ### The two attribute claims the reviewer did not check
 
@@ -235,7 +251,10 @@ Accurate as read from the code. Not measured: the memory cost of holding the row
 
 ## What was changed
 
-`4fa379f` on `api-fingerprint/dumper`, on top of `31353a1`. `tests/decls_diff` passes
+`4fa379f` on `api-fingerprint/dumper`, on top of `31353a1`, and `099bcb0`, which narrows the
+guard on `x` to pairs of public declarations (*Which side of a `to_dual` pair carries the
+attribute*). The numbers below are from `4fa379f`; `099bcb0` changes no row on current
+Mathlib, where the guard counted no pair before it either. `tests/decls_diff` passes
 (120 tests), and so do #99's checks, the smoke check against mathlib4 master included: no
 warning, every field in the header. Both dumpers were run on all of `Mathlib` at mathlib4 `724f52a7e07` (362288
 declarations): the headers are the same, and no field but `x` and `g` changed in any row.
@@ -276,6 +295,34 @@ match.
 
 Wall time on `Mathlib` was 271 s before and 241 s after, with other runs on the laptop at the
 same time: not a measurement, but no sign of a cost.
+
+## The prototype
+
+Made to match #99 at the user's request, on `prototype/api-fingerprint`:
+
+* **`apiFingerprint.lean`** has #99's `ownerType?`, `generatedByRange?`, `generatedHeuristic`
+  and `translationSources`, the code identical and the docstrings nearly so. When the guard
+  counts a pair, it writes every `x` as `null`, with the same warning. On the test dump's roots
+  its `x` and `g` equal #99's in every row, with `--entries` and without.
+* **`compareApi.py`** says a removed generated name's source lost its attribute when the source
+  is no head row's new `x`. It used to ask that the source have no `x` of its own and that no
+  new name translate from it, which relied on `to_dual` giving both sides an `x`. Two new tests:
+  a source that is itself a `to_additive` translation, and one that now names an existing
+  declaration. The other hand-built `to_dual` rows give only the generated side an `x`.
+* **Every recording dumped again** (`redump.sh`, 25) and rebuilt (`rebuildDumps.py --copy
+  x,g`). Only `x` and `g` moved, in 17 of them: `g` in 14 (4 to 92 rows each), `x` in #44647
+  (73 rows) and the three of #45865 (6 to 13). No report, Markdown or JSON changed. The first
+  run's guard fired on the three on v4.35, which `099bcb0` fixed (*Which side of a `to_dual`
+  pair carries the attribute*); those three were dumped again after it.
+* **Two case-study tests read the old `x`.** #45865's deprecated names that were translations
+  of each other are now found in either direction (`translation_partners`): 16, not the 15
+  its write-up and `DESIGN.md` said, which counted names with an `x` and so missed
+  `MulAction.IsBlock.subtype_val_preimage`. At `e9b576f`, the source of the removed dual has no
+  `x` at the base either.
+* **Not dumped again:** the phase-1 pairs `data/42362-*` and `data/40040-*`, on v4.33, which
+  `redump.sh` does not cover. Their tests count `g` flips only (`DESIGN.md`, *Provenance*).
+
+The prototype's tests: 311, two more than before.
 
 ## How it was checked
 
