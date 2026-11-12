@@ -146,8 +146,9 @@ label and always exiting 0. **In two halves, split at the structural hashes** (d
   (`canonicalArgOrders`): about 185 of the dumper's lines, its subtlest Lean, and nearly all
   of its cost.
 * **Proposed:** `v` waits for step 4. The only class that reads it, definition bodies
-  changed, is held back until then (below), and it costs about 45 s of the walk and 1.0 MB
-  gzipped.
+  changed, is held back until then (below), and it costs 30–45 s of the walk on the laptop,
+  about 70 s on the runner, and 1.0 MB gzipped. Not decided: the user is not sure yet, and
+  raised shipping it as a 2c of its own (2026-11-12).
 
 Three reasons. The hasher is reviewed on its own. 2a's fields fit in `post_steps`'s slack,
 and the hasher does not, measured on hosted runners (`FINDINGS.md`, *Where the dump's time
@@ -239,7 +240,7 @@ review.** At step 2b, then:
 
 **The PRs, in order** (decided 2026-11-11, from the two of the first plan):
 
-1. **2a's dumper** (mathlib-ci): 2a's fields in `dumpReasonableDecls.lean`, each in the header
+1. **2a's dumper** (mathlib-ci #99, opened 2026-11-12): 2a's fields in `dumpReasonableDecls.lean`, each in the header
    with a version, and `apiDump.py` reading them. Nothing compares them yet, so nothing
    visible changes. mathlib4 needs only the pin moved, since `--out-dir` already uploads
    whatever the dumper writes, and `update_dependencies.yml` moves it every week anyway.
@@ -266,11 +267,11 @@ Before 2a's dumper PR:
   with the pin at the dumper's branches, as #45710's dry run did (*Cost*). 2a's dump took
   28–41 s on the runner against step 1's 22–31 s, and finished inside `post_steps`'s other
   checks every time, so `post_steps` took no longer; 5.8 MB gzipped against 2.7 MB.
-* **Proposed: an extension that reads as empty drops the fields it feeds.** After a toolchain
+* **Decided 2026-11-12: an extension that reads as empty drops the fields it feeds.** After a toolchain
   bump, an `--entries` read can silently return nothing (`DESIGN.md`, *Two ways to import*).
   Failing the dump would fail mathlib's toolchain-bump PRs. Instead the dumper leaves those
   fields out of the header, so they are not compared, and this repository's smoke check
-  (*A compile check in this repository*) reports it. The branch already does this.
+  (*A compile check in this repository*) reports it. #99 does this.
 * **Not needed first:** the dumper changes in `STATUS.md`'s *When a PR calls for it*
   (`@[to_fun]` in `x`; more of each attribute in `a`). Each can follow as a version bump of its
   field (decided 2026-11-12). A bump has a cost: a field is compared only at the same version

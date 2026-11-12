@@ -18,8 +18,9 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   `te` differs, wait for step 4; the user chose that "to keep the reviewing surface smaller".
   The dumper branch is split (tier 1): 2a on `api-fingerprint/dumper`, 2b stacked on it on
   `api-fingerprint/hasher`, both pushed to mathlib-ci and measured on hosted runners on
-  2026-11-12. 2a fits in `post_steps`'s slack; 2b makes it 2 to 5 minutes longer. **Next:**
-  open 2a's PR, not yet asked for, once the proposal under item 1 is confirmed.
+  2026-11-12. 2a fits in `post_steps`'s slack; 2b makes it 2 to 5 minutes longer. 2a's PR
+  is mathlib-ci #99, opened 2026-11-12. **Next:** its review, the comparator (item 2), and a
+  faster hasher for 2b (item 1b).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   11 case-study recordings of 6 PRs, 309 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
@@ -34,7 +35,8 @@ marks an answer shown and not objected to, which is not the same as decided: con
 before making it. Commit each item when it is done, with this file updated in the same commit
 (`DEVELOPING.md`, *Committing*).
 
-**1. Before step 2a's dumper PR.** The reasons are in `CI_INTEGRATION.md`, *Step 2*.
+**1. Step 2a's dumper PR: mathlib-ci #99**, opened 2026-11-12. The reasons are in
+`CI_INTEGRATION.md`, *Step 2*.
 
 * **2a's dumper is on mathlib-ci's `api-fingerprint/dumper`**, pushed 2026-11-12, and in
   `.worktrees/api-dumper`, split from the branch with every field on 2026-11-12: `135d301`,
@@ -51,10 +53,11 @@ before making it. Commit each item when it is done, with this file updated in th
   finished inside `post_steps`'s other checks every time, so `post_steps` took no longer.
   5.8 MB gzipped against 2.7 MB; `declsDiff.py` 512 MB against 411 MB. On all of `Mathlib`,
   each split dump is the full one with the fields it lacks deleted, byte for byte.
-* **Proposed, and already in the branch:** an extension read as empty leaves its fields out of
-  the header (`CI_INTEGRATION.md`, *Step 2*).
-* **Open the PR.** mathlib4's half is the pin move alone, and `update_dependencies.yml` moves
-  the pin every week anyway.
+* **Decided** 2026-11-12: an extension read as empty leaves its fields out of the header
+  (`CI_INTEGRATION.md`, *Step 2*).
+* **Opened as #99** on 2026-11-12. mathlib4's half is the pin move alone, which
+  `update_dependencies.yml` makes every week; nothing to open there. The dry-run branches stay
+  until review is done (below, *Environment*).
 
 **1b. Before step 2b's dumper PR.**
 
@@ -62,9 +65,10 @@ before making it. Commit each item when it is done, with this file updated in th
   with no worktree: `fc02166`, `t`, `te`, `nu` and `uo`, with the hasher and
   `canonicalArgOrders`; then `9ea43d4`, `v` alone, so that **proposed:** `v` waits for step 4,
   since only a class held back until then reads it, is dropping that commit. Measured both
-  ways; decide before 2b's PR. Its tree is exactly the branch's before the split, kept locally
-  as `api-fingerprint/dumper-full` at `de71b29`, where the 2026-11-11 measurements were made;
-  it can go.
+  ways; decide before 2b's PR. The user, 2026-11-12: not sure yet, and perhaps `v` is a 2c of
+  its own. Its tree is exactly the branch's before the split, kept locally as
+  `api-fingerprint/dumper-full` at `de71b29`, where the 2026-11-11 measurements were made;
+  kept for now (the user, 2026-11-12).
 * **Measured** on the laptop and on hosted runners (`FINDINGS.md`, *Steps 2a and 2b, split*):
   on the runner the dump took 200–329 s without `v` and 329–406 s with it, and `post_steps`
   waited 2 to 4 minutes for it without `v`, 4 to 5 with it, on every run: the hasher is 3 to
@@ -231,6 +235,8 @@ What was made, briefly; the commits and the write-ups have the rest.
   mathlib4 dry-run branches on hosted runners: 2a's dump 28–41 s on the runner against step
   1's 22–31 s, inside `post_steps`'s slack; 2b's 200–406 s, which `post_steps` waits 2 to 5
   minutes for. Every split dump is the full one with fields deleted, byte for byte, there too.
+  2a's dumper opened as mathlib-ci #99, an extension read as empty leaving its fields out of
+  the header decided.
 
 ## Environment
 
@@ -256,7 +262,8 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **Branches pushed for the measurements** (2026-11-12): mathlib4's `ci-api-dump-2a-dry-run`,
   `ci-api-dump-2b-nov-dry-run` and `ci-api-dump-2b-dry-run`, each master `1d2d28f3e26` with
   the pin moved, also local in `../mathlib4`; and #45710's `ci-api-jsonl-dry-run`. None is
-  for merging: delete them once their runs are no longer needed (artifacts kept 7 days).
+  for merging. Kept while #99 is reviewed (the user, 2026-11-12); artifacts expire after 7
+  days.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1 and v4.36.0-rc2. Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
