@@ -8,9 +8,9 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
 
 ## Where it stands (2026-11-11)
 
-* **Rollout step 1** merged in mathlib-ci as `42b31a4` (#98). Its mathlib4 half, #45710, is on
-  the bors queue: it moves the `get-mathlib-ci` pin to `42b31a4` and switches both workflows
-  to the dump directory.
+* **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
+  #45710, as `7b1df80a1fe` on 2026-11-11, which moves the `get-mathlib-ci` pin to `42b31a4` and
+  switches both workflows to the dump directory.
 * **Step 2** is planned as two PRs, the dumper first (`CI_INTEGRATION.md`, *Step 2*).
   Definition bodies changed, and the first deprecation check where `te` differs, wait for
   step 4; the user chose that "to keep the reviewing surface smaller". **Next: tier 1.**
@@ -70,8 +70,8 @@ before making it. Commit each item when it is done, with this file updated in th
 
 **3. Waiting on someone else.**
 
-* #45710, on the bors queue. Once it merges, master's artifacts have `api.jsonl`, and step 5
-  waits until no open PR's merge base predates it.
+* Step 5 waits until no open PR's merge base predates #45710 (`7b1df80a1fe`, 2026-11-11), the
+  first master commit whose artifact has `api.jsonl`.
 * `add_deprecations.sh`: branch `fix-add-deprecations` in `../mathlib4`, local, was cut before
   #45772 and #45774 merged. Rebase it and see what is left: runs of renames on consecutive
   lines, `protected`, and names made by `to_additive` and `to_dual`, which #45865 hit again (4
@@ -151,8 +151,8 @@ What was made, briefly; the commits and the write-ups have the rest.
   * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2's dumper PR,
     from master at `42b31a4`.
   * `.worktrees/related-dependency-prs`: not this work's.
-  * `../mathlib4/.worktrees/ci-api-jsonl`: `ci/api-jsonl`, #45710's branch. It can go once
-    #45710 merges.
+  * `../mathlib4/.worktrees/ci-api-jsonl`: `ci/api-jsonl`, #45710's branch. #45710 has merged,
+    so it can go.
   * `../mathlib4/.worktrees/fix-add-deprecations`: `fix-add-deprecations`, source only.
   * `../mathlib4/ci-tools`: detached at this repository's `b286c7e`, for editing the Lean files
     (`DEVELOPING.md`).

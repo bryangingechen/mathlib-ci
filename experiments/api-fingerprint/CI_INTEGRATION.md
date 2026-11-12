@@ -104,8 +104,8 @@ comparator classes its fields support, rather than leaving the comparator for th
 
 ### Step 1: JSONL in place of `decls.txt`, with no visible change
 
-Merged in mathlib-ci on 2026-11-11 as `42b31a4` (#98). mathlib4 #45710, on the bors queue
-that day, moves the pin and switches both workflows to the directory (`STATUS.md`).
+Merged in mathlib-ci on 2026-11-11 as `42b31a4` (#98), and in mathlib4 the same day as
+`7b1df80a1fe` (#45710), which moves the pin and switches both workflows to the directory.
 `dumpReasonableDecls.lean` writes
 `api.jsonl`: a row per declaration with the names `decls.txt` had (`n`), their kind (`k`)
 and module (`m`), and a row per module (`mod`). `declsDiff.py` takes each side's names from
