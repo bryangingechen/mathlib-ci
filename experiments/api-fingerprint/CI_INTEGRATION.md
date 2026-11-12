@@ -259,8 +259,8 @@ anything.
 
 Before 2a's dumper PR:
 
-* **Split the branch.** `api-fingerprint/dumper` has every field (`STATUS.md`): take 2b's out
-  of it, and record the test dump again.
+* **Split the branch.** Done 2026-11-12: `api-fingerprint/dumper` has 2a's fields, and
+  `api-fingerprint/hasher`, stacked on it, 2b's, with `v` its last commit (`STATUS.md`).
 * **Measure** on all of `Mathlib`, first on the laptop, then on a hosted runner, from a
   mathlib4 branch with the pin at the dumper's branch, as #45710's dry run did. It has to fit
   `post_steps`'s 30-minute timeout without making `post_steps` the CI workflow's slowest path

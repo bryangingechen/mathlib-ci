@@ -6,7 +6,7 @@ done, give it a line in *Log* and put its detail where it belongs. The plan is i
 how to work on it in `DEVELOPING.md`, and each case study's story in its write-up,
 `data/case-studies/PR/README.md`.
 
-## Where it stands (2026-11-11)
+## Where it stands (2026-11-12)
 
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
   #45710, as `7b1df80a1fe` on 2026-11-11, which moves the `get-mathlib-ci` pin to `42b31a4` and
@@ -16,8 +16,9 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   `v`, then 2b with the hasher. Four mathlib-ci PRs: 2a's dumper, the comparator, the renderer
   and wiring, and 2b's dumper. Definition bodies changed, and the first deprecation check where
   `te` differs, wait for step 4; the user chose that "to keep the reviewing surface smaller".
-  The dumper branch has every field (tier 1). **Next:** split it, then measure 2a and open its
-  PR, which wait on the user's go-ahead to push.
+  The dumper branch is split (tier 1): 2a on `api-fingerprint/dumper`, 2b stacked on it on
+  `api-fingerprint/hasher`. **Next:** measure 2a and open its PR, which wait on the user's
+  go-ahead to push.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   11 case-study recordings of 6 PRs, 309 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
@@ -34,19 +35,16 @@ before making it. Commit each item when it is done, with this file updated in th
 
 **1. Before step 2a's dumper PR.** The reasons are in `CI_INTEGRATION.md`, *Step 2*.
 
-* **The dumper is on mathlib-ci's `api-fingerprint/dumper`**, local, in
-  `.worktrees/api-dumper`: `b4182b8`, every `--entries` field in `dumpReasonableDecls.lean` at
-  version 1, empty values left out (`apiDump.EMPTY`, `apiDump.value`), an extension read as
-  empty leaving its fields out of the header, the test dump recorded again at `079459b1486`;
-  `2df934b`, a weekly smoke check against mathlib4 master; and `de71b29`, an alias's
-  generated docstring left out of `d`, the test dump recorded again. 117 tests. On
-  `Order.Bounds.Basic` every field agrees with the prototype's `--entries` dump. mathlib-ci's
-  master is still `42b31a4`, and mathlib4's toolchain still v4.36.0-rc2.
-* **Split it.** 2a keeps `d`, `a`, `p`, `x`, `g`, `dep`, `al`, `rs`, `l` and the module fields;
-  `t`, `te`, `nu`, `uo`, the hasher and `canonicalArgOrders` go to a branch of their own for
-  2b. **Proposed:** `v` waits for step 4 rather than ship in 2b, since only a class held back
-  until then reads it. Record the test dump again, and check every field still agrees with
-  the prototype's.
+* **2a's dumper is on mathlib-ci's `api-fingerprint/dumper`**, local, in
+  `.worktrees/api-dumper`, split from the branch with every field on 2026-11-12: `135d301`,
+  2a's fields in `dumpReasonableDecls.lean` at version 1, empty values left out
+  (`apiDump.EMPTY`, `apiDump.value`), an extension read as empty leaving its fields out of the
+  header; `807c388`, a weekly smoke check against mathlib4 master; and `95abf9e`, an alias's
+  generated docstring left out of `d`. 117 tests. The test dump, recorded at `079459b1486`, is
+  byte for byte the full dumper's with `t`, `te`, `v`, `nu` and `uo` deleted, at both
+  `135d301` and `95abf9e`, and on `Order.Bounds.Basic` every field agrees with the
+  prototype's `--entries` dump. mathlib-ci's master is still `42b31a4`, and mathlib4's
+  toolchain still v4.36.0-rc2.
 * **Measure 2a** on the laptop (from the first port's times about 45 s more than step 1's
   dump and about 6 MB gzipped), then on a hosted runner, from a mathlib4 branch with the pin
   at the dumper's branch, which needs both branches pushed. Asked on 2026-11-11: not yet.
@@ -58,6 +56,12 @@ before making it. Commit each item when it is done, with this file updated in th
 
 **1b. Before step 2b's dumper PR.**
 
+* **2b's dumper is on `api-fingerprint/hasher`**, local, stacked on 2a's branch, with no
+  worktree: `fc02166`, `t`, `te`, `nu` and `uo`, with the hasher and `canonicalArgOrders`;
+  then `9ea43d4`, `v` alone, so that **proposed:** `v` waits for step 4, since only a class
+  held back until then reads it, is dropping that commit. Decide before measuring 2b. Its
+  tree is exactly the branch's before the split, kept as `api-fingerprint/dumper-full` at
+  `de71b29`, on which the measurements below were made; delete that once 2b's are made.
 * **Measured on the laptop** with every field (`FINDINGS.md`, *The step-2 dumper on
   `Mathlib`*): 409 s against step 1's 188 s, 14.4 MB gzipped against 2.7 MB. The prologue,
   `canonicalArgOrders`, and the hasher are made fast there, byte-identical;
@@ -211,11 +215,14 @@ What was made, briefly; the commits and the write-ups have the rest.
   every run.
 * **2026-11-12:** the re-dump tools checked in, `redump.sh` and `rebuildDumps.py`
   (`DEVELOPING.md`, *Dumping the recordings again*; `d43d1e3`). An alias's generated docstring
-  left out of `d`, by the dumper, here and on the dumper branch (`de71b29`), and the
+  left out of `d`, by the dumper, here and on the dumper branch (`de71b29`, `95abf9e` since the split), and the
   comparator's guess at re-pointed aliases gone: 2325 rows lost their `d`, every one an
   alias's. #45865 at `63b3dea` still has one item, but now a real one, its last deprecation's
   `since` a day ahead, which the noise had hidden; #45735 has 14 docstring changes, not 15.
-  Every recording dumped again in 56 minutes.
+  Every recording dumped again in 56 minutes. The dumper branch split into 2a
+  (`api-fingerprint/dumper`, `95abf9e`) and 2b stacked on it (`api-fingerprint/hasher`,
+  `9ea43d4`, `v` its own last commit): each commit's test dump is the full dumper's with the
+  fields it lacks deleted, byte for byte, and 2b's tip is the old branch's tree exactly.
 
 ## Environment
 
@@ -232,8 +239,8 @@ What was made, briefly; the commits and the write-ups have the rest.
     the same (`DEVELOPING.md`, *Gotchas*).
   * `.worktrees/api-jsonl`: this repository's `api-fingerprint/api-jsonl` at `c5bdb69`, #98's
     branch, now merged. It can go.
-  * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2's dumper PR,
-    from master at `42b31a4`.
+  * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2a's dumper PR,
+    from master at `42b31a4`. Switch it to `api-fingerprint/hasher` to work on 2b.
   * `.worktrees/related-dependency-prs`: not this work's.
   * `../mathlib4/.worktrees/ci-api-jsonl`: `ci/api-jsonl`, #45710's branch. #45710 has merged,
     so it can go.
