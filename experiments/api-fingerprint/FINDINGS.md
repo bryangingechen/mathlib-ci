@@ -639,6 +639,35 @@ unchanged, on either side:
   and 74–169 s, so 4 tasks are 1.7 to 2.1 times as fast; compiled, no faster at all
   (12.6, 13.0, 13.6 s). Not looked into: compiled, one task is fast enough.
 
+### The hasher as an executable
+
+Measured 2026-11-15 on three hosted runners (mathlib-ci run 43762091946, branch
+`api-fingerprint/hasher-exe-timing`, mathlib4 `cbe1882f5b6`, 363,027 declarations; an EPYC
+9V45, a Xeon 6975P-C and a Xeon 8370C, in that order below). `scripts/pr_summary/apiHasher`
+is a Lake package with no dependencies whose executable writes `t`, `te`, `v`, `nu` and `uo`
+by name, and the dumper's `--hashes FILE` copies them into its rows (`13bb27e`).
+
+| on all of `Mathlib` | time |
+|---|---|
+| `lake --dir apiHasher build`, from the mathlib checkout | 2.2–2.3 s; 0.14 s when built |
+| the hasher, types and values, with its import and writing | 15, 17, 20 s |
+| the dumper with `--hashes` | 31, 32, 44 s |
+| the dumper without `--hashes` | 27, 30, 40 s |
+| 2a's dumper | 26, 30, 40 s |
+| the hasher, then the dumper with `--hashes` | 44, 49, 63 s |
+| the hasher and the dumper without `--hashes`, at once | 28, 31, 42 s |
+| 2b's dumper, hasher interpreted | 209, 250, 370 s |
+
+So 2b with `v` takes 14 to 23 s longer than 2a, against 3 to 5.5 minutes, and the join costs
+2 to 4 s of that. Run at once on the runner's 4 vCPUs the hasher adds nothing to 2a's time,
+but the dumper must then wait for its file: not built. The hasher's output is 39.3 MB, 10.2 MB
+gzipped, and is not uploaded.
+
+On every runner the dump with `--hashes` is 2b's byte for byte and the dump without is 2a's,
+and four hasher runs wrote the same bytes. The same on the laptop at `724f52a7e07`, where the
+times mean nothing: the hasher took 224–242 s of wall time for 15 s of CPU (the user,
+2026-11-15: time on hosted runners only).
+
 ### `semhash`
 
 On the same laptop, `semhash` hashes the whole import cone of a fixture's modules (205k–330k

@@ -22,8 +22,9 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   is mathlib-ci #99, opened 2026-11-12, reviewed, and four fixes pushed (`4fa379f`,
   `099bcb0`); the prototype's dumper and comparator match it.
   Those fixes are on 2b's branch too (2026-11-15), and the hasher is profiled: it is slow
-  because it is interpreted. **Next:** decide how 2b runs it compiled (item 1b), and the
-  comparator (item 2).
+  because it is interpreted. The hasher is built as an executable the dumper joins
+  (`13bb27e`, local): 14 to 23 s over 2a on hosted runners, byte for byte 2b's dump.
+  **Next:** decide whether 2b ships that way (item 1b), and the comparator (item 2).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   11 case-study recordings of 6 PRs, 311 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
@@ -94,6 +95,23 @@ before making it. Commit each item when it is done, with this file updated in th
   normalisation, the proof-erasure lookup and the memo's scope are each worth under 10%.
   The profile is mathlib-ci's `api-fingerprint/hasher-profile`, pushed, not for merging;
   delete it when 2b's design is settled.
+* **Built** 2026-11-15, the first way below (`FINDINGS.md`, *The hasher as an executable*):
+  `api-fingerprint/hasher-exe` at `13bb27e`, local, stacked on `api-fingerprint/hasher`, in
+  `.worktrees/api-hasher`. `scripts/pr_summary/apiHasher` is the package, built with
+  `lake --dir` from the mathlib checkout, so no `lean-toolchain` is copied; the dumper joins
+  with `--hashes FILE`, stops unless the rows are for its names in its order, takes the five
+  fields' versions from the hasher's header, and without `--hashes` writes 2a's dump. The
+  test dump is unchanged; 120 tests. On hosted runners the hasher takes 15–20 s and the
+  dumper 2–4 s more than 2a's, 44–63 s in all against 2a's 26–40 s, inside the 70 s. Open:
+  * whether 2b ships this way (**proposed:** yes), replacing `a253a67` and `7e232ab` or as a
+    third commit;
+  * mathlib4's half is then more than the pin: `build_template.yml` builds and runs the
+    hasher before the dumper. Running the two at once costs nothing over 2a, but the dumper
+    would have to wait for the file or start the hasher itself;
+  * for step 4, `semhash` writes rows of the same shape: `--hashes` would be repeatable and
+    join by name, since `semhash` hashes the whole import cone;
+  * `api-fingerprint/hasher-exe-timing` (`4167c4f`) is pushed for the measurement, not for
+    merging; delete it with `hasher-profile`.
 * **How 2b runs compiled. Not decided.** The dumper as a whole cannot be compiled cheaply: it
   imports `Mathlib.Tactic.ToDual` and `ToAdditive`, whose native code the cache does not
   have. The hasher needs only `import Lean`. Proposed: a small Lake package in mathlib-ci
@@ -289,7 +307,10 @@ What was made, briefly; the commits and the write-ups have the rest.
   * `.worktrees/api-jsonl`: this repository's `api-fingerprint/api-jsonl` at `c5bdb69`, #98's
     branch, now merged. It can go.
   * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2a's dumper PR,
-    from master at `42b31a4`. Switch it to `api-fingerprint/hasher` to work on 2b.
+    from master at `42b31a4`.
+  * `.worktrees/api-hasher`: 2b, on `api-fingerprint/hasher-exe-timing`; switch it to
+    `api-fingerprint/hasher-exe` to work on the hasher. `.worktrees/api-probe` is at
+    `724f52a7e07` with all of `Mathlib`'s oleans (2026-11-15).
   * `.worktrees/related-dependency-prs`: not this work's.
   * `../mathlib4/.worktrees/ci-api-jsonl`: `ci/api-jsonl`, #45710's branch. #45710 has merged,
     so it can go.
