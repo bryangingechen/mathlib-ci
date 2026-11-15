@@ -50,7 +50,7 @@ shipped; step 2, in two halves, is next. Where the work stands is in `STATUS.md`
 | `demo/` | `buildDemo.py demo/demo.html` builds `demo.html` from the fixtures and `template.html` | stays |
 | `probeExtensions.lean` | reproduces the `loadExts` and declaration-range traps; run it first if anything looks empty | stays |
 | `importProbe.lean` | times `loadExts := false` against `true` on a whole environment | record |
-| `stepSplit.py` | what steps 2a and 2b would flag on every fixture and case study, against every field, with the hold-backs and the 2a choices modelled outside `compareApi.py` (`FINDINGS.md`, *Step 2 without the structural hashes*) | stays until the comparator gates its classes by the headers' fields |
+| `stepSplit.py` | what steps 2a and 2b would flag on every fixture and case study, against every field, each compared on that step's fields by `compareApi.py`'s own gates (`FINDINGS.md`, *Step 2 without the structural hashes*) | stays here, as the check that a gate change moves no recording's flags unnoticed |
 | `renameChains.py` | surveys rename and deprecation chains in every recorded dump: for each name whose meaning changed, where it points and where its old statement went, grouped into patterns with the comparator's class for each (`FINDINGS.md`, *Rename chains*) | stays |
 | `sweep.sh`, `summarize.py` | run a list of commits through one worktree; fold the reports into one table | record |
 | `classifyDiffs.py` | a **negative result**: line-level classification of `git diff` output (`FINDINGS.md`) | record |

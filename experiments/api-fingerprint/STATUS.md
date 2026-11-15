@@ -24,9 +24,11 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   Those fixes are on 2b's branch too (2026-11-15), and the hasher is profiled: it is slow
   because it is interpreted. The hasher is built as an executable the dumper joins
   (`13bb27e`, local): 14 to 23 s over 2a on hosted runners, byte for byte 2b's dump.
-  **Next:** decide whether 2b ships that way (item 1b), and the comparator (item 2).
+  **Decided** 2026-11-15: 2b ships that way, with the hasher a separate compiled executable.
+  **Next:** what follows from that (item 1b), and the comparator (item 2), whose gating by
+  fields is done.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  11 case-study recordings of 6 PRs, 311 tests. `demo/demo.html` is current; the published
+  11 case-study recordings of 6 PRs, 323 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -103,8 +105,8 @@ before making it. Commit each item when it is done, with this file updated in th
   fields' versions from the hasher's header, and without `--hashes` writes 2a's dump. The
   test dump is unchanged; 120 tests. On hosted runners the hasher takes 15–20 s and the
   dumper 2–4 s more than 2a's, 44–63 s in all against 2a's 26–40 s, inside the 70 s. Open:
-  * whether 2b ships this way (**proposed:** yes), replacing `a253a67` and `7e232ab` or as a
-    third commit;
+  * 2b ships this way (**decided** 2026-11-15, the user). Still open: replacing `a253a67`
+    and `7e232ab` or as a third commit;
   * mathlib4's half is then more than the pin: `build_template.yml` builds and runs the
     hasher before the dumper. Running the two at once costs nothing over 2a, but the dumper
     would have to wait for the file or start the hasher itself;
@@ -112,13 +114,11 @@ before making it. Commit each item when it is done, with this file updated in th
     join by name, since `semhash` hashes the whole import cone;
   * `api-fingerprint/hasher-exe-timing` (`4167c4f`) is pushed for the measurement, not for
     merging; delete it with `hasher-profile`.
-* **How 2b runs compiled. Not decided.** The dumper as a whole cannot be compiled cheaply: it
+* **How 2b runs compiled. Decided** 2026-11-15: the separate executable, as built above, with
+  the dumper joining. The dumper as a whole cannot be compiled cheaply: it
   imports `Mathlib.Tactic.ToDual` and `ToAdditive`, whose native code the cache does not
-  have. The hasher needs only `import Lean`. Proposed: a small Lake package in mathlib-ci
-  with the hasher as an executable, built in `post_steps` (3 s on the runner), which writes
-  `t`, `te`, `v`, `nu` and `uo` by name; whether the dumper or `apiDump.py` joins them is
-  open. The other way, the hasher as a module loaded into `lean --run` with
-  `--load-dynlib`, keeps one process and one file out, and is untried.
+  have. The hasher needs only `import Lean`. The other way, the hasher as a module loaded
+  into `lean --run` with `--load-dynlib`, was not tried.
 * **`api-fingerprint/hasher` rebased** onto #99's `099bcb0` on 2026-11-15 and pushed
   (`a253a67`, `7e232ab`), in `.worktrees/api-hasher`. The test dump is re-recorded at
   `724f52a7e07` with both roots: with the hash fields deleted it is 2a's, byte for byte.
@@ -127,16 +127,25 @@ before making it. Commit each item when it is done, with this file updated in th
 
 **2. Before step 2's comparator PR.**
 
-* **The gating by fields, and the hold-backs,** in `compareApi.py`, with the proposed parts as
-  `CI_INTEGRATION.md` marks them. `comparable_fields` (`apiDump.py`) decides which classes a
-  pair of dumps supports, so that the one comparator serves 2a and 2b. `stepSplit.py` models
-  what it should do, outside `compareApi.py`; once it is code, the script can go. The step-2
-  counts in `FINDINGS.md` and the write-ups change with it. At 2a:
+* **The gating by fields, and the hold-backs, are in `compareApi.py`** (2026-11-15; *the
+  fields compared*), so that the one comparator serves 2a and 2b. `compare` takes the fields
+  both headers list, and `None`, every field, for a recording, which has no header: no
+  recorded report changed. A field compared for itself needs no gate, since `project` takes
+  it out of both sides and a `Row` reads it as empty, which is also how a shipped dump's
+  left-out values are read; the gates written out are on `t`, on `s`, and on `v` with `pi`.
+  `stepSplit.py` now runs those gates and prints what its model did, line for line: 60, 54
+  and 51 flags. 12 tests of the gates (`test_fields.py`). `compare` is also split into
+  eleven passes, each naming the classes it adds to, with no change in any report. The
+  shipped comparator would read with `apiDump.read_api` in place of `load_pair`. Not done:
+  the comment saying which checks wait for a later step (proposed), and step 3's hold-back,
+  the first deprecation check with `s` and no `semhash`. At 2a:
   * a removed instance is listed, not flagged, since without `t` it cannot be told from a
     renamed one. **Decided** 2026-11-11: its flag comes with 2b. #44425's
     `FP.instInhabitedRMode` waits for it;
   * a deprecated alias renamed is paired by deprecation target alone. **Not decided.**
-    Proposed: yes; it recovers the 4 recorded and changes nothing else;
+    Proposed: yes; it recovers the 4 recorded and changes nothing else. The gate does it,
+    as the model did (`pair_renamed_deprecations`, `states_the_same`): take that branch out
+    if the answer is no;
   * "removed without a deprecation" reads "removed or renamed". **Not decided.** Proposed: yes;
     25 of the 27 recorded are renames;
   * whether step 2b's hold-back keeps a T4 when another name states the old statement exactly,
@@ -164,8 +173,13 @@ before making it. Commit each item when it is done, with this file updated in th
     noted items now lead their class in the comment, and one of the two recorded is
     deliberate.
 * **Run it on dumps of all of `Mathlib`**, from live PRs' artifacts once the dumper has
-  landed. The shipped dump leaves out empty values, and `compareApi.py` indexes rows
-  directly (`b["a"]`, `b["d"]`, …), so it must read them through `apiDump.value` first: its time and memory on 352k rows a side, and what unchanged downstream modules add.
+  landed: what unchanged downstream modules add, and its time and memory on 363k rows a
+  side, **measured on hosted runners, not the laptop** (the user, 2026-11-15), from a
+  workflow on a dry-run branch as the dumper's were. It reads a shipped dump now (`Row`,
+  `load_pair`): the three dry runs' dumps of 2026-11-12, kept in
+  `~/.cache/mathlib-api-fingerprint/full-dumps/` (`2a`, `2b-nov`, `2b`; 362,720 rows each,
+  all master `1d2d28f3e26`, so with nothing to report), compare as "no API change" each
+  against itself and 2a's against 2b's.
 * **Headers for the fixtures.** `read_api` requires a header line, and the fixtures have none.
   Give each moved fixture a header listing exactly the fields it has, which is also how a
   stripped fixture tests degraded output; or synthesize the header in a test helper.

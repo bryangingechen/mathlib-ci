@@ -301,10 +301,13 @@ Before the comparator PR:
 
 * **Run it on dumps of all of `Mathlib`.** Every recording dumps only the modules its PR
   touches (`DEVELOPING.md`, *Recording a fixture*). How long `compareApi.py` takes and how
-  much memory it needs on 352k rows a side are unmeasured, and so is what unchanged downstream
-  modules add. Once 2a's dumper has landed, live PRs' artifacts serve.
-* **The gating by fields**, which `stepSplit.py` models, and the hold-backs above, and the
-  comparator changes queued in `STATUS.md` (*To do, in order*).
+  much memory it needs on 363k rows a side are unmeasured, and are to be measured on hosted
+  runners, as the dumper's were; so is what unchanged downstream modules add. Once 2a's
+  dumper has landed, live PRs' artifacts serve. It reads the dry runs' dumps, each against
+  itself and 2a's against 2b's, and finds no change (2026-11-15).
+* **The gating by fields** is in `compareApi.py` (*the fields compared*) since 2026-11-15,
+  with the hold-backs above, and `stepSplit.py` runs it on every recording. The comparator
+  changes queued in `STATUS.md` (*To do, in order*) are not.
 * **`a` compared across versions.** A table in the comparator of the tags each version of `a`
   records. When the two sides' versions differ, both are compared on the older one's: a tag it
   lacks is dropped (`grind`, a `scoped` tag, `simp ←`), and a parameter it lacks is stripped

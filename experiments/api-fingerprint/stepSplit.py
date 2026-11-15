@@ -4,21 +4,23 @@
     stepSplit.py           a line per fixture and case study
     stepSplit.py --checks  also 2a's flags by check, each against every field's on that name
 
-`CI_INTEGRATION.md`, *Step 2*, splits step 2 in two (decided 2026-11-11). This models both
-halves on the recorded dumps without changing `compareApi.py`, whose rows must first be read
-through `apiDump.value` and gated by `comparable_fields` (`STATUS.md`, *To do*):
+`CI_INTEGRATION.md`, *Step 2*, splits step 2 in two (decided 2026-11-11). This compares each
+recording three times, on the fields each step's dumps have, as `compareApi.compare` gates
+them (`compareApi.py`, *the fields compared*):
 
 * **every field**: the dumps as recorded, with `semhash`'s file where there is one (step 4).
-* **2b**: step 2's fields, every field but `s` and `semhash`'s, with step 2's hold-backs: a
-  statement whose type hash differs and whose `te` does not match is not reported (T4 is
-  silent, in the deprecation check too), and `v` is not compared.
+* **2b**: step 2's fields, every field but `s` and `semhash`'s. A statement whose type hash
+  differs and whose `te` does not match is not reported (in the deprecation check too), and
+  `v` is not compared.
 * **2a**: 2b without `t`, `te`, `nu`, `uo`. A hash that is not there is *not compared*, not
-  *changed*: `t` becomes a value equal to nothing, so it pairs no two declarations, and its
-  statement tier is unknown, so no statement class and no first deprecation check. `uo` goes
-  with `t`: canonical positions correspond only where the types agree. Also two choices: a
-  removed deprecated name pairs with a new one by deprecation target alone (**proposed**),
-  and a removed instance is listed, not flagged, since 2a cannot tell it from a renamed one
-  (decided 2026-11-11).
+  *changed*: no two declarations are paired by statement, and no statement has a tier, so no
+  statement class and no first deprecation check. `uo` goes with `t`: canonical positions
+  correspond only where the types agree. Also two choices: a removed deprecated name pairs
+  with a new one by deprecation target alone (**proposed**), and a removed instance is
+  listed, not flagged, since 2a cannot tell it from a renamed one (decided 2026-11-11).
+
+Until 2026-11-15 this modelled the gates from outside `compareApi.py`; the gates give the
+same flags on every recording.
 
 Written out for `FINDINGS.md`, *Step 2 without the structural hashes*.
 """
@@ -37,26 +39,11 @@ FIX = HERE / "data" / "fixtures"
 CS = HERE / "data" / "case-studies"
 
 
-class NotRecorded:
-    """A hash that is not in the dump: equal to nothing, another row's included."""
-    __slots__ = ()
-
-
-ORIG_TIER, ORIG_SAME = C.statement_tier, C.same_statement
-
-
-def tier_2b(b, h):
-    tier, detail = ORIG_TIER(b, h)
-    return ("T?", "") if tier == "T4" else (tier, detail)
-
-
-def tier_2a(b, h):
-    return ("T?", "") if isinstance(b.get("t"), NotRecorded) else ORIG_TIER(b, h)
-
-
-def same_2a(b, h):
-    # Only the pairing of deprecated names reaches this at 2a: no statement is T4 there.
-    return b["k"] == h["k"] if isinstance(b.get("t"), NotRecorded) else ORIG_SAME(b, h)
+# The fields each half's dumper writes (`CI_INTEGRATION.md`, *Step 2*), less `l` and `src`,
+# which are never compared.
+FIELDS_2A = frozenset("n k m mod d a p x g dep al rs dm md imp".split())
+FIELDS_2B = FIELDS_2A | frozenset("t te nu uo v".split())
+FIELDS = {"all": None, "2b": FIELDS_2B, "2a": FIELDS_2A}
 
 
 def recordings():
@@ -71,35 +58,19 @@ def recordings():
 
 def load(prefix: Path, side: str, step: str):
     decls, mods = C.load(f"{prefix}.{side}.jsonl")
-    if step == "all":
-        sem = Path(f"{prefix}.{side}.sem.jsonl")
-        if sem.exists():
-            C.attach_sem(decls, sem)
-        return decls, mods
-    for r in decls.values():
-        r.pop("s", None)
-        r["v"] = 0
-        if step == "2a":
-            r["t"] = NotRecorded()
-            for k in ("te", "nu", "uo"):
-                r.pop(k, None)
+    sem = Path(f"{prefix}.{side}.sem.jsonl")
+    if step == "all" and sem.exists():
+        C.attach_sem(decls, sem)
+    if FIELDS[step] is not None:
+        C.project(decls, FIELDS[step])
+        C.project(mods, FIELDS[step])
     return decls, mods
 
 
 def run(prefix: Path, date: str, step: str) -> C.Delta:
     b, bm = load(prefix, "base", step)
     h, hm = load(prefix, "head", step)
-    C.statement_tier = {"2a": tier_2a, "2b": tier_2b}.get(step, ORIG_TIER)
-    C.same_statement = same_2a if step == "2a" else ORIG_SAME
-    try:
-        delta = C.compare(b, h, bm, hm, C.parse_date(date))
-    finally:
-        C.statement_tier, C.same_statement = ORIG_TIER, ORIG_SAME
-    if step == "2a":
-        for it in delta.items.get("removed", []):
-            if it.warn.startswith("instance removed"):
-                it.warn = ""
-    return delta
+    return C.compare(b, h, bm, hm, C.parse_date(date), fields=FIELDS[step])
 
 
 def flagged(delta: C.Delta) -> dict:
