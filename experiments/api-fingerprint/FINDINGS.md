@@ -604,6 +604,41 @@ every run, as the estimate from the laptop had it (1.5 to 5). On the first attem
 To fit, the hasher would have to finish within the other checks, about 70 s: 3 to 5 times as
 fast without `v`.
 
+### Why the hasher is slow: it is interpreted
+
+Measured 2026-11-15 on three hosted runners (mathlib-ci run 43747875988, branch
+`api-fingerprint/hasher-profile`, mathlib4 `a906e4e0c09`, 363,006 declarations, 4 vCPUs
+each: a Xeon 6975P-C, an EPYC 9V45 and a Xeon 8370C). `profile/HashProfile.lean` there is a
+copy of 2b's hasher that needs only `import Lean`, so the same file runs under `lean --run`,
+as the dumper does, and as an executable `lake build` makes in 3 s. Every pass's hashes agree
+between the two.
+
+| one pass over `Mathlib` | interpreted | compiled |
+|---|---|---|
+| types (`t`, `te`) | 124, 155, 232 s | 7.5–7.9, 9.5–9.6, 12.5–12.9 s |
+| values (`v`) | 39, 47, 70 s | 2.7–3.0, 3.5–3.6, 4.4–4.6 s |
+| `canonicalArgOrders` | 4.6, 5.8, 7.6 s | 1.0–1.6 s |
+| `canonicalLevelParams` of each declaration | 2.8 s | 0.3 s |
+| the import | 2.1–2.5 s | 0.9–1.7 s |
+
+Compiled, the hasher is 13 to 18 times as fast: 10 to 17 s for types and values together.
+End to end on the same runners, 2a's dumper took 26, 30 and 46 s and 2b's 204, 245 and
+382 s, and the difference is the interpreted passes above.
+
+What the item in `STATUS.md` asked about is not where the time goes. Against the same pass
+unchanged, on either side:
+
+* **`Level.normalize`** left out: 0 to 3% faster.
+* **Proof erasure** left out: 8% faster compiled, no faster interpreted. Asking a `HashSet` of
+  the 553,032 theorems in place of `env.find?`: 7% faster compiled, 1 to 4% interpreted.
+* **The memo's scope.** A memo per expression hashes 35.4M nodes for the types and 10.6M for
+  the values, with 4.9M and 1.7M hits. There are 15.9M and 7.8M distinct nodes, so a memo
+  shared by every declaration could at best halve the work, and it is sound only for a
+  subterm with no universe parameter: 0.8M of the distinct nodes each. Not worth having.
+* **Tasks.** Types and values split over 1, 2 and 4 tasks: interpreted, 157–290 s, 87–190 s
+  and 74–169 s, so 4 tasks are 1.7 to 2.1 times as fast; compiled, no faster at all
+  (12.6, 13.0, 13.6 s). Not looked into: compiled, one task is fast enough.
+
 ### `semhash`
 
 On the same laptop, `semhash` hashes the whole import cone of a fixture's modules (205k–330k

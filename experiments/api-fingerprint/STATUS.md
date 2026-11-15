@@ -6,7 +6,7 @@ done, give it a line in *Log* and put its detail where it belongs. The plan is i
 how to work on it in `DEVELOPING.md`, and each case study's story in its write-up,
 `data/case-studies/PR/README.md`.
 
-## Where it stands (2026-11-12)
+## Where it stands (2026-11-15)
 
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
   #45710, as `7b1df80a1fe` on 2026-11-11, which moves the `get-mathlib-ci` pin to `42b31a4` and
@@ -21,8 +21,9 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   2026-11-12. 2a fits in `post_steps`'s slack; 2b makes it 2 to 5 minutes longer. 2a's PR
   is mathlib-ci #99, opened 2026-11-12, reviewed, and four fixes pushed (`4fa379f`,
   `099bcb0`); the prototype's dumper and comparator match it.
-  **Next:** those fixes onto 2b's branch, the comparator (item 2), and a faster hasher for 2b
-  (item 1b).
+  Those fixes are on 2b's branch too (2026-11-15), and the hasher is profiled: it is slow
+  because it is interpreted. **Next:** decide how 2b runs it compiled (item 1b), and the
+  comparator (item 2).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   11 case-study recordings of 6 PRs, 311 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
@@ -66,8 +67,7 @@ before making it. Commit each item when it is done, with this file updated in th
   `g`; a constructor or structure field takes its type's `g`; `l` and `src` out of
   `comparable_fields`; `Mathlib.Order.Defs.PartialOrder` added to the test dump's roots. Then
   `099bcb0`: the check against `g` looks only at pairs of public declarations. No reply on the
-  PR (the user). **Next:** carry them onto `api-fingerprint/hasher`, which is stacked on this
-  branch.
+  PR (the user). Carried onto `api-fingerprint/hasher` on 2026-11-15 (item 1b).
 
 **1b. Before step 2b's dumper PR.**
 
@@ -88,11 +88,24 @@ before making it. Commit each item when it is done, with this file updated in th
   `apiFingerprint.lean` keeps the naive versions. `l` and `src` ship in 2a (decided
   2026-11-11): `l` costs no measurable time and 1.1 MB gzipped (its 25 s in the timing was
   first-touch cost the walk pays anyway), `src` about 5 s and 0.1 MB.
-* **Profile the hasher.** `semantic_hash` hashes all 753k constants, proofs included, in 65 s
-  on one core by its own benchmarks, on another machine; this hasher spends several times
-  longer on half as many. Find out whether it is the memo's scope, the level normalisation or
-  the proof-erasure lookup, then hash declarations in parallel if it is still too slow: the
-  runner has four cores. The target is the other checks' time, about 70 s on the runner.
+* **Profiled** 2026-11-15 on hosted runners (`FINDINGS.md`, *Why the hasher is slow: it is
+  interpreted*): the dumper runs under `lean --run`, and the hasher compiled is 13 to 18 times
+  as fast, 10 to 17 s for types and values on all of `Mathlib` against 163 to 302 s. Level
+  normalisation, the proof-erasure lookup and the memo's scope are each worth under 10%.
+  The profile is mathlib-ci's `api-fingerprint/hasher-profile`, pushed, not for merging;
+  delete it when 2b's design is settled.
+* **How 2b runs compiled. Not decided.** The dumper as a whole cannot be compiled cheaply: it
+  imports `Mathlib.Tactic.ToDual` and `ToAdditive`, whose native code the cache does not
+  have. The hasher needs only `import Lean`. Proposed: a small Lake package in mathlib-ci
+  with the hasher as an executable, built in `post_steps` (3 s on the runner), which writes
+  `t`, `te`, `v`, `nu` and `uo` by name; whether the dumper or `apiDump.py` joins them is
+  open. The other way, the hasher as a module loaded into `lean --run` with
+  `--load-dynlib`, keeps one process and one file out, and is untried.
+* **`api-fingerprint/hasher` rebased** onto #99's `099bcb0` on 2026-11-15 and pushed
+  (`a253a67`, `7e232ab`), in `.worktrees/api-hasher`. The test dump is re-recorded at
+  `724f52a7e07` with both roots: with the hash fields deleted it is 2a's, byte for byte.
+  Its commit messages still describe the old recording (`079459b1486`, 311 rows, no `uo`);
+  rewrite them when the hasher changes.
 
 **2. Before step 2's comparator PR.**
 
