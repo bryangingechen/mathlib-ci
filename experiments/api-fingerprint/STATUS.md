@@ -33,6 +33,40 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
 
+## Asked of the user, not answered (2026-11-15)
+
+Each with the answer recommended to the user, which is not a decision. The detail is under
+the items below.
+
+1. **Does `v` ship in 2b?** Recommended: yes. Compiled, it costs seconds, the 44–63 s
+   measured includes it, and merge bases then carry it when step 4 compares bodies. Against:
+   a smaller PR to review (item 1b).
+2. **2b's branch:** recommended, rewrite `api-fingerprint/hasher` so that the hasher is only
+   ever the executable, replacing `a253a67` and `7e232ab`, whose messages need rewriting
+   anyway (item 1b).
+3. **`build_template.yml`:** recommended, run the hasher and then the dumper, one after the
+   other, which is what was measured; at once only if the slack shrinks (item 1b).
+4. **When 2b's PR opens:** now as a draft stacked on #99, or after #99 merges. Recommended:
+   wait, since #99 has had no reply.
+5. **A deprecated alias renamed, paired by target alone at 2a?** Already in the gate, as the
+   model had it; one branch to take out if no (item 2).
+6. **May a dry-run branch be pushed** for a workflow that times the comparator on hosted
+   runners? Not started.
+7. **A smaller comparator PR**, two ways, both recommended. Leave out what step 2 cannot
+   run: the pretty-printed-type ladder (T2, T3, T3r, about 190 lines of text parsing) and
+   `semhash`'s classes stay in the prototype until steps 3 and 4. And split the PR at `t`,
+   as the dumper's is: 2a's half needs none of `changed_statements`, `renames` and
+   `shuffled_renames`, where the subtle cases are.
+8. The comparator's other open choices (item 2): the "removed or renamed" wording, the
+   `protected` warning writing the whole line, a deprecation dated before its target
+   existed, one that gains `protected`, and 2b's hold-back on a T4 that another name
+   states exactly, for which no answer is proposed.
+9. The user's own: a reply to the review on #99, and when mathlib-ci's `hasher-profile` and
+   `hasher-exe-timing` can be deleted.
+
+**Next without an answer:** `a` compared across versions, then headers for the fixtures
+(item 2).
+
 ## To do, in order
 
 Agreed with the user on 2026-11-11, and rewritten the same day for step 2's plan and again
