@@ -33,8 +33,10 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   classifies as the prototype does at 2a, it lists a change of kind, and on hosted runners it
   takes 4 to 5 s and 546 MB on two dumps of all of `Mathlib`. When #99 merges it is
   retargeted to master and marked ready. **Next:** the user's read of it (item 2).
+  **Next session:** the `dsimp` bug #45277 showed, in the prototype and on #101's branch
+  (item 2, queued by the user 2026-11-16).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  11 case-study recordings of 6 PRs, 329 tests. `demo/demo.html` is current; the published
+  12 case-study recordings of 7 PRs, 344 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -234,10 +236,36 @@ before making it. Commit each item when it is done, with this file updated in th
     **to fix in the renderer's PR**;
   * `Item` has no `tier`, `detail` or `old_stmt_at`, and there are no `COUNT_WORDS`: 2b's
     half and the renderer add them (explained to the user 2026-11-15; **not yet confirmed**).
+* **Next session: a lemma that `dsimp` now uses, named after a generated copy, is dropped**
+  (#45277, `data/case-studies/45277/README.md`, *What it says about the tool*; queued by the
+  user 2026-11-16). The dumps have 499 lemmas newly `@[defeq]`; the report lists 493 under
+  149 definitions and 5 on their own, and not `ComplexShape.down_Rel`. `fold_dsimp_gains`
+  puts it under `ComplexShape.down`; `fold_copies` then folds `down` into `up`
+  (`@[to_dual (attr := simps!, implicit_reducible) down]`) and keeps only `up`'s item, so
+  `down`'s `dsimp` list goes with it. The shipped half calls the two in the same order
+  (`.worktrees/api-comparator/scripts/pr_summary/compareApi.py`, `fold_copies`), so it is in
+  #101 too; `shippedCheck.py` agrees with it only because both drop it.
+  * **The fix:** `fold_copies` carries the copy's `dsimp` into the source's item. The
+    renderer then has to say which lemmas are the copy's: it prints "(and k lemmas
+    `up_…`, now used by `dsimp`)", from the source's short name, so `down_Rel` needs its
+    own words, as "likewise `ComplexShape.down`" says for the copy itself.
+  * **What moves:** `Test45277.test_dsimp_lemmas`, which pins the bug
+    (`gained - under - alone == {"ComplexShape.down_Rel"}`) and the headline's "+493", and
+    the README's and `FINDINGS.md`'s quotes of it. `regenFixtures.sh` shows whether any other
+    recording has a copy with lemmas of its own. A test of the fold in
+    `tests/decls_diff/test_compare_api.py` on #101's branch; `shippedCheck.py` after both.
+    Commit on #101's branch; pushing it is asked first.
 * **`a` compared across versions is moved** to the PR that first bumps `a`. **Decided**
   2026-11-15: with one version there is nothing for the table to do.
 * **What the comment says** should be easy to understand without a guide (the user,
   2026-11-15); a link to a document with fuller explanations is a last resort.
+* **For the renderer's PR: the attribute class grouped by note** (#45277; queued by the user
+  2026-11-16 for a later session). #45277's one unusual change, `HomotopyCategory` made
+  reducible, is in "…and 154 more in 51 other modules", behind 188 lines of "semireducible →
+  `implicit_reducible`"; `kernelFork`'s "−simp-unfold" shows only because its module sorts
+  early. #44011 showed the same and waited for a second PR. **Proposed:** in the attribute
+  class, the notes that cover few items first, and the note that covers most as a count per
+  module. Both recordings are the test.
 * **`a` compared across versions** (moved, above), so that a version bump of `a` does not leave attributes
   uncompared on PRs based before it (`CI_INTEGRATION.md`, *Before the comparator PR*).
   **Decided** 2026-11-12: a table of each version's tags, both sides compared on the older's.
@@ -331,6 +359,12 @@ a mathlib-ci PR and a version bump of its field.
   and one that drops one would flag a removal per type. Folded like a change of kind's
   (`made_by_lean`), it would need a class of its own, since there is no item to carry it.
   Not decided; no recording has it;
+* **what Lean makes for a class whose field is restated** (#45277; queued by the user
+  2026-11-16 for a later session): `TensorSigns.ε'_succ` is one line of the diff and 11 items,
+  `mk`, `rec`, `casesOn`, `recOn` and `mk.noConfusion` as statements and five as bodies, 5 KB
+  of the report. **Proposed:** list them under the field's item, as "+5 names Lean made for
+  it", when every one changed along with it; `made_for` already knows them. Statements and
+  bodies are held back at 2a and 2b, so it matters from step 3;
 * T4 statement diffs printing universe names as they are (#45083);
 * universes (`data/case-studies/40964/README.md`, *What it says about the tool*): which way a
   change goes, **which the user asked about and has not decided**; a `ve` for definition
@@ -424,6 +458,14 @@ What was made, briefly; the commits and the write-ups have the rest.
   `hasher-exe-timing` (`4167c4f`), and mathlib-ci's `ci-dev/api-comparator-timing`. Kept:
   `api-fingerprint/dumper-full`, which the user asked on 2026-11-12 to keep, and mathlib4's
   dry-run branches, which #99's and #45710's descriptions link.
+* **2026-11-16: #45277**, #44011's sequel over 110 modules (`data/case-studies/45277/`).
+  The report finds the API changes the description does not mention, and 21 generated
+  statements that changed with no line of the diff on them; its one item needs no
+  deprecation. Steps 2a and 2b hold back all 24 statements. #101 classifies it as the
+  prototype does. Found, and queued by the user (items 2 and 5): a bug, a `dsimp` lemma named
+  after a generated copy dropped (`ComplexShape.down_Rel`), in #101 too, for the next
+  session; the names Lean makes for a class folded under a restated field; and the attribute
+  class grouped by note, uncommon notes first. 344 tests.
 
 ## Environment
 
@@ -442,7 +484,7 @@ What was made, briefly; the commits and the write-ups have the rest.
     `api-fingerprint/comparator`. `ci-dev/api-comparator-timing`, local, is that branch at
     `b162a53` with the timing workflow on top.
   * `.worktrees/api-hasher`: 2b, on `api-fingerprint/hasher`. `.worktrees/api-probe` is at
-    `724f52a7e07` with all of `Mathlib`'s oleans (2026-11-15).
+    `4f2c299860eb`, #45277's head, with the oleans its 110 modules import (2026-11-16).
   * `.worktrees/related-dependency-prs`: not this work's.
   * `../mathlib4/.worktrees/fix-add-deprecations`: `fix-add-deprecations`, source only.
   * `../mathlib4/ci-tools`: detached at this repository's `b286c7e`, for editing the Lean files

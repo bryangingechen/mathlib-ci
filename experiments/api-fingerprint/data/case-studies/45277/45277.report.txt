@@ -1,0 +1,984 @@
+base 45277.base.jsonl: 1919 declarations
+head 45277.head.jsonl: 1929 declarations
+SHAPE: mixed: removals + statement changes + additions + attribute changes + docstring changes + instance renames
+       1 removal without deprecation; 24 statements changed; 24 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +493 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs changed.
+
+NEEDS ATTENTION: 1
+    !! CategoryTheory.instQuiverArrow: instance removed without a deprecation; decide whether one is needed
+
+removed without deprecation: 1
+    CategoryTheory.instQuiverArrow
+
+statements changed under the same name: 24
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_left_K
+        ∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]
+  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)
+  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)
+  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)
+  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)
+  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)
+  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]
+  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)
+  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),
+  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀
+          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.K =
+    (CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kf X data r r' hrr' hr pq' pq'' i₀' i₀ i₁ i₂ i₃
+        hi₀' hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ hn₁' ⋯ ⋯).pt
+        -> ∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]
+  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)
+  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)
+  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)
+  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)
+  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)
+  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]
+  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)
+  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),
+  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀
+          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.K =
+    X.E (CategoryTheory.homOfLE ⋯) (CategoryTheory.homOfLE ⋯) (CategoryTheory.homOfLE ⋯) n₀ n₁ n₂ ⋯ ⋯
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_left_i
+        ∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]
+  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)
+  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)
+  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)
+  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)
+  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)
+  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]
+  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)
+  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),
+  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀
+          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.i =
+    CategoryTheory.Limits.Fork.ι
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kf X data r r' hrr' hr pq' pq'' i₀' i₀ i₁ i₂
+        i₃ hi₀' hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ hn₁' ⋯ ⋯)
+        -> ∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]
+  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)
+  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)
+  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)
+  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)
+  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)
+  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]
+  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)
+  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),
+  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀
+          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.i =
+    CategoryTheory.CategoryStruct.comp (X.mapFourδ₁Toδ₀' i₀' i₀ i₁ i₂ i₃ ⋯ ⋯ ⋯ ⋯ n₀ n₁ n₂ ⋯ ⋯)
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageXIso X data r hr pq' i₀ i₁ i₂ i₃ hi₀ hi₁ hi₂ hi₃ n₀ n₁
+          n₂ hn₁' ⋯ ⋯).inv
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_right_p
+        ∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]
+  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)
+  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)
+  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)
+  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)
+  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)
+  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]
+  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)
+  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),
+  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀
+          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).right.p =
+    CategoryTheory.Limits.Cofork.π
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.cc X data r r' hrr' hr pq pq' i₀ i₁ i₂ i₃ i₃'
+        hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' ⋯ ⋯)
+        -> ∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]
+  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)
+  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)
+  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)
+  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)
+  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)
+  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]
+  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)
+  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),
+  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀
+          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).right.p =
+    CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageXIso X data r hr pq' i₀ i₁ i₂ i₃ hi₀ hi₁ hi₂ hi₃ n₀ n₁
+          n₂ hn₁' ⋯ ⋯).hom
+      (X.mapFourδ₄Toδ₃' i₀ i₁ i₂ i₃ i₃' ⋯ ⋯ ⋯ ⋯ n₀ n₁ n₂ ⋯ ⋯)
+    CategoryTheory.Abelian.SpectralObject.dHomologyData_iso_hom
+        ∀ {C : Type u_1} {ι : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Abelian C]
+  [inst_2 : CategoryTheory.Category.{v_2, u_2} ι] (X : CategoryTheory.Abelian.SpectralObject C ι)
+  {i₀ i₁ i₂ i₃ i₄ i₅ i₆ i₇ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃) (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅)
+  (f₆ : i₅ ⟶ i₆) (f₇ : i₆ ⟶ i₇) (f₂₃ : i₁ ⟶ i₃) (h₂₃ : CategoryTheory.CategoryStruct.comp f₂ f₃ = f₂₃) (f₅₆ : i₄ ⟶ i₆)
+  (h₅₆ : CategoryTheory.CategoryStruct.comp f₅ f₆ = f₅₆) (n₀ n₁ n₂ n₃ n₄ : ℤ)
+  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_1)
+  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_3)
+  (hn₃ : autoParam (n₂ + 1 = n₃) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_5)
+  (hn₄ : autoParam (n₃ + 1 = n₄) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_7),
+  (X.dHomologyData f₁ f₂ f₃ f₄ f₅ f₆ f₇ f₂₃ h₂₃ f₅₆ h₅₆ n₀ n₁ n₂ n₃ n₄ hn₁ hn₂ hn₃ hn₄).iso.hom =
+    CategoryTheory.CategoryStruct.id (X.E f₂₃ f₄ f₅₆ n₁ n₂ n₃ ⋯ ⋯)
+        -> ∀ {C : Type u_1} {ι : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Abelian C]
+  [inst_2 : CategoryTheory.Category.{v_2, u_2} ι] (X : CategoryTheory.Abelian.SpectralObject C ι)
+  {i₀ i₁ i₂ i₃ i₄ i₅ i₆ i₇ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃) (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅)
+  (f₆ : i₅ ⟶ i₆) (f₇ : i₆ ⟶ i₇) (f₂₃ : i₁ ⟶ i₃) (h₂₃ : CategoryTheory.CategoryStruct.comp f₂ f₃ = f₂₃) (f₅₆ : i₄ ⟶ i₆)
+  (h₅₆ : CategoryTheory.CategoryStruct.comp f₅ f₆ = f₅₆) (n₀ n₁ n₂ n₃ n₄ : ℤ)
+  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_1)
+  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_3)
+  (hn₃ : autoParam (n₂ + 1 = n₃) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_5)
+  (hn₄ : autoParam (n₃ + 1 = n₄) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_7),
+  (X.dHomologyData f₁ f₂ f₃ f₄ f₅ f₆ f₇ f₂₃ h₂₃ f₅₆ h₅₆ n₀ n₁ n₂ n₃ n₄ hn₁ hn₂ hn₃ hn₄).iso.hom =
+    CategoryTheory.CategoryStruct.id
+      (CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.leftHomologyData
+          (X.dShortComplex f₁ f₂ f₃ f₄ f₅ f₆ f₇ n₀ n₁ n₂ n₃ n₄ ⋯ ⋯ ⋯ ⋯) ⋯.fIsKernel ⋯.gIsCokernel ⋯).H
+    CategoryTheory.Abelian.SpectralObject.dHomologyData_iso_inv
+        ∀ {C : Type u_1} {ι : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Abelian C]
+  [inst_2 : CategoryTheory.Category.{v_2, u_2} ι] (X : CategoryTheory.Abelian.SpectralObject C ι)
+  {i₀ i₁ i₂ i₃ i₄ i₅ i₆ i₇ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃) (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅)
+  (f₆ : i₅ ⟶ i₆) (f₇ : i₆ ⟶ i₇) (f₂₃ : i₁ ⟶ i₃) (h₂₃ : CategoryTheory.CategoryStruct.comp f₂ f₃ = f₂₃) (f₅₆ : i₄ ⟶ i₆)
+  (h₅₆ : CategoryTheory.CategoryStruct.comp f₅ f₆ = f₅₆) (n₀ n₁ n₂ n₃ n₄ : ℤ)
+  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_1)
+  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_3)
+  (hn₃ : autoParam (n₂ + 1 = n₃) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_5)
+  (hn₄ : autoParam (n₃ + 1 = n₄) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_7),
+  (X.dHomologyData f₁ f₂ f₃ f₄ f₅ f₆ f₇ f₂₃ h₂₃ f₅₆ h₅₆ n₀ n₁ n₂ n₃ n₄ hn₁ hn₂ hn₃ hn₄).iso.inv =
+    CategoryTheory.CategoryStruct.id (X.E f₂₃ f₄ f₅₆ n₁ n₂ n₃ ⋯ ⋯)
+        -> ∀ {C : Type u_1} {ι : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Abelian C]
+  [inst_2 : CategoryTheory.Category.{v_2, u_2} ι] (X : CategoryTheory.Abelian.SpectralObject C ι)
+  {i₀ i₁ i₂ i₃ i₄ i₅ i₆ i₇ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃) (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅)
+  (f₆ : i₅ ⟶ i₆) (f₇ : i₆ ⟶ i₇) (f₂₃ : i₁ ⟶ i₃) (h₂₃ : CategoryTheory.CategoryStruct.comp f₂ f₃ = f₂₃) (f₅₆ : i₄ ⟶ i₆)
+  (h₅₆ : CategoryTheory.CategoryStruct.comp f₅ f₆ = f₅₆) (n₀ n₁ n₂ n₃ n₄ : ℤ)
+  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_1)
+  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_3)
+  (hn₃ : autoParam (n₂ + 1 = n₃) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_5)
+  (hn₄ : autoParam (n₃ + 1 = n₄) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_7),
+  (X.dHomologyData f₁ f₂ f₃ f₄ f₅ f₆ f₇ f₂₃ h₂₃ f₅₆ h₅₆ n₀ n₁ n₂ n₃ n₄ hn₁ hn₂ hn₃ hn₄).iso.inv =
+    CategoryTheory.CategoryStruct.id
+      (CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.leftHomologyData
+          (X.dShortComplex f₁ f₂ f₃ f₄ f₅ f₆ f₇ n₀ n₁ n₂ n₃ n₄ ⋯ ⋯ ⋯ ⋯) ⋯.fIsKernel ⋯.gIsCokernel ⋯).H
+    CochainComplex.mappingConeCompTriangle_mor₃_naturality_assoc
+        ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v, u_1} C] [inst_1 : CategoryTheory.Preadditive C]
+  [inst_2 : CategoryTheory.Limits.HasBinaryBiproducts C] {X₁ X₂ X₃ : CochainComplex C ℤ} (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃)
+  {Y₁ Y₂ Y₃ : CochainComplex C ℤ} (f' : Y₁ ⟶ Y₂) (g' : Y₂ ⟶ Y₃)
+  (φ : CategoryTheory.ComposableArrows.mk₂ f g ⟶ CategoryTheory.ComposableArrows.mk₂ f' g') {Z : CochainComplex C ℤ}
+  (h : (CochainComplex.mappingConeCompTriangle f' g').obj₁⟦1⟧ ⟶ Z),
+  CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.CategoryStruct.comp (CochainComplex.mappingCone.map g g' (φ.app 1) (φ.app 2) ⋯)
+        (CochainComplex.mappingConeCompTriangle f' g').mor₃)
+      h =
+    CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.CategoryStruct.comp (CochainComplex.mappingConeCompTriangle f g).mor₃
+        (CochainComplex.mappingCone.map f f' (φ.app 0) (φ.app 1) ⋯⟦1⟧'))
+      h
+        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v, u_1} C] [inst_1 : CategoryTheory.Preadditive C]
+  [inst_2 : CategoryTheory.Limits.HasBinaryBiproducts C] {X₁ X₂ X₃ : CochainComplex C ℤ} (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃)
+  {Y₁ Y₂ Y₃ : CochainComplex C ℤ} (f' : Y₁ ⟶ Y₂) (g' : Y₂ ⟶ Y₃)
+  (φ : CategoryTheory.ComposableArrows.mk₂ f g ⟶ CategoryTheory.ComposableArrows.mk₂ f' g') {Z : CochainComplex C ℤ}
+  (h : (CochainComplex.mappingConeCompTriangle f' g').obj₁⟦1⟧ ⟶ Z),
+  CategoryTheory.CategoryStruct.comp (CochainComplex.mappingCone.map g g' (φ.app 1) (φ.app 2) ⋯)
+      (CategoryTheory.CategoryStruct.comp (CochainComplex.mappingConeCompTriangle f' g').mor₃ h) =
+    CategoryTheory.CategoryStruct.comp (CochainComplex.mappingConeCompTriangle f g).mor₃
+      (CategoryTheory.CategoryStruct.comp (CochainComplex.mappingCone.map f f' (φ.app 0) (φ.app 1) ⋯⟦1⟧') h)
+    ComplexShape.TensorSigns.casesOn
+        {I : Type u_7} →
+  [inst : AddMonoid I] →
+    {c : ComplexShape I} →
+      {motive : c.TensorSigns → Sort u} →
+        (t : c.TensorSigns) →
+          ((ε' : Multiplicative I →* ℤˣ) →
+              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →
+                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →
+                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p) →
+                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →
+            motive t
+        -> {I : Type u_7} →
+  [inst : AddMonoid I] →
+    {c : ComplexShape I} →
+      {motive : c.TensorSigns → Sort u} →
+        (t : c.TensorSigns) →
+          ((ε' : Multiplicative I →* ℤˣ) →
+              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →
+                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →
+                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) →
+                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →
+            motive t
+    ComplexShape.TensorSigns.mk
+        {I : Type u_7} →
+  [inst : AddMonoid I] →
+    {c : ComplexShape I} →
+      (ε' : Multiplicative I →* ℤˣ) →
+        (∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →
+          (∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) → (∀ (p q : I), c.Rel p q → ε' q = -ε' p) → c.TensorSigns
+        -> {I : Type u_7} →
+  [inst : AddMonoid I] →
+    {c : ComplexShape I} →
+      (ε' : Multiplicative I →* ℤˣ) →
+        (∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →
+          (∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →
+            (∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) → c.TensorSigns
+    ComplexShape.TensorSigns.mk.noConfusion
+        {I : Type u_7} →
+  {inst : AddMonoid I} →
+    {c : ComplexShape I} →
+      {P : Sort u} →
+        {ε' : Multiplicative I →* ℤˣ} →
+          {rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →
+            {add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →
+              {ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p} →
+                {ε'' : Multiplicative I →* ℤˣ} →
+                  {rel_add' : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →
+                    {add_rel' : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →
+                      {ε'_succ' : ∀ (p q : I), c.Rel p q → ε'' q = -ε'' p} →
+                        { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ } =
+                            { ε' := ε'', rel_add := rel_add', add_rel := add_rel', ε'_succ := ε'_succ' } →
+                          (ε' ≍ ε'' → P) → P
+        -> {I : Type u_7} →
+  {inst : AddMonoid I} →
+    {c : ComplexShape I} →
+      {P : Sort u} →
+        {ε' : Multiplicative I →* ℤˣ} →
+          {rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →
+            {add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →
+              {ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)} →
+                {ε'' : Multiplicative I →* ℤˣ} →
+                  {rel_add' : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →
+                    {add_rel' : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →
+                      {ε'_succ' :
+                          ∀ (p q : I), c.Rel p q → ε'' (Multiplicative.ofAdd q) = -ε'' (Multiplicative.ofAdd p)} →
+                        { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ } =
+                            { ε' := ε'', rel_add := rel_add', add_rel := add_rel', ε'_succ := ε'_succ' } →
+                          (ε' ≍ ε'' → P) → P
+    ComplexShape.TensorSigns.rec
+        {I : Type u_7} →
+  [inst : AddMonoid I] →
+    {c : ComplexShape I} →
+      {motive : c.TensorSigns → Sort u} →
+        ((ε' : Multiplicative I →* ℤˣ) →
+            (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →
+              (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →
+                (ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p) →
+                  motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →
+          (t : c.TensorSigns) → motive t
+        -> {I : Type u_7} →
+  [inst : AddMonoid I] →
+    {c : ComplexShape I} →
+      {motive : c.TensorSigns → Sort u} →
+        ((ε' : Multiplicative I →* ℤˣ) →
+            (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →
+              (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →
+                (ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) →
+                  motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →
+          (t : c.TensorSigns) → motive t
+    ComplexShape.TensorSigns.recOn
+        {I : Type u_7} →
+  [inst : AddMonoid I] →
+    {c : ComplexShape I} →
+      {motive : c.TensorSigns → Sort u} →
+        (t : c.TensorSigns) →
+          ((ε' : Multiplicative I →* ℤˣ) →
+              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →
+                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →
+                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p) →
+                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →
+            motive t
+        -> {I : Type u_7} →
+  [inst : AddMonoid I] →
+    {c : ComplexShape I} →
+      {motive : c.TensorSigns → Sort u} →
+        (t : c.TensorSigns) →
+          ((ε' : Multiplicative I →* ℤˣ) →
+              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →
+                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →
+                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) →
+                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →
+            motive t
+    ComplexShape.TensorSigns.ε'_succ
+        ∀ {I : Type u_7} {inst : AddMonoid I} {c : ComplexShape I} [self : c.TensorSigns] (p q : I),
+  c.Rel p q → (ComplexShape.TensorSigns.ε' c) q = -(ComplexShape.TensorSigns.ε' c) p
+        -> ∀ {I : Type u_7} {inst : AddMonoid I} {c : ComplexShape I} [self : c.TensorSigns] (p q : I),
+  c.Rel p q →
+    (ComplexShape.TensorSigns.ε' c) (Multiplicative.ofAdd q) = -(ComplexShape.TensorSigns.ε' c) (Multiplicative.ofAdd p)
+    DerivedCategory.shiftMap_homologyFunctor_map_Qh_assoc
+        ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] [inst_1 : CategoryTheory.Abelian C]
+  [inst_2 : HasDerivedCategory C] {K L : HomotopyCategory C (ComplexShape.up ℤ)} {n : ℤ} (f : K ⟶ L⟦n⟧) (a a' : ℤ)
+  (h : autoParam (n + a = a') DerivedCategory.shiftMap_homologyFunctor_map_Qh._auto_1) {Z : C}
+  (h_1 : ((DerivedCategory.homologyFunctor C 0).shift a').obj (DerivedCategory.Qh.obj L) ⟶ Z),
+  CategoryTheory.CategoryStruct.comp
+      ((DerivedCategory.homologyFunctor C 0).shiftMap (CategoryTheory.ShiftedHom.map f DerivedCategory.Qh) a a' h) h_1 =
+    CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.CategoryStruct.comp ((DerivedCategory.homologyFunctorFactorsh C a).hom.app K)
+        (CategoryTheory.CategoryStruct.comp
+          ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap f a a' h)
+          ((DerivedCategory.homologyFunctorFactorsh C a').inv.app L)))
+      h_1
+        -> ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] [inst_1 : CategoryTheory.Abelian C]
+  [inst_2 : HasDerivedCategory C] {K L : HomotopyCategory C (ComplexShape.up ℤ)} {n : ℤ} (f : K ⟶ L⟦n⟧) (a a' : ℤ)
+  (h : autoParam (n + a = a') DerivedCategory.shiftMap_homologyFunctor_map_Qh._auto_1) {Z : C}
+  (h_1 : ((DerivedCategory.homologyFunctor C 0).shift a').obj (DerivedCategory.Qh.obj L) ⟶ Z),
+  CategoryTheory.CategoryStruct.comp
+      ((DerivedCategory.homologyFunctor C 0).shiftMap (CategoryTheory.ShiftedHom.map f DerivedCategory.Qh) a a' h) h_1 =
+    CategoryTheory.CategoryStruct.comp ((DerivedCategory.homologyFunctorFactorsh C a).hom.app K)
+      (CategoryTheory.CategoryStruct.comp ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap f a a' h)
+        (CategoryTheory.CategoryStruct.comp ((DerivedCategory.homologyFunctorFactorsh C a').inv.app L) h_1))
+    HomologicalComplex.alternatingConst_iCycles_even_comp
+        ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel (c.prev j) j →
+    c.Rel j (c.next j) →
+      Even j →
+        CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j) φ = 0
+        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel j (c.next j) →
+    Even j → CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j) φ = 0
+    HomologicalComplex.alternatingConst_iCycles_even_comp_apply
+        ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel (c.prev j) j →
+    c.Rel j (c.next j) →
+      Even j →
+        ∀ {F : C → C → Type uF} {carrier : C → Type w}
+          {instFunLike : (X Y : C) → FunLike (F X Y) (carrier X) (carrier Y)}
+          [inst_4 : CategoryTheory.ConcreteCategory C F]
+          (x : carrier ((HomologicalComplex.alternatingConst A hOdd hEven hc).cycles j)),
+          (CategoryTheory.ConcreteCategory.hom φ)
+              ((CategoryTheory.ConcreteCategory.hom ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j))
+                x) =
+            (CategoryTheory.ConcreteCategory.hom 0) x
+        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel j (c.next j) →
+    Even j →
+      ∀ {F : C → C → Type uF} {carrier : C → Type w} {instFunLike : (X Y : C) → FunLike (F X Y) (carrier X) (carrier Y)}
+        [inst_4 : CategoryTheory.ConcreteCategory C F]
+        (x : carrier ((HomologicalComplex.alternatingConst A hOdd hEven hc).cycles j)),
+        (CategoryTheory.ConcreteCategory.hom φ)
+            ((CategoryTheory.ConcreteCategory.hom ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j))
+              x) =
+          (CategoryTheory.ConcreteCategory.hom 0) x
+    HomologicalComplex.alternatingConst_iCycles_even_comp_assoc
+        ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel (c.prev j) j →
+    c.Rel j (c.next j) →
+      Even j →
+        ∀ {Z : C} (h : A ⟶ Z),
+          CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j)
+              (CategoryTheory.CategoryStruct.comp φ h) =
+            CategoryTheory.CategoryStruct.comp 0 h
+        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel j (c.next j) →
+    Even j →
+      ∀ {Z : C} (h : A ⟶ Z),
+        CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j)
+            (CategoryTheory.CategoryStruct.comp φ h) =
+          CategoryTheory.CategoryStruct.comp 0 h
+    HomologicalComplex.alternatingConst_iCycles_odd_comp
+        ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel (c.prev j) j →
+    c.Rel j (c.next j) →
+      Odd j → CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j) ψ = 0
+        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel j (c.next j) →
+    Odd j → CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j) ψ = 0
+    HomologicalComplex.alternatingConst_iCycles_odd_comp_apply
+        ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel (c.prev j) j →
+    c.Rel j (c.next j) →
+      Odd j →
+        ∀ {F : C → C → Type uF} {carrier : C → Type w}
+          {instFunLike : (X Y : C) → FunLike (F X Y) (carrier X) (carrier Y)}
+          [inst_4 : CategoryTheory.ConcreteCategory C F]
+          (x : carrier ((HomologicalComplex.alternatingConst A hOdd hEven hc).cycles j)),
+          (CategoryTheory.ConcreteCategory.hom ψ)
+              ((CategoryTheory.ConcreteCategory.hom ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j))
+                x) =
+            (CategoryTheory.ConcreteCategory.hom 0) x
+        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel j (c.next j) →
+    Odd j →
+      ∀ {F : C → C → Type uF} {carrier : C → Type w} {instFunLike : (X Y : C) → FunLike (F X Y) (carrier X) (carrier Y)}
+        [inst_4 : CategoryTheory.ConcreteCategory C F]
+        (x : carrier ((HomologicalComplex.alternatingConst A hOdd hEven hc).cycles j)),
+        (CategoryTheory.ConcreteCategory.hom ψ)
+            ((CategoryTheory.ConcreteCategory.hom ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j))
+              x) =
+          (CategoryTheory.ConcreteCategory.hom 0) x
+    HomologicalComplex.alternatingConst_iCycles_odd_comp_assoc
+        ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel (c.prev j) j →
+    c.Rel j (c.next j) →
+      Odd j →
+        ∀ {Z : C} (h : A ⟶ Z),
+          CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j)
+              (CategoryTheory.CategoryStruct.comp ψ h) =
+            CategoryTheory.CategoryStruct.comp 0 h
+        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]
+  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)
+  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]
+  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},
+  c.Rel j (c.next j) →
+    Odd j →
+      ∀ {Z : C} (h : A ⟶ Z),
+        CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j)
+            (CategoryTheory.CategoryStruct.comp ψ h) =
+          CategoryTheory.CategoryStruct.comp 0 h
+    HomotopicalAlgebra.Cylinder.symm_i_assoc
+        ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C}
+  [inst_1 : HomotopicalAlgebra.CategoryWithWeakEquivalences C] (P : HomotopicalAlgebra.Cylinder A)
+  [inst_2 : CategoryTheory.Limits.HasBinaryCoproducts C] {Z : C} (h : P.symm.I ⟶ Z),
+  CategoryTheory.CategoryStruct.comp P.symm.i h =
+    CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coprod.braiding A A).hom P.i) h
+        -> ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C}
+  [inst_1 : HomotopicalAlgebra.CategoryWithWeakEquivalences C] (P : HomotopicalAlgebra.Cylinder A)
+  [inst_2 : CategoryTheory.Limits.HasBinaryCoproducts C] {Z : C} (h : P.symm.I ⟶ Z),
+  CategoryTheory.CategoryStruct.comp P.symm.i h =
+    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coprod.braiding A A).hom
+      (CategoryTheory.CategoryStruct.comp P.i h)
+    HomotopicalAlgebra.PathObject.symm_p_assoc
+        ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C}
+  [inst_1 : HomotopicalAlgebra.CategoryWithWeakEquivalences C] (P : HomotopicalAlgebra.PathObject A)
+  [inst_2 : CategoryTheory.Limits.HasBinaryProducts C] {Z : C} (h : A ⨯ A ⟶ Z),
+  CategoryTheory.CategoryStruct.comp P.symm.p h =
+    CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.CategoryStruct.comp P.p (CategoryTheory.Limits.prod.braiding A A).hom) h
+        -> ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C}
+  [inst_1 : HomotopicalAlgebra.CategoryWithWeakEquivalences C] (P : HomotopicalAlgebra.PathObject A)
+  [inst_2 : CategoryTheory.Limits.HasBinaryProducts C] {Z : C} (h : A ⨯ A ⟶ Z),
+  CategoryTheory.CategoryStruct.comp P.symm.p h =
+    CategoryTheory.CategoryStruct.comp P.p
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.prod.braiding A A).hom h)
+    HomotopicalAlgebra.Precylinder.symm_i_assoc
+        ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C} (P : HomotopicalAlgebra.Precylinder A)
+  [inst_1 : CategoryTheory.Limits.HasBinaryCoproducts C] {Z : C} (h : P.symm.I ⟶ Z),
+  CategoryTheory.CategoryStruct.comp P.symm.i h =
+    CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coprod.braiding A A).hom P.i) h
+        -> ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C} (P : HomotopicalAlgebra.Precylinder A)
+  [inst_1 : CategoryTheory.Limits.HasBinaryCoproducts C] {Z : C} (h : P.symm.I ⟶ Z),
+  CategoryTheory.CategoryStruct.comp P.symm.i h =
+    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coprod.braiding A A).hom
+      (CategoryTheory.CategoryStruct.comp P.i h)
+    HomotopicalAlgebra.PrepathObject.symm_p_assoc
+        ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C} (P : HomotopicalAlgebra.PrepathObject A)
+  [inst_1 : CategoryTheory.Limits.HasBinaryProducts C] {Z : C} (h : A ⨯ A ⟶ Z),
+  CategoryTheory.CategoryStruct.comp P.symm.p h =
+    CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.CategoryStruct.comp P.p (CategoryTheory.Limits.prod.braiding A A).hom) h
+        -> ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C} (P : HomotopicalAlgebra.PrepathObject A)
+  [inst_1 : CategoryTheory.Limits.HasBinaryProducts C] {Z : C} (h : A ⨯ A ⟶ Z),
+  CategoryTheory.CategoryStruct.comp P.symm.p h =
+    CategoryTheory.CategoryStruct.comp P.p
+      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.prod.braiding A A).hom h)
+    HomotopyCategory.homologyFunctor_shiftMap_assoc
+        ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Preadditive C]
+  [inst_2 : CategoryTheory.CategoryWithHomology C] {K L : CochainComplex C ℤ} {n : ℤ} (f : K ⟶ L⟦n⟧) (a a' : ℤ)
+  (h : n + a = a') {Z : C}
+  (h_1 :
+    ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shift a').obj
+        ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L) ⟶
+      Z),
+  CategoryTheory.CategoryStruct.comp
+      ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap
+        (CategoryTheory.ShiftedHom.map f (HomotopyCategory.quotient C (ComplexShape.up ℤ))) a a' h)
+      h_1 =
+    CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.CategoryStruct.comp ((HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) a).hom.app K)
+        (CategoryTheory.CategoryStruct.comp
+          ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap f a a' h)
+          ((HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) a').inv.app L)))
+      h_1
+        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Preadditive C]
+  [inst_2 : CategoryTheory.CategoryWithHomology C] {K L : CochainComplex C ℤ} {n : ℤ} (f : K ⟶ L⟦n⟧) (a a' : ℤ)
+  (h : n + a = a') {Z : C}
+  (h_1 :
+    ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shift a').obj
+        ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L) ⟶
+      Z),
+  CategoryTheory.CategoryStruct.comp
+      ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap
+        (CategoryTheory.ShiftedHom.map f (HomotopyCategory.quotient C (ComplexShape.up ℤ))) a a' h)
+      h_1 =
+    CategoryTheory.CategoryStruct.comp ((HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) a).hom.app K)
+      (CategoryTheory.CategoryStruct.comp
+        ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap f a a' h)
+        (CategoryTheory.CategoryStruct.comp
+          ((HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) a').inv.app L) h_1))
+
+definition bodies changed: 24
+    CategoryTheory.Arrow.Hom.left
+    CategoryTheory.Arrow.Hom.right
+    CategoryTheory.Arrow.squareToSnd
+    CategoryTheory.instCategoryArrow
+    ComplexShape.TensorSigns.casesOn
+    ComplexShape.TensorSigns.mk.noConfusion
+    ComplexShape.TensorSigns.noConfusion
+    ComplexShape.TensorSigns.noConfusionType
+    ComplexShape.TensorSigns.recOn
+    ComplexShape.instTensorSignsIntUp
+    ComplexShape.instTensorSignsNatDown
+    ComplexShape.ε
+    HomologicalComplex.homotopyCofiber.mapArrowHom
+    HomotopyCategory.instLinear
+    HomotopyCategory.instPreadditive
+    groupCohomology.H1Iso
+    groupCohomology.H2Iso
+    groupCohomology.isoCocycles₁
+    groupCohomology.isoCocycles₂
+    groupHomology.H1Iso
+    groupHomology.H2Iso
+    groupHomology.isoCycles₁
+    groupHomology.isoCycles₂
+    instCategoryHomotopyCategory
+
+new declarations: 6
+    CategoryTheory.ShortComplex.homologyMap_comp_assoc
+    HomologicalComplex.extend.leftHomologyData.kernelFork_pt
+    HomologicalComplex.extend.leftHomologyData.kernelFork_π_app
+    HomologicalComplex.extend.rightHomologyData.cokernelCofork_pt
+    HomologicalComplex.extend.rightHomologyData.cokernelCofork_ι_app
+    HomotopyCategory.shift_homologyFunctor
+
+attributes changed: 196
+    CategoryTheory.Abelian.Ext.contravariantSequence  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.Abelian.Ext.covariantSequence  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.Abelian.LeftResolution.karoubi  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.LeftResolution.karoubi.F  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.LeftResolution.karoubi.F'  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.E  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.ccSc  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kfSc  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData  [reducibility semireducible → implicit_reducible]  (+8 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.page  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageX  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.Abelian.SpectralObject.cokernelSequenceCycles  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.cokernelSequenceCyclesE  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.cokernelSequenceE  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcycles  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcyclesE  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalFin  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalNat  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.coreE₂HomologicalNat  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.cycles  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.Abelian.SpectralObject.dCokernelSequence  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.dKernelSequence  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.dShortComplex  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.homologyDataIdId  [reducibility semireducible → implicit_reducible]  (+10 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.kernelSequenceCycles  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.kernelSequenceCyclesE  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.kernelSequenceE  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcycles  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcyclesE  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.leftHomologyDataShortComplex  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.opcycles  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.Abelian.SpectralObject.rightHomologyDataShortComplex  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.sc₁  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.sc₂  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.sc₃  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.sequenceΨ  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.Abelian.SpectralObject.shortComplex  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.shortComplexMap  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.shortComplexOpcyclesThreeδ₂Toδ₁  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData  [reducibility semireducible → implicit_reducible]  (+8 lemmas named after it now used by dsimp)
+    CategoryTheory.Abelian.extFunctorObj  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CategoryTheory.CommSq.shortComplex  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.CommSq.shortComplex'  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.ComposableArrows.homMk₂  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ComposableArrows.homMk₃  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ComposableArrows.homMk₄  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ComposableArrows.homMk₅  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.ComposableArrows.whiskerLeft  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CategoryTheory.ComposableArrows.whiskerLeftFunctor  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.ComposableArrows.δlastFunctor  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.Factorisation.forget  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CategoryTheory.Functor.mapBifunctorHomologicalComplex  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Functor.mapBifunctorHomologicalComplexObj  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    CategoryTheory.Functor.mapBinaryBicone  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CategoryTheory.Functor.mapHomologicalComplexUpToQuasiIsoLocalizerMorphism  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CategoryTheory.Functor.map₂HomologicalComplex  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.Functor.ofSequence  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CategoryTheory.Functor.shift  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.GradedObject.Monoidal.tensorUnit  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.GradedObject.mapBifunctor  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.GradedObject.mapBifunctorMapObj  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.Idempotents.FunctorExtension₁.obj  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.Idempotents.functorExtension₁  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CategoryTheory.Idempotents.functorExtension₂  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.Limits.BinaryBicones.functoriality  [reducibility semireducible → implicit_reducible]  (+6 lemmas named after it now used by dsimp)
+    CategoryTheory.Localization.SmallShiftedHom  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.MorphismProperty.Localization'  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.MorphismProperty.Q'  [reducibility semireducible → implicit_reducible]
+    CategoryTheory.Pretriangulated.Triangle.invRotate  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    CategoryTheory.Pretriangulated.Triangle.rotate  [reducibility semireducible → implicit_reducible]  (+6 lemmas named after it now used by dsimp)
+    CategoryTheory.Pretriangulated.Triangle.shiftFunctor  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    CategoryTheory.Pretriangulated.Triangle.π₁  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CategoryTheory.Pretriangulated.Triangle.π₂  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CategoryTheory.Pretriangulated.Triangle.π₃  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CategoryTheory.Pretriangulated.TriangleMorphism.comp  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.Pretriangulated.contractibleTriangle  [reducibility semireducible → implicit_reducible]  (+6 lemmas named after it now used by dsimp)
+    CategoryTheory.Pretriangulated.triangleMorphismId  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CategoryTheory.ShortComplex.toComposableArrows  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CategoryTheory.SpectralSequence.pageFunctor  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    ChainComplex.alternatingConst  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    ChainComplex.cochainComplexEquivalence  [reducibility semireducible → implicit_reducible]
+    ChainComplex.mk  [reducibility semireducible → implicit_reducible]
+    ChainComplex.mkAux  [reducibility semireducible → implicit_reducible]
+    ChainComplex.truncate  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CochainComplex.ConnectData.X  [reducibility semireducible → implicit_reducible]
+    CochainComplex.ConnectData.cochainComplex  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cochain.leftShiftAddEquiv  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cochain.rightShiftAddEquiv  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cochain.shiftAddHom  [reducibility semireducible → implicit_reducible]
+    CochainComplex.HomComplex.Cocycle  [reducibility semireducible → implicit_reducible]
+    CochainComplex.HomComplex.Cocycle.comp_coe  [now used by `dsimp`]
+    CochainComplex.HomComplex.Cocycle.equivHom  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cocycle.homOf  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cocycle.leftShift  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cocycle.leftUnshift  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cocycle.mk  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cocycle.ofHom  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cocycle.postcomp_coe  [now used by `dsimp`]
+    CochainComplex.HomComplex.Cocycle.precomp_coe  [now used by `dsimp`]
+    CochainComplex.HomComplex.Cocycle.rightShift  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cocycle.rightUnshift  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cocycle.shift  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cocycle.toCochainAddMonoidHom  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.Cocycle.toCochainLinearMap  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    CochainComplex.HomComplex.leftHomologyData_i_hom_apply  [now used by `dsimp`]
+    CochainComplex.HomComplex.linearLeftHomologyData_i_hom_apply  [now used by `dsimp`]
+    CochainComplex.cm5b.I  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    CochainComplex.mappingCocone.triangle  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CochainComplex.mappingCone.map  [reducibility semireducible → implicit_reducible]
+    CochainComplex.mappingCone.triangleRotateShortComplex  [reducibility semireducible → implicit_reducible]  (+5 lemmas named after it now used by dsimp)
+    CochainComplex.mappingCone.trianglehMapOfHomotopy  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    CochainComplex.mappingConeCompTriangle  [reducibility semireducible → implicit_reducible]  (+6 lemmas named after it now used by dsimp)
+    CochainComplex.mappingConeCompTriangleh  [reducibility semireducible → implicit_reducible]
+    CochainComplex.opEquivalence  [reducibility semireducible → implicit_reducible]
+    CochainComplex.triangleOfDegreewiseSplit  [reducibility semireducible → implicit_reducible]  (+6 lemmas named after it now used by dsimp)
+    CochainComplex.truncate  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    ComplexShape.Embedding.extendFunctor  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    ComplexShape.Embedding.mk'  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.Embedding.op  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.Embedding.restrictionFunctor  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    ComplexShape.Embedding.truncGE'Functor  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    ComplexShape.Embedding.truncGEFunctor  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    ComplexShape.Embedding.truncLE'Functor  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    ComplexShape.Embedding.truncLEFunctor  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    ComplexShape.down'  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.embeddingDown'Add  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.embeddingDownIntUpInt  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.embeddingDownNat  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.embeddingUp'Add  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.embeddingUpIntDownInt  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.embeddingUpIntGE  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.embeddingUpIntLE  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.embeddingUpNat  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.r  [reducibility semireducible → implicit_reducible]
+    ComplexShape.up  [reducibility semireducible → implicit_reducible]  (likewise ComplexShape.down, generated from it)  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.up'  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    DerivedCategory.triangleOfSES  [reducibility semireducible → implicit_reducible]  (+6 lemmas named after it now used by dsimp)
+    Fin.castSuccFunctor  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    HomologicalComplex.HomologySequence.snakeInput  [reducibility semireducible → implicit_reducible]  (+7 lemmas named after it now used by dsimp)
+    HomologicalComplex.alternatingConst  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    HomologicalComplex.dgoToHomologicalComplex  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    HomologicalComplex.extend.X  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex.extend.homologyData  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    HomologicalComplex.extend.homologyData'  [reducibility semireducible → implicit_reducible]  (+9 lemmas named after it now used by dsimp)
+    HomologicalComplex.extend.leftHomologyData  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomologicalComplex.extend.leftHomologyData.cokernelCofork  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex.extend.leftHomologyData.kernelFork  [reducibility semireducible → implicit_reducible; −simp-unfold]
+    HomologicalComplex.extend.rightHomologyData  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomologicalComplex.extend.rightHomologyData.cokernelCofork  [reducibility semireducible → implicit_reducible; −simp-unfold]
+    HomologicalComplex.homologicalComplexToDGO  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    HomologicalComplex.liftFunctorObjectProperty  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    HomologicalComplex.liftObjectProperty  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    HomologicalComplex.opEquivalence  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomologicalComplex.precylinder  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomologicalComplex.prepathObject  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomologicalComplex.restrictionMap  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    HomologicalComplex.shortComplexTruncLE  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    HomologicalComplex.single  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex.truncGE  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex.truncGE'  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex.truncGE'.homologyData  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex.truncGE.rightHomologyMapData  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    HomologicalComplex.truncLE  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex.truncLE'  [reducibility semireducible → implicit_reducible]
+    HomologicalComplex₂.flip  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    HomologicalComplex₂.flipEquivalence  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomologicalComplex₂.flipFunctor  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    HomologicalComplex₂.homMk  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
+    HomologicalComplex₂.ofGradedObject  [reducibility semireducible → implicit_reducible]  (+3 lemmas named after it now used by dsimp)
+    HomologicalComplex₂.toGradedObject  [reducibility semireducible → implicit_reducible]
+    HomotopicalAlgebra.Cylinder.ofFactorizationData  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.Cylinder.symm  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.Cylinder.trans  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.PathObject.ofFactorizationData  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.PathObject.symm  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.PathObject.trans  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.Precylinder.map  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.Precylinder.op  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.Precylinder.symm  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.Precylinder.toFullSubcategory  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.Precylinder.trans  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.Precylinder.unop  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.PrepathObject.map  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.PrepathObject.op  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.PrepathObject.symm  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.PrepathObject.toFullSubcategory  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.PrepathObject.trans  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.PrepathObject.unop  [reducibility semireducible → implicit_reducible]  (+4 lemmas named after it now used by dsimp)
+    HomotopicalAlgebra.cofibrations  [reducibility semireducible → implicit_reducible]
+    HomotopicalAlgebra.fibrations  [reducibility semireducible → implicit_reducible]
+    HomotopicalAlgebra.weakEquivalences  [reducibility semireducible → implicit_reducible]
+    HomotopyCategory  [reducibility semireducible → reducible]
+    HomotopyCategory.composableArrowsFunctor  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+    HomotopyCategory.isoOfHomotopyEquiv  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)
+
+docstrings changed: 1
+    HomotopicalAlgebra.Precylinder.unop  [reworded]
+
+instances renamed without a deprecated alias: 1
+    ComplexShape.Embedding.instIsRelIffMk'  [now ComplexShape.Embedding.IsRelIff.mk']
+
+proofs changed (statement unchanged): 182
+    CategoryTheory.Abelian.Ext.biprod_ext
+    CategoryTheory.Abelian.Ext.comp_mapExactFunctor
+    CategoryTheory.Abelian.Ext.comp_mk₀_id
+    CategoryTheory.Abelian.Ext.id_mapExactFunctor
+    CategoryTheory.Abelian.Ext.mapExactFunctor_comp_mk₀_natTransApp
+    CategoryTheory.Abelian.Ext.mapExactFunctor_extClass
+    CategoryTheory.Abelian.Ext.mk₀_bijective
+    CategoryTheory.Abelian.Ext.mk₀_comp_mk₀
+    CategoryTheory.Abelian.Ext.mk₀_id_comp
+    CategoryTheory.Abelian.Ext.subsingleton_of_injective
+    CategoryTheory.Abelian.Ext.subsingleton_of_projective
+    CategoryTheory.Abelian.LeftResolution.instEpiKaroubiAppπ
+    CategoryTheory.Abelian.LeftResolution.instEpiKaroubiAppπ'
+    CategoryTheory.Abelian.LeftResolution.instPreservesZeroMorphismsFReduced
+    CategoryTheory.Abelian.LeftResolution.instPreservesZeroMorphismsKaroubiF
+    CategoryTheory.Abelian.LeftResolution.instPreservesZeroMorphismsKaroubiFKaroubi
+    CategoryTheory.Abelian.LeftResolution.karoubi.π_app_toKaroubi_obj
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.fac
+    CategoryTheory.Abelian.SpectralObject.cyclesIsoH_inv
+    CategoryTheory.Abelian.SpectralObject.cyclesIso_inv_cyclesMap
+    CategoryTheory.Abelian.SpectralObject.instHasSpectralSequenceEIntProdIntCoreE₂Cohomological
+    CategoryTheory.Abelian.SpectralObject.instHasSpectralSequenceEIntProdNatCoreE₂CohomologicalNat
+    CategoryTheory.Abelian.SpectralObject.instHasSpectralSequenceEIntProdNatCoreE₂HomologicalNat
+    CategoryTheory.Abelian.SpectralObject.leftHomologyDataShortComplex_f'
+    CategoryTheory.Abelian.SpectralObject.opcyclesIsoH_hom
+    CategoryTheory.Abelian.SpectralObject.opcyclesIso_hom_δFromOpcycles
+    CategoryTheory.Abelian.SpectralObject.opcyclesMap_opcyclesIso_hom
+    CategoryTheory.Abelian.SpectralObject.rightHomologyDataShortComplex_g'
+    CategoryTheory.Abelian.SpectralObject.spectralSequence_iso
+    CategoryTheory.Abelian.SpectralObject.δToCycles_cyclesIso_inv
+    CategoryTheory.Abelian.SpectralObject.πE_ιE
+    CategoryTheory.Arrow.mk_eq_mk_iff
+    CategoryTheory.ComposableArrows.ext₂_of_arrow
+    CategoryTheory.GradedObject.Monoidal.triangle
+    CategoryTheory.GradedObject.ι_mapBifunctorMapMap
+    CategoryTheory.IsPullback.mono_shortComplex'_f
+    CategoryTheory.IsPushout.epi_shortComplex_g
+    CategoryTheory.Limits.BinaryBicones.functoriality_full
+    CategoryTheory.ShortComplex.ShortExact.extClass_naturality
+    CategoryTheory.ShortComplex.isComplex_toComposableArrows
+    CategoryTheory.ShortComplex.mapToComposableArrows_comp
+    CategoryTheory.ShortComplex.mapToComposableArrows_id
+    CategoryTheory.hasExt_iff_small_ext
+    CategoryTheory.hasExt_of_enoughInjectives
+    CategoryTheory.hasExt_of_enoughProjectives
+    CategoryTheory.hasExt_of_hasDerivedCategory
+    ChainComplex.homotopyEquivalences_shortComplexF_iff_of_degreewiseSplit
+    ChainComplex.homotopyEquivalences_shortComplexG_iff_of_degreewiseSplit
+    ChainComplex.mk'_d
+    ChainComplex.nullHomotopicMap_f_succ
+    ChainComplex.nullHomotopicMap_f_zero
+    ChainComplex.single₀_map_f_zero
+    CochainComplex.ConnectData.homologyMap_map_of_eq_neg_succ
+    CochainComplex.ConnectData.homologyMap_map_of_eq_succ
+    CochainComplex.ConnectData.map_comp_map
+    CochainComplex.ConnectData.map_id
+    CochainComplex.ConnectData.shape
+    CochainComplex.HomComplex.Cochain.δ_leftUnshift
+    CochainComplex.HomComplex.Cochain.δ_rightUnshift
+    CochainComplex.HomComplex.Cocycle.equivHomShift_comp
+    CochainComplex.HomComplex.Cocycle.equivHomShift_comp_shift
+    CochainComplex.HomComplex.Cocycle.equivHomShift_smul
+    CochainComplex.HomComplex.Cocycle.homOf_ofHom_eq_self
+    CochainComplex.HomComplex.Cocycle.ofHom_homOf_eq_self
+    CochainComplex.HomComplex.Cocycle.ofHom_smul
+    CochainComplex.HomComplex.Cocycle.shiftedHomComp_equivHomShift_symm
+    CochainComplex.HomComplex.δ_ofHomotopy
+    CochainComplex.HomComplex.δ_shape
+    CochainComplex.IsKInjective.eq_δ_of_cocycle'
+    CochainComplex.MappingConeCompHomotopyEquiv.hom_inv_id
+    CochainComplex.Plus.instIsRightDerivabilityStructureInjectiveObjectInverseImageQuasiIsoMapCochainComplexPlusιLocalizerMorphism
+    CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective
+    CochainComplex.ShiftSequence.shiftIso_hom_app
+    CochainComplex.ShiftSequence.shiftIso_inv_app
+    CochainComplex.cm5b.fac
+    CochainComplex.cm5b.i_f_comp
+    CochainComplex.cm5b.instIsStrictlyGEBiprodIntMappingConeIdIOfHAddOfNat
+    CochainComplex.cochainComplex_d_succ_succ_zero
+    CochainComplex.homOfDegreewiseSplit_f
+    CochainComplex.homotopyEquivalences_shortComplexF_iff_of_splitting
+    CochainComplex.homotopyEquivalences_shortComplexG_iff_of_splitting
+    CochainComplex.homotopyUnop_hom_eq
+    CochainComplex.instIsKInjectiveObjIntShiftFunctor
+    CochainComplex.instIsKProjectiveObjIntShiftFunctor
+    CochainComplex.instIsStrictlyGEExtendNatIntEmbeddingUpNatOfNat
+    CochainComplex.instIsStrictlyLEExtendNatIntEmbeddingDownNatOfNat
+    CochainComplex.isSplitEpi_to_singleFunctor_obj_of_projective
+    CochainComplex.isSplitMono_from_singleFunctor_obj_of_injective
+    CochainComplex.mappingCocone.id_X
+    CochainComplex.mappingCocone.inl_v_desc_f
+    CochainComplex.mappingCocone.inl_v_fst_f
+    CochainComplex.mappingCocone.inr_v_descCochain_v
+    CochainComplex.mappingCocone.inr_v_desc_f
+    CochainComplex.mappingCocone.inr_v_fst_f
+    CochainComplex.mappingCocone.inr_v_snd_v
+    CochainComplex.mappingCocone.liftCochain_v_fst_f
+    CochainComplex.mappingCocone.lift_f_fst_f
+    CochainComplex.mappingCocone.lift_f_snd_v
+    CochainComplex.mappingCocone.ofHom_lift
+    CochainComplex.mappingCocone.δ_descCochain
+    CochainComplex.mappingCocone.δ_liftCochain
+    CochainComplex.mappingCone.cocycleOfDegreewiseSplit_triangleRotateShortComplexSplitting_v
+    CochainComplex.mappingCone.d_snd_v
+    CochainComplex.mappingCone.inl_v_d
+    CochainComplex.mappingCone.inl_v_desc_f
+    CochainComplex.mappingCone.inl_v_fst_v
+    CochainComplex.mappingCone.inl_v_triangle_mor₃_f
+    CochainComplex.mappingCone.inr_f_desc_f
+    CochainComplex.mappingCone.inr_f_fst_v
+    CochainComplex.mappingCone.lift_desc_f
+    CochainComplex.mappingCone.lift_f_fst_v
+    CochainComplex.mappingCone.lift_f_snd_v
+    CochainComplex.mappingCone.ofHom_desc
+    CochainComplex.mappingCone.quasiIso_descShortComplex
+    CochainComplex.mappingCone.rotateHomotopyEquiv_comm₃
+    CochainComplex.mappingCone.triangleMapOfHomotopy_comm₃
+    CochainComplex.mappingConeCompHomotopyEquiv_comm₂
+    CochainComplex.mappingConeHomOfDegreewiseSplitIso_inv_comp_triangle_mor₃
+    CochainComplex.plus_cylinder
+    CochainComplex.plus_pathObject
+    CochainComplex.quasiIsoAt_ιTruncLE
+    CochainComplex.quasiIsoAt_πTruncGE
+    CochainComplex.shiftShortComplexFunctorIso_add'_hom_app
+    CochainComplex.shift_f_comp_mappingConeHomOfDegreewiseSplitIso_inv
+    CochainComplex.single₀_map_f_zero
+    ComplexShape.Embedding.instAdditiveHomologicalComplexExtendFunctor
+    ComplexShape.Embedding.instPreservesZeroMorphismsHomologicalComplexExtendFunctor
+    ComplexShape.Embedding.instPreservesZeroMorphismsHomologicalComplexRestrictionFunctor
+    ComplexShape.instIsRelIffEmbeddingDown'Add
+    ComplexShape.instIsRelIffEmbeddingUp'Add
+    ComplexShape.instIsRelIffNatIntEmbeddingDownNat
+    ComplexShape.instIsRelIffNatIntEmbeddingUpIntGE
+    ComplexShape.instIsRelIffNatIntEmbeddingUpIntLE
+    ComplexShape.instIsRelIffNatIntEmbeddingUpNat
+    DerivedCategory.instHasZeroObject
+    DerivedCategory.isIso_iff
+    HomologicalComplex.biprodXIso_hom_fst
+    HomologicalComplex.biprodXIso_hom_snd
+    HomologicalComplex.epi_homologyMap_shortComplexTruncLE_g
+    HomologicalComplex.extend.rightHomologyData.d_comp_desc_eq_zero_iff
+    HomologicalComplex.extendCyclesIso_hom_iCycles
+    HomologicalComplex.homologyπ_extendHomologyIso_hom
+    HomologicalComplex.homologyπ_restrictionHomologyIso_hom
+    HomologicalComplex.homotopyCofiber.inlX_mapHomologicalComplexObjXIso_inv
+    HomologicalComplex.homotopyCofiber.inrX_mapHomologicalComplexObjXIso_inv
+    HomologicalComplex.homotopyEquivalences_extendMap_iff
+    HomologicalComplex.inl_biprodXIso_inv
+    HomologicalComplex.inr_biprodXIso_inv
+    HomologicalComplex.quasiIsoAt_extendMap_iff
+    HomologicalComplex.restrictionHomologyIso_inv_homologyι
+    HomologicalComplex.restrictionMap_f'
+    HomologicalComplex.restrictionToTruncGE'_naturality
+    HomologicalComplex.truncGEMap_comp
+    HomologicalComplex.truncGEMap_id
+    HomologicalComplex.truncLE'Map_f_eq_cyclesMap
+    HomologicalComplex.πTruncGE_naturality
+    HomologicalComplex₂.D₁_D₁
+    HomologicalComplex₂.D₂_D₂
+    HomologicalComplex₂.flip_totalFlipIso
+    HomologicalComplex₂.ιTotal_totalFlipIso_f_hom
+    HomologicalComplex₂.ιTotal_totalFlipIso_f_inv
+    HomotopicalAlgebra.Cylinder.instIsGoodSymmOfRespectsIsoCofibrations
+    HomotopicalAlgebra.PathObject.instIsGoodSymmOfRespectsIsoFibrations
+    HomotopicalAlgebra.Precylinder.symm_i
+    HomotopicalAlgebra.PrepathObject.symm_p
+    Homotopy.comp_nullHomotopicMap
+    Homotopy.dNext_cochainComplex
+    Homotopy.dNext_succ_chainComplex
+    Homotopy.dNext_zero_chainComplex
+    Homotopy.map_nullHomotopicMap
+    Homotopy.nullHomotopicMap_comp
+    Homotopy.nullHomotopicMap_f_eq_zero
+    Homotopy.prevD_chainComplex
+    Homotopy.prevD_succ_cochainComplex
+    Homotopy.prevD_zero_cochainComplex
+    HomotopyCategory.Plus.inverseImage_quasiIso_mapCochainComplexPlus_injectiveObjectι
+    dNext_eq_zero
+    dNext_nat
+    instQFactorsThroughHomotopyIntUp
+    prevD_comp_right
+    prevD_eq_zero
+    prevD_nat
+
+statements differing only in instance paths (T2): 54
+    CategoryTheory.Arrow.Hom.left  [pretty-prints identically (instance-path difference)]
+    CategoryTheory.Arrow.Hom.right  [pretty-prints identically (instance-path difference)]
+    CategoryTheory.Arrow.Hom.w  [pretty-prints identically (instance-path difference)]
+    CategoryTheory.Arrow.Hom.w_assoc  [pretty-prints identically (instance-path difference)]
+    CategoryTheory.Arrow.comp_left  [pretty-prints identically (instance-path difference)]
+    CategoryTheory.Arrow.comp_left_assoc  [pretty-prints identically (instance-path difference)]
+    CategoryTheory.Arrow.comp_right  [pretty-prints identically (instance-path difference)]
+    CategoryTheory.Arrow.comp_right_assoc  [pretty-prints identically (instance-path difference)]
+    CategoryTheory.Arrow.epi_right  [pretty-prints identically (instance-path difference)]
+    CategoryTheory.Arrow.hom.congr_left  [pretty-prints identically (instance-path difference)]
+    ... and 44 more (--verbose to list)
+
+auxiliary declarations realised on demand: 8
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kf.congr_simp  [removed]
+    CategoryTheory.Arrow.isoMk.congr_simp  [added]
+    CochainComplex.mappingCone.triangleMap.congr_simp  [added]
+    HomologicalComplex.homotopyCofiber.mapArrowIso.congr_simp  [added]
+    HomologicalComplex.restriction.sc'Iso.congr_simp  [added]
+    Homotopy.mkCoinductiveAux₂.congr_simp  [added]
+    Homotopy.mkInductiveAux₂.congr_simp  [added]
+    Homotopy.ofEq.congr_simp  [realised in Mathlib.Algebra.Homology.BifunctorHomotopy (was Mathlib.Algebra.Homology.HomotopyCofiber)]
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 54
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 24
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  declarations removed
+        1  declarations renamed
+        6  declarations added
+       24  statements changed (T4)
+       24  values changed
+      196  attributes changed

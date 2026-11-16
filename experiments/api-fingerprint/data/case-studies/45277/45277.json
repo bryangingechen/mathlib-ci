@@ -1,0 +1,2687 @@
+{
+ "sha": "4f2c299860eb6f36eff335e2b2b877829ad1e323",
+ "shape": "mixed: removals + statement changes + additions + attribute changes + docstring changes + instance renames",
+ "shape_key": "mixed",
+ "headline": "1 removal without deprecation; 24 statements changed; 24 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +493 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs changed.",
+ "declarations": {
+  "base": 1919,
+  "head": 1929
+ },
+ "classes": {
+  "aux": [
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kf.congr_simp",
+    "note": "removed"
+   },
+   {
+    "name": "CategoryTheory.Arrow.isoMk.congr_simp",
+    "note": "added"
+   },
+   {
+    "name": "CochainComplex.mappingCone.triangleMap.congr_simp",
+    "note": "added"
+   },
+   {
+    "name": "HomologicalComplex.homotopyCofiber.mapArrowIso.congr_simp",
+    "note": "added"
+   },
+   {
+    "name": "HomologicalComplex.restriction.sc'Iso.congr_simp",
+    "note": "added"
+   },
+   {
+    "name": "Homotopy.mkCoinductiveAux₂.congr_simp",
+    "note": "added"
+   },
+   {
+    "name": "Homotopy.mkInductiveAux₂.congr_simp",
+    "note": "added"
+   },
+   {
+    "name": "Homotopy.ofEq.congr_simp",
+    "note": "realised in Mathlib.Algebra.Homology.BifunctorHomotopy (was Mathlib.Algebra.Homology.HomotopyCofiber)",
+    "refs": [
+     "Mathlib.Algebra.Homology.BifunctorHomotopy",
+     "Mathlib.Algebra.Homology.HomotopyCofiber"
+    ]
+   }
+  ],
+  "inst-named": [
+   {
+    "name": "ComplexShape.Embedding.instIsRelIffMk'",
+    "note": "now ComplexShape.Embedding.IsRelIff.mk'",
+    "refs": [
+     "ComplexShape.Embedding.IsRelIff.mk'"
+    ]
+   }
+  ],
+  "removed": [
+   {
+    "name": "CategoryTheory.instQuiverArrow",
+    "warn": "instance removed without a deprecation; decide whether one is needed"
+   }
+  ],
+  "added": [
+   {
+    "name": "CategoryTheory.ShortComplex.homologyMap_comp_assoc"
+   },
+   {
+    "name": "HomologicalComplex.extend.leftHomologyData.kernelFork_pt"
+   },
+   {
+    "name": "HomologicalComplex.extend.leftHomologyData.kernelFork_π_app"
+   },
+   {
+    "name": "HomologicalComplex.extend.rightHomologyData.cokernelCofork_pt"
+   },
+   {
+    "name": "HomologicalComplex.extend.rightHomologyData.cokernelCofork_ι_app"
+   },
+   {
+    "name": "HomotopyCategory.shift_homologyFunctor"
+   }
+  ],
+  "proof": [
+   {
+    "name": "CategoryTheory.Abelian.Ext.biprod_ext"
+   },
+   {
+    "name": "CategoryTheory.Abelian.Ext.comp_mapExactFunctor"
+   },
+   {
+    "name": "CategoryTheory.Abelian.Ext.comp_mk₀_id"
+   },
+   {
+    "name": "CategoryTheory.Abelian.Ext.id_mapExactFunctor"
+   },
+   {
+    "name": "CategoryTheory.Abelian.Ext.mapExactFunctor_comp_mk₀_natTransApp"
+   },
+   {
+    "name": "CategoryTheory.Abelian.Ext.mapExactFunctor_extClass"
+   },
+   {
+    "name": "CategoryTheory.Abelian.Ext.mk₀_bijective"
+   },
+   {
+    "name": "CategoryTheory.Abelian.Ext.mk₀_comp_mk₀"
+   },
+   {
+    "name": "CategoryTheory.Abelian.Ext.mk₀_id_comp"
+   },
+   {
+    "name": "CategoryTheory.Abelian.Ext.subsingleton_of_injective"
+   },
+   {
+    "name": "CategoryTheory.Abelian.Ext.subsingleton_of_projective"
+   },
+   {
+    "name": "CategoryTheory.Abelian.LeftResolution.instEpiKaroubiAppπ"
+   },
+   {
+    "name": "CategoryTheory.Abelian.LeftResolution.instEpiKaroubiAppπ'"
+   },
+   {
+    "name": "CategoryTheory.Abelian.LeftResolution.instPreservesZeroMorphismsFReduced"
+   },
+   {
+    "name": "CategoryTheory.Abelian.LeftResolution.instPreservesZeroMorphismsKaroubiF"
+   },
+   {
+    "name": "CategoryTheory.Abelian.LeftResolution.instPreservesZeroMorphismsKaroubiFKaroubi"
+   },
+   {
+    "name": "CategoryTheory.Abelian.LeftResolution.karoubi.π_app_toKaroubi_obj"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.fac"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.cyclesIsoH_inv"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.cyclesIso_inv_cyclesMap"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.instHasSpectralSequenceEIntProdIntCoreE₂Cohomological"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.instHasSpectralSequenceEIntProdNatCoreE₂CohomologicalNat"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.instHasSpectralSequenceEIntProdNatCoreE₂HomologicalNat"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.leftHomologyDataShortComplex_f'"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.opcyclesIsoH_hom"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.opcyclesIso_hom_δFromOpcycles"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.opcyclesMap_opcyclesIso_hom"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.rightHomologyDataShortComplex_g'"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.spectralSequence_iso"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.δToCycles_cyclesIso_inv"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.πE_ιE"
+   },
+   {
+    "name": "CategoryTheory.Arrow.mk_eq_mk_iff"
+   },
+   {
+    "name": "CategoryTheory.ComposableArrows.ext₂_of_arrow"
+   },
+   {
+    "name": "CategoryTheory.GradedObject.Monoidal.triangle"
+   },
+   {
+    "name": "CategoryTheory.GradedObject.ι_mapBifunctorMapMap"
+   },
+   {
+    "name": "CategoryTheory.IsPullback.mono_shortComplex'_f"
+   },
+   {
+    "name": "CategoryTheory.IsPushout.epi_shortComplex_g"
+   },
+   {
+    "name": "CategoryTheory.Limits.BinaryBicones.functoriality_full"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.ShortExact.extClass_naturality"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.isComplex_toComposableArrows"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.mapToComposableArrows_comp"
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.mapToComposableArrows_id"
+   },
+   {
+    "name": "CategoryTheory.hasExt_iff_small_ext"
+   },
+   {
+    "name": "CategoryTheory.hasExt_of_enoughInjectives"
+   },
+   {
+    "name": "CategoryTheory.hasExt_of_enoughProjectives"
+   },
+   {
+    "name": "CategoryTheory.hasExt_of_hasDerivedCategory"
+   },
+   {
+    "name": "ChainComplex.homotopyEquivalences_shortComplexF_iff_of_degreewiseSplit"
+   },
+   {
+    "name": "ChainComplex.homotopyEquivalences_shortComplexG_iff_of_degreewiseSplit"
+   },
+   {
+    "name": "ChainComplex.mk'_d"
+   },
+   {
+    "name": "ChainComplex.nullHomotopicMap_f_succ"
+   },
+   {
+    "name": "ChainComplex.nullHomotopicMap_f_zero"
+   },
+   {
+    "name": "ChainComplex.single₀_map_f_zero"
+   },
+   {
+    "name": "CochainComplex.ConnectData.homologyMap_map_of_eq_neg_succ"
+   },
+   {
+    "name": "CochainComplex.ConnectData.homologyMap_map_of_eq_succ"
+   },
+   {
+    "name": "CochainComplex.ConnectData.map_comp_map"
+   },
+   {
+    "name": "CochainComplex.ConnectData.map_id"
+   },
+   {
+    "name": "CochainComplex.ConnectData.shape"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cochain.δ_leftUnshift"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cochain.δ_rightUnshift"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.equivHomShift_comp"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.equivHomShift_comp_shift"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.equivHomShift_smul"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.homOf_ofHom_eq_self"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.ofHom_homOf_eq_self"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.ofHom_smul"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.shiftedHomComp_equivHomShift_symm"
+   },
+   {
+    "name": "CochainComplex.HomComplex.δ_ofHomotopy"
+   },
+   {
+    "name": "CochainComplex.HomComplex.δ_shape"
+   },
+   {
+    "name": "CochainComplex.IsKInjective.eq_δ_of_cocycle'"
+   },
+   {
+    "name": "CochainComplex.MappingConeCompHomotopyEquiv.hom_inv_id"
+   },
+   {
+    "name": "CochainComplex.Plus.instIsRightDerivabilityStructureInjectiveObjectInverseImageQuasiIsoMapCochainComplexPlusιLocalizerMorphism"
+   },
+   {
+    "name": "CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective"
+   },
+   {
+    "name": "CochainComplex.ShiftSequence.shiftIso_hom_app"
+   },
+   {
+    "name": "CochainComplex.ShiftSequence.shiftIso_inv_app"
+   },
+   {
+    "name": "CochainComplex.cm5b.fac"
+   },
+   {
+    "name": "CochainComplex.cm5b.i_f_comp"
+   },
+   {
+    "name": "CochainComplex.cm5b.instIsStrictlyGEBiprodIntMappingConeIdIOfHAddOfNat"
+   },
+   {
+    "name": "CochainComplex.cochainComplex_d_succ_succ_zero"
+   },
+   {
+    "name": "CochainComplex.homOfDegreewiseSplit_f"
+   },
+   {
+    "name": "CochainComplex.homotopyEquivalences_shortComplexF_iff_of_splitting"
+   },
+   {
+    "name": "CochainComplex.homotopyEquivalences_shortComplexG_iff_of_splitting"
+   },
+   {
+    "name": "CochainComplex.homotopyUnop_hom_eq"
+   },
+   {
+    "name": "CochainComplex.instIsKInjectiveObjIntShiftFunctor"
+   },
+   {
+    "name": "CochainComplex.instIsKProjectiveObjIntShiftFunctor"
+   },
+   {
+    "name": "CochainComplex.instIsStrictlyGEExtendNatIntEmbeddingUpNatOfNat"
+   },
+   {
+    "name": "CochainComplex.instIsStrictlyLEExtendNatIntEmbeddingDownNatOfNat"
+   },
+   {
+    "name": "CochainComplex.isSplitEpi_to_singleFunctor_obj_of_projective"
+   },
+   {
+    "name": "CochainComplex.isSplitMono_from_singleFunctor_obj_of_injective"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.id_X"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.inl_v_desc_f"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.inl_v_fst_f"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.inr_v_descCochain_v"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.inr_v_desc_f"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.inr_v_fst_f"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.inr_v_snd_v"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.liftCochain_v_fst_f"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.lift_f_fst_f"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.lift_f_snd_v"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.ofHom_lift"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.δ_descCochain"
+   },
+   {
+    "name": "CochainComplex.mappingCocone.δ_liftCochain"
+   },
+   {
+    "name": "CochainComplex.mappingCone.cocycleOfDegreewiseSplit_triangleRotateShortComplexSplitting_v"
+   },
+   {
+    "name": "CochainComplex.mappingCone.d_snd_v"
+   },
+   {
+    "name": "CochainComplex.mappingCone.inl_v_d"
+   },
+   {
+    "name": "CochainComplex.mappingCone.inl_v_desc_f"
+   },
+   {
+    "name": "CochainComplex.mappingCone.inl_v_fst_v"
+   },
+   {
+    "name": "CochainComplex.mappingCone.inl_v_triangle_mor₃_f"
+   },
+   {
+    "name": "CochainComplex.mappingCone.inr_f_desc_f"
+   },
+   {
+    "name": "CochainComplex.mappingCone.inr_f_fst_v"
+   },
+   {
+    "name": "CochainComplex.mappingCone.lift_desc_f"
+   },
+   {
+    "name": "CochainComplex.mappingCone.lift_f_fst_v"
+   },
+   {
+    "name": "CochainComplex.mappingCone.lift_f_snd_v"
+   },
+   {
+    "name": "CochainComplex.mappingCone.ofHom_desc"
+   },
+   {
+    "name": "CochainComplex.mappingCone.quasiIso_descShortComplex"
+   },
+   {
+    "name": "CochainComplex.mappingCone.rotateHomotopyEquiv_comm₃"
+   },
+   {
+    "name": "CochainComplex.mappingCone.triangleMapOfHomotopy_comm₃"
+   },
+   {
+    "name": "CochainComplex.mappingConeCompHomotopyEquiv_comm₂"
+   },
+   {
+    "name": "CochainComplex.mappingConeHomOfDegreewiseSplitIso_inv_comp_triangle_mor₃"
+   },
+   {
+    "name": "CochainComplex.plus_cylinder"
+   },
+   {
+    "name": "CochainComplex.plus_pathObject"
+   },
+   {
+    "name": "CochainComplex.quasiIsoAt_ιTruncLE"
+   },
+   {
+    "name": "CochainComplex.quasiIsoAt_πTruncGE"
+   },
+   {
+    "name": "CochainComplex.shiftShortComplexFunctorIso_add'_hom_app"
+   },
+   {
+    "name": "CochainComplex.shift_f_comp_mappingConeHomOfDegreewiseSplitIso_inv"
+   },
+   {
+    "name": "CochainComplex.single₀_map_f_zero"
+   },
+   {
+    "name": "ComplexShape.Embedding.instAdditiveHomologicalComplexExtendFunctor"
+   },
+   {
+    "name": "ComplexShape.Embedding.instPreservesZeroMorphismsHomologicalComplexExtendFunctor"
+   },
+   {
+    "name": "ComplexShape.Embedding.instPreservesZeroMorphismsHomologicalComplexRestrictionFunctor"
+   },
+   {
+    "name": "ComplexShape.instIsRelIffEmbeddingDown'Add"
+   },
+   {
+    "name": "ComplexShape.instIsRelIffEmbeddingUp'Add"
+   },
+   {
+    "name": "ComplexShape.instIsRelIffNatIntEmbeddingDownNat"
+   },
+   {
+    "name": "ComplexShape.instIsRelIffNatIntEmbeddingUpIntGE"
+   },
+   {
+    "name": "ComplexShape.instIsRelIffNatIntEmbeddingUpIntLE"
+   },
+   {
+    "name": "ComplexShape.instIsRelIffNatIntEmbeddingUpNat"
+   },
+   {
+    "name": "DerivedCategory.instHasZeroObject"
+   },
+   {
+    "name": "DerivedCategory.isIso_iff"
+   },
+   {
+    "name": "HomologicalComplex.biprodXIso_hom_fst"
+   },
+   {
+    "name": "HomologicalComplex.biprodXIso_hom_snd"
+   },
+   {
+    "name": "HomologicalComplex.epi_homologyMap_shortComplexTruncLE_g"
+   },
+   {
+    "name": "HomologicalComplex.extend.rightHomologyData.d_comp_desc_eq_zero_iff"
+   },
+   {
+    "name": "HomologicalComplex.extendCyclesIso_hom_iCycles"
+   },
+   {
+    "name": "HomologicalComplex.homologyπ_extendHomologyIso_hom"
+   },
+   {
+    "name": "HomologicalComplex.homologyπ_restrictionHomologyIso_hom"
+   },
+   {
+    "name": "HomologicalComplex.homotopyCofiber.inlX_mapHomologicalComplexObjXIso_inv"
+   },
+   {
+    "name": "HomologicalComplex.homotopyCofiber.inrX_mapHomologicalComplexObjXIso_inv"
+   },
+   {
+    "name": "HomologicalComplex.homotopyEquivalences_extendMap_iff"
+   },
+   {
+    "name": "HomologicalComplex.inl_biprodXIso_inv"
+   },
+   {
+    "name": "HomologicalComplex.inr_biprodXIso_inv"
+   },
+   {
+    "name": "HomologicalComplex.quasiIsoAt_extendMap_iff"
+   },
+   {
+    "name": "HomologicalComplex.restrictionHomologyIso_inv_homologyι"
+   },
+   {
+    "name": "HomologicalComplex.restrictionMap_f'"
+   },
+   {
+    "name": "HomologicalComplex.restrictionToTruncGE'_naturality"
+   },
+   {
+    "name": "HomologicalComplex.truncGEMap_comp"
+   },
+   {
+    "name": "HomologicalComplex.truncGEMap_id"
+   },
+   {
+    "name": "HomologicalComplex.truncLE'Map_f_eq_cyclesMap"
+   },
+   {
+    "name": "HomologicalComplex.πTruncGE_naturality"
+   },
+   {
+    "name": "HomologicalComplex₂.D₁_D₁"
+   },
+   {
+    "name": "HomologicalComplex₂.D₂_D₂"
+   },
+   {
+    "name": "HomologicalComplex₂.flip_totalFlipIso"
+   },
+   {
+    "name": "HomologicalComplex₂.ιTotal_totalFlipIso_f_hom"
+   },
+   {
+    "name": "HomologicalComplex₂.ιTotal_totalFlipIso_f_inv"
+   },
+   {
+    "name": "HomotopicalAlgebra.Cylinder.instIsGoodSymmOfRespectsIsoCofibrations"
+   },
+   {
+    "name": "HomotopicalAlgebra.PathObject.instIsGoodSymmOfRespectsIsoFibrations"
+   },
+   {
+    "name": "HomotopicalAlgebra.Precylinder.symm_i"
+   },
+   {
+    "name": "HomotopicalAlgebra.PrepathObject.symm_p"
+   },
+   {
+    "name": "Homotopy.comp_nullHomotopicMap"
+   },
+   {
+    "name": "Homotopy.dNext_cochainComplex"
+   },
+   {
+    "name": "Homotopy.dNext_succ_chainComplex"
+   },
+   {
+    "name": "Homotopy.dNext_zero_chainComplex"
+   },
+   {
+    "name": "Homotopy.map_nullHomotopicMap"
+   },
+   {
+    "name": "Homotopy.nullHomotopicMap_comp"
+   },
+   {
+    "name": "Homotopy.nullHomotopicMap_f_eq_zero"
+   },
+   {
+    "name": "Homotopy.prevD_chainComplex"
+   },
+   {
+    "name": "Homotopy.prevD_succ_cochainComplex"
+   },
+   {
+    "name": "Homotopy.prevD_zero_cochainComplex"
+   },
+   {
+    "name": "HomotopyCategory.Plus.inverseImage_quasiIso_mapCochainComplexPlus_injectiveObjectι"
+   },
+   {
+    "name": "dNext_eq_zero"
+   },
+   {
+    "name": "dNext_nat"
+   },
+   {
+    "name": "instQFactorsThroughHomotopyIntUp"
+   },
+   {
+    "name": "prevD_comp_right"
+   },
+   {
+    "name": "prevD_eq_zero"
+   },
+   {
+    "name": "prevD_nat"
+   }
+  ],
+  "attrs": [
+   {
+    "name": "CategoryTheory.Abelian.Ext.contravariantSequence",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.Abelian.Ext.covariantSequence",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.Abelian.LeftResolution.karoubi",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.LeftResolution.karoubi_F",
+     "CategoryTheory.Abelian.LeftResolution.karoubi_π"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.LeftResolution.karoubi.F",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.LeftResolution.karoubi.F_map_f",
+     "CategoryTheory.Abelian.LeftResolution.karoubi.F_obj_X",
+     "CategoryTheory.Abelian.LeftResolution.karoubi.F_obj_p"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.LeftResolution.karoubi.F'",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.LeftResolution.karoubi.F'_map_f",
+     "CategoryTheory.Abelian.LeftResolution.karoubi.F'_obj_X",
+     "CategoryTheory.Abelian.LeftResolution.karoubi.F'_obj_p"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.E",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.ccSc",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.ccSc_X₁",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.ccSc_X₂",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.ccSc_X₃",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.ccSc_f",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.ccSc_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kfSc",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kfSc_X₁",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kfSc_X₂",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kfSc_X₃",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kfSc_f",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kfSc_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_iso_hom",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_iso_inv",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_left_H",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_left_K",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_left_π",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_right_H",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_right_Q",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_right_ι"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.SpectralSequence.page",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.page_X",
+     "CategoryTheory.Abelian.SpectralObject.SpectralSequence.page_d"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageX",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCycles",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCycles_X₁",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCycles_X₂",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCycles_X₃",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCycles_f",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCycles_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCyclesE",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCyclesE_X₁",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCyclesE_X₂",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCyclesE_X₃",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCyclesE_f",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceCyclesE_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.cokernelSequenceE",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceE_X₁",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceE_X₂",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceE_X₃",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceE_f",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceE_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcycles",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcycles_X₁",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcycles_X₂",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcycles_X₃",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcycles_f",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcycles_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcyclesE",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcyclesE_X₁",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcyclesE_X₂",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcyclesE_X₃",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcyclesE_f",
+     "CategoryTheory.Abelian.SpectralObject.cokernelSequenceOpcyclesE_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological_deg",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological_i₀",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological_i₁",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological_i₂",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological_i₃"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalFin",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalFin_deg",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalFin_i₀",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalFin_i₁",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalFin_i₂",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalFin_i₃"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalNat",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalNat_deg",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalNat_i₀",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalNat_i₁",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalNat_i₂",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalNat_i₃"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.coreE₂HomologicalNat",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.coreE₂HomologicalNat_deg",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂HomologicalNat_i₀",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂HomologicalNat_i₁",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂HomologicalNat_i₂",
+     "CategoryTheory.Abelian.SpectralObject.coreE₂HomologicalNat_i₃"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.cycles",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.dCokernelSequence",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.dCokernelSequence_X₁",
+     "CategoryTheory.Abelian.SpectralObject.dCokernelSequence_X₂",
+     "CategoryTheory.Abelian.SpectralObject.dCokernelSequence_X₃",
+     "CategoryTheory.Abelian.SpectralObject.dCokernelSequence_f",
+     "CategoryTheory.Abelian.SpectralObject.dCokernelSequence_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.dKernelSequence",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.dKernelSequence_X₁",
+     "CategoryTheory.Abelian.SpectralObject.dKernelSequence_X₂",
+     "CategoryTheory.Abelian.SpectralObject.dKernelSequence_X₃",
+     "CategoryTheory.Abelian.SpectralObject.dKernelSequence_f",
+     "CategoryTheory.Abelian.SpectralObject.dKernelSequence_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.dShortComplex",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.dShortComplex_X₁",
+     "CategoryTheory.Abelian.SpectralObject.dShortComplex_X₂",
+     "CategoryTheory.Abelian.SpectralObject.dShortComplex_X₃",
+     "CategoryTheory.Abelian.SpectralObject.dShortComplex_f",
+     "CategoryTheory.Abelian.SpectralObject.dShortComplex_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.homologyDataIdId",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.homologyDataIdId_iso_hom",
+     "CategoryTheory.Abelian.SpectralObject.homologyDataIdId_iso_inv",
+     "CategoryTheory.Abelian.SpectralObject.homologyDataIdId_left_H",
+     "CategoryTheory.Abelian.SpectralObject.homologyDataIdId_left_K",
+     "CategoryTheory.Abelian.SpectralObject.homologyDataIdId_left_i",
+     "CategoryTheory.Abelian.SpectralObject.homologyDataIdId_left_π",
+     "CategoryTheory.Abelian.SpectralObject.homologyDataIdId_right_H",
+     "CategoryTheory.Abelian.SpectralObject.homologyDataIdId_right_Q",
+     "CategoryTheory.Abelian.SpectralObject.homologyDataIdId_right_p",
+     "CategoryTheory.Abelian.SpectralObject.homologyDataIdId_right_ι"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.kernelSequenceCycles",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceCycles_X₁",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceCycles_X₂",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceCycles_X₃",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceCycles_f",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceCycles_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.kernelSequenceCyclesE",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceCyclesE_X₁",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceCyclesE_X₂",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceCyclesE_X₃",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceCyclesE_f",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceCyclesE_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.kernelSequenceE",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceE_X₁",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceE_X₂",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceE_X₃",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceE_f",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceE_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcycles",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcycles_X₁",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcycles_X₂",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcycles_X₃",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcycles_f",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcycles_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcyclesE",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcyclesE_X₁",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcyclesE_X₂",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcyclesE_X₃",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcyclesE_f",
+     "CategoryTheory.Abelian.SpectralObject.kernelSequenceOpcyclesE_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.leftHomologyDataShortComplex",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.leftHomologyDataShortComplex_H",
+     "CategoryTheory.Abelian.SpectralObject.leftHomologyDataShortComplex_K",
+     "CategoryTheory.Abelian.SpectralObject.leftHomologyDataShortComplex_i",
+     "CategoryTheory.Abelian.SpectralObject.leftHomologyDataShortComplex_π"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.opcycles",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.rightHomologyDataShortComplex",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.rightHomologyDataShortComplex_H",
+     "CategoryTheory.Abelian.SpectralObject.rightHomologyDataShortComplex_Q",
+     "CategoryTheory.Abelian.SpectralObject.rightHomologyDataShortComplex_p",
+     "CategoryTheory.Abelian.SpectralObject.rightHomologyDataShortComplex_ι"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.sc₁",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.sc₁_X₁",
+     "CategoryTheory.Abelian.SpectralObject.sc₁_X₂",
+     "CategoryTheory.Abelian.SpectralObject.sc₁_X₃",
+     "CategoryTheory.Abelian.SpectralObject.sc₁_f",
+     "CategoryTheory.Abelian.SpectralObject.sc₁_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.sc₂",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.sc₂_X₁",
+     "CategoryTheory.Abelian.SpectralObject.sc₂_X₂",
+     "CategoryTheory.Abelian.SpectralObject.sc₂_X₃",
+     "CategoryTheory.Abelian.SpectralObject.sc₂_f",
+     "CategoryTheory.Abelian.SpectralObject.sc₂_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.sc₃",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.sc₃_X₁",
+     "CategoryTheory.Abelian.SpectralObject.sc₃_X₂",
+     "CategoryTheory.Abelian.SpectralObject.sc₃_X₃",
+     "CategoryTheory.Abelian.SpectralObject.sc₃_f",
+     "CategoryTheory.Abelian.SpectralObject.sc₃_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.sequenceΨ",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.shortComplex",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.shortComplex_X₁",
+     "CategoryTheory.Abelian.SpectralObject.shortComplex_X₂",
+     "CategoryTheory.Abelian.SpectralObject.shortComplex_X₃",
+     "CategoryTheory.Abelian.SpectralObject.shortComplex_f",
+     "CategoryTheory.Abelian.SpectralObject.shortComplex_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.shortComplexMap",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.shortComplexMap_τ₁",
+     "CategoryTheory.Abelian.SpectralObject.shortComplexMap_τ₂",
+     "CategoryTheory.Abelian.SpectralObject.shortComplexMap_τ₃"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.shortComplexOpcyclesThreeδ₂Toδ₁",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.shortComplexOpcyclesThreeδ₂Toδ₁_X₁",
+     "CategoryTheory.Abelian.SpectralObject.shortComplexOpcyclesThreeδ₂Toδ₁_X₂",
+     "CategoryTheory.Abelian.SpectralObject.shortComplexOpcyclesThreeδ₂Toδ₁_X₃",
+     "CategoryTheory.Abelian.SpectralObject.shortComplexOpcyclesThreeδ₂Toδ₁_f",
+     "CategoryTheory.Abelian.SpectralObject.shortComplexOpcyclesThreeδ₂Toδ₁_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData_iso_hom",
+     "CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData_iso_inv",
+     "CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData_left_H",
+     "CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData_left_K",
+     "CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData_left_π",
+     "CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData_right_H",
+     "CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData_right_Q",
+     "CategoryTheory.Abelian.SpectralObject.spectralSequenceHomologyData_right_ι"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Abelian.extFunctorObj",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Abelian.extFunctorObj_map",
+     "CategoryTheory.Abelian.extFunctorObj_obj_coe"
+    ]
+   },
+   {
+    "name": "CategoryTheory.CommSq.shortComplex",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.CommSq.shortComplex_X₁",
+     "CategoryTheory.CommSq.shortComplex_X₂",
+     "CategoryTheory.CommSq.shortComplex_X₃",
+     "CategoryTheory.CommSq.shortComplex_f",
+     "CategoryTheory.CommSq.shortComplex_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.CommSq.shortComplex'",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.CommSq.shortComplex'_X₁",
+     "CategoryTheory.CommSq.shortComplex'_X₂",
+     "CategoryTheory.CommSq.shortComplex'_X₃",
+     "CategoryTheory.CommSq.shortComplex'_f",
+     "CategoryTheory.CommSq.shortComplex'_g"
+    ]
+   },
+   {
+    "name": "CategoryTheory.ComposableArrows.homMk₂",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ComposableArrows.homMk₃",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ComposableArrows.homMk₄",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ComposableArrows.homMk₅",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.ComposableArrows.whiskerLeft",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.ComposableArrows.whiskerLeft_map",
+     "CategoryTheory.ComposableArrows.whiskerLeft_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.ComposableArrows.whiskerLeftFunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.ComposableArrows.whiskerLeftFunctor_map_app",
+     "CategoryTheory.ComposableArrows.whiskerLeftFunctor_obj_map",
+     "CategoryTheory.ComposableArrows.whiskerLeftFunctor_obj_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.ComposableArrows.δlastFunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.ComposableArrows.δlastFunctor_map_app",
+     "CategoryTheory.ComposableArrows.δlastFunctor_obj_map",
+     "CategoryTheory.ComposableArrows.δlastFunctor_obj_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Factorisation.forget",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Factorisation.forget_map",
+     "CategoryTheory.Factorisation.forget_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Functor.mapBifunctorHomologicalComplex",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Functor.mapBifunctorHomologicalComplex_map_app_f_f",
+     "CategoryTheory.Functor.mapBifunctorHomologicalComplex_obj_map_f_f",
+     "CategoryTheory.Functor.mapBifunctorHomologicalComplex_obj_obj_X_X",
+     "CategoryTheory.Functor.mapBifunctorHomologicalComplex_obj_obj_X_d",
+     "CategoryTheory.Functor.mapBifunctorHomologicalComplex_obj_obj_d_f"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Functor.mapBifunctorHomologicalComplexObj",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Functor.mapBifunctorHomologicalComplexObj_map_f_f",
+     "CategoryTheory.Functor.mapBifunctorHomologicalComplexObj_obj_X_X",
+     "CategoryTheory.Functor.mapBifunctorHomologicalComplexObj_obj_X_d",
+     "CategoryTheory.Functor.mapBifunctorHomologicalComplexObj_obj_d_f"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Functor.mapBinaryBicone",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Functor.mapBinaryBicone_fst",
+     "CategoryTheory.Functor.mapBinaryBicone_inl",
+     "CategoryTheory.Functor.mapBinaryBicone_inr",
+     "CategoryTheory.Functor.mapBinaryBicone_pt",
+     "CategoryTheory.Functor.mapBinaryBicone_snd"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Functor.mapHomologicalComplexUpToQuasiIsoLocalizerMorphism",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Functor.mapHomologicalComplexUpToQuasiIsoLocalizerMorphism_functor"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Functor.map₂HomologicalComplex",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Functor.map₂HomologicalComplex_map_app",
+     "CategoryTheory.Functor.map₂HomologicalComplex_obj_map",
+     "CategoryTheory.Functor.map₂HomologicalComplex_obj_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Functor.ofSequence",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Functor.ofSequence_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Functor.shift",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.GradedObject.Monoidal.tensorUnit",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.GradedObject.mapBifunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.GradedObject.mapBifunctor_map_app",
+     "CategoryTheory.GradedObject.mapBifunctor_obj_map",
+     "CategoryTheory.GradedObject.mapBifunctor_obj_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.GradedObject.mapBifunctorMapObj",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.Idempotents.FunctorExtension₁.obj",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Idempotents.FunctorExtension₁.obj_map_f",
+     "CategoryTheory.Idempotents.FunctorExtension₁.obj_obj_X",
+     "CategoryTheory.Idempotents.FunctorExtension₁.obj_obj_p"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Idempotents.functorExtension₁",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Idempotents.functorExtension₁_map",
+     "CategoryTheory.Idempotents.functorExtension₁_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Idempotents.functorExtension₂",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Idempotents.functorExtension₂_obj_map_f",
+     "CategoryTheory.Idempotents.functorExtension₂_obj_obj_X",
+     "CategoryTheory.Idempotents.functorExtension₂_obj_obj_p"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Limits.BinaryBicones.functoriality",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Limits.BinaryBicones.functoriality_map_hom",
+     "CategoryTheory.Limits.BinaryBicones.functoriality_obj_fst",
+     "CategoryTheory.Limits.BinaryBicones.functoriality_obj_inl",
+     "CategoryTheory.Limits.BinaryBicones.functoriality_obj_inr",
+     "CategoryTheory.Limits.BinaryBicones.functoriality_obj_pt",
+     "CategoryTheory.Limits.BinaryBicones.functoriality_obj_snd"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Localization.SmallShiftedHom",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.MorphismProperty.Localization'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.MorphismProperty.Q'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CategoryTheory.Pretriangulated.Triangle.invRotate",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Pretriangulated.Triangle.invRotate_mor₂",
+     "CategoryTheory.Pretriangulated.Triangle.invRotate_obj₁",
+     "CategoryTheory.Pretriangulated.Triangle.invRotate_obj₂",
+     "CategoryTheory.Pretriangulated.Triangle.invRotate_obj₃"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Pretriangulated.Triangle.rotate",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Pretriangulated.Triangle.rotate_mor₁",
+     "CategoryTheory.Pretriangulated.Triangle.rotate_mor₂",
+     "CategoryTheory.Pretriangulated.Triangle.rotate_mor₃",
+     "CategoryTheory.Pretriangulated.Triangle.rotate_obj₁",
+     "CategoryTheory.Pretriangulated.Triangle.rotate_obj₂",
+     "CategoryTheory.Pretriangulated.Triangle.rotate_obj₃"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Pretriangulated.Triangle.shiftFunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Pretriangulated.Triangle.shiftFunctor_map_hom₁",
+     "CategoryTheory.Pretriangulated.Triangle.shiftFunctor_map_hom₂",
+     "CategoryTheory.Pretriangulated.Triangle.shiftFunctor_map_hom₃",
+     "CategoryTheory.Pretriangulated.Triangle.shiftFunctor_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Pretriangulated.Triangle.π₁",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Pretriangulated.Triangle.π₁_map",
+     "CategoryTheory.Pretriangulated.Triangle.π₁_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Pretriangulated.Triangle.π₂",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Pretriangulated.Triangle.π₂_map",
+     "CategoryTheory.Pretriangulated.Triangle.π₂_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Pretriangulated.Triangle.π₃",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Pretriangulated.Triangle.π₃_map",
+     "CategoryTheory.Pretriangulated.Triangle.π₃_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Pretriangulated.TriangleMorphism.comp",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Pretriangulated.TriangleMorphism.comp_hom₁",
+     "CategoryTheory.Pretriangulated.TriangleMorphism.comp_hom₂",
+     "CategoryTheory.Pretriangulated.TriangleMorphism.comp_hom₃"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Pretriangulated.contractibleTriangle",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Pretriangulated.contractibleTriangle_mor₁",
+     "CategoryTheory.Pretriangulated.contractibleTriangle_mor₂",
+     "CategoryTheory.Pretriangulated.contractibleTriangle_mor₃",
+     "CategoryTheory.Pretriangulated.contractibleTriangle_obj₁",
+     "CategoryTheory.Pretriangulated.contractibleTriangle_obj₂",
+     "CategoryTheory.Pretriangulated.contractibleTriangle_obj₃"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Pretriangulated.triangleMorphismId",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.Pretriangulated.triangleMorphismId_hom₁",
+     "CategoryTheory.Pretriangulated.triangleMorphismId_hom₂",
+     "CategoryTheory.Pretriangulated.triangleMorphismId_hom₃"
+    ]
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation_iso",
+     "CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation_left",
+     "CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation_right"
+    ]
+   },
+   {
+    "name": "CategoryTheory.ShortComplex.toComposableArrows",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.ShortComplex.toComposableArrows_map",
+     "CategoryTheory.ShortComplex.toComposableArrows_obj"
+    ]
+   },
+   {
+    "name": "CategoryTheory.SpectralSequence.pageFunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CategoryTheory.SpectralSequence.pageFunctor_map",
+     "CategoryTheory.SpectralSequence.pageFunctor_obj"
+    ]
+   },
+   {
+    "name": "ChainComplex.alternatingConst",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ChainComplex.alternatingConst_map_f",
+     "ChainComplex.alternatingConst_obj"
+    ]
+   },
+   {
+    "name": "ChainComplex.cochainComplexEquivalence",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "ChainComplex.mk",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "ChainComplex.mkAux",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "ChainComplex.truncate",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ChainComplex.truncate_map_f",
+     "ChainComplex.truncate_obj_X",
+     "ChainComplex.truncate_obj_d"
+    ]
+   },
+   {
+    "name": "CochainComplex.ConnectData.X",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CochainComplex.ConnectData.cochainComplex",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.ConnectData.cochainComplex_X",
+     "CochainComplex.ConnectData.cochainComplex_d"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cochain.leftShiftAddEquiv",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cochain.leftShiftAddEquiv_apply"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cochain.rightShiftAddEquiv",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cochain.rightShiftAddEquiv_apply"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cochain.shiftAddHom",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.comp_coe",
+    "note": "now used by `dsimp`"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.equivHom",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cocycle.equivHom_apply"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.homOf",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cocycle.homOf_f"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.leftShift",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cocycle.leftShift_coe"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.leftUnshift",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cocycle.leftUnshift_coe"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.mk",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cocycle.mk_coe"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.ofHom",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cocycle.ofHom_coe"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.postcomp_coe",
+    "note": "now used by `dsimp`"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.precomp_coe",
+    "note": "now used by `dsimp`"
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.rightShift",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cocycle.rightShift_coe"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.rightUnshift",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cocycle.rightUnshift_coe"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.shift",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cocycle.shift_coe"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.toCochainAddMonoidHom",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cocycle.toCochainAddMonoidHom_apply"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.Cocycle.toCochainLinearMap",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.HomComplex.Cocycle.toCochainLinearMap_apply"
+    ]
+   },
+   {
+    "name": "CochainComplex.HomComplex.leftHomologyData_i_hom_apply",
+    "note": "now used by `dsimp`"
+   },
+   {
+    "name": "CochainComplex.HomComplex.linearLeftHomologyData_i_hom_apply",
+    "note": "now used by `dsimp`"
+   },
+   {
+    "name": "CochainComplex.cm5b.I",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.cm5b.I_X",
+     "CochainComplex.cm5b.I_d"
+    ]
+   },
+   {
+    "name": "CochainComplex.mappingCocone.triangle",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.mappingCocone.triangle_mor₁",
+     "CochainComplex.mappingCocone.triangle_mor₂",
+     "CochainComplex.mappingCocone.triangle_obj₁",
+     "CochainComplex.mappingCocone.triangle_obj₂",
+     "CochainComplex.mappingCocone.triangle_obj₃"
+    ]
+   },
+   {
+    "name": "CochainComplex.mappingCone.map",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CochainComplex.mappingCone.triangleRotateShortComplex",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.mappingCone.triangleRotateShortComplex_X₁",
+     "CochainComplex.mappingCone.triangleRotateShortComplex_X₂",
+     "CochainComplex.mappingCone.triangleRotateShortComplex_X₃",
+     "CochainComplex.mappingCone.triangleRotateShortComplex_f",
+     "CochainComplex.mappingCone.triangleRotateShortComplex_g"
+    ]
+   },
+   {
+    "name": "CochainComplex.mappingCone.trianglehMapOfHomotopy",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.mappingCone.trianglehMapOfHomotopy_hom₁",
+     "CochainComplex.mappingCone.trianglehMapOfHomotopy_hom₂",
+     "CochainComplex.mappingCone.trianglehMapOfHomotopy_hom₃"
+    ]
+   },
+   {
+    "name": "CochainComplex.mappingConeCompTriangle",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.mappingConeCompTriangle_mor₁",
+     "CochainComplex.mappingConeCompTriangle_mor₂",
+     "CochainComplex.mappingConeCompTriangle_mor₃",
+     "CochainComplex.mappingConeCompTriangle_obj₁",
+     "CochainComplex.mappingConeCompTriangle_obj₂",
+     "CochainComplex.mappingConeCompTriangle_obj₃"
+    ]
+   },
+   {
+    "name": "CochainComplex.mappingConeCompTriangleh",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CochainComplex.opEquivalence",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "CochainComplex.triangleOfDegreewiseSplit",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.triangleOfDegreewiseSplit_mor₁",
+     "CochainComplex.triangleOfDegreewiseSplit_mor₂",
+     "CochainComplex.triangleOfDegreewiseSplit_mor₃",
+     "CochainComplex.triangleOfDegreewiseSplit_obj₁",
+     "CochainComplex.triangleOfDegreewiseSplit_obj₂",
+     "CochainComplex.triangleOfDegreewiseSplit_obj₃"
+    ]
+   },
+   {
+    "name": "CochainComplex.truncate",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "CochainComplex.truncate_map_f",
+     "CochainComplex.truncate_obj_X",
+     "CochainComplex.truncate_obj_d"
+    ]
+   },
+   {
+    "name": "ComplexShape.Embedding.extendFunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.Embedding.extendFunctor_map",
+     "ComplexShape.Embedding.extendFunctor_obj"
+    ]
+   },
+   {
+    "name": "ComplexShape.Embedding.mk'",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.Embedding.mk'_f"
+    ]
+   },
+   {
+    "name": "ComplexShape.Embedding.op",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.Embedding.op_f"
+    ]
+   },
+   {
+    "name": "ComplexShape.Embedding.restrictionFunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.Embedding.restrictionFunctor_map",
+     "ComplexShape.Embedding.restrictionFunctor_obj"
+    ]
+   },
+   {
+    "name": "ComplexShape.Embedding.truncGE'Functor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.Embedding.truncGE'Functor_map",
+     "ComplexShape.Embedding.truncGE'Functor_obj"
+    ]
+   },
+   {
+    "name": "ComplexShape.Embedding.truncGEFunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.Embedding.truncGEFunctor_map",
+     "ComplexShape.Embedding.truncGEFunctor_obj"
+    ]
+   },
+   {
+    "name": "ComplexShape.Embedding.truncLE'Functor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.Embedding.truncLE'Functor_map",
+     "ComplexShape.Embedding.truncLE'Functor_obj"
+    ]
+   },
+   {
+    "name": "ComplexShape.Embedding.truncLEFunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.Embedding.truncLEFunctor_map",
+     "ComplexShape.Embedding.truncLEFunctor_obj"
+    ]
+   },
+   {
+    "name": "ComplexShape.down'",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.down'_Rel"
+    ]
+   },
+   {
+    "name": "ComplexShape.embeddingDown'Add",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.embeddingDown'Add_f"
+    ]
+   },
+   {
+    "name": "ComplexShape.embeddingDownIntUpInt",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.embeddingDownIntUpInt_f"
+    ]
+   },
+   {
+    "name": "ComplexShape.embeddingDownNat",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.embeddingDownNat_f"
+    ]
+   },
+   {
+    "name": "ComplexShape.embeddingUp'Add",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.embeddingUp'Add_f"
+    ]
+   },
+   {
+    "name": "ComplexShape.embeddingUpIntDownInt",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.embeddingUpIntDownInt_f"
+    ]
+   },
+   {
+    "name": "ComplexShape.embeddingUpIntGE",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.embeddingUpIntGE_f"
+    ]
+   },
+   {
+    "name": "ComplexShape.embeddingUpIntLE",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.embeddingUpIntLE_f"
+    ]
+   },
+   {
+    "name": "ComplexShape.embeddingUpNat",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.embeddingUpNat_f"
+    ]
+   },
+   {
+    "name": "ComplexShape.r",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "ComplexShape.up",
+    "note": "reducibility semireducible → implicit_reducible",
+    "copies": [
+     "ComplexShape.down"
+    ],
+    "dsimp": [
+     "ComplexShape.up_Rel"
+    ]
+   },
+   {
+    "name": "ComplexShape.up'",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "ComplexShape.up'_Rel"
+    ]
+   },
+   {
+    "name": "DerivedCategory.triangleOfSES",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "DerivedCategory.triangleOfSES_mor₁",
+     "DerivedCategory.triangleOfSES_mor₂",
+     "DerivedCategory.triangleOfSES_mor₃",
+     "DerivedCategory.triangleOfSES_obj₁",
+     "DerivedCategory.triangleOfSES_obj₂",
+     "DerivedCategory.triangleOfSES_obj₃"
+    ]
+   },
+   {
+    "name": "Fin.castSuccFunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "Fin.castSuccFunctor_map",
+     "Fin.castSuccFunctor_obj"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.HomologySequence.snakeInput",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.HomologySequence.snakeInput_L₀",
+     "HomologicalComplex.HomologySequence.snakeInput_L₁",
+     "HomologicalComplex.HomologySequence.snakeInput_L₂",
+     "HomologicalComplex.HomologySequence.snakeInput_L₃",
+     "HomologicalComplex.HomologySequence.snakeInput_v₀₁",
+     "HomologicalComplex.HomologySequence.snakeInput_v₁₂",
+     "HomologicalComplex.HomologySequence.snakeInput_v₂₃"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.alternatingConst",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.alternatingConst_X",
+     "HomologicalComplex.alternatingConst_d"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.dgoToHomologicalComplex",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.dgoToHomologicalComplex_map_f",
+     "HomologicalComplex.dgoToHomologicalComplex_obj_X",
+     "HomologicalComplex.dgoToHomologicalComplex_obj_d"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.extend.X",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex.extend.homologyData",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.extend.homologyData_iso",
+     "HomologicalComplex.extend.homologyData_left",
+     "HomologicalComplex.extend.homologyData_right"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.extend.homologyData'",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.extend.homologyData'_iso",
+     "HomologicalComplex.extend.homologyData'_left_H",
+     "HomologicalComplex.extend.homologyData'_left_K",
+     "HomologicalComplex.extend.homologyData'_left_i",
+     "HomologicalComplex.extend.homologyData'_left_π",
+     "HomologicalComplex.extend.homologyData'_right_H",
+     "HomologicalComplex.extend.homologyData'_right_Q",
+     "HomologicalComplex.extend.homologyData'_right_p",
+     "HomologicalComplex.extend.homologyData'_right_ι"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.extend.leftHomologyData",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.extend.leftHomologyData_H",
+     "HomologicalComplex.extend.leftHomologyData_K",
+     "HomologicalComplex.extend.leftHomologyData_i",
+     "HomologicalComplex.extend.leftHomologyData_π"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.extend.leftHomologyData.cokernelCofork",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex.extend.leftHomologyData.kernelFork",
+    "note": "reducibility semireducible → implicit_reducible; −simp-unfold"
+   },
+   {
+    "name": "HomologicalComplex.extend.rightHomologyData",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.extend.rightHomologyData_H",
+     "HomologicalComplex.extend.rightHomologyData_Q",
+     "HomologicalComplex.extend.rightHomologyData_p",
+     "HomologicalComplex.extend.rightHomologyData_ι"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.extend.rightHomologyData.cokernelCofork",
+    "note": "reducibility semireducible → implicit_reducible; −simp-unfold"
+   },
+   {
+    "name": "HomologicalComplex.homologicalComplexToDGO",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.homologicalComplexToDGO_map_f",
+     "HomologicalComplex.homologicalComplexToDGO_obj_d",
+     "HomologicalComplex.homologicalComplexToDGO_obj_obj"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.liftFunctorObjectProperty",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.liftFunctorObjectProperty_map_f",
+     "HomologicalComplex.liftFunctorObjectProperty_obj"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.liftObjectProperty",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.liftObjectProperty_X",
+     "HomologicalComplex.liftObjectProperty_d"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.opEquivalence",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.opEquivalence_counitIso",
+     "HomologicalComplex.opEquivalence_functor",
+     "HomologicalComplex.opEquivalence_inverse",
+     "HomologicalComplex.opEquivalence_unitIso"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.precylinder",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.precylinder_I",
+     "HomologicalComplex.precylinder_i₀",
+     "HomologicalComplex.precylinder_i₁",
+     "HomologicalComplex.precylinder_π"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.prepathObject",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.prepathObject_P",
+     "HomologicalComplex.prepathObject_p₀",
+     "HomologicalComplex.prepathObject_p₁",
+     "HomologicalComplex.prepathObject_ι"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.restrictionMap",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.restrictionMap_f"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.shortComplexTruncLE",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.shortComplexTruncLE_X₁",
+     "HomologicalComplex.shortComplexTruncLE_X₂",
+     "HomologicalComplex.shortComplexTruncLE_f"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.single",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex.truncGE",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex.truncGE'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex.truncGE'.homologyData",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex.truncGE.rightHomologyMapData",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex.truncGE.rightHomologyMapData_φH",
+     "HomologicalComplex.truncGE.rightHomologyMapData_φQ"
+    ]
+   },
+   {
+    "name": "HomologicalComplex.truncLE",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex.truncLE'",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomologicalComplex₂.flip",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex₂.flip_X_X",
+     "HomologicalComplex₂.flip_X_d",
+     "HomologicalComplex₂.flip_d_f"
+    ]
+   },
+   {
+    "name": "HomologicalComplex₂.flipEquivalence",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex₂.flipEquivalence_counitIso",
+     "HomologicalComplex₂.flipEquivalence_functor",
+     "HomologicalComplex₂.flipEquivalence_inverse",
+     "HomologicalComplex₂.flipEquivalence_unitIso"
+    ]
+   },
+   {
+    "name": "HomologicalComplex₂.flipFunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex₂.flipFunctor_map_f_f",
+     "HomologicalComplex₂.flipFunctor_obj"
+    ]
+   },
+   {
+    "name": "HomologicalComplex₂.homMk",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex₂.homMk_f_f"
+    ]
+   },
+   {
+    "name": "HomologicalComplex₂.ofGradedObject",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomologicalComplex₂.ofGradedObject_X_X",
+     "HomologicalComplex₂.ofGradedObject_X_d",
+     "HomologicalComplex₂.ofGradedObject_d_f"
+    ]
+   },
+   {
+    "name": "HomologicalComplex₂.toGradedObject",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomotopicalAlgebra.Cylinder.ofFactorizationData",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.Cylinder.ofFactorizationData_I",
+     "HomotopicalAlgebra.Cylinder.ofFactorizationData_i₀",
+     "HomotopicalAlgebra.Cylinder.ofFactorizationData_i₁",
+     "HomotopicalAlgebra.Cylinder.ofFactorizationData_π"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.Cylinder.symm",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.Cylinder.symm_I",
+     "HomotopicalAlgebra.Cylinder.symm_i₀",
+     "HomotopicalAlgebra.Cylinder.symm_i₁",
+     "HomotopicalAlgebra.Cylinder.symm_π"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.Cylinder.trans",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.Cylinder.trans_I",
+     "HomotopicalAlgebra.Cylinder.trans_i₀",
+     "HomotopicalAlgebra.Cylinder.trans_i₁",
+     "HomotopicalAlgebra.Cylinder.trans_π"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.PathObject.ofFactorizationData",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.PathObject.ofFactorizationData_P",
+     "HomotopicalAlgebra.PathObject.ofFactorizationData_p₀",
+     "HomotopicalAlgebra.PathObject.ofFactorizationData_p₁",
+     "HomotopicalAlgebra.PathObject.ofFactorizationData_ι"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.PathObject.symm",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.PathObject.symm_P",
+     "HomotopicalAlgebra.PathObject.symm_p₀",
+     "HomotopicalAlgebra.PathObject.symm_p₁",
+     "HomotopicalAlgebra.PathObject.symm_ι"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.PathObject.trans",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.PathObject.trans_P",
+     "HomotopicalAlgebra.PathObject.trans_p₀",
+     "HomotopicalAlgebra.PathObject.trans_p₁",
+     "HomotopicalAlgebra.PathObject.trans_ι"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.Precylinder.map",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.Precylinder.map_I",
+     "HomotopicalAlgebra.Precylinder.map_i₀",
+     "HomotopicalAlgebra.Precylinder.map_i₁",
+     "HomotopicalAlgebra.Precylinder.map_π"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.Precylinder.op",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.Precylinder.op_P",
+     "HomotopicalAlgebra.Precylinder.op_p₀",
+     "HomotopicalAlgebra.Precylinder.op_p₁",
+     "HomotopicalAlgebra.Precylinder.op_ι"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.Precylinder.symm",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.Precylinder.symm_I",
+     "HomotopicalAlgebra.Precylinder.symm_i₀",
+     "HomotopicalAlgebra.Precylinder.symm_i₁",
+     "HomotopicalAlgebra.Precylinder.symm_π"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.Precylinder.toFullSubcategory",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.Precylinder.toFullSubcategory_I_obj",
+     "HomotopicalAlgebra.Precylinder.toFullSubcategory_i₀",
+     "HomotopicalAlgebra.Precylinder.toFullSubcategory_i₁",
+     "HomotopicalAlgebra.Precylinder.toFullSubcategory_π"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.Precylinder.trans",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.Precylinder.trans_I",
+     "HomotopicalAlgebra.Precylinder.trans_i₀",
+     "HomotopicalAlgebra.Precylinder.trans_i₁",
+     "HomotopicalAlgebra.Precylinder.trans_π"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.Precylinder.unop",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.Precylinder.unop_P",
+     "HomotopicalAlgebra.Precylinder.unop_p₀",
+     "HomotopicalAlgebra.Precylinder.unop_p₁",
+     "HomotopicalAlgebra.Precylinder.unop_ι"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.PrepathObject.map",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.PrepathObject.map_P",
+     "HomotopicalAlgebra.PrepathObject.map_p₀",
+     "HomotopicalAlgebra.PrepathObject.map_p₁",
+     "HomotopicalAlgebra.PrepathObject.map_ι"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.PrepathObject.op",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.PrepathObject.op_I",
+     "HomotopicalAlgebra.PrepathObject.op_i₀",
+     "HomotopicalAlgebra.PrepathObject.op_i₁",
+     "HomotopicalAlgebra.PrepathObject.op_π"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.PrepathObject.symm",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.PrepathObject.symm_P",
+     "HomotopicalAlgebra.PrepathObject.symm_p₀",
+     "HomotopicalAlgebra.PrepathObject.symm_p₁",
+     "HomotopicalAlgebra.PrepathObject.symm_ι"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.PrepathObject.toFullSubcategory",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.PrepathObject.toFullSubcategory_P_obj",
+     "HomotopicalAlgebra.PrepathObject.toFullSubcategory_p₀",
+     "HomotopicalAlgebra.PrepathObject.toFullSubcategory_p₁",
+     "HomotopicalAlgebra.PrepathObject.toFullSubcategory_ι"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.PrepathObject.trans",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.PrepathObject.trans_P",
+     "HomotopicalAlgebra.PrepathObject.trans_p₀",
+     "HomotopicalAlgebra.PrepathObject.trans_p₁",
+     "HomotopicalAlgebra.PrepathObject.trans_ι"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.PrepathObject.unop",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopicalAlgebra.PrepathObject.unop_I",
+     "HomotopicalAlgebra.PrepathObject.unop_i₀",
+     "HomotopicalAlgebra.PrepathObject.unop_i₁",
+     "HomotopicalAlgebra.PrepathObject.unop_π"
+    ]
+   },
+   {
+    "name": "HomotopicalAlgebra.cofibrations",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomotopicalAlgebra.fibrations",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomotopicalAlgebra.weakEquivalences",
+    "note": "reducibility semireducible → implicit_reducible"
+   },
+   {
+    "name": "HomotopyCategory",
+    "note": "reducibility semireducible → reducible"
+   },
+   {
+    "name": "HomotopyCategory.composableArrowsFunctor",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopyCategory.composableArrowsFunctor_map",
+     "HomotopyCategory.composableArrowsFunctor_obj"
+    ]
+   },
+   {
+    "name": "HomotopyCategory.isoOfHomotopyEquiv",
+    "note": "reducibility semireducible → implicit_reducible",
+    "dsimp": [
+     "HomotopyCategory.isoOfHomotopyEquiv_hom",
+     "HomotopyCategory.isoOfHomotopyEquiv_inv"
+    ]
+   }
+  ],
+  "statement": [
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_left_K",
+    "detail": "∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]\n  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)\n  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)\n  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)\n  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)\n  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)\n  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]\n  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)\n  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),\n  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀\n          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.K =\n    (CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kf X data r r' hrr' hr pq' pq'' i₀' i₀ i₁ i₂ i₃\n        hi₀' hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ hn₁' ⋯ ⋯).pt\n        -> ∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]\n  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)\n  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)\n  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)\n  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)\n  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)\n  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]\n  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)\n  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),\n  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀\n          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.K =\n    X.E (CategoryTheory.homOfLE ⋯) (CategoryTheory.homOfLE ⋯) (CategoryTheory.homOfLE ⋯) n₀ n₁ n₂ ⋯ ⋯",
+    "tier": "T4"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_left_i",
+    "detail": "∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]\n  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)\n  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)\n  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)\n  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)\n  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)\n  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]\n  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)\n  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),\n  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀\n          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.i =\n    CategoryTheory.Limits.Fork.ι\n      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kf X data r r' hrr' hr pq' pq'' i₀' i₀ i₁ i₂\n        i₃ hi₀' hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ hn₁' ⋯ ⋯)\n        -> ∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]\n  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)\n  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)\n  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)\n  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)\n  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)\n  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]\n  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)\n  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),\n  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀\n          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.i =\n    CategoryTheory.CategoryStruct.comp (X.mapFourδ₁Toδ₀' i₀' i₀ i₁ i₂ i₃ ⋯ ⋯ ⋯ ⋯ n₀ n₁ n₂ ⋯ ⋯)\n      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageXIso X data r hr pq' i₀ i₁ i₂ i₃ hi₀ hi₁ hi₂ hi₃ n₀ n₁\n          n₂ hn₁' ⋯ ⋯).inv",
+    "tier": "T4"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData_right_p",
+    "detail": "∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]\n  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)\n  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)\n  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)\n  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)\n  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)\n  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]\n  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)\n  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),\n  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀\n          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).right.p =\n    CategoryTheory.Limits.Cofork.π\n      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.cc X data r r' hrr' hr pq pq' i₀ i₁ i₂ i₃ i₃'\n        hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' ⋯ ⋯)\n        -> ∀ {C : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : CategoryTheory.Category.{v_1, u_1} C]\n  [inst_1 : CategoryTheory.Abelian C] [inst_2 : Preorder ι] (X : CategoryTheory.Abelian.SpectralObject C ι)\n  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)\n  (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq)\n  (hpq' : (c r).next pq' = pq'') (i₀' i₀ i₁ i₂ i₃ i₃' : ι) (hi₀' : i₀' = data.i₀ r' pq' ⋯) (hi₀ : i₀ = data.i₀ r pq' ⋯)\n  (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') (hi₃ : i₃ = data.i₃ r pq' ⋯) (hi₃' : i₃' = data.i₃ r' pq' ⋯)\n  (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq') [inst_3 : X.HasSpectralSequence data]\n  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_1)\n  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData._auto_3),\n  (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq' i₀' i₀\n          i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).right.p =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageXIso X data r hr pq' i₀ i₁ i₂ i₃ hi₀ hi₁ hi₂ hi₃ n₀ n₁\n          n₂ hn₁' ⋯ ⋯).hom\n      (X.mapFourδ₄Toδ₃' i₀ i₁ i₂ i₃ i₃' ⋯ ⋯ ⋯ ⋯ n₀ n₁ n₂ ⋯ ⋯)",
+    "tier": "T4"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.dHomologyData_iso_hom",
+    "detail": "∀ {C : Type u_1} {ι : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Abelian C]\n  [inst_2 : CategoryTheory.Category.{v_2, u_2} ι] (X : CategoryTheory.Abelian.SpectralObject C ι)\n  {i₀ i₁ i₂ i₃ i₄ i₅ i₆ i₇ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃) (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅)\n  (f₆ : i₅ ⟶ i₆) (f₇ : i₆ ⟶ i₇) (f₂₃ : i₁ ⟶ i₃) (h₂₃ : CategoryTheory.CategoryStruct.comp f₂ f₃ = f₂₃) (f₅₆ : i₄ ⟶ i₆)\n  (h₅₆ : CategoryTheory.CategoryStruct.comp f₅ f₆ = f₅₆) (n₀ n₁ n₂ n₃ n₄ : ℤ)\n  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_1)\n  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_3)\n  (hn₃ : autoParam (n₂ + 1 = n₃) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_5)\n  (hn₄ : autoParam (n₃ + 1 = n₄) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_7),\n  (X.dHomologyData f₁ f₂ f₃ f₄ f₅ f₆ f₇ f₂₃ h₂₃ f₅₆ h₅₆ n₀ n₁ n₂ n₃ n₄ hn₁ hn₂ hn₃ hn₄).iso.hom =\n    CategoryTheory.CategoryStruct.id (X.E f₂₃ f₄ f₅₆ n₁ n₂ n₃ ⋯ ⋯)\n        -> ∀ {C : Type u_1} {ι : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Abelian C]\n  [inst_2 : CategoryTheory.Category.{v_2, u_2} ι] (X : CategoryTheory.Abelian.SpectralObject C ι)\n  {i₀ i₁ i₂ i₃ i₄ i₅ i₆ i₇ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃) (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅)\n  (f₆ : i₅ ⟶ i₆) (f₇ : i₆ ⟶ i₇) (f₂₃ : i₁ ⟶ i₃) (h₂₃ : CategoryTheory.CategoryStruct.comp f₂ f₃ = f₂₃) (f₅₆ : i₄ ⟶ i₆)\n  (h₅₆ : CategoryTheory.CategoryStruct.comp f₅ f₆ = f₅₆) (n₀ n₁ n₂ n₃ n₄ : ℤ)\n  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_1)\n  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_3)\n  (hn₃ : autoParam (n₂ + 1 = n₃) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_5)\n  (hn₄ : autoParam (n₃ + 1 = n₄) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_7),\n  (X.dHomologyData f₁ f₂ f₃ f₄ f₅ f₆ f₇ f₂₃ h₂₃ f₅₆ h₅₆ n₀ n₁ n₂ n₃ n₄ hn₁ hn₂ hn₃ hn₄).iso.hom =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.leftHomologyData\n          (X.dShortComplex f₁ f₂ f₃ f₄ f₅ f₆ f₇ n₀ n₁ n₂ n₃ n₄ ⋯ ⋯ ⋯ ⋯) ⋯.fIsKernel ⋯.gIsCokernel ⋯).H",
+    "tier": "T4"
+   },
+   {
+    "name": "CategoryTheory.Abelian.SpectralObject.dHomologyData_iso_inv",
+    "detail": "∀ {C : Type u_1} {ι : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Abelian C]\n  [inst_2 : CategoryTheory.Category.{v_2, u_2} ι] (X : CategoryTheory.Abelian.SpectralObject C ι)\n  {i₀ i₁ i₂ i₃ i₄ i₅ i₆ i₇ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃) (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅)\n  (f₆ : i₅ ⟶ i₆) (f₇ : i₆ ⟶ i₇) (f₂₃ : i₁ ⟶ i₃) (h₂₃ : CategoryTheory.CategoryStruct.comp f₂ f₃ = f₂₃) (f₅₆ : i₄ ⟶ i₆)\n  (h₅₆ : CategoryTheory.CategoryStruct.comp f₅ f₆ = f₅₆) (n₀ n₁ n₂ n₃ n₄ : ℤ)\n  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_1)\n  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_3)\n  (hn₃ : autoParam (n₂ + 1 = n₃) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_5)\n  (hn₄ : autoParam (n₃ + 1 = n₄) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_7),\n  (X.dHomologyData f₁ f₂ f₃ f₄ f₅ f₆ f₇ f₂₃ h₂₃ f₅₆ h₅₆ n₀ n₁ n₂ n₃ n₄ hn₁ hn₂ hn₃ hn₄).iso.inv =\n    CategoryTheory.CategoryStruct.id (X.E f₂₃ f₄ f₅₆ n₁ n₂ n₃ ⋯ ⋯)\n        -> ∀ {C : Type u_1} {ι : Type u_2} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Abelian C]\n  [inst_2 : CategoryTheory.Category.{v_2, u_2} ι] (X : CategoryTheory.Abelian.SpectralObject C ι)\n  {i₀ i₁ i₂ i₃ i₄ i₅ i₆ i₇ : ι} (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃) (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅)\n  (f₆ : i₅ ⟶ i₆) (f₇ : i₆ ⟶ i₇) (f₂₃ : i₁ ⟶ i₃) (h₂₃ : CategoryTheory.CategoryStruct.comp f₂ f₃ = f₂₃) (f₅₆ : i₄ ⟶ i₆)\n  (h₅₆ : CategoryTheory.CategoryStruct.comp f₅ f₆ = f₅₆) (n₀ n₁ n₂ n₃ n₄ : ℤ)\n  (hn₁ : autoParam (n₀ + 1 = n₁) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_1)\n  (hn₂ : autoParam (n₁ + 1 = n₂) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_3)\n  (hn₃ : autoParam (n₂ + 1 = n₃) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_5)\n  (hn₄ : autoParam (n₃ + 1 = n₄) CategoryTheory.Abelian.SpectralObject.dHomologyData._auto_7),\n  (X.dHomologyData f₁ f₂ f₃ f₄ f₅ f₆ f₇ f₂₃ h₂₃ f₅₆ h₅₆ n₀ n₁ n₂ n₃ n₄ hn₁ hn₂ hn₃ hn₄).iso.inv =\n    CategoryTheory.CategoryStruct.id\n      (CategoryTheory.ShortComplex.HomologyData.ofEpiMonoFactorisation.leftHomologyData\n          (X.dShortComplex f₁ f₂ f₃ f₄ f₅ f₆ f₇ n₀ n₁ n₂ n₃ n₄ ⋯ ⋯ ⋯ ⋯) ⋯.fIsKernel ⋯.gIsCokernel ⋯).H",
+    "tier": "T4"
+   },
+   {
+    "name": "CochainComplex.mappingConeCompTriangle_mor₃_naturality_assoc",
+    "detail": "∀ {C : Type u_1} [inst : CategoryTheory.Category.{v, u_1} C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasBinaryBiproducts C] {X₁ X₂ X₃ : CochainComplex C ℤ} (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃)\n  {Y₁ Y₂ Y₃ : CochainComplex C ℤ} (f' : Y₁ ⟶ Y₂) (g' : Y₂ ⟶ Y₃)\n  (φ : CategoryTheory.ComposableArrows.mk₂ f g ⟶ CategoryTheory.ComposableArrows.mk₂ f' g') {Z : CochainComplex C ℤ}\n  (h : (CochainComplex.mappingConeCompTriangle f' g').obj₁⟦1⟧ ⟶ Z),\n  CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.CategoryStruct.comp (CochainComplex.mappingCone.map g g' (φ.app 1) (φ.app 2) ⋯)\n        (CochainComplex.mappingConeCompTriangle f' g').mor₃)\n      h =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.CategoryStruct.comp (CochainComplex.mappingConeCompTriangle f g).mor₃\n        (CochainComplex.mappingCone.map f f' (φ.app 0) (φ.app 1) ⋯⟦1⟧'))\n      h\n        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v, u_1} C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasBinaryBiproducts C] {X₁ X₂ X₃ : CochainComplex C ℤ} (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃)\n  {Y₁ Y₂ Y₃ : CochainComplex C ℤ} (f' : Y₁ ⟶ Y₂) (g' : Y₂ ⟶ Y₃)\n  (φ : CategoryTheory.ComposableArrows.mk₂ f g ⟶ CategoryTheory.ComposableArrows.mk₂ f' g') {Z : CochainComplex C ℤ}\n  (h : (CochainComplex.mappingConeCompTriangle f' g').obj₁⟦1⟧ ⟶ Z),\n  CategoryTheory.CategoryStruct.comp (CochainComplex.mappingCone.map g g' (φ.app 1) (φ.app 2) ⋯)\n      (CategoryTheory.CategoryStruct.comp (CochainComplex.mappingConeCompTriangle f' g').mor₃ h) =\n    CategoryTheory.CategoryStruct.comp (CochainComplex.mappingConeCompTriangle f g).mor₃\n      (CategoryTheory.CategoryStruct.comp (CochainComplex.mappingCone.map f f' (φ.app 0) (φ.app 1) ⋯⟦1⟧') h)",
+    "tier": "T4"
+   },
+   {
+    "name": "ComplexShape.TensorSigns.casesOn",
+    "detail": "{I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        (t : c.TensorSigns) →\n          ((ε' : Multiplicative I →* ℤˣ) →\n              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p) →\n                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n            motive t\n        -> {I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        (t : c.TensorSigns) →\n          ((ε' : Multiplicative I →* ℤˣ) →\n              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) →\n                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n            motive t",
+    "tier": "T4"
+   },
+   {
+    "name": "ComplexShape.TensorSigns.mk",
+    "detail": "{I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      (ε' : Multiplicative I →* ℤˣ) →\n        (∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n          (∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) → (∀ (p q : I), c.Rel p q → ε' q = -ε' p) → c.TensorSigns\n        -> {I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      (ε' : Multiplicative I →* ℤˣ) →\n        (∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n          (∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n            (∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) → c.TensorSigns",
+    "tier": "T4"
+   },
+   {
+    "name": "ComplexShape.TensorSigns.mk.noConfusion",
+    "detail": "{I : Type u_7} →\n  {inst : AddMonoid I} →\n    {c : ComplexShape I} →\n      {P : Sort u} →\n        {ε' : Multiplicative I →* ℤˣ} →\n          {rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →\n            {add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →\n              {ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p} →\n                {ε'' : Multiplicative I →* ℤˣ} →\n                  {rel_add' : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →\n                    {add_rel' : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →\n                      {ε'_succ' : ∀ (p q : I), c.Rel p q → ε'' q = -ε'' p} →\n                        { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ } =\n                            { ε' := ε'', rel_add := rel_add', add_rel := add_rel', ε'_succ := ε'_succ' } →\n                          (ε' ≍ ε'' → P) → P\n        -> {I : Type u_7} →\n  {inst : AddMonoid I} →\n    {c : ComplexShape I} →\n      {P : Sort u} →\n        {ε' : Multiplicative I →* ℤˣ} →\n          {rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →\n            {add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →\n              {ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)} →\n                {ε'' : Multiplicative I →* ℤˣ} →\n                  {rel_add' : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →\n                    {add_rel' : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →\n                      {ε'_succ' :\n                          ∀ (p q : I), c.Rel p q → ε'' (Multiplicative.ofAdd q) = -ε'' (Multiplicative.ofAdd p)} →\n                        { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ } =\n                            { ε' := ε'', rel_add := rel_add', add_rel := add_rel', ε'_succ := ε'_succ' } →\n                          (ε' ≍ ε'' → P) → P",
+    "tier": "T4"
+   },
+   {
+    "name": "ComplexShape.TensorSigns.rec",
+    "detail": "{I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        ((ε' : Multiplicative I →* ℤˣ) →\n            (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n              (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                (ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p) →\n                  motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n          (t : c.TensorSigns) → motive t\n        -> {I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        ((ε' : Multiplicative I →* ℤˣ) →\n            (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n              (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                (ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) →\n                  motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n          (t : c.TensorSigns) → motive t",
+    "tier": "T4"
+   },
+   {
+    "name": "ComplexShape.TensorSigns.recOn",
+    "detail": "{I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        (t : c.TensorSigns) →\n          ((ε' : Multiplicative I →* ℤˣ) →\n              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p) →\n                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n            motive t\n        -> {I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        (t : c.TensorSigns) →\n          ((ε' : Multiplicative I →* ℤˣ) →\n              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) →\n                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n            motive t",
+    "tier": "T4"
+   },
+   {
+    "name": "ComplexShape.TensorSigns.ε'_succ",
+    "detail": "∀ {I : Type u_7} {inst : AddMonoid I} {c : ComplexShape I} [self : c.TensorSigns] (p q : I),\n  c.Rel p q → (ComplexShape.TensorSigns.ε' c) q = -(ComplexShape.TensorSigns.ε' c) p\n        -> ∀ {I : Type u_7} {inst : AddMonoid I} {c : ComplexShape I} [self : c.TensorSigns] (p q : I),\n  c.Rel p q →\n    (ComplexShape.TensorSigns.ε' c) (Multiplicative.ofAdd q) = -(ComplexShape.TensorSigns.ε' c) (Multiplicative.ofAdd p)",
+    "tier": "T4"
+   },
+   {
+    "name": "DerivedCategory.shiftMap_homologyFunctor_map_Qh_assoc",
+    "detail": "∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] [inst_1 : CategoryTheory.Abelian C]\n  [inst_2 : HasDerivedCategory C] {K L : HomotopyCategory C (ComplexShape.up ℤ)} {n : ℤ} (f : K ⟶ L⟦n⟧) (a a' : ℤ)\n  (h : autoParam (n + a = a') DerivedCategory.shiftMap_homologyFunctor_map_Qh._auto_1) {Z : C}\n  (h_1 : ((DerivedCategory.homologyFunctor C 0).shift a').obj (DerivedCategory.Qh.obj L) ⟶ Z),\n  CategoryTheory.CategoryStruct.comp\n      ((DerivedCategory.homologyFunctor C 0).shiftMap (CategoryTheory.ShiftedHom.map f DerivedCategory.Qh) a a' h) h_1 =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.CategoryStruct.comp ((DerivedCategory.homologyFunctorFactorsh C a).hom.app K)\n        (CategoryTheory.CategoryStruct.comp\n          ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap f a a' h)\n          ((DerivedCategory.homologyFunctorFactorsh C a').inv.app L)))\n      h_1\n        -> ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] [inst_1 : CategoryTheory.Abelian C]\n  [inst_2 : HasDerivedCategory C] {K L : HomotopyCategory C (ComplexShape.up ℤ)} {n : ℤ} (f : K ⟶ L⟦n⟧) (a a' : ℤ)\n  (h : autoParam (n + a = a') DerivedCategory.shiftMap_homologyFunctor_map_Qh._auto_1) {Z : C}\n  (h_1 : ((DerivedCategory.homologyFunctor C 0).shift a').obj (DerivedCategory.Qh.obj L) ⟶ Z),\n  CategoryTheory.CategoryStruct.comp\n      ((DerivedCategory.homologyFunctor C 0).shiftMap (CategoryTheory.ShiftedHom.map f DerivedCategory.Qh) a a' h) h_1 =\n    CategoryTheory.CategoryStruct.comp ((DerivedCategory.homologyFunctorFactorsh C a).hom.app K)\n      (CategoryTheory.CategoryStruct.comp ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap f a a' h)\n        (CategoryTheory.CategoryStruct.comp ((DerivedCategory.homologyFunctorFactorsh C a').inv.app L) h_1))",
+    "tier": "T4"
+   },
+   {
+    "name": "HomologicalComplex.alternatingConst_iCycles_even_comp",
+    "detail": "∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel (c.prev j) j →\n    c.Rel j (c.next j) →\n      Even j →\n        CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j) φ = 0\n        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel j (c.next j) →\n    Even j → CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j) φ = 0",
+    "tier": "T4"
+   },
+   {
+    "name": "HomologicalComplex.alternatingConst_iCycles_even_comp_apply",
+    "detail": "∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel (c.prev j) j →\n    c.Rel j (c.next j) →\n      Even j →\n        ∀ {F : C → C → Type uF} {carrier : C → Type w}\n          {instFunLike : (X Y : C) → FunLike (F X Y) (carrier X) (carrier Y)}\n          [inst_4 : CategoryTheory.ConcreteCategory C F]\n          (x : carrier ((HomologicalComplex.alternatingConst A hOdd hEven hc).cycles j)),\n          (CategoryTheory.ConcreteCategory.hom φ)\n              ((CategoryTheory.ConcreteCategory.hom ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j))\n                x) =\n            (CategoryTheory.ConcreteCategory.hom 0) x\n        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel j (c.next j) →\n    Even j →\n      ∀ {F : C → C → Type uF} {carrier : C → Type w} {instFunLike : (X Y : C) → FunLike (F X Y) (carrier X) (carrier Y)}\n        [inst_4 : CategoryTheory.ConcreteCategory C F]\n        (x : carrier ((HomologicalComplex.alternatingConst A hOdd hEven hc).cycles j)),\n        (CategoryTheory.ConcreteCategory.hom φ)\n            ((CategoryTheory.ConcreteCategory.hom ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j))\n              x) =\n          (CategoryTheory.ConcreteCategory.hom 0) x",
+    "tier": "T4"
+   },
+   {
+    "name": "HomologicalComplex.alternatingConst_iCycles_even_comp_assoc",
+    "detail": "∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel (c.prev j) j →\n    c.Rel j (c.next j) →\n      Even j →\n        ∀ {Z : C} (h : A ⟶ Z),\n          CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j)\n              (CategoryTheory.CategoryStruct.comp φ h) =\n            CategoryTheory.CategoryStruct.comp 0 h\n        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel j (c.next j) →\n    Even j →\n      ∀ {Z : C} (h : A ⟶ Z),\n        CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j)\n            (CategoryTheory.CategoryStruct.comp φ h) =\n          CategoryTheory.CategoryStruct.comp 0 h",
+    "tier": "T4"
+   },
+   {
+    "name": "HomologicalComplex.alternatingConst_iCycles_odd_comp",
+    "detail": "∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel (c.prev j) j →\n    c.Rel j (c.next j) →\n      Odd j → CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j) ψ = 0\n        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel j (c.next j) →\n    Odd j → CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j) ψ = 0",
+    "tier": "T4"
+   },
+   {
+    "name": "HomologicalComplex.alternatingConst_iCycles_odd_comp_apply",
+    "detail": "∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel (c.prev j) j →\n    c.Rel j (c.next j) →\n      Odd j →\n        ∀ {F : C → C → Type uF} {carrier : C → Type w}\n          {instFunLike : (X Y : C) → FunLike (F X Y) (carrier X) (carrier Y)}\n          [inst_4 : CategoryTheory.ConcreteCategory C F]\n          (x : carrier ((HomologicalComplex.alternatingConst A hOdd hEven hc).cycles j)),\n          (CategoryTheory.ConcreteCategory.hom ψ)\n              ((CategoryTheory.ConcreteCategory.hom ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j))\n                x) =\n            (CategoryTheory.ConcreteCategory.hom 0) x\n        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel j (c.next j) →\n    Odd j →\n      ∀ {F : C → C → Type uF} {carrier : C → Type w} {instFunLike : (X Y : C) → FunLike (F X Y) (carrier X) (carrier Y)}\n        [inst_4 : CategoryTheory.ConcreteCategory C F]\n        (x : carrier ((HomologicalComplex.alternatingConst A hOdd hEven hc).cycles j)),\n        (CategoryTheory.ConcreteCategory.hom ψ)\n            ((CategoryTheory.ConcreteCategory.hom ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j))\n              x) =\n          (CategoryTheory.ConcreteCategory.hom 0) x",
+    "tier": "T4"
+   },
+   {
+    "name": "HomologicalComplex.alternatingConst_iCycles_odd_comp_assoc",
+    "detail": "∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel (c.prev j) j →\n    c.Rel j (c.next j) →\n      Odd j →\n        ∀ {Z : C} (h : A ⟶ Z),\n          CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j)\n              (CategoryTheory.CategoryStruct.comp ψ h) =\n            CategoryTheory.CategoryStruct.comp 0 h\n        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  (A : C) {φ ψ : A ⟶ A} (hOdd : CategoryTheory.CategoryStruct.comp φ ψ = 0)\n  (hEven : CategoryTheory.CategoryStruct.comp ψ φ = 0) {c : ComplexShape ℕ} [inst_2 : DecidableRel c.Rel]\n  (hc : ∀ (i j : ℕ), c.Rel i j → Odd (i + j)) [inst_3 : CategoryTheory.CategoryWithHomology C] {j : ℕ},\n  c.Rel j (c.next j) →\n    Odd j →\n      ∀ {Z : C} (h : A ⟶ Z),\n        CategoryTheory.CategoryStruct.comp ((HomologicalComplex.alternatingConst A hOdd hEven hc).iCycles j)\n            (CategoryTheory.CategoryStruct.comp ψ h) =\n          CategoryTheory.CategoryStruct.comp 0 h",
+    "tier": "T4"
+   },
+   {
+    "name": "HomotopicalAlgebra.Cylinder.symm_i_assoc",
+    "detail": "∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C}\n  [inst_1 : HomotopicalAlgebra.CategoryWithWeakEquivalences C] (P : HomotopicalAlgebra.Cylinder A)\n  [inst_2 : CategoryTheory.Limits.HasBinaryCoproducts C] {Z : C} (h : P.symm.I ⟶ Z),\n  CategoryTheory.CategoryStruct.comp P.symm.i h =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coprod.braiding A A).hom P.i) h\n        -> ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C}\n  [inst_1 : HomotopicalAlgebra.CategoryWithWeakEquivalences C] (P : HomotopicalAlgebra.Cylinder A)\n  [inst_2 : CategoryTheory.Limits.HasBinaryCoproducts C] {Z : C} (h : P.symm.I ⟶ Z),\n  CategoryTheory.CategoryStruct.comp P.symm.i h =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coprod.braiding A A).hom\n      (CategoryTheory.CategoryStruct.comp P.i h)",
+    "tier": "T4"
+   },
+   {
+    "name": "HomotopicalAlgebra.PathObject.symm_p_assoc",
+    "detail": "∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C}\n  [inst_1 : HomotopicalAlgebra.CategoryWithWeakEquivalences C] (P : HomotopicalAlgebra.PathObject A)\n  [inst_2 : CategoryTheory.Limits.HasBinaryProducts C] {Z : C} (h : A ⨯ A ⟶ Z),\n  CategoryTheory.CategoryStruct.comp P.symm.p h =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.CategoryStruct.comp P.p (CategoryTheory.Limits.prod.braiding A A).hom) h\n        -> ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C}\n  [inst_1 : HomotopicalAlgebra.CategoryWithWeakEquivalences C] (P : HomotopicalAlgebra.PathObject A)\n  [inst_2 : CategoryTheory.Limits.HasBinaryProducts C] {Z : C} (h : A ⨯ A ⟶ Z),\n  CategoryTheory.CategoryStruct.comp P.symm.p h =\n    CategoryTheory.CategoryStruct.comp P.p\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.prod.braiding A A).hom h)",
+    "tier": "T4"
+   },
+   {
+    "name": "HomotopicalAlgebra.Precylinder.symm_i_assoc",
+    "detail": "∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C} (P : HomotopicalAlgebra.Precylinder A)\n  [inst_1 : CategoryTheory.Limits.HasBinaryCoproducts C] {Z : C} (h : P.symm.I ⟶ Z),\n  CategoryTheory.CategoryStruct.comp P.symm.i h =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coprod.braiding A A).hom P.i) h\n        -> ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C} (P : HomotopicalAlgebra.Precylinder A)\n  [inst_1 : CategoryTheory.Limits.HasBinaryCoproducts C] {Z : C} (h : P.symm.I ⟶ Z),\n  CategoryTheory.CategoryStruct.comp P.symm.i h =\n    CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.coprod.braiding A A).hom\n      (CategoryTheory.CategoryStruct.comp P.i h)",
+    "tier": "T4"
+   },
+   {
+    "name": "HomotopicalAlgebra.PrepathObject.symm_p_assoc",
+    "detail": "∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C} (P : HomotopicalAlgebra.PrepathObject A)\n  [inst_1 : CategoryTheory.Limits.HasBinaryProducts C] {Z : C} (h : A ⨯ A ⟶ Z),\n  CategoryTheory.CategoryStruct.comp P.symm.p h =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.CategoryStruct.comp P.p (CategoryTheory.Limits.prod.braiding A A).hom) h\n        -> ∀ {C : Type u} [inst : CategoryTheory.Category.{v, u} C] {A : C} (P : HomotopicalAlgebra.PrepathObject A)\n  [inst_1 : CategoryTheory.Limits.HasBinaryProducts C] {Z : C} (h : A ⨯ A ⟶ Z),\n  CategoryTheory.CategoryStruct.comp P.symm.p h =\n    CategoryTheory.CategoryStruct.comp P.p\n      (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.prod.braiding A A).hom h)",
+    "tier": "T4"
+   },
+   {
+    "name": "HomotopyCategory.homologyFunctor_shiftMap_assoc",
+    "detail": "∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.CategoryWithHomology C] {K L : CochainComplex C ℤ} {n : ℤ} (f : K ⟶ L⟦n⟧) (a a' : ℤ)\n  (h : n + a = a') {Z : C}\n  (h_1 :\n    ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shift a').obj\n        ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L) ⟶\n      Z),\n  CategoryTheory.CategoryStruct.comp\n      ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap\n        (CategoryTheory.ShiftedHom.map f (HomotopyCategory.quotient C (ComplexShape.up ℤ))) a a' h)\n      h_1 =\n    CategoryTheory.CategoryStruct.comp\n      (CategoryTheory.CategoryStruct.comp ((HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) a).hom.app K)\n        (CategoryTheory.CategoryStruct.comp\n          ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap f a a' h)\n          ((HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) a').inv.app L)))\n      h_1\n        -> ∀ {C : Type u_1} [inst : CategoryTheory.Category.{v_1, u_1} C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.CategoryWithHomology C] {K L : CochainComplex C ℤ} {n : ℤ} (f : K ⟶ L⟦n⟧) (a a' : ℤ)\n  (h : n + a = a') {Z : C}\n  (h_1 :\n    ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shift a').obj\n        ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L) ⟶\n      Z),\n  CategoryTheory.CategoryStruct.comp\n      ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap\n        (CategoryTheory.ShiftedHom.map f (HomotopyCategory.quotient C (ComplexShape.up ℤ))) a a' h)\n      h_1 =\n    CategoryTheory.CategoryStruct.comp ((HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) a).hom.app K)\n      (CategoryTheory.CategoryStruct.comp\n        ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) 0).shiftMap f a a' h)\n        (CategoryTheory.CategoryStruct.comp\n          ((HomotopyCategory.homologyFunctorFactors C (ComplexShape.up ℤ) a').inv.app L) h_1))",
+    "tier": "T4"
+   }
+  ],
+  "noise-stmt": [
+   {
+    "name": "CategoryTheory.Arrow.Hom.left",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.Hom.right",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.Hom.w",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.Hom.w_assoc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.comp_left",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.comp_left_assoc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.comp_right",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.comp_right_assoc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.epi_right",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.hom.congr_left",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.hom.congr_right",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.homMk",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.homMk'",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.homMk.congr_simp",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.hom_ext",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.hom_ext_iff",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.inv_left",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.inv_left_hom_right",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.inv_right",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.isIso_hom_iff_isIso_hom_of_isIso",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.isIso_hom_iff_isIso_of_isIso",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.isIso_iff_isIso_of_isIso",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.isIso_left",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.isIso_of_isIso_left_of_isIso_right",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.isIso_right",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.leftFunc_map",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.left_hom_inv_right",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.mono_left",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.rightFunc_map",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.squareToSnd",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.squareToSnd_left",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.squareToSnd_right",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.square_from_iso_invert",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.square_to_iso_invert",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.w",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.w_assoc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.w_mk",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.w_mk_assoc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.w_mk_left",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.w_mk_left_assoc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.w_mk_right",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Arrow.w_mk_right_assoc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Functor.mapArrowFunctor_map_app",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "CategoryTheory.Functor.mapArrow_map",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "HomologicalComplex.Hom.sqFrom",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "HomologicalComplex.Hom.sqFrom_comp",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "HomologicalComplex.Hom.sqFrom_id",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "HomologicalComplex.Hom.sqTo",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "HomologicalComplex.homotopyCofiber.mapArrowHom",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "HomologicalComplex.homotopyCofiber.mapArrowHom.congr_simp",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "HomologicalComplex.homotopyCofiber.mapArrowHom_comp",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "HomologicalComplex.homotopyCofiber.mapArrowHom_comp_assoc",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "HomotopyCategory.instAdditiveHomologicalComplexQuotientHomotopicFunctor",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "HomotopyCategory.instPreadditiveQuotientHomologicalComplexHomotopic",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   }
+  ],
+  "value": [
+   {
+    "name": "CategoryTheory.Arrow.Hom.left"
+   },
+   {
+    "name": "CategoryTheory.Arrow.Hom.right"
+   },
+   {
+    "name": "CategoryTheory.Arrow.squareToSnd"
+   },
+   {
+    "name": "CategoryTheory.instCategoryArrow"
+   },
+   {
+    "name": "ComplexShape.TensorSigns.casesOn"
+   },
+   {
+    "name": "ComplexShape.TensorSigns.mk.noConfusion"
+   },
+   {
+    "name": "ComplexShape.TensorSigns.noConfusion"
+   },
+   {
+    "name": "ComplexShape.TensorSigns.noConfusionType"
+   },
+   {
+    "name": "ComplexShape.TensorSigns.recOn"
+   },
+   {
+    "name": "ComplexShape.instTensorSignsIntUp"
+   },
+   {
+    "name": "ComplexShape.instTensorSignsNatDown"
+   },
+   {
+    "name": "ComplexShape.ε"
+   },
+   {
+    "name": "HomologicalComplex.homotopyCofiber.mapArrowHom"
+   },
+   {
+    "name": "HomotopyCategory.instLinear"
+   },
+   {
+    "name": "HomotopyCategory.instPreadditive"
+   },
+   {
+    "name": "groupCohomology.H1Iso"
+   },
+   {
+    "name": "groupCohomology.H2Iso"
+   },
+   {
+    "name": "groupCohomology.isoCocycles₁"
+   },
+   {
+    "name": "groupCohomology.isoCocycles₂"
+   },
+   {
+    "name": "groupHomology.H1Iso"
+   },
+   {
+    "name": "groupHomology.H2Iso"
+   },
+   {
+    "name": "groupHomology.isoCycles₁"
+   },
+   {
+    "name": "groupHomology.isoCycles₂"
+   },
+   {
+    "name": "instCategoryHomotopyCategory"
+   }
+  ],
+  "doc": [
+   {
+    "name": "HomotopicalAlgebra.Precylinder.unop",
+    "note": "reworded"
+   }
+  ]
+ }
+}

@@ -15,10 +15,11 @@ import re
 import pytest
 from conftest import DATA_DIR
 
-from compareApi import (Delta, attach_sem, compare, headline, load, parse_date,
+from compareApi import (Delta, attach_sem, compare, headline, load, made_for, parse_date,
                         translation_partners)
 from pruneDumps import paths
 from renderDelta import render_markdown
+from stepSplit import run as step_run
 
 CASES = DATA_DIR / "case-studies"
 
@@ -410,6 +411,251 @@ def binders_and_body(s: str) -> tuple[list[str], str]:
     s = re.sub(r"\bu_\d+\b", lambda m: f"v_{us.index(m.group(0)) + 1}", s)
     binders, body = s.removeprefix("∀ ").split(", ", 1)
     return re.findall(r"[{(\[][^{}()\[\]]*[})\]]", binders), body
+
+
+def flat(s: str) -> str:
+    """A pretty-printed statement on one line."""
+    return " ".join(s.split())
+
+
+TS = "ComplexShape.TensorSigns."
+SO = "CategoryTheory.Abelian.SpectralObject."
+HC = "CochainComplex.HomComplex."
+# CI's Lean diff of names for #45277 at `4f2c299`, from its summary comment.
+CI_45277_NEW = {
+    "CategoryTheory.ShortComplex.homologyMap_comp_assoc",
+    "CochainComplex.mappingCone.triangleMap.congr_simp",
+    "ComplexShape.Embedding.IsRelIff.mk'",
+    "HomologicalComplex.extend.leftHomologyData.kernelFork_pt",
+    "HomologicalComplex.extend.leftHomologyData.kernelFork_π_app",
+    "HomologicalComplex.extend.rightHomologyData.cokernelCofork_pt",
+    "HomologicalComplex.extend.rightHomologyData.cokernelCofork_ι_app",
+    "HomologicalComplex.homotopyCofiber.mapArrowIso.congr_simp",
+    "HomologicalComplex.restriction.sc'Iso.congr_simp",
+    "Homotopy.mkCoinductiveAux₂.congr_simp",
+    "Homotopy.mkInductiveAux₂.congr_simp",
+    "HomotopyCategory.shift_homologyFunctor"}
+CI_45277_GONE = {
+    "CategoryTheory.Abelian.SpectralObject.SpectralSequence.HomologyData.kf.congr_simp",
+    "CategoryTheory.instQuiverArrow", "ComplexShape.Embedding.instIsRelIffMk'"}
+
+
+class Test45277:
+    """`chore(Algebra/Homology): remove about 500 set_option`, at `4f2c299860eb`: #44011's
+    sequel, over 110 modules. 188 definitions made `implicit_reducible`, and with them API
+    changes the description does not mention: a class field restated, a hypothesis dropped,
+    an instance removed and another named, `HomotopyCategory` made reducible, 12 definitions
+    rewritten. Of the 24 statements changed, 3 are on a line the PR changed; the rest are
+    generated. The one item, `instQuiverArrow`, needs no deprecation (`45277/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("45277")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == ("mixed: removals + statement changes + additions + attribute "
+                             "changes + docstring changes + instance renames")
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "removed": 1, "statement": 24, "value": 24, "added": 6, "attrs": 196, "doc": 1,
+            "inst-named": 1, "proof": 182, "noise-stmt": 54, "aux": 8}
+        assert [(c, it.name, it.warn) for c, it in d.warnings()] == [(
+            "removed", "CategoryTheory.instQuiverArrow",
+            "instance removed without a deprecation; decide whether one is needed")]
+        assert names_diff(d) == (13, 3)
+
+    def test_new_names_are_cis(self, d: Delta) -> None:
+        """CI's +12 −3, and `Arrow.isoMk.congr_simp`, which CI does not list: it exists at the
+        base in a module the PR does not touch, which is not dumped here."""
+        assert set(d.head) - set(d.base) == CI_45277_NEW | {"CategoryTheory.Arrow.isoMk.congr_simp"}
+        assert set(d.base) - set(d.head) == CI_45277_GONE
+        assert [(it.name, it.note) for it in d.items["inst-named"]] == [(
+            "ComplexShape.Embedding.instIsRelIffMk'", "now ComplexShape.Embedding.IsRelIff.mk'")]
+        assert {n for n in CI_45277_NEW if not n.endswith(".congr_simp")} == (
+            names_in(d, "added") | {"ComplexShape.Embedding.IsRelIff.mk'"})
+
+    def test_a_field_restated(self, d: Delta) -> None:
+        """`ε'_succ` states `ε' (.ofAdd q)` for `ε' q`. Lean's `mk`, `rec`, `casesOn`, `recOn`
+        and `mk.noConfusion` state the field, so they changed with it, and the bodies of
+        `casesOn`, `recOn`, `noConfusion`, `noConfusionType` and `mk.noConfusion`: 11 items for
+        one line, all but `ε'_succ` names that `made_for` knows Lean made."""
+        b, h = d.base[TS + "ε'_succ"]["s"], d.head[TS + "ε'_succ"]["s"]
+        assert "ofAdd" not in b and "(Multiplicative.ofAdd q) = -" in flat(h)
+        stmts = {TS + s for s in ("ε'_succ", "mk", "rec", "casesOn", "recOn", "mk.noConfusion")}
+        bodies = {TS + s for s in ("casesOn", "recOn", "noConfusion", "noConfusionType",
+                                   "mk.noConfusion")}
+        assert stmts <= names_in(d, "statement") and bodies <= names_in(d, "value")
+        assert {n for n in names_in(d, "statement") | names_in(d, "value")
+                if n.startswith(TS)} == stmts | bodies
+        made = (stmts | bodies) - {TS + "ε'_succ", TS + "mk"}
+        assert {made_for(n, d.head) for n in made} == {TS.rstrip(".")}
+        assert d.head[TS + "mk"]["k"] == "ctor"
+
+    def test_a_hypothesis_dropped(self, d: Delta) -> None:
+        """`alternatingConst_iCycles_even_comp` and `_odd_comp` drop `c.Rel (c.prev j) j`, and
+        so do their `_assoc` and `_apply` copies. Nothing called them at the base."""
+        ac = {f"HomologicalComplex.alternatingConst_iCycles_{p}{s}"
+              for p in ("even_comp", "odd_comp") for s in ("", "_assoc", "_apply")}
+        assert ac <= names_in(d, "statement")
+        for n in ac:
+            assert "c.Rel (c.prev j) j →" in flat(d.base[n]["s"]), n
+            assert "c.prev" not in d.head[n]["s"], n
+
+    def test_reassoc_lemmas_reassociated(self, d: Delta) -> None:
+        """Seven `@[reassoc]` lemmas whose source did not change were not reassociated at the
+        base, `(a ≫ b) ≫ h`, and are at the head, `a ≫ b ≫ h`: what they unfold through is
+        now `implicit_reducible`, or `HomotopyCategory` reducible."""
+        names = {"HomotopicalAlgebra.Precylinder.symm_i_assoc",
+                 "HomotopicalAlgebra.Cylinder.symm_i_assoc",
+                 "HomotopicalAlgebra.PrepathObject.symm_p_assoc",
+                 "HomotopicalAlgebra.PathObject.symm_p_assoc",
+                 "HomotopyCategory.homologyFunctor_shiftMap_assoc",
+                 "DerivedCategory.shiftMap_homologyFunctor_map_Qh_assoc",
+                 "CochainComplex.mappingConeCompTriangle_mor₃_naturality_assoc"}
+        assert names <= names_in(d, "statement")
+        # The lemmas `@[reassoc]` was written on kept their statements. The dumps are pruned
+        # to the rows that differ and those they refer to, so such a row may be absent.
+        unchanged = {n.removesuffix("_assoc") for n in names}
+        assert not unchanged & (names_in(d, "statement") | names_in(d, "noise-stmt"))
+        assert all(d.base[n]["t"] == d.head[n]["t"] for n in unchanged if n in d.base)
+        comp = "CategoryTheory.CategoryStruct.comp"
+        braiding = "(CategoryTheory.Limits.coprod.braiding A A).hom"
+        n = "HomotopicalAlgebra.Precylinder.symm_i_assoc"
+        assert flat(d.base[n]["s"]).endswith(f"= {comp} ({comp} {braiding} P.i) h")
+        assert flat(d.head[n]["s"]).endswith(f"= {comp} {braiding} ({comp} P.i h)")
+        reducible = {it.name: it.note for it in d.items["attrs"]}
+        for m in ("Precylinder.symm", "Cylinder.symm", "PrepathObject.symm", "PathObject.symm"):
+            assert reducible["HomotopicalAlgebra." + m].endswith("→ implicit_reducible"), m
+        assert reducible["CochainComplex.mappingConeCompTriangle"].endswith("→ implicit_reducible")
+        assert reducible["HomotopyCategory"] == "reducibility semireducible → reducible"
+
+    def test_simps_lemmas_restated(self, d: Delta) -> None:
+        """`homologyData`'s `simps` lemmas now unfold `kf` and `cc`; `dHomologyData`'s no longer
+        reduce the object of `𝟙`, since its `respectTransparency` option is gone.
+        `spectralSequenceHomologyData`, which had the `#adaptation_note`, kept its statements."""
+        left_k = SO + "SpectralSequence.homologyData_left_K"
+        assert "HomologyData.kf" in d.base[left_k]["s"]
+        assert "HomologyData.kf" not in d.head[left_k]["s"]
+        assert flat(d.head[left_k]["s"]).endswith(".left.K = X.E (CategoryTheory.homOfLE ⋯) "
+                                                  "(CategoryTheory.homOfLE ⋯) "
+                                                  "(CategoryTheory.homOfLE ⋯) n₀ n₁ n₂ ⋯ ⋯")
+        iso = SO + "dHomologyData_iso_hom"
+        assert flat(d.base[iso]["s"]).endswith("CategoryTheory.CategoryStruct.id "
+                                               "(X.E f₂₃ f₄ f₅₆ n₁ n₂ n₃ ⋯ ⋯)")
+        assert "ofEpiMonoFactorisation.leftHomologyData" in d.head[iso]["s"]
+        assert SO + "dHomologyData" not in names_in(d, "attrs")
+        simps = {SO + "SpectralSequence.homologyData_" + s for s in ("left_K", "left_i", "right_p")}
+        simps |= {SO + "dHomologyData_iso_" + s for s in ("hom", "inv")}
+        assert simps <= names_in(d, "statement")
+        ssh = [n for n in d.base if n.startswith(SO + "spectralSequenceHomologyData_")]
+        assert len(ssh) >= 8 and all(d.base[n]["t"] == d.head[n]["t"] for n in ssh)
+
+    def test_four_groups_of_statements(self, d: Delta) -> None:
+        assert {it.tier for it in d.items["statement"]} == {"T4"}
+        assert collections.Counter(d.base[n]["m"].rsplit(".", 1)[-1]
+                                   for n in names_in(d, "statement")) == {
+            "AlternatingConst": 6, "ComplexShapeSigns": 6, "HomologySequence": 1,
+            "ShiftSequence": 1, "Triangulated": 1, "Homology": 2, "SpectralSequence": 3,
+            "Cylinder": 2, "PathObject": 2}
+
+    def test_bodies(self, d: Delta) -> None:
+        """12 rewritten by the PR, with the same statements; 3 instances on `HomotopyCategory`
+        elaborated differently from the same source; 4 whose binders' instance path changed,
+        whose statements are T2s; 5 Lean made for `TensorSigns`."""
+        written = {"CategoryTheory.instCategoryArrow", "ComplexShape.ε",
+                   "ComplexShape.instTensorSignsIntUp", "ComplexShape.instTensorSignsNatDown"}
+        written |= {f"groupCohomology.{n}" for n in ("H1Iso", "H2Iso", "isoCocycles₁",
+                                                     "isoCocycles₂")}
+        written |= {f"groupHomology.{n}" for n in ("H1Iso", "H2Iso", "isoCycles₁", "isoCycles₂")}
+        elaborated = {"instCategoryHomotopyCategory", "HomotopyCategory.instPreadditive",
+                      "HomotopyCategory.instLinear"}
+        path = {"CategoryTheory.Arrow.Hom.left", "CategoryTheory.Arrow.Hom.right",
+                "CategoryTheory.Arrow.squareToSnd",
+                "HomologicalComplex.homotopyCofiber.mapArrowHom"}
+        made = {TS + s for s in ("casesOn", "recOn", "noConfusion", "noConfusionType",
+                                 "mk.noConfusion")}
+        assert names_in(d, "value") == written | elaborated | path | made
+        assert all(d.base[n]["t"] == d.head[n]["t"] for n in written | elaborated)
+        assert path <= names_in(d, "noise-stmt")
+
+    def test_the_arrow_instance(self, d: Delta) -> None:
+        """`instQuiverArrow` is gone into `instCategoryArrow`: 54 T2s, all instance paths, 44 in
+        `Arrow.lean`. Flagged, as any removed instance is; nothing names it. At 2a, which cannot
+        tell a removed instance from a renamed one, it is listed, and so is `instIsRelIffMk'`."""
+        assert {it.note for it in d.items["noise-stmt"]} == {
+            "pretty-prints identically (instance-path difference)"}
+        assert collections.Counter(d.base[n]["m"].rsplit(".", 1)[-1]
+                                   for n in names_in(d, "noise-stmt")) == {
+            "Arrow": 44, "HomologicalComplex": 4, "HomotopyCofiber": 4, "HomotopyCategory": 2}
+        cat = "CategoryTheory.instCategoryArrow"
+        b, h = d.base[cat], d.head[cat]
+        assert b["t"] == h["t"] and b["v"] != h["v"]
+        a = step_run(CASES / "45277" / "45277", "2026-11-14", "2a")
+        assert a.warnings() == []
+        assert {(it.name, it.note) for it in a.items["removed"]} == {
+            (n, "an instance, removed or renamed")
+            for n in ("CategoryTheory.instQuiverArrow", "ComplexShape.Embedding.instIsRelIffMk'")}
+        b2 = step_run(CASES / "45277" / "45277", "2026-11-14", "2b")
+        assert [it.name for _, it in b2.warnings()] == ["CategoryTheory.instQuiverArrow"]
+
+    def test_attribute_changes(self, d: Delta) -> None:
+        """188 definitions made `implicit_reducible`; `kernelFork` and `cokernelCofork` also
+        lose `@[simp]` for `@[simps!]`; `HomotopyCategory` made reducible; `ComplexShape.down`
+        under `up`. 5 lemmas gain `@[defeq]` because `HomComplex.Cocycle`, the type, is now
+        `implicit_reducible`. `CM5a`'s four are on private declarations, not dumped."""
+        notes = collections.Counter(it.note for it in d.items["attrs"])
+        assert notes == {"reducibility semireducible → implicit_reducible": 188,
+                         "reducibility semireducible → implicit_reducible; −simp-unfold": 2,
+                         "reducibility semireducible → reducible": 1,
+                         "now used by `dsimp`": 5}
+        by_note = collections.defaultdict(set)
+        for it in d.items["attrs"]:
+            by_note[it.note].add(it.name)
+        assert by_note["reducibility semireducible → implicit_reducible; −simp-unfold"] == {
+            "HomologicalComplex.extend.leftHomologyData.kernelFork",
+            "HomologicalComplex.extend.rightHomologyData.cokernelCofork"}
+        assert by_note["now used by `dsimp`"] == {
+            HC + n for n in ("Cocycle.comp_coe", "Cocycle.precomp_coe", "Cocycle.postcomp_coe",
+                             "leftHomologyData_i_hom_apply", "linearLeftHomologyData_i_hom_apply")}
+        assert "reducibility:[implicit_reducible]" in d.head[HC + "Cocycle"]["a"]
+        assert {it.name: it.copies for it in d.items["attrs"] if it.copies} == {
+            "ComplexShape.up": ["ComplexShape.down"]}
+        cm5a = [n for n in d.base if d.base[n]["m"].endswith("Factorizations.CM5a")]
+        assert not {n for n in names_in(d, "attrs") if n in cm5a}
+        assert not [n for n in cm5a if n.endswith((".functor", "midπ_π"))]
+
+    def test_dsimp_lemmas(self, d: Delta) -> None:
+        """499 lemmas newly `@[defeq]`, none lost: 493 listed under 149 definitions, 5 on their
+        own. The 499th, `ComplexShape.down_Rel`, is in neither: `fold_dsimp_gains` puts it
+        under `ComplexShape.down`, and `fold_copies` then folds `down` into `up` and drops
+        `down`'s lemmas with it. A bug, found here and not yet fixed."""
+        both = [n for n in d.base if n in d.head]
+        gained = {n for n in both if "defeq" in d.head[n]["a"] and "defeq" not in d.base[n]["a"]}
+        assert len(gained) == 499
+        assert not [n for n in both if "defeq" in d.base[n]["a"] and "defeq" not in d.head[n]["a"]]
+        under = {n for it in d.items["attrs"] for n in it.dsimp}
+        alone = {it.name for it in d.items["attrs"] if it.note == "now used by `dsimp`"}
+        assert len(under) == 493 and len([it for it in d.items["attrs"] if it.dsimp]) == 149
+        assert gained - under - alone == {"ComplexShape.down_Rel"}
+        assert headline(d) == (
+            "1 removal without deprecation; 24 statements changed; 24 definition bodies changed; "
+            "6 new declarations; 196 attribute changes (+1 generated copy; +493 lemmas now used "
+            "by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs "
+            "changed.")
+
+    def test_a_docstring_typo(self, d: Delta) -> None:
+        """"The pre-path object obtained" became "The pre-path object object obtained"."""
+        assert [(it.name, it.note) for it in d.items["doc"]] == [
+            ("HomotopicalAlgebra.Precylinder.unop", "reworded")]
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        """Neither reports the 24 statements or the 24 bodies: the hold-back of 2026-11-11.
+        Reporting every changed `t` (`at_step`'s step 2) would list 78, 54 of them T2s."""
+        s = step_run(CASES / "45277" / "45277", "2026-11-14", step)
+        assert {c: len(its) for c, its in s.items.items() if its} == (
+            {"aux": 8, "removed": 2, "added": 7, "attrs": 196, "doc": 1} if step == "2a" else
+            {"aux": 8, "inst-named": 1, "removed": 1, "added": 6, "attrs": 196, "doc": 1})
+        assert len(at_step("45277", "2026-11-14", 2).items["statement"]) == 78
 
 
 class Test45536:
