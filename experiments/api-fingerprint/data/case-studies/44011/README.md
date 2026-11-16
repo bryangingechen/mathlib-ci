@@ -163,10 +163,14 @@ instructions for `ShortComplex.RightHomology`.
   rewrites a subterm of its left side. The comparator could check whether an added `simp`
   lemma's left side is the head of a subterm of the lost one's, but has no terms to match
   against, only hashes and printed statements. Not proposed.
-* **84 attribute changes in a flat list** are mostly one line repeated, "reducibility
-  semireducible → implicit_reducible", 78 times across 12 modules. Grouping a class's items by
-  note when one note covers most of them would read better. Not proposed yet: one PR.
-* **The report is 25.8 KB**, every name linked.
+* **84 attribute changes, listed by module, were mostly one line repeated**, "reducibility
+  semireducible → implicit_reducible", 78 times across 12 modules, and the 6 others all fell
+  past the class's cap of 40. Since #45277 showed the same, such a class is listed by note:
+  the three notes that cover 2 each first, with their names, then "reducibility semireducible
+  → implicit_reducible (78 in 12 modules; +251 lemmas now used by `dsimp`)" as a count per
+  module (`45277/README.md`, *What it says about the tool*).
+* **The report is 15.5 KB**, every name linked; 25.8 KB before the attributes were listed by
+  note.
 
 ## Files
 

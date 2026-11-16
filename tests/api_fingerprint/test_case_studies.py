@@ -270,6 +270,18 @@ class Test44011:
         assert not {n for n in names_in(d, "attrs")
                     if n.removeprefix(SC) in ("rightHomology", "opcycles", "homology")}
 
+    def test_the_comment_lists_the_attributes_by_note(self, d: Delta) -> None:
+        """Listed by module, the 6 changes that are not "→ `implicit_reducible`" all fell past
+        the class's cap of 40. By note, they lead it, and the 78 are counted by module."""
+        s = render_markdown(d, headline(d), "0552d38155a4").split("attributes changed (84)")[1]
+        s = s.split("</details>")[0]
+        few = s.index("* reducibility implicit_reducible → semireducible (2)\n  * `" + SC + "cycles`")
+        assert few < s.index("* reducibility semireducible → reducible (2)") < s.index("* −simp (2)")
+        assert s.index("* −simp (2)") < s.index(
+            "* reducibility semireducible → implicit_reducible (78 in 12 modules; +251 lemmas "
+            "now used by `dsimp`)\n  * `Mathlib.Algebra.Homology.ShortComplex.RightHomology`: 14\n")
+        assert "more" not in s
+
     def test_new_names_are_cis(self, d: Delta) -> None:
         """The same 7 as CI's Lean diff: `L₀'`'s new `@[simps]`, and two new `@[reassoc]`."""
         assert {n.removeprefix(SC) for n in names_in(d, "added")} == {
@@ -628,6 +640,21 @@ class Test45277:
         cm5a = [n for n in d.base if d.base[n]["m"].endswith("Factorizations.CM5a")]
         assert not {n for n in names_in(d, "attrs") if n in cm5a}
         assert not [n for n in cm5a if n.endswith((".functor", "midπ_π"))]
+
+    def test_the_comment_lists_the_attributes_by_note(self, d: Delta) -> None:
+        """`HomotopyCategory` made reducible was in "…and 154 more in 51 other modules", behind
+        the 188 made `implicit_reducible`. By note, the 8 that are not lead the class, and the
+        188 are counted by module, 32 of their 65 modules within the cap."""
+        s = render_markdown(d, headline(d), "4f2c299860eb").split("attributes changed (196)")[1]
+        s = s.split("</details>")[0]
+        order = ["* reducibility semireducible → reducible (1)\n  * `HomotopyCategory`\n",
+                 "* reducibility semireducible → implicit_reducible; −simp-unfold (2)",
+                 "* now used by `dsimp` (5)",
+                 "* reducibility semireducible → implicit_reducible (188 in 65 modules; +1 "
+                 "generated copy; +494 lemmas now used by `dsimp`)\n"
+                 "  * `Mathlib.Algebra.Homology.SpectralObject.Page`: 13\n"]
+        assert [s.index(o) for o in order] == sorted(s.index(o) for o in order)
+        assert s.endswith("  * _…and 42 more in 33 other modules_\n\n")
 
     def test_dsimp_lemmas(self, d: Delta) -> None:
         """499 lemmas newly `@[defeq]`, none lost: 494 listed under 150 definitions, in 149

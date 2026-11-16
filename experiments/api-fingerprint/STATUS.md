@@ -36,7 +36,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  12 case-study recordings of 7 PRs, 351 tests. `demo/demo.html` is current; the published
+  12 case-study recordings of 7 PRs, 361 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -242,12 +242,14 @@ before making it. Commit each item when it is done, with this file updated in th
 * **What the comment says** should be easy to understand without a guide (the user,
   2026-11-15); a link to a document with fuller explanations is a last resort.
 * **For the renderer's PR: the attribute class grouped by note** (#45277; queued by the user
-  2026-11-16 for a later session). #45277's one unusual change, `HomotopyCategory` made
-  reducible, is in "…and 154 more in 51 other modules", behind 188 lines of "semireducible →
-  `implicit_reducible`"; `kernelFork`'s "−simp-unfold" shows only because its module sorts
-  early. #44011 showed the same and waited for a second PR. **Proposed:** in the attribute
-  class, the notes that cover few items first, and the note that covers most as a count per
-  module. Both recordings are the test.
+  2026-11-16). Made in the prototype 2026-11-16 (`note_groups`, `note_section`; `DESIGN.md`,
+  *Rendering*), for the renderer's PR to carry over: when the class is longer than the cap of
+  40 and one note covers more than half of it, the other notes come first, fewest items
+  first, each with its names, then the one covering most as a count per module, most first.
+  #45277's `HomotopyCategory` made reducible now leads its class, and so do #44011's 6, all
+  past the cap before. **For the user to confirm**: the layout, and the wording of the last
+  note's line, "reducibility semireducible → implicit_reducible (188 in 65 modules; +1
+  generated copy; +494 lemmas now used by `dsimp`)", with "`Module`: 13" lines under it.
 * **`a` compared across versions** (moved, above), so that a version bump of `a` does not leave attributes
   uncompared on PRs based before it (`CI_INTEGRATION.md`, *Before the comparator PR*).
   **Decided** 2026-11-12: a table of each version's tags, both sides compared on the older's.
@@ -463,6 +465,15 @@ What was made, briefly; the commits and the write-ups have the rest.
   statements and bodies are held back until steps 3 and 4, so #101 is unchanged. The
   comment's wording and the count in it, where a change of kind's are left out, **for the
   user to confirm**. 351 tests.
+* **2026-11-16: the attribute class listed by note** (`note_groups`), queued by the user.
+  When the class is longer than the cap and one note covers most of it, the other notes lead,
+  fewest items first, with their names, and the one covering most is a count per module.
+  #44011's comment shows its 6 uncommon changes, none shown before, and is 15.5 KB, not
+  25.8 KB; #45277's shows `HomotopyCategory` first, and its 2a report is 13.2 KB with names
+  linked, not 19.0 KB. No other recording moved. `headline`'s counts of copies and `dsimp`
+  lemmas are `folded_counts`, shared with the renderer. #45277's write-up said its report
+  linked every name; it links only modules, being past `LINKED_SECTION_LIMIT`, and now says
+  so. Layout and wording **for the user to confirm**. 361 tests.
 
 ## Environment
 

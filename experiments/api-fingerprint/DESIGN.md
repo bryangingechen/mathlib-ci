@@ -627,6 +627,16 @@ In CI, the step will always exit 0 (`CI_INTEGRATION.md`, *What ships*).
   gone. The modules come in the order of their first item, then by name, and the cap of 40
   counts across them: #45536's 570 deprecations, in 101 modules, show the first 40 under 8
   modules and then "…and 517 more in 93 other modules".
+* the attribute class grouped by note instead, when it is longer than the cap and one note
+  covers more than half of it (`note_groups`): flagged notes first, then the others, fewest
+  items first, each with its names under it, grouped by module as above; then the note that
+  covers most, as a count per module, the modules holding most first, with what its items
+  carry counted as the headline counts it: "reducibility semireducible → implicit_reducible
+  (188 in 65 modules; +1 generated copy; +494 lemmas now used by `dsimp`)". The cap counts
+  names and module lines alike. Making definitions `implicit_reducible` repeats one note per
+  definition, and by module alone the cap hid every other note: all 6 of #44011's, behind 78,
+  and #45277's `HomotopyCategory` made reducible, behind 188. Not when the note covering
+  most covers a flagged item, which must lead; then the class is listed as any other.
 
 ### Links to the source
 

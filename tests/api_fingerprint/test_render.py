@@ -173,8 +173,8 @@ class TestGrouping:
 
     def test_the_cap_counts_across_modules(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(renderDelta, "MAX_ITEMS_PER_CLASS", 3)
-        base = [rec(f"{m}{i}", m=f"Mathlib.{m}") for m in "ABC" for i in range(2)]
-        out = md(base, [{**r, "a": ["simp"]} for r in base])
+        base = [rec(f"{m}{i}", m=f"Mathlib.{m}", d="1") for m in "ABC" for i in range(2)]
+        out = md(base, [{**r, "d": "2"} for r in base])
         assert "* `Mathlib.A` (2)" in out and "* `Mathlib.B` (2)" in out
         assert "  * _…and 1 more_" in out and "* _…and 2 more in 1 other module_" in out
         assert "`C0`" not in out
@@ -184,6 +184,97 @@ class TestGrouping:
         head = [rec("a", m="Mathlib.A", t=2, s="Q x"), rec("b", m="Mathlib.B", t=2, s="Q y")]
         out = md(base, head)
         assert "  * `a`\n\n    ```diff\n    - P x\n    + Q x\n    ```" in out
+
+
+def attrs(rows: list[tuple[str, str, list[str], list[str]]]) -> tuple[list[dict], list[dict]]:
+    """Base and head rows for (name, module, base attributes, head attributes)."""
+    return ([rec(n, m=m, a=b) for n, m, b, _ in rows],
+            [rec(n, m=m, a=h) for n, m, _, h in rows])
+
+
+def section_of(out: str, title: str) -> str:
+    return out[out.index(f"<summary>{title}"):].split("</details>")[0]
+
+
+class TestNoteGroups:
+    """An attribute class too long to list whole, one note covering most of it, is listed by
+    note: #44011's 6 changes that were not "semireducible → `implicit_reducible`" fell past the
+    cap of 40, behind 78 that were, and so did #45277's `HomotopyCategory` made reducible."""
+
+    @pytest.fixture(autouse=True)
+    def cap(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(renderDelta, "MAX_ITEMS_PER_CLASS", 4)
+
+    def test_the_fewest_first_and_the_most_as_counts_per_module(self) -> None:
+        base, head = attrs([(f"a{i}", "Mathlib.A", [], ["simp"]) for i in range(3)]
+                           + [(f"b{i}", "Mathlib.B", [], ["simp"]) for i in range(2)]
+                           + [("e1", "Mathlib.Test", [], ["ext"]),
+                              ("e2", "Mathlib.Test", [], ["ext"]),
+                              ("z", "Mathlib.Test", ["simp"], [])])
+        s = section_of(md(base, head), "attributes changed (8)")
+        assert s.index("* −simp (1)\n  * `z`\n") < s.index("* +ext (2)\n  * `e1`\n  * `e2`\n")
+        # 3 names shown, so the cap leaves room for one module: the one holding most.
+        assert s.endswith("* +simp (5 in 2 modules)\n  * `Mathlib.A`: 3\n"
+                          "  * _…and 2 more in 1 other module_\n\n")
+        assert "— +simp" not in s and "`a0`" not in s
+
+    def test_a_flagged_note_leads(self) -> None:
+        """A `simp` lemma that `dsimp` no longer uses is flagged; its note leads, however many
+        it covers."""
+        base, head = attrs([(f"a{i}", "Mathlib.A", [], ["simp"]) for i in range(5)]
+                           + [("f1", "Mathlib.Test", ["defeq", "simp"], ["simp"]),
+                              ("f2", "Mathlib.Test", ["defeq", "simp"], ["simp"]),
+                              ("e", "Mathlib.Test", [], ["ext"])])
+        s = section_of(md(base, head), "attributes changed (8)")
+        assert s.index("* no longer used by `dsimp` (2)") < s.index("* +ext (1)")
+
+    def test_not_when_no_note_covers_most(self) -> None:
+        base, head = attrs([(f"{t}{i}", f"Mathlib.{t.upper()}", [], [t]) for t in ("simp", "ext")
+                            for i in range(3)])
+        s = section_of(md(base, head), "attributes changed (6)")
+        assert "* `Mathlib.EXT` (3)\n  * `ext0` — +ext\n" in s
+
+    def test_not_when_the_class_fits(self) -> None:
+        base, head = attrs([("a", "Mathlib.A", [], ["simp"]), ("b", "Mathlib.A", [], ["simp"]),
+                            ("z", "Mathlib.A", ["simp"], [])])
+        assert "* `z` — −simp" in section_of(md(base, head), "attributes changed (3)")
+
+    def test_not_when_the_note_covering_most_is_flagged(self) -> None:
+        base, head = attrs([(f"f{i}", "Mathlib.A", ["defeq", "simp"], ["simp"]) for i in range(5)]
+                           + [("e", "Mathlib.A", [], ["ext"])])
+        s = section_of(md(base, head), "attributes changed (6)")
+        assert "* `f0` — no longer used by `dsimp`" in s and "* _…and 2 more_" in s
+
+    def test_generated_copies_and_dsimp_lemmas_are_counted(self) -> None:
+        made = "reducibility:[implicit_reducible]"
+        rows = [(f"D{i}", "Mathlib.A", [], [made]) for i in range(4)]
+        rows += [("D0_x", "Mathlib.A", ["simp"], ["defeq", "simp"]),
+                 ("D1_x", "Mathlib.A", ["simp"], ["defeq", "simp"]),
+                 ("z", "Mathlib.A", ["simp"], [])]
+        base, head = attrs(rows)
+        base.append(rec("C0", m="Mathlib.A", g=True, x="D0"))
+        head.append(rec("C0", m="Mathlib.A", a=[made], g=True, x="D0"))
+        s = section_of(md(base, head), "attributes changed (5)")
+        assert ("* reducibility semireducible → implicit_reducible (4 in 1 module; +1 generated "
+                "copy; +2 lemmas now used by `dsimp`)\n  * `Mathlib.A`: 4\n") in s
+
+    def test_names_link_and_a_module_outside_the_diff_says_so(self) -> None:
+        base, head = attrs([(f"a{i}", "Mathlib.A", [], ["simp"]) for i in range(5)]
+                           + [("z", "Mathlib.Test", ["simp"], [])])
+        out = md(base, head, [mod("Mathlib.A", "1"), mod("Mathlib.Test", "1")],
+                 [mod("Mathlib.A", "1"), mod("Mathlib.Test", "2")], links=PR)
+        assert f"* −simp (1)\n  * [`z`]({DIFF}{anchor('Mathlib/Test.lean')})\n" in out
+        assert (f"  * [`Mathlib.A`](https://github.com/o/r/blob/{HEAD}/Mathlib/A.lean): 5 "
+                "_(a file this PR does not change)_") in out
+
+    def test_with_modules_alone_linked_the_few_are_listed_under_theirs(
+            self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(renderDelta, "LINKED_SECTION_LIMIT", 400)
+        base, head = attrs([(f"a{i}", "Mathlib.A", [], ["simp"]) for i in range(5)]
+                           + [("z", "Mathlib.Test", ["simp"], [])])
+        out = md(base, head, links=PR)
+        assert (f"* −simp (1)\n  * [`Mathlib.Test`]({DIFF}{anchor('Mathlib/Test.lean')}) (1)\n"
+                "    * `z`\n") in out
 
 
 class TestLinks:

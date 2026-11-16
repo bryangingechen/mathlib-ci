@@ -55,8 +55,8 @@ both commits:
     declarations.
   * **`HomotopyCategory`, semireducible → reducible**: `@[reducible] def`. A type synonym made
     reducible, so that instances on `CategoryTheory.Quotient (homotopic V c)` apply to it.
-    In the report it is one line among 196, and not among those the comment shows
-    (*What it says about the tool*).
+    One of 196, it was not among those the comment showed; now it leads the class, which is
+    listed by note (*What it says about the tool*).
   * **5 lemmas "now used by `dsimp`"**, listed on their own: `Cocycle.comp_coe`,
     `precomp_coe`, `postcomp_coe`, `leftHomologyData_i_hom_apply` and
     `linearLeftHomologyData_i_hom_apply`, in `HomotopyCategory.HomComplex` and
@@ -183,7 +183,8 @@ listed and not flagged.
 The comparator's 2a half, mathlib-ci #101 (`c4bb0b8`), classifies this recording as the
 prototype does at 2a (`shippedCheck.py`), nothing flagged. The prototype's report at 2a says
 "2 removals or renames without deprecation; 7 new declarations; 196 attribute changes (+1
-generated copy; +494 lemmas now used by `dsimp`); 1 docstring change", in 8.9 KB. 2b adds the
+generated copy; +494 lemmas now used by `dsimp`); 1 docstring change", in 13.2 KB with every
+name linked, 5.0 KB without links. 2b adds the
 instance rename and flags `instQuiverArrow`.
 
 **Neither says anything of the 24 statements or the 24 bodies.** That is the hold-back
@@ -226,12 +227,18 @@ master on 2026-11-14, and mathlib's bot reported new ones on 2026-11-16 at 05:21
   `ComplexShape.TensorSigns` that changed with it)_", and the JSON names them. 19 statements
   and 19 bodies are listed, and the field's diff is shown, with three more of the `@[reassoc]`
   lemmas'. No other recording moved.
-* **The one unusual reducibility change is hidden.** `HomotopyCategory` → reducible is in
-  "…and 154 more in 51 other modules", behind 188 lines of "semireducible →
-  `implicit_reducible`". `kernelFork`'s "−simp-unfold" is shown only because its module sorts
-  early. #44011's write-up said that grouping a class's items by note would read better, and
-  waited for a second PR. This is the second: **proposed**, in the attribute class, the
-  notes that cover few items first, and the note that covers most as a count per module.
+* **The one unusual reducibility change was hidden, since fixed.** `HomotopyCategory` →
+  reducible was in "…and 154 more in 51 other modules", behind 188 lines of "semireducible →
+  `implicit_reducible`", and `kernelFork`'s "−simp-unfold" was shown only because its module
+  sorts early. #44011's write-up said that grouping a class's items by note would read
+  better, and waited for a second PR; this is the second. Now an attribute class too long to
+  list whole, one note covering most of it, is listed by note (`note_groups`): the notes that
+  cover few items first, each with its names, then the note that covers most as a count per
+  module, the modules holding most first. Here: "reducibility semireducible → reducible (1)",
+  `HomotopyCategory`; the two "−simp-unfold"; the 5 "now used by `dsimp`"; then
+  "reducibility semireducible → implicit_reducible (188 in 65 modules; +1 generated copy;
+  +494 lemmas now used by `dsimp`)", with 32 of the 65 modules within the cap of 40. The
+  text report and the JSON still list every name.
 * **4 bodies that differ only in an instance path are listed as changed**, beside the
   statements that are T2s for the same reason. Without the bodies' printed text the
   comparator cannot tell them apart, and `semhash`'s `pi` differs for all four too, so step 4
@@ -239,8 +246,10 @@ master on 2026-11-14, and mathlib's bot reported new ones on 2026-11-16 at 05:21
   one PR.
 * **The flag on `instQuiverArrow` is right by the rule, and the answer is no.** Not proposed:
   one recording, and #44425's removed instance was real.
-* **The report is 43 KB**, under GitHub's 65,536 characters, every name linked; 10 full
-  statement diffs, the comment's most, are 16 KB of it. At 2a it is 8.9 KB.
+* **The report is 42 KB**, under GitHub's 65,536 characters, with links to its modules only:
+  it is past the 30,000 characters at which a section's names lose their links
+  (`LINKED_SECTION_LIMIT`). 10 full statement diffs, the comment's most, are 16 KB of it. At
+  2a it is 13.2 KB, every name linked.
 * **The pruned dumps are 4.0 MB** with the `semhash` files, 2029 and 2039 rows, the largest
   case study: 182 proofs, 499 lemmas and 54 T2s are rows the comparison reads.
 

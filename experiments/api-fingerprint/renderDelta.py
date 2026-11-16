@@ -5,7 +5,8 @@ It keeps what that section shows today -- the stamp and the `+N` / `−M` counts
 `scripts/pr_summary/declsDiff.py` -- and adds three things above the name lists: a one-line
 *shape*, a box listing the changes that need a reviewer whatever the shape, and the lists
 grouped by class instead of one sorted `+`/`-` run. Within a class, the items are grouped by
-module when they span more than one.
+module when they span more than one; a long attribute class that one note dominates, by note
+(`note_groups`).
 
 Given `Links`, each name links to its line in the diff, and each module to its file. A file
 the PR does not change is not in the diff, so its declarations link to the file at a commit
@@ -21,10 +22,11 @@ from __future__ import annotations
 import hashlib
 import re
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass
 from urllib.parse import quote
 
-from compareApi import CLASSES, Delta, Item, and_list, dsimp_by_owner, short
+from compareApi import CLASSES, Delta, Item, and_list, dsimp_by_owner, folded_counts, short
 
 MAX_ITEMS_PER_CLASS = 40
 MAX_STATEMENT_DIFFS = 10
@@ -225,11 +227,12 @@ def linked(text: str, url: str | None) -> str:
 
 
 def line(it: Item, delta: Delta, show_warn: bool = False, loc: Sources | None = None,
-         module: bool = False) -> str:
-    """One item. `module`: the item is a module, not a declaration."""
+         module: bool = False, with_note: bool = True) -> str:
+    """One item. `module`: the item is a module, not a declaration. `with_note` false: the
+    note is said once above the item, for every item under it (`note_section`)."""
     url = (loc.module(it.name) if module else loc.decl(it.name)) if loc else None
     s = f"* {linked(code(it.name), url)}"
-    note = it.warn if show_warn else it.note
+    note = it.warn if show_warn else it.note if with_note else ""
     if note:
         # Notes and warnings name up to three declarations, so they get more room than a
         # single name, but stay bounded: a deprecation message can end up in a note.
@@ -328,12 +331,42 @@ def wants_diff(it: Item) -> bool:
     return it.tier in ("T4", "T4u") and bool(it.detail) and not it.old_stmt_at
 
 
+def more_in_modules(k: int, mods: int) -> str:
+    return f"_…and {k} more in {mods} other module{'s' * (mods != 1)}_"
+
+
+def listing(out: list[str], items: list[Item], delta: Delta, room: int, indent: str,
+            emit: Callable[[Item, str], None], loc: Sources | None = None,
+            modules: bool = False) -> int:
+    """At most `room` of `items`, in the order given, grouped by module when they span more
+    than one, and when only modules are linked, so that every module gets its link. `modules`:
+    the items are modules themselves, and are not grouped. Returns how many were shown."""
+    groups = [] if modules else by_module(items, delta)
+    if not (len(groups) > 1 or (groups and loc and not loc.per_decl)):
+        for it in items[:room]:
+            emit(it, indent)
+        if len(items) > room:
+            out.append(f"{indent}* _…and {len(items) - room} more_")
+        return min(room, len(items))
+    left = room
+    for i, (mod, its) in enumerate(groups):
+        if not left:
+            out.append(f"{indent}* " + more_in_modules(sum(len(g) for _, g in groups[i:]),
+                                                       len(groups) - i))
+            break
+        out.append(f"{indent}* {linked(code(mod), loc.module(mod) if loc else None)} ({len(its)})")
+        for it in its[:left]:
+            emit(it, indent + "  ")
+        if len(its) > left:
+            out.append(f"{indent}  * _…and {len(its) - left} more_")
+        left -= min(left, len(its))
+    return room - left
+
+
 def section(title: str, items: list[Item], delta: Delta, open_: bool = False,
             diffs: bool = False, loc: Sources | None = None, modules: bool = False) -> list[str]:
-    """One class. Its items are grouped by module when they span more than one, and when only
-    modules are linked, so that every module gets its link; at most `MAX_ITEMS_PER_CLASS` are
-    shown in all, flagged ones and those with something to say first (`lead`). `modules`: the
-    items are modules themselves, and are not grouped."""
+    """One class: at most `MAX_ITEMS_PER_CLASS` of its items in all (`listing`), flagged ones
+    and those with something to say first (`lead`)."""
     out = [f"<details{' open' if open_ else ''}><summary>{title} ({len(items)})</summary>", ""]
     items = sorted(items, key=lead)  # stable: the caller's order holds within each rank
     shown_diffs = 0
@@ -345,26 +378,64 @@ def section(title: str, items: list[Item], delta: Delta, open_: bool = False,
             out.extend(statement_diff(delta, it, indent + "  "))
             shown_diffs += 1
 
-    groups = [] if modules else by_module(items, delta)
-    if len(groups) > 1 or (groups and loc and not loc.per_decl):
-        room = MAX_ITEMS_PER_CLASS
-        for i, (mod, its) in enumerate(groups):
-            if not room:
-                left = sum(len(g) for _, g in groups[i:])
-                out.append(f"* _…and {left} more in {len(groups) - i} other "
-                           f"module{'s' * (len(groups) - i != 1)}_")
-                break
-            out.append(f"* {linked(code(mod), loc.module(mod) if loc else None)} ({len(its)})")
-            for it in its[:room]:
-                emit(it, "  ")
-            if len(its) > room:
-                out.append(f"  * _…and {len(its) - room} more_")
-            room -= min(room, len(its))
-    else:
-        for it in items[:MAX_ITEMS_PER_CLASS]:
-            emit(it, "")
-        if len(items) > MAX_ITEMS_PER_CLASS:
-            out.append(f"* _…and {len(items) - MAX_ITEMS_PER_CLASS} more_")
+    listing(out, items, delta, MAX_ITEMS_PER_CLASS, "", emit, loc, modules)
+    return out + ["", "</details>", ""]
+
+
+def note_groups(items: list[Item]) -> list[tuple[str, list[Item]]] | None:
+    """The attribute class by note, when it is too long to list whole and one note covers
+    most of it: flagged notes first, then the notes covering fewest, and the one covering most
+    last. Making definitions `implicit_reducible` repeats one note per definition, and listed
+    by module the few other notes fell past the cap: all 6 of #44011's, and #45277's
+    `HomotopyCategory` made reducible. None when the note covering most covers a flagged item,
+    which must lead."""
+    if len(items) <= MAX_ITEMS_PER_CLASS:
+        return None
+    groups: dict[str, list[Item]] = {}
+    for it in items:
+        groups.setdefault(it.note, []).append(it)
+    top = max(groups, key=lambda n: len(groups[n]))
+    if 2 * len(groups[top]) <= len(items) or any(it.warn for it in groups[top]):
+        return None
+    rest = sorted((n for n in groups if n != top),
+                  key=lambda n: (not any(it.warn for it in groups[n]), len(groups[n]), n))
+    return [(n, groups[n]) for n in rest] + [(top, groups[top])]
+
+
+def note_section(title: str, groups: list[tuple[str, list[Item]]], delta: Delta,
+                 loc: Sources | None = None) -> list[str]:
+    """The attribute class grouped by note (`note_groups`). Each note but the last is listed
+    with its items under it, as a class's are (`listing`). The last, the one covering most, is
+    a count per module, the modules holding most first, as moves are by module pair: its names
+    are the PR's purpose, and the JSON lists them. The cap of `MAX_ITEMS_PER_CLASS` counts
+    names and modules alike; the notes are not capped, the last least of all."""
+    *few, (top, its) = groups
+    out = [f"<details><summary>{title} ({sum(len(g) for _, g in groups)})</summary>", ""]
+    room = MAX_ITEMS_PER_CLASS
+
+    def emit(it: Item, indent: str) -> None:
+        out.append(indent + line(it, delta, loc=loc, with_note=False))
+
+    for i, (note, g) in enumerate(few):
+        if not room:
+            k = len(few) - i
+            out.append(f"* _…and {sum(len(g) for _, g in few[i:])} more under {k} other "
+                       f"note{'s' * (k != 1)}_")
+            break
+        out.append(f"* {with_refs(note, g[0].refs, limit=NOTE_LIMIT)} ({len(g)})")
+        room -= listing(out, sorted(g, key=lead), delta, room, "  ", emit, loc)
+    mods = sorted(by_module(its, delta), key=lambda g: -len(g[1]))  # stable: by name within
+    n = len(mods)
+    out.append(f"* {with_refs(top, its[0].refs, limit=NOTE_LIMIT)} ({len(its)} in {n} "
+               f"module{'s' * (n != 1)}{''.join('; ' + p for p in folded_counts(its))})")
+    for i, (mod, g) in enumerate(mods):
+        if not room:
+            out.append("  * " + more_in_modules(sum(len(g) for _, g in mods[i:]), n - i))
+            break
+        out.append(f"  * {linked(code(mod), loc.module(mod) if loc else None)}: {len(g)}"
+                   + (" _(a file this PR does not change)_"
+                      if loc and loc.changed(mod) is False else ""))
+        room -= 1
     return out + ["", "</details>", ""]
 
 
@@ -425,6 +496,9 @@ def _render(delta: Delta, headline: str, sha: str | None, loc: Sources | None) -
             shown = sorted(items, key=lambda it: (not it.warn, not wants_diff(it)))
         if cls == "moved":
             out += moves_section(title, items, delta, loc)
+            continue
+        if cls == "attrs" and (groups := note_groups(items)):
+            out += note_section(title, groups, delta, loc)
             continue
         out += section(title, shown, delta, open_=cls in ("statement", "univ-changed"), diffs=diffs,
                        loc=loc, modules=cls.startswith("mod-"))
