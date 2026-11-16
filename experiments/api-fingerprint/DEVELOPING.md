@@ -65,6 +65,8 @@ tests in `tests/decls_diff/`.
 
 * **Tests:** `.venv/bin/python -m pytest tests/decls_diff` from the repository root, or with
   `../../.venv/bin/python` from a worktree.
+* **After changing the shipped comparator, or the prototype's at step 2a,** run
+  `shippedCheck.py`: the two must classify every recording alike on 2a's fields.
 * **After changing the dumper's fields, record the test dump again.** Run the dumper with
   `--out-dir` on `Mathlib.Order.Bounds.Basic Mathlib.Order.Defs.PartialOrder` (the second for
   a structure) and copy `api.jsonl` into `tests/decls_diff/data/order-bounds-basic/`.

@@ -27,8 +27,10 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   **Decided** 2026-11-15: 2b ships that way, with the hasher a separate compiled executable
   and with `v`; `api-fingerprint/hasher` is rewritten so, one commit on #99's tip (`e7b471d`,
   pushed). Its PR waits for #99 to merge.
-  **Next:** the comparator (item 2), whose gating by fields is done: a smaller PR, split at
-  `t`.
+  **The comparator's 2a half** is on `api-fingerprint/comparator` (`b162a53`, local, not
+  pushed), stacked on #99's tip: on every recording it classifies as the prototype does at
+  2a. **Next:** its time on hosted runners (run 43787082041), then the user's read of it
+  before a PR (item 2).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   11 case-study recordings of 6 PRs, 324 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
@@ -180,10 +182,37 @@ before making it. Commit each item when it is done, with this file updated in th
   cannot run, so the pretty-printed-type ladder (T2, T3, T3r, about 190 lines of text
   parsing) and `semhash`'s classes stay in the prototype until steps 3 and 4; and split the
   PR at `t`, as the dumper's is, since 2a's half needs none of `changed_statements`,
-  `renames` and `shuffled_renames`, where the subtle cases are. **Not started.**
+  `renames` and `shuffled_renames`, where the subtle cases are.
+* **2a's half is written** (2026-11-15): `api-fingerprint/comparator` at `b162a53`, in
+  `.worktrees/api-comparator`, one commit on #99's `099bcb0`, local and not pushed.
+  `scripts/pr_summary/compareApi.py`, 820 lines against the prototype's 1,780, and 100 tests
+  of it in `tests/decls_diff/test_compare_api.py`, on rows written in the tests; no recording
+  is moved. It reads with `apiDump.read_api`, compares on `comparable_fields`, and prints the
+  classes as JSON. `shippedCheck.py` runs it and the prototype at 2a's fields on every
+  recording: the same 2,602 items in the same classes, word for word. Run it after a change
+  to either. What it has that the prototype does not, **each for the user to confirm**:
+  * a removal is flagged only when `dep` and `rs` are both compared, and a deleted module
+    only when `dm` is; otherwise each is listed, under "removed or renamed" and "modules
+    deleted". The prototype flags them whatever is compared, so a merge base from before
+    2a's dumper would have every removed deprecated name flagged. #99's dumper drops `rs`,
+    `a`, `x` or `g` from the header when its extension reads as empty, and says the
+    comparator skips them;
+  * values are checked, since the dump is the PR's own build's: one of the wrong type is an
+    `ApiDumpError` that quotes nothing. A field written out with its empty value reads as
+    left out;
+  * `undedup` is its own shape component, "de-duplication undone"; the prototype's is
+    "statement changes", which 2a has no other class of;
+  * no headline, text report or Markdown: those go with the renderer. The prototype's
+    headlines say "no statement changed" and "nothing else changed", which 2a cannot say;
+    **to fix in the renderer's PR**;
+  * `Item` has no `tier`, `detail` or `old_stmt_at`, and there are no `COUNT_WORDS`: 2b's
+    half and the renderer add them.
+* **`a` compared across versions is moved** to the PR that first bumps `a` (proposed to the
+  user 2026-11-15, who asked what it meant and did not object): with one version there is
+  nothing for the table to do.
 * **What the comment says** should be easy to understand without a guide (the user,
   2026-11-15); a link to a document with fuller explanations is a last resort.
-* **`a` compared across versions**, so that a version bump of `a` does not leave attributes
+* **`a` compared across versions** (moved, above), so that a version bump of `a` does not leave attributes
   uncompared on PRs based before it (`CI_INTEGRATION.md`, *Before the comparator PR*).
   **Decided** 2026-11-12: a table of each version's tags, both sides compared on the older's.
 * **Comparator changes from #45735**, each small (`data/case-studies/45735/README.md`, *What
@@ -209,12 +238,17 @@ before making it. Commit each item when it is done, with this file updated in th
   landed: what unchanged downstream modules add, and its time and memory on 363k rows a
   side, **measured on hosted runners, not the laptop** (the user, 2026-11-15), from a
   workflow on a dry-run branch as the dumper's were, named `ci-dev/…` (the user,
-  2026-11-15: that is the convention for testing). **Not started.** It reads a shipped dump now (`Row`,
+  2026-11-15: that is the convention for testing). **Started** 2026-11-15: mathlib-ci's
+  `ci-dev/api-comparator-timing`, pushed, the comparator's branch and a workflow that dumps
+  mathlib4 master and the commits 10 and 150 before it with #99's dumper, then times
+  `compareApi.py` on each pair (run 43787082041). Not for merging. It reads a shipped dump now (`Row`,
   `load_pair`): the three dry runs' dumps of 2026-11-12, kept in
   `~/.cache/mathlib-api-fingerprint/full-dumps/` (`2a`, `2b-nov`, `2b`; 362,720 rows each,
   all master `1d2d28f3e26`, so with nothing to report), compare as "no API change" each
   against itself and 2a's against 2b's.
-* **Headers for the fixtures.** `read_api` requires a header line, and the fixtures have none.
+* **Headers for the fixtures.** Not needed for 2a's half, whose tests write their own rows
+  and whose check against the recordings gives them a header (`shippedCheck.py`). Only if
+  recordings move into `tests/decls_diff`: `read_api` requires a header line, and the fixtures have none.
   Give each moved fixture a header listing exactly the fields it has, which is also how a
   stripped fixture tests degraded output; or synthesize the header in a test helper.
 * **The label's name**, and whether to show the demo to contributors first: maintainers'
@@ -358,6 +392,8 @@ What was made, briefly; the commits and the write-ups have the rest.
     branch, now merged. It can go.
   * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2a's dumper PR,
     from master at `42b31a4`.
+  * `.worktrees/api-comparator`: the comparator's 2a half, on `ci-dev/api-comparator-timing`;
+    switch it to `api-fingerprint/comparator` to work on the comparator.
   * `.worktrees/api-hasher`: 2b, on `api-fingerprint/hasher`. `.worktrees/api-probe` is at
     `724f52a7e07` with all of `Mathlib`'s oleans (2026-11-15).
   * `.worktrees/related-dependency-prs`: not this work's.
