@@ -36,7 +36,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  12 case-study recordings of 7 PRs, 361 tests. `demo/demo.html` is current; the published
+  12 case-study recordings of 7 PRs, 362 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -474,6 +474,11 @@ What was made, briefly; the commits and the write-ups have the rest.
   lemmas are `folded_counts`, shared with the renderer. #45277's write-up said its report
   linked every name; it links only modules, being past `LINKED_SECTION_LIMIT`, and now says
   so. Layout and wording **for the user to confirm**. 361 tests.
+* **2026-11-16: #45277 recorded again**, at `e0fb59d`, the author's merge of master, against
+  `a8754b1890a`. None of the PR's files changed: master's #46059 had removed 20 of its
+  `set_option` lines, and with them two proofs left the report, `ShiftSequence.shiftIso_hom_app`
+  and `_inv_app`. Nothing else moved: the 2a and 2b reports, #101's classification and the
+  comment are the same. `4f2c299`'s recording replaced. 362 tests.
 
 ## Environment
 
@@ -492,7 +497,7 @@ What was made, briefly; the commits and the write-ups have the rest.
     `api-fingerprint/comparator`. `ci-dev/api-comparator-timing`, local, is that branch at
     `b162a53` with the timing workflow on top.
   * `.worktrees/api-hasher`: 2b, on `api-fingerprint/hasher`. `.worktrees/api-probe` is at
-    `4f2c299860eb`, #45277's head, with the oleans its 110 modules import (2026-11-16).
+    `e0fb59d473c2`, #45277's head, with the oleans its 109 modules import (2026-11-16).
   * `.worktrees/related-dependency-prs`: not this work's.
   * `../mathlib4/.worktrees/fix-add-deprecations`: `fix-add-deprecations`, source only.
   * `../mathlib4/ci-tools`: detached at this repository's `b286c7e`, for editing the Lean files

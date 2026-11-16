@@ -757,8 +757,6 @@
 {"n":"CochainComplex.Plus.instInjectiveXIntAsHomologicalComplexUpHomotopicObjHomotopyCategoryPlusObjPlusInjectiveObjectMapHomotopyCategoryPlusι","pf":"4588774448098024944","pi":"3360307784345563302","st":"14597522069638378463"}
 {"n":"CochainComplex.Plus.instIsRightDerivabilityStructureInjectiveObjectInverseImageQuasiIsoMapCochainComplexPlusιLocalizerMorphism","pf":"3814654251637289326","pi":"15595387045300423307","st":"6231106668889386601"}
 {"n":"CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective","pf":"16022962798788263251","pi":"2921590216396170716","st":"5007598730571173657"}
-{"n":"CochainComplex.ShiftSequence.shiftIso_hom_app","pf":"10547196537349864612","pi":"11003626364673138539","st":"1416598406661248273"}
-{"n":"CochainComplex.ShiftSequence.shiftIso_inv_app","pf":"6506255868560638288","pi":"13193760606625630512","st":"5352097948401374565"}
 {"n":"CochainComplex.cm5b.I","pf":"10374125079592229687","pi":"12318135973505247198","st":"14696274462821558959"}
 {"n":"CochainComplex.cm5b.I_X","pf":"7087085292718832214","pi":"10182020846207819660","st":"3962867873867105294"}
 {"n":"CochainComplex.cm5b.I_d","pf":"11738643268585450560","pi":"5720052469366540300","st":"8933090412011361741"}

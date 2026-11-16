@@ -1,11 +1,11 @@
 {
- "sha": "4f2c299860eb6f36eff335e2b2b877829ad1e323",
+ "sha": "e0fb59d473c202d7f59ad0f481a39f8b5c3f0a1c",
  "shape": "mixed: removals + statement changes + additions + attribute changes + docstring changes + instance renames",
  "shape_key": "mixed",
- "headline": "1 removal without deprecation; 19 statements changed; 19 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +494 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs changed.",
+ "headline": "1 removal without deprecation; 19 statements changed; 19 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +494 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 180 proofs changed.",
  "declarations": {
-  "base": 1919,
-  "head": 1929
+  "base": 1917,
+  "head": 1927
  },
  "classes": {
   "aux": [
@@ -297,12 +297,6 @@
    },
    {
     "name": "CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective"
-   },
-   {
-    "name": "CochainComplex.ShiftSequence.shiftIso_hom_app"
-   },
-   {
-    "name": "CochainComplex.ShiftSequence.shiftIso_inv_app"
    },
    {
     "name": "CochainComplex.cm5b.fac"

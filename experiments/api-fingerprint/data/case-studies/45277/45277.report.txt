@@ -1,7 +1,7 @@
-base 45277.base.jsonl: 1919 declarations
-head 45277.head.jsonl: 1929 declarations
+base 45277.base.jsonl: 1917 declarations
+head 45277.head.jsonl: 1927 declarations
 SHAPE: mixed: removals + statement changes + additions + attribute changes + docstring changes + instance renames
-       1 removal without deprecation; 19 statements changed; 19 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +494 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs changed.
+       1 removal without deprecation; 19 statements changed; 19 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +494 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 180 proofs changed.
 
 NEEDS ATTENTION: 1
     !! CategoryTheory.instQuiverArrow: instance removed without a deprecation; decide whether one is needed
@@ -643,7 +643,7 @@ docstrings changed: 1
 instances renamed without a deprecated alias: 1
     ComplexShape.Embedding.instIsRelIffMk'  [now ComplexShape.Embedding.IsRelIff.mk']
 
-proofs changed (statement unchanged): 182
+proofs changed (statement unchanged): 180
     CategoryTheory.Abelian.Ext.biprod_ext
     CategoryTheory.Abelian.Ext.comp_mapExactFunctor
     CategoryTheory.Abelian.Ext.comp_mk₀_id
@@ -716,8 +716,6 @@ proofs changed (statement unchanged): 182
     CochainComplex.MappingConeCompHomotopyEquiv.hom_inv_id
     CochainComplex.Plus.instIsRightDerivabilityStructureInjectiveObjectInverseImageQuasiIsoMapCochainComplexPlusιLocalizerMorphism
     CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective
-    CochainComplex.ShiftSequence.shiftIso_hom_app
-    CochainComplex.ShiftSequence.shiftIso_inv_app
     CochainComplex.cm5b.fac
     CochainComplex.cm5b.i_f_comp
     CochainComplex.cm5b.instIsStrictlyGEBiprodIntMappingConeIdIOfHAddOfNat

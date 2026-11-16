@@ -757,8 +757,6 @@
 {"n":"CochainComplex.Plus.instInjectiveXIntAsHomologicalComplexUpHomotopicObjHomotopyCategoryPlusObjPlusInjectiveObjectMapHomotopyCategoryPlusι","pf":"13221751025965477686","pi":"14091017716965806539","st":"15982937754872854116"}
 {"n":"CochainComplex.Plus.instIsRightDerivabilityStructureInjectiveObjectInverseImageQuasiIsoMapCochainComplexPlusιLocalizerMorphism","pf":"18091355915745824760","pi":"15595387045300423307","st":"6231106668889386601"}
 {"n":"CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective","pf":"16028180224719652186","pi":"2921590216396170716","st":"5007598730571173657"}
-{"n":"CochainComplex.ShiftSequence.shiftIso_hom_app","pf":"18312134448060138635","pi":"11003626364673138539","st":"1416598406661248273"}
-{"n":"CochainComplex.ShiftSequence.shiftIso_inv_app","pf":"7147953452496916057","pi":"13193760606625630512","st":"5352097948401374565"}
 {"n":"CochainComplex.cm5b.I","pf":"10374125079592229687","pi":"12318135973505247198","st":"14696274462821558959"}
 {"n":"CochainComplex.cm5b.I_X","pf":"7087085292718832214","pi":"10182020846207819660","st":"3962867873867105294"}
 {"n":"CochainComplex.cm5b.I_d","pf":"11738643268585450560","pi":"5720052469366540300","st":"8933090412011361741"}
@@ -828,7 +826,7 @@
 {"n":"CochainComplex.mappingCocone.δ_liftCochain","pf":"4974605661110995032","pi":"8177665226263218680","st":"4476515903878726777"}
 {"n":"CochainComplex.mappingCone.cocycleOfDegreewiseSplit_triangleRotateShortComplexSplitting_v","pf":"2050157789074196660","pi":"17877132097375169110","st":"13762802554387584367"}
 {"n":"CochainComplex.mappingCone.d_snd_v","pf":"15627596446829281633","pi":"5668849251015331356","st":"8480669789184772470"}
-{"n":"CochainComplex.mappingCone.homologySequenceδ_triangleh","pf":"4690343676132053233","pi":"9695134131548850725","st":"4425470552766550349"}
+{"n":"CochainComplex.mappingCone.homologySequenceδ_triangleh","pf":"4020188767824685201","pi":"9695134131548850725","st":"4425470552766550349"}
 {"n":"CochainComplex.mappingCone.inl_v_d","pf":"8169296955874086235","pi":"14000041353290083564","st":"12088695820755035295"}
 {"n":"CochainComplex.mappingCone.inl_v_desc_f","pf":"16175824266303378140","pi":"1670876055876060905","st":"2900372453583596383"}
 {"n":"CochainComplex.mappingCone.inl_v_fst_v","pf":"7782860491226292519","pi":"8102142959455537255","st":"14668033084533244242"}

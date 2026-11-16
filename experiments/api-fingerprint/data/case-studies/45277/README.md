@@ -2,16 +2,16 @@
 
 | | |
 |---|---|
-| PR | [#45277](https://github.com/leanprover-community/mathlib4/pull/45277), by joelriou, from a fork; opened 2026-10-25, and open, unreviewed and in conflict with master, when recorded on 2026-11-16 |
-| head | `4f2c299860eb` (2026-11-14), the PR's newest commit, whose `Build` succeeded |
-| base | `bbff2954fe5e` (2026-11-14), its merge base with master, and the reference commit of CI's summary. #44011 is in it, as `35ef46b569b` |
+| PR | [#45277](https://github.com/leanprover-community/mathlib4/pull/45277), by joelriou, from a fork; opened 2026-10-25, and open and unreviewed when recorded on 2026-11-16 |
+| head | `e0fb59d473c2` (2026-11-16), the PR's newest commit, a merge of master, whose `Build` succeeded. First recorded at `4f2c299860eb` (2026-11-14), its first parent (*The merge of master*) |
+| base | `a8754b1890a7` (2026-11-16), its merge base with master, and the reference commit of CI's summary. #44011 is in it, as `35ef46b569b` |
 | toolchain | v4.36.0-rc2 |
-| size | 110 modules modified, none added or deleted; +413 −963 lines |
-| run | 180 s with `caseStudy.sh 45277 WORKTREE OUTDIR`; nothing compiled locally |
+| size | 109 modules modified, none added or deleted; +413 −943 lines |
+| run | 205 s with `caseStudy.sh 45277 WORKTREE OUTDIR e0fb59d473c2`; nothing compiled locally |
 
 The PR is #44011's sequel: it removes the `set_option backward.…` lines from the rest of
 `Algebra/Homology/` and from 20 modules outside it, in `CategoryTheory`, `AlgebraicTopology`
-and `RepresentationTheory` (CI's tech-debt table: −239 `defeqAttrib.useBackward`, −202
+and `RepresentationTheory` (CI's tech-debt table: −229 `defeqAttrib.useBackward`, −192
 `isDefEq.respectTransparency`, −72 `respectTransparency.types`, −6 adaptation notes, −3
 `erw`). Mostly it does that as #44011 did, by making definitions `implicit_reducible`, 194
 attribute lines, 152 of them beside a `@[simps]`. But the description says nothing more, and
@@ -28,7 +28,7 @@ put in the PR's summary comment. Not posted.
 **Shape: mixed (removals + statement changes + additions + attribute changes + docstring
 changes + instance renames).** 1 removal without deprecation; 19 statements changed; 19
 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +494
-lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182
+lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 180
 proofs changed. **One item needs attention, `instQuiverArrow`, and the answer is that no
 deprecation is needed** (*The flagged instance*). Every class, checked against the source at
 both commits:
@@ -73,12 +73,12 @@ both commits:
   renamed without a deprecated alias". CI's Lean diff says "**+12** new declarations, **−3**
   removed declarations": the same names, `instQuiverArrow`, and 6 `congr_simp` names, 5 new
   and `kf.congr_simp` gone, which the report lists under *Not counted as changes*. The
-  report's own count is +13: `Arrow.isoMk.congr_simp` is new in the 110 modules, and not new
+  report's own count is +13: `Arrow.isoMk.congr_simp` is new in the 109 modules, and not new
   in `Mathlib`, which is what CI reads. CI's list does not have it, so at the base it was
   realised in a module the PR does not touch, which `runPR.sh` does not dump.
 * **1 docstring reworded, and the PR made a mistake there**: `Precylinder.unop`'s "The
   pre-path object obtained from a cylinder" is now "The pre-path object object obtained …".
-* **182 proofs changed**, among them the 6 `IsRelIff` instances, `by dsimp [embeddingUpNat];
+* **180 proofs changed**, among them the 6 `IsRelIff` instances, `by dsimp [embeddingUpNat];
   infer_instance` and the like, now `.mk' ..`, which CI's regex diff lists.
 * **Not counted as changes (62)**: 54 statements that differ only in an instance path (*The
   `Arrow` instance*), and 8 auxiliary declarations realised on demand.
@@ -166,15 +166,15 @@ morphism of `Arrow T` changes its instance path, from `instQuiverArrow` to
 `HomologicalComplex` (`Hom.sqFrom`, …), 4 in `HomotopyCofiber`, and 2 in `HomotopyCategory`,
 from its reducibility. Here the T2 note, "pretty-prints identically (instance-path
 difference)", is right. CI dumps all of `Mathlib`, and would find the same in every module that
-states something about morphisms of arrows; this run, of the 110 modules, does not measure how
+states something about morphisms of arrows; this run, of the 109 modules, does not measure how
 many.
 
 ### The flagged instance
 
 `CategoryTheory.instQuiverArrow`: "instance removed without a deprecation; decide whether one
 is needed". Flagged as the comparator flags any instance removed, as #44425's derived
-`Inhabited` was. Here none is needed: nothing in `Mathlib` names it, at either side or at
-master on 2026-11-16 (`a8754b1890a`), and `Quiver (Arrow T)` still resolves, through
+`Inhabited` was. Here none is needed: nothing in `Mathlib` names it, at either side, the
+base being master on 2026-11-16, and `Quiver (Arrow T)` still resolves, through
 `Category`. At step 2a, which cannot tell a removed instance from a renamed one, it is
 listed and not flagged.
 
@@ -196,16 +196,38 @@ at 2b; that was the whole of its PR. Here they are a class field restated, a hyp
 dropped, and generated lemmas that changed with no line of the diff on them. Step 3 is what
 shows them.
 
+## The merge of master
+
+First recorded at `4f2c299860eb` against `bbff2954fe5e`, on 2026-11-16, when the PR was in
+conflict with master. The author merged master at 06:03 UTC that day, as `e0fb59d473c2`, and
+this is the recording at it, against the new merge base `a8754b1890a7`, 14 commits later.
+`4f2c299`'s recording is replaced; it is in this repository's history, at `eafe5a2`.
+
+**The merge changes none of the PR's files**: they are the same at both heads. The conflict
+was master's #46059, a bot's removal of unneeded `set_option` lines, which removed 20 of this
+PR's, in 8 of its modules. So the PR now removes 20 fewer, −943 lines and not −963, and
+`ExactSequenceFour`, whose only change was two of them, has left its diff; its lines added are
+the same. CI's tech-debt table moved by those 20, and its Lean diff of names did not.
+
+**The report is the same, but for two proofs.** `ShiftSequence.shiftIso_hom_app` and
+`shiftIso_inv_app` had `set_option backward.defeqAttrib.useBackward true in` before them,
+which #46059 removed, so their proofs are now the same at the base: 180 proofs changed, not
+182. Every other item is as it was, word for word, and so are the 2a and 2b reports, #101's
+classification (`shippedCheck.py`) and the comment's 42 KB. Of the rows recorded, 56 of the
+base's moved their line numbers, in 6 of the 8 modules, and nothing else moved; the comparison
+found no difference that `4f2c299`'s did not.
+
 ## What the review asked
 
 Nothing yet: no review and no review comment when recorded. The author resolved conflicts with
-master on 2026-11-14, and mathlib's bot reported new ones on 2026-11-16 at 05:21 UTC.
+master on 2026-11-14, mathlib's bot reported new ones on 2026-11-16 at 05:21 UTC, and the
+author resolved those at 06:03 UTC (*The merge of master*).
 
 ## What it says about the tool
 
 * **The report finds the API changes in a PR described as removing options**, and says what
   each is: a field restated, a hypothesis dropped, an instance removed and another named, a
-  type made reducible. A reviewer of a 110-file chore would otherwise have to find them by
+  type made reducible. A reviewer of a 109-file chore would otherwise have to find them by
   reading.
 * **It finds what the source does not show**: 7 `_assoc` lemmas that `@[reassoc]` now
   reassociates, and 5 `simps` lemmas that state something else, each because of an attribute
@@ -250,8 +272,8 @@ master on 2026-11-14, and mathlib's bot reported new ones on 2026-11-16 at 05:21
   it is past the 30,000 characters at which a section's names lose their links
   (`LINKED_SECTION_LIMIT`). 10 full statement diffs, the comment's most, are 16 KB of it. At
   2a it is 13.2 KB, every name linked.
-* **The pruned dumps are 4.0 MB** with the `semhash` files, 2029 and 2039 rows, the largest
-  case study: 182 proofs, 499 lemmas and 54 T2s are rows the comparison reads.
+* **The pruned dumps are 4.0 MB** with the `semhash` files, 2026 and 2036 rows, the largest
+  case study: 180 proofs, 499 lemmas and 54 T2s are rows the comparison reads.
 
 ## Files
 

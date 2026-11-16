@@ -433,7 +433,8 @@ def flat(s: str) -> str:
 TS = "ComplexShape.TensorSigns."
 SO = "CategoryTheory.Abelian.SpectralObject."
 HC = "CochainComplex.HomComplex."
-# CI's Lean diff of names for #45277 at `4f2c299`, from its summary comment.
+# CI's Lean diff of names for #45277 at `e0fb59d`, from its summary comment; the same at
+# `4f2c299`, recorded first.
 CI_45277_NEW = {
     "CategoryTheory.ShortComplex.homologyMap_comp_assoc",
     "CochainComplex.mappingCone.triangleMap.congr_simp",
@@ -453,23 +454,33 @@ CI_45277_GONE = {
 
 
 class Test45277:
-    """`chore(Algebra/Homology): remove about 500 set_option`, at `4f2c299860eb`: #44011's
-    sequel, over 110 modules. 188 definitions made `implicit_reducible`, and with them API
-    changes the description does not mention: a class field restated, a hypothesis dropped,
-    an instance removed and another named, `HomotopyCategory` made reducible, 12 definitions
-    rewritten. Of the 24 statements changed, 3 are on a line the PR changed; the rest are
-    generated. The one item, `instQuiverArrow`, needs no deprecation (`45277/README.md`)."""
+    """`chore(Algebra/Homology): remove about 500 set_option`, at `e0fb59d473c2`, a merge of
+    master: #44011's sequel, over 109 modules. 188 definitions made `implicit_reducible`, and
+    with them API changes the description does not mention: a class field restated, a
+    hypothesis dropped, an instance removed and another named, `HomotopyCategory` made
+    reducible, 12 definitions rewritten. Of the 24 statements changed, 3 are on a line the PR
+    changed; the rest are generated. The one item, `instQuiverArrow`, needs no deprecation
+    (`45277/README.md`). First recorded at `4f2c299860eb`, which differed in two proofs."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
         return delta("45277")
+
+    def test_the_merge_of_master(self, d: Delta) -> None:
+        """`e0fb59d` merges master into `4f2c299` and changes none of the PR's files: master's
+        #46059 had removed 20 of its `set_option` lines, in 8 of its 110 modules. Two of them
+        were on `ShiftSequence.shiftIso_hom_app` and `_inv_app`, whose proofs `4f2c299`'s
+        recording listed as changed; at the new merge base they are the same."""
+        shift = {f"CochainComplex.ShiftSequence.shiftIso_{s}_app" for s in ("hom", "inv")}
+        assert not shift & names_in(d, "proof")
+        assert not shift & (set(d.base) | set(d.head))  # pruned: the same on both sides
 
     def test_shape_and_counts(self, d: Delta) -> None:
         assert d.shape() == ("mixed: removals + statement changes + additions + attribute "
                              "changes + docstring changes + instance renames")
         assert {c: len(its) for c, its in d.items.items() if its} == {
             "removed": 1, "statement": 19, "value": 19, "added": 6, "attrs": 196, "doc": 1,
-            "inst-named": 1, "proof": 182, "noise-stmt": 54, "aux": 8}
+            "inst-named": 1, "proof": 180, "noise-stmt": 54, "aux": 8}
         assert [(c, it.name, it.warn) for c, it in d.warnings()] == [(
             "removed", "CategoryTheory.instQuiverArrow",
             "instance removed without a deprecation; decide whether one is needed")]
@@ -506,7 +517,7 @@ class Test45277:
         made = (stmts | bodies) - {TS + "mk"}
         assert {made_for(n, d.head) for n in made} == {TS.rstrip(".")}
         assert d.head[TS + "mk"]["k"] == "ctor"
-        md = render_markdown(d, headline(d), "4f2c299860eb")
+        md = render_markdown(d, headline(d), "e0fb59d473c2")
         assert (f"* `{TS}ε'_succ` _(and the 7 declarations Lean made for "
                 f"`{TS.rstrip('.')}` that changed with it)_\n\n    ```diff") in md
 
@@ -607,12 +618,12 @@ class Test45277:
         cat = "CategoryTheory.instCategoryArrow"
         b, h = d.base[cat], d.head[cat]
         assert b["t"] == h["t"] and b["v"] != h["v"]
-        a = step_run(CASES / "45277" / "45277", "2026-11-14", "2a")
+        a = step_run(CASES / "45277" / "45277", "2026-11-16", "2a")
         assert a.warnings() == []
         assert {(it.name, it.note) for it in a.items["removed"]} == {
             (n, "an instance, removed or renamed")
             for n in ("CategoryTheory.instQuiverArrow", "ComplexShape.Embedding.instIsRelIffMk'")}
-        b2 = step_run(CASES / "45277" / "45277", "2026-11-14", "2b")
+        b2 = step_run(CASES / "45277" / "45277", "2026-11-16", "2b")
         assert [it.name for _, it in b2.warnings()] == ["CategoryTheory.instQuiverArrow"]
 
     def test_attribute_changes(self, d: Delta) -> None:
@@ -645,7 +656,7 @@ class Test45277:
         """`HomotopyCategory` made reducible was in "…and 154 more in 51 other modules", behind
         the 188 made `implicit_reducible`. By note, the 8 that are not lead the class, and the
         188 are counted by module, 32 of their 65 modules within the cap."""
-        s = render_markdown(d, headline(d), "4f2c299860eb").split("attributes changed (196)")[1]
+        s = render_markdown(d, headline(d), "e0fb59d473c2").split("attributes changed (196)")[1]
         s = s.split("</details>")[0]
         order = ["* reducibility semireducible → reducible (1)\n  * `HomotopyCategory`\n",
                  "* reducibility semireducible → implicit_reducible; −simp-unfold (2)",
@@ -678,7 +689,7 @@ class Test45277:
         assert headline(d) == (
             "1 removal without deprecation; 19 statements changed; 19 definition bodies changed; "
             "6 new declarations; 196 attribute changes (+1 generated copy; +494 lemmas now used "
-            "by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs "
+            "by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 180 proofs "
             "changed.")
 
     def test_a_docstring_typo(self, d: Delta) -> None:
@@ -690,11 +701,11 @@ class Test45277:
     def test_steps_2a_and_2b(self, step: str) -> None:
         """Neither reports the 19 statements or the 19 bodies: the hold-back of 2026-11-11.
         Reporting every changed `t` (`at_step`'s step 2) would list 78, 54 of them T2s."""
-        s = step_run(CASES / "45277" / "45277", "2026-11-14", step)
+        s = step_run(CASES / "45277" / "45277", "2026-11-16", step)
         assert {c: len(its) for c, its in s.items.items() if its} == (
             {"aux": 8, "removed": 2, "added": 7, "attrs": 196, "doc": 1} if step == "2a" else
             {"aux": 8, "inst-named": 1, "removed": 1, "added": 6, "attrs": 196, "doc": 1})
-        assert len(at_step("45277", "2026-11-14", 2).items["statement"]) == 78
+        assert len(at_step("45277", "2026-11-16", 2).items["statement"]) == 78
 
 
 class Test45536:
