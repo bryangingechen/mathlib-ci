@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import datetime
 
-from compareApi import compare, describe_attrs, headline, normalise
+from compareApi import compare, describe_attrs, dsimp_by_owner, headline, normalise
 
 
 def rec(name: str, **over: object) -> dict:
@@ -773,6 +773,22 @@ class TestDsimp:
         assert {it.name: it.dsimp for it in d.items["attrs"]} == {
             "op": ["op_X"], "opMap": ["opMap_τ₁", "opMap_τ₂"], "other": []}
         assert headline(d) == ("3 attribute changes (+3 lemmas now used by `dsimp`).")
+
+    def test_a_generated_copy_brings_its_lemmas_under_its_source(self) -> None:
+        """#45277: `down`, `up`'s generated dual, folds into `up`, and `down_Rel` with it,
+        named after `down`. It used to be dropped."""
+        made = "reducibility:[implicit_reducible]"
+        base = [rec("up", k="def"), rec("down", k="def", g=True, x="up"),
+                rec("up_Rel", a=["simp"]), rec("down_Rel", a=["simp"], g=True, x="up_Rel")]
+        head = [rec("up", k="def", a=[made]), rec("down", k="def", a=[made], g=True, x="up"),
+                rec("up_Rel", a=["defeq", "simp"]),
+                rec("down_Rel", a=["defeq", "simp"], g=True, x="up_Rel")]
+        d = cmp(base, head)
+        [it] = d.items["attrs"]
+        assert (it.name, it.copies, it.dsimp) == ("up", ["down"], ["up_Rel", "down_Rel"])
+        assert dsimp_by_owner(it) == {"up": ["up_Rel"], "down": ["down_Rel"]}
+        assert headline(d) == ("1 attribute change (+1 generated copy; +2 lemmas now used by "
+                               "`dsimp`).")
 
     def test_a_loss_or_another_change_is_never_folded(self) -> None:
         made = "reducibility:[implicit_reducible]"

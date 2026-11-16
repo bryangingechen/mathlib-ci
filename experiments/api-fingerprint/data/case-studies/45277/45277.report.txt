@@ -1,7 +1,7 @@
 base 45277.base.jsonl: 1919 declarations
 head 45277.head.jsonl: 1929 declarations
 SHAPE: mixed: removals + statement changes + additions + attribute changes + docstring changes + instance renames
-       1 removal without deprecation; 24 statements changed; 24 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +493 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs changed.
+       1 removal without deprecation; 24 statements changed; 24 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +494 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs changed.
 
 NEEDS ATTENTION: 1
     !! CategoryTheory.instQuiverArrow: instance removed without a deprecation; decide whether one is needed
@@ -694,7 +694,7 @@ attributes changed: 196
     ComplexShape.embeddingUpIntLE  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
     ComplexShape.embeddingUpNat  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
     ComplexShape.r  [reducibility semireducible → implicit_reducible]
-    ComplexShape.up  [reducibility semireducible → implicit_reducible]  (likewise ComplexShape.down, generated from it)  (+1 lemmas named after it now used by dsimp)
+    ComplexShape.up  [reducibility semireducible → implicit_reducible]  (likewise ComplexShape.down, generated from it)  (+2 lemmas named after it and ComplexShape.down now used by dsimp)
     ComplexShape.up'  [reducibility semireducible → implicit_reducible]  (+1 lemmas named after it now used by dsimp)
     DerivedCategory.triangleOfSES  [reducibility semireducible → implicit_reducible]  (+6 lemmas named after it now used by dsimp)
     Fin.castSuccFunctor  [reducibility semireducible → implicit_reducible]  (+2 lemmas named after it now used by dsimp)

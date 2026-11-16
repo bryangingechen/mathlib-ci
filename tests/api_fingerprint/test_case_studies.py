@@ -15,8 +15,8 @@ import re
 import pytest
 from conftest import DATA_DIR
 
-from compareApi import (Delta, attach_sem, compare, headline, load, made_for, parse_date,
-                        translation_partners)
+from compareApi import (Delta, attach_sem, compare, dsimp_by_owner, headline, load, made_for,
+                        parse_date, translation_partners)
 from pruneDumps import paths
 from renderDelta import render_markdown
 from stepSplit import run as step_run
@@ -624,21 +624,27 @@ class Test45277:
         assert not [n for n in cm5a if n.endswith((".functor", "midπ_π"))]
 
     def test_dsimp_lemmas(self, d: Delta) -> None:
-        """499 lemmas newly `@[defeq]`, none lost: 493 listed under 149 definitions, 5 on their
-        own. The 499th, `ComplexShape.down_Rel`, is in neither: `fold_dsimp_gains` puts it
-        under `ComplexShape.down`, and `fold_copies` then folds `down` into `up` and drops
-        `down`'s lemmas with it. A bug, found here and not yet fixed."""
+        """499 lemmas newly `@[defeq]`, none lost: 494 listed under 150 definitions, in 149
+        items, and 5 on their own. `ComplexShape.down_Rel` is under `up`'s item: `fold_copies`
+        folds `down` into `up` and carries `down`'s lemmas with it. Before that fix it dropped
+        them, and this recording was how the bug was found."""
         both = [n for n in d.base if n in d.head]
         gained = {n for n in both if "defeq" in d.head[n]["a"] and "defeq" not in d.base[n]["a"]}
         assert len(gained) == 499
         assert not [n for n in both if "defeq" in d.base[n]["a"] and "defeq" not in d.head[n]["a"]]
-        under = {n for it in d.items["attrs"] for n in it.dsimp}
+        under = [n for it in d.items["attrs"] for n in it.dsimp]
         alone = {it.name for it in d.items["attrs"] if it.note == "now used by `dsimp`"}
-        assert len(under) == 493 and len([it for it in d.items["attrs"] if it.dsimp]) == 149
-        assert gained - under - alone == {"ComplexShape.down_Rel"}
+        assert len(under) == len(set(under)) == 494 and len(alone) == 5
+        assert set(under) | alone == gained
+        assert len([it for it in d.items["attrs"] if it.dsimp]) == 149
+        assert sum(len(dsimp_by_owner(it)) for it in d.items["attrs"]) == 150
+        [up] = [it for it in d.items["attrs"] if it.name == "ComplexShape.up"]
+        assert up.copies == ["ComplexShape.down"] and dsimp_by_owner(up) == {
+            "ComplexShape.up": ["ComplexShape.up_Rel"],
+            "ComplexShape.down": ["ComplexShape.down_Rel"]}
         assert headline(d) == (
             "1 removal without deprecation; 24 statements changed; 24 definition bodies changed; "
-            "6 new declarations; 196 attribute changes (+1 generated copy; +493 lemmas now used "
+            "6 new declarations; 196 attribute changes (+1 generated copy; +494 lemmas now used "
             "by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs "
             "changed.")
 

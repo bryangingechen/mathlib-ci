@@ -24,7 +24,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from urllib.parse import quote
 
-from compareApi import CLASSES, Delta, Item, and_list, short
+from compareApi import CLASSES, Delta, Item, and_list, dsimp_by_owner, short
 
 MAX_ITEMS_PER_CLASS = 40
 MAX_STATEMENT_DIFFS = 10
@@ -237,8 +237,10 @@ def line(it: Item, delta: Delta, show_warn: bool = False, loc: Sources | None = 
     if it.copies:
         s += f" _(likewise {and_list([code(c) for c in it.copies])}, generated from it)_"
     if it.dsimp:
+        # A copy's lemmas are named after the copy: "`up_…` and `down_…`".
         k = len(it.dsimp)
-        s += (f" _(and {k} lemma{'s' * (k != 1)} {code(short(it.name) + '_…')}, "
+        stems = dict.fromkeys(short(o) + "_…" for o in dsimp_by_owner(it))
+        s += (f" _(and {k} lemma{'s' * (k != 1)} {and_list([code(t) for t in stems])}, "
               "now used by `dsimp`)_")
     folded = delta.folded.get(it.name)
     if folded:

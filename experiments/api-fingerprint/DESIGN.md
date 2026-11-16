@@ -188,7 +188,9 @@ is named after** when that definition's reducibility changed, the longest such n
 `opMap_τ₁` under `opMap`, not `op`. The line reads "reducibility semireducible →
 implicit_reducible _(and 3 lemmas `opMap_…`, now used by `dsimp`)_", and the headline "84
 attribute changes (+251 lemmas now used by `dsimp`)". Without it, #44011's 84 attribute
-changes would be 335, most of them that one line. A loss is never folded.
+changes would be 335, most of them that one line. A loss is never folded. A generated copy
+listed under its source (`fold_copies`, below) brings its lemmas with it, named after the copy:
+"likewise `ComplexShape.down`, generated from it … and 2 lemmas `up_…` and `down_…`" (#45277).
 
 Not recorded, so a change to any of these goes unseen: a `simp` lemma's priority
 (`@[simp high]`, about 290 uses in Mathlib on 2026-11-05) and its phase (`@[simp ↓]`, none);

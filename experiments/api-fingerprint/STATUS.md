@@ -29,14 +29,14 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   and with `v`; `api-fingerprint/hasher` is rewritten so, one commit on #99's tip (`e7b471d`,
   pushed). Its PR waits for #99 to merge.
   **The comparator's 2a half** is mathlib-ci #101, a draft opened 2026-11-15 with #99's
-  branch as its base (`api-fingerprint/comparator` at `04bfc2d`): on every recording it
+  branch as its base (`api-fingerprint/comparator` at `c4bb0b8`): on every recording it
   classifies as the prototype does at 2a, it lists a change of kind, and on hosted runners it
   takes 4 to 5 s and 546 MB on two dumps of all of `Mathlib`. When #99 merges it is
   retargeted to master and marked ready. **Next:** the user's read of it (item 2).
-  **Next session:** the `dsimp` bug #45277 showed, in the prototype and on #101's branch
-  (item 2, queued by the user 2026-11-16).
+  The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
+  `c4bb0b8`, committed and **not pushed**: pushing is asked first (2026-11-16).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  12 case-study recordings of 7 PRs, 344 tests. `demo/demo.html` is current; the published
+  12 case-study recordings of 7 PRs, 346 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -206,9 +206,10 @@ before making it. Commit each item when it is done, with this file updated in th
   PR at `t`, as the dumper's is, since 2a's half needs none of `changed_statements`,
   `renames` and `shuffled_renames`, where the subtle cases are.
 * **2a's half is mathlib-ci #101**, a draft opened 2026-11-15 with #99's branch as its base:
-  `api-fingerprint/comparator` at `04bfc2d`, in `.worktrees/api-comparator`, three commits on
-  #99's `099bcb0` (`b162a53`, the rename `c6c4697`, the change of kind `04bfc2d`).
-  `scripts/pr_summary/compareApi.py`, 895 lines against the prototype's 1,850, and 107 tests
+  `api-fingerprint/comparator` at `c4bb0b8`, in `.worktrees/api-comparator`, four commits on
+  #99's `099bcb0` (`b162a53`, the rename `c6c4697`, the change of kind `04bfc2d`, pushed;
+  the `dsimp` fix `c4bb0b8`, not pushed).
+  `scripts/pr_summary/compareApi.py`, 897 lines against the prototype's 1,860, and 108 tests
   of it in `tests/decls_diff/test_compare_api.py`, on rows written in the tests; no recording
   is moved. It reads with `apiDump.read_api`, compares on `comparable_fields`, and prints the
   classes as JSON. `shippedCheck.py` runs it and the prototype at 2a's fields on every
@@ -236,25 +237,6 @@ before making it. Commit each item when it is done, with this file updated in th
     **to fix in the renderer's PR**;
   * `Item` has no `tier`, `detail` or `old_stmt_at`, and there are no `COUNT_WORDS`: 2b's
     half and the renderer add them (explained to the user 2026-11-15; **not yet confirmed**).
-* **Next session: a lemma that `dsimp` now uses, named after a generated copy, is dropped**
-  (#45277, `data/case-studies/45277/README.md`, *What it says about the tool*; queued by the
-  user 2026-11-16). The dumps have 499 lemmas newly `@[defeq]`; the report lists 493 under
-  149 definitions and 5 on their own, and not `ComplexShape.down_Rel`. `fold_dsimp_gains`
-  puts it under `ComplexShape.down`; `fold_copies` then folds `down` into `up`
-  (`@[to_dual (attr := simps!, implicit_reducible) down]`) and keeps only `up`'s item, so
-  `down`'s `dsimp` list goes with it. The shipped half calls the two in the same order
-  (`.worktrees/api-comparator/scripts/pr_summary/compareApi.py`, `fold_copies`), so it is in
-  #101 too; `shippedCheck.py` agrees with it only because both drop it.
-  * **The fix:** `fold_copies` carries the copy's `dsimp` into the source's item. The
-    renderer then has to say which lemmas are the copy's: it prints "(and k lemmas
-    `up_…`, now used by `dsimp`)", from the source's short name, so `down_Rel` needs its
-    own words, as "likewise `ComplexShape.down`" says for the copy itself.
-  * **What moves:** `Test45277.test_dsimp_lemmas`, which pins the bug
-    (`gained - under - alone == {"ComplexShape.down_Rel"}`) and the headline's "+493", and
-    the README's and `FINDINGS.md`'s quotes of it. `regenFixtures.sh` shows whether any other
-    recording has a copy with lemmas of its own. A test of the fold in
-    `tests/decls_diff/test_compare_api.py` on #101's branch; `shippedCheck.py` after both.
-    Commit on #101's branch; pushing it is asked first.
 * **`a` compared across versions is moved** to the PR that first bumps `a`. **Decided**
   2026-11-15: with one version there is nothing for the table to do.
 * **What the comment says** should be easy to understand without a guide (the user,
@@ -466,6 +448,13 @@ What was made, briefly; the commits and the write-ups have the rest.
   after a generated copy dropped (`ComplexShape.down_Rel`), in #101 too, for the next
   session; the names Lean makes for a class folded under a restated field; and the attribute
   class grouped by note, uncommon notes first. 344 tests.
+* **2026-11-16: the `dsimp` bug fixed**, in the prototype and on #101's branch (`c4bb0b8`, not
+  pushed). `fold_copies` carries a generated copy's lemmas now used by `dsimp` into its
+  source's item, and the line names them after the copy: `ComplexShape.up` "likewise
+  `ComplexShape.down`, generated from it … and 2 lemmas `up_…` and `down_…`, now used by
+  `dsimp`". #45277 lists 494 of its 499, under 150 definitions, and 5 on their own; no other
+  recording moved. `shippedCheck.py`: the same on every recording, and #45277 differs against
+  #101's tip before the fix. 346 tests; 108 of the shipped comparator.
 
 ## Environment
 

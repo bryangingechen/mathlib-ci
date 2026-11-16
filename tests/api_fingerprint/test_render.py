@@ -113,6 +113,16 @@ class TestLayout:
                 "`opMap_…`, now used by `dsimp`)_") in out
         assert "attributes changed (1)" in out
 
+    def test_a_generated_copys_lemmas_are_named_after_the_copy(self) -> None:
+        made = "reducibility:[implicit_reducible]"
+        rows = lambda a, la: [rec("C.up", k="def", a=a), rec("C.up_Rel", a=la),
+                              rec("C.down", k="def", a=a, g=True, x="C.up"),
+                              rec("C.down_Rel", a=la, g=True, x="C.up_Rel")]
+        out = md(rows([], ["simp"]), rows([made], ["defeq", "simp"]))
+        assert ("* `C.up` — reducibility semireducible → implicit_reducible _(likewise "
+                "`C.down`, generated from it)_ _(and 2 lemmas `up_…` and `down_…`, now used by "
+                "`dsimp`)_") in out
+
 
 class TestGrouping:
     def test_one_module_is_not_a_group(self) -> None:

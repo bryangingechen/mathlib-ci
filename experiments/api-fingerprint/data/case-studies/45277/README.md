@@ -27,7 +27,7 @@ put in the PR's summary comment. Not posted.
 
 **Shape: mixed (removals + statement changes + additions + attribute changes + docstring
 changes + instance renames).** 1 removal without deprecation; 24 statements changed; 24
-definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +493
+definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +494
 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182
 proofs changed. **One item needs attention, `instQuiverArrow`, and the answer is that no
 deprecation is needed** (*The flagged instance*). Every class, checked against the source at
@@ -47,7 +47,8 @@ both commits:
     four new projection lemmas, `kernelFork_pt` and the rest, are the 4 of the 6 new
     declarations. `ComplexShape.down` is listed under `ComplexShape.up`, "likewise
     `ComplexShape.down`, generated from it": `@[to_dual (attr := simps!, implicit_reducible)
-    down]`. The dumps have 191 definitions made `implicit_reducible`, and the source 194
+    down]`. Its one lemma now used by `dsimp`, `down_Rel`, goes with it: "and 2 lemmas `up_…`
+    and `down_…`". The dumps have 191 definitions made `implicit_reducible`, and the source 194
     attribute lines, one of which makes two: the 4 left over are in `Factorizations/CM5a`,
     a module in which all but 4 lemmas are private, and the dumper skips private
     declarations.
@@ -176,10 +177,10 @@ listed and not flagged.
 
 ## At steps 2a and 2b
 
-The comparator's 2a half, mathlib-ci #101 (`04bfc2d`), classifies this recording as the
+The comparator's 2a half, mathlib-ci #101 (`c4bb0b8`), classifies this recording as the
 prototype does at 2a (`shippedCheck.py`), nothing flagged. The prototype's report at 2a says
 "2 removals or renames without deprecation; 7 new declarations; 196 attribute changes (+1
-generated copy; +493 lemmas now used by `dsimp`); 1 docstring change", in 8.9 KB. 2b adds the
+generated copy; +494 lemmas now used by `dsimp`); 1 docstring change", in 8.9 KB. 2b adds the
 instance rename and flags `instQuiverArrow`.
 
 **Neither says anything of the 24 statements or the 24 bodies.** That is the hold-back
@@ -205,13 +206,14 @@ master on 2026-11-14, and mathlib's bot reported new ones on 2026-11-16 at 05:21
 * **It finds what the source does not show**: 7 `_assoc` lemmas that `@[reassoc]` now
   reassociates, and 5 `simps` lemmas that state something else, each because of an attribute
   on another declaration, or an option removed. No diff, of lines or of names, shows those.
-* **A bug: a lemma that `dsimp` now uses, named after a generated copy, is dropped.**
-  The dumps have 499 lemmas newly `@[defeq]`. The report lists 493 under 149 definitions and
-  5 on their own; the 499th, `ComplexShape.down_Rel`, is in neither. `fold_dsimp_gains`
-  puts it under `ComplexShape.down`, and `fold_copies` then folds `down` into `up` as its
-  generated copy and keeps only `up`'s item. **Proposed:** fold the copy's lemmas into the
-  source's item too, and say which are the copy's. #101's comparator folds in the same order
-  and has the same bug.
+* **A bug, since fixed: a lemma that `dsimp` now uses, named after a generated copy, was
+  dropped.** The dumps have 499 lemmas newly `@[defeq]`. When first recorded, the report
+  listed 493 under 149 definitions and 5 on their own; the 499th, `ComplexShape.down_Rel`,
+  was in neither. `fold_dsimp_gains` put it under `ComplexShape.down`, and `fold_copies`
+  then folded `down` into `up` as its generated copy and kept only `up`'s item. Now the
+  copy's lemmas go with it into the source's item, and the line names them after the copy:
+  "and 2 lemmas `up_…` and `down_…`, now used by `dsimp`". 494 are listed under 150
+  definitions. #101's comparator had the same bug, fixed the same way (`c4bb0b8`).
 * **The names Lean makes for a class are listed one by one** when a field's statement changes:
   `ε'_succ` is one line of the diff and 11 items, 6 statements and 5 bodies, each statement
   with a full diff: 5 KB of the report. `made_for` already knows which names Lean made: since
@@ -234,7 +236,7 @@ master on 2026-11-14, and mathlib's bot reported new ones on 2026-11-16 at 05:21
 * **The report is 42 KB**, under GitHub's 65,536 characters, every name linked; 24 full
   statement diffs are most of it. At 2a it is 8.9 KB.
 * **The pruned dumps are 4.0 MB** with the `semhash` files, 2029 and 2039 rows, the largest
-  case study: 182 proofs, 493 lemmas and 54 T2s are rows the comparison reads.
+  case study: 182 proofs, 499 lemmas and 54 T2s are rows the comparison reads.
 
 ## Files
 

@@ -906,7 +906,9 @@ def fold_copies(delta: "Delta", cls: str) -> None:
     are in `cls` and changed the same way: `@[to_additive]` copies an instance's priority, so
     lowering one lowers both, and it translates a statement, so reordering one's arguments
     reorders both (#45083). A chain of translations folds into its first source. A self-dual
-    name, whose `x` is itself, folds into nothing."""
+    name, whose `x` is itself, folds into nothing. The copy's lemmas now used by `dsimp`
+    (`fold_dsimp_gains`) go with it, into the source's `dsimp`: `down_Rel` with `down`, under
+    `up` (#45277), named after the copy (`dsimp_by_owner`)."""
     its = {it.name: it for it in delta.items.get(cls, [])}
     if not its:
         return
@@ -927,7 +929,19 @@ def fold_copies(delta: "Delta", cls: str) -> None:
     for n, r in root.items():
         if r != n:
             its[r].copies.append(n)
+            its[r].dsimp += its[n].dsimp
     delta.items[cls] = [it for it in delta.items[cls] if root[it.name] == it.name]
+
+
+def dsimp_by_owner(it: Item) -> dict[str, list[str]]:
+    """`it.dsimp` by the name each lemma is named after, `it` or one of its `copies`, in that
+    order, as `fold_dsimp_gains` chose it: the longest."""
+    names = [it.name, *it.copies]
+    out: dict[str, list[str]] = {}
+    for n in it.dsimp:
+        out.setdefault(max((o for o in names if n.startswith(o + "_")), key=len,
+                           default=it.name), []).append(n)
+    return {o: out[o] for o in names if o in out}
 
 
 def translation_partners(decls: dict) -> dict:
@@ -1714,7 +1728,8 @@ def report(delta: Delta, args) -> None:
             if it.copies:
                 extra += f"  (likewise {and_list(it.copies)}, generated from it)"
             if it.dsimp:
-                extra += f"  (+{len(it.dsimp)} lemmas named after it now used by dsimp)"
+                whose = and_list(["it" if o == it.name else o for o in dsimp_by_owner(it)])
+                extra += f"  (+{len(it.dsimp)} lemmas named after {whose} now used by dsimp)"
             if it.made_by_lean:
                 extra += f"  (+{len(it.made_by_lean)} names Lean made for it, in the JSON)"
             folded = delta.folded.get(it.name)
