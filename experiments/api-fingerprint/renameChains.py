@@ -169,12 +169,15 @@ def main(argv=None) -> int:
         delta = compare(base, head, bmods, hmods)
         cls = {it.name: f"{c}{' (flagged)' if it.warn else ''}"
                for c, its in delta.items.items() for it in its}
-        # A name with no item of its own is either folded under its parent or named by
-        # another name's item (the alias made under another name, in its old name's item).
+        # A name with no item of its own is either folded under its parent, named by another
+        # name's item (the alias made under another name, in its old name's item), or made by
+        # Lean and carried by an item (a structure's `rec` under its restated field's).
         for c, its in delta.items.items():
             for it in its:
                 for ref in it.refs:
                     cls.setdefault(ref, f"named in a {c} item")
+                for m in it.made_by_lean:
+                    cls.setdefault(m, f"made by Lean, in a {c} item")
         for parent, subs in delta.folded.items():
             for s in subs:
                 cls.setdefault(s, "folded under its parent")

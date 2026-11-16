@@ -2,7 +2,7 @@
  "sha": "4f2c299860eb6f36eff335e2b2b877829ad1e323",
  "shape": "mixed: removals + statement changes + additions + attribute changes + docstring changes + instance renames",
  "shape_key": "mixed",
- "headline": "1 removal without deprecation; 24 statements changed; 24 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +494 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs changed.",
+ "headline": "1 removal without deprecation; 19 statements changed; 19 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +494 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs changed.",
  "declarations": {
   "base": 1919,
   "head": 1929
@@ -2242,34 +2242,19 @@
     "tier": "T4"
    },
    {
-    "name": "ComplexShape.TensorSigns.casesOn",
-    "detail": "{I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        (t : c.TensorSigns) →\n          ((ε' : Multiplicative I →* ℤˣ) →\n              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p) →\n                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n            motive t\n        -> {I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        (t : c.TensorSigns) →\n          ((ε' : Multiplicative I →* ℤˣ) →\n              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) →\n                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n            motive t",
-    "tier": "T4"
-   },
-   {
-    "name": "ComplexShape.TensorSigns.mk",
-    "detail": "{I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      (ε' : Multiplicative I →* ℤˣ) →\n        (∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n          (∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) → (∀ (p q : I), c.Rel p q → ε' q = -ε' p) → c.TensorSigns\n        -> {I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      (ε' : Multiplicative I →* ℤˣ) →\n        (∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n          (∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n            (∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) → c.TensorSigns",
-    "tier": "T4"
-   },
-   {
-    "name": "ComplexShape.TensorSigns.mk.noConfusion",
-    "detail": "{I : Type u_7} →\n  {inst : AddMonoid I} →\n    {c : ComplexShape I} →\n      {P : Sort u} →\n        {ε' : Multiplicative I →* ℤˣ} →\n          {rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →\n            {add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →\n              {ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p} →\n                {ε'' : Multiplicative I →* ℤˣ} →\n                  {rel_add' : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →\n                    {add_rel' : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →\n                      {ε'_succ' : ∀ (p q : I), c.Rel p q → ε'' q = -ε'' p} →\n                        { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ } =\n                            { ε' := ε'', rel_add := rel_add', add_rel := add_rel', ε'_succ := ε'_succ' } →\n                          (ε' ≍ ε'' → P) → P\n        -> {I : Type u_7} →\n  {inst : AddMonoid I} →\n    {c : ComplexShape I} →\n      {P : Sort u} →\n        {ε' : Multiplicative I →* ℤˣ} →\n          {rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →\n            {add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →\n              {ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)} →\n                {ε'' : Multiplicative I →* ℤˣ} →\n                  {rel_add' : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)} →\n                    {add_rel' : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)} →\n                      {ε'_succ' :\n                          ∀ (p q : I), c.Rel p q → ε'' (Multiplicative.ofAdd q) = -ε'' (Multiplicative.ofAdd p)} →\n                        { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ } =\n                            { ε' := ε'', rel_add := rel_add', add_rel := add_rel', ε'_succ := ε'_succ' } →\n                          (ε' ≍ ε'' → P) → P",
-    "tier": "T4"
-   },
-   {
-    "name": "ComplexShape.TensorSigns.rec",
-    "detail": "{I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        ((ε' : Multiplicative I →* ℤˣ) →\n            (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n              (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                (ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p) →\n                  motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n          (t : c.TensorSigns) → motive t\n        -> {I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        ((ε' : Multiplicative I →* ℤˣ) →\n            (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n              (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                (ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) →\n                  motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n          (t : c.TensorSigns) → motive t",
-    "tier": "T4"
-   },
-   {
-    "name": "ComplexShape.TensorSigns.recOn",
-    "detail": "{I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        (t : c.TensorSigns) →\n          ((ε' : Multiplicative I →* ℤˣ) →\n              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' q = -ε' p) →\n                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n            motive t\n        -> {I : Type u_7} →\n  [inst : AddMonoid I] →\n    {c : ComplexShape I} →\n      {motive : c.TensorSigns → Sort u} →\n        (t : c.TensorSigns) →\n          ((ε' : Multiplicative I →* ℤˣ) →\n              (rel_add : ∀ (p q r : I), c.Rel p q → c.Rel (p + r) (q + r)) →\n                (add_rel : ∀ (p q r : I), c.Rel p q → c.Rel (r + p) (r + q)) →\n                  (ε'_succ : ∀ (p q : I), c.Rel p q → ε' (Multiplicative.ofAdd q) = -ε' (Multiplicative.ofAdd p)) →\n                    motive { ε' := ε', rel_add := rel_add, add_rel := add_rel, ε'_succ := ε'_succ }) →\n            motive t",
-    "tier": "T4"
-   },
-   {
     "name": "ComplexShape.TensorSigns.ε'_succ",
     "detail": "∀ {I : Type u_7} {inst : AddMonoid I} {c : ComplexShape I} [self : c.TensorSigns] (p q : I),\n  c.Rel p q → (ComplexShape.TensorSigns.ε' c) q = -(ComplexShape.TensorSigns.ε' c) p\n        -> ∀ {I : Type u_7} {inst : AddMonoid I} {c : ComplexShape I} [self : c.TensorSigns] (p q : I),\n  c.Rel p q →\n    (ComplexShape.TensorSigns.ε' c) (Multiplicative.ofAdd q) = -(ComplexShape.TensorSigns.ε' c) (Multiplicative.ofAdd p)",
-    "tier": "T4"
+    "tier": "T4",
+    "made_by_lean": [
+     "ComplexShape.TensorSigns.casesOn",
+     "ComplexShape.TensorSigns.mk",
+     "ComplexShape.TensorSigns.mk.noConfusion",
+     "ComplexShape.TensorSigns.noConfusion",
+     "ComplexShape.TensorSigns.noConfusionType",
+     "ComplexShape.TensorSigns.rec",
+     "ComplexShape.TensorSigns.recOn"
+    ],
+    "structure": "ComplexShape.TensorSigns"
    },
    {
     "name": "DerivedCategory.shiftMap_homologyFunctor_map_Qh_assoc",
@@ -2616,21 +2601,6 @@
    },
    {
     "name": "CategoryTheory.instCategoryArrow"
-   },
-   {
-    "name": "ComplexShape.TensorSigns.casesOn"
-   },
-   {
-    "name": "ComplexShape.TensorSigns.mk.noConfusion"
-   },
-   {
-    "name": "ComplexShape.TensorSigns.noConfusion"
-   },
-   {
-    "name": "ComplexShape.TensorSigns.noConfusionType"
-   },
-   {
-    "name": "ComplexShape.TensorSigns.recOn"
    },
    {
     "name": "ComplexShape.instTensorSignsIntUp"

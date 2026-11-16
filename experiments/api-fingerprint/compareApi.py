@@ -507,9 +507,12 @@ class Item:
     refs: list = field(default_factory=list)  # names mentioned in `note` / `warn`
     copies: list = field(default_factory=list)  # translations with the same change (`fold_copies`)
     dsimp: list = field(default_factory=list)  # lemmas named after it now used by `dsimp`
-    # what Lean made for it as an inductive type, gone or new with its change of kind
-    # (`kinds_changed`): in the JSON, not the comment
+    # what Lean made for an inductive type: for this one, gone or new with its change of kind
+    # (`kinds_changed`), in the JSON and not the comment; or, when `structure` is set, for the
+    # structure this is a field of, changed with it (`fold_made_for_fields`), counted in the
+    # comment
     made_by_lean: list = field(default_factory=list)
+    structure: str = ""
 
 
 # key -> (heading, shape component). A component of None marks noise: listed, never shaped.
@@ -933,6 +936,54 @@ def fold_copies(delta: "Delta", cls: str) -> None:
     delta.items[cls] = [it for it in delta.items[cls] if root[it.name] == it.name]
 
 
+# A structure's projection binds the structure as `self`: `[self : c.TensorSigns]` for a
+# class, `(self : Foo)` otherwise.
+SELF_BINDER = re.compile(r"[\[(]self : ")
+
+
+def fold_made_for_fields(delta: "Delta") -> None:
+    """List a structure's constructor, and what Lean made for the structure (`made_for`),
+    under its field whose statement changed, when they changed in nothing but their statements
+    and bodies. A field is in the constructor's type, and so in `rec`'s, `casesOn`'s, …, and in
+    some of their bodies: #45277 restated `TensorSigns.ε'_succ`, one line, and 7 such names
+    changed 5 statements and 5 bodies with it. The constructor goes with them, since
+    `structure` makes it from the fields.
+
+    A field is a name whose statement binds its structure as `self` on both sides, and whose
+    structure's one constructor's statement changed too. With two fields of one structure
+    restated, which one a name changed with is not said, and nothing is folded. The
+    structure's own row is not read: a pruned dump keeps it only when it differs
+    (`pruneDumps.py`), so `made_for` is asked of rows that say only what is known."""
+    stmts = {it.name: it for it in delta.items.get("statement", [])}
+    fields = defaultdict(list)
+    for n, it in stmts.items():
+        if (namespace(n) and SELF_BINDER.search(delta.base[n].get("s") or "")
+                and SELF_BINDER.search(delta.head[n].get("s") or "")):
+            fields[namespace(n)].append(it)
+    if not fields:
+        return
+    where = defaultdict(set)  # the classes each name is listed in
+    for cls, its in delta.items.items():
+        for it in its:
+            where[it.name].add(cls)
+    folded: set[str] = set()
+    for s, fs in fields.items():
+        ctors = [n for n in stmts if namespace(n) == s and delta.head[n]["k"] == "ctor"]
+        if len(fs) != 1 or len(ctors) != 1:
+            continue
+        known = {s: {"k": "ind"}, ctors[0]: {"k": "ctor"}}
+        made = sorted(n for n in where
+                      if (n == ctors[0] or made_for(n, known) == s)
+                      and where[n] <= {"statement", "value"}
+                      and not (n in stmts and (stmts[n].note or stmts[n].warn)))
+        if made:
+            fs[0].made_by_lean, fs[0].structure = made, s
+            folded.update(made)
+    for cls in ("statement", "value"):
+        if cls in delta.items:
+            delta.items[cls] = [it for it in delta.items[cls] if it.name not in folded]
+
+
 def dsimp_by_owner(it: Item) -> dict[str, list[str]]:
     """`it.dsimp` by the name each lemma is named after, `it` or one of its `copies`, in that
     order, as `fold_dsimp_gains` chose it: the longest."""
@@ -1062,6 +1113,7 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
     additions(w)
     surviving_names(w)
     modules(w)
+    fold_made_for_fields(delta)
     fold_dsimp_gains(delta)
     for cls in FOLD_COPIES:
         fold_copies(delta, cls)
@@ -1731,7 +1783,8 @@ def report(delta: Delta, args) -> None:
                 whose = and_list(["it" if o == it.name else o for o in dsimp_by_owner(it)])
                 extra += f"  (+{len(it.dsimp)} lemmas named after {whose} now used by dsimp)"
             if it.made_by_lean:
-                extra += f"  (+{len(it.made_by_lean)} names Lean made for it, in the JSON)"
+                whose = f"for {it.structure} changed with it" if it.structure else "for it"
+                extra += f"  (+{len(it.made_by_lean)} names Lean made {whose}, in the JSON)"
             folded = delta.folded.get(it.name)
             if folded:
                 extra += f"  (+{len(folded)} under it)"

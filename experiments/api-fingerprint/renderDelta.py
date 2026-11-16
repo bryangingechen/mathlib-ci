@@ -242,6 +242,11 @@ def line(it: Item, delta: Delta, show_warn: bool = False, loc: Sources | None = 
         stems = dict.fromkeys(short(o) + "_…" for o in dsimp_by_owner(it))
         s += (f" _(and {k} lemma{'s' * (k != 1)} {and_list([code(t) for t in stems])}, "
               "now used by `dsimp`)_")
+    if it.structure:
+        # A restated field's: what Lean made for a change of kind is left out of the comment.
+        k = len(it.made_by_lean)
+        s += (f" _(and the {k} declaration{'s' * (k != 1)} Lean made for {code(it.structure)} "
+              "that changed with it)_")
     folded = delta.folded.get(it.name)
     if folded:
         s += f" _(and {len(folded)} declaration{'s' * (len(folded) != 1)} under it)_"

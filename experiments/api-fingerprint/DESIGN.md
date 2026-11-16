@@ -468,6 +468,21 @@ How differences are assigned:
   again. A structure kept as a deprecated alias has them on its deprecation. What Lean makes
   for a type that stays one, as a toolchain adding `ctorElim` would, is still listed one by
   one.
+* **What Lean makes for a structure goes with its field, when one is restated**
+  (`fold_made_for_fields`). A field is in the constructor's type, and so in `rec`'s,
+  `casesOn`'s and the rest, and in some of their bodies: #45277 restated
+  `TensorSigns.ε'_succ`, one line, and `mk`, `rec`, `casesOn`, `recOn` and `mk.noConfusion`
+  changed their statements, and five of them their bodies, 10 items. They, and the
+  constructor, which `structure` makes from the fields, are the field's `made_by_lean`, with
+  its `structure`; the line reads "_(and the 7 declarations Lean made for
+  `ComplexShape.TensorSigns` that changed with it)_", and the JSON names them. Unlike a change
+  of kind's, they are counted in the comment, since they are statements that changed. Only
+  those that changed in nothing but their statement and body are folded. A field is a name
+  that binds its structure as `self` on both sides, and whose structure's one constructor
+  changed its statement too, so a lemma that names a binder `self` is not one. With two
+  fields of one structure restated, nothing is folded, since which one each name changed
+  with is not said. A field added or removed changes the same names and folds nothing: no
+  recording has one.
 * **A generated translation that changed as its source did is listed under it**
   (`fold_copies`), in two classes. Under *attributes changed*, the change must read the same:
   `@[to_additive]` copies an instance's priority, so #45083 lowers four instances with two

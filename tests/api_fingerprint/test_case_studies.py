@@ -456,7 +456,7 @@ class Test45277:
         assert d.shape() == ("mixed: removals + statement changes + additions + attribute "
                              "changes + docstring changes + instance renames")
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "removed": 1, "statement": 24, "value": 24, "added": 6, "attrs": 196, "doc": 1,
+            "removed": 1, "statement": 19, "value": 19, "added": 6, "attrs": 196, "doc": 1,
             "inst-named": 1, "proof": 182, "noise-stmt": 54, "aux": 8}
         assert [(c, it.name, it.warn) for c, it in d.warnings()] == [(
             "removed", "CategoryTheory.instQuiverArrow",
@@ -477,18 +477,26 @@ class Test45277:
         """`ε'_succ` states `ε' (.ofAdd q)` for `ε' q`. Lean's `mk`, `rec`, `casesOn`, `recOn`
         and `mk.noConfusion` state the field, so they changed with it, and the bodies of
         `casesOn`, `recOn`, `noConfusion`, `noConfusionType` and `mk.noConfusion`: 11 items for
-        one line, all but `ε'_succ` names that `made_for` knows Lean made."""
+        one line, all but `ε'_succ` names that `made_for` knows Lean made, or the constructor.
+        They are listed under the field (`fold_made_for_fields`), and its diff is shown, which
+        theirs had crowded out of the comment's 10."""
         b, h = d.base[TS + "ε'_succ"]["s"], d.head[TS + "ε'_succ"]["s"]
         assert "ofAdd" not in b and "(Multiplicative.ofAdd q) = -" in flat(h)
-        stmts = {TS + s for s in ("ε'_succ", "mk", "rec", "casesOn", "recOn", "mk.noConfusion")}
+        stmts = {TS + s for s in ("mk", "rec", "casesOn", "recOn", "mk.noConfusion")}
         bodies = {TS + s for s in ("casesOn", "recOn", "noConfusion", "noConfusionType",
                                    "mk.noConfusion")}
-        assert stmts <= names_in(d, "statement") and bodies <= names_in(d, "value")
+        assert {d.base[n]["t"] != d.head[n]["t"] for n in stmts} == {True}
+        assert {d.base[n]["v"] != d.head[n]["v"] for n in bodies} == {True}
         assert {n for n in names_in(d, "statement") | names_in(d, "value")
-                if n.startswith(TS)} == stmts | bodies
-        made = (stmts | bodies) - {TS + "ε'_succ", TS + "mk"}
+                if n.startswith(TS)} == {TS + "ε'_succ"}
+        [it] = [it for it in d.items["statement"] if it.name == TS + "ε'_succ"]
+        assert it.structure == TS.rstrip(".") and it.made_by_lean == sorted(stmts | bodies)
+        made = (stmts | bodies) - {TS + "mk"}
         assert {made_for(n, d.head) for n in made} == {TS.rstrip(".")}
         assert d.head[TS + "mk"]["k"] == "ctor"
+        md = render_markdown(d, headline(d), "4f2c299860eb")
+        assert (f"* `{TS}ε'_succ` _(and the 7 declarations Lean made for "
+                f"`{TS.rstrip('.')}` that changed with it)_\n\n    ```diff") in md
 
     def test_a_hypothesis_dropped(self, d: Delta) -> None:
         """`alternatingConst_iCycles_even_comp` and `_odd_comp` drop `c.Rel (c.prev j) j`, and
@@ -553,14 +561,14 @@ class Test45277:
         assert {it.tier for it in d.items["statement"]} == {"T4"}
         assert collections.Counter(d.base[n]["m"].rsplit(".", 1)[-1]
                                    for n in names_in(d, "statement")) == {
-            "AlternatingConst": 6, "ComplexShapeSigns": 6, "HomologySequence": 1,
+            "AlternatingConst": 6, "ComplexShapeSigns": 1, "HomologySequence": 1,
             "ShiftSequence": 1, "Triangulated": 1, "Homology": 2, "SpectralSequence": 3,
             "Cylinder": 2, "PathObject": 2}
 
     def test_bodies(self, d: Delta) -> None:
         """12 rewritten by the PR, with the same statements; 3 instances on `HomotopyCategory`
         elaborated differently from the same source; 4 whose binders' instance path changed,
-        whose statements are T2s; 5 Lean made for `TensorSigns`."""
+        whose statements are T2s; and 5 Lean made for `TensorSigns`, under `ε'_succ`."""
         written = {"CategoryTheory.instCategoryArrow", "ComplexShape.ε",
                    "ComplexShape.instTensorSignsIntUp", "ComplexShape.instTensorSignsNatDown"}
         written |= {f"groupCohomology.{n}" for n in ("H1Iso", "H2Iso", "isoCocycles₁",
@@ -571,9 +579,7 @@ class Test45277:
         path = {"CategoryTheory.Arrow.Hom.left", "CategoryTheory.Arrow.Hom.right",
                 "CategoryTheory.Arrow.squareToSnd",
                 "HomologicalComplex.homotopyCofiber.mapArrowHom"}
-        made = {TS + s for s in ("casesOn", "recOn", "noConfusion", "noConfusionType",
-                                 "mk.noConfusion")}
-        assert names_in(d, "value") == written | elaborated | path | made
+        assert names_in(d, "value") == written | elaborated | path
         assert all(d.base[n]["t"] == d.head[n]["t"] for n in written | elaborated)
         assert path <= names_in(d, "noise-stmt")
 
@@ -643,7 +649,7 @@ class Test45277:
             "ComplexShape.up": ["ComplexShape.up_Rel"],
             "ComplexShape.down": ["ComplexShape.down_Rel"]}
         assert headline(d) == (
-            "1 removal without deprecation; 24 statements changed; 24 definition bodies changed; "
+            "1 removal without deprecation; 19 statements changed; 19 definition bodies changed; "
             "6 new declarations; 196 attribute changes (+1 generated copy; +494 lemmas now used "
             "by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182 proofs "
             "changed.")
@@ -655,7 +661,7 @@ class Test45277:
 
     @pytest.mark.parametrize("step", ["2a", "2b"])
     def test_steps_2a_and_2b(self, step: str) -> None:
-        """Neither reports the 24 statements or the 24 bodies: the hold-back of 2026-11-11.
+        """Neither reports the 19 statements or the 19 bodies: the hold-back of 2026-11-11.
         Reporting every changed `t` (`at_step`'s step 2) would list 78, 54 of them T2s."""
         s = step_run(CASES / "45277" / "45277", "2026-11-14", step)
         assert {c: len(its) for c, its in s.items.items() if its} == (

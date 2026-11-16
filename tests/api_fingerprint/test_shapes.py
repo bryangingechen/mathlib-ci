@@ -7,9 +7,13 @@ mathlib PRs are covered in `test_fixtures.py`.
 
 from __future__ import annotations
 
+import contextlib
 import datetime
+import io
+import types
 
-from compareApi import compare, describe_attrs, dsimp_by_owner, headline, normalise
+from compareApi import compare, describe_attrs, dsimp_by_owner, headline, normalise, report
+from renderDelta import render_markdown
 
 
 def rec(name: str, **over: object) -> dict:
@@ -658,6 +662,83 @@ class TestKindChange:
     def test_what_lean_makes_for_a_type_that_stays_one_is_not_folded(self) -> None:
         d = cmp(structure("Foo"), [*structure("Foo"), rec("Foo.ctorIdx", k="def")])
         assert not d.items.get("kind") and names(d, "added") == ["Foo.ctorIdx"]
+
+
+def restated(name: str, k: str = "thm", self_binder: bool = False, **over: object) -> tuple:
+    """A row on each side whose statement changed, binding its structure as `self` if asked."""
+    b = "[self : Foo] → " if self_binder else ""
+    return (rec(name, k=k, t=1000, s=f"{b}old statement of {name}", **over),
+            rec(name, k=k, t=1001, s=f"{b}new statement of {name}", **over))
+
+
+def field_restated(*fields: str, extra: tuple = ()) -> tuple[list[dict], list[dict]]:
+    """#45277's shape: `Foo`'s fields restated, and with them the statements of its
+    constructor, `rec` and `casesOn`, and the bodies of `casesOn` and `mk.noConfusion`."""
+    pairs = [restated(f"Foo.{f}", self_binder=True) for f in fields]
+    pairs += [restated("Foo.mk", k="ctor"), restated("Foo.rec", k="rec"),
+              restated("Foo.casesOn", k="def", v=1)]
+    base = [rec("Foo", k="ind"), *(b for b, _ in pairs), rec("Foo.mk.noConfusion", k="def", v=1),
+            rec("Foo.lemma")]
+    head = [rec("Foo", k="ind"), *(h for _, h in pairs), rec("Foo.mk.noConfusion", k="def", v=2),
+            rec("Foo.lemma")]
+    head = [{**r, "v": 2} if r["n"] == "Foo.casesOn" else r for r in head]
+    for b, h in extra:
+        base.append(b)
+        head.append(h)
+    return base, head
+
+
+class TestFieldRestated:
+    """#45277: `TensorSigns.ε'_succ` restated, one line of the diff, changed 5 statements and
+    5 bodies of names Lean made for `TensorSigns`, listed under the field."""
+
+    def test_what_lean_made_is_listed_under_the_field(self) -> None:
+        d = cmp(*field_restated("f"))
+        [it] = d.items["statement"]
+        assert it.name == "Foo.f" and it.structure == "Foo"
+        assert it.made_by_lean == ["Foo.casesOn", "Foo.mk", "Foo.mk.noConfusion", "Foo.rec"]
+        assert not d.items.get("value") and not d.warnings()
+        assert d.shape() == "statement changes"
+        assert headline(d) == "1 statement changed."
+
+    def test_two_fields_restated_fold_nothing(self) -> None:
+        """Which field each name changed with is not said."""
+        d = cmp(*field_restated("f", "g"))
+        assert names(d, "statement") == ["Foo.casesOn", "Foo.f", "Foo.g", "Foo.mk", "Foo.rec"]
+        assert names(d, "value") == ["Foo.casesOn", "Foo.mk.noConfusion"]
+        assert not any(it.made_by_lean for it in d.items["statement"])
+
+    def test_a_lemma_binding_self_is_not_a_field(self) -> None:
+        """A hand-written lemma with a binder named `self`, restated while the constructor
+        kept its statement, folds nothing."""
+        (b, h), (rb, rh) = restated("Foo.bar", self_binder=True), restated("Foo.rec", k="rec")
+        d = cmp([rec("Foo", k="ind"), rec("Foo.mk", k="ctor"), rb, b],
+                [rec("Foo", k="ind"), rec("Foo.mk", k="ctor"), rh, h])
+        assert names(d, "statement") == ["Foo.bar", "Foo.rec"]
+        assert not d.items["statement"][0].made_by_lean
+
+    def test_one_that_changed_in_more_stays_listed(self) -> None:
+        """`casesOn` also lost `reducible`: that is not the field's doing."""
+        base, head = field_restated("f")
+        head = [{**r, "a": []} if r["n"] == "Foo.casesOn" else r for r in head]
+        base = [{**r, "a": ["reducibility:[reducible]"]} if r["n"] == "Foo.casesOn" else r
+                for r in base]
+        d = cmp(base, head)
+        [f] = [it for it in d.items["statement"] if it.name == "Foo.f"]
+        assert f.made_by_lean == ["Foo.mk", "Foo.mk.noConfusion", "Foo.rec"]
+        assert names(d, "statement") == ["Foo.casesOn", "Foo.f"]
+        assert names(d, "value") == ["Foo.casesOn"] and names(d, "attrs") == ["Foo.casesOn"]
+
+    def test_the_comment_counts_them_and_the_text_report_points_to_the_json(self) -> None:
+        d = cmp(*field_restated("f"))
+        md = render_markdown(d, headline(d), None)
+        assert ("* `Foo.f` _(and the 4 declarations Lean made for `Foo` that changed with it)_"
+                in md)
+        assert "Foo.rec" not in md
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            report(d, types.SimpleNamespace(base="b", head="h", verbose=False))
+        assert "Foo.f  (+4 names Lean made for Foo changed with it, in the JSON)" in out.getvalue()
 
 
 class TestAttributes:

@@ -36,7 +36,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  12 case-study recordings of 7 PRs, 346 tests. `demo/demo.html` is current; the published
+  12 case-study recordings of 7 PRs, 351 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -341,12 +341,9 @@ a mathlib-ci PR and a version bump of its field.
   and one that drops one would flag a removal per type. Folded like a change of kind's
   (`made_by_lean`), it would need a class of its own, since there is no item to carry it.
   Not decided; no recording has it;
-* **what Lean makes for a class whose field is restated** (#45277; queued by the user
-  2026-11-16 for a later session): `TensorSigns.ε'_succ` is one line of the diff and 11 items,
-  `mk`, `rec`, `casesOn`, `recOn` and `mk.noConfusion` as statements and five as bodies, 5 KB
-  of the report. **Proposed:** list them under the field's item, as "+5 names Lean made for
-  it", when every one changed along with it; `made_for` already knows them. Statements and
-  bodies are held back at 2a and 2b, so it matters from step 3;
+* what Lean makes for a structure whose field is added or removed, or with two fields
+  restated: listed one by one, since `fold_made_for_fields` (#45277) folds them only under a
+  structure's one restated field. No recording has either;
 * T4 statement diffs printing universe names as they are (#45083);
 * universes (`data/case-studies/40964/README.md`, *What it says about the tool*): which way a
   change goes, **which the user asked about and has not decided**; a `ve` for definition
@@ -455,6 +452,17 @@ What was made, briefly; the commits and the write-ups have the rest.
   `dsimp`". #45277 lists 494 of its 499, under 150 definitions, and 5 on their own; no other
   recording moved. `shippedCheck.py`: the same on every recording, and #45277 differs against
   #101's tip before the fix. 346 tests; 108 of the shipped comparator.
+* **2026-11-16: what Lean makes for a structure listed under its restated field**
+  (`fold_made_for_fields`), queued by the user. #45277's `ε'_succ` now carries `mk`, `rec`,
+  `casesOn`, `recOn`, `mk.noConfusion`, `noConfusion` and `noConfusionType`: "_(and the 7
+  declarations Lean made for `ComplexShape.TensorSigns` that changed with it)_", and the JSON
+  names them. 19 statements and 19 bodies listed, not 24 and 24. Their diffs had taken 4 of
+  the comment's 10, so the field's own was not shown; now it is. Folded only under a
+  structure's one restated field, a name binding it as `self` whose constructor changed too,
+  and only names that changed in nothing else. No other recording moved. Prototype only:
+  statements and bodies are held back until steps 3 and 4, so #101 is unchanged. The
+  comment's wording and the count in it, where a change of kind's are left out, **for the
+  user to confirm**. 351 tests.
 
 ## Environment
 

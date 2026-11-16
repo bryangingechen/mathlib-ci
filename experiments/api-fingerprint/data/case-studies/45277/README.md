@@ -26,20 +26,21 @@ put in the PR's summary comment. Not posted.
 ## Result
 
 **Shape: mixed (removals + statement changes + additions + attribute changes + docstring
-changes + instance renames).** 1 removal without deprecation; 24 statements changed; 24
+changes + instance renames).** 1 removal without deprecation; 19 statements changed; 19
 definition bodies changed; 6 new declarations; 196 attribute changes (+1 generated copy; +494
 lemmas now used by `dsimp`); 1 docstring change; 1 instance renamed without an alias; 182
 proofs changed. **One item needs attention, `instQuiverArrow`, and the answer is that no
 deprecation is needed** (*The flagged instance*). Every class, checked against the source at
 both commits:
 
-* **24 statements changed, all real, in four groups** (*Statements*): a class field restated,
-  with the five declarations Lean made for the class; a hypothesis dropped from two lemmas and
-  their four generated copies; seven `@[reassoc]` lemmas reassociated; five `@[simps]` lemmas
-  whose right side changed. Only 3 of the 24 are a line the PR changed.
-* **24 definition bodies changed** (*Bodies*): 12 rewritten by the PR, 3 elaborated differently
-  now that `HomotopyCategory` is reducible, 4 that differ only in an instance path, and 5 that
-  Lean made for `TensorSigns`.
+* **24 statements changed, all real, in four groups** (*Statements*), 19 of them listed: a
+  class field restated, with the five declarations Lean made for the class listed under it; a
+  hypothesis dropped from two lemmas and their four generated copies; seven `@[reassoc]`
+  lemmas reassociated; five `@[simps]` lemmas whose right side changed. Only 3 of the 24 are
+  a line the PR changed.
+* **24 definition bodies changed** (*Bodies*), 19 of them listed: 12 rewritten by the PR, 3
+  elaborated differently now that `HomotopyCategory` is reducible, 4 that differ only in an
+  instance path, and 5 that Lean made for `TensorSigns`, listed under its field.
 * **196 attribute changes, all real.**
   * **188 definitions semireducible → `implicit_reducible`**, and `kernelFork` and
     `cokernelCofork` in `HomologicalComplex.extend`, which also lose `@[simp]`, written on
@@ -92,7 +93,9 @@ None of the 24 is a T2: each prints differently.
   accepted only by unfolding `Multiplicative I`. Every instance of `TensorSigns` outside
   `Mathlib` has to prove the new form, and a `rw [ε'_succ]` now rewrites `ε' (.ofAdd q)`. Lean's
   `mk`, `rec`, `casesOn`, `recOn` and `mk.noConfusion` state the field, so all five changed
-  with it; they are 5 of the 24.
+  with it; they are 5 of the 24, and listed under it, with the two whose bodies alone changed:
+  "_(and the 7 declarations Lean made for `ComplexShape.TensorSigns` that changed with it)_"
+  (*What it says about the tool*).
 * **`alternatingConst_iCycles_even_comp` and `_odd_comp` drop the hypothesis `hpj : c.Rel
   (c.prev j) j`**: their proofs no longer need it. A generalisation. A caller that passed it
   breaks, and nothing in `Mathlib` called them at the base. Their `_assoc` and `_apply`
@@ -141,7 +144,7 @@ None of the 24 is a T2: each prints differently.
   `homotopyCofiber.mapArrowHom`, whose sources did not change. Their binders' types are
   `f ⟶ g` in `Arrow T`, and their statements are T2s too.
 * **Made by Lean for `TensorSigns` (5)**: `casesOn`, `recOn`, `noConfusion`,
-  `noConfusionType` and `mk.noConfusion`.
+  `noConfusionType` and `mk.noConfusion`, listed under `ε'_succ` (*Statements*).
 
 ## The `Arrow` instance
 
@@ -214,12 +217,15 @@ master on 2026-11-14, and mathlib's bot reported new ones on 2026-11-16 at 05:21
   copy's lemmas go with it into the source's item, and the line names them after the copy:
   "and 2 lemmas `up_…` and `down_…`, now used by `dsimp`". 494 are listed under 150
   definitions. #101's comparator had the same bug, fixed the same way (`c4bb0b8`).
-* **The names Lean makes for a class are listed one by one** when a field's statement changes:
-  `ε'_succ` is one line of the diff and 11 items, 6 statements and 5 bodies, each statement
-  with a full diff: 5 KB of the report. `made_for` already knows which names Lean made: since
-  `67637bb` (#101's `04bfc2d`) it folds them into a change of kind. **Proposed:** list them
-  under the field's item when every one of them changed along with it, as "+5 names Lean made
-  for it".
+* **The names Lean makes for a class were listed one by one, since fixed**, when a field's
+  statement changed: `ε'_succ` is one line of the diff and was 11 items, 6 statements and 5
+  bodies. Their diffs took 4 of the comment's 10 and 5 KB, so `ε'_succ`'s own, the one that
+  matters, was not shown. Now the 7 names, with the constructor, are listed under the field
+  when it is the structure's one field restated and they changed in nothing else
+  (`fold_made_for_fields`): "_(and the 7 declarations Lean made for
+  `ComplexShape.TensorSigns` that changed with it)_", and the JSON names them. 19 statements
+  and 19 bodies are listed, and the field's diff is shown, with three more of the `@[reassoc]`
+  lemmas'. No other recording moved.
 * **The one unusual reducibility change is hidden.** `HomotopyCategory` → reducible is in
   "…and 154 more in 51 other modules", behind 188 lines of "semireducible →
   `implicit_reducible`". `kernelFork`'s "−simp-unfold" is shown only because its module sorts
@@ -233,8 +239,8 @@ master on 2026-11-14, and mathlib's bot reported new ones on 2026-11-16 at 05:21
   one PR.
 * **The flag on `instQuiverArrow` is right by the rule, and the answer is no.** Not proposed:
   one recording, and #44425's removed instance was real.
-* **The report is 42 KB**, under GitHub's 65,536 characters, every name linked; 24 full
-  statement diffs are most of it. At 2a it is 8.9 KB.
+* **The report is 43 KB**, under GitHub's 65,536 characters, every name linked; 10 full
+  statement diffs, the comment's most, are 16 KB of it. At 2a it is 8.9 KB.
 * **The pruned dumps are 4.0 MB** with the `semhash` files, 2029 and 2039 rows, the largest
   case study: 182 proofs, 499 lemmas and 54 T2s are rows the comparison reads.
 
