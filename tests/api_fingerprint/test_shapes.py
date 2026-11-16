@@ -154,7 +154,7 @@ class TestDeprecations:
         d = cmp(base, head)
         it = d.items["deprecated"][0]
         assert it.warn == ("no longer `protected`, so `open Foo` now brings `old` into scope; "
-                           "write `protected alias`")
+                           "write `protected alias old := Foo.new`")
         assert d.warnings() == [("deprecated", it)] and not d.items.get("visibility")
 
     def test_a_deprecated_theorem_that_drops_protected_is_flagged(self) -> None:
@@ -172,7 +172,7 @@ class TestDeprecations:
         it = cmp(base, head).items["deprecated"][0]
         assert it.warn.startswith("the old name's arguments are reordered:")
         assert it.warn.endswith("; also no longer `protected`, so `open Foo` now brings `old` "
-                                "into scope; write `protected alias`")
+                                "into scope; write `protected alias old := Foo.new`")
 
     def test_an_alias_made_protected_is_noted_not_flagged(self) -> None:
         base = [rec("Foo.old")]

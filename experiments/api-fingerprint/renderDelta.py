@@ -40,8 +40,8 @@ NOISE = [c for c, (_, comp) in CLASSES.items() if comp is None]
 TIER_LABEL = re.compile(r" \(T\d+\w*\)$")
 
 
-def heading(cls: str) -> str:
-    return TIER_LABEL.sub("", CLASSES[cls][0])
+def heading(cls: str, delta: Delta) -> str:
+    return TIER_LABEL.sub("", delta.title(cls))
 
 # `declsDiff.py`'s guard: every region marker ends in `-->`, so escaping the closer defeats
 # any attempt to forge one. Applied to the finished body.
@@ -409,7 +409,7 @@ def _render(delta: Delta, headline: str, sha: str | None, loc: Sources | None) -
         items = delta.items.get(cls, [])
         if not items or comp is None:
             continue
-        title = heading(cls)
+        title = heading(cls, delta)
         diffs = cls in ("statement", "univ-changed", "deprecated")
         shown = items
         if cls == "deprecated":
@@ -426,7 +426,7 @@ def _render(delta: Delta, headline: str, sha: str | None, loc: Sources | None) -
         total = sum(len(its) for _, its in noise)
         out += [f"<details><summary>Not counted as changes ({total})</summary>", ""]
         for c, its in noise:
-            out.append(f"**{heading(c)}** ({len(its)})")
+            out.append(f"**{heading(c, delta)}** ({len(its)})")
             out.append("")
             out += [line(it, delta) for it in its[:MAX_ITEMS_PER_CLASS]]
             if len(its) > MAX_ITEMS_PER_CLASS:

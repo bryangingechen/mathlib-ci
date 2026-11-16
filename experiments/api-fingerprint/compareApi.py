@@ -552,6 +552,14 @@ CLASSES = {
     "aux":             ("auxiliary declarations realised on demand", None),
 }
 
+# Without `t` no rename is paired, so renamed names are among the removed ones (rollout
+# step 2a): key -> (heading, (singular, plural)), in place of `CLASSES`' and `COUNT_WORDS`'.
+WITHOUT_T = {
+    "removed": ("removed or renamed without deprecation",
+                ("removal or rename without deprecation",
+                 "removals or renames without deprecation")),
+}
+
 # How the mixed-shape headline counts each class: (singular, plural).
 COUNT_WORDS = {
     "removed": ("removal without deprecation", "removals without deprecation"),
@@ -624,6 +632,17 @@ class Delta:
 
     def add(self, cls: str, item: Item) -> None:
         self.items[cls].append(item)
+
+    def title(self, cls: str) -> str:
+        """The class's heading, for the fields compared."""
+        if cls in WITHOUT_T and not has(self.fields, "t"):
+            return WITHOUT_T[cls][0]
+        return CLASSES[cls][0]
+
+    def count_words(self, cls: str) -> tuple[str, str]:
+        if cls in WITHOUT_T and not has(self.fields, "t"):
+            return WITHOUT_T[cls][1]
+        return COUNT_WORDS[cls]
 
     def count(self, *classes: str) -> int:
         return sum(len(self.items.get(c, [])) for c in classes)
@@ -1036,8 +1055,11 @@ def new_deprecation(w: Work, n: str) -> Item:
     # a root name. Gaining it is noted only: `@[to_additive] protected alias` makes both
     # copies protected, as #45735 did for a pair of fields only one of which had been.
     if b["p"] and not h["p"] and not wrote_protected:
+        # The line to write, as a reviewer of #45865 wrote it; an `alias ⟨_, _⟩` has no one line.
+        fix = (f"write `protected alias {short(n)} := {target}`" if al and al["k"] == "plain"
+               else "write `protected alias`" if al else "keep it `protected`")
         why = (f"no longer `protected`, so `open {namespace(n)}` now brings `{short(n)}` "
-               "into scope; " + ("write `protected alias`" if al else "keep it `protected`"))
+               f"into scope; {fix}")
         it.warn = f"{it.warn}; also {why}" if it.warn else why
     elif h["p"] and not b["p"]:
         it.note += "; `protected` now, though the old name was not"
@@ -1285,8 +1307,10 @@ def removals(w: Work) -> None:
         if is_instance(base[n]) and not w.has("t"):
             w.delta.add("removed", Item(n, "an instance, removed or renamed"))
             continue
+        # Without `t` (and so not an instance), a rename reads as this removal and an addition.
+        gone = "removed" if w.has("t") else "removed or renamed"
         it = Item(n, "", warn="instance removed without a deprecation; decide whether one is "
-                  "needed" if is_instance(base[n]) else "removed without a deprecation")
+                  "needed" if is_instance(base[n]) else f"{gone} without a deprecation")
         dep_partners = sorted(p for p in partners.get(n, ()) if head.get(p, {}).get("dep"))
         src = base[n].get("x") if base[n].get("g") else None
         if dep_partners:
@@ -1584,7 +1608,7 @@ def headline(delta: Delta) -> str:
             parts.append(f"+{k} lemma{'s' * (k != 1)} now used by `dsimp`")
         return f" ({'; '.join(parts)})" if parts else ""
 
-    counts = [f"{len(its)} {COUNT_WORDS[c][len(its) != 1]}{extra(its)}"
+    counts = [f"{len(its)} {delta.count_words(c)[len(its) != 1]}{extra(its)}"
               for c in CLASSES if (its := delta.items.get(c)) and CLASSES[c][1]]
     return "; ".join(counts) + "."
 
@@ -1602,11 +1626,11 @@ def report(delta: Delta, args) -> None:
         print(f"\nNEEDS ATTENTION: {len(warns)}")
         for _, it in warns:
             print(f"    !! {it.name}: {it.warn}")
-    for cls, (title, _) in CLASSES.items():
+    for cls in CLASSES:
         items = delta.items.get(cls, [])
         if not items:
             continue
-        print(f"\n{title}: {len(items)}")
+        print(f"\n{delta.title(cls)}: {len(items)}")
         limit = None if args.verbose or cls not in ("aux", "noise-stmt", "dedup") else 10
         for it in items[:limit]:
             extra = f"  [{it.note}]" if it.note else ""

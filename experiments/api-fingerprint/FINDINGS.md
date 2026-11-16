@@ -359,7 +359,7 @@ recording.
 **What 2a words differently, or does not list:**
 
 * 25 of its 27 "removed without a deprecation" are renames without an alias, which 2a cannot
-  name. #45865 at `dd66210` loses the hint that a new, already deprecated name was the alias
+  name. Since 2026-11-15 2a words them all "removed or renamed without a deprecation". #45865 at `dd66210` loses the hint that a new, already deprecated name was the alias
   meant for one.
 * On 4 names, its deprecation warning (`protected` dropped, and on one also attributes not
   carried over) is right but not the cause every field finds: an alias that resolves past a

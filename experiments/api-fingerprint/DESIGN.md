@@ -419,7 +419,7 @@ belongs to a shape component, or to none for noise.
 
 | class | component | flagged for attention | rollout step |
 |---|---|---|---|
-| removed without deprecation | removals | always; worded as a decision for instances, and says so when a generated name's source lost its attribute | 2a; instances flagged from 2b |
+| removed without deprecation | removals | always; worded as a decision for instances, and says so when a generated name's source lost its attribute. Without `t` it reads "removed or renamed", since no rename is paired | 2a; instances flagged from 2b |
 | renamed without a deprecated alias | removals | always; names a new, already deprecated name that points at the rename's target | 2b |
 | deprecated alias made under another name (the old name has none) | removals | always | 2b |
 | deprecated alias renamed (an older alias's name is gone, and a new one arrives deprecated) | removals | always; past the `--cutoff`, worded as removing the new name | 2a, paired by target alone (proposed); 2b |

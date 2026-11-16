@@ -5,7 +5,7 @@ SHAPE: mixed: removals + deprecations + alias changes + attribute changes + docs
 
 NEEDS ATTENTION: 2
     !! Set.image_subtype_val_Iic_Ici: removed without a deprecation; it was generated from Set.image_subtype_val_Ici_Iic, which no longer has the translation attribute that made it
-    !! LipschitzWith.subtype_val: no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected alias`
+    !! LipschitzWith.subtype_val: no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected alias subtype_val := LipschitzWith.subtypeVal`
 
 removed without deprecation: 1
     Set.image_subtype_val_Iic_Ici

@@ -592,7 +592,7 @@
    {
     "name": "MeasureTheory.IntegrableAtFilter.enorm",
     "note": "alias → MeasureTheory.IntegrableAtFilter.eNorm (new name)",
-    "warn": "no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings `enorm` into scope; write `protected alias`",
+    "warn": "no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings `enorm` into scope; write `protected alias enorm := MeasureTheory.IntegrableAtFilter.eNorm`",
     "tier": "T1s",
     "since": "2026-11-06",
     "refs": [

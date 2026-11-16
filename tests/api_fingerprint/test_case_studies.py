@@ -845,7 +845,8 @@ class Test45735At9b01678:
                         "MeasureTheory.IntegrableAtFilter.enorm"}
         assert dep["MeasureTheory.IntegrableAtFilter.enorm"].warn == (
             "no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings "
-            "`enorm` into scope; write `protected alias`")
+            "`enorm` into scope; write `protected alias enorm := "
+            "MeasureTheory.IntegrableAtFilter.eNorm`")
         assert all(dep[n].warn.count("protected alias") == 1 for n in lost)
         assert not d.items.get("visibility")
 
@@ -879,7 +880,8 @@ def names_diff(d: Delta) -> tuple[int, int]:
 
 
 PROTECTED_WARNING = ("no longer `protected`, so `open LipschitzWith` now brings `subtype_val` "
-                     "into scope; write `protected alias`")
+                     "into scope; write `protected alias subtype_val := "
+                     "LipschitzWith.subtypeVal`")
 # The 16 old names of #45865 that `to_additive` or `to_dual` paired at the base: 7 pairs and
 # 2 self-dual names.
 TRANSLATIONS_45865 = (

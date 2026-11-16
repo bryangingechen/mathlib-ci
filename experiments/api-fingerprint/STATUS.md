@@ -174,8 +174,9 @@ before making it. Commit each item when it is done, with this file updated in th
     for dumps without `t` (`pair_renamed_deprecations`, `states_the_same`): with `t` the
     statements are compared too, so the report is the same at 2a and after, and the branch
     can go once no open PR's merge base predates 2b;
-  * "removed without a deprecation" reads "removed or renamed". **Decided** 2026-11-15: yes;
-    25 of the 27 recorded are renames. **Not made yet;**
+  * "removed without a deprecation" reads "removed or renamed" where the dumps have no
+    `t`, in the warning, the heading and the headline's count (`WITHOUT_T`, `Delta.title`).
+    Decided and made 2026-11-15; 25 of the 27 recorded are renames;
   * whether step 2b's hold-back keeps a T4 when another name states the old statement exactly,
     as #38489's shuffle does. **Not decided.** Recommended: yes (above).
 * **A smaller PR. Decided** 2026-11-15: as small as is reasonable, to keep the review short,
@@ -201,7 +202,7 @@ before making it. Commit each item when it is done, with this file updated in th
   * from #45865 at `63b3dea` (`data/case-studies/45865/README.md`, *What it says about the
     tool*): the `protected` warning writing the whole line, `write `protected alias subtype_val :=
     LipschitzWith.subtypeVal``, as the reviewer's suggestion did and as #45536's
-    protected-target warning does. **Decided** 2026-11-15: yes. **Not made yet;**
+    protected-target warning does. Decided and made 2026-11-15, for a plain alias;
   * flag a deprecation dated before its target existed. Always wrong, but needs the PR's
     creation date, which `caseStudy.sh` would add to `meta.json` and `decls-diff.yml` would
     pass. **Not decided.** The user asked why it matters; recommended now: not in the

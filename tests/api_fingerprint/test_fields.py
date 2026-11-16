@@ -57,7 +57,14 @@ class TestWithoutTypeHashes:
     def test_a_rename_is_a_removal_and_an_addition(self) -> None:
         d = cmp([rec("old", t=1)], [rec("new", t=1)], STEP_2A)
         assert names(d, "removed") == ["old"] and names(d, "added") == ["new"]
+        # Which of the two it is, 2a cannot tell, and says so: in the warning, the heading
+        # and the headline's count.
+        assert d.items["removed"][0].warn == "removed or renamed without a deprecation"
+        assert d.title("removed") == "removed or renamed without deprecation"
+        assert d.count_words("removed")[0] == "removal or rename without deprecation"
+        d = cmp([rec("old", t=1)], [rec("new", t=2)], STEP_2B)
         assert d.items["removed"][0].warn == "removed without a deprecation"
+        assert d.title("removed") == "removed without deprecation"
         assert cmp([rec("old", t=1)], [rec("new", t=1)], STEP_2B).items.keys() == {"renamed"}
 
     def test_a_removed_instance_is_listed_and_not_flagged(self) -> None:
