@@ -24,48 +24,44 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   Those fixes are on 2b's branch too (2026-11-15), and the hasher is profiled: it is slow
   because it is interpreted. The hasher is built as an executable the dumper joins
   (`13bb27e`, local): 14 to 23 s over 2a on hosted runners, byte for byte 2b's dump.
-  **Decided** 2026-11-15: 2b ships that way, with the hasher a separate compiled executable.
-  **Next:** what follows from that (item 1b), and the comparator (item 2), whose gating by
-  fields is done.
+  **Decided** 2026-11-15: 2b ships that way, with the hasher a separate compiled executable
+  and with `v`; `api-fingerprint/hasher` is rewritten so, one commit on #99's tip (`e7b471d`,
+  pushed). Its PR waits for #99 to merge.
+  **Next:** the comparator (item 2), whose gating by fields is done: a smaller PR, split at
+  `t`.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   11 case-study recordings of 6 PRs, 323 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
 
-## Asked of the user, not answered (2026-11-15)
+## Answered by the user on 2026-11-15, and what is still open
 
-Each with the answer recommended to the user, which is not a decision. The detail is under
-the items below.
+The detail is under the items below.
 
-1. **Does `v` ship in 2b?** Recommended: yes. Compiled, it costs seconds, the 44–63 s
-   measured includes it, and merge bases then carry it when step 4 compares bodies. Against:
-   a smaller PR to review (item 1b).
-2. **2b's branch:** recommended, rewrite `api-fingerprint/hasher` so that the hasher is only
-   ever the executable, replacing `a253a67` and `7e232ab`, whose messages need rewriting
-   anyway (item 1b).
-3. **`build_template.yml`:** recommended, run the hasher and then the dumper, one after the
-   other, which is what was measured; at once only if the slack shrinks (item 1b).
-4. **When 2b's PR opens:** now as a draft stacked on #99, or after #99 merges. Recommended:
-   wait, since #99 has had no reply.
-5. **A deprecated alias renamed, paired by target alone at 2a?** Already in the gate, as the
-   model had it; one branch to take out if no (item 2).
-6. **May a dry-run branch be pushed** for a workflow that times the comparator on hosted
-   runners? Not started.
-7. **A smaller comparator PR**, two ways, both recommended. Leave out what step 2 cannot
-   run: the pretty-printed-type ladder (T2, T3, T3r, about 190 lines of text parsing) and
-   `semhash`'s classes stay in the prototype until steps 3 and 4. And split the PR at `t`,
-   as the dumper's is: 2a's half needs none of `changed_statements`, `renames` and
-   `shuffled_renames`, where the subtle cases are.
-8. The comparator's other open choices (item 2): the "removed or renamed" wording, the
-   `protected` warning writing the whole line, a deprecation dated before its target
-   existed, one that gains `protected`, and 2b's hold-back on a T4 that another name
-   states exactly, for which no answer is proposed.
-9. The user's own: a reply to the review on #99, and when mathlib-ci's `hasher-profile` and
-   `hasher-exe-timing` can be deleted.
+* **2b** (item 1b): `v` ships in it; its branch is rewritten so that the hasher is only ever
+  the executable; `build_template.yml` runs the hasher and then the dumper; its PR opens
+  after #99 merges.
+* **The comparator** (item 2): a deprecated alias renamed is paired by target alone at 2a;
+  the PR is to be as small as is reasonable, unless that makes later additions harder, so it
+  leaves out what step 2 cannot run and is split at `t`; "removed or renamed", the
+  `protected` warning writing the whole line, and a deprecation that gains `protected` left
+  a note, as proposed. Descriptions should be easy to understand; a link to a document with
+  fuller explanations is a last resort.
+* **A dry-run branch may be pushed** to time the comparator on hosted runners, named
+  `ci-dev/…`.
+* **#99's review:** the user is in contact with the reviewer by Zulip DM. Nothing to do here.
 
-**Next without an answer:** `a` compared across versions, then headers for the fixtures
-(item 2).
+Explained to the user on 2026-11-15, with a recommendation, and **not answered**:
+
+1. **A deprecation dated before its target existed.** The user asked why it matters. Not
+   much: the alias is cleaned up early. Recommended now: leave it out of the comparator PR
+   (item 5).
+2. **2b's hold-back keeping a T4 whose old statement another new name states exactly.**
+   Recommended: yes, flag it. Measured on the 25 recordings at 2b: of about 2,750 surviving
+   names whose `t` and `te` both changed, one has its old `t` under a new name, #38489's
+   `ENNReal.tsum_biUnion`, which is real.
+3. When mathlib-ci's `hasher-profile` and `hasher-exe-timing` can be deleted.
 
 ## To do, in order
 
@@ -104,18 +100,19 @@ before making it. Commit each item when it is done, with this file updated in th
   `g`; a constructor or structure field takes its type's `g`; `l` and `src` out of
   `comparable_fields`; `Mathlib.Order.Defs.PartialOrder` added to the test dump's roots. Then
   `099bcb0`: the check against `g` looks only at pairs of public declarations. No reply on the
-  PR (the user). Carried onto `api-fingerprint/hasher` on 2026-11-15 (item 1b).
+  PR; the user and the reviewer are in contact by Zulip DM (2026-11-15). Carried onto `api-fingerprint/hasher` on 2026-11-15 (item 1b).
 
 **1b. Before step 2b's dumper PR.**
 
-* **2b's dumper is on `api-fingerprint/hasher`**, pushed 2026-11-12, stacked on 2a's branch,
-  with no worktree: `fc02166`, `t`, `te`, `nu` and `uo`, with the hasher and
-  `canonicalArgOrders`; then `9ea43d4`, `v` alone, so that **proposed:** `v` waits for step 4,
-  since only a class held back until then reads it, is dropping that commit. Measured both
-  ways; decide before 2b's PR. The user, 2026-11-12: not sure yet, and perhaps `v` is a 2c of
-  its own. Its tree is exactly the branch's before the split, kept locally as
-  `api-fingerprint/dumper-full` at `de71b29`, where the 2026-11-11 measurements were made;
-  kept for now (the user, 2026-11-12).
+* **2b's dumper is on `api-fingerprint/hasher`**, in `.worktrees/api-hasher`: one commit,
+  `e7b471d`, on #99's `099bcb0`, rewritten and pushed 2026-11-15. It has `t`, `te`, `nu`,
+  `uo` and `v`, with the hasher only ever the executable (below, *Built*). 120 tests.
+  **Decided** 2026-11-15: `v` ships in 2b; the branch is rewritten so; mathlib4's
+  `build_template.yml` runs the hasher and then the dumper, one after the other, and at once
+  only if the slack shrinks; the PR opens after #99 merges. Its tree is `13bb27e`'s, still
+  local as `api-fingerprint/hasher-exe`, which can go. The branch before the 2a/2b split is
+  kept locally as `api-fingerprint/dumper-full` at `de71b29`, where the 2026-11-11
+  measurements were made; kept for now (the user, 2026-11-12).
 * **Measured** on the laptop and on hosted runners (`FINDINGS.md`, *Steps 2a and 2b, split*):
   on the runner the dump took 200–329 s without `v` and 329–406 s with it, and `post_steps`
   waited 2 to 4 minutes for it without `v`, 4 to 5 with it, on every run: the hasher is 3 to
@@ -139,11 +136,9 @@ before making it. Commit each item when it is done, with this file updated in th
   fields' versions from the hasher's header, and without `--hashes` writes 2a's dump. The
   test dump is unchanged; 120 tests. On hosted runners the hasher takes 15–20 s and the
   dumper 2–4 s more than 2a's, 44–63 s in all against 2a's 26–40 s, inside the 70 s. Open:
-  * 2b ships this way (**decided** 2026-11-15, the user). Still open: replacing `a253a67`
-    and `7e232ab` or as a third commit;
   * mathlib4's half is then more than the pin: `build_template.yml` builds and runs the
-    hasher before the dumper. Running the two at once costs nothing over 2a, but the dumper
-    would have to wait for the file or start the hasher itself;
+    hasher before the dumper (**decided** 2026-11-15). Running the two at once costs nothing
+    over 2a, but the dumper would have to wait for the file or start the hasher itself;
   * for step 4, `semhash` writes rows of the same shape: `--hashes` would be repeatable and
     join by name, since `semhash` hashes the whole import cone;
   * `api-fingerprint/hasher-exe-timing` (`4167c4f`) is pushed for the measurement, not for
@@ -153,11 +148,9 @@ before making it. Commit each item when it is done, with this file updated in th
   imports `Mathlib.Tactic.ToDual` and `ToAdditive`, whose native code the cache does not
   have. The hasher needs only `import Lean`. The other way, the hasher as a module loaded
   into `lean --run` with `--load-dynlib`, was not tried.
-* **`api-fingerprint/hasher` rebased** onto #99's `099bcb0` on 2026-11-15 and pushed
-  (`a253a67`, `7e232ab`), in `.worktrees/api-hasher`. The test dump is re-recorded at
-  `724f52a7e07` with both roots: with the hash fields deleted it is 2a's, byte for byte.
-  Its commit messages still describe the old recording (`079459b1486`, 311 rows, no `uo`);
-  rewrite them when the hasher changes.
+* **The test dump** is recorded at `724f52a7e07` with both roots: with the hash fields
+  deleted it is 2a's, byte for byte. 412 declaration rows, all with `t` and `te`, 408 with
+  `nu`, 42 with `v`, 8 with `uo`.
 
 **2. Before step 2's comparator PR.**
 
@@ -176,14 +169,23 @@ before making it. Commit each item when it is done, with this file updated in th
   * a removed instance is listed, not flagged, since without `t` it cannot be told from a
     renamed one. **Decided** 2026-11-11: its flag comes with 2b. #44425's
     `FP.instInhabitedRMode` waits for it;
-  * a deprecated alias renamed is paired by deprecation target alone. **Not decided.**
-    Proposed: yes; it recovers the 4 recorded and changes nothing else. The gate does it,
-    as the model did (`pair_renamed_deprecations`, `states_the_same`): take that branch out
-    if the answer is no;
-  * "removed without a deprecation" reads "removed or renamed". **Not decided.** Proposed: yes;
-    25 of the 27 recorded are renames;
+  * a deprecated alias renamed is paired by deprecation target alone. **Decided**
+    2026-11-15: yes; it recovers the 4 recorded and changes nothing else. It is a fallback
+    for dumps without `t` (`pair_renamed_deprecations`, `states_the_same`): with `t` the
+    statements are compared too, so the report is the same at 2a and after, and the branch
+    can go once no open PR's merge base predates 2b;
+  * "removed without a deprecation" reads "removed or renamed". **Decided** 2026-11-15: yes;
+    25 of the 27 recorded are renames. **Not made yet;**
   * whether step 2b's hold-back keeps a T4 when another name states the old statement exactly,
-    as #38489's shuffle does. **Not decided**, and no answer proposed.
+    as #38489's shuffle does. **Not decided.** Recommended: yes (above).
+* **A smaller PR. Decided** 2026-11-15: as small as is reasonable, to keep the review short,
+  unless that makes later additions harder. Two ways, both agreed: leave out what step 2
+  cannot run, so the pretty-printed-type ladder (T2, T3, T3r, about 190 lines of text
+  parsing) and `semhash`'s classes stay in the prototype until steps 3 and 4; and split the
+  PR at `t`, as the dumper's is, since 2a's half needs none of `changed_statements`,
+  `renames` and `shuffled_renames`, where the subtle cases are. **Not started.**
+* **What the comment says** should be easy to understand without a guide (the user,
+  2026-11-15); a link to a document with fuller explanations is a last resort.
 * **`a` compared across versions**, so that a version bump of `a` does not leave attributes
   uncompared on PRs based before it (`CI_INTEGRATION.md`, *Before the comparator PR*).
   **Decided** 2026-11-12: a table of each version's tags, both sides compared on the older's.
@@ -199,17 +201,19 @@ before making it. Commit each item when it is done, with this file updated in th
   * from #45865 at `63b3dea` (`data/case-studies/45865/README.md`, *What it says about the
     tool*): the `protected` warning writing the whole line, `write `protected alias subtype_val :=
     LipschitzWith.subtypeVal``, as the reviewer's suggestion did and as #45536's
-    protected-target warning does. **Not decided.** Proposed: yes;
+    protected-target warning does. **Decided** 2026-11-15: yes. **Not made yet;**
   * flag a deprecation dated before its target existed. Always wrong, but needs the PR's
     creation date, which `caseStudy.sh` would add to `meta.json` and `decls-diff.yml` would
-    pass. **Not decided.** Proposed: yes;
-  * a deprecation that gains `protected`. **Not decided.** Proposed: leave it a note, since
+    pass. **Not decided.** The user asked why it matters; recommended now: not in the
+    comparator PR (above);
+  * a deprecation that gains `protected`. **Decided** 2026-11-15: it stays a note, since
     noted items now lead their class in the comment, and one of the two recorded is
     deliberate.
 * **Run it on dumps of all of `Mathlib`**, from live PRs' artifacts once the dumper has
   landed: what unchanged downstream modules add, and its time and memory on 363k rows a
   side, **measured on hosted runners, not the laptop** (the user, 2026-11-15), from a
-  workflow on a dry-run branch as the dumper's were. It reads a shipped dump now (`Row`,
+  workflow on a dry-run branch as the dumper's were, named `ci-dev/…` (the user,
+  2026-11-15: that is the convention for testing). **Not started.** It reads a shipped dump now (`Row`,
   `load_pair`): the three dry runs' dumps of 2026-11-12, kept in
   `~/.cache/mathlib-api-fingerprint/full-dumps/` (`2a`, `2b-nov`, `2b`; 362,720 rows each,
   all master `1d2d28f3e26`, so with nothing to report), compare as "no API change" each
@@ -356,8 +360,7 @@ What was made, briefly; the commits and the write-ups have the rest.
     branch, now merged. It can go.
   * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2a's dumper PR,
     from master at `42b31a4`.
-  * `.worktrees/api-hasher`: 2b, on `api-fingerprint/hasher-exe-timing`; switch it to
-    `api-fingerprint/hasher-exe` to work on the hasher. `.worktrees/api-probe` is at
+  * `.worktrees/api-hasher`: 2b, on `api-fingerprint/hasher`. `.worktrees/api-probe` is at
     `724f52a7e07` with all of `Mathlib`'s oleans (2026-11-15).
   * `.worktrees/related-dependency-prs`: not this work's.
   * `../mathlib4/.worktrees/ci-api-jsonl`: `ci/api-jsonl`, #45710's branch. #45710 has merged,

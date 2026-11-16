@@ -142,13 +142,18 @@ label and always exiting 0. **In two halves, split at the structural hashes** (d
 
 * **2a:** `d`, `a`, `p`, `x`, `g`, `dep`, `al`, `rs` and `l`, and the module fields `dm`, `md`,
   `imp` and `src`. Each is a read of an environment extension or a hash of a string.
-* **2b:** `t`, `te`, `nu` and `uo`, from the structural hasher and its prologue
-  (`canonicalArgOrders`): about 185 of the dumper's lines, its subtlest Lean, and nearly all
-  of its cost.
-* **Proposed:** `v` waits for step 4. The only class that reads it, definition bodies
-  changed, is held back until then (below), and it costs 30–45 s of the walk on the laptop,
-  about 70 s on the runner, and 1.0 MB gzipped. Not decided: the user is not sure yet, and
-  raised shipping it as a 2c of its own (2026-11-12).
+* **2b:** `t`, `te`, `nu`, `uo` and `v`, from the structural hasher and its prologue
+  (`canonicalArgOrders`): the subtlest Lean, and nearly all of the cost.
+* **The hasher is a compiled executable of its own** (decided 2026-11-15):
+  `scripts/pr_summary/apiHasher`, a Lake package with no dependencies, whose output the
+  dumper joins with `--hashes FILE`. Interpreted under `lean --run`, as the dumper is, it
+  took 3 to 5 minutes on a hosted runner; compiled, 15 to 20 s (`FINDINGS.md`, *The hasher
+  as an executable*). So mathlib4's half of 2b is more than the pin: `build_template.yml`
+  builds and runs the hasher, then the dumper. One after the other, as measured; at once
+  only if `post_steps`'s slack shrinks.
+* **`v` ships in 2b** (decided 2026-11-15), though the only class that reads it, definition
+  bodies changed, is held back until step 4 (below). Compiled it costs seconds, and merge
+  bases then carry it when step 4 starts comparing bodies. It is 1.0 MB gzipped.
 
 Three reasons. The hasher is reviewed on its own. 2a's fields fit in `post_steps`'s slack,
 and the hasher does not, measured on hosted runners (`FINDINGS.md`, *Where the dump's time
@@ -163,11 +168,12 @@ list the fields it reads (`apiDump.comparable_fields`), so 2b's classes start wh
 dump has 2b's fields and a PR's merge base does too. Classes at 2a:
 
 * removals with and without deprecation. A removed instance is listed, not flagged, since
-  without `t` it cannot be told from a renamed one (decided 2026-11-11), and **proposed:** the
-  heading says "removed or renamed", since 25 of the 27 in the recordings were renames;
-* the deprecation checks but the first, and deprecated modules. **Proposed:** a deprecated
+  without `t` it cannot be told from a renamed one (decided 2026-11-11), and the
+  heading says "removed or renamed", since 25 of the 27 in the recordings were renames
+  (decided 2026-11-15);
+* the deprecation checks but the first, and deprecated modules. A deprecated
   alias renamed is paired by deprecation target alone, which needs no `t` and recovers all 4
-  recorded;
+  recorded (decided 2026-11-15); with `t`, the statements are compared as well;
 * attribute changes, docstring changes and `protected`;
 * generated declarations, and auxiliary declarations among the noise;
 * additions and moves.
@@ -235,7 +241,9 @@ review.** At step 2b, then:
 * **proposed:** the first deprecation check still passes T1 and flags T4u, since neither can
   come from a renamed name (`te` hashes names too), and says nothing only when `te` differs as
   well. Modelled so, it also silences #38489's shuffle, which another name stating the old
-  statement exactly makes evidence rather than noise; whether such a T4 is kept is open;
+  statement exactly makes evidence rather than noise; whether such a T4 is kept is open. Recommended
+  2026-11-15: keep it, since on the 25 recordings it is the only held-back statement whose
+  old `t` a new name has, of about 2,750;
 * **proposed:** the comment says which checks wait for step 2b or step 4.
 
 **The PRs, in order** (decided 2026-11-11, from the two of the first plan):
@@ -246,12 +254,15 @@ review.** At step 2b, then:
    whatever the dumper writes, and `update_dependencies.yml` moves it every week anyway.
 2. **The comparator** (mathlib-ci): `compareApi.py` beside `declsDiff.py`, with its classes
    gated by the headers' fields, and the fixtures in `tests/` with headers. Not yet called.
+   As small as is reasonable (decided 2026-11-15): without what step 2 cannot run, the
+   pretty-printed-type ladder and `semhash`'s classes, and split at `t` as the dumper is,
+   2a's half first.
 3. **The renderer and the wiring**: `renderDelta.py`, and the action running both when asked
    and exiting 0. In mathlib4, `decls-diff.yml` checks the label and passes `--pr`, `--sha`
    and `--base-sha`, and the pin moves. The first visible step. 2 and 3 may be one PR: the two
    scripts are about 1,900 lines before tests.
-4. **2b's dumper** (mathlib-ci): the hasher, with whatever makes it fast enough. Any time
-   after 1, and needing no comparator change. If it lands before 3, universe changes are in
+4. **2b's dumper** (mathlib-ci): the hasher, as an executable. Opened after 1 merges
+   (decided 2026-11-15), and needing no comparator change. If it lands before 3, universe changes are in
    the first visible step after all.
 
 The dumpers go first because a comparison's base side is master's artifact: the sooner master
