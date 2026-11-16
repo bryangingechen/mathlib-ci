@@ -672,6 +672,51 @@ and four hasher runs wrote the same bytes. The same on the laptop at `724f52a7e0
 times mean nothing: the hasher took 224–242 s of wall time for 15 s of CPU (the user,
 2026-11-15: time on hosted runners only).
 
+### The comparator on all of `Mathlib`
+
+Measured 2026-11-16 on three hosted runners (mathlib-ci run 43787082041, branch
+`ci-dev/api-comparator-timing`; an EPYC 9V74 and two EPYC 7763). The shipped comparator's 2a
+half (`api-fingerprint/comparator`, `b162a53`) on dumps by #99's dumper of mathlib4 master
+`d3b6d8f438c` (363,027 declarations, 47 MB), of the commit 10 before it (`bb3798b8ca9`, a day
+and a half earlier) and of the commit 150 before it (`34603ccd1f9`, a week earlier). Each
+pair three times on each runner.
+
+| | time | peak memory |
+|---|---|---|
+| `compareApi.py`, any of the three pairs | 4.1–4.9 s | 546 MB |
+| `declsDiff.py`, which runs today | 2.1–2.5 s | 493 MB |
+| the dumper, for scale | 34–48 s | |
+
+The time does not depend on the size of the delta: it is the reading of the two files.
+Master against itself is "no API change".
+
+| class | 10 commits | flagged | 150 commits | flagged |
+|---|---|---|---|---|
+| removed or renamed | 0 | | 38 | 24 |
+| newly deprecated | 12 | 0 | 217 | 2 |
+| deprecation withdrawn | 0 | | 1 | 1 |
+| older deprecations re-pointed | 0 | | 1 | 0 |
+| modules newly deprecated | 1 | 0 | 3 | 0 |
+| new declarations | 55 | | 806 | |
+| new modules, and modules split off | 4 | | 21 | |
+| moved | 12 | | 118 | |
+| attributes changed | 11 | 0 | 188 | 0 |
+| docstrings, and module docstrings | 7 | 0 | 92 | 0 |
+| `protected` changed | 2 | | 9 | |
+| generated ↔ hand-written | 0 | | 3 | |
+| auxiliary declarations (noise) | 6 | | 29 | |
+
+Over 150 merged commits 27 items are flagged, which is the scale a reviewer could read. Of
+the 24 removals, **11 are one change**: `NumberField.InfinitePlace.Completion` was a structure
+and is now an abbreviation, so its `rec`, `casesOn`, `noConfusion`, `ctorIdx`, `inj`, `injEq`
+and `sizeOf_spec` went. The name survives, so nothing folds them under it, and nothing says
+that its kind changed, since `k` is not compared for a surviving name. To do: list a change
+of kind, and fold under it the sub-declarations that went with the old kind. The other 14
+removed names were not looked at one by one. The 14 unflagged removals are instances.
+
+The dumps and the three deltas are in
+`~/.cache/mathlib-api-fingerprint/full-dumps/timing-43787082041/`.
+
 ### `semhash`
 
 On the same laptop, `semhash` hashes the whole import cone of a fixture's modules (205k–330k

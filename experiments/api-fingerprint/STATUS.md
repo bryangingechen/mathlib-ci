@@ -29,8 +29,8 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   pushed). Its PR waits for #99 to merge.
   **The comparator's 2a half** is on `api-fingerprint/comparator` (`b162a53`, local, not
   pushed), stacked on #99's tip: on every recording it classifies as the prototype does at
-  2a. **Next:** its time on hosted runners (run 43787082041), then the user's read of it
-  before a PR (item 2).
+  2a, and on hosted runners it takes 4 to 5 s and 546 MB on two dumps of all of `Mathlib`.
+  **Next:** the user's read of it before a PR, and a change of kind listed (item 2).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   11 case-study recordings of 6 PRs, 324 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
@@ -241,7 +241,12 @@ before making it. Commit each item when it is done, with this file updated in th
   2026-11-15: that is the convention for testing). **Started** 2026-11-15: mathlib-ci's
   `ci-dev/api-comparator-timing`, pushed, the comparator's branch and a workflow that dumps
   mathlib4 master and the commits 10 and 150 before it with #99's dumper, then times
-  `compareApi.py` on each pair (run 43787082041). Not for merging. It reads a shipped dump now (`Row`,
+  `compareApi.py` on each pair (run 43787082041). Not for merging; delete it when the
+  comparator's PR is open. **Measured** 2026-11-16 (`FINDINGS.md`, *The comparator on all
+  of `Mathlib`*): 4.1–4.9 s and 546 MB whatever the delta, against `declsDiff.py`'s 2.1–2.5 s
+  and 493 MB; over 150 commits of master, 27 items flagged. **From it, to do:** a structure
+  made an abbreviation had 11 of its generated sub-declarations flagged one by one; list the
+  change of kind and fold them under it, in the prototype and in the shipped half. It reads a shipped dump now (`Row`,
   `load_pair`): the three dry runs' dumps of 2026-11-12, kept in
   `~/.cache/mathlib-api-fingerprint/full-dumps/` (`2a`, `2b-nov`, `2b`; 362,720 rows each,
   all master `1d2d28f3e26`, so with nothing to report), compare as "no API change" each
