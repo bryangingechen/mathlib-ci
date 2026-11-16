@@ -440,6 +440,7 @@ belongs to a shape component, or to none for noise.
 | deprecated modules deleted | deprecation removal | no | 2a |
 | new declarations, new modules | additions | no | 2a |
 | new modules made of moved declarations; moved to another module | moves | no | 2a |
+| kind changed (`k`: "was an inductive type, now a definition") | kind changes | no | 2a |
 | attributes changed | attribute changes | no | 2a |
 | docstrings changed; module docstrings changed | docstring changes | a lost declaration docstring (a lost module docstring is not flagged) | 2a |
 | `protected` changed | visibility changes | no | 2a |
@@ -453,6 +454,18 @@ How differences are assigned:
 * **Sub-declarations fold into their parent** (`Foo.mk` and `Foo.rec` with `Foo`). A
   deprecation's new name has its translations and sub-declarations counted with it, not as
   additions.
+* **What Lean makes for an inductive type goes with its change of kind** (`kinds_changed`).
+  When `Foo` is an inductive type on one side only, the names Lean made for it there
+  (`Foo.rec`, `Foo.casesOn`, `Foo.noConfusion`, …, and `Foo.mk.inj`, `Foo.mk.injEq`, … for a
+  constructor `Foo.mk`) are neither removals nor additions: they are in the change of kind's
+  `made_by_lean`, in the JSON and counted in the text report, and the comment leaves them
+  out, since no one writes them (the user, 2026-11-15). The suffixes are every one that hangs
+  off an inductive type or a constructor in all of Mathlib and is never written by hand
+  (`INDUCTIVE_MADE`, `CONSTRUCTOR_MADE`). A constructor or field that is gone is still a
+  removal, since people write it, and a constructor whose type changed kind is not listed
+  again. A structure kept as a deprecated alias has them on its deprecation. What Lean makes
+  for a type that stays one, as a toolchain adding `ctorElim` would, is still listed one by
+  one.
 * **A generated translation that changed as its source did is listed under it**
   (`fold_copies`), in two classes. Under *attributes changed*, the change must read the same:
   `@[to_additive]` copies an instance's priority, so #45083 lowers four instances with two

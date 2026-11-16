@@ -507,6 +507,9 @@ class Item:
     refs: list = field(default_factory=list)  # names mentioned in `note` / `warn`
     copies: list = field(default_factory=list)  # translations with the same change (`fold_copies`)
     dsimp: list = field(default_factory=list)  # lemmas named after it now used by `dsimp`
+    # what Lean made for it as an inductive type, gone or new with its change of kind
+    # (`kinds_changed`): in the JSON, not the comment
+    made_by_lean: list = field(default_factory=list)
 
 
 # key -> (heading, shape component). A component of None marks noise: listed, never shaped.
@@ -538,6 +541,7 @@ CLASSES = {
     "mod-added":       ("new modules", "additions"),
     "mod-split":       ("new modules made of moved declarations", "moves"),
     "moved":           ("moved to another module", "moves"),
+    "kind":            ("kind changed", "kind changes"),
     "attrs":           ("attributes changed", "attribute changes"),
     "doc":             ("docstrings changed", "docstring changes"),
     "mod-doc":         ("module docstrings changed", "docstring changes"),
@@ -587,6 +591,7 @@ COUNT_WORDS = {
     "mod-added": ("new module", "new modules"),
     "mod-split": ("module split off", "modules split off"),
     "moved": ("move", "moves"),
+    "kind": ("change of kind", "changes of kind"),
     "attrs": ("attribute change", "attribute changes"),
     "doc": ("docstring change", "docstring changes"),
     "mod-doc": ("module docstring change", "module docstring changes"),
@@ -607,6 +612,7 @@ COMPONENTS = {
     "deprecation removal": "deprecation-removal",
     "additions": "additions",
     "moves": "moves",
+    "kind changes": "kind-changes",
     "attribute changes": "attribute-changes",
     "docstring changes": "docstring-changes",
     "visibility changes": "visibility-changes",
@@ -724,7 +730,8 @@ def dep_target(row: dict) -> str | None:
     return ((row.get("al") or {}).get("of") or d.get("to")) if d else None
 
 
-KIND_WORDS = {"ax": "an axiom", "def": "a definition", "thm": "a theorem", "opaq": "an opaque",
+KIND_WORDS = {"ax": "an axiom", "def": "a definition", "thm": "a theorem",
+              "opaq": "an opaque definition",
               "quot": "a quotient primitive", "ind": "an inductive type",
               "ctor": "a constructor", "rec": "a recursor"}
 
@@ -747,6 +754,46 @@ def ancestor_in(name: str, names: set) -> str | None:
         if p in names:
             return p
     return None
+
+
+# The names Lean makes for an inductive type `I`, as `I.rec`, and for each of its constructors
+# `I.c`, as `I.c.inj`: every suffix that hangs off an inductive type or a constructor in all of
+# Mathlib at `d3b6d8f438c` and is never written by hand (`FINDINGS.md`, *The comparator on all
+# of `Mathlib`*). A nested inductive type adds `rec_1`, `below_1`, ….
+INDUCTIVE_MADE = frozenset({"rec", "recOn", "casesOn", "below", "brecOn", "noConfusion",
+                            "noConfusionType", "ctorIdx", "ctorElim", "ctorElimType"})
+NESTED_MADE = re.compile(r"(?:rec|below|brecOn)_\d+")
+CONSTRUCTOR_MADE = frozenset({"inj", "injEq", "hinj", "noConfusion", "sizeOf_spec", "elim"})
+
+
+def made_for(name: str, side: dict) -> str | None:
+    """The inductive type on `side` that Lean made `name` for, if it did: `Foo` for `Foo.rec`
+    and for `Foo.mk.injEq`."""
+    p, s = namespace(name), short(name)
+    k = side.get(p, {}).get("k")
+    if k == "ind" and (s in INDUCTIVE_MADE or NESTED_MADE.fullmatch(s)):
+        return p
+    if k == "ctor" and s in CONSTRUCTOR_MADE and side.get(namespace(p), {}).get("k") == "ind":
+        return namespace(p)
+    return None
+
+
+def kind_changed(base: dict, head: dict, n: str) -> bool:
+    return n in base and n in head and base[n]["k"] != head[n]["k"]
+
+
+def kinds_changed(base: dict, head: dict, removed: set, added: set) -> dict:
+    """The names Lean made for an inductive type that is one on one side only, by that type:
+    a structure made an abbreviation loses its `rec`, `casesOn`, … and its constructor's `inj`,
+    …, which no one writes, so they go with its change of kind (`kind_change`) and are not
+    removals. `NumberField.InfinitePlace.Completion` lost 10 so (mathlib4 `d3b6d8f438c`)."""
+    made = defaultdict(list)
+    for names, side in ((removed, base), (added, head)):
+        for n in sorted(names):
+            i = made_for(n, side)
+            if i and kind_changed(base, head, i):
+                made[i].append(n)
+    return dict(made)
 
 
 def is_instance(row: dict) -> bool:
@@ -930,6 +977,9 @@ class Work:
     added: set    # names at the head only
     newly: set    # names on both sides that are deprecated at the head only
     head_stmts: dict  # `statement_index` of the head
+    # inductive type -> what Lean made for it, gone or new with its change of kind
+    # (`kinds_changed`), which are in neither `removed` nor `added`
+    made: dict
 
     # added names that a new deprecation explains: its target, the name that states what the
     # old name did, and their translations and sub-declarations (`new_deprecations`)
@@ -978,9 +1028,11 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
         r["k"] != "thm" or sem_of(r, "pf") is not None or sem_of(r, "h") is not None
         for r in [*base.values(), *head.values()])
     bn, hn = set(base), set(head)
-    w = Work(delta, date, cutoff, removed=bn - hn, added=hn - bn,
+    made = kinds_changed(base, head, bn - hn, hn - bn)
+    gone = {n for ns in made.values() for n in ns}
+    w = Work(delta, date, cutoff, removed=bn - hn - gone, added=hn - bn - gone,
              newly={n for n in bn & hn if not base[n].get("dep") and head[n].get("dep")},
-             head_stmts=statement_index(head, fields))
+             head_stmts=statement_index(head, fields), made=made)
     # Deprecations first: they explain both removals (none) and additions (the targets).
     new_deprecations(w)
     pair_renamed_deprecations(w)
@@ -1009,7 +1061,9 @@ def new_deprecations(w: Work) -> None:
     """A name on both sides, deprecated at the head only: `deprecated`, with everything about
     the name reported there, so `surviving_names` skips it. Fills `accounted`."""
     for n in sorted(w.newly):
-        w.delta.add("deprecated", new_deprecation(w, n))
+        it = new_deprecation(w, n)
+        it.made_by_lean = w.made.get(n, [])  # a structure kept as a deprecated alias
+        w.delta.add("deprecated", it)
     # Translations and sub-declarations of a new name come with it.
     for a in sorted(w.added):
         if w.head[a].get("x") in w.accounted or ancestor_in(a, w.accounted):
@@ -1405,6 +1459,7 @@ def surviving_names(w: Work) -> None:
         deprecation_changes(w, n)
         tier = statement_change(w, n)
         body_and_proof(w, n, tier)
+        kind_change(w, n)
         other_fields(w, n)
 
 
@@ -1484,6 +1539,16 @@ def body_and_proof(w: Work, n: str, tier: str) -> None:
     if (b["k"] == "thm" and tier in ("T1", "T1s") and pk
             and sem_of(b, "st") == sem_of(h, "st") and sem_of(b, pk) != sem_of(h, pk)):
         w.delta.add("proof", Item(n))
+
+
+def kind_change(w: Work, n: str) -> None:
+    """`kind`: listed, not flagged, with what Lean made for its old or new kind
+    (`kinds_changed`). A constructor whose type changed kind with it is not listed again."""
+    bk, hk = w.base[n]["k"], w.head[n]["k"]
+    if bk == hk or ("ctor" in (bk, hk) and kind_changed(w.base, w.head, namespace(n))):
+        return
+    w.delta.add("kind", Item(n, f"was {KIND_WORDS.get(bk, bk)}, now {KIND_WORDS.get(hk, hk)}",
+                             made_by_lean=w.made.get(n, [])))
 
 
 def other_fields(w: Work, n: str) -> None:
@@ -1650,6 +1715,8 @@ def report(delta: Delta, args) -> None:
                 extra += f"  (likewise {and_list(it.copies)}, generated from it)"
             if it.dsimp:
                 extra += f"  (+{len(it.dsimp)} lemmas named after it now used by dsimp)"
+            if it.made_by_lean:
+                extra += f"  (+{len(it.made_by_lean)} names Lean made for it, in the JSON)"
             folded = delta.folded.get(it.name)
             if folded:
                 extra += f"  (+{len(folded)} under it)"

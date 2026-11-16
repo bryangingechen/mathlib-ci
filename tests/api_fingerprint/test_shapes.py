@@ -607,6 +607,59 @@ class TestOtherShapes:
         assert names(d, "moved") == ["a.congr_simp"]
 
 
+def structure(name: str, ctor: str = "mk") -> list[dict]:
+    """An inductive type with one constructor, and some of what Lean makes for them."""
+    c = f"{name}.{ctor}"
+    return [rec(name, k="ind"), rec(c, k="ctor"), rec(f"{name}.rec", k="rec"),
+            rec(f"{name}.casesOn", k="def"), rec(f"{name}.noConfusion", k="def"),
+            rec(f"{c}.inj"), rec(f"{c}.injEq"), rec(f"{c}.sizeOf_spec")]
+
+
+class TestKindChange:
+    """mathlib4 `d3b6d8f438c`: `NumberField.InfinitePlace.Completion` became an abbreviation,
+    and the 10 names Lean had made for it as a structure read as 10 removals without a
+    deprecation."""
+
+    def test_listed_not_flagged_with_what_lean_made(self) -> None:
+        base = [*structure("Foo"), rec("Foo.below_1", k="def"), rec("Foo.val", k="def"),
+                rec("Foo.delab", k="def"), rec("Foo.mul_1")]
+        d = cmp(base, [rec("Foo", k="def")])
+        [it] = d.items["kind"]
+        assert it.note == "was an inductive type, now a definition" and not it.warn
+        assert it.made_by_lean == ["Foo.below_1", "Foo.casesOn", "Foo.mk.inj", "Foo.mk.injEq",
+                                   "Foo.mk.sizeOf_spec", "Foo.noConfusion", "Foo.rec"]
+        # The constructor, a field and what was written by hand are still removals.
+        assert names(d, "removed") == ["Foo.delab", "Foo.mk", "Foo.mul_1", "Foo.val"]
+        assert not d.folded
+
+    def test_a_constructor_kept_as_a_definition_is_not_listed_again(self) -> None:
+        d = cmp(structure("Foo"), [rec("Foo", k="def"), rec("Foo.mk", k="def")])
+        assert names(d, "kind") == ["Foo"] and not d.items.get("removed")
+        assert d.shape() == "kind changes" and not d.warnings()
+
+    def test_a_definition_made_a_class(self) -> None:
+        d = cmp([rec("Foo", k="def")], structure("Foo"))
+        [it] = d.items["kind"]
+        assert it.note == "was a definition, now an inductive type"
+        assert it.made_by_lean == ["Foo.casesOn", "Foo.mk.inj", "Foo.mk.injEq",
+                                   "Foo.mk.sizeOf_spec", "Foo.noConfusion", "Foo.rec"]
+        assert names(d, "added") == ["Foo.mk"]
+
+    def test_a_structure_kept_as_a_deprecated_alias(self) -> None:
+        base = [*structure("Foo"), rec("Bar", k="ind")]
+        head = [rec("Foo", k="def", dep=dep(to="Bar"), al={"k": "plain", "of": "Bar"}),
+                rec("Bar", k="ind")]
+        d = cmp(base, head)
+        [it] = d.items["deprecated"]
+        assert it.made_by_lean == ["Foo.casesOn", "Foo.mk.inj", "Foo.mk.injEq",
+                                   "Foo.mk.sizeOf_spec", "Foo.noConfusion", "Foo.rec"]
+        assert not d.items.get("kind") and names(d, "removed") == ["Foo.mk"]
+
+    def test_what_lean_makes_for_a_type_that_stays_one_is_not_folded(self) -> None:
+        d = cmp(structure("Foo"), [*structure("Foo"), rec("Foo.ctorIdx", k="def")])
+        assert not d.items.get("kind") and names(d, "added") == ["Foo.ctorIdx"]
+
+
 class TestAttributes:
     """Attribute changes, in words where a tag carries a parameter, and generated copies
     listed under their source (#45083)."""

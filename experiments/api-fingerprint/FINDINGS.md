@@ -708,11 +708,29 @@ Master against itself is "no API change".
 
 Over 150 merged commits 27 items are flagged, which is the scale a reviewer could read. Of
 the 24 removals, **11 are one change**: `NumberField.InfinitePlace.Completion` was a structure
-and is now an abbreviation, so its `rec`, `casesOn`, `noConfusion`, `ctorIdx`, `inj`, `injEq`
-and `sizeOf_spec` went. The name survives, so nothing folds them under it, and nothing says
-that its kind changed, since `k` is not compared for a surviving name. To do: list a change
-of kind, and fold under it the sub-declarations that went with the old kind. The other 14
-removed names were not looked at one by one. The 14 unflagged removals are instances.
+and is now an abbreviation. Ten of the 11 are what Lean had made for it: `rec`, `recOn`,
+`casesOn`, `noConfusion`, `noConfusionType` and `ctorIdx`, and its constructor's `inj`,
+`injEq`, `noConfusion` and `sizeOf_spec`. The eleventh, `delabOfCompletion`, is a delaborator
+written by hand. Its constructor `ofCompletion` and field `toCompletion` survive as deprecated
+definitions, as do its lemmas, so the author deprecated everything people write. The name
+survives, so nothing folded the ten under it, and nothing said that its kind changed, since
+`k` was not compared for a surviving name. The other 13 removed names were not looked at one
+by one. The 14 unflagged removals are instances.
+
+**A change of kind listed** (2026-11-15; `DESIGN.md`, *Change classes*): now "kind changed",
+with what Lean made for the old or new kind in its `made_by_lean`, and those names neither
+removals nor additions. On the same pair, prototype and shipped half alike: **17 flagged**,
+and three changes of kind. `Completion` carries its 10; `AlgebraicGeometry.Scheme.PartialMap.IsOver`
+and `MeasureTheory.NoAtoms`, definitions made classes, carry `rec`, `recOn` and `casesOn`
+each, which had been 6 of the 806 new declarations. `delabOfCompletion` is still flagged.
+Which suffixes Lean makes was read off the dump of `d3b6d8f438c`: under each of its 4,128
+inductive types, `rec` and `casesOn` (all), `recOn` (4,057), `noConfusion`,
+`noConfusionType` and `ctorIdx` (2,087), `ctorElim` and `ctorElimType` (170), `below` and
+`brecOn` (133), and `rec_1`, `below_1`, `brecOn_1`, … for nested types; under its 5,061
+constructors, `noConfusion` (2,219), `sizeOf_spec` (1,883), `inj` and `injEq` (1,652),
+`elim` (567) and `hinj` (3). Every `elim` and `noConfusion` under a constructor sits on its
+constructor's or its type's line, and `inj`, `injEq`, `sizeOf_spec` and `hinj` have no line,
+so none is written by hand. The one `eta`, `QuaternionAlgebra.mk.eta`, is, and is left out.
 
 The dumps and the three deltas are in
 `~/.cache/mathlib-api-fingerprint/full-dumps/timing-43787082041/`.

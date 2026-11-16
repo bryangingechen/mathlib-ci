@@ -325,6 +325,13 @@ what moved.
 
 ## Gotchas
 
+* **`git push` over SSH fails from a Claude session**: macOS will not let it read
+  `~/.ssh` ("Operation not permitted"), sandbox or not. `gh` is logged in, so push over HTTPS
+  with it as the credential helper, then point the branch at `origin` by hand:
+  `git -c credential.helper= -c credential.helper='!gh auth git-credential' push
+  https://github.com/leanprover-community/mathlib-ci.git BRANCH:BRANCH`, then
+  `git update-ref refs/remotes/origin/BRANCH BRANCH` and `git branch --set-upstream-to`.
+  Delete a remote branch with `gh api -X DELETE repos/OWNER/REPO/git/refs/heads/BRANCH`.
 * **The dump writes nothing until it finishes.** `collect` logs progress every 25k
   declarations to stderr. Do not pipe that through `grep` when watching a run: grep
   block-buffers to a non-terminal and the progress disappears, which makes a working run look
