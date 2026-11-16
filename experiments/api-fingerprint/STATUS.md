@@ -34,7 +34,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   takes 4 to 5 s and 546 MB on two dumps of all of `Mathlib`. When #99 merges it is
   retargeted to master and marked ready. **Next:** the user's read of it (item 2).
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
-  `c4bb0b8`, committed and **not pushed**: pushing is asked first (2026-11-16).
+  `c4bb0b8`, pushed 2026-11-16.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
   12 case-study recordings of 7 PRs, 346 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
@@ -208,7 +208,7 @@ before making it. Commit each item when it is done, with this file updated in th
 * **2a's half is mathlib-ci #101**, a draft opened 2026-11-15 with #99's branch as its base:
   `api-fingerprint/comparator` at `c4bb0b8`, in `.worktrees/api-comparator`, four commits on
   #99's `099bcb0` (`b162a53`, the rename `c6c4697`, the change of kind `04bfc2d`, pushed;
-  the `dsimp` fix `c4bb0b8`, not pushed).
+  the `dsimp` fix `c4bb0b8`, pushed 2026-11-16).
   `scripts/pr_summary/compareApi.py`, 897 lines against the prototype's 1,860, and 108 tests
   of it in `tests/decls_diff/test_compare_api.py`, on rows written in the tests; no recording
   is moved. It reads with `apiDump.read_api`, compares on `comparable_fields`, and prints the
@@ -448,8 +448,8 @@ What was made, briefly; the commits and the write-ups have the rest.
   after a generated copy dropped (`ComplexShape.down_Rel`), in #101 too, for the next
   session; the names Lean makes for a class folded under a restated field; and the attribute
   class grouped by note, uncommon notes first. 344 tests.
-* **2026-11-16: the `dsimp` bug fixed**, in the prototype and on #101's branch (`c4bb0b8`, not
-  pushed). `fold_copies` carries a generated copy's lemmas now used by `dsimp` into its
+* **2026-11-16: the `dsimp` bug fixed**, in the prototype (`6e1efa3`) and on #101's branch
+  (`c4bb0b8`, pushed with the user's yes). `fold_copies` carries a generated copy's lemmas now used by `dsimp` into its
   source's item, and the line names them after the copy: `ComplexShape.up` "likewise
   `ComplexShape.down`, generated from it … and 2 lemmas `up_…` and `down_…`, now used by
   `dsimp`". #45277 lists 494 of its 499, under 150 definitions, and 5 on their own; no other
