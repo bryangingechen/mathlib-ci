@@ -160,7 +160,7 @@ and the hasher does not, measured on hosted runners (`FINDINGS.md`, *Where the d
 lands in CI*), so 2b's
 cost becomes a decision of its own, with time to make the hasher faster. And on every fixture
 and case study, 2a flags nothing that the comparison with every field does not, and 51 of the
-52 items that 2b flags and every field confirms (`FINDINGS.md`, *Step 2 without the
+53 items that 2b flags and every field confirms (`FINDINGS.md`, *Step 2 without the
 structural hashes*; `stepSplit.py`).
 
 The comparator is written once, for both halves: a class runs only when both sides' headers
@@ -241,9 +241,9 @@ review.** At step 2b, then:
 * **proposed:** the first deprecation check still passes T1 and flags T4u, since neither can
   come from a renamed name (`te` hashes names too), and says nothing only when `te` differs as
   well. Modelled so, it also silences #38489's shuffle, which another name stating the old
-  statement exactly makes evidence rather than noise; whether such a T4 is kept is open. Recommended
-  2026-11-15: keep it, since on the 25 recordings it is the only held-back statement whose
-  old `t` a new name has, of about 2,750;
+  statement exactly makes evidence rather than noise. **Decided** 2026-11-15: such a
+  T4 is kept and flagged, at 2b too. On the 25 recordings it is the only held-back statement
+  whose old `t` a new name has, of about 2,750;
 * **proposed:** the comment says which checks wait for step 2b or step 4.
 
 **The PRs, in order** (decided 2026-11-11, from the two of the first plan):

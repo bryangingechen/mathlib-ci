@@ -424,7 +424,7 @@ belongs to a shape component, or to none for noise.
 | deprecated alias made under another name (the old name has none) | removals | always | 2b |
 | deprecated alias renamed (an older alias's name is gone, and a new one arrives deprecated) | removals | always; past the `--cutoff`, worded as removing the new name | 2a, paired by target alone (proposed); 2b |
 | modules deleted without `deprecated_module` | removals | always | 2a |
-| statements changed under the same name (T4) | statement changes | when the old statement moved to another name; otherwise listed first, open, with a diff | 3 (held back in step 2) |
+| statements changed under the same name (T4) | statement changes | when the old statement moved to another name; otherwise listed first, open, with a diff | 3 (held back in step 2, but for one whose old statement moved to a new name, flagged from 2b) |
 | binders permuted under the same name (T3) | binder permutations | no | 3 |
 | arguments reordered under the same name (T3r) | binder permutations | no | 3 |
 | universe parameters reordered under the same name (*Statement tiers*) | universe reorders | no | 2b |

@@ -102,6 +102,19 @@ class TestWithoutPrettyPrintedTypes:
         assert not d.items and not d.tiers
         assert names(compare({"foo": base[0]}, {"foo": head[0]}, {}, {}), "statement") == ["foo"]
 
+    def test_unless_a_new_name_states_the_old_statement(self) -> None:
+        """#38489's shuffle: `foo` states something else, and `foo_univ`, new, has its old
+        hash. A renamed constant or an instance path would not put it there."""
+        base = [rec("foo", t=1, te=10)]
+        head = [rec("foo", t=2, te=20), rec("foo_univ", t=1, te=10)]
+        d = cmp(base, head, STEP_2B)
+        assert names(d, "statement") == ["foo"] and d.tiers["T4"] == [("foo", "")]
+        assert d.items["statement"][0].warn == ("now states something else; its old statement "
+                                                "moved to foo_univ")
+        # A new name with another statement is no evidence.
+        head[1] = rec("foo_univ", t=3, te=30)
+        assert "statement" not in cmp(base, head, STEP_2B).items
+
     def test_one_that_differs_in_its_universes_alone_is(self) -> None:
         d = cmp([rec("foo", t=1, te=10, nu=2)], [rec("foo", t=2, te=10, nu=1)], STEP_2B)
         assert names(d, "univ-changed") == ["foo"]

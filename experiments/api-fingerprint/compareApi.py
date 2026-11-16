@@ -1218,18 +1218,28 @@ def changed_statements(w: Work) -> None:
 
     A surviving name whose statement really changed (T4). If a new name now states what it
     used to, the old meaning moved away and callers of the old name silently get a different
-    lemma -- the shape of a name shuffle such as `foo` → `foo_univ`, `foo'` → `foo`."""
+    lemma -- the shape of a name shuffle such as `foo` → `foo_univ`, `foo'` → `foo`.
+
+    Without `s` (rollout step 2b) a type hash that differs has no tier, since an instance path
+    or a renamed constant moves it too, and the name is held back. Unless a new name has the
+    old hash: neither of those puts the old statement, hash for hash, under another name, so
+    such a name is changed (T4) all the same. On the recordings that is #38489's
+    `ENNReal.tsum_biUnion` and nothing else, of about 2,750 held back."""
     base, head = w.base, w.head
+    held = []
     for n in sorted(set(base) & set(head)):
         if n not in w.newly:
             tier, detail = w.tier(n)
             if tier == "T4":
                 w.changed[n] = detail
-    for n in w.changed:
+            elif tier == UNKNOWN[0] and w.has("t") and base[n]["t"] != head[n]["t"]:
+                held.append(n)
+    for n in [*w.changed, *held]:
         a = next((a for a in sorted(w.unmatched) if w.same_statement(base[n], head[a])), None)
         if a:
             w.moved_to[n] = a
             w.unmatched.discard(a)
+            w.changed.setdefault(n, "")
 
 
 def renames(w: Work) -> None:
@@ -1430,6 +1440,8 @@ def statement_change(w: Work, n: str) -> str:
     `reordered`, `univ-changed`, `univ-reordered` or `statement`. Returns the tier."""
     b, h = w.base[n], w.head[n]
     tier, detail = w.tier(n)
+    if tier == UNKNOWN[0] and n in w.moved_to:
+        tier = "T4"  # held back, but its old statement is under a new name (`changed_statements`)
     if tier not in ("T1", UNKNOWN[0]):
         w.delta.tiers[tier].append((n, detail))
     if tier == "T2":

@@ -30,7 +30,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   **Next:** the comparator (item 2), whose gating by fields is done: a smaller PR, split at
   `t`.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  11 case-study recordings of 6 PRs, 323 tests. `demo/demo.html` is current; the published
+  11 case-study recordings of 6 PRs, 324 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -52,16 +52,11 @@ The detail is under the items below.
   `ci-dev/…`.
 * **#99's review:** the user is in contact with the reviewer by Zulip DM. Nothing to do here.
 
-Explained to the user on 2026-11-15, with a recommendation, and **not answered**:
-
-1. **A deprecation dated before its target existed.** The user asked why it matters. Not
-   much: the alias is cleaned up early. Recommended now: leave it out of the comparator PR
-   (item 5).
-2. **2b's hold-back keeping a T4 whose old statement another new name states exactly.**
-   Recommended: yes, flag it. Measured on the 25 recordings at 2b: of about 2,750 surviving
-   names whose `t` and `te` both changed, one has its old `t` under a new name, #38489's
-   `ENNReal.tsum_biUnion`, which is real.
-3. When mathlib-ci's `hasher-profile` and `hasher-exe-timing` can be deleted.
+* **A deprecation dated before its target existed** is left out of the comparator PR
+  (item 5): it only means the alias is cleaned up early, and it needs the PR's creation date.
+* **2b keeps a T4 whose old statement a new name states exactly**, and flags it (item 2).
+* **mathlib-ci's `hasher-profile` and `hasher-exe-timing`** are deleted there (2026-11-15):
+  `FINDINGS.md` names their runs. Both are still local, for their workflow files.
 
 ## To do, in order
 
@@ -126,8 +121,8 @@ before making it. Commit each item when it is done, with this file updated in th
   interpreted*): the dumper runs under `lean --run`, and the hasher compiled is 13 to 18 times
   as fast, 10 to 17 s for types and values on all of `Mathlib` against 163 to 302 s. Level
   normalisation, the proof-erasure lookup and the memo's scope are each worth under 10%.
-  The profile is mathlib-ci's `api-fingerprint/hasher-profile`, pushed, not for merging;
-  delete it when 2b's design is settled.
+  The profile is `api-fingerprint/hasher-profile` (`c4a875a`), local; deleted from
+  mathlib-ci on 2026-11-15.
 * **Built** 2026-11-15, the first way below (`FINDINGS.md`, *The hasher as an executable*):
   `api-fingerprint/hasher-exe` at `13bb27e`, local, stacked on `api-fingerprint/hasher`, in
   `.worktrees/api-hasher`. `scripts/pr_summary/apiHasher` is the package, built with
@@ -141,8 +136,8 @@ before making it. Commit each item when it is done, with this file updated in th
     over 2a, but the dumper would have to wait for the file or start the hasher itself;
   * for step 4, `semhash` writes rows of the same shape: `--hashes` would be repeatable and
     join by name, since `semhash` hashes the whole import cone;
-  * `api-fingerprint/hasher-exe-timing` (`4167c4f`) is pushed for the measurement, not for
-    merging; delete it with `hasher-profile`.
+  * `api-fingerprint/hasher-exe-timing` (`4167c4f`), for the measurement, is local; deleted
+    from mathlib-ci on 2026-11-15. Its workflow is a model for the comparator's timing run.
 * **How 2b runs compiled. Decided** 2026-11-15: the separate executable, as built above, with
   the dumper joining. The dumper as a whole cannot be compiled cheaply: it
   imports `Mathlib.Tactic.ToDual` and `ToAdditive`, whose native code the cache does not
@@ -160,8 +155,8 @@ before making it. Commit each item when it is done, with this file updated in th
   recorded report changed. A field compared for itself needs no gate, since `project` takes
   it out of both sides and a `Row` reads it as empty, which is also how a shipped dump's
   left-out values are read; the gates written out are on `t`, on `s`, and on `v` with `pi`.
-  `stepSplit.py` now runs those gates and prints what its model did, line for line: 60, 54
-  and 51 flags. 12 tests of the gates (`test_fields.py`). `compare` is also split into
+  `stepSplit.py` now runs those gates and prints what its model did, line for line: 60, 55
+  and 51 flags (54 at 2b before #38489's shuffle was kept, below). 12 tests of the gates (`test_fields.py`). `compare` is also split into
   eleven passes, each naming the classes it adds to, with no change in any report. The
   shipped comparator would read with `apiDump.read_api` in place of `load_pair`. Not done:
   the comment saying which checks wait for a later step (proposed), and step 3's hold-back,
@@ -177,8 +172,9 @@ before making it. Commit each item when it is done, with this file updated in th
   * "removed without a deprecation" reads "removed or renamed" where the dumps have no
     `t`, in the warning, the heading and the headline's count (`WITHOUT_T`, `Delta.title`).
     Decided and made 2026-11-15; 25 of the 27 recorded are renames;
-  * whether step 2b's hold-back keeps a T4 when another name states the old statement exactly,
-    as #38489's shuffle does. **Not decided.** Recommended: yes (above).
+  * step 2b's hold-back keeps a T4 when a new name states the old statement exactly, as
+    #38489's shuffle does. Decided and made 2026-11-15 (`changed_statements`): on the 25
+    recordings it is that one name, of about 2,750 held back. 324 tests.
 * **A smaller PR. Decided** 2026-11-15: as small as is reasonable, to keep the review short,
   unless that makes later additions harder. Two ways, both agreed: leave out what step 2
   cannot run, so the pretty-printed-type ladder (T2, T3, T3r, about 190 lines of text
@@ -205,8 +201,7 @@ before making it. Commit each item when it is done, with this file updated in th
     protected-target warning does. Decided and made 2026-11-15, for a plain alias;
   * flag a deprecation dated before its target existed. Always wrong, but needs the PR's
     creation date, which `caseStudy.sh` would add to `meta.json` and `decls-diff.yml` would
-    pass. **Not decided.** The user asked why it matters; recommended now: not in the
-    comparator PR (above);
+    pass. **Decided** 2026-11-15: not in the comparator PR; it is under item 5;
   * a deprecation that gains `protected`. **Decided** 2026-11-15: it stays a note, since
     noted items now lead their class in the comment, and one of the two recorded is
     deliberate.
@@ -247,6 +242,8 @@ and no recorded PR is waiting on one. Once the dumper PR has landed, each dumper
 a mathlib-ci PR and a version bump of its field.
 
 * `@[to_fun]` copies tied to their source (#45735);
+* a deprecation dated before its target existed, flagged (#45865 at `63b3dea`): needs the PR's
+  creation date, from `caseStudy.sh` in `meta.json` and from `decls-diff.yml`;
 * **More of each attribute in `a`**, each a version bump of `a`, which `a` compared across
   versions makes cheap (item 2). Left until after 2a (decided 2026-11-12). Uses in Mathlib at
   `63b3dea6c55`, counted by `git grep`, so approximate:

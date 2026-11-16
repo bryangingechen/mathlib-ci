@@ -331,16 +331,20 @@ comparison with every field. In the two case studies reviewed item by item, #455
 
 | | every field | 2b | 2a |
 |---|---|---|---|
-| flagged | 60 | 54 | 51 |
-| of those, flagged with every field too | 60 | 52 | 51 |
+| flagged | 60 | 55 | 51 |
+| of those, flagged with every field too | 60 | 53 | 51 |
 
-**2a flags nothing that every field does not, and misses one item more than 2b.** Both miss
-8: the 7 aliases that resolve to the wrong declaration (5 in #45536 at `72bf0a4`, 2 in #45735
-at `9b01678`), which only `s` or `semhash` can see, and #38489's shuffle, which the hold-back
-silences. Without the hold-back step 2 flags the shuffle, since another name stating the old
-statement exactly is evidence, not noise; whether the hold-back keeps such a T4 is open.
+**2a flags nothing that every field does not, and misses two items more than 2b.** Both miss
+7: the aliases that resolve to the wrong declaration (5 in #45536 at `72bf0a4`, 2 in #45735
+at `9b01678`), which only `s` or `semhash` can see.
 
-The ninth, which 2a alone misses, is #44425's `FP.instInhabitedRMode`, a derived instance that
+The eighth, which 2a alone misses, is #38489's shuffle. 2b's hold-back would silence it too,
+but another new name stating the old statement, hash for hash, is evidence and not noise: a
+renamed constant or an instance path does not put it there. So 2b keeps such a statement
+(decided 2026-11-15). On the recordings it is the only one, of about 2,750 surviving names
+whose `t` and `te` both changed.
+
+The ninth, which 2a alone also misses, is #44425's `FP.instInhabitedRMode`, a derived instance that
 disappeared. Without `t`, a removed instance cannot be told from a renamed one, so 2a lists
 removed instances rather than flagging them (decided 2026-11-11). Flagged, they were 7 items, 6
 of them instances renamed: #45301's `SemigroupPEmpty` and `AddSemigroupPEmpty`, renamed into
