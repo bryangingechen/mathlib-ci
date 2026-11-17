@@ -507,6 +507,9 @@ structure Fingerprint where
   docHash    : Option UInt64
   attrs      : Array String
   isProt     : Bool
+  /-- Marked `meta`: `meta def`, a `meta section`, or a parser made by `syntax`, `notation` or
+  `macro`. -/
+  isMeta     : Bool
   translFrom : Option Name
   generated  : Bool
   module     : Name
@@ -595,6 +598,7 @@ def collect (roots : Array Name) (exact withPP entries : Bool) :
         (hash ·.trimAscii.copy)
       attrs := ← attrsOf n
       isProt := isProtected env n
+      isMeta := isMarkedMeta env n
       translFrom := back.find? n
       generated := generatedHeuristic env n
       module := (sourceModule? env n).getD .anonymous
@@ -632,6 +636,7 @@ def render (n : Name) (f : Fingerprint) : String :=
     ++ (f.deprecation.map ("dep", ·)).toList
     ++ (f.aliasOf.map ("al", ·)).toList
     ++ (if f.reserved then [("rs", Json.bool true)] else [])
+    ++ (if f.isMeta then [("mt", Json.bool true)] else [])
     ++ (f.univOrder.map fun (d, p) =>
         ("uo", Json.mkObj [("d", toJson (d.map toString)), ("p", toJson p)])).toList
     ++ (if f.univCount == 0 then [] else [("nu", toJson f.univCount)])

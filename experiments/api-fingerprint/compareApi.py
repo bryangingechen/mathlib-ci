@@ -94,8 +94,8 @@ LOCATION_FIELDS = ("l", "src")
 # What a field reads as in a row that leaves it out: the "empty" column of the dumper's
 # tables, `apiDump.EMPTY` in the shipped reader. The type hashes `t` and `te` have none.
 EMPTY = {
-    "v": None, "d": None, "a": [], "p": False, "x": None, "g": False, "dep": None, "al": None,
-    "rs": False, "nu": 0, "uo": None, "l": None,
+    "v": None, "d": None, "a": [], "p": False, "mt": False, "x": None, "g": False, "dep": None,
+    "al": None, "rs": False, "nu": 0, "uo": None, "l": None,
     "dm": None, "md": None, "imp": [], "src": None,
 }
 
@@ -549,6 +549,7 @@ CLASSES = {
     "doc":             ("docstrings changed", "docstring changes"),
     "mod-doc":         ("module docstrings changed", "docstring changes"),
     "visibility":      ("`protected` changed", "visibility changes"),
+    "meta":            ("`meta` changed", "`meta` changes"),
     # Instances are rarely used by name, and mathlib deprecates only some renamed ones: listed,
     # but not a removal, and not flagged. A removed instance is still flagged (`removed`).
     "inst-named":      ("instances renamed without a deprecated alias", "instance renames"),
@@ -599,6 +600,7 @@ COUNT_WORDS = {
     "doc": ("docstring change", "docstring changes"),
     "mod-doc": ("module docstring change", "module docstring changes"),
     "visibility": ("visibility change", "visibility changes"),
+    "meta": ("`meta` change", "`meta` changes"),
     "inst-named": ("instance renamed without an alias", "instances renamed without an alias"),
     "dedup": ("declaration now generated", "declarations now generated"),
     "proof": ("proof changed", "proofs changed"),
@@ -619,6 +621,7 @@ COMPONENTS = {
     "attribute changes": "attribute-changes",
     "docstring changes": "docstring-changes",
     "visibility changes": "visibility-changes",
+    "`meta` changes": "meta-changes",
     "instance renames": "instance-renames",
     "de-duplication": "de-duplication",
     "proof changes": "proof-changes",
@@ -1619,7 +1622,7 @@ def kind_change(w: Work, n: str) -> None:
 
 def other_fields(w: Work, n: str) -> None:
     """A field that is compared for itself: `attrs`, `doc`, `dedup`, `undedup`, `visibility`,
-    and `moved`, or `aux` for a reserved name that moved."""
+    `meta`, and `moved`, or `aux` for a reserved name that moved."""
     b, h = w.base[n], w.head[n]
     if b["a"] != h["a"] and (note := describe_attrs(b["a"], h["a"])):
         lost = "defeq" in b["a"] and "defeq" not in h["a"] and "simp" in h["a"]
@@ -1637,6 +1640,9 @@ def other_fields(w: Work, n: str) -> None:
         w.delta.add("undedup", Item(n))
     if b["p"] != h["p"]:
         w.delta.add("visibility", Item(n, "now protected" if h["p"] else "no longer protected"))
+    # `get`, as for `rs`: a row built in a test, a plain `dict`, may leave `mt` out.
+    if b.get("mt", False) != h.get("mt", False):
+        w.delta.add("meta", Item(n, "now `meta`" if h.get("mt") else "no longer `meta`"))
     if b["m"] != h["m"] and b.get("rs") and h.get("rs"):
         # A reserved name is realised in the first module that needs it, so it follows the
         # proofs that use it, not the source (#44011's `Fork.ext.congr_simp`).

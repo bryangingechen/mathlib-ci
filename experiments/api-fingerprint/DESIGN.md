@@ -24,8 +24,8 @@ module it prefixes, or only itself with `--exact`.
 
 ### Fields
 
-One JSON object per line. The optional keys `dep`, `al`, `rs` and `uo` are left out rather
-than written as `null`, because they are rare and a full-`Mathlib` artifact pays for every
+One JSON object per line. The optional keys `dep`, `al`, `rs`, `mt` and `uo` are left out
+rather than written as `null` or `false`, because they are rare and a full-`Mathlib` artifact pays for every
 byte 352k times. So is `nu` when it is 0.
 
 | key | meaning | needs the full import? | rollout step |
@@ -39,6 +39,7 @@ byte 352k times. So is `nu` when it is 0.
 | `d` | hash of the docstring with leading and trailing whitespace trimmed; `null` if undocumented, or if the docstring is the one `alias` generates | no | 2a |
 | `a` | sorted list of probed attributes, with their API-relevant parameters folded in (*Attributes*) | no, with `--entries` | 2a |
 | `p` | `protected`? | no | 2a |
+| `mt` | `true` if marked `meta` (`Lean.isMarkedMeta`): written `meta def`, inside a `meta section`, or a parser made by `syntax`, `notation` or `macro`. The recordings predate it, so read it as never `meta` | no | 2a |
 | `x` | translation provenance: the declaration whose `to_additive` or `to_dual` attribute made or names this one (*Provenance*) | no, with `--entries` | 2a |
 | `g` | looks attribute-generated (*Provenance*) | no | 2a |
 | `dep` | `{to, since, text}` from `@[deprecated]` | no | 2a |
@@ -446,6 +447,7 @@ belongs to a shape component, or to none for noise.
 | attributes changed | attribute changes | no | 2a |
 | docstrings changed; module docstrings changed | docstring changes | a lost declaration docstring (a lost module docstring is not flagged) | 2a |
 | `protected` changed | visibility changes | no | 2a |
+| `meta` changed ("now `meta`", "no longer `meta`") | `meta` changes | no | 2a |
 | instances renamed without a deprecated alias (hand-named before or after) | instance renames | no | 2b |
 | hand-written → attribute-generated | de-duplication | no | 2a |
 | proofs changed (statement unchanged) | proof changes | no | 4 |

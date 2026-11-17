@@ -8,6 +8,11 @@ import Mathlib.Algebra.Group.Defs
 
 def ecFoo (n : Nat) : Nat := n + 1
 
+-- `mt`, read from `metaExt` in both modes: written `meta`, and a parser that `syntax` makes
+meta def ecMeta : Nat := 5
+
+syntax "ec_syntax" : term
+
 @[simp] theorem ecFoo_succ (n : Nat) : ecFoo n = n.succ := rfl
 
 @[simp] theorem ecFoo_add (n : Nat) : ecFoo n = n + 1 := rfl

@@ -6,7 +6,7 @@ done, give it a line in *Log* and put its detail where it belongs. The plan is i
 how to work on it in `DEVELOPING.md`, and each case study's story in its write-up,
 `data/case-studies/PR/README.md`.
 
-## Where it stands (2026-11-15)
+## Where it stands (2026-11-17)
 
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
   #45710, as `7b1df80a1fe` on 2026-11-11, which moves the `get-mathlib-ci` pin to `42b31a4` and
@@ -20,23 +20,24 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   `api-fingerprint/hasher`, both pushed to mathlib-ci and measured on hosted runners on
   2026-11-12. 2a fits in `post_steps`'s slack; 2b makes it 2 to 5 minutes longer. 2a's PR
   is mathlib-ci #99, opened 2026-11-12, reviewed, and four fixes pushed (`4fa379f`,
-  `099bcb0`); the prototype's dumper and comparator match it.
+  `099bcb0`); the prototype's dumper and comparator match it. `mt`, which declarations are
+  `meta`, pushed to it 2026-11-17 (`6d4d41a`; item 1).
   Those fixes are on 2b's branch too (2026-11-15), and the hasher is profiled: it is slow
   because it is interpreted. The hasher is built as an executable the dumper joins
-  (`13bb27e`, since rewritten into `e7b471d`): 14 to 23 s over 2a on hosted runners, byte
+  (`13bb27e`, since rewritten into `e7b471d`, now `0d29ef5`): 14 to 23 s over 2a on hosted runners, byte
   for byte 2b's dump.
   **Decided** 2026-11-15: 2b ships that way, with the hasher a separate compiled executable
-  and with `v`; `api-fingerprint/hasher` is rewritten so, one commit on #99's tip (`e7b471d`,
-  pushed). Its PR waits for #99 to merge.
+  and with `v`; `api-fingerprint/hasher` is rewritten so, one commit on #99's tip (`0d29ef5`
+  on `6d4d41a`, pushed 2026-11-17). Its PR waits for #99 to merge.
   **The comparator's 2a half** is mathlib-ci #101, a draft opened 2026-11-15 with #99's
-  branch as its base (`api-fingerprint/comparator` at `c4bb0b8`): on every recording it
-  classifies as the prototype does at 2a, it lists a change of kind, and on hosted runners it
+  branch as its base (`api-fingerprint/comparator` at `02b34c0`): on every recording it
+  classifies as the prototype does at 2a, it lists a change of kind and of `meta`, and on hosted runners it
   takes 4 to 5 s and 546 MB on two dumps of all of `Mathlib`. When #99 merges it is
   retargeted to master and marked ready. **Next:** the user's read of it (item 2).
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
-  `c4bb0b8`, pushed 2026-11-16.
+  `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  13 case-study recordings of 8 PRs, 370 tests. `demo/demo.html` is current; the published
+  13 case-study recordings of 8 PRs, 373 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -129,8 +130,9 @@ before making it. Commit each item when it is done, with this file updated in th
   tag extension read per module, and on three modules `loadExts := false` and `true` find the
   same 61 declarations. All of `Mathlib` is `module` files (8,685 of 8,685), so the marking
   changes only when someone changes it. The plan:
-  * **#99: made** 2026-11-17 as `6d4d41a` on `api-fingerprint/dumper`, local, **not pushed**
-    (ask first). `("mt", 1)` in `apiFields`, `flag "mt" (isMarkedMeta env n)` in `declRow`,
+  * **#99: pushed** 2026-11-17 as `6d4d41a`, with the user's yes, and a line for `mt` added
+    to its description; neither the commit nor the description names #83, so nothing was
+    posted there. `("mt", 1)` in `apiFields`, `flag "mt" (isMarkedMeta env n)` in `declRow`,
     its row in *The API dump*, `"mt": False` in `apiDump.EMPTY`. Not in `fieldsFedBy`: like
     `p`, it is Lean's own accessor, not a fold of entries that could read as empty, which
     *Extensions read as empty* now says; the smoke check's header test covers it unchanged.
@@ -141,28 +143,38 @@ before making it. Commit each item when it is done, with this file updated in th
     master): 4,849 `def`, 468 `ctor`, 333 `opaq`, 297 `ind` and 31 `thm` (Prop-valued
     instances in `meta section`s), 4,117 of them under `Mathlib.Tactic`. Every other row is
     unchanged; 5.79 MB gzipped becomes 5.80 MB; the dump took 162 s against 160 s on the
-    laptop. When pushed, #99's description gets a line for `mt`; its commit message leaves
-    out "#83" so that pushing posts no cross-reference there before the user says how to tell
-    Kim.
-  * **Stacked branches:** rebase `api-fingerprint/hasher` and `api-fingerprint/comparator`
-    onto it; 2b's test dump re-recorded, and its "2a's with the hash fields deleted" check
-    redone.
-  * **#101:** a class `meta`, "now `meta`" or "no longer `meta`", beside `visibility` in
-    `other_fields`, gated by `comparable_fields` like every field. Listed, not flagged
-    (**proposed**).
-  * **The prototype:** `mt` in `apiFingerprint.lean`, `DESIGN.md` and `entriesCheck/`;
-    `compareApi.py` likewise. The recordings have no `mt`, so it reads as unchanged and
-    `regenFixtures.sh` changes nothing.
-  * **For the user:** the key `mt` (**proposed**); telling #99's reviewer, and Kim on #83.
+    laptop.
+  * **Stacked branches: done** 2026-11-17. `api-fingerprint/hasher` rebased onto `6d4d41a`
+    as `0d29ef5` and force-pushed (no PR; the user's yes). Its test dump re-recorded at
+    `724f52a7e07`: with `t`, `te`, `v`, `nu` and `uo` deleted it is 2a's row for row, without
+    `--hashes` the dumper writes 2a's byte for byte, and with `mt` deleted it is `e7b471d`'s.
+    The rebased commit no longer re-wraps `apiFields`. `api-fingerprint/comparator` rebased
+    with no conflict.
+  * **#101: made and pushed** 2026-11-17 as `02b34c0`, the proposal as the user chose it: a
+    class `meta`, "`meta` changed", whose items read "now `meta`" or "no longer `meta`",
+    listed and never flagged, shape component "`meta` changes", gated by the headers like
+    every field. On the test dump with `mt` taken out of its rows, the three parsers read
+    "now `meta`"; against the test dump from before `mt`, nothing. 112 tests;
+    `shippedCheck.py` the same on every recording. #101's description names the class and
+    its test count is corrected (it said 107).
+  * **The prototype: done** 2026-11-17. `mt` in `apiFingerprint.lean`, written only when
+    true; in `entriesCheck/`, a `meta def` and a `syntax` parser, both `meta` either way, 43
+    rows identical; the same class in `compareApi.py`, counted "`meta` change", `--expect`
+    key `meta-changes`; `mt` among `stepSplit.py`'s 2a fields; `DESIGN.md`,
+    `CI_INTEGRATION.md` and `FINDINGS.md`. The recordings have no `mt`, so it reads as
+    unchanged: `regenFixtures.sh`, `stepSplit.py`'s output and `shippedCheck.py` are as
+    before. 373 tests.
+  * **For the user:** telling #99's reviewer, and Kim on #83, which `mt` replaces.
 
 **1b. Before step 2b's dumper PR.**
 
 * **2b's dumper is on `api-fingerprint/hasher`**, in `.worktrees/api-hasher`: one commit,
-  `e7b471d`, on #99's `099bcb0`, rewritten and pushed 2026-11-15. It has `t`, `te`, `nu`,
+  `0d29ef5`, on #99's `6d4d41a`: rewritten and pushed 2026-11-15 as `e7b471d`, on `099bcb0`,
+  and rebased for `mt` and pushed 2026-11-17. It has `t`, `te`, `nu`,
   `uo` and `v`, with the hasher only ever the executable (below, *Built*). 120 tests.
   **Decided** 2026-11-15: `v` ships in 2b; the branch is rewritten so; mathlib4's
   `build_template.yml` runs the hasher and then the dumper, one after the other, and at once
-  only if the slack shrinks; the PR opens after #99 merges. Its tree is `13bb27e`'s, the branch
+  only if the slack shrinks; the PR opens after #99 merges. Its tree was `13bb27e`'s until `mt`, the branch
   `api-fingerprint/hasher-exe`, deleted 2026-11-15. The branch before the 2a/2b split is
   kept locally as `api-fingerprint/dumper-full` at `de71b29`, where the 2026-11-11
   measurements were made; kept for now (the user, 2026-11-12).
@@ -241,10 +253,11 @@ before making it. Commit each item when it is done, with this file updated in th
   PR at `t`, as the dumper's is, since 2a's half needs none of `changed_statements`,
   `renames` and `shuffled_renames`, where the subtle cases are.
 * **2a's half is mathlib-ci #101**, a draft opened 2026-11-15 with #99's branch as its base:
-  `api-fingerprint/comparator` at `c4bb0b8`, in `.worktrees/api-comparator`, four commits on
-  #99's `099bcb0` (`b162a53`, the rename `c6c4697`, the change of kind `04bfc2d`, pushed;
-  the `dsimp` fix `c4bb0b8`, pushed 2026-11-16).
-  `scripts/pr_summary/compareApi.py`, 897 lines against the prototype's 1,860, and 108 tests
+  `api-fingerprint/comparator` at `02b34c0`, in `.worktrees/api-comparator`, five commits on
+  #99's `6d4d41a`: `b162a53`, the rename `c6c4697`, the change of kind `04bfc2d` and the
+  `dsimp` fix `c4bb0b8`, rebased onto `mt` on 2026-11-17 as `81d1263`, `1baa665`, `165c2f5`
+  and `690bfbe`, and the `meta` class `02b34c0`; all pushed.
+  `scripts/pr_summary/compareApi.py`, 901 lines against the prototype's 1,929, and 112 tests
   of it in `tests/decls_diff/test_compare_api.py`, on rows written in the tests; no recording
   is moved. It reads with `apiDump.read_api`, compares on `comparable_fields`, and prints the
   classes as JSON. `shippedCheck.py` runs it and the prototype at 2a's fields on every
@@ -526,6 +539,12 @@ What was made, briefly; the commits and the write-ups have the rest.
   is another term; the other 5 are `semhash` noise, from five definitions whose `_proof_n`
   state something else once their proof fields are terms (`proofAuxProbe.lean`). #101 agrees.
   Not posted. 370 tests.
+* **2026-11-17: `mt`, which declarations are `meta`, on #99, and what follows it** (item 1).
+  Pushed to #99 as `6d4d41a` with a line in its description, in place of mathlib-ci #83's
+  separate dump. `api-fingerprint/hasher` rebased onto it (`0d29ef5`) and force-pushed, its
+  test dump re-recorded and checked against 2a's and the old one. #101 rebased, with a class
+  `meta`, listed, never flagged (`02b34c0`), and force-pushed. The prototype records and
+  compares `mt` too; no recording moved. 373 tests.
 
 ## Environment
 

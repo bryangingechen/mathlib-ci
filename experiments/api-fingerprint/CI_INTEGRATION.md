@@ -140,8 +140,10 @@ The `--entries` fields go into `dumpReasonableDecls.lean`, with `renderDelta.py`
 label and always exiting 0. **In two halves, split at the structural hashes** (decided
 2026-11-11):
 
-* **2a:** `d`, `a`, `p`, `x`, `g`, `dep`, `al`, `rs` and `l`, and the module fields `dm`, `md`,
-  `imp` and `src`. Each is a read of an environment extension or a hash of a string.
+* **2a:** `d`, `a`, `p`, `mt`, `x`, `g`, `dep`, `al`, `rs` and `l`, and the module fields `dm`,
+  `md`, `imp` and `src`. Each is a read of an environment extension or a hash of a string.
+  `mt`, which declarations are `meta`, was added 2026-11-17, in place of the separate dump of
+  mathlib-ci #83 (`STATUS.md`, item 1).
 * **2b:** `t`, `te`, `nu`, `uo` and `v`, from the structural hasher and its prologue
   (`canonicalArgOrders`): the subtlest Lean, and nearly all of the cost.
 * **The hasher is a compiled executable of its own** (decided 2026-11-15):

@@ -30,8 +30,9 @@ python3 -I - "$OUT/entries.jsonl" <<'EOF'
 import json, sys
 for line in open(sys.argv[1]):
     r = json.loads(line)
-    if r.get("m", "").startswith("EntriesCheck") and (r["a"] or r.get("rs") or r["x"]):
-        print(f'  {r["n"]}: {r["a"]}{" rs" if r.get("rs") else ""}{" x=" + r["x"] if r["x"] else ""}')
+    if r.get("m", "").startswith("EntriesCheck") and (r["a"] or r.get("rs") or r["x"] or r.get("mt")):
+        print(f'  {r["n"]}: {r["a"]}{" rs" if r.get("rs") else ""}{" mt" if r.get("mt") else ""}'
+              f'{" x=" + r["x"] if r["x"] else ""}')
 EOF
 if cmp -s "$OUT/probe.jsonl" "$OUT/entries.jsonl"; then
   echo "identical: $(wc -l <"$OUT/entries.jsonl" | tr -d ' ') rows ($OUT)"

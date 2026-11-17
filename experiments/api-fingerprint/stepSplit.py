@@ -41,7 +41,7 @@ CS = HERE / "data" / "case-studies"
 
 # The fields each half's dumper writes (`CI_INTEGRATION.md`, *Step 2*), less `l` and `src`,
 # which are never compared.
-FIELDS_2A = frozenset("n k m mod d a p x g dep al rs dm md imp".split())
+FIELDS_2A = frozenset("n k m mod d a p mt x g dep al rs dm md imp".split())
 FIELDS_2B = FIELDS_2A | frozenset("t te nu uo v".split())
 FIELDS = {"all": None, "2b": FIELDS_2B, "2a": FIELDS_2A}
 

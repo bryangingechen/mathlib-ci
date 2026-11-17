@@ -554,6 +554,17 @@ class TestOtherShapes:
         assert d.shape() == "moves"
         assert d.items["moved"][0].note == "Mathlib.A → Mathlib.B"
 
+    def test_meta_is_listed_not_flagged(self) -> None:
+        d = cmp([rec("elabFoo", mt=True), rec("bar")], [rec("elabFoo"), rec("bar", mt=True)])
+        assert [(it.name, it.note) for it in d.items["meta"]] == [
+            ("bar", "now `meta`"), ("elabFoo", "no longer `meta`")]
+        assert d.shape() == "`meta` changes" and not d.warnings()
+
+    def test_meta_counted_in_a_mixed_headline(self) -> None:
+        d = cmp([rec("a"), rec("b")], [rec("a", mt=True), rec("b", d=7)])
+        assert d.shape() == "mixed: docstring changes + `meta` changes"
+        assert headline(d) == "1 docstring change; 1 `meta` change."
+
     def test_a_split_is_a_move(self) -> None:
         """#43348: a new module made only of moved declarations is the other half of a move."""
         d = cmp([rec("a", m="Mathlib.A")], [rec("a", m="Mathlib.A.B")],

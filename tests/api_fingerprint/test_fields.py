@@ -12,7 +12,7 @@ from compareApi import UNKNOWN, Row, compare, project, statement_tier
 from test_shapes import dep, names, rec
 
 # What each half of step 2 dumps, less `l` and `src` (`CI_INTEGRATION.md`, *Step 2*).
-STEP_2A = frozenset("n k m mod d a p x g dep al rs dm md imp".split())
+STEP_2A = frozenset("n k m mod d a p mt x g dep al rs dm md imp".split())
 STEP_2B = STEP_2A | frozenset("t te nu uo v".split())
 
 
@@ -44,6 +44,12 @@ class TestProject:
         base, head = [rec("foo", d="1", a=["simp"])], [rec("foo", d="2", a=[])]
         assert set(cmp(base, head, STEP_2A).items) == {"attrs", "doc"}
         assert set(cmp(base, head, STEP_2A - {"a"}).items) == {"doc"}
+
+    def test_meta_needs_mt_on_both_sides(self) -> None:
+        """A merge base dumped before `mt` was added: nothing moves into `meta`."""
+        base, head = [rec("foo")], [rec("foo", mt=True)]
+        assert set(cmp(base, head, STEP_2A).items) == {"meta"}
+        assert not cmp(base, head, STEP_2A - {"mt"}).items
 
 
 class TestWithoutTypeHashes:

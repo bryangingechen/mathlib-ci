@@ -764,7 +764,9 @@ covers that case, along with:
 * `attribute [-simp]`, which is not persisted;
 * a second instance priority;
 * `scoped` attributes;
-* a realised `match_1.congr_eq_1`.
+* a realised `match_1.congr_eq_1`;
+* `mt`, added 2026-11-17: a `meta def` and a parser made by `syntax`, both `meta` either way
+  (43 rows, byte-identical, at `724f52a7e07`).
 
 Two fields broke on the way and are now handled:
 
