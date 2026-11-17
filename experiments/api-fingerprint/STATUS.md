@@ -362,6 +362,13 @@ before making it. Commit each item when it is done, with this file updated in th
   Lean orders a `max`'s arguments by name (#45302). **Proposed:** a PR there rather than the
   report `CI_INTEGRATION.md`'s step 4 lists. Its `HashOptions` taking this repository's
   choices as options was discussed, not decided (*Step 4*).
+* **A hash of each module's public `.olean`: measure it first** (`CI_INTEGRATION.md`,
+  *Coverage*). Does a module rebuilt with the same exports get a byte-identical public
+  `.olean`? `cache get` the touched files of a PR that edits only proofs, #46072's say, at
+  both sides, and compare the modules whose cache file differs, touched or downstream (`lake
+  exe cache lookup`; an import graph read from more than the headers has false edges). If
+  they differ, drop the idea. **Proposed** beside it, not decided: mathlib4's olean report
+  retired with step 5, on a condition of its own (`CI_INTEGRATION.md`, *Step 5*).
 
 **5. When a PR calls for it.** Each needs the dumper changed, or every recording dumped again,
 and no recorded PR is waiting on one. Once the dumper PR has landed, each dumper change is also

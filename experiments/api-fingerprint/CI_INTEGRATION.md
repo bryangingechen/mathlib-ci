@@ -373,6 +373,38 @@ Once no open PR's merge base predates step 1:
 * turn the label off;
 * move the fixtures into `tests/`.
 
+**Proposed, not decided: retire mathlib4's olean report** (2026-11-17): its workflows
+`.github/workflows/olean_report.yaml` and `olean_report_wf_run.yaml`, and this repository's
+`scripts/pr_summary/olean_diff.py` with its line in `scripts/README.md`. A comment
+`!olean_report` runs it. It fetches both sides' oleans from the cache, byte-compares each
+module's public `.olean`, then `.olean.server` and `.olean.private`, and lists the modules
+with public changes, with non-public changes only, added and removed. It landed in
+mathlib4#38400 on 2026-04-28, in place of mathlib4#38230, a proposed "no-public-api-changes"
+label on the same comparison. Why:
+
+* **It has been used on two PRs, and has compared neither.** mathlib4#38148 and #38653, both
+  in the week after it landed, and none since (GitHub searches for `!olean_report` and for the
+  bot's "Olean diff" heading, 2026-11-17). On #38148 the oleans were not yet in the cache, and
+  a second request went unanswered while the workflow was broken (fixed by mathlib4#38706). On
+  #38653, a `to_dual` PR and so this project's original question, it listed 5,066 modules as
+  removed, as the bug below does.
+* **Its known bug is not being fixed.** While a PR's build is still running, `cache get`
+  already serves every module the PR does not touch, so the byte comparison reports the
+  changed modules and their dependents as removed. mathlib-ci#30, which hardened
+  `olean_diff.py`, is being closed instead, since the fingerprint should supersede the report.
+* **Its one advantage carries over, or is not one.** Byte identity covers what the
+  fingerprint does not probe. The module `.olean` hash (*Open questions*, *Coverage*) would
+  bring it into the dump, with no second side's oleans. And if a rebuilt module that exports
+  the same content gets different bytes, the report's "public changes" are every module the
+  cache rebuilt, which tells nothing the cache did not.
+
+It belongs with this step's cleanup, but on a condition of its own rather than step 1's: the
+comment is visible (step 2's third PR) and compares `t` on both sides (step 2b), since
+without `t` no statement is compared; and if the measurement under *Coverage* holds, the
+`.olean` hash ships first. Nothing else here waits on it, so if that comes before step 5, it
+can go then. mathlib4's PR first, removing the two workflows, then this repository's, so that
+no pin move breaks the command in between.
+
 ## Cost
 
 From `FINDINGS.md`, *Cost at library scale*, on an M-series laptop:
@@ -520,8 +552,41 @@ Not in the rollout yet. Several are maintainer calls rather than tool decisions.
 * **First-class provenance in mathlib**: a `generatedBy` extension in
   `Mathlib/Tactic/Translate/Core.lean`, instead of the declaration-range heuristic behind `g`.
   It would also be useful to linters and doc tooling.
-* **An axiom / `sorryAx` column.** It is cheap, and it is the one remaining thing that a green
-  build plus an unchanged API does not rule out.
+* **A hash of each module's public `.olean`** (SnirBroshi, on mathlib4#38230): a field of the
+  module row, the file found through the search path as `src`'s is through `LEAN_SRC_PATH`,
+  or `null` if it is not there. The fingerprint sees only what it probes. A public `.olean`
+  byte-identical on both sides changes nothing a downstream module elaborates against, probed
+  or not: the 352 attributes in `data/unchecked-attrs.txt`, notation and macros, and `scoped`
+  entries (*Policy*) included. Docstrings are not in it but in `.olean.server` (one of
+  `Mathlib.Order.Bounds.Basic`'s is found there and not in its `.olean`), so `d` is compared
+  regardless. The comparator would then know which modules are certainly unchanged, without
+  either job needing the other side's oleans. That is what mathlib4's olean report has over
+  the fingerprint, and with it the report could be retired (*Step 5*).
+
+  **Unverified, and the first thing to measure:** whether a module that is rebuilt but
+  exports the same content gets a byte-identical public `.olean`. Where a module's inputs are
+  unchanged, the cache serves both sides the same file, so identity there is guaranteed and
+  tells nothing. The cases that matter are the modules a PR touches and those that import
+  one: a proof-only change and the modules downstream of it, or a fixture the comparator
+  calls "no API change". **If those differ in bytes anyway, the idea is dead:** the hash
+  would say "unchanged" only where the cache already did.
+
+  Checked 2026-11-17, on `.worktrees/api-probe` at `724f52a7e07`: a theorem's proof is not
+  in the public `.olean`. `Mathlib.Order.Bounds.Basic`'s holds 341 theorems as axioms, their
+  statements only, and 42 with a proof, every one an auxiliary `…._simp_1` or `_simp_2`; its
+  `.olean.private` holds 413 with their proofs. So a proof-only change has a chance. Not
+  measured: #46072, recorded the same day, edits only proofs, over 146 modules, and is the
+  case, but neither side's cache files for its touched modules are on disk any more. Its one
+  attribute change, `derivative_apply` now `@[defeq]`, should move its module's bytes, a
+  control. It would also show whether the `_proof_n` it found stating something else
+  (`data/case-studies/46072/README.md`) reach the public `.olean`. Lake writes a 64-bit hash
+  beside each file, `.olean.hash`; if it is of the bytes (unchecked), the dumper can read it
+  rather than hash all of `Mathlib`'s public `.olean`s, 1.82 GB.
+* **An axiom / `sorryAx` column.** It is cheap, and it sees what no comparison of the API can:
+  the axioms a proof depends on. A green build plus an unchanged API does not rule out a new
+  one, and plausibly neither does a byte-identical public `.olean` (above), which holds a
+  theorem's statement but not its proof. Where that hash matches, axioms would be the one
+  thing left; elsewhere, so is anything the fingerprint does not probe.
 * **A mirror check for `to_additive`.** Its pairs plausibly are semantically hash-equal, which
   would give a real "the generated additive lemma mirrors its source" check. Measure it.
 
