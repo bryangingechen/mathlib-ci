@@ -129,13 +129,21 @@ before making it. Commit each item when it is done, with this file updated in th
   tag extension read per module, and on three modules `loadExts := false` and `true` find the
   same 61 declarations. All of `Mathlib` is `module` files (8,685 of 8,685), so the marking
   changes only when someone changes it. The plan:
-  * **#99:** `("mt", 1)` in `apiFields`, `flag "mt" (isMarkedMeta env n)` in `declRow`, its
-    row in *The API dump*. No entry in `fieldsFedBy`: like `p`, it is Lean's own accessor, not
-    a fold of entries that could read as empty; the smoke check's header test covers it
-    unchanged. The test dump's roots have no `meta` declaration, so add
-    `Mathlib.Lean.Elab.Term`, whose one public declaration, `Lean.Elab.Term.elabPattern`, is
-    a `meta def`; re-record at `724f52a7e07`; every other row should be unchanged. Count the
-    rows with `mt` on all of `Mathlib`, against #83's 5,806. Push after asking.
+  * **#99: made** 2026-11-17 as `6d4d41a` on `api-fingerprint/dumper`, local, **not pushed**
+    (ask first). `("mt", 1)` in `apiFields`, `flag "mt" (isMarkedMeta env n)` in `declRow`,
+    its row in *The API dump*, `"mt": False` in `apiDump.EMPTY`. Not in `fieldsFedBy`: like
+    `p`, it is Lean's own accessor, not a fold of entries that could read as empty, which
+    *Extensions read as empty* now says; the smoke check's header test covers it unchanged.
+    No new root after all: `syntax`, `notation` and `macro` make `meta` parsers, and the
+    test dump has three (`tacticBddDefault`, `«term_⋖_»`, `«term_⩿_»`). Re-recorded at
+    `724f52a7e07`: otherwise byte for byte as before. 120 tests. On all of `Mathlib` there,
+    5,978 of 362,288 declarations have `mt` (#83 counted 5,806 of 357,509 on its October
+    master): 4,849 `def`, 468 `ctor`, 333 `opaq`, 297 `ind` and 31 `thm` (Prop-valued
+    instances in `meta section`s), 4,117 of them under `Mathlib.Tactic`. Every other row is
+    unchanged; 5.79 MB gzipped becomes 5.80 MB; the dump took 162 s against 160 s on the
+    laptop. When pushed, #99's description gets a line for `mt`; its commit message leaves
+    out "#83" so that pushing posts no cross-reference there before the user says how to tell
+    Kim.
   * **Stacked branches:** rebase `api-fingerprint/hasher` and `api-fingerprint/comparator`
     onto it; 2b's test dump re-recorded, and its "2a's with the hash fields deleted" check
     redone.
@@ -536,7 +544,8 @@ What was made, briefly; the commits and the write-ups have the rest.
     `api-fingerprint/comparator`. `ci-dev/api-comparator-timing`, local, is that branch at
     `b162a53` with the timing workflow on top.
   * `.worktrees/api-hasher`: 2b, on `api-fingerprint/hasher`. `.worktrees/api-probe` is at
-    `51dc6ac6b4cf`, #46072's head, with the oleans its 146 modules import (2026-11-17).
+    `724f52a7e07`, the test dump's commit, with every `Mathlib` olean from `cache get`
+    (2026-11-17, for `mt`).
   * `.worktrees/related-dependency-prs`: not this work's.
   * `../mathlib4/.worktrees/fix-add-deprecations`: `fix-add-deprecations`, source only.
   * `../mathlib4/ci-tools`: detached at this repository's `b286c7e`, for editing the Lean files
