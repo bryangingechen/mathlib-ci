@@ -119,6 +119,33 @@ before making it. Commit each item when it is done, with this file updated in th
   `comparable_fields`; `Mathlib.Order.Defs.PartialOrder` added to the test dump's roots. Then
   `099bcb0`: the check against `g` looks only at pairs of public declarations. No reply on the
   PR; the user and the reviewer are in contact by Zulip DM (2026-11-15). Carried onto `api-fingerprint/hasher` on 2026-11-15 (item 1b).
+* **`meta` goes into #99. Decided** 2026-11-17, since it fits and is small: mathlib-ci #83
+  (Kim Morrison's, opened 2026-10-02, no reviews, conflicting with master since #98) writes
+  the `meta` declarations to a file of their own and diffs the names on both sides. As a
+  field of the dump it is a read of an environment extension, so 2a's by the rule that split
+  2a from 2b; it needs no mathlib4 change and no second artifact; the header gate stands in
+  for #83's "the reference build has no `meta` dump"; and a declaration renamed and made
+  `meta` at once is seen. Checked 2026-11-17 on `.worktrees/api-probe`: `isMarkedMeta` is a
+  tag extension read per module, and on three modules `loadExts := false` and `true` find the
+  same 61 declarations. All of `Mathlib` is `module` files (8,685 of 8,685), so the marking
+  changes only when someone changes it. The plan:
+  * **#99:** `("mt", 1)` in `apiFields`, `flag "mt" (isMarkedMeta env n)` in `declRow`, its
+    row in *The API dump*. No entry in `fieldsFedBy`: like `p`, it is Lean's own accessor, not
+    a fold of entries that could read as empty; the smoke check's header test covers it
+    unchanged. The test dump's roots have no `meta` declaration, so add
+    `Mathlib.Lean.Elab.Term`, whose one public declaration, `Lean.Elab.Term.elabPattern`, is
+    a `meta def`; re-record at `724f52a7e07`; every other row should be unchanged. Count the
+    rows with `mt` on all of `Mathlib`, against #83's 5,806. Push after asking.
+  * **Stacked branches:** rebase `api-fingerprint/hasher` and `api-fingerprint/comparator`
+    onto it; 2b's test dump re-recorded, and its "2a's with the hash fields deleted" check
+    redone.
+  * **#101:** a class `meta`, "now `meta`" or "no longer `meta`", beside `visibility` in
+    `other_fields`, gated by `comparable_fields` like every field. Listed, not flagged
+    (**proposed**).
+  * **The prototype:** `mt` in `apiFingerprint.lean`, `DESIGN.md` and `entriesCheck/`;
+    `compareApi.py` likewise. The recordings have no `mt`, so it reads as unchanged and
+    `regenFixtures.sh` changes nothing.
+  * **For the user:** the key `mt` (**proposed**); telling #99's reviewer, and Kim on #83.
 
 **1b. Before step 2b's dumper PR.**
 
