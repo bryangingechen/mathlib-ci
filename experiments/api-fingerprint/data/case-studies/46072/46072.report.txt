@@ -1,0 +1,25 @@
+base 46072.base.jsonl: 45 declarations
+head 46072.head.jsonl: 45 declarations
+SHAPE: attribute changes
+       1 attribute change; 6 proofs changed.
+
+attributes changed: 1
+    LaurentSeries.derivative_apply  [now used by `dsimp`]
+
+proofs changed (statement unchanged): 6
+    PerfectionMap.hom_ext
+    ProfiniteAddGrp.instHasLimit
+    ProfiniteAddGrp.instPreservesLimitsProfiniteForget₂ContinuousAddMonoidHomCarrierToTopTotallyDisconnectedSpaceToProfiniteContinuousMap
+    ProfiniteGrp.instHasLimit
+    ProfiniteGrp.instPreservesLimitsProfiniteForget₂ContinuousMonoidHomCarrierToTopTotallyDisconnectedSpaceToProfiniteContinuousMap
+    RealRMK.range_cut_partition
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  attributes changed

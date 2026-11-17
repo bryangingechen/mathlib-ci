@@ -1,0 +1,38 @@
+{
+ "sha": "51dc6ac6b4cfbb13bd878ef189b2808522c980e9",
+ "shape": "attribute changes",
+ "shape_key": "attribute-changes",
+ "headline": "1 attribute change; 6 proofs changed.",
+ "declarations": {
+  "base": 45,
+  "head": 45
+ },
+ "classes": {
+  "attrs": [
+   {
+    "name": "LaurentSeries.derivative_apply",
+    "note": "now used by `dsimp`"
+   }
+  ],
+  "proof": [
+   {
+    "name": "PerfectionMap.hom_ext"
+   },
+   {
+    "name": "ProfiniteAddGrp.instHasLimit"
+   },
+   {
+    "name": "ProfiniteAddGrp.instPreservesLimitsProfiniteForget₂ContinuousAddMonoidHomCarrierToTopTotallyDisconnectedSpaceToProfiniteContinuousMap"
+   },
+   {
+    "name": "ProfiniteGrp.instHasLimit"
+   },
+   {
+    "name": "ProfiniteGrp.instPreservesLimitsProfiniteForget₂ContinuousMonoidHomCarrierToTopTotallyDisconnectedSpaceToProfiniteContinuousMap"
+   },
+   {
+    "name": "RealRMK.range_cut_partition"
+   }
+  ]
+ }
+}

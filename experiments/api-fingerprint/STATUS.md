@@ -36,7 +36,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16.
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  12 case-study recordings of 7 PRs, 362 tests. `demo/demo.html` is current; the published
+  13 case-study recordings of 8 PRs, 370 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -320,6 +320,11 @@ and no recorded PR is waiting on one. Once the dumper PR has landed, each dumper
 a mathlib-ci PR and a version bump of its field.
 
 * `@[to_fun]` copies tied to their source (#45735);
+* **`semhash`'s proofs resolved as the dumper's are** (#46072). `pf` resolves a cited constant
+  through its `pi`, and `pi` a `_proof_n` through its statement, which depends on how the
+  proof was written, so 5 of #46072's 6 proofs changed are theorems no line touched. **Proposed:**
+  erase proofs in `pi` and in `pf`'s references, as the dumper's hasher does. Step 4 only, and
+  every recording's `semhash` rows made again. Not decided;
 * a deprecation dated before its target existed, flagged (#45865 at `63b3dea`): needs the PR's
   creation date, from `caseStudy.sh` in `meta.json` and from `decls-diff.yml`;
 * **More of each attribute in `a`**, each a version bump of `a`, which `a` compared across
@@ -479,6 +484,13 @@ What was made, briefly; the commits and the write-ups have the rest.
   `set_option` lines, and with them two proofs left the report, `ShiftSequence.shiftIso_hom_app`
   and `_inv_app`. Nothing else moved: the 2a and 2b reports, #101's classification and the
   comment are the same. `4f2c299`'s recording replaced. 362 tests.
+* **2026-11-17: #46072** (`by exact` removed by `sed` over 146 modules), at `51dc6ac` against
+  `c1cc962aa0e`, 579 s: "1 attribute change; 6 proofs changed", nothing flagged.
+  `derivative_apply`'s `by exact rfl` became `rfl`, which Lean tags `@[defeq]` by syntax, so
+  `dsimp` now uses it: the one change that is not style, and all that 2a and 2b say. One proof
+  is another term; the other 5 are `semhash` noise, from five definitions whose `_proof_n`
+  state something else once their proof fields are terms (`proofAuxProbe.lean`). #101 agrees.
+  Not posted. 370 tests.
 
 ## Environment
 
@@ -497,7 +509,7 @@ What was made, briefly; the commits and the write-ups have the rest.
     `api-fingerprint/comparator`. `ci-dev/api-comparator-timing`, local, is that branch at
     `b162a53` with the timing workflow on top.
   * `.worktrees/api-hasher`: 2b, on `api-fingerprint/hasher`. `.worktrees/api-probe` is at
-    `e0fb59d473c2`, #45277's head, with the oleans its 109 modules import (2026-11-16).
+    `51dc6ac6b4cf`, #46072's head, with the oleans its 146 modules import (2026-11-17).
   * `.worktrees/related-dependency-prs`: not this work's.
   * `../mathlib4/.worktrees/fix-add-deprecations`: `fix-add-deprecations`, source only.
   * `../mathlib4/ci-tools`: detached at this repository's `b286c7e`, for editing the Lean files

@@ -1,0 +1,101 @@
+== DirectSum.congrLinearEquiv: 4 aux
+  DirectSum.congrLinearEquiv._proof_2 : ∀ {R : Type u_4} [inst : Semiring R] {ι : Type u_1} {N : ι → Type u_2} [inst_1 : (i : ι) → AddCommMonoid (N i)]
+  [inst_2 : (i : ι) → _root_.Module R (N i)] {P : ι → Type u_3} [inst_3 : (i : ι) → AddCommMonoid (P i)]
+  [inst_4 : (i : ι) → _root_.Module R (P i)] (u : (i : ι) → N i ≃ₗ[R] P i) (x y : DirectSum ι fun i => N i),
+  (DirectSum.congrAddEquiv fun i => (u i).toAddEquiv).toFun (x + y) =
+    (DirectSum.congrAddEquiv fun i => (u i).toAddEquiv).toFun x +
+      (DirectSum.congrAddEquiv fun i => (u i).toAddEquiv).toFun y
+  DirectSum.congrLinearEquiv._proof_1 : ∀ {R : Type u_4} [inst : Semiring R] {ι : Type u_1} {N : ι → Type u_3} [inst_1 : (i : ι) → AddCommMonoid (N i)]
+  [inst_2 : (i : ι) → _root_.Module R (N i)] {P : ι → Type u_2} [inst_3 : (i : ι) → AddCommMonoid (P i)]
+  [inst_4 : (i : ι) → _root_.Module R (P i)] (u : (i : ι) → N i ≃ₗ[R] P i) (r : R) (x : DirectSum ι fun i => N i),
+  (DirectSum.congrAddEquiv fun i => (u i).toAddEquiv).toFun (r • x) =
+    (RingHom.id R) r • (DirectSum.congrAddEquiv fun i => (u i).toAddEquiv).toFun x
+  DirectSum.congrLinearEquiv._proof_3 : ∀ {R : Type u_4} [inst : Semiring R] {ι : Type u_1} {N : ι → Type u_2} [inst_1 : (i : ι) → AddCommMonoid (N i)]
+  [inst_2 : (i : ι) → _root_.Module R (N i)] {P : ι → Type u_3} [inst_3 : (i : ι) → AddCommMonoid (P i)]
+  [inst_4 : (i : ι) → _root_.Module R (P i)] (u : (i : ι) → N i ≃ₗ[R] P i),
+  Function.LeftInverse (DirectSum.congrAddEquiv fun i => (u i).toAddEquiv).invFun
+    (DirectSum.congrAddEquiv fun i => (u i).toAddEquiv).toFun
+  DirectSum.congrLinearEquiv._proof_4 : ∀ {R : Type u_4} [inst : Semiring R] {ι : Type u_1} {N : ι → Type u_2} [inst_1 : (i : ι) → AddCommMonoid (N i)]
+  [inst_2 : (i : ι) → _root_.Module R (N i)] {P : ι → Type u_3} [inst_3 : (i : ι) → AddCommMonoid (P i)]
+  [inst_4 : (i : ι) → _root_.Module R (P i)] (u : (i : ι) → N i ≃ₗ[R] P i),
+  Function.RightInverse (DirectSum.congrAddEquiv fun i => (u i).toAddEquiv).invFun
+    (DirectSum.congrAddEquiv fun i => (u i).toAddEquiv).toFun
+== MeasurableEquiv.arrowCongr': 2 aux
+  MeasurableEquiv.arrowCongr'._proof_1 : ∀ {α₁ : Type u_1} {β₁ : Type u_2} {α₂ : Type u_3} {β₂ : Type u_4} [inst : MeasurableSpace β₁]
+  [inst_1 : MeasurableSpace β₂] (hα : α₁ ≃ α₂) (hβ : β₁ ≃ᵐ β₂) (x : Set (α₂ → β₂)),
+  MeasurableSet x → MeasurableSet (⇑(hα.arrowCongr' ↑hβ) ⁻¹' x)
+  MeasurableEquiv.arrowCongr'._proof_2 : ∀ {α₁ : Type u_3} {β₁ : Type u_4} {α₂ : Type u_1} {β₂ : Type u_2} [inst : MeasurableSpace β₁]
+  [inst_1 : MeasurableSpace β₂] (hα : α₁ ≃ α₂) (hβ : β₁ ≃ᵐ β₂) (x : Set (α₁ → β₁)),
+  MeasurableSet x → MeasurableSet (⇑(hα.arrowCongr' ↑hβ).symm ⁻¹' x)
+== PerfectionMap.lift: 3 aux
+  PerfectionMap.lift._proof_1 : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (S : Type u_1) [inst_1 : CommSemiring S] [inst_2 : CharP S p] (P : Type u_2)
+  [inst_3 : CommSemiring P], RingHomClass (Perfection S p ≃+* P) (Perfection S p) P
+  PerfectionMap.lift._proof_4 : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (R : Type u_1) [inst_1 : CommSemiring R] [inst_2 : CharP R p]
+  [inst_3 : PerfectRing R p] (S : Type u_2) [inst_4 : CommSemiring S] [inst_5 : CharP S p] (P : Type u_3)
+  [inst_6 : CommSemiring P] [inst_7 : CharP P p] [inst_8 : PerfectRing P p] (π : P →+* S) (m : PerfectionMap p π)
+  (f : R →+* S), (fun f => π.comp f) ((fun f => (↑m.equiv.symm).comp ((Perfection.lift p R S) f)) f) = f
+  PerfectionMap.lift._proof_5 : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (R : Type u_1) [inst_1 : CommSemiring R] [inst_2 : CharP R p]
+  [inst_3 : PerfectRing R p] (S : Type u_3) [inst_4 : CommSemiring S] [inst_5 : CharP S p] (P : Type u_2)
+  [inst_6 : CommSemiring P] [inst_7 : CharP P p] [inst_8 : PerfectRing P p] (π : P →+* S) (m : PerfectionMap p π)
+  (f : R →+* P), (fun f => (↑m.equiv.symm).comp ((Perfection.lift p R S) f)) ((fun f => π.comp f) f) = f
+== ProfiniteGrp.limitCone: 4 aux
+  ProfiniteGrp.limitCone._proof_2 : ∀ {J : Type u_2} [inst : CategoryTheory.SmallCategory J] (F : CategoryTheory.Functor J ProfiniteGrp.{max u_2 u_1})
+  (j : J), ↑1 j = ↑1 j
+  ProfiniteGrp.limitCone._proof_4 : ∀ {J : Type u_2} [inst : CategoryTheory.SmallCategory J] (F : CategoryTheory.Functor J ProfiniteGrp.{max u_2 u_1})
+  (j : J)
+  (x y :
+    ↑(((CategoryTheory.Functor.const J).obj
+                (ProfiniteGrp.ofProfinite
+                  (Profinite.limitCone (F.comp (CategoryTheory.forget₂ ProfiniteGrp.{max u_1 u_2} Profinite))).pt)).obj
+            j).toProfinite.toTop),
+  ↑(x * y) j = ↑(x * y) j
+  ProfiniteGrp.limitCone._proof_1 : ∀ {J : Type u_2} [inst : CategoryTheory.SmallCategory J] (F : CategoryTheory.Functor J ProfiniteGrp.{max u_2 u_1})
+  (j : J), Continuous fun x => ↑x j
+  ProfiniteGrp.limitCone._proof_3 : ∀ {J : Type u_2} [inst : CategoryTheory.SmallCategory J] (F : CategoryTheory.Functor J ProfiniteGrp.{max u_2 u_1})
+  (i j : J) (f : i ⟶ j),
+  CategoryTheory.CategoryStruct.comp
+      (((CategoryTheory.Functor.const J).obj
+            (ProfiniteGrp.ofProfinite
+              (Profinite.limitCone (F.comp (CategoryTheory.forget₂ ProfiniteGrp.{max u_1 u_2} Profinite))).pt)).map
+        f)
+      { hom' := { toFun := fun x => ↑x j, map_one' := ⋯, map_mul' := ⋯, continuous_toFun := ⋯ } } =
+    CategoryTheory.CategoryStruct.comp
+      { hom' := { toFun := fun x => ↑x i, map_one' := ⋯, map_mul' := ⋯, continuous_toFun := ⋯ } } (F.map f)
+== modelWithCornersEuclideanHalfSpace: 12 aux
+  PiLp.innerProductSpace._proof_1 : (1 + 1).AtLeastTwo
+  modelWithCornersEuclideanHalfSpace._proof_1 : (1 + 1).AtLeastTwo
+  modelWithCornersEuclideanHalfSpace._proof_3 : ∀ (n : ℕ) [inst : NeZero n] (x : EuclideanSpace ℝ (Fin n)),
+  0 ≤ (WithLp.toLp 2 (Function.update x.ofLp 0 (max (x.ofLp 0) 0))).ofLp 0
+  modelWithCornersEuclideanHalfSpace._proof_2 : ∀ (n : ℕ) [inst : NeZero n], ∀ x ∈ Set.univ, 0 ≤ (↑x).ofLp 0
+  modelWithCornersEuclideanHalfSpace._proof_6 : ∀ (n : ℕ) [inst : NeZero n],
+  ∀ x ∈ {x | 0 ≤ x.ofLp 0}, ⟨WithLp.toLp 2 (Function.update x.ofLp 0 (max (x.ofLp 0) 0)), ⋯⟩ ∈ Set.univ
+  modelWithCornersEuclideanHalfSpace._proof_11 : ∀ (n : ℕ) [inst : NeZero n], ∀ x ∈ Set.univ, ⟨WithLp.toLp 2 (Function.update (↑x).ofLp 0 (max ((↑x).ofLp 0) 0)), ⋯⟩ = x
+  modelWithCornersEuclideanHalfSpace._proof_5 : ∀ (n : ℕ) [inst : NeZero n],
+  ∀ x ∈ {x | 0 ≤ x.ofLp 0}, ↑⟨WithLp.toLp 2 (Function.update x.ofLp 0 (max (x.ofLp 0) 0)), ⋯⟩ = x
+  modelWithCornersEuclideanHalfSpace._proof_12 : ∀ (n : ℕ) [inst : NeZero n], Set.univ = Set.univ
+  modelWithCornersEuclideanHalfSpace._proof_7 : ∀ (n : ℕ) [inst : NeZero n],
+  if h : IsRCLikeNormedField ℝ then Convex ℝ (Set.range Subtype.val) else Set.range Subtype.val = Set.univ
+  modelWithCornersEuclideanHalfSpace._proof_8 : ∀ (n : ℕ) [inst : NeZero n], (interior (Set.range Subtype.val)).Nonempty
+  modelWithCornersEuclideanHalfSpace._proof_13 : ∀ (n : ℕ) [inst : NeZero n], Continuous Subtype.val
+  modelWithCornersEuclideanHalfSpace._proof_9 : ∀ (n : ℕ) [inst : NeZero n], Continuous fun x => ⟨WithLp.toLp 2 (Function.update x.ofLp 0 (max (x.ofLp 0) 0)), ⋯⟩
+== AddCircle.openPartialHomeomorphCoe: 8 aux
+  AddCircle.openPartialHomeomorphCoe._proof_1 : ∀ {𝕜 : Type u_1} [inst : AddCommGroup 𝕜] (p : 𝕜) [inst_1 : LinearOrder 𝕜] [IsOrderedAddMonoid 𝕜] [hp : Fact (0 < p)]
+  (a : 𝕜) [Archimedean 𝕜] ⦃x : 𝕜⦄, x ∈ Set.Ioo a (a + p) → ↑x ∈ {↑a}ᶜ
+  AddCircle.openPartialHomeomorphCoe._proof_2 : ∀ {𝕜 : Type u_1} [inst : AddCommGroup 𝕜] (p : 𝕜) [inst_1 : LinearOrder 𝕜] [inst_2 : IsOrderedAddMonoid 𝕜]
+  [hp : Fact (0 < p)] (a : 𝕜) [inst_3 : Archimedean 𝕜] ⦃x : AddCircle p⦄,
+  x ∈ {↑a}ᶜ → ↑((AddCircle.equivIco p a) x) ∈ Set.Ioo a (a + p)
+  AddCircle.openPartialHomeomorphCoe._proof_5 : ∀ {𝕜 : Type u_1} [inst : AddCommGroup 𝕜] (p : 𝕜) [inst_1 : LinearOrder 𝕜] [inst_2 : IsOrderedAddMonoid 𝕜]
+  [hp : Fact (0 < p)] (a : 𝕜) [inst_3 : Archimedean 𝕜] (x : 𝕜) (hx : x ∈ Set.Ioo a (a + p)),
+  ↑((AddCircle.equivIco p a) ((AddCircle.equivIco p a).symm ⟨x, ⋯⟩)) = ↑⟨x, ⋯⟩
+  AddCircle.openPartialHomeomorphCoe._proof_6 : ∀ {𝕜 : Type u_1} [inst : AddCommGroup 𝕜] (p : 𝕜) [inst_1 : LinearOrder 𝕜] [inst_2 : IsOrderedAddMonoid 𝕜]
+  [hp : Fact (0 < p)] (a : 𝕜) [inst_3 : Archimedean 𝕜],
+  ∀ x ∈ {↑a}ᶜ, (AddCircle.equivIco p a).symm ((AddCircle.equivIco p a) x) = x
+  AddCircle.openPartialHomeomorphCoe._proof_8 : ∀ {𝕜 : Type u_1} [inst : AddCommGroup 𝕜] (p : 𝕜) [inst_1 : LinearOrder 𝕜] (a : 𝕜) [inst_2 : TopologicalSpace 𝕜],
+  ContinuousOn (⇑(QuotientAddGroup.mk' (AddSubgroup.zmultiples p))) (Set.Ioo a (a + p))
+  AddCircle.openPartialHomeomorphCoe._proof_3 : ∀ {𝕜 : Type u_1} [inst : AddCommGroup 𝕜] (p : 𝕜) [inst_1 : LinearOrder 𝕜] [inst_2 : IsOrderedAddMonoid 𝕜]
+  [hp : Fact (0 < p)] (a : 𝕜) [inst_3 : Archimedean 𝕜] [inst_4 : TopologicalSpace 𝕜] [OrderTopology 𝕜],
+  ContinuousOn (fun x => ↑((AddCircle.equivIco p a) x)) {↑a}ᶜ
+  AddCircle.openPartialHomeomorphCoe._proof_9 : ∀ {𝕜 : Type u_1} [inst : AddCommGroup 𝕜] (p : 𝕜) [inst_1 : LinearOrder 𝕜] (a : 𝕜) [inst_2 : TopologicalSpace 𝕜]
+  [OrderTopology 𝕜], IsOpen (Set.Ioo a (a + p))
+  AddCircle.openPartialHomeomorphCoe._proof_10 : ∀ {𝕜 : Type u_1} [inst : AddCommGroup 𝕜] (p : 𝕜) [inst_1 : LinearOrder 𝕜] [IsOrderedAddMonoid 𝕜] (a : 𝕜)
+  [inst_3 : TopologicalSpace 𝕜] [OrderTopology 𝕜] [DiscreteTopology ↥(AddSubgroup.zmultiples p)], IsOpen {↑a}ᶜ

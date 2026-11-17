@@ -1387,3 +1387,108 @@ class Test45865AtE9b576f:
     def test_steps_2_and_3(self, d: Delta, step: int) -> None:
         s = at_step("45865-e9b576f", "2026-11-11", step)
         assert [it.name for _, it in s.warnings()] == [it.name for _, it in d.warnings()]
+
+
+def sem_rows(label: str, side: str) -> dict[str, dict]:
+    """A case study's `semhash` rows, by name."""
+    return {r["n"]: r for r in map(json.loads, (CASES / label / f"{label}.{side}.sem.jsonl")
+                                   .read_text().splitlines())}
+
+
+def aux_statements(label: str, side: str) -> dict[str, list[str]]:
+    """`proofAuxProbe.lean`'s output: each definition's auxiliary proofs' statements, with the
+    `_proof_n` names taken out, so that a renumbering alone compares equal."""
+    out: dict[str, list[str]] = {}
+    for block in (CASES / label / f"{label}.{side}.proofaux.txt").read_text().split("== ")[1:]:
+        head, *rest = block.split("\n", 1)
+        aux = re.split(r"\n  (?=\S+\._proof_\d+ : )", "\n" + "".join(rest))[1:]
+        out[head.split(":")[0]] = sorted(a.split(" : ", 1)[1] for a in aux)
+    return out
+
+
+RMK = "RealRMK.range_cut_partition"
+PROFINITE_INSTANCES = {
+    "ProfiniteGrp.instHasLimit", "ProfiniteAddGrp.instHasLimit",
+    "ProfiniteGrp.instPreservesLimitsProfiniteForget₂ContinuousMonoidHomCarrierToTopTotally"
+    "DisconnectedSpaceToProfiniteContinuousMap",
+    "ProfiniteAddGrp.instPreservesLimitsProfiniteForget₂ContinuousAddMonoidHomCarrierToTop"
+    "TotallyDisconnectedSpaceToProfiniteContinuousMap"}
+
+
+class Test46072:
+    """`chore: remove redundant 'by exact'`, at `51dc6ac6b4cf`: a `sed` over 146 modules, 179
+    hunks, nearly all in proofs. The one change that is not style is `derivative_apply`'s
+    `by exact rfl`, now `rfl`: Lean tags a theorem written `:= rfl` `@[defeq]`, so `dsimp`
+    now uses it. Of the 6 proofs changed, `range_cut_partition`'s is real, and 5 cite a
+    definition whose only change is in a proof field, which moves `semhash`'s `pi`
+    (`46072/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("46072")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "attribute changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {"attrs": 1, "proof": 6}
+        assert d.warnings() == [] and names_diff(d) == (0, 0)
+        assert headline(d) == "1 attribute change; 6 proofs changed."
+
+    def test_derivative_apply_now_used_by_dsimp(self, d: Delta) -> None:
+        """The same proof term, so `pf` is the same; the tag comes from the syntax `:= rfl`.
+        It is the only `defeq` gained or lost, and a gain is listed, not flagged."""
+        n = "LaurentSeries.derivative_apply"
+        assert [(it.name, it.note, it.warn) for it in d.items["attrs"]] == [
+            (n, "now used by `dsimp`", "")]
+        assert (d.base[n]["a"], d.head[n]["a"]) == (["simp"], ["defeq", "simp"])
+        assert sem_rows("46072", "base")[n]["pf"] == sem_rows("46072", "head")[n]["pf"]
+        assert [m for m in d.base if m in d.head
+                and ("defeq" in d.base[m]["a"]) != ("defeq" in d.head[m]["a"])] == [n]
+
+    def test_one_proof_is_real_and_five_cite_a_definition(self, d: Delta) -> None:
+        """`range_cut_partition` is a line the PR changed. The other five are not: their `pf`
+        moved because a definition they cite has another `pi`, its `_proof_n` stating
+        something else, while its `v`, which erases proofs, is the same."""
+        assert names_in(d, "proof") == {RMK, "PerfectionMap.hom_ext", *PROFINITE_INSTANCES}
+        sb, sh = sem_rows("46072", "base"), sem_rows("46072", "head")
+        cited = {"PerfectionMap.lift", "ProfiniteGrp.limitCone", "ProfiniteGrp.limitConeIsLimit",
+                 "ProfiniteAddGrp.limitCone", "ProfiniteAddGrp.limitConeIsLimit"}
+        for n in cited:
+            assert sb[n]["pi"] != sh[n]["pi"] and d.base[n]["v"] == d.head[n]["v"]
+        for n in names_in(d, "proof"):
+            assert sb[n]["st"] == sh[n]["st"] and sb[n]["pi"] == sh[n]["pi"]
+
+    def test_semhash_moved_and_the_fingerprint_did_not(self, d: Delta) -> None:
+        """44 names moved in `semhash`: `range_cut_partition`, and 43 from five definitions'
+        auxiliary proofs. `t` and `v` moved for none. The comparator reads them as unchanged
+        but for the 6 proofs whose `st` held, and the guard on `st` keeps 28 more out."""
+        sb, sh = sem_rows("46072", "base"), sem_rows("46072", "head")
+        moved = {k: {n for n in sb if sb[n][k] != sh[n][k]} for k in ("st", "pi", "pf")}
+        assert {k: len(v) for k, v in moved.items()} == {"st": 31, "pi": 38, "pf": 43}
+        every = set().union(*moved.values())
+        assert len(every) == 44
+        assert collections.Counter(d.base[n]["k"] for n in every) == {"thm": 35, "def": 9}
+        assert not [n for n in every if (d.base[n]["t"], d.base[n].get("v"))
+                    != (d.head[n]["t"], d.head[n].get("v"))]
+        thms = {n for n in moved["pf"] if d.base[n]["k"] == "thm"}
+        assert thms - moved["st"] == names_in(d, "proof")
+        assert len(thms & moved["st"]) == 28
+
+    def test_the_auxiliary_proofs(self) -> None:
+        """The probe: the five definitions' `_proof_n` state other things at the head, and the
+        control's are only renumbered."""
+        b, h = aux_statements("46072", "base"), aux_statements("46072", "head")
+        changed = {"DirectSum.congrLinearEquiv", "MeasurableEquiv.arrowCongr'",
+                   "PerfectionMap.lift", "ProfiniteGrp.limitCone",
+                   "modelWithCornersEuclideanHalfSpace"}
+        assert b.keys() == h.keys() == changed | {"AddCircle.openPartialHomeomorphCoe"}
+        assert {n for n in b if b[n] != h[n]} == changed
+        assert any("Continuous fun x => ↑x j" in s for s in b["ProfiniteGrp.limitCone"])
+        assert any("Continuous ((fun p => p j) ∘ Subtype.val)" in s
+                   for s in h["ProfiniteGrp.limitCone"])
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        """No `semhash`, so no proofs: the one line is `derivative_apply`."""
+        s = step_run(CASES / "46072" / "46072", "2026-11-16", step)
+        assert {c: len(its) for c, its in s.items.items() if its} == {"attrs": 1}
+        assert headline(s) == "1 attribute change."

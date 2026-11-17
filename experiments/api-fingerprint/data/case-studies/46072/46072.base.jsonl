@@ -1,0 +1,191 @@
+{"a":["defeq"],"d":null,"g":false,"k":"thm","l":593,"m":"Mathlib.Algebra.DirectSum.Module","n":"DirectSum.coe_congrLinearEquiv","nu":4,"p":false,"s":"∀ {R : Type u_1} [inst : Semiring R] {ι : Type u_2} {N : ι → Type u_3} [inst_1 : (i : ι) → AddCommMonoid (N i)]\n  [inst_2 : (i : ι) → Module R (N i)] {P : ι → Type u_4} [inst_3 : (i : ι) → AddCommMonoid (P i)]\n  [inst_4 : (i : ι) → Module R (P i)] (u : (i : ι) → N i ≃ₗ[R] P i),\n  ⇑(DirectSum.congrLinearEquiv u) = ⇑(DirectSum.lmap fun i => ↑(u i))","t":"5277002324318446357","te":"4231586996","v":null,"x":null}
+{"a":[],"d":"14308849839010383519","g":false,"k":"def","l":587,"m":"Mathlib.Algebra.DirectSum.Module","n":"DirectSum.congrLinearEquiv","nu":4,"p":false,"s":"{R : Type u_1} →\n  [inst : Semiring R] →\n    {ι : Type u_2} →\n      {N : ι → Type u_3} →\n        [inst_1 : (i : ι) → AddCommMonoid (N i)] →\n          [inst_2 : (i : ι) → Module R (N i)] →\n            {P : ι → Type u_4} →\n              [inst_3 : (i : ι) → AddCommMonoid (P i)] →\n                [inst_4 : (i : ι) → Module R (P i)] →\n                  ((i : ι) → N i ≃ₗ[R] P i) → (DirectSum ι fun i => N i) ≃ₗ[R] DirectSum ι fun i => P i","t":"16156295157929553007","te":"2209826245","v":"8519704899535130587","x":null}
+{"a":["defeq"],"d":null,"g":false,"k":"thm","l":597,"m":"Mathlib.Algebra.DirectSum.Module","n":"DirectSum.congrLinearEquiv_toAddEquiv","nu":4,"p":false,"s":"∀ {R : Type u_1} [inst : Semiring R] {ι : Type u_2} {N : ι → Type u_3} [inst_1 : (i : ι) → AddCommMonoid (N i)]\n  [inst_2 : (i : ι) → Module R (N i)] {P : ι → Type u_4} [inst_3 : (i : ι) → AddCommMonoid (P i)]\n  [inst_4 : (i : ι) → Module R (P i)] (u : (i : ι) → N i ≃ₗ[R] P i),\n  (DirectSum.congrLinearEquiv u).toAddEquiv = DirectSum.congrAddEquiv fun i => (u i).toAddEquiv","t":"3392867302856498983","te":"1116598939","v":null,"x":null}
+{"a":["defeq"],"d":null,"g":false,"k":"thm","l":601,"m":"Mathlib.Algebra.DirectSum.Module","n":"DirectSum.congrLinearEquiv_toLinearMap","nu":4,"p":false,"s":"∀ {R : Type u_1} [inst : Semiring R] {ι : Type u_2} {N : ι → Type u_3} [inst_1 : (i : ι) → AddCommMonoid (N i)]\n  [inst_2 : (i : ι) → Module R (N i)] {P : ι → Type u_4} [inst_3 : (i : ι) → AddCommMonoid (P i)]\n  [inst_4 : (i : ι) → Module R (P i)] (u : (i : ι) → N i ≃ₗ[R] P i),\n  ↑(DirectSum.congrLinearEquiv u) = DirectSum.lmap fun i => ↑(u i)","t":"3030475973111523589","te":"1990576305","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":405,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"IccLeftChart_extend_bot","p":false,"s":"∀ {x y : ℝ} [hxy : Fact (x < y)], ↑((IccLeftChart x y).extend (modelWithCornersEuclideanHalfSpace 1)) ⊥ = 0","t":"1008919961960644838","te":"3835809039","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":417,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"IccLeftChart_extend_bot_mem_frontier","p":false,"s":"∀ {x y : ℝ} [hxy : Fact (x < y)],\n  ↑((IccLeftChart x y).extend (modelWithCornersEuclideanHalfSpace 1)) ⊥ ∈\n    frontier (Set.range ↑(modelWithCornersEuclideanHalfSpace 1))","t":"2173222800382259596","te":"727082173","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":412,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"IccLeftChart_extend_interior_pos","p":false,"s":"∀ {x y : ℝ} [hxy : Fact (x < y)] {p : ↑(Set.Icc x y)},\n  x < ↑p ∧ ↑p < y → 0 < (↑((IccLeftChart x y).extend (modelWithCornersEuclideanHalfSpace 1)) p).ofLp 0","t":"3726263556901802352","te":"3817034331","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":476,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"IccRightChart_extend_top","p":false,"s":"∀ {x y : ℝ} [hxy : Fact (x < y)], ↑((IccRightChart x y).extend (modelWithCornersEuclideanHalfSpace 1)) ⊤ = 0","t":"17929282343497074635","te":"1215249308","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":481,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"IccRightChart_extend_top_mem_frontier","p":false,"s":"∀ {x y : ℝ} [hxy : Fact (x < y)],\n  ↑((IccRightChart x y).extend (modelWithCornersEuclideanHalfSpace 1)) ⊤ ∈\n    frontier (Set.range ↑(modelWithCornersEuclideanHalfSpace 1))","t":"6744070629052110376","te":"549398950","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":514,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"Icc_isBoundaryPoint_bot","p":false,"s":"∀ {x y : ℝ} [hxy : Fact (x < y)], (modelWithCornersEuclideanHalfSpace 1).IsBoundaryPoint ⊥","t":"6925290377590161491","te":"1616311964","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":519,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"Icc_isBoundaryPoint_top","p":false,"s":"∀ {x y : ℝ} [hxy : Fact (x < y)], (modelWithCornersEuclideanHalfSpace 1).IsBoundaryPoint ⊤","t":"17044438810694624092","te":"3805417273","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":524,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"Icc_isInteriorPoint_interior","p":false,"s":"∀ {x y : ℝ} [hxy : Fact (x < y)] {p : ↑(Set.Icc x y)},\n  x < ↑p ∧ ↑p < y → (modelWithCornersEuclideanHalfSpace 1).IsInteriorPoint p","t":"1273259254551837632","te":"1790784631","v":null,"x":null}
+{"a":["simp"],"d":null,"g":false,"k":"thm","l":182,"m":"Mathlib.RingTheory.LaurentSeries","n":"LaurentSeries.derivative_apply","nu":2,"p":false,"s":"∀ {R : Type u_1} [inst : Semiring R] {V : Type u_2} [inst_1 : AddCommGroup V] [inst_2 : Module R V]\n  (f : LaurentSeries V), (LaurentSeries.derivative R) f = (LaurentSeries.hasseDeriv R 1) f","t":"6126550438065343192","te":"2336378729","v":null,"x":null}
+{"a":[],"d":"2935235944405531778","g":false,"k":"def","l":520,"m":"Mathlib.MeasureTheory.MeasurableSpace.Embedding","n":"MeasurableEquiv.arrowCongr'","nu":4,"p":false,"s":"{α₁ : Type u_8} →\n  {β₁ : Type u_9} →\n    {α₂ : Type u_10} →\n      {β₂ : Type u_11} →\n        [inst : MeasurableSpace β₁] → [inst_1 : MeasurableSpace β₂] → α₁ ≃ α₂ → β₁ ≃ᵐ β₂ → (α₁ → β₁) ≃ᵐ (α₂ → β₂)","t":"5416798612132649847","te":"778651876","v":"8165387617623676596","x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":489,"m":"Mathlib.RingTheory.Perfection","n":"PerfectionMap.comp_map","nu":4,"p":false,"s":"∀ (p : ℕ) [inst : Fact (Nat.Prime p)] {R : Type u₁} [inst_1 : CommSemiring R] [inst_2 : CharP R p] {P : Type u₃}\n  [inst_3 : CommSemiring P] [inst_4 : CharP P p] [inst_5 : PerfectRing P p] {S : Type u₂} [inst_6 : CommSemiring S]\n  [inst_7 : CharP S p] {Q : Type u₄} [inst_8 : CommSemiring Q] [inst_9 : CharP Q p] [inst_10 : PerfectRing Q p]\n  {π : P →+* R} (m : PerfectionMap p π) {σ : Q →+* S} (n : PerfectionMap p σ) (φ : R →+* S),\n  σ.comp (PerfectionMap.map p m n φ) = φ.comp π","t":"2752957928609098224","te":"3118450281","uo":{"d":["u₁","u₂","u₃","u₄"],"p":[0,2,1,3]},"v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":474,"m":"Mathlib.RingTheory.Perfection","n":"PerfectionMap.hom_ext","nu":3,"p":false,"s":"∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {R : Type u₁} [inst_1 : CommSemiring R] [CharP R p] [PerfectRing R p]\n  {S : Type u₂} [inst_4 : CommSemiring S] [inst_5 : CharP S p] {P : Type u₃} [inst_6 : CommSemiring P]\n  [inst_7 : CharP P p] [inst_8 : PerfectRing P p] (π : P →+* S),\n  PerfectionMap p π → ∀ {f g : R →+* P}, (∀ (x : R), π (f x) = π (g x)) → f = g","t":"9127539082592399628","te":"3187914209","v":null,"x":null}
+{"a":[],"d":"16141099541782226121","g":false,"k":"def","l":459,"m":"Mathlib.RingTheory.Perfection","n":"PerfectionMap.lift","nu":3,"p":false,"s":"(p : ℕ) →\n  [inst : Fact (Nat.Prime p)] →\n    (R : Type u₁) →\n      [inst_1 : CommSemiring R] →\n        [CharP R p] →\n          [PerfectRing R p] →\n            (S : Type u₂) →\n              [inst_4 : CommSemiring S] →\n                [inst_5 : CharP S p] →\n                  (P : Type u₃) →\n                    [inst_6 : CommSemiring P] →\n                      [inst_7 : CharP P p] →\n                        [inst_8 : PerfectRing P p] → (π : P →+* S) → PerfectionMap p π → (R →+* S) ≃ (R →+* P)","t":"6777583455917071324","te":"2130488006","v":"6117909631999484449","x":null}
+{"a":["simp"],"d":null,"g":true,"k":"thm","l":458,"m":"Mathlib.RingTheory.Perfection","n":"PerfectionMap.lift_apply","nu":3,"p":false,"s":"∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (R : Type u₁) [inst_1 : CommSemiring R] [inst_2 : CharP R p]\n  [inst_3 : PerfectRing R p] (S : Type u₂) [inst_4 : CommSemiring S] [inst_5 : CharP S p] (P : Type u₃)\n  [inst_6 : CommSemiring P] [inst_7 : CharP P p] [inst_8 : PerfectRing P p] (π : P →+* S) (m : PerfectionMap p π)\n  (f : R →+* S), (PerfectionMap.lift p R S P π m) f = (↑m.equiv.symm).comp ((Perfection.lift p R S) f)","t":"1921327704467419294","te":"3128557138","v":null,"x":null}
+{"a":["simp"],"d":null,"g":true,"k":"thm","l":458,"m":"Mathlib.RingTheory.Perfection","n":"PerfectionMap.lift_symm_apply","nu":3,"p":false,"s":"∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (R : Type u₁) [inst_1 : CommSemiring R] [inst_2 : CharP R p]\n  [inst_3 : PerfectRing R p] (S : Type u₂) [inst_4 : CommSemiring S] [inst_5 : CharP S p] (P : Type u₃)\n  [inst_6 : CommSemiring P] [inst_7 : CharP P p] [inst_8 : PerfectRing P p] (π : P →+* S) (m : PerfectionMap p π)\n  (f : R →+* P), (PerfectionMap.lift p R S P π m).symm f = π.comp f","t":"13379919787167750736","te":"1865678710","v":null,"x":null}
+{"a":[],"d":"18040288090267505271","g":false,"k":"def","l":485,"m":"Mathlib.RingTheory.Perfection","n":"PerfectionMap.map","nu":4,"p":false,"s":"(p : ℕ) →\n  [inst : Fact (Nat.Prime p)] →\n    {R : Type u₁} →\n      [inst_1 : CommSemiring R] →\n        [inst_2 : CharP R p] →\n          {P : Type u₃} →\n            [inst_3 : CommSemiring P] →\n              [inst_4 : CharP P p] →\n                [inst_5 : PerfectRing P p] →\n                  {S : Type u₂} →\n                    [inst_6 : CommSemiring S] →\n                      [inst_7 : CharP S p] →\n                        {Q : Type u₄} →\n                          [inst_8 : CommSemiring Q] →\n                            [inst_9 : CharP Q p] →\n                              [inst_10 : PerfectRing Q p] →\n                                {π : P →+* R} →\n                                  PerfectionMap p π → {σ : Q →+* S} → PerfectionMap p σ → (R →+* S) → P →+* Q","t":"10253693784073667914","te":"3049769456","uo":{"d":["u₁","u₂","u₃","u₄"],"p":[0,2,1,3]},"v":"15644831343035999453","x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":497,"m":"Mathlib.RingTheory.Perfection","n":"PerfectionMap.map_eq_map","nu":2,"p":false,"s":"∀ (p : ℕ) [inst : Fact (Nat.Prime p)] {R : Type u₁} [inst_1 : CommSemiring R] [inst_2 : CharP R p] {S : Type u₂}\n  [inst_3 : CommSemiring S] [inst_4 : CharP S p] (φ : R →+* S), PerfectionMap.map p ⋯ ⋯ φ = Perfection.map p φ","t":"7555971305735863624","te":"1836849096","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":493,"m":"Mathlib.RingTheory.Perfection","n":"PerfectionMap.map_map","nu":4,"p":false,"s":"∀ (p : ℕ) [inst : Fact (Nat.Prime p)] {R : Type u₁} [inst_1 : CommSemiring R] [inst_2 : CharP R p] {P : Type u₃}\n  [inst_3 : CommSemiring P] [inst_4 : CharP P p] [inst_5 : PerfectRing P p] {S : Type u₂} [inst_6 : CommSemiring S]\n  [inst_7 : CharP S p] {Q : Type u₄} [inst_8 : CommSemiring Q] [inst_9 : CharP Q p] [inst_10 : PerfectRing Q p]\n  {π : P →+* R} (m : PerfectionMap p π) {σ : Q →+* S} (n : PerfectionMap p σ) (φ : R →+* S) (x : P),\n  σ ((PerfectionMap.map p m n φ) x) = φ (π x)","t":"15134275895882252471","te":"2944512474","uo":{"d":["u₁","u₂","u₃","u₄"],"p":[0,2,1,3]},"v":null,"x":null}
+{"a":["instance:1000"],"d":null,"g":true,"k":"thm","l":361,"m":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","n":"ProfiniteAddGrp.instHasLimit","nu":2,"p":false,"s":"∀ {J : Type v} [inst : CategoryTheory.SmallCategory J] (F : CategoryTheory.Functor J ProfiniteAddGrp.{max v u}),\n  CategoryTheory.Limits.HasLimit F","t":"17615193976347588549","te":"1202302996","uo":{"d":["u","v"],"p":[1,0]},"v":null,"x":"ProfiniteGrp.instHasLimit"}
+{"a":["instance:1000"],"d":null,"g":true,"k":"thm","l":367,"m":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","n":"ProfiniteAddGrp.instPreservesLimitsProfiniteForget₂ContinuousAddMonoidHomCarrierToTopTotallyDisconnectedSpaceToProfiniteContinuousMap","nu":1,"p":false,"s":"CategoryTheory.Limits.PreservesLimits (CategoryTheory.forget₂ ProfiniteAddGrp.{u_1} Profinite)","t":"16317103157199395080","te":"3153349435","v":null,"x":"ProfiniteGrp.instPreservesLimitsProfiniteForget₂ContinuousMonoidHomCarrierToTopTotallyDisconnectedSpaceToProfiniteContinuousMap"}
+{"a":["reducibility:[reducible]"],"d":"3296289516137591232","g":true,"k":"def","l":329,"m":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","n":"ProfiniteAddGrp.limitCone","nu":2,"p":false,"s":"{J : Type v} →\n  [inst : CategoryTheory.SmallCategory J] →\n    (F : CategoryTheory.Functor J ProfiniteAddGrp.{max v u}) → CategoryTheory.Limits.Cone F","t":"14528103974573844652","te":"1149637056","uo":{"d":["u","v"],"p":[1,0]},"v":"4582073495655295056","x":"ProfiniteGrp.limitCone"}
+{"a":[],"d":"15378048931607024692","g":true,"k":"def","l":346,"m":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","n":"ProfiniteAddGrp.limitConeIsLimit","nu":2,"p":false,"s":"{J : Type v} →\n  [inst : CategoryTheory.SmallCategory J] →\n    (F : CategoryTheory.Functor J ProfiniteAddGrp.{max v u}) →\n      CategoryTheory.Limits.IsLimit (ProfiniteAddGrp.limitCone F)","t":"1071518470062537890","te":"4258838158","uo":{"d":["u","v"],"p":[1,0]},"v":"8691506630806499603","x":"ProfiniteGrp.limitConeIsLimit"}
+{"a":["instance:1000"],"d":null,"g":false,"k":"thm","l":362,"m":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","n":"ProfiniteGrp.instHasLimit","nu":2,"p":false,"s":"∀ {J : Type v} [inst : CategoryTheory.SmallCategory J] (F : CategoryTheory.Functor J ProfiniteGrp.{max v u}),\n  CategoryTheory.Limits.HasLimit F","t":"9059188311497696328","te":"1009544150","uo":{"d":["u","v"],"p":[1,0]},"v":null,"x":null}
+{"a":["instance:1000"],"d":null,"g":false,"k":"thm","l":368,"m":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","n":"ProfiniteGrp.instPreservesLimitsProfiniteForget₂ContinuousMonoidHomCarrierToTopTotallyDisconnectedSpaceToProfiniteContinuousMap","nu":1,"p":false,"s":"CategoryTheory.Limits.PreservesLimits (CategoryTheory.forget₂ ProfiniteGrp.{u_1} Profinite)","t":"17066598915808094977","te":"2546041917","v":null,"x":null}
+{"a":["reducibility:[reducible]"],"d":"8846979093563622940","g":false,"k":"def","l":330,"m":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","n":"ProfiniteGrp.limitCone","nu":2,"p":false,"s":"{J : Type v} →\n  [inst : CategoryTheory.SmallCategory J] →\n    (F : CategoryTheory.Functor J ProfiniteGrp.{max v u}) → CategoryTheory.Limits.Cone F","t":"726636499322340432","te":"3703945658","uo":{"d":["u","v"],"p":[1,0]},"v":"4301636621969747140","x":null}
+{"a":[],"d":"4819722264503691592","g":false,"k":"def","l":347,"m":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","n":"ProfiniteGrp.limitConeIsLimit","nu":2,"p":false,"s":"{J : Type v} →\n  [inst : CategoryTheory.SmallCategory J] →\n    (F : CategoryTheory.Functor J ProfiniteGrp.{max v u}) → CategoryTheory.Limits.IsLimit (ProfiniteGrp.limitCone F)","t":"1996879592526354282","te":"3448079429","uo":{"d":["u","v"],"p":[1,0]},"v":"16617719638038927331","x":null}
+{"a":[],"d":"3490226190473433340","g":false,"k":"thm","l":110,"m":"Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real","n":"RealRMK.range_cut_partition","nu":1,"p":false,"s":"∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : MeasurableSpace X] [BorelSpace X]\n  (f : CompactlySupportedContinuousMap X ℝ) (a : ℝ) {ε : ℝ},\n  0 < ε →\n    ∀ (N : ℕ),\n      Set.range ⇑f ⊆ Set.Ioo a (a + ↑N * ε) →\n        ∃ E,\n          tsupport ⇑f = ⋃ j, E j ∧\n            Set.univ.PairwiseDisjoint E ∧\n              (∀ (n : Fin N), ∀ x ∈ E n, a + ε * ↑↑n < f x ∧ f x ≤ a + ε * (↑↑n + 1)) ∧\n                ∀ (n : Fin N), MeasurableSet (E n)","t":"18029891035417588930","te":"3466523196","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":530,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"boundary_Icc","p":false,"s":"∀ {x y : ℝ} [hxy : Fact (x < y)], ModelWithCorners.boundary ↑(Set.Icc x y) = {⊥, ⊤}","t":"18336507456826010018","te":"2990554565","v":null,"x":null}
+{"a":[],"d":"17751374724060429013","g":false,"k":"thm","l":549,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"boundary_product","nu":3,"p":false,"s":"∀ {x y : ℝ} [hxy : Fact (x < y)] {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {H : Type u_2}\n  [inst_2 : TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type u_3} [inst_3 : TopologicalSpace M]\n  [inst_4 : ChartedSpace H M] [I.Boundaryless], ModelWithCorners.boundary (M × ↑(Set.Icc x y)) = Set.univ.prod {⊥, ⊤}","t":"8926748850820470647","te":"3500171685","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":302,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"frontier_range_modelWithCornersEuclideanHalfSpace","p":false,"s":"∀ (n : ℕ) [inst : NeZero n], frontier (Set.range ↑(modelWithCornersEuclideanHalfSpace n)) = {y | 0 = y.ofLp 0}","t":"14206945791193010487","te":"2424924011","v":null,"x":null}
+{"a":["defeq"],"d":null,"g":false,"k":"thm","l":409,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"iccLeftChart_extend_zero","p":false,"s":"∀ {x y : ℝ} [hxy : Fact (x < y)] {p : ↑(Set.Icc x y)},\n  (↑((IccLeftChart x y).extend (modelWithCornersEuclideanHalfSpace 1)) p).ofLp 0 = ↑p - x","t":"5929951778974719478","te":"3595925997","v":null,"x":null}
+{"a":["instance:1000"],"d":"4495245106058880033","g":false,"k":"thm","l":554,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"instIsManifoldIcc","p":false,"s":"∀ (x y : ℝ) [inst : Fact (x < y)] {n : WithTop ℕ∞}, IsManifold (modelWithCornersEuclideanHalfSpace 1) n ↑(Set.Icc x y)","t":"17904668959692786648","te":"3273719013","v":null,"x":null}
+{"a":["instance:1000"],"d":null,"g":false,"k":"thm","l":599,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"instIsManifoldRealEuclideanSpaceFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceElemIcc","p":false,"s":"∀ {n : WithTop ℕ∞}, IsManifold (modelWithCornersEuclideanHalfSpace 1) n ↑(Set.Icc 0 1)","t":"12840325899271374509","te":"4051668007","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":294,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"interior_range_modelWithCornersEuclideanHalfSpace","p":false,"s":"∀ (n : ℕ) [inst : NeZero n], interior (Set.range ↑(modelWithCornersEuclideanHalfSpace n)) = {y | 0 < y.ofLp 0}","t":"16303493531224223530","te":"2021699274","v":null,"x":null}
+{"a":[],"d":"17840425572098311738","g":false,"k":"def","l":200,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"modelWithCornersEuclideanHalfSpace","p":false,"s":"(n : ℕ) → [inst : NeZero n] → ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n)","t":"6149817413194848474","te":"1927088548","v":"13489222266365102167","x":null}
+{"a":["defeq","simp"],"d":null,"g":false,"k":"thm","l":277,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"modelWithCornersEuclideanHalfSpace_apply","p":false,"s":"∀ (n : ℕ) [inst : NeZero n] {p : EuclideanHalfSpace n}, ↑(modelWithCornersEuclideanHalfSpace n) p = ↑p","t":"16226279656360492245","te":"251454866","v":null,"x":null}
+{"a":["defeq"],"d":null,"g":false,"k":"thm","l":280,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"modelWithCornersEuclideanHalfSpace_symm_apply","p":false,"s":"∀ {n : ℕ} [inst : NeZero n] (x : EuclideanSpace ℝ (Fin n)),\n  ↑(modelWithCornersEuclideanHalfSpace n).symm x = ⟨WithLp.toLp 2 (Function.update x.ofLp 0 (max (x.ofLp 0) 0)), ⋯⟩","t":"2648591694449963070","te":"4056434393","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":284,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"modelWithCornersEuclideanHalfSpace_symm_apply_of_le","p":false,"s":"∀ {n : ℕ} [inst : NeZero n] {x : EuclideanSpace ℝ (Fin n)} (hx : 0 ≤ x.ofLp 0),\n  ↑(modelWithCornersEuclideanHalfSpace n).symm x = ⟨x, hx⟩","t":"14841669464089323580","te":"71750588","v":null,"x":null}
+{"a":["defeq"],"d":null,"g":false,"k":"thm","l":273,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"modelWithCornersEuclideanHalfSpace_toFun","p":false,"s":"∀ (n : ℕ) [inst : NeZero n], ↑(modelWithCornersEuclideanHalfSpace n) = Subtype.val","t":"16900337576820289686","te":"1169728188","v":null,"x":null}
+{"a":["defeq"],"d":null,"g":false,"k":"thm","l":289,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"modelWithCornersEuclideanHalfSpace_zero","p":false,"s":"∀ {n : ℕ} [inst : NeZero n], ↑(modelWithCornersEuclideanHalfSpace n) 0 = 0","t":"16908710314669944327","te":"2892147147","v":null,"x":null}
+{"a":[],"d":null,"g":false,"k":"thm","l":291,"m":"Mathlib.Geometry.Manifold.Instances.Real","n":"range_modelWithCornersEuclideanHalfSpace","p":false,"s":"∀ (n : ℕ) [inst : NeZero n], Set.range ↑(modelWithCornersEuclideanHalfSpace n) = {y | 0 ≤ y.ofLp 0}","t":"16452047443091604281","te":"1815971119","v":null,"x":null}
+{"dm":null,"md":"2160120269439601468","mod":"Mathlib.Data.Finset.Image","src":"7566757961096238363"}
+{"dm":null,"md":"18161474841764836037","mod":"Mathlib.Algebra.BigOperators.Finsupp.Basic","src":"14380290478297172553"}
+{"dm":null,"md":"204704001540504683","mod":"Mathlib.Algebra.BigOperators.Associated","src":"16681168015188072172"}
+{"dm":null,"md":null,"mod":"Mathlib.Order.Preorder.Finite","src":"5215536870879865779"}
+{"dm":null,"md":"17410267469169891963","mod":"Mathlib.Algebra.DirectSum.Basic","src":"1561501362090489335"}
+{"dm":null,"md":"13773650084043527345","mod":"Mathlib.Algebra.DirectSum.Module","src":"17669482664362953512"}
+{"dm":null,"md":"3936085685666822318","mod":"Mathlib.Algebra.Category.ModuleCat.Presheaf.ColimitFunctor","src":"7346892154928420663"}
+{"dm":null,"md":null,"mod":"Mathlib.Algebra.GroupWithZero.Action.Pointwise.Finset","src":"1933048013303142418"}
+{"dm":null,"md":"15437918136586880011","mod":"Mathlib.Data.Sym.Sym2","src":"12514401885800062732"}
+{"dm":null,"md":"17359551146176232622","mod":"Mathlib.RingTheory.Multiplicity","src":"4644863151035838567"}
+{"dm":null,"md":"10437769716646809562","mod":"Mathlib.GroupTheory.FreeGroup.Basic","src":"11808639759752555096"}
+{"dm":null,"md":"6367093658069672598","mod":"Mathlib.RingTheory.Localization.FractionRing","src":"13053785005067880666"}
+{"dm":null,"md":"7912976194003659912","mod":"Mathlib.Algebra.Module.LocalizedModule.Submodule","src":"16389703930043345907"}
+{"dm":null,"md":"3003881358506054352","mod":"Mathlib.RingTheory.Localization.Ideal","src":"8377149320851710100"}
+{"dm":null,"md":"11114803110977573443","mod":"Mathlib.SetTheory.Cardinal.Aleph","src":"5433420068448319464"}
+{"dm":null,"md":null,"mod":"Mathlib.Algebra.Polynomial.Eval.Algebra","src":"6647717874276890848"}
+{"dm":null,"md":"14483477474556686330","mod":"Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic","src":"6351626878046212201"}
+{"dm":null,"md":"18141001289966371440","mod":"Mathlib.RingTheory.Localization.Submodule","src":"648097366562411526"}
+{"dm":null,"md":"18201362701771131333","mod":"Mathlib.RingTheory.FractionalIdeal.Operations","src":"14682394792549685588"}
+{"dm":null,"md":null,"mod":"Mathlib.Algebra.Module.DedekindDomain","src":"16899554050199706200"}
+{"dm":null,"md":"2993983838341776544","mod":"Mathlib.Algebra.Module.PID","src":"11743228160081039686"}
+{"dm":null,"md":"6329424969200528184","mod":"Mathlib.Algebra.MonoidAlgebra.ToDirectSum","src":"12789617743521481532"}
+{"dm":null,"md":"12077899927169420363","mod":"Mathlib.Algebra.Order.Archimedean.Real.Basic","src":"2620179172296641230"}
+{"dm":null,"md":"14234169135460756610","mod":"Mathlib.Algebra.SkewPolynomial.Basic","src":"6809786169249467005"}
+{"dm":null,"md":"7878501663087048715","mod":"Mathlib.Topology.Irreducible","src":"4223619717916079690"}
+{"dm":null,"md":"13159533057853482919","mod":"Mathlib.Topology.Homeomorph.Lemmas","src":"6122490144915517939"}
+{"dm":null,"md":"2618241791189713840","mod":"Mathlib.Topology.NoetherianSpace","src":"9144157707644673988"}
+{"dm":null,"md":"12992874836093719579","mod":"Mathlib.AlgebraicGeometry.OpenImmersion","src":"14991720648779599094"}
+{"dm":null,"md":"10090095845758671446","mod":"Mathlib.Basic.ENNReal.Real","src":"5103274522041501237"}
+{"dm":null,"md":"99047329429588123","mod":"Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic","src":"5113598147717455781"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.Algebra.Module.ClosedSubmodule","src":"15800425837756452009"}
+{"dm":null,"md":"7418616862725529694","mod":"Mathlib.Analysis.Asymptotics.Arith","src":"9683549659589966577"}
+{"dm":null,"md":"2531115929844284087","mod":"Mathlib.Topology.Algebra.InfiniteSum.Defs","src":"7347557052081772205"}
+{"dm":null,"md":"7621068336195347878","mod":"Mathlib.Topology.Algebra.InfiniteSum.Group","src":"16800831295240364933"}
+{"dm":null,"md":"7231316490634937916","mod":"Mathlib.RingTheory.MvPolynomial.Symmetric.Defs","src":"17128646584151338490"}
+{"dm":null,"md":"15962184707830810178","mod":"Mathlib.Analysis.Normed.Module.Seminorm.Basic","src":"7781800090390513849"}
+{"dm":null,"md":"589235908841118855","mod":"Mathlib.Order.Filter.AtTopBot.Archimedean","src":"13032450725473413540"}
+{"dm":null,"md":"17873912174217563503","mod":"Mathlib.Topology.Semicontinuity.Defs","src":"5682889435794720835"}
+{"dm":null,"md":"4372407124827599636","mod":"Mathlib.Topology.Algebra.Algebra.Equiv","src":"13185946736845463903"}
+{"dm":null,"md":"12842271196783288512","mod":"Mathlib.Topology.Instances.AddCircle.Defs","src":"15940907019105104764"}
+{"dm":null,"md":"11590517837876393817","mod":"Mathlib.FieldTheory.IntermediateField.Adjoin.Defs","src":"2600234563965618731"}
+{"dm":null,"md":"3840712375061749130","mod":"Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances","src":"16084251828736282507"}
+{"dm":null,"md":"14379171918969006623","mod":"Mathlib.MeasureTheory.MeasurableSpace.Embedding","src":"12230549405489114465"}
+{"dm":null,"md":"11520535183490960734","mod":"Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Integral","src":"859326906167243078"}
+{"dm":null,"md":"5373628413688730754","mod":"Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno","src":"9157724665730725720"}
+{"dm":null,"md":"5755106097689677359","mod":"Mathlib.Analysis.Calculus.ContDiff.Bounds","src":"1280760354261684802"}
+{"dm":null,"md":"2855543250874733532","mod":"Mathlib.Analysis.Calculus.FDeriv.Mul","src":"16586724493516657191"}
+{"dm":null,"md":"16650848463213395193","mod":"Mathlib.Analysis.Calculus.Implicit","src":"162501278770950"}
+{"dm":null,"md":"2755286540660900370","mod":"Mathlib.Analysis.Calculus.SmoothSeries","src":"14133746033114741508"}
+{"dm":null,"md":"14361023426606856075","mod":"Mathlib.Analysis.SpecialFunctions.ExpDeriv","src":"15563438008554124959"}
+{"dm":null,"md":"1788673290115817266","mod":"Mathlib.Analysis.Complex.SqrtDeriv","src":"13371036394545045691"}
+{"dm":null,"md":"2975529526824415625","mod":"Mathlib.Analysis.Distribution.ContDiffMapSupportedIn","src":"1549661379318045827"}
+{"dm":null,"md":null,"mod":"Mathlib.Analysis.InnerProductSpace.Projection.Minimal","src":"3966955911089121972"}
+{"dm":null,"md":"11495450711675356627","mod":"Mathlib.Analysis.InnerProductSpace.Orthonormal","src":"8321739704077742184"}
+{"dm":null,"md":"4665253685039116809","mod":"Mathlib.Analysis.Distribution.TestFunction","src":"3371548997114135360"}
+{"dm":null,"md":"1989897785395084707","mod":"Mathlib.MeasureTheory.Measure.Haar.Basic","src":"12029489112051845077"}
+{"dm":null,"md":"6112720411333241423","mod":"Mathlib.MeasureTheory.Measure.Stieltjes","src":"12785497188817364579"}
+{"dm":null,"md":"3119769157083263946","mod":"Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic","src":"5909923150847142498"}
+{"dm":null,"md":"1246115355988943197","mod":"Mathlib.MeasureTheory.Measure.Haar.Quotient","src":"8227039134066870095"}
+{"dm":null,"md":"254689755245943848","mod":"Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic","src":"17801733607767996732"}
+{"dm":null,"md":"10062980935971121174","mod":"Mathlib.Analysis.Fourier.AddCircle","src":"497943065374950500"}
+{"dm":null,"md":"17245336733000633126","mod":"Mathlib.Analysis.Hofer","src":"6161934864358233843"}
+{"dm":null,"md":"10960450271956420799","mod":"Mathlib.Analysis.InnerProductSpace.NormDet","src":"3242028150270091364"}
+{"dm":null,"md":"5841370361803426680","mod":"Mathlib.Analysis.InnerProductSpace.StandardSubspace","src":"3847683377949002363"}
+{"dm":null,"md":"11207488779823683123","mod":"Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds","src":"5756643607677049841"}
+{"dm":null,"md":"11598503105038276507","mod":"Mathlib.Analysis.MellinTransform","src":"15926068712865967623"}
+{"dm":null,"md":"1252047645437652740","mod":"Mathlib.Analysis.Meromorphic.Basic","src":"3386063338978589024"}
+{"dm":null,"md":"16124911069719545290","mod":"Mathlib.Analysis.Normed.Algebra.GelfandMazur","src":"11166725465176826948"}
+{"dm":null,"md":"8291303174777690831","mod":"Mathlib.Analysis.SpecialFunctions.Pochhammer","src":"17608370228125372166"}
+{"dm":null,"md":"11079901132087105912","mod":"Mathlib.Analysis.SumIntegralComparisons","src":"2370985892214247412"}
+{"dm":null,"md":"11885578775115918330","mod":"Mathlib.Basic.Real.Embedding","src":"10923135940160914472"}
+{"dm":null,"md":"14483921090206202491","mod":"Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ColimCoyoneda","src":"14608192802868400436"}
+{"dm":null,"md":"3658587204812987763","mod":"Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Oplax","src":"18227501080295249246"}
+{"dm":null,"md":"5662713039766210847","mod":"Mathlib.CategoryTheory.EffectiveEpi.Extensive","src":"18114855789776745052"}
+{"dm":null,"md":"1880411740650052719","mod":"Mathlib.CategoryTheory.Monoidal.Cartesian.Mon","src":"3030868927001262814"}
+{"dm":null,"md":"4796899739795085530","mod":"Mathlib.CategoryTheory.Shift.InducedShiftSequence","src":"9301500208560554306"}
+{"dm":null,"md":"16753068056320510561","mod":"Mathlib.Combinatorics.SimpleGraph.Subgraph","src":"13362707196972386812"}
+{"dm":null,"md":"11731664679264642170","mod":"Mathlib.Combinatorics.SimpleGraph.Walk.Decomp","src":"7690701956022407045"}
+{"dm":null,"md":"18369976526977677818","mod":"Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph","src":"6663372608583276652"}
+{"dm":null,"md":"11752736127353562683","mod":"Mathlib.Combinatorics.SimpleGraph.Regularity.Energy","src":"16692212184949613309"}
+{"dm":null,"md":"1668428932639672369","mod":"Mathlib.Data.Nat.Squarefree","src":"13078625107823711056"}
+{"dm":null,"md":"13634011815066943109","mod":"Mathlib.Data.PNat.Factors","src":"14491394875230488431"}
+{"dm":null,"md":null,"mod":"Mathlib.Data.Seq.Basic","src":"326400134657323480"}
+{"dm":null,"md":"1648633605879141911","mod":"Mathlib.Data.WSeq.Relation","src":"1696353180546259994"}
+{"dm":null,"md":"472521111407399618","mod":"Mathlib.Dynamics.BirkhoffSum.Basic","src":"15546255391683570927"}
+{"dm":null,"md":"6859031301177824199","mod":"Mathlib.Topology.Compactification.StoneCech","src":"13421900363818595138"}
+{"dm":null,"md":"15658303158132350177","mod":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","src":"10182893426298073574"}
+{"dm":null,"md":"1704617401934015744","mod":"Mathlib.FieldTheory.Galois.Profinite","src":"14448117930676096665"}
+{"dm":null,"md":"2530582315628314003","mod":"Mathlib.Geometry.Convex.Cone.TensorProduct","src":"4236923687829694026"}
+{"dm":null,"md":"12139344681987312548","mod":"Mathlib.Geometry.Euclidean.Angle.Sphere","src":"14500192899548401054"}
+{"dm":null,"md":"7358056801709917418","mod":"Mathlib.Geometry.Euclidean.Triangle","src":"14446591328848319472"}
+{"dm":null,"md":"15005353391108813191","mod":"Mathlib.Geometry.Manifold.Instances.Real","src":"5911445861338262557"}
+{"dm":null,"md":"9426182072058182822","mod":"Mathlib.Geometry.Manifold.Submersion","src":"15723706594653326752"}
+{"dm":null,"md":"11136965404573952776","mod":"Mathlib.InformationTheory.Coding.Kraft","src":"3062131154653237189"}
+{"dm":null,"md":"5689246803685868856","mod":"Mathlib.LinearAlgebra.CliffordAlgebra.Basic","src":"5269896484776267557"}
+{"dm":null,"md":"5917809752226439859","mod":"Mathlib.LinearAlgebra.Eigenspace.Pi","src":"3901739194274987816"}
+{"dm":null,"md":"1108057527222643196","mod":"Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Correctness","src":"8114511974589723318"}
+{"dm":null,"md":"12803074662118695649","mod":"Mathlib.LinearAlgebra.Matrix.ElementaryRowOperations","src":"15248772377714075575"}
+{"dm":null,"md":"10547501360557188452","mod":"Mathlib.LinearAlgebra.Matrix.HadamardMatrix","src":"6244712975040589832"}
+{"dm":null,"md":"667793130687159849","mod":"Mathlib.LinearAlgebra.RootSystem.Hom","src":"7219872853978485058"}
+{"dm":null,"md":"9685543859403781213","mod":"Mathlib.LinearAlgebra.RootSystem.OfBilinear","src":"10866969814924696830"}
+{"dm":null,"md":"6762609592546225616","mod":"Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real","src":"16642928978689853922"}
+{"dm":null,"md":"10335661892178639445","mod":"Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym","src":"1058705816290096676"}
+{"dm":null,"md":"6835418762283731357","mod":"Mathlib.MeasureTheory.Measure.PreVariation","src":"2178090628723806193"}
+{"dm":null,"md":"13191564754868109707","mod":"Mathlib.MeasureTheory.Measure.ProbabilityMeasure","src":"3137025487973673555"}
+{"dm":null,"md":"3907419592357152235","mod":"Mathlib.MeasureTheory.Measure.Tilted","src":"12578112838544922515"}
+{"dm":null,"md":"16734570402103322831","mod":"Mathlib.ModelTheory.Fraisse","src":"3243685505279838712"}
+{"dm":null,"md":"13830635494080834656","mod":"Mathlib.ModelTheory.Types","src":"16191219827560009464"}
+{"dm":null,"md":"6054438085727010826","mod":"Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots","src":"18348873216267962110"}
+{"dm":null,"md":"15227447251249936187","mod":"Mathlib.NumberTheory.Cyclotomic.Basic","src":"1359255717857632055"}
+{"dm":null,"md":"3536840256669102074","mod":"Mathlib.NumberTheory.FLT.Basic","src":"4763605351929697222"}
+{"dm":null,"md":"4261180928368169156","mod":"Mathlib.NumberTheory.FLT.MasonStothers","src":"6149885217712218133"}
+{"dm":null,"md":"5324201917757388068","mod":"Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic","src":"484603907644007716"}
+{"dm":null,"md":"14026279773646288052","mod":"Mathlib.RingTheory.Spectrum.Prime.FreeLocus","src":"7137919116463106129"}
+{"dm":null,"md":"18251968218480856778","mod":"Mathlib.RingTheory.ClassGroup.Basic","src":"1963576667283716230"}
+{"dm":null,"md":"6691342502971934605","mod":"Mathlib.RingTheory.DedekindDomain.Factorization","src":"1342807674967255964"}
+{"dm":null,"md":"17961243346369386827","mod":"Mathlib.NumberTheory.NumberField.Cyclotomic.Basic","src":"1509740245785369655"}
+{"dm":null,"md":"5689775233684835613","mod":"Mathlib.NumberTheory.FLT.Three","src":"8701022522961927056"}
+{"dm":null,"md":"12806503422051505128","mod":"Mathlib.NumberTheory.Fermat","src":"6467029965528298812"}
+{"dm":null,"md":"13670850619901634649","mod":"Mathlib.NumberTheory.FunctionField","src":"4753584161335722434"}
+{"dm":null,"md":"14177955230394677116","mod":"Mathlib.NumberTheory.LSeries.RiemannZeta","src":"15256564170552687558"}
+{"dm":null,"md":"11442859368719987971","mod":"Mathlib.NumberTheory.PowModTotient","src":"13152938371968716651"}
+{"dm":null,"md":"15232389878741662867","mod":"Mathlib.NumberTheory.SumPrimeReciprocals","src":"13678744737004693377"}
+{"dm":null,"md":"11688186360861824796","mod":"Mathlib.NumberTheory.Zsqrtd.QuadraticReciprocity","src":"8808143267317864946"}
+{"dm":null,"md":"13587535056028281773","mod":"Mathlib.Order.Birkhoff","src":"7222326547151429419"}
+{"dm":null,"md":"180638737564991133","mod":"Mathlib.Probability.Density","src":"6404318369011631289"}
+{"dm":null,"md":"15012115499634067883","mod":"Mathlib.Probability.Kernel.RadonNikodym","src":"13814669830483494095"}
+{"dm":null,"md":"694506369772783505","mod":"Mathlib.RepresentationTheory.Rep.Basic","src":"7763904897013356396"}
+{"dm":null,"md":"16100588375246014624","mod":"Mathlib.RepresentationTheory.Rep.Iso","src":"5678760661186984877"}
+{"dm":null,"md":"17659340321212129795","mod":"Mathlib.RepresentationTheory.Homological.Resolution","src":"2814284954131319075"}
+{"dm":null,"md":"1936893485339566729","mod":"Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic","src":"2738179782572641645"}
+{"dm":null,"md":"8983084971356331900","mod":"Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence","src":"15431604275974475400"}
+{"dm":null,"md":"2088707512427007207","mod":"Mathlib.RepresentationTheory.Homological.GroupHomology.Basic","src":"3762694198569465687"}
+{"dm":null,"md":"12636364714757422030","mod":"Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence","src":"2064910551754682415"}
+{"dm":null,"md":"16169301261944317555","mod":"Mathlib.RepresentationTheory.Irreducible","src":"13105869046359593184"}
+{"dm":null,"md":"14215068802094284982","mod":"Mathlib.RingTheory.Derivation.Lie","src":"14079030445359886536"}
+{"dm":null,"md":"16708687618924155783","mod":"Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization","src":"4330666641781097759"}
+{"dm":null,"md":"14520066218088256223","mod":"Mathlib.RingTheory.HahnSeries.Multiplication","src":"14098824233651794844"}
+{"dm":null,"md":"2754360872262274393","mod":"Mathlib.RingTheory.LaurentSeries","src":"198668971102743854"}
+{"dm":null,"md":"6185426212528158881","mod":"Mathlib.RingTheory.Perfection","src":"10024280496671227751"}
+{"dm":null,"md":"8658205318693274479","mod":"Mathlib.RingTheory.Smooth.StandardSmooth","src":"17855146347156478553"}
+{"dm":null,"md":"15287687302950585419","mod":"Mathlib.RingTheory.ZariskisMainTheorem","src":"973406516198488651"}
+{"dm":null,"md":"18082262478461937263","mod":"Mathlib.SetTheory.Ordinal.FixedPointApproximants","src":"8625084064268328035"}
+{"dm":null,"md":"15010512769344397502","mod":"Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic","src":"13250164162116142138"}
+{"dm":null,"md":null,"mod":"Mathlib.Topology.ContinuousMap.Interval","src":"1345985762177519811"}
+{"dm":null,"md":"6161821729757844131","mod":"Mathlib.Topology.Homotopy.Path","src":"18171372035434359855"}
