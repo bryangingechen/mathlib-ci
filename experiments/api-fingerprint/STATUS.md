@@ -358,6 +358,34 @@ before making it. Commit each item when it is done, with this file updated in th
 
 **4. Small, any time.**
 
+* **Statement diffs that show what changed** (the user, 2026-11-17). `statement_diff` writes
+  every line of the old statement as `-` and every line of the new as `+`, and the
+  pretty-printer re-wraps and re-indents what follows a change, so a slight one is hard to
+  find: #45277's `alternatingConst_iCycles_even_comp` drops one hypothesis, `c.Rel (c.prev
+  j) j →`, and its diff is 8 red lines and 6 green. For step 3, when `s` ships: no comment
+  shows a statement diff before then. Checked with GitHub's Markdown API: a raw `<pre>` keeps
+  `<del>`, `<ins>`, `<mark>`, `<b>` and `<s>` and drops `style`, `<u>` and `<font>`; a
+  ```` ```diff ```` block colours `-`, `+` and `!` lines and shows HTML as text. So coloured
+  lines, or marks within a line, not both. Tried on the recordings' 142 distinct T4s with a
+  scratch script, not checked in:
+  * one binder or hypothesis per line, then a real line diff with unchanged runs elided to
+    `⋯`: #45277's is one red line; #45097's is its last binder and the three lines after it,
+    each beside its replacement;
+  * the same layout in a `<pre>`, one copy, removed text `<del>` and added text `<mark>`,
+    marked word by word where a line is paired with one like it: `Measurable
+    <del>enorm</del><mark>eNorm</mark>`. Lines must be aligned first: marking the whole
+    statement word by word split `c.Rel` across two lines.
+
+  The layout is `telescope`'s bracket reading, extended to unnamed hypotheses (`p →`) and
+  stopping at a binder notation (`∃ x, p → q`). **Open:** which of the two, or both by case.
+* **A class for hypotheses removed** (the user's idea, 2026-11-17). A statement whose binders
+  and hypotheses are the old ones less some, with the same conclusion, is a generalisation,
+  and its item could say "hypothesis removed: `c.Rel (c.prev j) j`" in place of a diff. In
+  the recordings: 6 of the 142 T4s, all #45277's (2 lemmas and their 4 generated copies), and
+  none with one added. A case of *Splitting T4 into "backwards compatible" or not*
+  (`CI_INTEGRATION.md`). Removing an explicit hypothesis still breaks a caller that passes it
+  by position. **Open:** whether it is its own class, listed and not flagged; a PR that
+  removes unused hypotheses, recorded, would say more than #45277 does.
 * **`semantic_hash`'s `max`.** Its hashes move when universe parameters are renamed, because
   Lean orders a `max`'s arguments by name (#45302). **Proposed:** a PR there rather than the
   report `CI_INTEGRATION.md`'s step 4 lists. Its `HashOptions` taking this repository's
