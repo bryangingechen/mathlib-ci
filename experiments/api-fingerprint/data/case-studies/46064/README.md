@@ -140,6 +140,12 @@ component. So the pairing should skip generated names, which `dep-misnamed` alre
 where they matter. The recordings have no such case to measure. The proposal and that
 consideration are in `STATUS.md`, item 4, and are not built.
 
+Planned with it (2026-11-18, `STATUS.md`, item 2): names that arrive deprecated get a section
+of their own, "new names already deprecated", apart from names that existed and gained a
+deprecation. The stray alias would then not be 1 of 5 deprecations here, or 1 of 570 in a
+rename the size of #45536. With that section, the pairing's message at the head is a note,
+not a flag.
+
 ## Statements
 
 By `statement_parts`, the 37 statements fall into these groups:

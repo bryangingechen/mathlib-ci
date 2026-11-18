@@ -319,6 +319,28 @@ before making it. Commit each item when it is done, with this file updated in th
   * a deprecation that gains `protected`. **Decided** 2026-11-15: it stays a note, since
     noted items now lead their class in the comment, and one of the two recorded is
     deliberate.
+* **New names already deprecated, a class of their own** (from #46064; **decided** by the
+  user 2026-11-18, not built). "Newly deprecated" holds two things: a name on both sides
+  that gained `@[deprecated]` (`new_deprecations`), whose alias is checked against the old
+  statement, and a name that arrives deprecated with nothing pairing it (`additions`), told
+  apart only by the word "new" in "new deprecated alias →". A deprecated alias keeps an old
+  name working, so the second is either a restored name (#45070) or an alias under the wrong
+  name, and the reviewer's question is why it exists at all. #46064's stray alias was 1 of
+  the class's 5, and would be 1 of #45536's 570. The 29 recordings have 4 such names, one
+  per recording. Split them out:
+  * heading "new names already deprecated", and "new name(s) already deprecated" in the
+    headline; listed, not flagged;
+  * shape component "deprecations", so that no recording's shape changes. The
+    deprecation-only headline counts them apart: #45070's reads "1 declaration deprecated (1
+    in favour of existing names)" today, for a name that did not exist at the base. Its new
+    wording is **for the user to confirm** when made;
+  * every name that arrives deprecated and that `dep-misnamed` and `dep-renamed` do not
+    take: #45070's, #46064's at both commits, and #45865's at `dd66210`, which its rename's
+    warning still names too. A generated one says "generated from …";
+  * in the prototype first, with tests, then on #101's branch as one commit, not pushed, so
+    that `shippedCheck.py` still finds every recording the same. `dep` is a 2a field, so it
+    belongs in #101 rather than a later half.
+  Item 4's pairing by last component builds on it.
 * **Run it on dumps of all of `Mathlib`**, from live PRs' artifacts once the dumper has
   landed: what unchanged downstream modules add, and its time and memory on 363k rows a
   side, **measured on hosted runners, not the laptop** (the user, 2026-11-15), from a
@@ -394,28 +416,34 @@ before making it. Commit each item when it is done, with this file updated in th
   deprecated, which no rename's hint claims, would be paired with a name this PR removes or
   deprecates in another namespace that has the same last component. At #46064's `4293ee9`
   the flagged removal of `MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top` would end "…;
-  `MeasureTheory.mem_Lp_iff_eLpNorm_lt_top`, new and already deprecated, has its last name:
-  was that meant to be this name?". At the head the stray alias would be flagged, or only
-  noted: **open**. A flag is the suggestion, since a note leaves it in a collapsed section
+  `MeasureTheory.mem_Lp_iff_eLpNorm_lt_top`, new and already deprecated, differs from it
+  only in namespace: was that meant to be this name?". Two names with the same last
+  component can differ only in namespace; "has its last name", the first wording, was hard
+  to parse. At the head the stray alias gets a note, not a flag (**decided** by the user
+  2026-11-18), in its own section once names that arrive deprecated have one (item 2): its
+  name never existed, and `MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top`, deprecated here too,
+  differs from it only in namespace. A flag was suggested only while the alias was hidden
   among the deprecations. Of the four names that arrive deprecated in the 29 recordings, it
   fires only on that one. It does not fire on #45070's restored name, and it skips #45865's
   misplaced alias, which the rename hint already claims (`data/case-studies/46064/README.md`,
-  *A stray alias*). **Proposed**, and the wording is **for the user to confirm**. **Not
-  built** (the user, 2026-11-18: into the plan, not this session).
+  *A stray alias*). **Planned**, after item 2's section; the wording is **for the user to
+  confirm**. **Not built.**
   * **What it adds.** A name that arrives deprecated already gets the `since` check. It is
     also paired with a removed name in three ways: by statement (`dep-misnamed`, #45536's
     `to_additive` slip), by target with a removed deprecated name (`dep-renamed`, #45735),
-    and as the target of a rename (the hint, #45865). One that pairs with nothing is only
-    listed, as "new deprecated alias → …". That is the stray alias's case: its statement is
-    the `MemLp` lemma's, not the removed `Lp` lemma's. Flagging every such name is not an
-    option, since #45070 restored one deliberately.
+    and as the target of a rename (the hint, #45865). Each has evidence beyond the names;
+    this pairing has only the names, so it asks and does not join the two items. One that
+    pairs with nothing is only listed, as "new deprecated alias → …". That is the stray
+    alias's case: its statement is the `MemLp` lemma's, not the removed `Lp` lemma's.
+    Flagging every such name is not an option, since #45070 restored one deliberately.
   * **`to_additive` and `to_dual` (the user's point).** A translated alias can arrive
     deprecated under a name that never existed. When the translation keeps the last
     component, as `to_additive` does across namespaces (`Monoid.foo` → `AddMonoid.foo`),
     the pairing would match the generated name with its own source, deprecated in the same
-    PR, and ask whether the alias is needed. **To build it so:** skip a name whose `x` is the
-    name it would pair with, or skip generated names (`g`) altogether, since `dep-misnamed`
-    covers those that matter. The harmless case, `@[to_additive]` on an alias whose source
+    PR, and ask whether the alias is needed. **Proposed** (2026-11-18): skip generated names
+    (`g`) altogether, since the slip this is for is a hand-written alias, `dep-misnamed`
+    covers the generated slips that matter, and `g` is itself a heuristic. The narrower way
+    is to skip only a name whose `x` is the name it would pair with. The harmless case, `@[to_additive]` on an alias whose source
     had no additive form at the base, which makes a deprecated name no one used, would then
     stay listed. In the recordings the only generated names that arrive deprecated are
     #45536's two at `72bf0a4`, both real, both `dep-misnamed`, so the noise is not measured.
