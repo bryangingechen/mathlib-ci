@@ -358,12 +358,11 @@ one engine, which hashes in parallel. They stay in the dumper even so: anything 
 `semantic_hash` is skipped when it does not build, and `t` is what step 2b has without it.
 
 **Proofs changed. Decided** 2026-11-18: a theorem is listed only when its `pf` moved and the
-PR's diff touches it, counting the lines directly above its name. `pf` resolves what a proof
+PR's diff touches it, from its `l` to the next `l` in its module. `pf` resolves what a proof
 cites by content, so without the diff the class would list every proof downstream of a
 changed definition (#46064). The comparator takes the PR's changed lines as an input. The
-dumper writes each declaration's range, which is decided but put back to the user, since
-gaps between `l`s come within 2 of it (`STATUS.md`, item 4; `FINDINGS.md`, *Proofs changed,
-and the PR's diff*).
+dumper is not changed (`STATUS.md`, item 4; `FINDINGS.md`, *Proofs changed, and the PR's
+diff*).
 
 Then build it per toolchain in `post_steps`. Skip it, saying so in the comment, when it does
 not build: `semantic_hash` pins v4.32.0 and mathlib moves faster. This step unlocks T1s,

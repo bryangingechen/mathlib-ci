@@ -23,8 +23,8 @@ copy. It is read in three ways:
 * `above`: `name`, with the lines directly above the name at column 0, which are its
   attributes, its docstring and any `set_option … in`.
 
-These spans are heuristics on mathlib's layout. CI would take each declaration's range from
-the dump instead. `--list` prints the names `above` leaves out. Lean is not involved.
+These spans are heuristics on mathlib's layout. CI will use the gaps between the head's
+`l`s, which `next` estimates, since the recordings' dumps are pruned. `--list` prints the names `above` leaves out. Lean is not involved.
 `FINDINGS.md`, *Proofs changed, and the PR's diff*, has the measurement of 2026-11-18.
 """
 from __future__ import annotations
