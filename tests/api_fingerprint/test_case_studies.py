@@ -18,7 +18,7 @@ from conftest import DATA_DIR
 from compareApi import (Delta, attach_sem, compare, dsimp_by_owner, headline, load, made_for,
                         parse_date, translation_partners)
 from pruneDumps import paths
-from renderDelta import render_markdown
+from renderDelta import line_diff, render_markdown, statement_lines
 from stepSplit import run as step_run
 
 CASES = DATA_DIR / "case-studies"
@@ -530,6 +530,9 @@ class Test45277:
         for n in ac:
             assert "c.Rel (c.prev j) j →" in flat(d.base[n]["s"]), n
             assert "c.prev" not in d.head[n]["s"], n
+            # The statement diff is that one line (`statement_lines`).
+            diff = line_diff(statement_lines(d.base[n]["s"]), statement_lines(d.head[n]["s"]))
+            assert [ln for ln in diff if ln[0] in "-+"] == ["-   c.Rel (c.prev j) j →"], n
 
     def test_reassoc_lemmas_reassociated(self, d: Delta) -> None:
         """Seven `@[reassoc]` lemmas whose source did not change were not reassociated at the

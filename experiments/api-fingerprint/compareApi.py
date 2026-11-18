@@ -311,6 +311,42 @@ def telescope(s: str) -> tuple[list[str], str] | None:
     return (binders, s[i:]) if binders else None
 
 
+def statement_parts(s: str) -> tuple[list[tuple[str, str]], str]:
+    """A pretty-printed type as its binders and hypotheses, in order, and the rest. Each is
+    `(kind, text)`: `∀`, a binder group of a `∀ …,`, as it is printed (`{φ ψ : A ⟶ A}`); `→`,
+    a bracketed binder before an arrow (`(x : α) →`), as a definition's type prints; or `hyp`,
+    an unnamed hypothesis or argument (`p →`, `Bool →`). Unlike `telescope`, it reads past the
+    first `∀ …,` and through the arrows after it, and keeps groups and names as printed. A `∀`
+    whose binders are not bracketed (`∀ b ∈ s, …`), and a binder notation that takes the rest
+    (`∃ x, p → q`), end it. Line breaks from the pretty-printer's wrapping read as spaces."""
+    s, parts = re.sub(r"\s*\n\s*", " ", s), []
+    while True:
+        if s.startswith("∀ "):
+            group, i = [], 2
+            while (j := closing(s, i)) is not None:
+                group.append(s[i:j + 1])
+                i = j + 1
+                if s.startswith(", ", i) or not s.startswith(" ", i):
+                    break
+                i += 1
+            if not s.startswith(", ", i):
+                break
+            parts += [("∀", g) for g in group]
+            s = s[i + 2:]
+            continue
+        j = closing(s, 0)
+        if j is not None and s.startswith(" → ", j + 1):
+            parts.append(("→", s[:j + 1]))
+            s = s[j + 4:]
+            continue
+        k = top_level(s, " → ")
+        if k is None or top_level(s[:k], ", ") is not None:
+            break
+        parts.append(("hyp", s[:k]))
+        s = s[k + 3:]
+    return parts, s
+
+
 def universes(s: str) -> list[str]:
     """The universe names in a pretty-printed type, in order of first appearance."""
     found = (n for m in LEVELS.finditer(s) for n in LEVEL_NAME.findall(m.group(0)))

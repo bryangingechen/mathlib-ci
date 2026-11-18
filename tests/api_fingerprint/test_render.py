@@ -186,6 +186,71 @@ class TestGrouping:
         assert "  * `a`\n\n    ```diff\n    - P x\n    + Q x\n    ```" in out
 
 
+class TestStatementDiff:
+    """A statement diff marks only the lines that changed: one binder or hypothesis per line,
+    each wrapped by itself, unchanged runs cut to `⋯`."""
+
+    def diff(self, b: str, h: str) -> list[str]:
+        out = md([rec("a", s=b)], [rec("a", t=2, s=h)])
+        body = out[out.index("```diff\n") + 8:]
+        return [ln.removeprefix("  ") for ln in body[:body.index("```")].splitlines() if ln.strip()]
+
+    def test_one_line_per_binder_and_hypothesis(self) -> None:
+        assert renderDelta.statement_lines(
+            "∀ {α : Type u_1} {f : α → α} [inst : Foo α] (x : α),\n  P x →\n    Q x →\n      f x = x"
+        ) == ["∀ {α : Type u_1}", "      {f : α → α}", "      [Foo α]", "      (x : α),",
+              "  P x →", "  Q x →", "  f x = x"]
+
+    def test_a_definition_type(self) -> None:
+        assert renderDelta.statement_lines("{α : Type u} → [inst : Foo α] → α → Bool") == [
+            "{α : Type u} →", "  [Foo α] →", "  α →", "  Bool"]
+
+    def test_a_hypothesis_dropped_is_one_line(self) -> None:
+        """#45277's `alternatingConst_iCycles_even_comp`: the pretty-printer nests each arrow
+        further in, so the old diff was every line of both sides."""
+        b = ("∀ {C : Type u_1} [inst : Category C] {A : C} {c : ComplexShape ℕ} {j : ℕ},\n"
+             "  c.Rel (c.prev j) j →\n    c.Rel j (c.next j) →\n      Even j →\n"
+             "        comp ((alternatingConst A).iCycles j) φ = 0")
+        h = ("∀ {C : Type u_1} [inst : Category C] {A : C} {c : ComplexShape ℕ} {j : ℕ},\n"
+             "  c.Rel j (c.next j) →\n    Even j → comp ((alternatingConst A).iCycles j) φ = 0")
+        assert self.diff(b, h) == ["  ⋯", "        {j : ℕ},", "-   c.Rel (c.prev j) j →",
+                                   "    c.Rel j (c.next j) →", "    Even j →",
+                                   "    comp ((alternatingConst A).iCycles j) φ = 0"]
+
+    def test_an_instance_dropped_does_not_renumber(self) -> None:
+        b = "∀ {α : Type u} [inst : A α] [inst_1 : B α] [inst_2 : C α] (x : α), P x"
+        h = "∀ {α : Type u} [inst : A α] [inst_1 : C α] (x : α), P x"
+        assert [ln for ln in self.diff(b, h) if ln[0] in "-+"] == ["-       [B α]"]
+
+    def test_an_instance_name_the_statement_uses_is_kept(self) -> None:
+        assert "      [inst : Foo α]," in renderDelta.statement_lines(
+            "∀ {α : Type u} [inst : Foo α], @bar α inst = 0")
+
+    def test_a_binder_notation_ends_the_hypotheses(self) -> None:
+        """`∃ x, p x → q` is the conclusion, not a hypothesis `∃ x, p x`."""
+        assert renderDelta.statement_lines("∀ (n : ℕ), ∃ m, n < m → m ≠ 0") == [
+            "∀ (n : ℕ),", "  ∃ m, n < m → m ≠ 0"]
+
+    def test_a_long_line_wraps_the_same_wherever_it_is(self) -> None:
+        concl = "Foo.bar (" + " ".join(f"x{i}" for i in range(40)) + ") = Foo.baz (y z)"
+        b, h = f"∀ (y z : ℕ),\n  P →\n    Q →\n      {concl}", f"∀ (y z : ℕ),\n  Q →\n    {concl}"
+        out = self.diff(b, h)
+        assert [ln for ln in out if ln[0] in "-+"] == ["-   P →"]
+        assert all(len(ln) <= renderDelta.STATEMENT_WIDTH + 2 for ln in out)
+
+    def test_wrap_breaks_outside_brackets_first(self) -> None:
+        text = "a (" + "b " * 60 + "c) = d"
+        lines = renderDelta.wrap(text, "  ")
+        assert lines[0] == "  a" and lines[-1].endswith("c) = d")
+        assert all(len(ln) <= renderDelta.STATEMENT_WIDTH for ln in lines)
+
+    def test_layout_the_same_is_shown_as_printed(self) -> None:
+        """Statements that differ only where the layout cannot show it are shown whole."""
+        b, h = "∀ {α : Type u} [inst : Foo α], P", "∀ {α : Type u} [Foo α], P"
+        assert self.diff(b, h) == ["- ∀ {α : Type u} [inst : Foo α], P",
+                                   "+ ∀ {α : Type u} [Foo α], P"]
+
+
 def attrs(rows: list[tuple[str, str, list[str], list[str]]]) -> tuple[list[dict], list[dict]]:
     """Base and head rows for (name, module, base attributes, head attributes)."""
     return ([rec(n, m=m, a=b) for n, m, b, _ in rows],

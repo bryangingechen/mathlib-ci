@@ -37,7 +37,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  13 case-study recordings of 8 PRs, 373 tests. `demo/demo.html` is current; the published
+  13 case-study recordings of 8 PRs, 382 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -358,26 +358,6 @@ before making it. Commit each item when it is done, with this file updated in th
 
 **4. Small, any time.**
 
-* **Statement diffs that show what changed** (the user, 2026-11-17). `statement_diff` writes
-  every line of the old statement as `-` and every line of the new as `+`, and the
-  pretty-printer re-wraps and re-indents what follows a change, so a slight one is hard to
-  find: #45277's `alternatingConst_iCycles_even_comp` drops one hypothesis, `c.Rel (c.prev
-  j) j →`, and its diff is 8 red lines and 6 green. For step 3, when `s` ships: no comment
-  shows a statement diff before then. Checked with GitHub's Markdown API: a raw `<pre>` keeps
-  `<del>`, `<ins>`, `<mark>`, `<b>` and `<s>` and drops `style`, `<u>` and `<font>`; a
-  ```` ```diff ```` block colours `-`, `+` and `!` lines and shows HTML as text. So coloured
-  lines, or marks within a line, not both. Tried on the recordings' 142 distinct T4s with a
-  scratch script, not checked in:
-  * one binder or hypothesis per line, then a real line diff with unchanged runs elided to
-    `⋯`: #45277's is one red line; #45097's is its last binder and the three lines after it,
-    each beside its replacement;
-  * the same layout in a `<pre>`, one copy, removed text `<del>` and added text `<mark>`,
-    marked word by word where a line is paired with one like it: `Measurable
-    <del>enorm</del><mark>eNorm</mark>`. Lines must be aligned first: marking the whole
-    statement word by word split `c.Rel` across two lines.
-
-  The layout is `telescope`'s bracket reading, extended to unnamed hypotheses (`p →`) and
-  stopping at a binder notation (`∃ x, p → q`). **Open:** which of the two, or both by case.
 * **A class for hypotheses removed** (the user's idea, 2026-11-17). A statement whose binders
   and hypotheses are the old ones less some, with the same conclusion, is a generalisation,
   and its item could say "hypothesis removed: `c.Rel (c.prev j) j`" in place of a diff. In
@@ -385,7 +365,8 @@ before making it. Commit each item when it is done, with this file updated in th
   none with one added. A case of *Splitting T4 into "backwards compatible" or not*
   (`CI_INTEGRATION.md`). Removing an explicit hypothesis still breaks a caller that passes it
   by position. **Open:** whether it is its own class, listed and not flagged; a PR that
-  removes unused hypotheses, recorded, would say more than #45277 does.
+  removes unused hypotheses, recorded, would say more than #45277 does. `statement_parts`
+  (below, *Log*) is the reading it would compare.
 * **`semantic_hash`'s `max`.** Its hashes move when universe parameters are renamed, because
   Lean orders a `max`'s arguments by name (#45302). **Proposed:** a PR there rather than the
   report `CI_INTEGRATION.md`'s step 4 lists. Its `HashOptions` taking this repository's
@@ -580,6 +561,18 @@ What was made, briefly; the commits and the write-ups have the rest.
   test dump re-recorded and checked against 2a's and the old one. #101 rebased, with a class
   `meta`, listed, never flagged (`02b34c0`), and force-pushed. The prototype records and
   compares `mt` too; no recording moved. 373 tests.
+
+* **2026-11-17: statement diffs one binder or hypothesis per line** (the user's feedback,
+  and the layout they chose from a preview rendered by GitHub's Markdown API). The diff was
+  every line of both statements, so #45277's dropped hypothesis was 8 red lines and 6 green;
+  it is now one red line. `statement_parts` reads the pretty-printed type into binders,
+  hypotheses and conclusion; `statement_lines` lays them out, wrapped by themselves at 100
+  columns (laid out flat, 96 of the recordings' 284 statements had a line over 120, up to
+  554), instance binders without their automatic names; `line_diff` cuts unchanged runs to
+  `⋯`. Marks within a line, in a `<pre>`, were tried and not chosen (`DESIGN.md`,
+  *Rendering*). Over the 142 T4s the diffs are 1,094 lines, not 1,652; #45277's comment is
+  28.8 KB, not 41.6 KB, and #45097's and `40964-degen`'s shrink too. No report or JSON moved.
+  382 tests.
 
 ## Environment
 

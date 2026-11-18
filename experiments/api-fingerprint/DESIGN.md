@@ -617,6 +617,17 @@ In CI, the step will always exit 0 (`CI_INTEGRATION.md`, *What ships*).
   change (T4) whose old statement no other name holds. Where another name holds it, the item
   names it instead: a line diff of two unrelated statements is all `-` then all `+`, and says
   less.
+* a statement diff as a real line diff of a layout of the renderer's own (`statement_lines`):
+  each binder group and each hypothesis on its own line, then the conclusion, each wrapped by
+  itself at 100 columns, breaking outside brackets first; an instance binder without its
+  automatic name, `[Foo α]`, unless the statement uses it; and a run of more than three
+  unchanged lines cut to the line next to each change and `⋯`. The pretty-printer nests each
+  arrow two columns further in and wraps at 120 wherever that lands, so the old diff, every
+  line of both statements, marked every line after a change: #45277's dropped hypothesis was
+  8 red lines and 6 green, and is now one red line. GitHub's Markdown colours whole lines in a
+  `diff` block and shows HTML there as text; a `<pre>` keeps `<del>` and `<mark>` but no
+  colour, so marks within a line were tried and not chosen (the user, 2026-11-17). The
+  layout reads the pretty-printed type (`statement_parts`), so it is step 3's, with `s`.
 * within a class, flagged items first, then those with something to say, then the routine
   ones, before the cap of 40 (`lead`). Routine means a deprecation that is a plain rename,
   "alias → `X` (new name)" and nothing more; an item of any other class is never routine, so

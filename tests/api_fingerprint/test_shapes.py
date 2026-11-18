@@ -1013,7 +1013,7 @@ class TestUniverseChange:
         assert it.detail == "∀ (M : Type), P M\n        -> ∀ (M : Type u), P M"
         md = render_markdown(d, headline(d), None)
         assert "<details open><summary>statements changed only in their universes (1)</summary>" in md
-        assert "  - ∀ (M : Type), P M\n  + ∀ (M : Type u), P M" in md
+        assert "  - ∀ (M : Type),\n  + ∀ (M : Type u),\n      P M" in md
 
     def test_without_s_it_is_told_from_a_real_change(self) -> None:
         """Rollout step 2 has no printed type, so every moved `t` was T4; `te` needs none."""

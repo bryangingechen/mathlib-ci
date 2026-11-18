@@ -213,7 +213,7 @@ the same. CI's tech-debt table moved by those 20, and its Lean diff of names did
 `shiftIso_inv_app` had `set_option backward.defeqAttrib.useBackward true in` before them,
 which #46059 removed, so their proofs are now the same at the base: 180 proofs changed, not
 182. Every other item is as it was, word for word, and so are the 2a and 2b reports, #101's
-classification (`shippedCheck.py`) and the comment's 42 KB. Of the rows recorded, 56 of the
+classification (`shippedCheck.py`) and the comment. Of the rows recorded, 56 of the
 base's moved their line numbers, in 6 of the 8 modules, and nothing else moved; the comparison
 found no difference that `4f2c299`'s did not.
 
@@ -268,10 +268,12 @@ author resolved those at 06:03 UTC (*The merge of master*).
   one PR.
 * **The flag on `instQuiverArrow` is right by the rule, and the answer is no.** Not proposed:
   one recording, and #44425's removed instance was real.
-* **The report is 42 KB**, under GitHub's 65,536 characters, with links to its modules only:
-  it is past the 30,000 characters at which a section's names lose their links
-  (`LINKED_SECTION_LIMIT`). 10 full statement diffs, the comment's most, are 16 KB of it. At
-  2a it is 13.2 KB, every name linked.
+* **The report is 28.8 KB**, under GitHub's 65,536 characters, with links to its modules
+  only: with a link on every name it is 41.6 KB, past the 30,000 characters at which a
+  section's names lose their links (`LINKED_SECTION_LIMIT`). Its 10 statement diffs, the
+  comment's most, are 3.5 KB of it, one binder or hypothesis per line (`statement_lines`);
+  as both statements whole they were 16.2 KB, and the report 41.6 KB. At 2a it is 13.2 KB,
+  every name linked.
 * **The pruned dumps are 4.0 MB** with the `semhash` files, 2026 and 2036 rows, the largest
   case study: 180 proofs, 499 lemmas and 54 T2s are rows the comparison reads.
 

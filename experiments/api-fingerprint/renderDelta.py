@@ -19,6 +19,7 @@ hash or `quote`.
 """
 from __future__ import annotations
 
+import difflib
 import hashlib
 import re
 from collections import Counter, defaultdict
@@ -26,10 +27,16 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from urllib.parse import quote
 
-from compareApi import CLASSES, Delta, Item, and_list, dsimp_by_owner, folded_counts, short
+from compareApi import (CLASSES, Delta, Item, and_list, dsimp_by_owner, folded_counts, short,
+                        statement_parts)
 
 MAX_ITEMS_PER_CLASS = 40
 MAX_STATEMENT_DIFFS = 10
+# A statement diff's lines: the pretty-printer's width, less room for the list's indent and the
+# diff's `- `. Unchanged lines kept on each side of a change; the rest are `⋯`.
+STATEMENT_WIDTH = 100
+STATEMENT_CONTEXT = 1
+WRAP_OPENERS, WRAP_CLOSERS = "([{⦃⟨", ")]}⦄⟩"
 NOTE_LIMIT = 320
 # A link to a line costs about 140 characters. GitHub caps a comment at 65,536, and the PR
 # summary shares its comment with the regex diff and the import changes. A section longer than
@@ -258,12 +265,88 @@ def line(it: Item, delta: Delta, show_warn: bool = False, loc: Sources | None = 
     return s
 
 
+def wrap(text: str, indent: str) -> list[str]:
+    """`text` as lines of at most `STATEMENT_WIDTH`, the first at `indent` and the rest four
+    further in, broken at the spaces least deep in brackets, deeper only where a piece is still
+    too long. It depends on nothing but `text` and `indent`, so a binder or a conclusion that
+    did not change wraps the same on both sides. A piece with no space to break at is left
+    long."""
+    if len(indent) + len(text) <= STATEMENT_WIDTH:
+        return [indent + text]
+    depth, spaces = 0, []
+    for i, c in enumerate(text):
+        if c == " ":
+            spaces.append((depth, i))
+        depth += (c in WRAP_OPENERS) - (c in WRAP_CLOSERS)
+    if not spaces:
+        return [indent + text]
+    least = min(d for d, _ in spaces)
+    cuts = [i for d, i in spaces if d == least]
+    pieces = [text[a + 1:b] for a, b in zip([-1, *cuts], [*cuts, len(text)])]
+    more = indent + "    "
+    lines: list[str] = []
+    for p in pieces:
+        if lines and len(lines[-1]) + 1 + len(p) <= STATEMENT_WIDTH:
+            lines[-1] += " " + p
+        else:
+            lines += wrap(p, more if lines else indent)
+    return lines
+
+
+def statement_lines(s: str) -> list[str]:
+    """A statement laid out for a line diff: each binder group and each hypothesis on a line
+    of its own, then the conclusion, each wrapped by itself (`wrap`). The pretty-printer nests
+    each arrow two columns further in and wraps at 120 wherever that lands, so dropping one
+    hypothesis moved every line after it: #45277's dropped `c.Rel (c.prev j) j` was 8 lines
+    against 6. An instance binder's automatic name is left out, `[Foo α]` as it is written,
+    unless the statement uses it: Lean numbers them by position, so `inst_3` becomes `inst_2`
+    when an instance binder before it goes."""
+    parts, rest = statement_parts(s)
+    lines: list[str] = []
+    for k, (kind, text) in enumerate(parts):
+        auto = re.fullmatch(r"\[(inst(?:_\d+)?) : (.*)\]", text)
+        if auto and len(re.findall(rf"(?<![\w.']){auto.group(1)}(?![\w'])", s)) == 1:
+            text = f"[{auto.group(2)}]"
+        if kind == "∀":
+            first = k == 0 or parts[k - 1][0] != "∀"
+            last = k + 1 == len(parts) or parts[k + 1][0] != "∀"
+            lines += wrap(("∀ " if first else "") + text + ("," if last else ""),
+                          ("" if k == 0 else "  ") + ("" if first else "    "))
+        else:
+            lines += wrap(text + " →", "" if k == 0 else "  ")
+    return lines + wrap(rest, "  " if parts else "")
+
+
+def line_diff(old: list[str], new: list[str]) -> list[str]:
+    """`- `, `+ ` and `  ` lines. A run of more than `2 * STATEMENT_CONTEXT + 1` unchanged
+    lines keeps `STATEMENT_CONTEXT` next to each change it borders, and `⋯` for the rest."""
+    ops = difflib.SequenceMatcher(a=old, b=new, autojunk=False).get_opcodes()
+    out = []
+    for k, (op, i1, i2, j1, j2) in enumerate(ops):
+        if op != "equal":
+            out += ["- " + x for x in old[i1:i2]] + ["+ " + x for x in new[j1:j2]]
+            continue
+        run = ["  " + x for x in old[i1:i2]]
+        before = STATEMENT_CONTEXT if k > 0 else 0
+        after = STATEMENT_CONTEXT if k + 1 < len(ops) else 0
+        if len(run) > 2 * STATEMENT_CONTEXT + 1:
+            run = run[:before] + ["  ⋯"] + run[len(run) - after:]
+        out += run
+    return out
+
+
 def statement_diff(delta: Delta, it: Item, indent: str = "") -> list[str]:
-    """The base and head statements as a diff, indented to sit inside the item's list entry."""
+    """The base and head statements as a line diff of `statement_lines`, indented to sit
+    inside the item's list entry. Where the layout reads the same on both sides, both
+    statements whole, as printed."""
     b, h = delta.base.get(it.name, {}).get("s"), delta.head.get(it.name, {}).get("s")
     if not b or not h:
         return []
-    body = ["- " + ln for ln in b.splitlines()] + ["+ " + ln for ln in h.splitlines()]
+    old, new = statement_lines(b), statement_lines(h)
+    if old == new:
+        body = ["- " + ln for ln in b.splitlines()] + ["+ " + ln for ln in h.splitlines()]
+    else:
+        body = line_diff(old, new)
     return ["", *(indent + ln for ln in fenced(body, "diff")), ""]
 
 
