@@ -215,6 +215,7 @@ To keep an earlier commit's recording beside the current one, give it a label of
 keeps `9b01678`, its first recording, likewise.
 #45865 keeps `dd66210` and `e9b576f`; the second was force-pushed away, so give `caseStudy.sh`
 its full hash, which GitHub still serves.
+#46064 keeps `4293ee9`, where its stray alias began beside the removal it was meant for.
 The dumps are pruned first, by `pruneDumps.py`, to the rows the comparison reads: #45536's
 16 MB came down to 1.4 MB. `pruneDumps.py` compares the full pair and the pruned pair, and
 refuses unless they classify identically. The report, Markdown and JSON are then derived again

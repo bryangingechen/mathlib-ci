@@ -307,6 +307,7 @@ study has a write-up in `data/case-studies/PR/README.md`, and tests pin what it 
 | #45536 | "rename `nnnorm` -> `nnNorm`", 174 modules, merged as `c58c2001591` | `2b37ec6` | mixed (deprecations + alias changes + docstrings + instance renames) | 0 | **24 items at `b30694d`, then 16 at `c2a115f` and 9 at `72bf0a4`: all real but two named instances, now listed rather than flagged, and all since fixed.** The last 9, from this report: 2 additive aliases under names that never existed, and 7 aliases that resolved past a `protected` target, which no diff of names shows. `72bf0a4` is kept recorded too (`45536-72bf0a4`) |
 | #45735 | "rename `enorm` to `eNorm`", 145 modules, merged as `cdb2d388bcd` | `8624772` | mixed (deprecations + docstrings) | 0 | **The follow-up to #45536. At `9b01678`, before any review, 35 items, all real**, 22 of them from two bugs in mathlib's `add_deprecations.sh`. The author fixed them from the posted reports: 7 left at `d5a0234`, none at `8624772`. Two slips the report only noted were never shown, being past a class's first 40 items; noted items now come first. `9b01678` is kept recorded too (`45735-9b01678`) |
 | #45865 | "rename lemmas about Subtype.val using subtypeVal", 203 modules, open and approved | `63b3dea` | mixed (deprecations + docstrings) | 1 | **At `97d82f1` the one item was the one a diff of names cannot show: a deprecated alias that dropped `protected`, not mentioned in the review.** Posted on the PR, a reviewer wrote it as a suggestion and the author applied it (`be30f53`). At `63b3dea` the one item is the last deprecation's `since`, a day after it was written; until 2026-11-12 it was hidden behind noise, an alias's generated docstring read as one not carried over. 76 deprecations, all T1, since no statement mentions a renamed lemma, so steps 2 and 3 flag what step 4 does. The PR's other mistakes were removed names, which CI's diff showed. Both earlier commits are kept recorded (`45865-dd66210`, `45865-e9b576f`) |
+| #46064 | "change the definition of `MemLp` to use the inhomogeneous norm", 48 modules, open, from a fork | `b1a7aaf` | mixed (statement changes + binder permutations + deprecations + additions + docstrings) | 4 | **A core definition changed, and every flag is real; three are invisible to a diff of names**: `isFiniteMeasure` reused for a new lemma, its old statement moved to `ae_isFiniteMeasure` (flagged from 2b, #38489's rule), and three aliases whose targets state something else, since each old statement is false at `p = 0`. Not flagged: an alias under a name that never existed, the first try at one of them, one namespace too high; the proposed pairing by last component would catch it and nothing else in the recordings. Of 37 statements, 19 only drop `p ≠ 0`, and 13 gain a hypothesis, 5 of those also making an argument implicit; the comment's 10 diffs mostly go to the 19. `semhash` moved for 1,245 declarations that mention `MemLp`, `Lp` or the integral, and the guard on `st` keeps all of them out; 36 of 50 proofs changed are untouched, proved through `memLp_one_iff_integrable`. At `4293ee9` the one more item was a removal that CI's names diff showed and the next commit fixed; kept recorded too (`46064-4293ee9`) |
 
 #45536 is also the first measurement of a large rename at each rollout step. With step 2's
 fields, 564 of its 570 deprecated aliases fail the check that the old name still states what
@@ -459,6 +460,22 @@ At `8624772`, after the last fixes, its 332 records fall into 2 patterns: 329 cl
 and 3 older deprecations re-pointed. At `d5a0234` they fell into 4: 323 clean renames, 5
 removed with their statement under a new name, 3 older deprecations re-pointed, and 1 alias to a
 name stating something else.
+
+#46064 (2026-11-18), a definition changed rather than names, adds two patterns and a second
+case of two others, from 6 records at its head:
+
+* **alias → an existing name the same PR restated, stating something else; old statement
+  nowhere** (1): `SimpleFunc.memLp_zero` → `SimpleFunc.memLp_iff`, which drops `p ≠ 0` in the
+  same PR. The old statement, `MemLp f 0 μ`, is false under the new definition. Flagged.
+* **alias → an existing name stating the old statement** (1): `MemLp.of_le_mul'` →
+  `MemLp.of_eNorm_le_mul`, a clean deprecation in favour of a lemma that was already there.
+* **restated; old statement at: new** (1), #38489's shuffle again: `isFiniteMeasure`'s old
+  statement went to `ae_isFiniteMeasure`, and the name took a new lemma. Flagged at every step
+  from 2b.
+* **born deprecated → a new name** (1), as at #45865's `dd66210`, but not the halves of a
+  rename: the alias meant for a removed `Lp` lemma, written one namespace too high. Listed,
+  not flagged, and not tied to the removal (`data/case-studies/46064/README.md`, *A stray
+  alias*).
 
 ## Measurements
 

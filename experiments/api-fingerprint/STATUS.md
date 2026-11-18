@@ -37,7 +37,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  14 case-study recordings of 9 PRs, 404 tests. `demo/demo.html` is current; the published
+  16 case-study recordings of 10 PRs, 420 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
@@ -390,6 +390,23 @@ before making it. Commit each item when it is done, with this file updated in th
   definition's `v` still need comparing, since neither is in the public `.olean`. **Proposed**
   beside it, not decided: mathlib4's olean report retired with step 5, on a condition of its
   own (`CI_INTEGRATION.md`, *Step 5*), with the hash now part of that condition.
+* **A stray alias paired by last component** (from #46064, 2026-11-18). A name that arrives
+  deprecated, which no rename's hint claims, would be paired with a name this PR removes or
+  deprecates in another namespace that has the same last component. At #46064's `4293ee9`
+  the flagged removal of `MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top` would end "…;
+  `MeasureTheory.mem_Lp_iff_eLpNorm_lt_top`, new and already deprecated, has its last name:
+  was that meant to be this name?". At the head the stray alias would carry a note.
+  Of the four names that arrive deprecated in the 29 recordings, it fires only on that one.
+  It does not fire on #45070's restored name, and it skips #45865's misplaced alias, which
+  the rename hint already claims (`data/case-studies/46064/README.md`, *A stray alias*).
+  **Proposed**, and the wording is **for the user to confirm**.
+* **Proofs changed through a definition, at step 4** (from #46064). 36 of #46064's 50
+  "proofs changed" are theorems the PR did not edit, whose proofs go through `MemLp`, whose
+  value changed, because `pf` resolves cited constants by hash. On all of `Mathlib` that is
+  every theorem downstream that is proved through `MemLp`, `Lp` or an integral but does not
+  mention them. Not measured. #46072's proposal, to resolve through proof-erased hashes,
+  does not cover this. **Open:** resolve references by name, through the PR's renames, or
+  list only proofs the diff touches.
 
 **5. When a PR calls for it.** Each needs the dumper changed, or every recording dumped again,
 and no recorded PR is waiting on one. Once the dumper PR has landed, each dumper change is also
@@ -628,6 +645,15 @@ What was made, briefly; the commits and the write-ups have the rest.
   at `901ba58`: master before both PRs 299 listed and 281 written, master now 291 and 291,
   the branch 295 and 295. The PR body's numbers redone, and two toys added for #45774's
   leftovers (`K_DeletedBeforePrivate`, `L_AttrPrivate`). Handoff updated; not pushed.
+* **2026-11-18: #46064** (`MemLp` redefined by the inhomogeneous seminorm, 48 modules, open,
+  from a fork; the user named it), at `b1a7aaf` against `bb3798b8ca9b`, 139 s, and at
+  `4293ee9`, the commit before, 153 s. 4 items at the head, all real: `isFiniteMeasure`
+  reused for a new lemma, and three aliases to other statements, since each old statement is
+  false at `p = 0`. Steps 2a and 2b flag 0 and 1. At `4293ee9` one more item, a removal, which
+  CI's names diff also showed and the next commit fixed. Not flagged: a deprecated alias
+  under a name that never existed, which is the case for item 4's pairing by last component. Also
+  item 4: 36 of 50 proofs changed are untouched, a step-4 question. `renameChains.py`: two new
+  patterns; `shippedCheck.py`: both recordings the same. 420 tests.
 
 ## Environment
 
@@ -636,9 +662,10 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **Worktrees.** Remove a mathlib4 one with `git -C ../mathlib4 worktree remove --force PATH`.
   * `.worktrees/api-probe`, at this repository's root (`/.worktrees/` is in
     `.git/info/exclude`), is a **mathlib4** worktree, left by `redump.sh` and since used for
-    probes, at `51dc6ac6b4c` (#46072's head) since the `.olean` hash. **No `Mathlib` oleans
-    since 2026-11-18**: its `.lake/build`, 8.1 GB, was removed once the `.olean` hash was
-    recorded; `.lake/packages` is kept. Check `git log -1` before using it.
+    probes, at `b1a7aaf280d` (#46064's head) since that case study. Its `.lake/build`, 8.1 GB,
+    was removed on 2026-11-18 once the `.olean` hash was recorded, and #46064's two runs
+    fetched 2.7 GB of oleans back, those its 48 modules import; `.lake/packages` is kept.
+    Check `git log -1` before using it.
     `runPR.sh` and `caseStudy.sh` run `cache get` before each dump; before a dump by hand, do
     the same (`DEVELOPING.md`, *Gotchas*).
   * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2a's dumper PR,
@@ -659,8 +686,9 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1 and v4.36.0-rc2. Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 19 GB free on 2026-11-18, from 11 GB, once `.worktrees/api-probe/.lake/build`
-  was removed; the worktree is now 0.5 GB. `~/.cache/mathlib` is 5.3 GB (3.5 GB on
+* **Disk:** 11 GB free after #46064's runs on 2026-11-18. It was 19 GB, from 11 GB, once
+  `.worktrees/api-probe/.lake/build` was removed; the worktree is now 3.2 GB.
+  `~/.cache/mathlib` is 5.5 GB after #46064, and was 5.3 GB (3.5 GB on
   2026-11-12), 0.7 GB of it written since 2026-11-17, mostly the `.olean` hash's `cache get`
   of both sides. It is shared with other mathlib work, so it was left. It has swung between 4
   and 31 GB with things outside this work, so check before a batch of runs.

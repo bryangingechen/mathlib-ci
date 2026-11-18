@@ -1,0 +1,540 @@
+base 46064-4293ee9.base.jsonl: 1363 declarations
+head 46064-4293ee9.head.jsonl: 1424 declarations
+SHAPE: mixed: removals + statement changes + binder permutations + deprecations + additions + docstring changes
+       1 removal without deprecation; 37 statements changed; 2 statements with arguments reordered; 3 definition bodies changed; 4 deprecations; 59 new declarations; 3 docstring changes; 2 module docstring changes; 50 proofs changed.
+
+NEEDS ATTENTION: 4
+    !! MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top: removed without a deprecation
+    !! ProbabilityTheory.Kernel.HasSubgaussianMGF.isFiniteMeasure: now states something else; its old statement moved to ProbabilityTheory.Kernel.HasSubgaussianMGF.ae_isFiniteMeasure
+    !! MeasureTheory.SimpleFunc.memLp_zero: statement under the old name changed
+    !! MeasureTheory.memLp_zero_iff_aestronglyMeasurable: statement under the old name changed
+
+removed without deprecation: 1
+    MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top
+
+statements changed under the same name: 37
+    MeasureTheory.Filtration.memLp_limitProcess_of_eLpNorm_bdd
+        ∀ {Ω : Type u_2} {mΩ : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {p : ENNReal} {F : Type u_6}
+  [inst : SeminormedAddGroup F] {𝓕 : MeasureTheory.Filtration ℕ mΩ} {X : ℕ → Ω → F},
+  (∀ (n : ℕ), MeasureTheory.AEStronglyMeasurable (X n) P) →
+    ⨆ n, MeasureTheory.eLpNorm (X n) p P < ⊤ → MeasureTheory.MemLp (MeasureTheory.Filtration.limitProcess X 𝓕 P) p P
+        -> ∀ {Ω : Type u_2} {mΩ : MeasurableSpace Ω} {P : MeasureTheory.Measure Ω} {p : ENNReal} {F : Type u_6}
+  [inst : SeminormedAddGroup F] {𝓕 : MeasureTheory.Filtration ℕ mΩ} {X : ℕ → Ω → F},
+  (∀ (n : ℕ), MeasureTheory.AEStronglyMeasurable (X n) P) →
+    ⨆ n, MeasureTheory.eLpNorm (X n) p P < ⊤ →
+      p ≠ 0 → MeasureTheory.MemLp (MeasureTheory.Filtration.limitProcess X 𝓕 P) p P
+    MeasureTheory.Lp.ae_eq_of_forall_setIntegral_eq
+        ∀ {α : Type u_1} {E : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {p : ENNReal} (f g : ↥(MeasureTheory.Lp E p μ)),
+  p ≠ 0 →
+    p ≠ ⊤ →
+      (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑f) s μ) →
+        (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑g) s μ) →
+          (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → ∫ (x : α) in s, ↑↑f x ∂μ = ∫ (x : α) in s, ↑↑g x ∂μ) →
+            ↑↑f =ᵐ[μ] ↑↑g
+        -> ∀ {α : Type u_1} {E : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {p : ENNReal} (f g : ↥(MeasureTheory.Lp E p μ)),
+  p ≠ ⊤ →
+    (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑f) s μ) →
+      (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑g) s μ) →
+        (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → ∫ (x : α) in s, ↑↑f x ∂μ = ∫ (x : α) in s, ↑↑g x ∂μ) → ↑↑f =ᵐ[μ] ↑↑g
+    MeasureTheory.Lp.ae_eq_of_forall_setIntegral_eq'
+        ∀ {α : Type u_1} {E' : Type u_2} (𝕜 : Type u_4) {p : ENNReal} {m m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : RCLike 𝕜] [inst_1 : NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [CompleteSpace E']
+  [inst : NormedSpace ℝ E'],
+  m ≤ m0 →
+    ∀ (f g : ↥(MeasureTheory.Lp E' p μ)),
+      p ≠ 0 →
+        p ≠ ⊤ →
+          (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑f) s μ) →
+            (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑g) s μ) →
+              (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → ∫ (x : α) in s, ↑↑f x ∂μ = ∫ (x : α) in s, ↑↑g x ∂μ) →
+                MeasureTheory.AEStronglyMeasurable (↑↑f) μ → MeasureTheory.AEStronglyMeasurable (↑↑g) μ → ↑↑f =ᵐ[μ] ↑↑g
+        -> ∀ {α : Type u_1} {E' : Type u_2} (𝕜 : Type u_4) {p : ENNReal} {m m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : RCLike 𝕜] [inst_1 : NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [CompleteSpace E']
+  [inst : NormedSpace ℝ E'],
+  m ≤ m0 →
+    ∀ (f g : ↥(MeasureTheory.Lp E' p μ)),
+      p ≠ ⊤ →
+        (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑f) s μ) →
+          (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑g) s μ) →
+            (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → ∫ (x : α) in s, ↑↑f x ∂μ = ∫ (x : α) in s, ↑↑g x ∂μ) →
+              MeasureTheory.AEStronglyMeasurable (↑↑f) μ → MeasureTheory.AEStronglyMeasurable (↑↑g) μ → ↑↑f =ᵐ[μ] ↑↑g
+    MeasureTheory.Lp.ae_eq_zero_of_forall_setIntegral_eq_zero
+        ∀ {α : Type u_1} {E : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {p : ENNReal} (f : ↥(MeasureTheory.Lp E p μ)),
+  p ≠ 0 →
+    p ≠ ⊤ →
+      (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑f) s μ) →
+        (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → ∫ (x : α) in s, ↑↑f x ∂μ = 0) → ↑↑f =ᵐ[μ] 0
+        -> ∀ {α : Type u_1} {E : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {p : ENNReal} (f : ↥(MeasureTheory.Lp E p μ)),
+  p ≠ ⊤ →
+    (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑f) s μ) →
+      (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → ∫ (x : α) in s, ↑↑f x ∂μ = 0) → ↑↑f =ᵐ[μ] 0
+    MeasureTheory.Lp.ae_eq_zero_of_forall_setIntegral_eq_zero'
+        ∀ {α : Type u_1} {E' : Type u_2} (𝕜 : Type u_4) {p : ENNReal} {m m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : RCLike 𝕜] [inst_1 : NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [CompleteSpace E']
+  [inst : NormedSpace ℝ E'],
+  m ≤ m0 →
+    ∀ (f : ↥(MeasureTheory.Lp E' p μ)),
+      p ≠ 0 →
+        p ≠ ⊤ →
+          (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑f) s μ) →
+            (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → ∫ (x : α) in s, ↑↑f x ∂μ = 0) →
+              MeasureTheory.AEStronglyMeasurable (↑↑f) μ → ↑↑f =ᵐ[μ] 0
+        -> ∀ {α : Type u_1} {E' : Type u_2} (𝕜 : Type u_4) {p : ENNReal} {m m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : RCLike 𝕜] [inst_1 : NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [CompleteSpace E']
+  [inst : NormedSpace ℝ E'],
+  m ≤ m0 →
+    ∀ (f : ↥(MeasureTheory.Lp E' p μ)),
+      p ≠ ⊤ →
+        (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑f) s μ) →
+          (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → ∫ (x : α) in s, ↑↑f x ∂μ = 0) →
+            MeasureTheory.AEStronglyMeasurable (↑↑f) μ → ↑↑f =ᵐ[μ] 0
+    MeasureTheory.Lp.coeFn_mk
+        ∀ {α : Type u_1} {E : Type u_4} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup E] {f : α →ₘ[μ] E} (hf : MeasureTheory.eLpNorm (↑f) p μ < ⊤), ↑↑⟨f, hf⟩ = ↑f
+        -> ∀ {α : Type u_1} {E : Type u_4} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup E] {f : α →ₘ[μ] E} (hf : MeasureTheory.inhmgELpNorm (↑f) p μ < ⊤), ↑↑⟨f, hf⟩ = ↑f
+    MeasureTheory.Lp.coe_mk
+        ∀ {α : Type u_1} {E : Type u_4} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup E] {f : α →ₘ[μ] E} (hf : MeasureTheory.eLpNorm (↑f) p μ < ⊤), ↑⟨f, hf⟩ = f
+        -> ∀ {α : Type u_1} {E : Type u_4} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup E] {f : α →ₘ[μ] E} (hf : MeasureTheory.inhmgELpNorm (↑f) p μ < ⊤), ↑⟨f, hf⟩ = f
+    MeasureTheory.Lp.finStronglyMeasurable
+        ∀ {α : Type u_1} {G : Type u_2} {p : ENNReal} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup G] (f : ↥(MeasureTheory.Lp G p μ)),
+  p ≠ 0 → p ≠ ⊤ → MeasureTheory.FinStronglyMeasurable (↑↑f) μ
+        -> ∀ {α : Type u_1} {G : Type u_2} {p : ENNReal} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup G] (f : ↥(MeasureTheory.Lp G p μ)), p ≠ ⊤ → MeasureTheory.FinStronglyMeasurable (↑↑f) μ
+    MeasureTheory.Lp.simpleFunc.induction
+        ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {p : ENNReal}
+  {μ : MeasureTheory.Measure α},
+  p ≠ 0 →
+    p ≠ ⊤ →
+      ∀ {P : ↥(MeasureTheory.Lp.simpleFunc E p μ) → Prop},
+        (∀ (c : E) {s : Set α} (hs : MeasurableSet s) (hμs : μ s < ⊤),
+            P (MeasureTheory.Lp.simpleFunc.indicatorConst p hs ⋯ c)) →
+          (∀ ⦃f g : MeasureTheory.SimpleFunc α E⦄ (hf : MeasureTheory.MemLp (⇑f) p μ)
+              (hg : MeasureTheory.MemLp (⇑g) p μ),
+              Disjoint (Function.support ⇑f) (Function.support ⇑g) →
+                P (f.toLp hf) → P (g.toLp hg) → P (f.toLp hf + g.toLp hg)) →
+            ∀ (f : ↥(MeasureTheory.Lp.simpleFunc E p μ)), P f
+        -> ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {p : ENNReal}
+  {μ : MeasureTheory.Measure α},
+  p ≠ ⊤ →
+    ∀ {P : ↥(MeasureTheory.Lp.simpleFunc E p μ) → Prop},
+      (∀ (c : E) {s : Set α} (hs : MeasurableSet s) (hμs : μ s < ⊤),
+          P (MeasureTheory.Lp.simpleFunc.indicatorConst p hs ⋯ c)) →
+        (∀ ⦃f g : MeasureTheory.SimpleFunc α E⦄ (hf : MeasureTheory.MemLp (⇑f) p μ) (hg : MeasureTheory.MemLp (⇑g) p μ),
+            Disjoint (Function.support ⇑f) (Function.support ⇑g) →
+              P (f.toLp hf) → P (g.toLp hg) → P (f.toLp hf + g.toLp hg)) →
+          ∀ (f : ↥(MeasureTheory.Lp.simpleFunc E p μ)), P f
+    MeasureTheory.MemLp.aefinStronglyMeasurable
+        ∀ {α : Type u_1} {G : Type u_2} {p : ENNReal} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup G] {f : α → G},
+  MeasureTheory.MemLp f p μ → p ≠ 0 → p ≠ ⊤ → MeasureTheory.AEFinStronglyMeasurable f μ
+        -> ∀ {α : Type u_1} {G : Type u_2} {p : ENNReal} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup G] {f : α → G},
+  MeasureTheory.MemLp f p μ → p ≠ ⊤ → MeasureTheory.AEFinStronglyMeasurable f μ
+    MeasureTheory.MemLp.eNorm_rpow_div
+        ∀ {α : Type u_1} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α} {ε : Type u_6}
+  [inst : TopologicalSpace ε] [inst_1 : ContinuousENorm ε] {f : α → ε},
+  MeasureTheory.MemLp f p μ → ∀ (q : ENNReal), MeasureTheory.MemLp (fun x => ‖f x‖ₑ ^ q.toReal) (p / q) μ
+        -> ∀ {α : Type u_1} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α} {ε : Type u_6}
+  [inst : TopologicalSpace ε] [inst_1 : ContinuousENorm ε] {f : α → ε},
+  MeasureTheory.MemLp f p μ →
+    ∀ {q : ENNReal}, (p = 0 → q ≠ 0) → q ≠ ⊤ → MeasureTheory.MemLp (fun x => ‖f x‖ₑ ^ q.toReal) (p / q) μ
+    MeasureTheory.MemLp.enorm_rpow_div
+        ∀ {α : Type u_1} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α} {ε : Type u_6}
+  [inst : TopologicalSpace ε] [inst_1 : ContinuousENorm ε] {f : α → ε},
+  MeasureTheory.MemLp f p μ → ∀ (q : ENNReal), MeasureTheory.MemLp (fun x => ‖f x‖ₑ ^ q.toReal) (p / q) μ
+        -> ∀ {α : Type u_1} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α} {ε : Type u_6}
+  [inst : TopologicalSpace ε] [inst_1 : ContinuousENorm ε] {f : α → ε},
+  MeasureTheory.MemLp f p μ →
+    ∀ {q : ENNReal}, (p = 0 → q ≠ 0) → q ≠ ⊤ → MeasureTheory.MemLp (fun x => ‖f x‖ₑ ^ q.toReal) (p / q) μ
+    MeasureTheory.MemLp.finStronglyMeasurable_of_stronglyMeasurable
+        ∀ {α : Type u_1} {G : Type u_2} {p : ENNReal} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup G] {f : α → G},
+  MeasureTheory.MemLp f p μ →
+    MeasureTheory.StronglyMeasurable f → p ≠ 0 → p ≠ ⊤ → MeasureTheory.FinStronglyMeasurable f μ
+        -> ∀ {α : Type u_1} {G : Type u_2} {p : ENNReal} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup G] {f : α → G},
+  MeasureTheory.MemLp f p μ → MeasureTheory.StronglyMeasurable f → p ≠ ⊤ → MeasureTheory.FinStronglyMeasurable f μ
+    MeasureTheory.MemLp.norm_rpow_div
+        ∀ {α : Type u_1} {E : Type u_4} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup E] {f : α → E},
+  MeasureTheory.MemLp f p μ → ∀ (q : ENNReal), MeasureTheory.MemLp (fun x => ‖f x‖ ^ q.toReal) (p / q) μ
+        -> ∀ {α : Type u_1} {E : Type u_4} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup E] {f : α → E},
+  MeasureTheory.MemLp f p μ →
+    ∀ {q : ENNReal}, (p = 0 → q ≠ 0) → q ≠ ⊤ → MeasureTheory.MemLp (fun x => ‖f x‖ ^ q.toReal) (p / q) μ
+    MeasureTheory.SimpleFunc.measure_lt_top_of_memLp_indicator
+        ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal},
+  p ≠ 0 →
+    p ≠ ⊤ →
+      ∀ {c : E},
+        c ≠ 0 →
+          ∀ {s : Set α} (hs : MeasurableSet s),
+            MeasureTheory.MemLp
+                (⇑(MeasureTheory.SimpleFunc.piecewise s hs (MeasureTheory.SimpleFunc.const α c)
+                    (MeasureTheory.SimpleFunc.const α 0)))
+                p μ →
+              μ s < ⊤
+        -> ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal},
+  p ≠ ⊤ →
+    ∀ {c : E},
+      c ≠ 0 →
+        ∀ {s : Set α} (hs : MeasurableSet s),
+          MeasureTheory.MemLp
+              (⇑(MeasureTheory.SimpleFunc.piecewise s hs (MeasureTheory.SimpleFunc.const α c)
+                  (MeasureTheory.SimpleFunc.const α 0)))
+              p μ →
+            μ s < ⊤
+    MeasureTheory.SimpleFunc.measure_preimage_lt_top_of_memLp
+        ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal},
+  p ≠ 0 →
+    p ≠ ⊤ → ∀ (f : MeasureTheory.SimpleFunc α E), MeasureTheory.MemLp (⇑f) p μ → ∀ (y : E), y ≠ 0 → μ (⇑f ⁻¹' {y}) < ⊤
+        -> ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal},
+  p ≠ ⊤ → ∀ (f : MeasureTheory.SimpleFunc α E), MeasureTheory.MemLp (⇑f) p μ → ∀ (y : E), y ≠ 0 → μ (⇑f ⁻¹' {y}) < ⊤
+    MeasureTheory.SimpleFunc.measure_support_lt_top_of_memLp
+        ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal} (f : MeasureTheory.SimpleFunc α E),
+  MeasureTheory.MemLp (⇑f) p μ → p ≠ 0 → p ≠ ⊤ → μ (Function.support ⇑f) < ⊤
+        -> ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal} (f : MeasureTheory.SimpleFunc α E), MeasureTheory.MemLp (⇑f) p μ → p ≠ ⊤ → μ (Function.support ⇑f) < ⊤
+    MeasureTheory.SimpleFunc.memLp_iff
+        ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal} {f : MeasureTheory.SimpleFunc α E},
+  p ≠ 0 → p ≠ ⊤ → (MeasureTheory.MemLp (⇑f) p μ ↔ ∀ (y : E), y ≠ 0 → μ (⇑f ⁻¹' {y}) < ⊤)
+        -> ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal} {f : MeasureTheory.SimpleFunc α E},
+  p ≠ ⊤ → (MeasureTheory.MemLp (⇑f) p μ ↔ ∀ (y : E), y ≠ 0 → μ (⇑f ⁻¹' {y}) < ⊤)
+    MeasureTheory.SimpleFunc.memLp_iff_finMeasSupp
+        ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal} {f : MeasureTheory.SimpleFunc α E}, p ≠ 0 → p ≠ ⊤ → (MeasureTheory.MemLp (⇑f) p μ ↔ f.FinMeasSupp μ)
+        -> ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal} {f : MeasureTheory.SimpleFunc α E}, p ≠ ⊤ → (MeasureTheory.MemLp (⇑f) p μ ↔ f.FinMeasSupp μ)
+    MeasureTheory.SimpleFunc.memLp_iff_integrable
+        ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal} {f : MeasureTheory.SimpleFunc α E},
+  p ≠ 0 → p ≠ ⊤ → (MeasureTheory.MemLp (⇑f) p μ ↔ MeasureTheory.Integrable (⇑f) μ)
+        -> ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal} {f : MeasureTheory.SimpleFunc α E},
+  p ≠ ⊤ → (MeasureTheory.MemLp (⇑f) p μ ↔ MeasureTheory.Integrable (⇑f) μ)
+    MeasureTheory.Submartingale.memLp_limitProcess
+        ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} {ℱ : MeasureTheory.Filtration ℕ m0}
+  {f : ℕ → Ω → ℝ} {p : ENNReal},
+  MeasureTheory.Submartingale f ℱ μ →
+    ⨆ n, MeasureTheory.eLpNorm (f n) p μ < ⊤ → MeasureTheory.MemLp (MeasureTheory.Filtration.limitProcess f ℱ μ) p μ
+        -> ∀ {Ω : Type u_1} {m0 : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω} {ℱ : MeasureTheory.Filtration ℕ m0}
+  {f : ℕ → Ω → ℝ} {p : ENNReal},
+  MeasureTheory.Submartingale f ℱ μ →
+    ⨆ n, MeasureTheory.eLpNorm (f n) p μ < ⊤ →
+      p ≠ 0 → MeasureTheory.MemLp (MeasureTheory.Filtration.limitProcess f ℱ μ) p μ
+    MeasureTheory.UniformIntegrable.memLp
+        ∀ {α : Type u_1} {β : Type u_2} {ι : Type u_3} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup β] {f : ι → α → β} {p : ENNReal},
+  MeasureTheory.UniformIntegrable f p μ → ∀ (i : ι), MeasureTheory.MemLp (f i) p μ
+        -> ∀ {α : Type u_1} {β : Type u_2} {ι : Type u_3} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : NormedAddCommGroup β] {f : ι → α → β} {p : ENNReal},
+  MeasureTheory.UniformIntegrable f p μ → p ≠ 0 → ∀ (i : ι), MeasureTheory.MemLp (f i) p μ
+    MeasureTheory.UniformIntegrable.memLp_of_ae_tendsto
+        ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : NormedAddCommGroup β]
+  {p : ENNReal} {κ : Type u_4} {u : Filter κ} [u.NeBot] [u.IsCountablyGenerated] {f : κ → α → β} {g : α → β},
+  MeasureTheory.UniformIntegrable f p μ →
+    (∀ᵐ (x : α) ∂μ, Filter.Tendsto (fun n => f n x) u (nhds (g x))) → MeasureTheory.MemLp g p μ
+        -> ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : NormedAddCommGroup β]
+  {p : ENNReal} {κ : Type u_4} {u : Filter κ} [u.NeBot] [u.IsCountablyGenerated] {f : κ → α → β} {g : α → β},
+  MeasureTheory.UniformIntegrable f p μ →
+    (∀ᵐ (x : α) ∂μ, Filter.Tendsto (fun n => f n x) u (nhds (g x))) → p ≠ 0 → MeasureTheory.MemLp g p μ
+    MeasureTheory.UniformIntegrable.memLp_of_tendstoInMeasure
+        ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : NormedAddCommGroup β]
+  {p : ENNReal} {κ : Type u_4} {u : Filter κ} [u.NeBot] [u.IsCountablyGenerated] {f : κ → α → β} {g : α → β},
+  MeasureTheory.UniformIntegrable f p μ → MeasureTheory.TendstoInMeasure μ f u g → MeasureTheory.MemLp g p μ
+        -> ∀ {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : NormedAddCommGroup β]
+  {p : ENNReal} {κ : Type u_4} {u : Filter κ} [u.NeBot] [u.IsCountablyGenerated] {f : κ → α → β} {g : α → β},
+  MeasureTheory.UniformIntegrable f p μ → MeasureTheory.TendstoInMeasure μ f u g → p ≠ 0 → MeasureTheory.MemLp g p μ
+    MeasureTheory.eLpNorm_add_lt_top
+        ∀ {α : Type u_1} {ε : Type u_3} {m : MeasurableSpace α} [inst : TopologicalSpace ε] [inst_1 : ESeminormedAddMonoid ε]
+  {p : ENNReal} {μ : MeasureTheory.Measure α} {f g : α → ε} [ContinuousAdd ε],
+  MeasureTheory.MemLp f p μ → MeasureTheory.MemLp g p μ → MeasureTheory.eLpNorm (f + g) p μ < ⊤
+        -> ∀ {α : Type u_1} {ε : Type u_3} {m : MeasurableSpace α} [inst : TopologicalSpace ε] [inst_1 : ESeminormedAddMonoid ε]
+  {p : ENNReal} {μ : MeasureTheory.Measure α} {f g : α → ε} [ContinuousAdd ε],
+  MeasureTheory.eLpNorm f p μ < ⊤ → MeasureTheory.eLpNorm g p μ < ⊤ → MeasureTheory.eLpNorm (f + g) p μ < ⊤
+    MeasureTheory.lpMeas.ae_eq_zero_of_forall_setIntegral_eq_zero
+        ∀ {α : Type u_1} {E' : Type u_2} {𝕜 : Type u_4} {p : ENNReal} {m m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : RCLike 𝕜] [inst_1 : NormedAddCommGroup E'] [inst_2 : InnerProductSpace 𝕜 E'] [CompleteSpace E']
+  [inst_4 : NormedSpace ℝ E'],
+  m ≤ m0 →
+    ∀ (f : ↥(MeasureTheory.lpMeas E' 𝕜 m p μ)),
+      p ≠ 0 →
+        p ≠ ⊤ →
+          (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑↑f) s μ) →
+            (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → ∫ (x : α) in s, ↑↑↑f x ∂μ = 0) → ↑↑↑f =ᵐ[μ] 0
+        -> ∀ {α : Type u_1} {E' : Type u_2} {𝕜 : Type u_4} {p : ENNReal} {m m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  [inst : RCLike 𝕜] [inst_1 : NormedAddCommGroup E'] [inst_2 : InnerProductSpace 𝕜 E'] [CompleteSpace E']
+  [inst_4 : NormedSpace ℝ E'],
+  m ≤ m0 →
+    ∀ (f : ↥(MeasureTheory.lpMeas E' 𝕜 m p μ)),
+      p ≠ ⊤ →
+        (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → MeasureTheory.IntegrableOn (↑↑↑f) s μ) →
+          (∀ (s : Set α), MeasurableSet s → μ s < ⊤ → ∫ (x : α) in s, ↑↑↑f x ∂μ = 0) → ↑↑↑f =ᵐ[μ] 0
+    MeasureTheory.lpMeas.ae_fin_strongly_measurable'
+        ∀ {α : Type u_1} {F : Type u_2} {𝕜 : Type u_3} {p : ENNReal} [inst : RCLike 𝕜] [inst_1 : NormedAddCommGroup F]
+  [inst_2 : NormedSpace 𝕜 F] {m m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} (hm : m ≤ m0)
+  (f : ↥(MeasureTheory.lpMeas F 𝕜 m p μ)),
+  p ≠ 0 → p ≠ ⊤ → ∃ g, MeasureTheory.FinStronglyMeasurable g (μ.trim hm) ∧ ↑↑↑f =ᵐ[μ] g
+        -> ∀ {α : Type u_1} {F : Type u_2} {𝕜 : Type u_3} {p : ENNReal} [inst : RCLike 𝕜] [inst_1 : NormedAddCommGroup F]
+  [inst_2 : NormedSpace 𝕜 F] {m m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} (hm : m ≤ m0)
+  (f : ↥(MeasureTheory.lpMeas F 𝕜 m p μ)), p ≠ ⊤ → ∃ g, MeasureTheory.FinStronglyMeasurable g (μ.trim hm) ∧ ↑↑↑f =ᵐ[μ] g
+    MeasureTheory.memLp_const_iff
+        ∀ {α : Type u_1} {E : Type u_5} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : NormedAddCommGroup E]
+  {p : ENNReal} {c : E}, p ≠ 0 → p ≠ ⊤ → (MeasureTheory.MemLp (fun x => c) p μ ↔ c = 0 ∨ μ Set.univ < ⊤)
+        -> ∀ {α : Type u_1} {E : Type u_5} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : NormedAddCommGroup E]
+  {p : ENNReal} {c : E}, p ≠ ⊤ → (MeasureTheory.MemLp (fun x => c) p μ ↔ c = 0 ∨ μ Set.univ < ⊤)
+    MeasureTheory.memLp_const_iff_eNorm
+        ∀ {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : ENorm ε]
+  [inst_1 : TopologicalSpace ε] {p : ENNReal} {c : ε},
+  ‖c‖ₑ ≠ ⊤ → p ≠ 0 → p ≠ ⊤ → (MeasureTheory.MemLp (fun x => c) p μ ↔ ‖c‖ₑ = 0 ∨ μ Set.univ < ⊤)
+        -> ∀ {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : ENorm ε]
+  [inst_1 : TopologicalSpace ε] {p : ENNReal} {c : ε},
+  ‖c‖ₑ ≠ ⊤ → p ≠ ⊤ → (MeasureTheory.MemLp (fun x => c) p μ ↔ ‖c‖ₑ = 0 ∨ μ Set.univ < ⊤)
+    MeasureTheory.memLp_const_iff_enorm
+        ∀ {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : ENorm ε]
+  [inst_1 : TopologicalSpace ε] {p : ENNReal} {c : ε},
+  ‖c‖ₑ ≠ ⊤ → p ≠ 0 → p ≠ ⊤ → (MeasureTheory.MemLp (fun x => c) p μ ↔ ‖c‖ₑ = 0 ∨ μ Set.univ < ⊤)
+        -> ∀ {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : ENorm ε]
+  [inst_1 : TopologicalSpace ε] {p : ENNReal} {c : ε},
+  ‖c‖ₑ ≠ ⊤ → p ≠ ⊤ → (MeasureTheory.MemLp (fun x => c) p μ ↔ ‖c‖ₑ = 0 ∨ μ Set.univ < ⊤)
+    MeasureTheory.memLp_id_of_self_sub_integral
+        ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {mE : MeasurableSpace E} {μ : MeasureTheory.Measure E}
+  [inst_1 : NormedSpace ℝ E] {p : ENNReal},
+  MeasureTheory.MemLp (fun x => x - ∫ (y : E), y ∂μ) p μ → MeasureTheory.MemLp id p μ
+        -> ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {mE : MeasurableSpace E} {μ : MeasureTheory.Measure E}
+  [inst_1 : NormedSpace ℝ E] [BorelSpace E] {p : ENNReal},
+  MeasureTheory.MemLp (fun x => x - ∫ (y : E), y ∂μ) p μ → MeasureTheory.MemLp id p μ
+    MeasureTheory.memLp_iff
+        ∀ {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α} {p : ENNReal} [inst : ENorm ε] {μ : MeasureTheory.Measure α}
+  [inst_1 : TopologicalSpace ε] {f : α → ε}, MeasureTheory.MemLp f p μ ↔ MeasureTheory.eLpNorm f p μ < ⊤
+        -> ∀ {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α} {p : ENNReal} [inst : ENorm ε] [inst_1 : TopologicalSpace ε]
+  {μ : MeasureTheory.Measure α} {f : α → ε}, MeasureTheory.MemLp f p μ ↔ MeasureTheory.inhmgELpNorm f p μ < ⊤
+    ProbabilityTheory.Kernel.HasSubgaussianMGF.isFiniteMeasure  [its old statement is now ProbabilityTheory.Kernel.HasSubgaussianMGF.ae_isFiniteMeasure]
+        ∀ {Ω : Type u_1} {Ω' : Type u_2} {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'} {ν : MeasureTheory.Measure Ω'}
+  {κ : ProbabilityTheory.Kernel Ω' Ω} {X : Ω → ℝ} {c : NNReal},
+  ProbabilityTheory.Kernel.HasSubgaussianMGF X c κ ν → ∀ᵐ (ω' : Ω') ∂ν, MeasureTheory.IsFiniteMeasure (κ ω')
+        -> ∀ {Ω : Type u_1} {Ω' : Type u_2} {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'} {ν : MeasureTheory.Measure Ω'}
+  {κ : ProbabilityTheory.Kernel Ω' Ω} {X : Ω → ℝ} {c : NNReal},
+  ProbabilityTheory.Kernel.HasSubgaussianMGF X c κ ν → MeasureTheory.IsFiniteMeasure (ν.bind ⇑κ)
+    SchwartzMap.coeFn_toLp
+        ∀ {E : Type u_5} {F : Type u_6} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]
+  [inst_3 : NormedSpace ℝ F] [inst_4 : MeasurableSpace E] [inst_5 : OpensMeasurableSpace E]
+  [inst_6 : SecondCountableTopologyEither E F] (f : SchwartzMap E F) (p : ENNReal)
+  (μ : autoParam (MeasureTheory.Measure E) SchwartzMap.coeFn_toLp._auto_1) [hμ : μ.HasTemperateGrowth],
+  ↑↑(f.toLp p μ) =ᵐ[μ] ⇑f
+        -> ∀ {E : Type u_5} {F : Type u_6} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]
+  [inst_3 : NormedSpace ℝ F] [inst_4 : MeasurableSpace E] [inst_5 : OpensMeasurableSpace E]
+  [inst_6 : SecondCountableTopologyEither E F] (f : SchwartzMap E F) {p : ENNReal},
+  p ≠ 0 →
+    ∀ (μ : autoParam (MeasureTheory.Measure E) SchwartzMap.coeFn_toLp._auto_1) [hμ : μ.HasTemperateGrowth],
+      ↑↑(f.toLp p μ) =ᵐ[μ] ⇑f
+    SchwartzMap.injective_toLp
+        ∀ {E : Type u_5} {F : Type u_6} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]
+  [inst_3 : NormedSpace ℝ F] [inst_4 : MeasurableSpace E] [inst_5 : OpensMeasurableSpace E]
+  [inst_6 : SecondCountableTopologyEither E F] (p : ENNReal)
+  (μ : autoParam (MeasureTheory.Measure E) SchwartzMap.injective_toLp._auto_1) [hμ : μ.HasTemperateGrowth]
+  [μ.IsOpenPosMeasure], Function.Injective fun f => f.toLp p μ
+        -> ∀ {E : Type u_5} {F : Type u_6} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]
+  [inst_3 : NormedSpace ℝ F] [inst_4 : MeasurableSpace E] [inst_5 : OpensMeasurableSpace E]
+  [inst_6 : SecondCountableTopologyEither E F] {p : ENNReal},
+  p ≠ 0 →
+    ∀ (μ : autoParam (MeasureTheory.Measure E) SchwartzMap.injective_toLp._auto_1) [hμ : μ.HasTemperateGrowth]
+      [μ.IsOpenPosMeasure], Function.Injective fun f => f.toLp p μ
+    SchwartzMap.memLp
+        ∀ {E : Type u_5} {F : Type u_6} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]
+  [inst_3 : NormedSpace ℝ F] [inst_4 : MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopologyEither E F]
+  (f : SchwartzMap E F) (p : ENNReal) (μ : autoParam (MeasureTheory.Measure E) SchwartzMap.memLp._auto_1)
+  [hμ : μ.HasTemperateGrowth], MeasureTheory.MemLp (⇑f) p μ
+        -> ∀ {E : Type u_5} {F : Type u_6} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]
+  [inst_3 : NormedSpace ℝ F] [inst_4 : MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopologyEither E F]
+  (f : SchwartzMap E F) (p : ENNReal),
+  p ≠ 0 →
+    ∀ (μ : autoParam (MeasureTheory.Measure E) SchwartzMap.memLp._auto_1) [hμ : μ.HasTemperateGrowth],
+      MeasureTheory.MemLp (⇑f) p μ
+    SchwartzMap.norm_toLp
+        ∀ {E : Type u_5} {F : Type u_6} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]
+  [inst_3 : NormedSpace ℝ F] [inst_4 : MeasurableSpace E] [inst_5 : OpensMeasurableSpace E]
+  [inst_6 : SecondCountableTopologyEither E F] {f : SchwartzMap E F} {p : ENNReal} {μ : MeasureTheory.Measure E}
+  [hμ : μ.HasTemperateGrowth], ‖f.toLp p μ‖ = (MeasureTheory.eLpNorm (⇑f) p μ).toReal
+        -> ∀ {E : Type u_5} {F : Type u_6} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]
+  [inst_3 : NormedSpace ℝ F] [inst_4 : MeasurableSpace E] [inst_5 : OpensMeasurableSpace E]
+  [inst_6 : SecondCountableTopologyEither E F] {f : SchwartzMap E F} {p : ENNReal},
+  p ≠ 0 →
+    ∀ {μ : MeasureTheory.Measure E} [hμ : μ.HasTemperateGrowth], ‖f.toLp p μ‖ = (MeasureTheory.eLpNorm (⇑f) p μ).toReal
+
+arguments reordered under the same name (T3r): 2
+    MeasureTheory.MemLp.aemeasurable  [`[TopologicalSpace ε]` now before `{μ : MeasureTheory.Measure α}`; explicit arguments keep their order]
+    MeasureTheory.MemLp.aestronglyMeasurable  [`[TopologicalSpace ε]` now before `{μ : MeasureTheory.Measure α}`; explicit arguments keep their order]
+
+definition bodies changed: 3
+    MeasureTheory.Lp
+    MeasureTheory.MemLp
+    SchwartzMap.toLp
+
+newly deprecated: 4
+    MeasureTheory.MemLp.of_le_mul'  [alias → MeasureTheory.MemLp.of_eNorm_le_mul (existing name)]
+    MeasureTheory.SimpleFunc.memLp_zero  [alias → MeasureTheory.SimpleFunc.memLp_iff (existing name)]
+        ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E]
+  (f : MeasureTheory.SimpleFunc α E) (μ : MeasureTheory.Measure α), MeasureTheory.MemLp (⇑f) 0 μ
+        -> ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E] {μ : MeasureTheory.Measure α}
+  {p : ENNReal} {f : MeasureTheory.SimpleFunc α E},
+  p ≠ ⊤ → (MeasureTheory.MemLp (⇑f) p μ ↔ ∀ (y : E), y ≠ 0 → μ (⇑f ⁻¹' {y}) < ⊤)
+    MeasureTheory.memLp_zero_iff_aestronglyMeasurable  [alias → MeasureTheory.memLp_zero_iff (new name)]
+        ∀ {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : ENorm ε]
+  [inst_1 : TopologicalSpace ε] {f : α → ε}, MeasureTheory.MemLp f 0 μ ↔ MeasureTheory.AEStronglyMeasurable f μ
+        -> ∀ {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : ENorm ε]
+  [inst_1 : TopologicalSpace ε] {f : α → ε},
+  MeasureTheory.MemLp f 0 μ ↔ MeasureTheory.AEStronglyMeasurable f μ ∧ μ (Function.support fun x => ‖f x‖ₑ) < ⊤
+    MeasureTheory.mem_Lp_iff_eLpNorm_lt_top  [new deprecated alias → MeasureTheory.memLp_iff_eLpNorm_of_ne_zero]
+
+new declarations: 59
+    ENNReal.HolderTriple.zero_iff
+    MeasurableEmbedding.inhmgELpNorm_map_measure
+    MeasureTheory.AEEqFun.inhmgELpNorm_compMeasurePreserving
+    MeasureTheory.AEEqFun.inhmgELpNorm_star
+    MeasureTheory.Lp.inhmgELpNorm_lt_top
+    MeasureTheory.Lp.inhmgELpNorm_ne_top
+    MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top_of_ne_zero
+    MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top_of_pos
+    MeasureTheory.Lp.mem_Lp_iff_inhmgELpNorm_lt_top
+    MeasureTheory.MemLp.inhmgELpNorm_mk_lt_top
+    MeasureTheory.MemLp.measure_support_lt_top
+    MeasureTheory.UniformIntegrable.eLpNorm_lt_top
+    MeasureTheory.aestronglyMeasurable_inv_iff
+    MeasureTheory.aestronglyMeasurable_inv_iff₀
+    MeasureTheory.aestronglyMeasurable_neg_iff  [generated from MeasureTheory.aestronglyMeasurable_inv_iff]
+    MeasureTheory.aestronglyMeasurable_of_eLpNorm_lt_top
+    MeasureTheory.fun_aestronglyMeasurable_inv_iff
+    MeasureTheory.fun_aestronglyMeasurable_inv_iff₀
+    MeasureTheory.fun_aestronglyMeasurable_neg_iff  [generated from MeasureTheory.fun_aestronglyMeasurable_inv_iff]
+    MeasureTheory.inhmgELpNorm_aeeqFun
+    MeasureTheory.inhmgELpNorm_comp_measurePreserving
+    MeasureTheory.inhmgELpNorm_congr_ae
+    MeasureTheory.inhmgELpNorm_congr_eNorm_ae
+    MeasureTheory.inhmgELpNorm_congr_nnNorm_ae
+    MeasureTheory.inhmgELpNorm_congr_norm_ae
+    MeasureTheory.inhmgELpNorm_const_lt_top_iff
+    MeasureTheory.inhmgELpNorm_const_lt_top_iff_eNorm
+    MeasureTheory.inhmgELpNorm_eNorm
+    MeasureTheory.inhmgELpNorm_eq_iff_eLpNorm_eq
+    MeasureTheory.inhmgELpNorm_fun_zero
+    MeasureTheory.inhmgELpNorm_indicator_eq_inhmgELpNorm_restrict
+    MeasureTheory.inhmgELpNorm_indicator_le
+    MeasureTheory.inhmgELpNorm_le_iff_eLpNorm_le
+    MeasureTheory.inhmgELpNorm_map_measure
+    MeasureTheory.inhmgELpNorm_measure_zero
+    MeasureTheory.inhmgELpNorm_mono
+    MeasureTheory.inhmgELpNorm_mono_ae
+    MeasureTheory.inhmgELpNorm_mono_ae_real
+    MeasureTheory.inhmgELpNorm_mono_eNorm
+    MeasureTheory.inhmgELpNorm_mono_eNorm_ae
+    MeasureTheory.inhmgELpNorm_mono_measure
+    MeasureTheory.inhmgELpNorm_mono_nnNorm
+    MeasureTheory.inhmgELpNorm_mono_nnNorm_ae
+    MeasureTheory.inhmgELpNorm_mono_real
+    MeasureTheory.inhmgELpNorm_neg
+    MeasureTheory.inhmgELpNorm_norm
+    MeasureTheory.inhmgELpNorm_star
+    MeasureTheory.inhmgELpNorm_trim
+    MeasureTheory.inhmgELpNorm_trim_ae
+    MeasureTheory.inhmgELpNorm_zero
+    MeasureTheory.inhmgELpNorm_zero_le_of_ae_le_mul
+    MeasureTheory.memLp_iff_eLpNorm_of_isFiniteMeasure
+    MeasureTheory.memLp_iff_eLpNorm_of_ne_zero
+    MeasureTheory.memLp_iff_eLpNorm_of_pos
+    MeasureTheory.trim_nullMeasurableSet_eq
+    ProbabilityTheory.IdentDistrib.inhmgELpNorm_eq
+    Real.toNNReal_mul'
+    SchwartzMap.toLp_of_ne_zero
+    SchwartzMap.toLp_of_zero
+
+docstrings changed: 3
+    MeasureTheory.MemLp  [reworded]
+    SchwartzMap.memLp  [reworded]
+    SchwartzMap.toLp  [reworded]
+
+module docstrings changed: 2
+    Mathlib.MeasureTheory.Function.LpSeminorm.Defs  [changed]
+    Mathlib.MeasureTheory.Function.LpSpace.Basic  [changed]
+
+proofs changed (statement unchanged): 50
+    MeasurableEmbedding.eLpNorm_map_measure
+    MeasurableEmbedding.integrable_map_iff
+    MeasureTheory.Integrable.abs
+    MeasureTheory.Integrable.add_measure
+    MeasureTheory.Integrable.ae_convolution_exists
+    MeasureTheory.Integrable.aefinStronglyMeasurable
+    MeasureTheory.Integrable.bdd_smul
+    MeasureTheory.Integrable.const_inner
+    MeasureTheory.Integrable.convolution_integrand
+    MeasureTheory.Integrable.essSup_smul
+    MeasureTheory.Integrable.exists_boundedContinuous_lintegral_sub_le
+    MeasureTheory.Integrable.exists_hasCompactSupport_lintegral_sub_le
+    MeasureTheory.Integrable.im
+    MeasureTheory.Integrable.inf
+    MeasureTheory.Integrable.inner_const
+    MeasureTheory.Integrable.left_of_add_measure
+    MeasureTheory.Integrable.measure_eNorm_ge_lt_top
+    MeasureTheory.Integrable.ofReal
+    MeasureTheory.Integrable.of_measure_le_smul
+    MeasureTheory.Integrable.re
+    MeasureTheory.Integrable.re_im_iff
+    MeasureTheory.Integrable.right_of_add_measure
+    MeasureTheory.Integrable.smul_bdd
+    MeasureTheory.Integrable.smul_const
+    MeasureTheory.Integrable.smul_essSup
+    MeasureTheory.Integrable.smul_measure
+    MeasureTheory.Integrable.sup
+    MeasureTheory.LipschitzWith.integrable_comp_iff_of_antilipschitz
+    MeasureTheory.SimpleFunc.integrable_approxOn
+    MeasureTheory.SimpleFunc.integrable_iff
+    MeasureTheory.SimpleFunc.integrable_of_isFiniteMeasure
+    MeasureTheory.UnifTight.eventually_cofinite_indicator
+    MeasureTheory.UniformIntegrable.aestronglyMeasurable
+    MeasureTheory.UniformIntegrable.integrable_of_ae_tendsto
+    MeasureTheory.UniformIntegrable.integrable_of_tendstoInMeasure
+    MeasureTheory.eLpNorm_neg
+    MeasureTheory.integrable_map_equiv
+    MeasureTheory.integrable_map_measure
+    MeasureTheory.integrable_norm_rpow_of_le
+    MeasureTheory.integrable_toReal_of_lintegral_ne_top
+    MeasureTheory.posSemidef_matrix_measure_inter
+    MeasureTheory.summable_norm_of_tsum_eLpNorm_ne_top
+    ProbabilityTheory.IdentDistrib.integrable_snd
+    ProbabilityTheory.Kernel.integrable_density
+    ProbabilityTheory.Kernel.integrable_densityProcess
+    ProbabilityTheory.Kernel.setLIntegral_density
+    ProbabilityTheory.Kernel.tendsto_densityProcess_limitProcess
+    ProbabilityTheory.Kernel.tendsto_density_atTop_ae_of_antitone
+    ProbabilityTheory.Kernel.tendsto_density_fst_atTop_ae_of_monotone
+    ProbabilityTheory.Kernel.tendsto_eLpNorm_one_densityProcess_limitProcess
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T3r statement differs only in the order of its binders: 2
+T4 statement really changed: 37
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  declarations removed
+       59  declarations added
+       37  statements changed (T4)
+        3  values changed
+        4  deprecations changed

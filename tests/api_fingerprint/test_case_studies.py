@@ -1632,3 +1632,187 @@ class Test45526:
         assert s.warnings() == []
         assert headline(s) == ("3 declarations deprecated (3 renamed); nothing else changed "
                                "(statements and definition bodies are not compared).")
+
+
+MT = "MeasureTheory."
+SUBGAUSSIAN = "ProbabilityTheory.Kernel.HasSubgaussianMGF."
+STRAY_ALIAS = MT + "mem_Lp_iff_eLpNorm_lt_top"
+LP_LEMMA = MT + "Lp.mem_Lp_iff_eLpNorm_lt_top"
+# The three deprecated aliases of #46064 whose targets state something else, and the targets.
+ALIASED_ELSEWHERE_46064 = {
+    LP_LEMMA: MT + "Lp.mem_Lp_iff_eLpNorm_lt_top_of_ne_zero",
+    MT + "SimpleFunc.memLp_zero": MT + "SimpleFunc.memLp_iff",
+    MT + "memLp_zero_iff_aestronglyMeasurable": MT + "memLp_zero_iff",
+}
+# #46064's statements that gain a hypothesis and make an explicit argument implicit.
+MADE_IMPLICIT_46064 = {
+    MT + "MemLp.norm_rpow_div": "q", MT + "MemLp.enorm_rpow_div": "q",
+    MT + "MemLp.eNorm_rpow_div": "q", "SchwartzMap.coeFn_toLp": "p",
+    "SchwartzMap.injective_toLp": "p",
+}
+
+
+class Test46064:
+    """`chore: change the definition of MemLp to use the inhomogeneous norm`, at `b1a7aaf280d4`:
+    `MemLp` now bounds `inhmgELpNorm`, which differs from `eLpNorm` only at `p = 0`. The 4
+    items are real, and three of them no diff of names can show: a name reused for a new
+    statement, and aliases whose targets state something else. A deprecated alias under a
+    name that never existed, the first try at one of them, is listed and not flagged
+    (`46064/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("46064")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == ("mixed: statement changes + binder permutations + deprecations + "
+                             "additions + docstring changes")
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "statement": 37, "reordered": 2, "value": 3, "deprecated": 5, "added": 58,
+            "doc": 3, "mod-doc": 2, "proof": 50}
+        assert headline(d) == (
+            "37 statements changed; 2 statements with arguments reordered; 3 definition bodies "
+            "changed; 5 deprecations; 58 new declarations; 3 docstring changes; 2 module "
+            "docstring changes; 50 proofs changed.")
+        assert names_diff(d) == (62, 0)
+        assert sorted(it.name for _, it in d.warnings()) == sorted(
+            [SUBGAUSSIAN + "isFiniteMeasure", *ALIASED_ELSEWHERE_46064])
+
+    def test_a_name_reused(self, d: Delta) -> None:
+        """The old statement moved to `ae_isFiniteMeasure`, with the same type hash, and the
+        name holds a new lemma; a diff of names sees only the new name."""
+        old, new = SUBGAUSSIAN + "isFiniteMeasure", SUBGAUSSIAN + "ae_isFiniteMeasure"
+        [it] = [it for _, it in d.warnings() if it.name == old]
+        assert it.warn == f"now states something else; its old statement moved to {new}"
+        assert new not in d.base and d.head[new]["t"] == d.base[old]["t"]
+        assert "IsFiniteMeasure (ν.bind ⇑κ)" in flat(d.head[old]["s"])
+
+    def test_aliases_to_other_statements(self, d: Delta) -> None:
+        """Each old statement is false at `p = 0`, so no alias keeps it. The fifth deprecation
+        keeps its statement and is not flagged."""
+        deps = {it.name: it for it in d.items["deprecated"]}
+        for old, target in ALIASED_ELSEWHERE_46064.items():
+            assert deps[old].warn == "statement under the old name changed"
+            assert deps[old].refs == [target]
+            assert d.base[old]["t"] != d.head[target]["t"]
+        clean = MT + "MemLp.of_le_mul'"
+        assert deps[clean].warn == "" and deps[clean].refs == [MT + "MemLp.of_eNorm_le_mul"]
+        assert d.base[clean]["t"] == d.head[MT + "MemLp.of_eNorm_le_mul"]["t"]
+        assert "MeasureTheory.MemLp (⇑f) 0 μ" in flat(d.base[MT + "SimpleFunc.memLp_zero"]["s"])
+
+    def test_the_stray_alias(self, d: Delta) -> None:
+        """Written one namespace above the lemma it was meant for, under a name the base never
+        had, and pointing at a `MemLp` lemma: listed, not flagged, and nothing ties it to the
+        `Lp` lemma of the same last name."""
+        assert STRAY_ALIAS not in d.base and LP_LEMMA in d.base
+        [it] = [it for it in d.items["deprecated"] if it.name == STRAY_ALIAS]
+        assert it.note == f"new deprecated alias → {MT}memLp_iff_eLpNorm_of_ne_zero"
+        assert it.warn == ""
+        assert not any(STRAY_ALIAS in it.warn for _, it in d.warnings())
+
+    def test_statements_by_kind(self, d: Delta) -> None:
+        """19 only drop `p ≠ 0`; 8 gain a hypothesis, 2 of them past a `⨆ n, …` that
+        `statement_parts` does not read; 5 gain hypotheses and make an argument implicit; 4
+        follow the new definitions; and one name is reused."""
+        stmts = names_in(d, "statement")
+        lost = {n: removed_binders(d.base[n]["s"], d.head[n]["s"]) for n in stmts}
+        gained = {n: removed_binders(d.head[n]["s"], d.base[n]["s"]) for n in stmts}
+        only_lost = {n for n, g in lost.items() if g}
+        assert len(only_lost) == 19 and {tuple(lost[n]) for n in only_lost} == {("p ≠ 0 →",)}
+        assert {n: g for n, g in gained.items() if g} == {
+            MT + "UniformIntegrable.memLp": ["p ≠ 0 →"],
+            MT + "UniformIntegrable.memLp_of_ae_tendsto": ["p ≠ 0 →"],
+            MT + "UniformIntegrable.memLp_of_tendstoInMeasure": ["p ≠ 0 →"],
+            "SchwartzMap.memLp": ["p ≠ 0 →"], "SchwartzMap.norm_toLp": ["p ≠ 0 →"],
+            MT + "memLp_id_of_self_sub_integral": ["[BorelSpace E]"]}
+        for n in (MT + "Filtration.memLp_limitProcess_of_eLpNorm_bdd",
+                  MT + "Submartingale.memLp_limitProcess"):
+            b, h = flat(d.base[n]["s"]), flat(d.head[n]["s"])
+            assert "⨆ n," in b and h == b.replace("< ⊤ → MeasureTheory.MemLp", "< ⊤ → p ≠ 0 → "
+                                                  "MeasureTheory.MemLp")
+        for n, x in MADE_IMPLICIT_46064.items():
+            assert f"({x} : ENNReal)" in d.base[n]["s"] and f"{{{x} : ENNReal}}" in d.head[n]["s"]
+        unread = stmts - only_lost - {n for n, g in gained.items() if g}
+        assert len(unread) == 12 and set(MADE_IMPLICIT_46064) < unread
+
+    def test_the_comment_diffs_ten_statements(self) -> None:
+        """Six of the ten diffs go to statements that only drop `p ≠ 0`; the three `rpow_div`
+        lemmas, which make `q` implicit, are names only."""
+        md = (CASES / "46064" / "46064.md").read_text()
+        section = md.split("statements changed under the same name (37)")[1].split("</details>")[0]
+        assert section.count("```diff") == 10
+        for x in ("norm", "enorm", "eNorm"):
+            item = section.split(f"`MeasureTheory.MemLp.{x}_rpow_div`")[1].split("\n  * ")[0]
+            assert "```diff" not in item
+
+    def test_definitions_and_what_mentions_them(self, d: Delta) -> None:
+        """`semhash` moved for `MemLp`, `Lp` and, through `L1`, the Bochner integral, and so for
+        1,245 declarations whose type hash did not move. The report lists the definitions."""
+        assert names_in(d, "value") == {MT + "MemLp", MT + "Lp", "SchwartzMap.toLp"}
+        sb, sh = sem_rows("46064", "base"), sem_rows("46064", "head")
+        for n in (MT + "MemLp", MT + "Lp", MT + "integral"):
+            assert sb[n]["pi"] != sh[n]["pi"]
+        moved = {n for n in sb if n in sh and n in d.base and n in d.head
+                 and d.base[n]["t"] == d.head[n]["t"] and sb[n]["st"] != sh[n]["st"]}
+        assert len(moved) == 1245
+        assert not moved & (names_in(d, "statement") | names_in(d, "proof"))
+
+    def test_proofs_through_memLp(self, d: Delta) -> None:
+        """Untouched `Integrable` lemmas proved by `rw [← memLp_one_iff_integrable]`: their
+        statements hold, and their proofs cite a lemma whose hash moved."""
+        sb, sh = sem_rows("46064", "base"), sem_rows("46064", "head")
+        assert sb[MT + "memLp_one_iff_integrable"]["st"] != sh[MT + "memLp_one_iff_integrable"]["st"]
+        for n in ("abs", "inf", "sup", "re", "im", "ofReal"):
+            n = f"{MT}Integrable.{n}"
+            assert n in names_in(d, "proof") and sb[n]["st"] == sh[n]["st"]
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        """2b keeps the reused name, whose old statement another name has with the same `t`;
+        the three aliases wait for step 4, since `te` differs. 2a flags nothing."""
+        s = step_run(CASES / "46064" / "46064", "2026-11-18", step)
+        flags = [it.name for _, it in s.warnings()]
+        assert flags == ([SUBGAUSSIAN + "isFiniteMeasure"] if step == "2b" else [])
+        assert headline(s) == {
+            "2b": "1 statement changed; 5 deprecations; 58 new declarations; 3 docstring "
+                  "changes; 2 module docstring changes.",
+            "2a": "5 deprecations; 59 new declarations; 3 docstring changes; 2 module docstring "
+                  "changes."}[step]
+
+
+class Test46064At4293ee9:
+    """#46064 at `4293ee932f7d`, "add deprecations", the commit before the head. Its one item
+    the head does not have is real: `Lp.mem_Lp_iff_eLpNorm_lt_top` removed without an alias,
+    which CI's names diff showed and the next commit fixed. The same commit wrote the stray
+    alias meant for it, and nothing ties the two (`46064-4293ee9/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("46064-4293ee9")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == ("mixed: removals + statement changes + binder permutations + "
+                             "deprecations + additions + docstring changes")
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "removed": 1, "statement": 37, "reordered": 2, "value": 3, "deprecated": 4,
+            "added": 59, "doc": 3, "mod-doc": 2, "proof": 50}
+        assert names_diff(d) == (62, 1)
+
+    def test_the_removal_and_its_stray_alias(self, d: Delta) -> None:
+        flags = {it.name: it.warn for _, it in d.warnings()}
+        assert flags[LP_LEMMA] == "removed without a deprecation"
+        assert len(flags) == 4 and set(flags) - {LP_LEMMA} == (
+            {SUBGAUSSIAN + "isFiniteMeasure"} | set(ALIASED_ELSEWHERE_46064) - {LP_LEMMA})
+        [it] = [it for it in d.items["deprecated"] if it.name == STRAY_ALIAS]
+        assert it.note == f"new deprecated alias → {MT}memLp_iff_eLpNorm_of_ne_zero"
+        assert LP_LEMMA.rsplit(".", 1)[1] == STRAY_ALIAS.rsplit(".", 1)[1]
+        assert STRAY_ALIAS not in flags[LP_LEMMA]
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        s = step_run(CASES / "46064-4293ee9" / "46064-4293ee9", "2026-11-18", step)
+        flags = {it.name: it.warn for _, it in s.warnings()}
+        assert flags[LP_LEMMA] == {"2a": "removed or renamed without a deprecation",
+                                   "2b": "removed without a deprecation"}[step]
+        assert set(flags) == {LP_LEMMA} | ({SUBGAUSSIAN + "isFiniteMeasure"} if step == "2b"
+                                           else set())
