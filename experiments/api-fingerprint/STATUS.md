@@ -40,7 +40,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   14 case-study recordings of 9 PRs, 404 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
-  not pushed (tier 3).
+  not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
 
 ## Answered by the user on 2026-11-15, and what is still open
 
@@ -349,11 +349,16 @@ before making it. Commit each item when it is done, with this file updated in th
 
 * Step 5 waits until no open PR's merge base predates #45710 (`7b1df80a1fe`, 2026-11-11), the
   first master commit whose artifact has `api.jsonl`.
-* `add_deprecations.sh`: branch `fix-add-deprecations` in `../mathlib4`, local, was cut before
-  #45772 and #45774 merged. Rebase it and see what is left: runs of renames on consecutive
-  lines, `protected`, and names made by `to_additive` and `to_dual`, which #45865 hit again (4
-  of its 7 items at `dd66210`). Everything about it is in
-  `../mathlib4/HANDOFF-add-deprecations.md`; update that too.
+* `add_deprecations.sh`: branch `fix-add-deprecations` in `../mathlib4`, local, **rebased**
+  2026-11-18 onto master `5198cccbd08`, four commits ending `7dee693956d`; its script is byte
+  for byte the one at `13a01d6d626`, so it covers #45772 and #45774. Left for its PR: runs of
+  renames on consecutive lines, `protected` and the warning for `protected` targets, placing
+  by visibility, and two of #45774's leftover `private` cases. On #45735 at `901ba58`, master
+  lists and writes 291 aliases and the branch 295, 10 replaced by 14. Names made by
+  `to_additive` and `to_dual`, which #45865 hit again (4 of its 7 items at `dd66210`), are
+  still for a follow-up PR. **Waiting on the user**: a read of the diff, then the push and
+  the PR, whose title and body are in `../mathlib4/HANDOFF-add-deprecations.md` with the
+  rest.
 
 **4. Small, any time.**
 
@@ -617,6 +622,12 @@ What was made, briefly; the commits and the write-ups have the rest.
   no longer say "no statement changed". With every field no headline moved; "1 new
   declarations" and the like are singular now. `regenFixtures.sh`, `stepSplit.py` and
   `shippedCheck.py` as before. The wording **for the user to confirm**. 404 tests.
+* **2026-11-18: `fix-add-deprecations` rebased** onto mathlib4 master `5198cccbd08` (item
+  3). The first three commits conflicted with #45772 and #45774, and the script came out the
+  same as before; commits 1 and 3 reworded for what #45772 and #45774 already do. On #45735
+  at `901ba58`: master before both PRs 299 listed and 281 written, master now 291 and 291,
+  the branch 295 and 295. The PR body's numbers redone, and two toys added for #45774's
+  leftovers (`K_DeletedBeforePrivate`, `L_AttrPrivate`). Handoff updated; not pushed.
 
 ## Environment
 
