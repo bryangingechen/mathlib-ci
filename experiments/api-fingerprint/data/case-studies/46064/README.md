@@ -134,6 +134,12 @@ fires only on this one:
 * #45070's `ENNReal.tsum_biUnion'`, a deliberate restoration, which nothing pairs with;
 * this alias, at both commits.
 
+A `to_additive` or `to_dual` alias generated under a name that never existed would pair
+with its own source, deprecated in the same PR, whenever the translation keeps the last
+component. So the pairing should skip generated names, which `dep-misnamed` already covers
+where they matter. The recordings have no such case to measure. The proposal and that
+consideration are in `STATUS.md`, item 4, and are not built.
+
 ## Statements
 
 By `statement_parts`, the 37 statements fall into these groups:

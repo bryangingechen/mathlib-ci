@@ -395,11 +395,32 @@ before making it. Commit each item when it is done, with this file updated in th
   deprecates in another namespace that has the same last component. At #46064's `4293ee9`
   the flagged removal of `MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top` would end "…;
   `MeasureTheory.mem_Lp_iff_eLpNorm_lt_top`, new and already deprecated, has its last name:
-  was that meant to be this name?". At the head the stray alias would carry a note.
-  Of the four names that arrive deprecated in the 29 recordings, it fires only on that one.
-  It does not fire on #45070's restored name, and it skips #45865's misplaced alias, which
-  the rename hint already claims (`data/case-studies/46064/README.md`, *A stray alias*).
-  **Proposed**, and the wording is **for the user to confirm**.
+  was that meant to be this name?". At the head the stray alias would be flagged, or only
+  noted: **open**. A flag is the suggestion, since a note leaves it in a collapsed section
+  among the deprecations. Of the four names that arrive deprecated in the 29 recordings, it
+  fires only on that one. It does not fire on #45070's restored name, and it skips #45865's
+  misplaced alias, which the rename hint already claims (`data/case-studies/46064/README.md`,
+  *A stray alias*). **Proposed**, and the wording is **for the user to confirm**. **Not
+  built** (the user, 2026-11-18: into the plan, not this session).
+  * **What it adds.** A name that arrives deprecated already gets the `since` check. It is
+    also paired with a removed name in three ways: by statement (`dep-misnamed`, #45536's
+    `to_additive` slip), by target with a removed deprecated name (`dep-renamed`, #45735),
+    and as the target of a rename (the hint, #45865). One that pairs with nothing is only
+    listed, as "new deprecated alias → …". That is the stray alias's case: its statement is
+    the `MemLp` lemma's, not the removed `Lp` lemma's. Flagging every such name is not an
+    option, since #45070 restored one deliberately.
+  * **`to_additive` and `to_dual` (the user's point).** A translated alias can arrive
+    deprecated under a name that never existed. When the translation keeps the last
+    component, as `to_additive` does across namespaces (`Monoid.foo` → `AddMonoid.foo`),
+    the pairing would match the generated name with its own source, deprecated in the same
+    PR, and ask whether the alias is needed. **To build it so:** skip a name whose `x` is the
+    name it would pair with, or skip generated names (`g`) altogether, since `dep-misnamed`
+    covers those that matter. The harmless case, `@[to_additive]` on an alias whose source
+    had no additive form at the base, which makes a deprecated name no one used, would then
+    stay listed. In the recordings the only generated names that arrive deprecated are
+    #45536's two at `72bf0a4`, both real, both `dep-misnamed`, so the noise is not measured.
+    Test it with a commit made for the purpose, as `40964-degen`, with a translated alias of
+    each shape.
 * **Proofs changed through a definition, at step 4** (from #46064). 36 of #46064's 50
   "proofs changed" are theorems the PR did not edit, whose proofs go through `MemLp`, whose
   value changed, because `pf` resolves cited constants by hash. On all of `Mathlib` that is
