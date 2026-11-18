@@ -1,7 +1,7 @@
 base 45865-dd66210.base.jsonl: 69 declarations
 head 45865-dd66210.head.jsonl: 131 declarations
 SHAPE: mixed: removals + deprecations + alias changes + docstring changes
-       4 removals without deprecation; 2 renames without an alias; 62 deprecations; 1 alias re-pointed; 1 docstring change.
+       4 removals without deprecation; 2 renames without an alias; 61 deprecations; 1 new name already deprecated; 1 alias re-pointed; 1 docstring change.
 
 NEEDS ATTENTION: 7
     !! AddAction.IsBlock.subtype_val_preimage: removed without a deprecation (its translation MulAction.IsBlock.subtype_val_preimage did get one)
@@ -22,7 +22,7 @@ renamed without a deprecated alias: 2
     Dense.denseRange_val  [now Dense.denseRange_subtypeVal]
     Set.eq_preimage_subtype_val_iff  [now Set.eq_preimage_subtypeVal_iff]
 
-newly deprecated: 62
+newly deprecated: 61
     AntilipschitzWith.subtype_coe  [alias → AntilipschitzWith.subtypeVal (new name)]
     Associates.map_subtype_coe_factors'  [alias → Associates.map_subtypeVal_factors' (new name)]
     Bornology.isBounded_image_subtype_val  [alias → Bornology.isBounded_image_subtypeVal (new name)]
@@ -84,7 +84,9 @@ newly deprecated: 62
     unitInterval.measurePreserving_coe  [alias → unitInterval.measurePreserving_subtypeVal (new name)]
     volume_image_subtype_coe  [alias → volume_image_subtypeVal (new name)]
     volume_set_coe_def  [alias → volume_set_subtypeVal_def (new name)]
-    Dense.denseRange_subtype_val  [new deprecated alias → Dense.denseRange_subtypeVal]
+
+new names already deprecated: 1
+    Dense.denseRange_subtype_val  [alias → Dense.denseRange_subtypeVal]
 
 aliases re-pointed: 1
     Measurable.subtype_val  [now alias of Measurable.subtypeVal (was of Measurable.subtype_coe, which this PR deprecates)]

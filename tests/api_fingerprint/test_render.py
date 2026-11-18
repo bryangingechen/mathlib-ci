@@ -154,20 +154,22 @@ class TestGrouping:
             self, monkeypatch: pytest.MonkeyPatch) -> None:
         """A class shows its first 40 items, and a rename PR has hundreds of plain renames:
         #45735's two notes and #45865's alias under a name that never existed fell past them.
-        A deprecation with a note, or that is not a rename, comes first, its module with it."""
+        A deprecation with a note, or that is not a rename, comes first, its module with it.
+        (#45865's alias is a new name already deprecated now, a class of its own.)"""
         monkeypatch.setattr(renderDelta, "MAX_ITEMS_PER_CLASS", 2)
 
         def alias(n: str, to: str, **kw: object) -> dict:
             return rec(n, dep=dep(to=to), al={"k": "plain", "of": to}, **kw)
 
-        base = [rec(f"a{i}", m="Mathlib.A") for i in range(3)] + [rec("z", m="Mathlib.Z")]
+        base = ([rec(f"a{i}", m="Mathlib.A") for i in range(3)]
+                + [rec("z", m="Mathlib.Z"), rec("m", m="Mathlib.M"), rec("c", m="Mathlib.M")])
         head = ([alias(f"a{i}", f"b{i}", m="Mathlib.A") for i in range(3)]
                 + [rec(f"b{i}", m="Mathlib.A") for i in range(3)]
                 + [alias("z", "z2", m="Mathlib.Z", p=True), rec("z2", m="Mathlib.Z"),
-                   alias("m", "b0", m="Mathlib.M")])
+                   alias("m", "c", m="Mathlib.M"), rec("c", m="Mathlib.M")])
         out = md(base, head)
         section = out[out.index("newly deprecated (5)"):]
-        assert "  * `m` — new deprecated alias → `b0`" in section
+        assert "  * `m` — alias → `c` (existing name)" in section
         assert "  * `z` — alias → `z2` (new name); `protected` now" in section
         assert "`a0`" not in section and "* _…and 3 more in 1 other module_" in section
 

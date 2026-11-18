@@ -2,7 +2,7 @@
  "sha": "dd66210c9c0b7b57a0555625ceed79ff43474aad",
  "shape": "mixed: removals + deprecations + alias changes + docstring changes",
  "shape_key": "mixed",
- "headline": "4 removals without deprecation; 2 renames without an alias; 62 deprecations; 1 alias re-pointed; 1 docstring change.",
+ "headline": "4 removals without deprecation; 2 renames without an alias; 61 deprecations; 1 new name already deprecated; 1 alias re-pointed; 1 docstring change.",
  "declarations": {
   "base": 69,
   "head": 131
@@ -558,14 +558,6 @@
     "refs": [
      "volume_set_subtypeVal_def"
     ]
-   },
-   {
-    "name": "Dense.denseRange_subtype_val",
-    "note": "new deprecated alias → Dense.denseRange_subtypeVal",
-    "since": "2026-11-10",
-    "refs": [
-     "Dense.denseRange_subtypeVal"
-    ]
    }
   ],
   "renamed": [
@@ -614,6 +606,16 @@
     "warn": "removed without a deprecation (its translation Set.preimage_subtype_val_Ico did get one)",
     "refs": [
      "Set.preimage_subtype_val_Ico"
+    ]
+   }
+  ],
+  "added-deprecated": [
+   {
+    "name": "Dense.denseRange_subtype_val",
+    "note": "alias → Dense.denseRange_subtypeVal",
+    "since": "2026-11-10",
+    "refs": [
+     "Dense.denseRange_subtypeVal"
     ]
    }
   ],

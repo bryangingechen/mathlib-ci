@@ -25,8 +25,8 @@ showed, and the author fixed it in the last commit.
 
 **Shape: mixed (statement changes + binder permutations + deprecations + additions +
 docstring changes).** 37 statements changed; 2 statements with arguments reordered; 3
-definition bodies changed; 5 deprecations; 58 new declarations; 3 docstring changes; 2 module
-docstring changes; 50 proofs changed. **4 need attention, and all 4 are real.** Each item,
+definition bodies changed; 4 deprecations; 1 new name already deprecated; 58 new
+declarations; 3 docstring changes; 2 module docstring changes; 50 proofs changed. **4 need attention, and all 4 are real.** Each item,
 checked against the source at both commits:
 
 * **`Kernel.HasSubgaussianMGF.isFiniteMeasure` now states something else** (*A name reused*).
@@ -115,8 +115,10 @@ next commit, "missing deprecation" (`b1a7aaf`), came 1 h 50 min after `4293ee9`'
 finished. It added the alias
 in `LpSpace/Basic.lean`, where it belongs, and left the stray one in place.
 
-At the head the stray alias is one of 5 deprecations, listed and not flagged. It adds a
-deprecated name that no one ever used, and it stays until deprecations are cleaned out.
+At the head the stray alias is the one new name already deprecated, listed and not flagged.
+It adds a deprecated name that no one ever used, and it stays until deprecations are cleaned
+out. Until 2026-11-18 it was one of 5 deprecations, as "new deprecated alias →
+`memLp_iff_eLpNorm_of_ne_zero`", beside the four names that gained one.
 
 The comparator already has a hint for one kind of misplaced alias. A rename whose new name is
 the target of a new, already-deprecated name gets "…was that meant to be this name?"
@@ -140,11 +142,11 @@ component. So the pairing should skip generated names, which `dep-misnamed` alre
 where they matter. The recordings have no such case to measure. The proposal and that
 consideration are in `STATUS.md`, item 4, and are not built.
 
-Planned with it (2026-11-18, `STATUS.md`, item 2): names that arrive deprecated get a section
+Made first, on 2026-11-18 (`STATUS.md`, *Log*): names that arrive deprecated have a section
 of their own, "new names already deprecated", apart from names that existed and gained a
-deprecation. The stray alias would then not be 1 of 5 deprecations here, or 1 of 570 in a
-rename the size of #45536. With that section, the pairing's message at the head is a note,
-not a flag.
+deprecation. The stray alias is not 1 of 5 deprecations here, or 1 of 570 in a rename the
+size of #45536, but the one item of its section, at both commits. With that section, the
+pairing's message at the head is a note, not a flag.
 
 ## Statements
 
@@ -218,8 +220,8 @@ and resolving by name would still list them. Measured over every recording in `F
 | | flags | headline |
 |---|---|---|
 | every field (step 4) | the 4 | 37 statements changed; … 50 proofs changed |
-| 2b | `isFiniteMeasure` | 1 statement changed; 5 deprecations; 58 new declarations; 3 docstring changes; 2 module docstring changes |
-| 2a | none | 5 deprecations; 59 new declarations; 3 docstring changes; 2 module docstring changes |
+| 2b | `isFiniteMeasure` | 1 statement changed; 4 deprecations; 1 new name already deprecated; 58 new declarations; 3 docstring changes; 2 module docstring changes |
+| 2a | none | 4 deprecations; 1 new name already deprecated; 59 new declarations; 3 docstring changes; 2 module docstring changes |
 
 At 2b, `isFiniteMeasure` is the one statement change kept: another name states its old
 statement, with the same `t`. That is the rule decided on 2026-11-15 for #38489's shuffle

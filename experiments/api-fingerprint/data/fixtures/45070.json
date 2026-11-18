@@ -2,16 +2,16 @@
  "sha": "1afa0168b4e21ca8ea89a0294971e66bed06c27f",
  "shape": "deprecations",
  "shape_key": "deprecations",
- "headline": "1 declaration deprecated (1 in favour of existing names); nothing else changed.",
+ "headline": "1 new name already deprecated; nothing else changed.",
  "declarations": {
   "base": 106,
   "head": 107
  },
  "classes": {
-  "deprecated": [
+  "added-deprecated": [
    {
     "name": "ENNReal.tsum_biUnion'",
-    "note": "new deprecated alias → ENNReal.tsum_biUnion",
+    "note": "alias → ENNReal.tsum_biUnion",
     "since": "2026-10-20",
     "refs": [
      "ENNReal.tsum_biUnion"

@@ -239,8 +239,9 @@ Since 2026-11-06 the box also has two more, which went unnoticed:
 
 It also notes that the PR's two other deprecations are dated 163 days before the merge. For
 #45070, the restored alias is a name that is new at the merge base but arrives already
-deprecated. It is classed as a deprecation, not an addition, so the fix reads as
-`deprecations`.
+deprecated. It is not an addition, so the fix reads as `deprecations`. Since 2026-11-18 it is
+not a name that gained a deprecation either, but a class of its own: "1 new name already
+deprecated; nothing else changed".
 
 ### Moves rename universes
 
@@ -473,9 +474,9 @@ case of two others, from 6 records at its head:
   statement went to `ae_isFiniteMeasure`, and the name took a new lemma. Flagged at every step
   from 2b.
 * **born deprecated → a new name** (1), as at #45865's `dd66210`, but not the halves of a
-  rename: the alias meant for a removed `Lp` lemma, written one namespace too high. Listed,
-  not flagged, and not tied to the removal (`data/case-studies/46064/README.md`, *A stray
-  alias*).
+  rename: the alias meant for a removed `Lp` lemma, written one namespace too high. Listed
+  under *new names already deprecated* (since 2026-11-18), not flagged, and not tied to the
+  removal (`data/case-studies/46064/README.md`, *A stray alias*).
 
 ## Measurements
 

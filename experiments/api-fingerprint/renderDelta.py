@@ -364,11 +364,11 @@ def routine(it: Item) -> bool:
 
     A class shows its first `MAX_ITEMS_PER_CLASS` items, so these go after every other item:
     one with a note (`protected` gained, a `since` long before the PR, a target itself
-    deprecated) or that is not a rename (in favour of an existing name, born deprecated). Three
-    times the cut hid the one item that mattered among hundreds of plain renames: #45735's two
-    notes, never shown to its author, and #45865's alias written under a name that never
-    existed, at `dd66210`. Every item of another class has a note that is its content, so none
-    is routine."""
+    deprecated) or that is not a rename (in favour of an existing name). Three times the cut
+    hid the one item that mattered among hundreds of plain renames: #45735's two notes, never
+    shown to its author, and #45865's alias written under a name that never existed, at
+    `dd66210`, which is now a new name already deprecated, a class of its own. Every item of
+    another class has a note that is its content, so none is routine."""
     return not it.warn and bool(PLAIN_RENAME.fullmatch(it.note))
 
 

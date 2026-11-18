@@ -1,7 +1,7 @@
 base 46064-4293ee9.base.jsonl: 1363 declarations
 head 46064-4293ee9.head.jsonl: 1424 declarations
 SHAPE: mixed: removals + statement changes + binder permutations + deprecations + additions + docstring changes
-       1 removal without deprecation; 37 statements changed; 2 statements with arguments reordered; 3 definition bodies changed; 4 deprecations; 59 new declarations; 3 docstring changes; 2 module docstring changes; 50 proofs changed.
+       1 removal without deprecation; 37 statements changed; 2 statements with arguments reordered; 3 definition bodies changed; 3 deprecations; 1 new name already deprecated; 59 new declarations; 3 docstring changes; 2 module docstring changes; 50 proofs changed.
 
 NEEDS ATTENTION: 4
     !! MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top: removed without a deprecation
@@ -386,7 +386,7 @@ definition bodies changed: 3
     MeasureTheory.MemLp
     SchwartzMap.toLp
 
-newly deprecated: 4
+newly deprecated: 3
     MeasureTheory.MemLp.of_le_mul'  [alias → MeasureTheory.MemLp.of_eNorm_le_mul (existing name)]
     MeasureTheory.SimpleFunc.memLp_zero  [alias → MeasureTheory.SimpleFunc.memLp_iff (existing name)]
         ∀ {α : Type u_1} {E : Type u_4} [inst : MeasurableSpace α] [inst_1 : NormedAddCommGroup E]
@@ -400,7 +400,9 @@ newly deprecated: 4
         -> ∀ {α : Type u_1} {ε : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} [inst : ENorm ε]
   [inst_1 : TopologicalSpace ε] {f : α → ε},
   MeasureTheory.MemLp f 0 μ ↔ MeasureTheory.AEStronglyMeasurable f μ ∧ μ (Function.support fun x => ‖f x‖ₑ) < ⊤
-    MeasureTheory.mem_Lp_iff_eLpNorm_lt_top  [new deprecated alias → MeasureTheory.memLp_iff_eLpNorm_of_ne_zero]
+
+new names already deprecated: 1
+    MeasureTheory.mem_Lp_iff_eLpNorm_lt_top  [alias → MeasureTheory.memLp_iff_eLpNorm_of_ne_zero]
 
 new declarations: 59
     ENNReal.HolderTriple.zero_iff

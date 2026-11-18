@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from conftest import DATA_DIR
 
-from compareApi import attach_sem, compare, load
+from compareApi import attach_sem, compare, headline, load
 
 FIXTURES = DATA_DIR / "fixtures"
 
@@ -57,10 +57,14 @@ def test_38489_rename_with_no_alias_is_caught() -> None:
     assert len(flagged) == 4
 
 
-def test_45070_restoring_the_alias_is_a_deprecation() -> None:
+def test_45070_restoring_the_alias_is_a_new_name_already_deprecated() -> None:
+    """The name #38489 removed, back as a deprecated alias: at #45070's base it did not exist,
+    so it is not a name that gained a deprecation."""
     d = delta("45070")
     assert d.shape() == "deprecations"
-    assert [it.name for it in d.items["deprecated"]] == ["ENNReal.tsum_biUnion'"]
+    assert {c: [it.name for it in its] for c, its in d.items.items() if its} == {
+        "added-deprecated": ["ENNReal.tsum_biUnion'"]}
+    assert headline(d) == "1 new name already deprecated; nothing else changed."
 
 
 def test_44826_eight_clean_renames() -> None:

@@ -196,7 +196,8 @@ Multramate's approval came with three more comments, all on the head:
   not pair them. Better, on the flagged item: "…; `Dense.denseRange_subtype_val`, new and
   already deprecated, points there: was that meant to be this name?" **Both made on
   2026-11-11:** the flagged item now ends with exactly that, and the alias leads the 62 in
-  the comment, as a deprecation that is not a plain rename. Had the rename been matched with
+  the comment, as a deprecation that is not a plain rename. Since 2026-11-18 the alias has a
+  section of its own, "new names already deprecated", apart from the 61 renames. Had the rename been matched with
   the alias rather than with its target, which sorts first, it would read as *deprecated
   alias made under another name*, as #45536's two do.
 * **An alias re-pointed is reported as a docstring reworded.** At `97d82f1`,

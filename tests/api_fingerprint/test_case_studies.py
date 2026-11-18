@@ -1289,8 +1289,8 @@ class Test45865:
 
 
 class Test45865AtDd66210:
-    """#45865 at `dd66210c9c0b`, the first commit that built with every rename in: 62
-    deprecations and 7 items, all real. Six are removed names, which `fc664bf` fixed the next
+    """#45865 at `dd66210c9c0b`, the first commit that built with every rename in: 61
+    deprecations, a new name already deprecated, and 7 items, all real. Six are removed names, which `fc664bf` fixed the next
     day (`45865-dd66210/README.md`)."""
 
     @pytest.fixture(scope="class")
@@ -1300,7 +1300,8 @@ class Test45865AtDd66210:
     def test_shape_and_counts(self, d: Delta) -> None:
         assert d.shape() == "mixed: removals + deprecations + alias changes + docstring changes"
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "deprecated": 62, "renamed": 2, "removed": 4, "alias-retargeted": 1, "doc": 1}
+            "deprecated": 61, "added-deprecated": 1, "renamed": 2, "removed": 4,
+            "alias-retargeted": 1, "doc": 1}
         assert len(d.warnings()) == 7
         assert names_diff(d) == (68, 6)
 
@@ -1328,21 +1329,22 @@ class Test45865AtDd66210:
     def test_an_alias_under_a_name_that_never_existed(self, d: Delta) -> None:
         """`Dense.denseRange_val`'s alias was written as `Dense.denseRange_subtype_val`. The
         old name is flagged as renamed with no alias, and the warning names the alias and asks
-        whether it was meant for this name. The alias is the one deprecation that is not a
-        rename. The comment's first 40 of 62 did not include it, and now lead with it."""
+        whether it was meant for this name. The alias was the one deprecation that is not a
+        rename, and the comment's first 40 of 62 did not include it until it led them; it is a
+        new name already deprecated now, in a section of its own."""
         it = next(it for it in d.items["renamed"] if it.name == "Dense.denseRange_val")
         assert it.warn == ("renamed to Dense.denseRange_subtypeVal with no deprecated alias "
                            "left behind; Dense.denseRange_subtype_val, new and already "
                            "deprecated, points there: was that meant to be this name?")
-        odd = [it for it in d.items["deprecated"] if "(new name)" not in it.note]
-        assert [(o.name, o.note, o.warn) for o in odd] == [(
-            "Dense.denseRange_subtype_val",
-            "new deprecated alias → Dense.denseRange_subtypeVal", "")]
+        assert all("(new name)" in it.note for it in d.items["deprecated"])
+        assert [(o.name, o.note, o.warn) for o in d.items["added-deprecated"]] == [(
+            "Dense.denseRange_subtype_val", "alias → Dense.denseRange_subtypeVal", "")]
         assert "Dense.denseRange_subtype_val" not in d.base
         section = render_markdown(d, headline(d), None)
-        assert "newly deprecated (62)" in section
-        assert ("* `Dense.denseRange_subtype_val` — new deprecated alias → "
-                "`Dense.denseRange_subtypeVal`") in section
+        assert "newly deprecated (61)" in section
+        section = section.split("new names already deprecated (1)</summary>")[1]
+        assert section.startswith("\n\n* `Dense.denseRange_subtype_val` — alias → "
+                                  "`Dense.denseRange_subtypeVal`\n")
 
     @pytest.mark.parametrize("step", [2, 3])
     def test_steps_2_and_3(self, d: Delta, step: int) -> None:
@@ -1657,8 +1659,8 @@ class Test46064:
     `MemLp` now bounds `inhmgELpNorm`, which differs from `eLpNorm` only at `p = 0`. The 4
     items are real, and three of them no diff of names can show: a name reused for a new
     statement, and aliases whose targets state something else. A deprecated alias under a
-    name that never existed, the first try at one of them, is listed and not flagged
-    (`46064/README.md`)."""
+    name that never existed, the first try at one of them, is listed as a new name already
+    deprecated, and not flagged (`46064/README.md`)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
@@ -1668,12 +1670,12 @@ class Test46064:
         assert d.shape() == ("mixed: statement changes + binder permutations + deprecations + "
                              "additions + docstring changes")
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "statement": 37, "reordered": 2, "value": 3, "deprecated": 5, "added": 58,
-            "doc": 3, "mod-doc": 2, "proof": 50}
+            "statement": 37, "reordered": 2, "value": 3, "deprecated": 4, "added-deprecated": 1,
+            "added": 58, "doc": 3, "mod-doc": 2, "proof": 50}
         assert headline(d) == (
             "37 statements changed; 2 statements with arguments reordered; 3 definition bodies "
-            "changed; 5 deprecations; 58 new declarations; 3 docstring changes; 2 module "
-            "docstring changes; 50 proofs changed.")
+            "changed; 4 deprecations; 1 new name already deprecated; 58 new declarations; 3 "
+            "docstring changes; 2 module docstring changes; 50 proofs changed.")
         assert names_diff(d) == (62, 0)
         assert sorted(it.name for _, it in d.warnings()) == sorted(
             [SUBGAUSSIAN + "isFiniteMeasure", *ALIASED_ELSEWHERE_46064])
@@ -1688,7 +1690,7 @@ class Test46064:
         assert "IsFiniteMeasure (ν.bind ⇑κ)" in flat(d.head[old]["s"])
 
     def test_aliases_to_other_statements(self, d: Delta) -> None:
-        """Each old statement is false at `p = 0`, so no alias keeps it. The fifth deprecation
+        """Each old statement is false at `p = 0`, so no alias keeps it. The fourth deprecation
         keeps its statement and is not flagged."""
         deps = {it.name: it for it in d.items["deprecated"]}
         for old, target in ALIASED_ELSEWHERE_46064.items():
@@ -1703,10 +1705,11 @@ class Test46064:
     def test_the_stray_alias(self, d: Delta) -> None:
         """Written one namespace above the lemma it was meant for, under a name the base never
         had, and pointing at a `MemLp` lemma: listed, not flagged, and nothing ties it to the
-        `Lp` lemma of the same last name."""
+        `Lp` lemma of the same last name. It is the one new name already deprecated."""
         assert STRAY_ALIAS not in d.base and LP_LEMMA in d.base
-        [it] = [it for it in d.items["deprecated"] if it.name == STRAY_ALIAS]
-        assert it.note == f"new deprecated alias → {MT}memLp_iff_eLpNorm_of_ne_zero"
+        [it] = d.items["added-deprecated"]
+        assert it.name == STRAY_ALIAS
+        assert it.note == f"alias → {MT}memLp_iff_eLpNorm_of_ne_zero"
         assert it.warn == ""
         assert not any(STRAY_ALIAS in it.warn for _, it in d.warnings())
 
@@ -1774,10 +1777,10 @@ class Test46064:
         flags = [it.name for _, it in s.warnings()]
         assert flags == ([SUBGAUSSIAN + "isFiniteMeasure"] if step == "2b" else [])
         assert headline(s) == {
-            "2b": "1 statement changed; 5 deprecations; 58 new declarations; 3 docstring "
-                  "changes; 2 module docstring changes.",
-            "2a": "5 deprecations; 59 new declarations; 3 docstring changes; 2 module docstring "
-                  "changes."}[step]
+            "2b": "1 statement changed; 4 deprecations; 1 new name already deprecated; 58 new "
+                  "declarations; 3 docstring changes; 2 module docstring changes.",
+            "2a": "4 deprecations; 1 new name already deprecated; 59 new declarations; 3 "
+                  "docstring changes; 2 module docstring changes."}[step]
 
 
 class Test46064At4293ee9:
@@ -1794,8 +1797,8 @@ class Test46064At4293ee9:
         assert d.shape() == ("mixed: removals + statement changes + binder permutations + "
                              "deprecations + additions + docstring changes")
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "removed": 1, "statement": 37, "reordered": 2, "value": 3, "deprecated": 4,
-            "added": 59, "doc": 3, "mod-doc": 2, "proof": 50}
+            "removed": 1, "statement": 37, "reordered": 2, "value": 3, "deprecated": 3,
+            "added-deprecated": 1, "added": 59, "doc": 3, "mod-doc": 2, "proof": 50}
         assert names_diff(d) == (62, 1)
 
     def test_the_removal_and_its_stray_alias(self, d: Delta) -> None:
@@ -1803,8 +1806,8 @@ class Test46064At4293ee9:
         assert flags[LP_LEMMA] == "removed without a deprecation"
         assert len(flags) == 4 and set(flags) - {LP_LEMMA} == (
             {SUBGAUSSIAN + "isFiniteMeasure"} | set(ALIASED_ELSEWHERE_46064) - {LP_LEMMA})
-        [it] = [it for it in d.items["deprecated"] if it.name == STRAY_ALIAS]
-        assert it.note == f"new deprecated alias → {MT}memLp_iff_eLpNorm_of_ne_zero"
+        [it] = d.items["added-deprecated"]
+        assert (it.name, it.note) == (STRAY_ALIAS, f"alias → {MT}memLp_iff_eLpNorm_of_ne_zero")
         assert LP_LEMMA.rsplit(".", 1)[1] == STRAY_ALIAS.rsplit(".", 1)[1]
         assert STRAY_ALIAS not in flags[LP_LEMMA]
 

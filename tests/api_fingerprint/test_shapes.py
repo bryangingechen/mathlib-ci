@@ -288,11 +288,44 @@ class TestDeprecations:
         assert "no `since`" in it.warn
 
     def test_restoring_a_removed_name_as_an_alias(self) -> None:
-        """#45070: the name is new at this merge base, and arrives already deprecated."""
+        """#45070: the name is new at this merge base, and arrives already deprecated. That is
+        a class of its own, apart from the names that gained a deprecation, with the same
+        shape component, and the headline counts it apart."""
         head = [rec("foo"), rec("foo'", dep=dep(to="foo"), al={"k": "plain", "of": "foo"})]
         d = cmp([rec("foo")], head)
         assert d.shape() == "deprecations"
-        assert "new deprecated alias" in d.items["deprecated"][0].note
+        assert {c: len(its) for c, its in d.items.items() if its} == {"added-deprecated": 1}
+        it = d.items["added-deprecated"][0]
+        assert (it.name, it.note, it.warn, it.refs) == ("foo'", "alias → foo", "", ["foo"])
+        assert headline(d) == "1 new name already deprecated; nothing else changed."
+
+    def test_new_names_already_deprecated_beside_deprecations(self) -> None:
+        """Each counted in its own clause, as older deprecations re-pointed are."""
+        base = [rec("old"), rec("x")]
+        head = [rec("old", dep=dep(to="new"), al={"k": "plain", "of": "new"}), rec("new"),
+                rec("x"), rec("x'", dep=dep(to="x"), al={"k": "plain", "of": "x"}),
+                rec("y'", dep=dep(to="x"))]
+        d = cmp(base, head)
+        assert headline(d) == ("1 declaration deprecated (1 renamed); 2 new names already "
+                               "deprecated; nothing else changed.")
+
+    def test_a_new_name_already_deprecated_says_where_it_points(self) -> None:
+        """In the words a name that gained a deprecation has; a generated one names its
+        source."""
+        iff = {"k": "forward", "of": "foo_iff"}
+        head = [rec("foo_iff"), rec("a", dep=dep(to="foo_iff"), al=iff),
+                rec("b", dep=dep(to="foo_iff")), rec("c", dep=dep(text="Use `simp`.")),
+                rec("d", dep=dep(to="gone"), al={"k": "plain", "of": "gone"}),
+                rec("e", dep=dep(to="foo_iff"), al={"k": "plain", "of": "foo_iff"},
+                    x="b", g=True)]
+        d = cmp([rec("foo_iff")], head)
+        assert [(it.name, it.note, it.refs) for it in d.items["added-deprecated"]] == [
+            ("a", "alias → (.mp) foo_iff", ["foo_iff"]),
+            ("b", "in favour of foo_iff (not an alias)", ["foo_iff"]),
+            ("c", "no replacement: Use `simp`.", []),
+            ("d", "alias → gone (target not in the dumped modules)", ["gone"]),
+            ("e", "alias → foo_iff; generated from b", ["foo_iff", "b"])]
+        assert not d.items.get("added") and not d.items.get("deprecated")
 
     def test_translations_of_the_new_name_come_with_it(self) -> None:
         """`@[to_additive]` on the new name generates its additive partner too."""
@@ -360,7 +393,7 @@ class TestRemovals:
     def test_a_rename_beside_an_alias_under_a_name_that_never_existed(self) -> None:
         """#45865 at `dd66210`: `Dense.denseRange_val` renamed to `…subtypeVal`, and its alias
         written as `…subtype_val`. The rename's warning asks whether the alias was meant for
-        it, and the alias is still listed as newly deprecated."""
+        it, and the alias is still listed, as a new name already deprecated."""
         old, new, odd = ("Dense.denseRange_val", "Dense.denseRange_subtypeVal",
                          "Dense.denseRange_subtype_val")
         head = [rec(new, t=1), rec(odd, t=1, dep=dep(to=new), al={"k": "plain", "of": new})]
@@ -369,7 +402,7 @@ class TestRemovals:
         assert it.warn == (f"renamed to {new} with no deprecated alias left behind; {odd}, new "
                            "and already deprecated, points there: was that meant to be this name?")
         assert it.refs == [new, odd]
-        assert names(d, "deprecated") == [odd]
+        assert names(d, "added-deprecated") == [odd]
 
     def test_a_rename_is_not_paired_with_an_alias_of_another_name(self) -> None:
         head = [rec("new", t=1), rec("other", t=2),
@@ -504,7 +537,7 @@ class TestDeprecatedAliasRenamed:
         base = [rec("t", t=1), self.alias("old", "t", t=1, s="A")]
         head = [rec("t", t=1), self.alias("new", "t", t=2, s="B")]
         d = cmp(base, head)
-        assert names(d, "dep-removed") == ["old"] and names(d, "deprecated") == ["new"]
+        assert names(d, "dep-removed") == ["old"] and names(d, "added-deprecated") == ["new"]
         assert not d.items.get("dep-renamed")
 
     def test_paired_by_their_targets_without_s_or_semhash(self) -> None:
@@ -536,7 +569,7 @@ class TestDeprecatedAliasRenamed:
                 self.alias("a_added", "t", since="2026-01-01", t=1)]
         d = cmp(base, head)
         assert [it.refs[0] for it in d.items["dep-renamed"]] == ["a_eNorm"]
-        assert names(d, "deprecated") == ["a_added"]
+        assert names(d, "added-deprecated") == ["a_added"]
 
     def test_past_the_cutoff_the_new_name_should_go(self) -> None:
         """The old alias could have been removed, so the fix is to drop the new name, not to

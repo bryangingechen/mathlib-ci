@@ -435,6 +435,7 @@ belongs to a shape component, or to none for noise.
 | definition bodies changed | statement changes | no | 4 (held back until then) |
 | attribute-generated → hand-written | statement changes | no | 2a |
 | newly deprecated | deprecations | when a deprecation check fails (below) | 2a; the first check 2b |
+| new names already deprecated (names that did not exist, arriving deprecated, that no removed name explains) | deprecations | when the `since` check fails | 2a |
 | older deprecations re-pointed | deprecations | no | 2a |
 | aliases re-pointed (plain aliases, deprecated on neither side) | alias changes | no | 2a |
 | deprecation withdrawn | deprecations | always | 2a |
@@ -503,10 +504,18 @@ How differences are assigned:
   is a rename whose alias was written under a neighbour's name, and its warning names that
   alias. #45735 at `9b01678` has two, from `add_deprecations.sh` on consecutive lines. An
   alias that still states what it did is a duplicate deprecated, and pairs nothing.
-* **A name that is new at the merge base but arrives already deprecated** is a deprecation,
-  not an addition. #45070's restored alias reads as `deprecations`. When a removed name's
-  statement is under such an alias, though, the alias was meant for the removed name and made
-  under another: *deprecated alias made under another name*. In #45536 at `72bf0a4` a bare
+* **A name that is new at the merge base but arrives already deprecated** is *new names
+  already deprecated* (`additions`): not an addition, and not *newly deprecated* either. A
+  deprecated name keeps an old name working, so one that never existed is a name restored
+  (#45070) or an alias written under the wrong name (#46064's stray alias), and the
+  reviewer's question is why it exists, not whether it still means what the old name meant.
+  Its shape component is *deprecations*, so #45070 reads as `deprecations`, "1 new name
+  already deprecated; nothing else changed". Its item says where it points in a deprecation's
+  words, without "(new name)", and a generated one adds "generated from `X`". Listed, not
+  flagged, since #45070's was deliberate. Of the 29 recordings, 4 have one with every field,
+  and #45536 at `72bf0a4` two more at 2a. When a removed name's statement is under such an
+  alias, though, the alias was meant for the removed name and made under another: *deprecated
+  alias made under another name*. In #45536 at `72bf0a4` a bare
   `@[to_additive]` on the alias of `nnnorm_zpow_abs` made `nnnorm_zsmul_abs`, and
   `nnnorm_abs_zsmul` was left with none (`data/case-studies/45536-72bf0a4/`).
 * **A removed deprecated name and a new name arriving deprecated** are one *deprecated alias
@@ -546,8 +555,8 @@ How differences are assigned:
 * **A rename left with no alias, beside a new name that arrives deprecated in favour of the
   rename's target,** keeps its class, and its warning adds "`M`, new and already deprecated,
   points there: was that meant to be this name?". #45865 at `dd66210` wrote the alias of
-  `Dense.denseRange_val` as `Dense.denseRange_subtype_val`. The new name is still listed as
-  newly deprecated. Had the rename been matched with the alias rather than its target, which
+  `Dense.denseRange_val` as `Dense.denseRange_subtype_val`. The new name is still listed,
+  under *new names already deprecated*. Had the rename been matched with the alias rather than its target, which
   sorts first, it would be *deprecated alias made under another name*, which says as much.
 * **A removed generated name whose source survives and translates to nothing** is still
   *removed without deprecation*, worded "…; it was generated from `X`, which no longer has the

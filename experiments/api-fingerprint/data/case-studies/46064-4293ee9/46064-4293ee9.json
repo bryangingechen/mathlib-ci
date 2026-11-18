@@ -2,7 +2,7 @@
  "sha": "4293ee932f7de43704dc9579cf10f4bfc4ed5078",
  "shape": "mixed: removals + statement changes + binder permutations + deprecations + additions + docstring changes",
  "shape_key": "mixed",
- "headline": "1 removal without deprecation; 37 statements changed; 2 statements with arguments reordered; 3 definition bodies changed; 4 deprecations; 59 new declarations; 3 docstring changes; 2 module docstring changes; 50 proofs changed.",
+ "headline": "1 removal without deprecation; 37 statements changed; 2 statements with arguments reordered; 3 definition bodies changed; 3 deprecations; 1 new name already deprecated; 59 new declarations; 3 docstring changes; 2 module docstring changes; 50 proofs changed.",
  "declarations": {
   "base": 1363,
   "head": 1424
@@ -38,14 +38,6 @@
     "since": "2026-11-18",
     "refs": [
      "MeasureTheory.memLp_zero_iff"
-    ]
-   },
-   {
-    "name": "MeasureTheory.mem_Lp_iff_eLpNorm_lt_top",
-    "note": "new deprecated alias → MeasureTheory.memLp_iff_eLpNorm_of_ne_zero",
-    "since": "2026-11-18",
-    "refs": [
-     "MeasureTheory.memLp_iff_eLpNorm_of_ne_zero"
     ]
    }
   ],
@@ -240,6 +232,16 @@
    },
    {
     "name": "SchwartzMap.toLp_of_zero"
+   }
+  ],
+  "added-deprecated": [
+   {
+    "name": "MeasureTheory.mem_Lp_iff_eLpNorm_lt_top",
+    "note": "alias → MeasureTheory.memLp_iff_eLpNorm_of_ne_zero",
+    "since": "2026-11-18",
+    "refs": [
+     "MeasureTheory.memLp_iff_eLpNorm_of_ne_zero"
+    ]
    }
   ],
   "proof": [

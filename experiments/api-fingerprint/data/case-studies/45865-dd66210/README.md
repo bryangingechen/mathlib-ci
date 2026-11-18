@@ -7,7 +7,8 @@ records the PR at `63b3dea6c552`, where the one item left is a `since` dated a d
 
 `dd66210` is the first commit that built with every rename in, the evening before the author
 went back to the deprecations. **Shape: mixed (removals + deprecations + alias changes +
-docstring changes).** 62 deprecations, and 7 items for attention, every one real:
+docstring changes).** 61 deprecations, a new name already deprecated, and 7 items for
+attention, every one real:
 
 | items | cause | fixed by |
 |---|---|---|
@@ -24,11 +25,12 @@ The recording is kept for two things no other has:
 
 * the first `to_dual` translations left without an alias (3), with #45536's and #45735's note
   for `to_additive`;
-* an alias under a name that never existed: `Dense.denseRange_subtype_val` is the one
-  deprecation here that is not a rename ("new deprecated alias →
-  `Dense.denseRange_subtypeVal`"). Until 2026-11-11 it was not among the 40 of 62 shown, and
-  nothing tied it to `Dense.denseRange_val`. Now it leads the 62, as an item that is not a
-  plain rename, and the rename's warning names it, as the table has it.
+* an alias under a name that never existed: `Dense.denseRange_subtype_val`, the one name
+  here that arrives deprecated ("alias → `Dense.denseRange_subtypeVal`"). Until 2026-11-11 it
+  was not among the 40 of 62 deprecations shown, and nothing tied it to
+  `Dense.denseRange_val`. Then it led the 62, as an item that is not a plain rename, and the
+  rename's warning names it, as the table has it. Since 2026-11-18 it is the one item of its
+  own section, "new names already deprecated", and the 61 deprecations are all renames.
 
 `Test45865AtDd66210` in `tests/api_fingerprint/test_case_studies.py` pins these.
 

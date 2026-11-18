@@ -1,10 +1,10 @@
 base 45070.base.jsonl: 106 declarations
 head 45070.head.jsonl: 107 declarations
 SHAPE: deprecations
-       1 declaration deprecated (1 in favour of existing names); nothing else changed.
+       1 new name already deprecated; nothing else changed.
 
-newly deprecated: 1
-    ENNReal.tsum_biUnion'  [new deprecated alias → ENNReal.tsum_biUnion]
+new names already deprecated: 1
+    ENNReal.tsum_biUnion'  [alias → ENNReal.tsum_biUnion]
 
 statement tiers:
 T2 statement differs, pretty-prints the same: 0

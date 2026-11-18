@@ -568,6 +568,9 @@ CLASSES = {
     "value":           ("definition bodies changed", "statement changes"),
     "undedup":         ("attribute-generated -> hand-written", "statement changes"),
     "deprecated":      ("newly deprecated", "deprecations"),
+    # A name that did not exist, arriving deprecated: restored, or an alias under a name that
+    # never existed (`additions`). The reviewer's question is why it exists.
+    "added-deprecated": ("new names already deprecated", "deprecations"),
     "dep-retargeted":  ("older deprecations re-pointed", "deprecations"),
     # A plain alias is not a deprecation, so it shapes a PR apart: re-pointing one alone is not
     # "deprecations", and a rename PR that does it reads "deprecations + alias changes".
@@ -621,6 +624,7 @@ COUNT_WORDS = {
     "value": ("definition body changed", "definition bodies changed"),
     "undedup": ("generated declaration made hand-written", "generated declarations made hand-written"),
     "deprecated": ("deprecation", "deprecations"),
+    "added-deprecated": ("new name already deprecated", "new names already deprecated"),
     "dep-retargeted": ("older deprecation re-pointed", "older deprecations re-pointed"),
     "alias-retargeted": ("alias re-pointed", "aliases re-pointed"),
     "undeprecated": ("deprecation withdrawn", "deprecations withdrawn"),
@@ -770,6 +774,23 @@ def dep_target(row: dict) -> str | None:
     """Where a deprecated declaration points: its alias target, else its deprecation's."""
     d = row.get("dep")
     return ((row.get("al") or {}).get("of") or d.get("to")) if d else None
+
+
+ALIAS_ARROWS = {"plain": "→", "forward": "→ (.mp)", "reverse": "→ (.mpr)"}
+
+
+def points_at(row: dict) -> tuple[str | None, str]:
+    """A deprecated declaration's target, and the words for where it points: "alias → T",
+    "in favour of T (not an alias)", or "no replacement", with the deprecation's message."""
+    dep, al = row["dep"], row.get("al")
+    target = dep_target(row)
+    if al:
+        return target, f"alias {ALIAS_ARROWS[al['k']]} {target}"
+    if target:
+        return target, f"in favour of {target} (not an alias)"
+    text = (dep.get("text") or "").strip()
+    return None, (f"no replacement: {text}"
+                  if text and text.rstrip(".").lower() != "no replacement" else "no replacement")
 
 
 KIND_WORDS = {"ax": "an axiom", "def": "a definition", "thm": "a theorem",
@@ -1181,17 +1202,8 @@ def new_deprecation(w: Work, n: str) -> Item:
     stands in for the name as it was."""
     b, h = w.base[n], w.head[n]
     dep, al = h["dep"], h.get("al")
-    target = (al or {}).get("of") or dep.get("to")
-    it = Item(n, since=dep.get("since") or "", refs=[target] if target else [])
-    if al:
-        arrow = {"plain": "→", "forward": "→ (.mp)", "reverse": "→ (.mpr)"}[al["k"]]
-        it.note = f"alias {arrow} {target}"
-    elif target:
-        it.note = f"in favour of {target} (not an alias)"
-    else:
-        text = (dep.get("text") or "").strip()
-        it.note = (f"no replacement: {text}"
-                   if text and text.rstrip(".").lower() != "no replacement" else "no replacement")
+    target, note = points_at(h)
+    it = Item(n, note, since=dep.get("since") or "", refs=[target] if target else [])
     if target and target in w.added:
         it.note += " (new name)"
         w.accounted.add(target)
@@ -1540,8 +1552,9 @@ def misnamed_aliases(w: Work) -> None:
     rename's target: most likely the alias, written under a name that never existed. #45865
     at `dd66210` renamed `Dense.denseRange_val` to `Dense.denseRange_subtypeVal` and wrote
     `alias Dense.denseRange_subtype_val`. Only the warning, which already flags the rename,
-    asks; the new name is still listed as newly deprecated. Had the rename been matched with
-    the alias rather than with its target, it would read as an alias made under another name."""
+    asks; the new name is still listed, as a new name already deprecated. Had the rename been
+    matched with the alias rather than with its target, it would read as an alias made under
+    another name."""
     born_to = defaultdict(list)
     for a in sorted(w.unmatched):
         if w.head[a].get("dep") and (t := dep_target(w.head[a])):
@@ -1555,8 +1568,16 @@ def misnamed_aliases(w: Work) -> None:
 
 
 def additions(w: Work) -> None:
-    """What is left of the added names: `added`, or `deprecated` for one that arrives
-    deprecated, and `aux` for a reserved name."""
+    """What is left of the added names: `added`, or `added-deprecated` for one that arrives
+    deprecated, and `aux` for a reserved name.
+
+    A deprecated name keeps an old name working, so a new name that arrives deprecated, and
+    that no removed name explains (`dep-renamed`, `dep-misnamed`), is a name restored, as
+    #45070 restored #38489's `ENNReal.tsum_biUnion'`, or an alias written under a name that
+    never existed, as #46064's `MeasureTheory.mem_Lp_iff_eLpNorm_lt_top` was. Either way the
+    reviewer's question is why it exists, which is not a question about a name that gained a
+    deprecation, so these are a class apart from `deprecated`. Listed, not flagged: #45070's
+    is deliberate."""
     head = w.head
     for a in sorted(w.unmatched):
         r = head[a]
@@ -1564,19 +1585,19 @@ def additions(w: Work) -> None:
         if p:
             w.delta.folded.setdefault(p, []).append(a)
             continue
+        gen = r.get("x") and r.get("g")
         if r.get("dep"):
-            # Arrives already deprecated: typically restoring a name an earlier PR removed
-            # without an alias (#45070 restoring #38489's `ENNReal.tsum_biUnion'`).
             d = r["dep"]
-            target = (r.get("al") or {}).get("of") or d.get("to")
-            it = Item(a, f"new deprecated alias → {target}" if target else "new, already deprecated",
-                      since=d.get("since") or "", refs=[target] if target else [])
+            target, note = points_at(r)
+            it = Item(a, note, since=d.get("since") or "", refs=[target] if target else [])
             if target and target not in head:
                 it.note += " (target not in the dumped modules)"
+            if gen:
+                it.note += f"; generated from {r['x']}"
+                it.refs.append(r["x"])
             check_since(d, w.date, it)
-            w.delta.add("deprecated", it)
+            w.delta.add("added-deprecated", it)
             continue
-        gen = r.get("x") and r.get("g")
         w.delta.add("added", Item(a, f"generated from {r['x']}" if gen else "",
                                   refs=[r["x"]] if gen else []))
     for a in sorted(w.added - w.unmatched - w.accounted):
@@ -1832,13 +1853,17 @@ def headline(delta: Delta) -> str:
                                                          for k in [old] if k]
         parts += [f"{k} without a replacement" for k in [bare] if k]
         md, rp = delta.count("mod-deprecated"), delta.count("dep-retargeted")
-        tail = f", and {md} module{'s' * (md != 1)}" if md else ""
-        older = f"{rp} older deprecation{'s' * (rp != 1)} re-pointed" if rp else ""
-        if not its and not md:
-            return f"{older}; nothing else changed{uncompared(gaps)}."
-        return (f"{len(its)} declaration{'s' * (len(its) != 1)} deprecated"
-                + (f" ({', '.join(parts)})" if parts else "") + tail
-                + (f"; {older}" if older else "") + f"; nothing else changed{uncompared(gaps)}.")
+        born = delta.count("added-deprecated")
+        clauses = []
+        if its or md:
+            clauses.append(f"{len(its)} declaration{'s' * (len(its) != 1)} deprecated"
+                           + (f" ({', '.join(parts)})" if parts else "")
+                           + (f", and {md} module{'s' * (md != 1)}" if md else ""))
+        if born:
+            clauses.append(f"{born} {delta.count_words('added-deprecated')[born != 1]}")
+        if rp:
+            clauses.append(f"{rp} older deprecation{'s' * (rp != 1)} re-pointed")
+        return "; ".join(clauses) + f"; nothing else changed{uncompared(gaps)}."
     if shape == "additions":
         n = delta.count("added")
         return f"{n} new declaration{'s' * (n != 1)}; nothing existing changed{uncompared(gaps)}."
@@ -1934,7 +1959,8 @@ def dedup_verdict(delta: Delta) -> int:
         "attributes changed": delta.count("attrs"),
         "docstrings lost": sum(it.warn == "docstring lost" for it in delta.items["doc"]),
         "generated -> hand-written": delta.count("undedup"),
-        "deprecations changed": delta.count("deprecated", "undeprecated", "dep-retargeted"),
+        "deprecations changed": delta.count("deprecated", "added-deprecated", "undeprecated",
+                                            "dep-retargeted"),
     }
     total = sum(blocking.values())
     print("\n" + "=" * 70)
