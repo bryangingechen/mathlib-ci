@@ -30,12 +30,12 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   and with `v`; `api-fingerprint/hasher` is rewritten so, one commit on #99's tip (`0d29ef5`
   on `6d4d41a`, pushed 2026-11-17). Its PR waits for #99 to merge.
   **The comparator's 2a half** is mathlib-ci #101, a draft opened 2026-11-15 with #99's
-  branch as its base (`api-fingerprint/comparator` at `02b34c0`): on every recording it
+  branch as its base (`api-fingerprint/comparator` at `86396cc`): on every recording it
   classifies as the prototype does at 2a, it lists a change of kind and of `meta`, and on hosted runners it
   takes 4 to 5 s and 546 MB on two dumps of all of `Mathlib`. When #99 merges it is
-  retargeted to master and marked ready. **Next:** the user's read of it (item 2). Two
-  commits on its branch are not pushed (2026-11-18): `4d7de0d`, new names already
-  deprecated, and `86396cc`, the pairing by last component.
+  retargeted to master and marked ready. **Next:** the user's read of it (item 2).
+  `4d7de0d`, new names already deprecated, and `86396cc`, the pairing by last component,
+  pushed 2026-11-18, and its description brought up to date.
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
@@ -255,12 +255,12 @@ before making it. Commit each item when it is done, with this file updated in th
   PR at `t`, as the dumper's is, since 2a's half needs none of `changed_statements`,
   `renames` and `shuffled_renames`, where the subtle cases are.
 * **2a's half is mathlib-ci #101**, a draft opened 2026-11-15 with #99's branch as its base:
-  `api-fingerprint/comparator` at `02b34c0`, in `.worktrees/api-comparator`, five commits on
+  `api-fingerprint/comparator` at `86396cc`, in `.worktrees/api-comparator`, seven commits on
   #99's `6d4d41a`: `b162a53`, the rename `c6c4697`, the change of kind `04bfc2d` and the
   `dsimp` fix `c4bb0b8`, rebased onto `mt` on 2026-11-17 as `81d1263`, `1baa665`, `165c2f5`
-  and `690bfbe`, and the `meta` class `02b34c0`; all pushed. Then `4d7de0d`, new names
-  already deprecated, and `86396cc`, the pairing by last component, **not pushed** (below);
-  #101's description says 112 tests, and lists neither, to correct when they are.
+  and `690bfbe`, the `meta` class `02b34c0`, then `4d7de0d`, new names already deprecated,
+  and `86396cc`, the pairing by last component; all pushed, the last two on 2026-11-18, when
+  #101's description was given both and its count of tests corrected to 118.
   `scripts/pr_summary/compareApi.py`, 950 lines against the prototype's 2,102, and 118 tests
   of it in `tests/decls_diff/test_compare_api.py`, on rows written in the tests; no recording
   is moved. It reads with `apiDump.read_api`, compares on `comparable_fields`, and prints the
@@ -324,7 +324,7 @@ before making it. Commit each item when it is done, with this file updated in th
     noted items now lead their class in the comment, and one of the two recorded is
     deliberate.
 * **New names already deprecated, a class of their own: made** 2026-11-18 (*Log*; `DESIGN.md`,
-  *Change classes*), from #46064, in the prototype and on #101's branch as `4d7de0d`, not
+  *Change classes*), from #46064, in the prototype and on #101's branch as `4d7de0d`,
   pushed. **For the user to confirm:** #45070's headline, "1 new name already deprecated;
   nothing else changed.", in place of "1 declaration deprecated (1 in favour of existing
   names)".
@@ -401,7 +401,7 @@ before making it. Commit each item when it is done, with this file updated in th
   own (`CI_INTEGRATION.md`, *Step 5*), with the hash now part of that condition.
 * **A stray alias paired by last component: made** 2026-11-18 (*Log*; `DESIGN.md`, *Change
   classes*; `data/case-studies/46064/README.md`, *A stray alias*), from #46064, in the
-  prototype and on #101's branch as `86396cc`, not pushed. Generated names are skipped
+  prototype and on #101's branch as `86396cc`, pushed. Generated names are skipped
   altogether (the user, 2026-11-18). **For the user to confirm:** the wording, "…; `M`, new and
   already deprecated, differs from it only in namespace: was that meant to be this name?" on
   a removal, and "…; `N`, deprecated here too, differs from it only in namespace" on the
@@ -725,6 +725,10 @@ What was made, briefly; the commits and the write-ups have the rest.
   `renameChains.py` finds no new pattern. `to_dual` gives its copies ranges through the same
   code, and was not tried. The docs said 29 recordings where the index had 30; they say 31
   now, where they count them. 432 tests.
+* **2026-11-18: #101 pushed** to `86396cc` with the user's yes, a fast-forward from
+  `02b34c0`: `4d7de0d` and `86396cc`. 238 tests in `tests/decls_diff`, 118 of them the
+  comparator's; its CI passed. Its description now names the class "new names already
+  deprecated" and the question in a removal's warning, and says 118 tests, not 112.
 
 ## Environment
 
