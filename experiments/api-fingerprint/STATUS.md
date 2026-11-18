@@ -635,9 +635,10 @@ What was made, briefly; the commits and the write-ups have the rest.
   v4.35.0-rc3, v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2.
 * **Worktrees.** Remove a mathlib4 one with `git -C ../mathlib4 worktree remove --force PATH`.
   * `.worktrees/api-probe`, at this repository's root (`/.worktrees/` is in
-    `.git/info/exclude`), is a **mathlib4** worktree, left by `redump.sh` and the v4.35 checks
-    of 2026-11-12 at `8438360df5a` (#44239's base, v4.35.0-rc3), with 8.5 GB of oleans from
-    many commits. Check `git log -1` before using it.
+    `.git/info/exclude`), is a **mathlib4** worktree, left by `redump.sh` and since used for
+    probes, at `51dc6ac6b4c` (#46072's head) since the `.olean` hash. **No `Mathlib` oleans
+    since 2026-11-18**: its `.lake/build`, 8.1 GB, was removed once the `.olean` hash was
+    recorded; `.lake/packages` is kept. Check `git log -1` before using it.
     `runPR.sh` and `caseStudy.sh` run `cache get` before each dump; before a dump by hand, do
     the same (`DEVELOPING.md`, *Gotchas*).
   * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2a's dumper PR,
@@ -645,9 +646,7 @@ What was made, briefly; the commits and the write-ups have the rest.
   * `.worktrees/api-comparator`: the comparator's 2a half, #101, on
     `api-fingerprint/comparator`. `ci-dev/api-comparator-timing`, local, is that branch at
     `b162a53` with the timing workflow on top.
-  * `.worktrees/api-hasher`: 2b, on `api-fingerprint/hasher`. `.worktrees/api-probe` is at
-    `51dc6ac6b4c`, #46072's head, with every `Mathlib` olean from `cache get` (2026-11-18,
-    for the `.olean` hash).
+  * `.worktrees/api-hasher`: 2b, on `api-fingerprint/hasher`.
   * `.worktrees/related-dependency-prs`: not this work's.
   * `../mathlib4/.worktrees/fix-add-deprecations`: `fix-add-deprecations`, source only.
   * `../mathlib4/ci-tools`: detached at this repository's `b286c7e`, for editing the Lean files
@@ -660,6 +659,8 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1 and v4.36.0-rc2. Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 7.3 GB free on 2026-11-18, with `.worktrees/api-probe` at 8.5 GB and
-  `~/.cache/mathlib` at 5.3 GB (3.5 GB on 2026-11-12). It has swung between
-  4 and 31 GB with things outside this work, so check before a batch of runs.
+* **Disk:** 19 GB free on 2026-11-18, from 11 GB, once `.worktrees/api-probe/.lake/build`
+  was removed; the worktree is now 0.5 GB. `~/.cache/mathlib` is 5.3 GB (3.5 GB on
+  2026-11-12), 0.7 GB of it written since 2026-11-17, mostly the `.olean` hash's `cache get`
+  of both sides. It is shared with other mathlib work, so it was left. It has swung between 4
+  and 31 GB with things outside this work, so check before a batch of runs.
