@@ -1,0 +1,57 @@
+From f1ae59aab6144e1536d079bf8fb97e3a638a067f Mon Sep 17 00:00:00 2001
+From: Bryan Gin-ge Chen <bryangingechen@gmail.com>
+Date: Wed, 18 Nov 2026 15:36:01 -0500
+Subject: [PATCH] test: translated deprecated aliases under names that never
+ existed
+
+Made for the purpose on #46064's head, to see the API comparator's
+pairing by last component skip generated names: `Units.coe_mapEquiv` is
+renamed to `val_mapEquiv` with a `to_additive` alias, so
+`AddUnits.coe_mapEquiv` arrives deprecated; `Units.mapEquiv_symm` is
+removed and its `to_additive` alias written under `IsUnit`.
+---
+ Mathlib/Algebra/Group/Units/Equiv.lean | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/Mathlib/Algebra/Group/Units/Equiv.lean b/Mathlib/Algebra/Group/Units/Equiv.lean
+index e7c54798dd7..97628da4b27 100644
+--- a/Mathlib/Algebra/Group/Units/Equiv.lean
++++ b/Mathlib/Algebra/Group/Units/Equiv.lean
+@@ -38,19 +38,19 @@ namespace Units
+ variable [Monoid M] [Monoid N]
+ 
+ /-- A multiplicative equivalence of monoids defines a multiplicative equivalence
+-of their groups of units. -/
++of their groups of units. -/ @[to_additive /-- The same for additive units. -/]
+ def mapEquiv (h : M ≃* N) : Mˣ ≃* Nˣ :=
+   { map h.toMonoidHom with
+     invFun := map h.symm.toMonoidHom,
+     left_inv := fun u => ext <| h.left_inv u,
+     right_inv := fun u => ext <| h.right_inv u }
+ 
+-@[simp]
+-theorem mapEquiv_symm (h : M ≃* N) : (mapEquiv h).symm = mapEquiv h.symm :=
++@[to_additive (attr := simp)]
++theorem mapEquiv_symm_apply (h : M ≃* N) (x : Nˣ) : (mapEquiv h).symm x = mapEquiv h.symm x :=
+   rfl
+ 
+-@[simp]
+-theorem coe_mapEquiv (h : M ≃* N) (x : Mˣ) : (mapEquiv h x : N) = h x :=
++@[to_additive (attr := simp)]
++theorem val_mapEquiv (h : M ≃* N) (x : Mˣ) : (mapEquiv h x : N) = h x :=
+   rfl
+ 
+ /-- Left multiplication by a unit of a monoid is a permutation of the underlying type. -/
+@@ -217,3 +217,9 @@ lemma MulEquiv.isUnit_map : IsUnit (f x) ↔ IsUnit x where
+ @[instance] theorem isLocalHom_equiv : IsLocalHom f where map_nonunit := by simp
+ 
+ end EquivLike
++
++@[to_additive (attr := deprecated (since := "2026-11-18"))]
++alias Units.coe_mapEquiv := Units.val_mapEquiv
++
++@[to_additive (attr := deprecated (since := "2026-11-18"))]
++alias IsUnit.mapEquiv_symm := Units.mapEquiv_symm_apply
+-- 
+2.56.0
+

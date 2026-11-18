@@ -512,8 +512,9 @@ How differences are assigned:
   Its shape component is *deprecations*, so #45070 reads as `deprecations`, "1 new name
   already deprecated; nothing else changed". Its item says where it points in a deprecation's
   words, without "(new name)", and a generated one adds "generated from `X`". Listed, not
-  flagged, since #45070's was deliberate. Of the 29 recordings, 4 have one with every field,
-  and #45536 at `72bf0a4` two more at 2a. When a removed name's statement is under such an
+  flagged, since #45070's was deliberate. Of the 31 recordings, 5 have one with every field,
+  `46064-translated`, a commit made for the purpose, three; and #45536 at `72bf0a4` two more
+  at 2a. When a removed name's statement is under such an
   alias, though, the alias was meant for the removed name and made under another: *deprecated
   alias made under another name*. In #45536 at `72bf0a4` a bare
   `@[to_additive]` on the alias of `nnnorm_zpow_abs` made `nnnorm_zsmul_abs`, and
@@ -571,7 +572,11 @@ How differences are assigned:
   come first, and each name pairs once. A name a rename's warning already names is skipped,
   and so is a generated one, since a translation that keeps the last component would pair
   with its own source (the user, 2026-11-18). With every field it fires only on #46064, at
-  both commits; at 2a, which pairs no renames, also on #45865 at `dd66210`.
+  both commits, and on `46064-translated`; at 2a, which pairs no renames, also on #45865 at
+  `dd66210`. `46064-translated`, a commit made for the purpose, has a `to_additive` alias in
+  each of the two places: without the skip, a removal's warning would name the copy of the
+  stray alias rather than the alias, and a renamed name's copy would be noted beside its own
+  source (`data/case-studies/46064-translated/`).
 * **A removed generated name whose source survives and translates to nothing** is still
   *removed without deprecation*, worded "…; it was generated from `X`, which no longer has the
   translation attribute that made it". The source must not be deprecated, and must not be any

@@ -135,8 +135,8 @@ items. At `4293ee9` the flagged removal ends "…; `MeasureTheory.mem_Lp_iff_eLp
 new and already deprecated, differs from it only in namespace: was that meant to be this
 name?". At the head the stray alias, listed and not flagged, reads "alias →
 `MeasureTheory.memLp_iff_eLpNorm_of_ne_zero`; `MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top`,
-deprecated here too, differs from it only in namespace". Across the 29 recordings, four names
-arrive deprecated, and with every field the pairing fires only on this one:
+deprecated here too, differs from it only in namespace". Across the recordings of PRs, four
+names arrive deprecated, and with every field the pairing fires only on this one:
 * #45865 at `dd66210`'s misplaced alias, which the rename hint already claims;
 * #45070's `ENNReal.tsum_biUnion'`, a deliberate restoration, which nothing pairs with;
 * this alias, at both commits.
@@ -148,7 +148,14 @@ At step 2a, which pairs no renames, it also notes #45865's alias beside the root
 A `to_additive` or `to_dual` alias generated under a name that never existed would pair
 with its own source, deprecated in the same PR, whenever the translation keeps the last
 component. So the pairing skips generated names, which `dep-misnamed` already covers where
-they matter (the user, 2026-11-18). The recordings have no such case to measure.
+they matter (the user, 2026-11-18). No recorded PR has such an alias, so
+`46064-translated`, a commit made for the purpose on this PR's head, has two
+(`../46064-translated/`). `Units.coe_mapEquiv` is renamed, and its `to_additive` alias makes
+`AddUnits.coe_mapEquiv`. `Units.mapEquiv_symm` is removed, and its `to_additive` alias is
+written under `IsUnit`, which makes `IsAddUnit.mapEquiv_symm` too. With the skip, the
+removal's warning names `IsUnit.mapEquiv_symm` and `AddUnits.coe_mapEquiv` has no note.
+Without it, the warning would name the copy, which sorts first, and `AddUnits.coe_mapEquiv`
+would be noted beside `Units.coe_mapEquiv`, its own source.
 
 ## Statements
 

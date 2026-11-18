@@ -15,3 +15,4 @@ label	pr	sha	base	date	toolchain	title
 45865-dd66210	45865	dd66210c9c0b7b57a0555625ceed79ff43474aad	a6d0337367044acc66858551f5da2899a5d774b4	2026-11-10	v4.36.0-rc2	chore: rename lemmas about Subtype.val using subtypeVal
 45865-e9b576f	45865	e9b576f00452c1a637ff86953a5367cfba99a1fb	a6d0337367044acc66858551f5da2899a5d774b4	2026-11-11	v4.36.0-rc2	chore: rename lemmas about Subtype.val using subtypeVal
 46064-4293ee9	46064	4293ee932f7de43704dc9579cf10f4bfc4ed5078	bb3798b8ca9bdd3c81ccdbcf5273fea6cef76a6f	2026-11-18	v4.36.0-rc2	chore: change the definition of MemLp to use the inhomogeneous norm
+46064-translated	-	f1ae59aab6144e1536d079bf8fb97e3a638a067f	b1a7aaf280d4a8c31ce6e1f9efb1dba267e48df0	2026-11-18	v4.36.0-rc2	test: translated deprecated aliases under names that never existed (a commit made for the purpose on #46064's head)

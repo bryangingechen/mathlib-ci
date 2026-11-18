@@ -39,7 +39,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  16 case-study recordings of 10 PRs, 426 tests. `demo/demo.html` is current; the published
+  17 case-study recordings of 10 PRs, 432 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
@@ -405,8 +405,9 @@ before making it. Commit each item when it is done, with this file updated in th
   altogether (the user, 2026-11-18). **For the user to confirm:** the wording, "…; `M`, new and
   already deprecated, differs from it only in namespace: was that meant to be this name?" on
   a removal, and "…; `N`, deprecated here too, differs from it only in namespace" on the
-  alias. **Not done:** a commit made for the purpose, as `40964-degen`, with a translated
-  alias of each shape, to see the skip on real dumps; no recording has one.
+  alias. **Tried on real dumps** 2026-11-18 (*Log*): `46064-translated`, a commit made for
+  the purpose, has a `to_additive` alias in each of the two places the pairing writes, and
+  the skip is what keeps both right.
 * **Proofs changed: only those the PR's diff touches, at step 4** (from #46064; **decided**
   by the user 2026-11-18, not built). 36 of #46064's 50 "proofs changed" are theorems the PR
   did not edit, whose proofs go through `MemLp`, whose value changed: `pf` resolves cited
@@ -711,6 +712,19 @@ What was made, briefly; the commits and the write-ups have the rest.
   notes beside the root `denseRange_subtype_val`, which that PR deprecates. On #101's branch
   as `86396cc`, not pushed; `shippedCheck.py` finds every recording the same. 426 tests; 118
   of the shipped comparator.
+* **2026-11-18: the skip of generated names tried on real dumps** (`46064-translated`; item
+  4). No recording had a translated alias under a name that never existed, so commit
+  `f1ae59aa`, made on #46064's head and held by no ref, has two in `Units/Equiv`:
+  `Units.coe_mapEquiv` renamed `val_mapEquiv`, whose `to_additive` alias makes
+  `AddUnits.coe_mapEquiv`, and `Units.mapEquiv_symm` removed, its `to_additive` alias written
+  under `IsUnit`, which makes `IsAddUnit.mapEquiv_symm` too. 44 s. Both copies have `g`. The
+  removal's warning names `IsUnit.mapEquiv_symm`, and `AddUnits.coe_mapEquiv` has no note.
+  With `g` taken out, the warning names `IsAddUnit.mapEquiv_symm`, which sorts first, and
+  `AddUnits.coe_mapEquiv` is noted beside its own source. So the skip is needed in both
+  places. Steps 2a and 2b the same; `shippedCheck.py` finds #101's branch the same on it;
+  `renameChains.py` finds no new pattern. `to_dual` gives its copies ranges through the same
+  code, and was not tried. The docs said 29 recordings where the index had 30; they say 31
+  now, where they count them. 432 tests.
 
 ## Environment
 

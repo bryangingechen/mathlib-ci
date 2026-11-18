@@ -1,0 +1,79 @@
+{
+ "sha": "f1ae59aab6144e1536d079bf8fb97e3a638a067f",
+ "shape": "mixed: removals + deprecations + additions",
+ "shape_key": "mixed",
+ "headline": "1 removal without deprecation; 1 deprecation; 3 new names already deprecated; 3 new declarations.",
+ "declarations": {
+  "base": 3,
+  "head": 10
+ },
+ "classes": {
+  "deprecated": [
+   {
+    "name": "Units.coe_mapEquiv",
+    "note": "alias → Units.val_mapEquiv (new name)",
+    "tier": "T1",
+    "since": "2026-11-18",
+    "refs": [
+     "Units.val_mapEquiv"
+    ]
+   }
+  ],
+  "removed": [
+   {
+    "name": "Units.mapEquiv_symm",
+    "warn": "removed without a deprecation; IsUnit.mapEquiv_symm, new and already deprecated, differs from it only in namespace: was that meant to be this name?",
+    "refs": [
+     "IsUnit.mapEquiv_symm"
+    ]
+   }
+  ],
+  "added-deprecated": [
+   {
+    "name": "AddUnits.coe_mapEquiv",
+    "note": "alias → AddUnits.val_mapEquiv; generated from Units.coe_mapEquiv",
+    "since": "2026-11-18",
+    "refs": [
+     "AddUnits.val_mapEquiv",
+     "Units.coe_mapEquiv"
+    ]
+   },
+   {
+    "name": "IsAddUnit.mapEquiv_symm",
+    "note": "alias → AddUnits.mapEquiv_symm_apply; generated from IsUnit.mapEquiv_symm",
+    "since": "2026-11-18",
+    "refs": [
+     "AddUnits.mapEquiv_symm_apply",
+     "IsUnit.mapEquiv_symm"
+    ]
+   },
+   {
+    "name": "IsUnit.mapEquiv_symm",
+    "note": "alias → Units.mapEquiv_symm_apply",
+    "since": "2026-11-18",
+    "refs": [
+     "Units.mapEquiv_symm_apply"
+    ]
+   }
+  ],
+  "added": [
+   {
+    "name": "AddUnits.mapEquiv",
+    "note": "generated from Units.mapEquiv",
+    "refs": [
+     "Units.mapEquiv"
+    ]
+   },
+   {
+    "name": "AddUnits.mapEquiv_symm_apply",
+    "note": "generated from Units.mapEquiv_symm_apply",
+    "refs": [
+     "Units.mapEquiv_symm_apply"
+    ]
+   },
+   {
+    "name": "Units.mapEquiv_symm_apply"
+   }
+  ]
+ }
+}

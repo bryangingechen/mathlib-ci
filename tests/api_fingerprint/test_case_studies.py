@@ -1829,3 +1829,71 @@ class Test46064At4293ee9:
                                    "that meant to be this name?")
         assert set(flags) == {LP_LEMMA} | ({SUBGAUSSIAN + "isFiniteMeasure"} if step == "2b"
                                            else set())
+
+
+class Test46064Translated:
+    """Commit `f1ae59aa`, made for the purpose on #46064's head: no recording had a translated
+    alias under a name that never existed. `Units.coe_mapEquiv` is renamed to `val_mapEquiv`
+    and its alias tagged `to_additive`, which makes `AddUnits.coe_mapEquiv`; and
+    `Units.mapEquiv_symm` is removed and its alias, also tagged, written under `IsUnit`, which
+    makes `IsAddUnit.mapEquiv_symm` too. Each generated alias has the last component of a name
+    this PR removes or deprecates, and the pairing by last component skips it
+    (`46064-translated/README.md`)."""
+
+    REMOVED, RENAMED = "Units.mapEquiv_symm", "Units.coe_mapEquiv"
+    STRAY, STRAY_COPY, COPY = ("IsUnit.mapEquiv_symm", "IsAddUnit.mapEquiv_symm",
+                               "AddUnits.coe_mapEquiv")
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("46064-translated")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "mixed: removals + deprecations + additions"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "removed": 1, "deprecated": 1, "added-deprecated": 3, "added": 3}
+        assert headline(d) == ("1 removal without deprecation; 1 deprecation; 3 new names "
+                               "already deprecated; 3 new declarations.")
+        assert names_diff(d) == (8, 1)
+
+    def test_generated_aliases_are_skipped(self, d: Delta) -> None:
+        """Both copies read as generated, and neither is paired: the removal names the alias
+        written by hand, and `AddUnits.coe_mapEquiv` is not noted beside its own source."""
+        assert d.head[self.STRAY_COPY]["g"] and d.head[self.COPY]["g"]
+        assert not d.head[self.STRAY]["g"]
+        flags = {it.name: it.warn for _, it in d.warnings()}
+        assert flags == {self.REMOVED: (
+            f"removed without a deprecation; {self.STRAY}, new and already deprecated, "
+            "differs from it only in namespace: was that meant to be this name?")}
+        notes = {it.name: it.note for it in d.items["added-deprecated"]}
+        assert notes == {
+            self.COPY: f"alias → AddUnits.val_mapEquiv; generated from {self.RENAMED}",
+            self.STRAY_COPY: f"alias → AddUnits.mapEquiv_symm_apply; generated from {self.STRAY}",
+            self.STRAY: "alias → Units.mapEquiv_symm_apply"}
+
+    def test_without_g_each_copy_pairs(self) -> None:
+        """What the skip prevents, with `g` taken out of the head's rows: the removal asks about
+        the copy, which sorts before the alias it was made from, and the copy of the renamed
+        name's alias is noted beside its own source."""
+        files = paths(CASES / "46064-translated" / "46064-translated")
+        base, bmods = load(files["base"])
+        head, hmods = load(files["head"])
+        for r in head.values():
+            r.pop("g", None)
+        d = compare(base, head, bmods, hmods, parse_date("2026-11-18"))
+        [removal] = d.items["removed"]
+        assert removal.refs == [self.STRAY_COPY]
+        notes = {it.name: it.note for it in d.items["added-deprecated"]}
+        assert notes[self.COPY] == (f"alias → AddUnits.val_mapEquiv; {self.RENAMED}, deprecated "
+                                    "here too, differs from it only in namespace")
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        s = step_run(CASES / "46064-translated" / "46064-translated", "2026-11-18", step)
+        flags = {it.name: it.warn for _, it in s.warnings()}
+        gone = {"2a": "removed or renamed", "2b": "removed"}[step]
+        assert flags == {self.REMOVED: (
+            f"{gone} without a deprecation; {self.STRAY}, new and already deprecated, differs "
+            "from it only in namespace: was that meant to be this name?")}
+        assert {c: len(its) for c, its in s.items.items() if its} == {
+            "removed": 1, "deprecated": 1, "added-deprecated": 3, "added": 3}

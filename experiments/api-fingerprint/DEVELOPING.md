@@ -242,6 +242,10 @@ git commit-tree TREE -p HEADSHA -m "…"            # → SHA, which no ref hold
 BASE=HEADSHA CACHE_REPO=… runPR.sh WORKTREE OUTDIR SHA LABEL
 ```
 
+`46064-translated` was made more simply: the file edited in the detached worktree, the module
+built there, and `git commit` on the detached head, which no ref holds either. On a fork PR's
+head, as that is, `runPR.sh` needs `CACHE_REPO` set to the fork.
+
 `runPR.sh` builds only the edited module, since `cache get` finds every other olean. Keep
 the edit to declarations that nothing later in the module uses, `simp` included: #40964's
 first try de-generalised two `@[simp]` lemmas that no line names, and `freeAdj`'s `simp`

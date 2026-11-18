@@ -1,0 +1,35 @@
+base 46064-translated.base.jsonl: 3 declarations
+head 46064-translated.head.jsonl: 10 declarations
+SHAPE: mixed: removals + deprecations + additions
+       1 removal without deprecation; 1 deprecation; 3 new names already deprecated; 3 new declarations.
+
+NEEDS ATTENTION: 1
+    !! Units.mapEquiv_symm: removed without a deprecation; IsUnit.mapEquiv_symm, new and already deprecated, differs from it only in namespace: was that meant to be this name?
+
+removed without deprecation: 1
+    Units.mapEquiv_symm
+
+newly deprecated: 1
+    Units.coe_mapEquiv  [alias → Units.val_mapEquiv (new name)]
+
+new names already deprecated: 3
+    AddUnits.coe_mapEquiv  [alias → AddUnits.val_mapEquiv; generated from Units.coe_mapEquiv]
+    IsAddUnit.mapEquiv_symm  [alias → AddUnits.mapEquiv_symm_apply; generated from IsUnit.mapEquiv_symm]
+    IsUnit.mapEquiv_symm  [alias → Units.mapEquiv_symm_apply]
+
+new declarations: 3
+    AddUnits.mapEquiv  [generated from Units.mapEquiv]
+    AddUnits.mapEquiv_symm_apply  [generated from Units.mapEquiv_symm_apply]
+    Units.mapEquiv_symm_apply
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  declarations removed
+        3  declarations added
+        4  deprecations changed
