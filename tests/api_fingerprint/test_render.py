@@ -404,6 +404,14 @@ class TestLinks:
         assert f"* [`Mathlib.Test`]({DIFF}{anchor('Mathlib/Test.lean')}) (1)" in out
         assert "  * `a`" in out and "R1)" not in out
 
+    def test_a_long_section_still_links_the_warning_box(
+            self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """The names a reviewer must open keep their lines (#45735 at `9b01678`)."""
+        monkeypatch.setattr(renderDelta, "LINKED_SECTION_LIMIT", 400)
+        out = md([rec("a", l=8), rec("b", l=1)], [rec("b", a=["simp"], l=1)], links=PR)
+        assert f"> * [`a`]({DIFF}{anchor('Mathlib/Test.lean')}L8) — removed" in out
+        assert "  * `b`" in out and "R1)" not in out
+
     def test_a_commit_page_for_a_fixture(self) -> None:
         out = md([rec("a")], [rec("a", a=["simp"], l=2)], links=Links.for_commit("o/r", HEAD))
         assert f"(https://github.com/o/r/commit/{HEAD}{anchor('Mathlib/Test.lean')}R2)" in out

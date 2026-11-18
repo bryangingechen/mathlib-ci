@@ -1054,6 +1054,18 @@ class Test45735At9b01678:
         assert tiers == {"T1s": 296, "T1": 3, "T4": 4}
         assert not d.items.get("statement") and not d.items.get("added")
 
+    def test_the_warning_box_keeps_its_links(self) -> None:
+        """With a link on every name the section is past `LINKED_SECTION_LIMIT`, so only its
+        modules are linked, and the 35 names a reviewer must open."""
+        md = (CASES / "45735-9b01678" / "45735-9b01678.md").read_text()
+        box = [ln for ln in md.splitlines() if ln.startswith("> * ")]
+        assert len(box) == 35
+        assert all(re.match(r"> \* \[`[^`]+`\]\(https://github\.com/leanprover-community/"
+                            r"mathlib4/pull/45735/files#diff-[0-9a-f]{64}[LR]\d+\)", ln)
+                   for ln in box)
+        rest = "\n".join(ln for ln in md.splitlines() if not ln.startswith("> "))
+        assert "/files#diff-" in rest and not re.search(r"#diff-[0-9a-f]{64}[LR]\d", rest)
+
     def test_renamed_without_alias(self, d: Delta) -> None:
         """16 names end their line or follow one that does; 4 are class fields the script does
         not see, two of them copied into `ENormedCommMonoid` from a second parent and declared

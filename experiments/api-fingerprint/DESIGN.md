@@ -685,7 +685,9 @@ The link has to go somewhere else in two cases:
 A link costs about 140 characters, and GitHub caps a comment at 65,536, which the PR summary
 shares with the regex diff and the import changes. So a section longer than 30,000 characters
 (`LINKED_SECTION_LIMIT`) is rendered again with links to its modules only, every class then
-grouped by module. With links on every name, #45536 is about 22 KB, against 7 KB without.
+grouped by module. The warning box keeps a link on every name: those are the names a reviewer
+must open, and the box is capped at 40 items, so it costs at most about 6 KB (5.0 KB for the
+35 of #45735 at `9b01678`). With links on every name, #45536 is about 22 KB, against 7 KB without.
 
 `--commit-diff` links into the page of the commit given by `--sha` instead. That page shows
 the comparison's diff only when the base is the commit's parent, which is the case for a

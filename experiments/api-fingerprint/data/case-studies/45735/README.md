@@ -404,6 +404,9 @@ needs a reviewer's attention.
   with links to modules only, as posted on the PR. The 35 items a reviewer must open are the
   ones with no line links. Linking only the warning box's names would add about 4 KB.
   `d5a0234`'s section was 22.8 KB, and `8624772`'s is 18.9 KB, with every name linked.
+  **Made on 2026-11-18:** past the limit, the warning box keeps a link on every name
+  (`render_markdown`). `9b01678`'s 35 are linked to their lines again, and its section is
+  28.0 KB, not 23.0 KB. `Test45735At9b01678.test_the_warning_box_keeps_its_links` pins this.
 * **The rollout steps.** The same dumps, with only the fields each step provides
   (`CI_INTEGRATION.md`, *Rollout*; `demo/buildDemo.py`, `at_step`):
 

@@ -530,16 +530,21 @@ def shape_label(shape: str) -> str:
 def render_markdown(delta: Delta, headline: str, sha: str | None,
                     links: Links | None = None) -> str:
     """The section's body. With `links`, every name links to its line and every module to its
-    file, or, past `LINKED_SECTION_LIMIT`, only the modules do."""
+    file, or, past `LINKED_SECTION_LIMIT`, only the modules do, and the names in the warning
+    box: those are the ones a reviewer must open, and the box is capped, so they cost at most
+    `MAX_ITEMS_PER_CLASS` links."""
     if links is None:
         return _render(delta, headline, sha, None)
-    out = _render(delta, headline, sha, Sources(delta, links))
+    every = Sources(delta, links)
+    out = _render(delta, headline, sha, every)
     if len(out) > LINKED_SECTION_LIMIT:
-        out = _render(delta, headline, sha, Sources(delta, links, per_decl=False))
+        out = _render(delta, headline, sha, Sources(delta, links, per_decl=False), warn_loc=every)
     return out
 
 
-def _render(delta: Delta, headline: str, sha: str | None, loc: Sources | None) -> str:
+def _render(delta: Delta, headline: str, sha: str | None, loc: Sources | None,
+            warn_loc: Sources | None = None) -> str:
+    """`warn_loc`: the links of the warning box, where they are not `loc`'s."""
     short = sha[:7] if sha else None
     plus = len(set(delta.head) - set(delta.base))
     minus = len(set(delta.base) - set(delta.head))
@@ -561,7 +566,8 @@ def _render(delta: Delta, headline: str, sha: str | None, loc: Sources | None) -
         out += ["> [!WARNING]",
                 f"> **{n} change{'s' * (n != 1)} need{'s' * (n == 1)} a reviewer's attention**",
                 ">"]
-        out += ["> " + line(it, delta, show_warn=True, loc=loc, module=c.startswith("mod-"))
+        out += ["> " + line(it, delta, show_warn=True, loc=warn_loc or loc,
+                            module=c.startswith("mod-"))
                 for c, it in warns[:MAX_ITEMS_PER_CLASS]]
         if n > MAX_ITEMS_PER_CLASS:
             out.append(f"> * _…and {n - MAX_ITEMS_PER_CLASS} more_")

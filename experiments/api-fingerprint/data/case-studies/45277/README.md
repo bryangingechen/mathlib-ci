@@ -268,9 +268,10 @@ author resolved those at 06:03 UTC (*The merge of master*).
   one PR.
 * **The flag on `instQuiverArrow` is right by the rule, and the answer is no.** Not proposed:
   one recording, and #44425's removed instance was real.
-* **The report is 28.8 KB**, under GitHub's 65,536 characters, with links to its modules
-  only: with a link on every name it is 41.6 KB, past the 30,000 characters at which a
-  section's names lose their links (`LINKED_SECTION_LIMIT`). Its 10 statement diffs, the
+* **The report is 29.0 KB**, under GitHub's 65,536 characters, with links to its modules
+  and to the one name in the warning box: with a link on every name it is 41.6 KB, past the
+  30,000 characters at which a section's other names lose their links
+  (`LINKED_SECTION_LIMIT`). Its 10 statement diffs, the
   comment's most, are 3.5 KB of it, one binder or hypothesis per line (`statement_lines`);
   as both statements whole they were 16.2 KB, and the report 41.6 KB. At 2a it is 13.2 KB,
   every name linked.
