@@ -206,10 +206,12 @@ proposed resolving `pf`'s references through proof-erased hashes. That would not
 `MemLp`'s and `Lp`'s values really changed. CI would dump all of `Mathlib`, not only the 48
 touched modules. So at step 4 this class would list every theorem downstream whose statement
 avoids `MemLp`, `Lp` and integrals while its proof goes through them, and the 36 are only the
-part of that inside the touched modules. **Open, for step 4:** list a proof as changed only
-when its own term changed, with the constants it cites resolved by name (through the PR's
-renames) rather than by hash, or only when the PR's diff touches it. Not measured on all of
-`Mathlib`.
+part of that inside the touched modules. **Decided for step 4** (2026-11-18, `STATUS.md`,
+item 4): a proof is listed as changed only when the PR's diff touches it, which here keeps
+the 14. Resolving the cited constants by name instead was not taken. On #44011 and #45277,
+proofs no line touched have terms that really changed, after attributes changed elsewhere,
+and resolving by name would still list them. Measured over every recording in `FINDINGS.md`,
+*Proofs changed, and the PR's diff*.
 
 ## At steps 2a and 2b, and CI's diff today
 

@@ -449,13 +449,28 @@ before making it. Commit each item when it is done, with this file updated in th
     #45536's two at `72bf0a4`, both real, both `dep-misnamed`, so the noise is not measured.
     Test it with a commit made for the purpose, as `40964-degen`, with a translated alias of
     each shape.
-* **Proofs changed through a definition, at step 4** (from #46064). 36 of #46064's 50
-  "proofs changed" are theorems the PR did not edit, whose proofs go through `MemLp`, whose
-  value changed, because `pf` resolves cited constants by hash. On all of `Mathlib` that is
-  every theorem downstream that is proved through `MemLp`, `Lp` or an integral but does not
-  mention them. Not measured. #46072's proposal, to resolve through proof-erased hashes,
-  does not cover this. **Open:** resolve references by name, through the PR's renames, or
-  list only proofs the diff touches.
+* **Proofs changed: only those the PR's diff touches, at step 4** (from #46064; **decided**
+  by the user 2026-11-18, not built). 36 of #46064's 50 "proofs changed" are theorems the PR
+  did not edit, whose proofs go through `MemLp`, whose value changed: `pf` resolves cited
+  constants by content. On all of `Mathlib` that is every theorem downstream proved through
+  `MemLp`, `Lp` or an integral. **Decided:** a proof is listed only when `pf` moved and the
+  PR's diff touches the declaration, counting the lines directly above its name (attributes,
+  docstring, `set_option … in`). Measured by `proofsTouched.py` (`FINDINGS.md`, *Proofs
+  changed, and the PR's diff*). On the 12 recordings with proof changes it keeps 228 of 457,
+  among them #45118's golf, #46072's one real change and #46064's 14 edited proofs. Every one
+  left out changed through something else: a definition, a restated lemma, or attributes
+  changed elsewhere (#44011, #45277). In that last case the proof's own term changed.
+  **Not taken:** resolving references by name, through the PR's renames. It would still list
+  those, and at library scale every proof downstream of a PR that changes `simp` sets or
+  reducibility. It would also need each proof's cited names in the dump, since only the
+  comparator knows the renames.
+  * **To build:** the comparator takes the PR's changed lines, on the head side, as a new
+    input (`git diff -U0`). A pure deletion touches the lines on both sides of it. The
+    prototype reads spans from the head's source, as `proofsTouched.py` does.
+  * **The span in CI: a range the dumper writes (item 5), decided** over reading Lean source
+    in CI. The decision was made on the first figures, 194 for the name's line alone against
+    228. Corrected: 209, and the gaps between consecutive `l`s, which the dump already has,
+    touch 226. So the field gains 2 on the recordings: **put back to the user**.
 
 **5. When a PR calls for it.** Each needs the dumper changed, or every recording dumped again,
 and no recorded PR is waiting on one. Once the dumper PR has landed, each dumper change is also
@@ -466,7 +481,15 @@ a mathlib-ci PR and a version bump of its field.
   through its `pi`, and `pi` a `_proof_n` through its statement, which depends on how the
   proof was written, so 5 of #46072's 6 proofs changed are theorems no line touched. **Proposed:**
   erase proofs in `pi` and in `pf`'s references, as the dumper's hasher does. Step 4 only, and
-  every recording's `semhash` rows made again. Not decided;
+  every recording's `semhash` rows made again. Not decided. **No longer needed for the proof
+  class** (2026-11-18): item 4's rule leaves those 5 out, since no line of theirs is touched.
+  The other moves it would remove, `pi` and `st` for 44 names, list nothing in #46072's
+  report, since the comparator reads `semhash` only where the dumper's hashes moved too;
+* a declaration's range, its first and last lines, for step 4's proof class (item 4).
+  **Decided** 2026-11-18, but put back to the user, since gaps between `l`s come within 2
+  of it on the recordings. When it is made, check whether Lean's `range` takes in the
+  docstring and attributes. `set_option … in` is outside it either way: a removed one is
+  caught, since the deletion touches the line after it, but an added one is not;
 * a deprecation dated before its target existed, flagged (#45865 at `63b3dea`): needs the PR's
   creation date, from `caseStudy.sh` in `meta.json` and from `decls-diff.yml`;
 * **More of each attribute in `a`**, each a version bump of `a`, which `a` compared across
