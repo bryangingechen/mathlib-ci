@@ -422,7 +422,7 @@ belongs to a shape component, or to none for noise.
 
 | class | component | flagged for attention | rollout step |
 |---|---|---|---|
-| removed without deprecation | removals | always; worded as a decision for instances, and says so when a generated name's source lost its attribute. Without `t` it reads "removed or renamed", since no rename is paired | 2a; instances flagged from 2b |
+| removed without deprecation | removals | always; worded as a decision for instances, and says so when a generated name's source lost its attribute, or names a new, already deprecated name that differs from it only in namespace. Without `t` it reads "removed or renamed", since no rename is paired | 2a; instances flagged from 2b |
 | renamed without a deprecated alias | removals | always; names a new, already deprecated name that points at the rename's target, or, from step 3, an existing name made an alias of it that used to state something else | 2b |
 | deprecated alias made under another name (the old name has none) | removals | always | 2b |
 | deprecated alias renamed (an older alias's name is gone, and a new one arrives deprecated) | removals | always; past the `--cutoff`, worded as removing the new name | 2a, paired by target alone (proposed); 2b |
@@ -556,8 +556,22 @@ How differences are assigned:
   rename's target,** keeps its class, and its warning adds "`M`, new and already deprecated,
   points there: was that meant to be this name?". #45865 at `dd66210` wrote the alias of
   `Dense.denseRange_val` as `Dense.denseRange_subtype_val`. The new name is still listed,
-  under *new names already deprecated*. Had the rename been matched with the alias rather than its target, which
-  sorts first, it would be *deprecated alias made under another name*, which says as much.
+  under *new names already deprecated*. Had the rename been matched with the alias rather
+  than its target, which sorts first, it would be *deprecated alias made under another name*,
+  which says as much.
+* **A new name already deprecated, beside a name the PR removes or deprecates that differs
+  from it only in namespace** (`namespace_slips`), is most likely the alias meant for that
+  name, written in the wrong namespace: #46064 at `4293ee9` removed
+  `MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top` and wrote `alias mem_Lp_iff_eLpNorm_lt_top`
+  inside `namespace MeasureTheory`, pointing at a `MemLp` lemma. Only the names tie the two,
+  so the report asks and does not join them. A flagged removal's (or rename's) warning ends
+  "…; `M`, new and already deprecated, differs from it only in namespace: was that meant to
+  be this name?"; once the name is deprecated, as at #46064's head, the alias gets a note,
+  "…; `N`, deprecated here too, differs from it only in namespace", and no flag. Removals
+  come first, and each name pairs once. A name a rename's warning already names is skipped,
+  and so is a generated one, since a translation that keeps the last component would pair
+  with its own source (the user, 2026-11-18). With every field it fires only on #46064, at
+  both commits; at 2a, which pairs no renames, also on #45865 at `dd66210`.
 * **A removed generated name whose source survives and translates to nothing** is still
   *removed without deprecation*, worded "…; it was generated from `X`, which no longer has the
   translation attribute that made it". The source must not be deprecated, and must not be any

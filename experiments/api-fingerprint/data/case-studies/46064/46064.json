@@ -239,10 +239,11 @@
   "added-deprecated": [
    {
     "name": "MeasureTheory.mem_Lp_iff_eLpNorm_lt_top",
-    "note": "alias → MeasureTheory.memLp_iff_eLpNorm_of_ne_zero",
+    "note": "alias → MeasureTheory.memLp_iff_eLpNorm_of_ne_zero; MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top, deprecated here too, differs from it only in namespace",
     "since": "2026-11-18",
     "refs": [
-     "MeasureTheory.memLp_iff_eLpNorm_of_ne_zero"
+     "MeasureTheory.memLp_iff_eLpNorm_of_ne_zero",
+     "MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top"
     ]
    }
   ],

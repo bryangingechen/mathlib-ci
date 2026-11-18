@@ -1704,12 +1704,15 @@ class Test46064:
 
     def test_the_stray_alias(self, d: Delta) -> None:
         """Written one namespace above the lemma it was meant for, under a name the base never
-        had, and pointing at a `MemLp` lemma: listed, not flagged, and nothing ties it to the
-        `Lp` lemma of the same last name. It is the one new name already deprecated."""
+        had, and pointing at a `MemLp` lemma: the one new name already deprecated, listed and
+        not flagged. Its note names the `Lp` lemma, deprecated here too, which differs from it
+        only in namespace (`namespace_slips`)."""
         assert STRAY_ALIAS not in d.base and LP_LEMMA in d.base
         [it] = d.items["added-deprecated"]
         assert it.name == STRAY_ALIAS
-        assert it.note == f"alias → {MT}memLp_iff_eLpNorm_of_ne_zero"
+        assert it.note == (f"alias → {MT}memLp_iff_eLpNorm_of_ne_zero; {LP_LEMMA}, deprecated "
+                           "here too, differs from it only in namespace")
+        assert it.refs == [MT + "memLp_iff_eLpNorm_of_ne_zero", LP_LEMMA]
         assert it.warn == ""
         assert not any(STRAY_ALIAS in it.warn for _, it in d.warnings())
 
@@ -1787,7 +1790,7 @@ class Test46064At4293ee9:
     """#46064 at `4293ee932f7d`, "add deprecations", the commit before the head. Its one item
     the head does not have is real: `Lp.mem_Lp_iff_eLpNorm_lt_top` removed without an alias,
     which CI's names diff showed and the next commit fixed. The same commit wrote the stray
-    alias meant for it, and nothing ties the two (`46064-4293ee9/README.md`)."""
+    alias meant for it, which the removal's warning now names (`46064-4293ee9/README.md`)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
@@ -1802,20 +1805,27 @@ class Test46064At4293ee9:
         assert names_diff(d) == (62, 1)
 
     def test_the_removal_and_its_stray_alias(self, d: Delta) -> None:
+        """The two differ only in namespace, and nothing else ties them: the removal's warning
+        asks, and the alias keeps a plain note."""
         flags = {it.name: it.warn for _, it in d.warnings()}
-        assert flags[LP_LEMMA] == "removed without a deprecation"
+        assert flags[LP_LEMMA] == (f"removed without a deprecation; {STRAY_ALIAS}, new and "
+                                   "already deprecated, differs from it only in namespace: was "
+                                   "that meant to be this name?")
         assert len(flags) == 4 and set(flags) - {LP_LEMMA} == (
             {SUBGAUSSIAN + "isFiniteMeasure"} | set(ALIASED_ELSEWHERE_46064) - {LP_LEMMA})
         [it] = d.items["added-deprecated"]
         assert (it.name, it.note) == (STRAY_ALIAS, f"alias → {MT}memLp_iff_eLpNorm_of_ne_zero")
         assert LP_LEMMA.rsplit(".", 1)[1] == STRAY_ALIAS.rsplit(".", 1)[1]
-        assert STRAY_ALIAS not in flags[LP_LEMMA]
+        [removal] = d.items["removed"]
+        assert removal.refs == [STRAY_ALIAS]
 
     @pytest.mark.parametrize("step", ["2a", "2b"])
     def test_steps_2a_and_2b(self, step: str) -> None:
         s = step_run(CASES / "46064-4293ee9" / "46064-4293ee9", "2026-11-18", step)
         flags = {it.name: it.warn for _, it in s.warnings()}
-        assert flags[LP_LEMMA] == {"2a": "removed or renamed without a deprecation",
-                                   "2b": "removed without a deprecation"}[step]
+        gone = {"2a": "removed or renamed", "2b": "removed"}[step]
+        assert flags[LP_LEMMA] == (f"{gone} without a deprecation; {STRAY_ALIAS}, new and "
+                                   "already deprecated, differs from it only in namespace: was "
+                                   "that meant to be this name?")
         assert set(flags) == {LP_LEMMA} | ({SUBGAUSSIAN + "isFiniteMeasure"} if step == "2b"
                                            else set())

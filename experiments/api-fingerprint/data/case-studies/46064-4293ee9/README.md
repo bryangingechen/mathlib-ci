@@ -6,7 +6,7 @@ The case study of [#46064](https://github.com/leanprover-community/mathlib4/pull
 before the head. The write-up is `../46064/README.md`, which records the PR at `b1a7aaf280d4`.
 
 This recording has one item the head does not:
-`MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top`, "removed without a deprecation". It is real.
+`MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top`, "removed without a deprecation; …". It is real.
 CI's names diff, posted on the PR for this commit, showed it as its one `-` line, and the next
 commit, "missing deprecation" (`b1a7aaf`), added the alias. Its other three items are the
 head's, unchanged.
@@ -14,9 +14,11 @@ head's, unchanged.
 It is kept because it is where the stray alias began. The same commit had written
 `MeasureTheory.mem_Lp_iff_eLpNorm_lt_top`, a deprecated alias one namespace too high, under a
 name that never existed, pointing at a `MemLp` lemma. Here the flagged removal and the
-listed alias are the two halves of one slip, and nothing in the report ties them together
-(`../46064/README.md`, *A stray alias*). It is the case for the proposed pairing by last
-component, at the commit where it would have helped the most.
+listed alias are the two halves of one slip. Until 2026-11-18 nothing in the report tied them
+together. Since then the pairing by last component (`../46064/README.md`, *A stray alias*)
+ends the removal's warning with "…; `MeasureTheory.mem_Lp_iff_eLpNorm_lt_top`, new and
+already deprecated, differs from it only in namespace: was that meant to be this name?", at
+the commit where it helps the most.
 
 `Test46064At4293ee9` in `tests/api_fingerprint/test_case_studies.py` pins this.
 

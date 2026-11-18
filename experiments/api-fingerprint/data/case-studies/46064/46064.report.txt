@@ -405,7 +405,7 @@ newly deprecated: 4
   MeasureTheory.MemLp f 0 μ ↔ MeasureTheory.AEStronglyMeasurable f μ ∧ μ (Function.support fun x => ‖f x‖ₑ) < ⊤
 
 new names already deprecated: 1
-    MeasureTheory.mem_Lp_iff_eLpNorm_lt_top  [alias → MeasureTheory.memLp_iff_eLpNorm_of_ne_zero]
+    MeasureTheory.mem_Lp_iff_eLpNorm_lt_top  [alias → MeasureTheory.memLp_iff_eLpNorm_of_ne_zero; MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top, deprecated here too, differs from it only in namespace]
 
 new declarations: 58
     ENNReal.HolderTriple.zero_iff

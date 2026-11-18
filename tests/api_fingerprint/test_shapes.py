@@ -410,6 +410,63 @@ class TestRemovals:
         it = cmp([rec("old", t=1), rec("other", t=2)], head).items["renamed"][0]
         assert it.warn == "renamed to new with no deprecated alias left behind"
 
+    def alias(self, n: str, to: str, **kw: object) -> dict:
+        return rec(n, dep=dep(to=to), al={"k": "plain", "of": to}, **kw)
+
+    def test_a_removal_beside_an_alias_one_namespace_off(self) -> None:
+        """#46064 at `4293ee9`: `MeasureTheory.Lp.foo` removed, and `alias foo` written inside
+        `namespace MeasureTheory`, pointing elsewhere. The removal's warning asks; the alias
+        is still listed, with no note."""
+        base = [rec("M.Lp.foo", t=1), rec("M.bar", t=2)]
+        head = [rec("M.bar", t=2), self.alias("M.foo", "M.bar", t=2)]
+        d = cmp(base, head)
+        it = d.items["removed"][0]
+        assert it.warn == ("removed without a deprecation; M.foo, new and already deprecated, "
+                           "differs from it only in namespace: was that meant to be this name?")
+        assert it.refs == ["M.foo"]
+        assert d.items["added-deprecated"][0].note == "alias → M.bar"
+
+    def test_a_deprecation_beside_an_alias_one_namespace_off(self) -> None:
+        """#46064's head: the removal now has its alias, so all that is left is a name no one
+        used, and it gets a note, not a flag."""
+        base = [rec("M.Lp.foo", t=1), rec("M.bar", t=2)]
+        head = [self.alias("M.Lp.foo", "M.Lp.foo'", t=1), rec("M.Lp.foo'", t=1),
+                rec("M.bar", t=2), self.alias("M.foo", "M.bar", t=2)]
+        d = cmp(base, head)
+        it = d.items["added-deprecated"][0]
+        assert (it.name, it.warn) == ("M.foo", "")
+        assert it.note == ("alias → M.bar; M.Lp.foo, deprecated here too, differs from it only "
+                           "in namespace")
+        assert it.refs == ["M.bar", "M.Lp.foo"]
+        assert not d.warnings()
+
+    def test_a_removal_is_asked_about_before_a_deprecation(self) -> None:
+        """Each name pairs once."""
+        base = [rec("A.foo", t=1), rec("B.foo", t=3), rec("x", t=2)]
+        head = [self.alias("B.foo", "B.foo'", t=3), rec("B.foo'", t=3), rec("x", t=2),
+                self.alias("C.foo", "x", t=2)]
+        d = cmp(base, head)
+        assert d.items["removed"][0].warn.endswith("C.foo, new and already deprecated, differs "
+                                                   "from it only in namespace: was that meant "
+                                                   "to be this name?")
+        assert d.items["added-deprecated"][0].note == "alias → x"
+
+    def test_not_for_a_name_a_rename_hint_names_or_a_generated_one(self) -> None:
+        """#45865 at `dd66210`'s alias is named by its rename's warning already. A `to_additive`
+        alias keeps its last component across namespaces, so it would pair with its source
+        (the user, 2026-11-18)."""
+        base = [rec("Dense.val", t=1), rec("subtype_val", t=4), rec("Monoid.foo", t=3),
+                rec("x", t=2)]
+        head = [rec("Dense.subtypeVal", t=1),
+                self.alias("Dense.subtype_val", "Dense.subtypeVal", t=1),
+                self.alias("subtype_val", "subtypeVal", t=4), rec("subtypeVal", t=4),
+                self.alias("Monoid.foo", "x", t=3), rec("x", t=2),
+                self.alias("AddMonoid.foo", "x", t=2, x="Monoid.foo", g=True)]
+        d = cmp(base, head)
+        assert d.items["renamed"][0].refs == ["Dense.subtypeVal", "Dense.subtype_val"]
+        assert [it.note for it in d.items["added-deprecated"]] == [
+            "alias → x; generated from Monoid.foo", "alias → Dense.subtypeVal"]
+
     ALIAS = {"k": "plain", "of": "b_new"}
     # `add_deprecations.sh` on two lemmas renamed on consecutive lines (#45735 at `9b01678`):
     # one alias, from the second old name to the first new one.

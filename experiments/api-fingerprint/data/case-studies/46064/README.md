@@ -26,8 +26,8 @@ showed, and the author fixed it in the last commit.
 **Shape: mixed (statement changes + binder permutations + deprecations + additions +
 docstring changes).** 37 statements changed; 2 statements with arguments reordered; 3
 definition bodies changed; 4 deprecations; 1 new name already deprecated; 58 new
-declarations; 3 docstring changes; 2 module docstring changes; 50 proofs changed. **4 need attention, and all 4 are real.** Each item,
-checked against the source at both commits:
+declarations; 3 docstring changes; 2 module docstring changes; 50 proofs changed. **4 need
+attention, and all 4 are real.** Each item, checked against the source at both commits:
 
 * **`Kernel.HasSubgaussianMGF.isFiniteMeasure` now states something else** (*A name reused*).
   Its old statement moved to `ae_isFiniteMeasure`, and the name now holds a new lemma, with no
@@ -40,7 +40,8 @@ checked against the source at both commits:
 **One thing that is not flagged is a slip** (*A stray alias*):
 `MeasureTheory.mem_Lp_iff_eLpNorm_lt_top`, a deprecated alias of a name that never existed.
 It was the first try at `Lp.mem_Lp_iff_eLpNorm_lt_top`'s alias, put one namespace too high.
-The report lists it among the deprecations.
+The report lists it as the one new name already deprecated, with a note that
+`Lp.mem_Lp_iff_eLpNorm_lt_top`, deprecated here too, differs from it only in namespace.
 
 **The report also lists what the description does not** (*Statements*). 13 statements gain a
 hypothesis, and 5 of those also make an explicit argument implicit. Each one breaks its
@@ -118,35 +119,36 @@ in `LpSpace/Basic.lean`, where it belongs, and left the stray one in place.
 At the head the stray alias is the one new name already deprecated, listed and not flagged.
 It adds a deprecated name that no one ever used, and it stays until deprecations are cleaned
 out. Until 2026-11-18 it was one of 5 deprecations, as "new deprecated alias →
-`memLp_iff_eLpNorm_of_ne_zero`", beside the four names that gained one.
+`memLp_iff_eLpNorm_of_ne_zero`", beside the four names that gained one. Since then
+names that arrive deprecated have a section of their own, "new names already deprecated", so
+it is not 1 of 5 deprecations here, or 1 of 570 in a rename the size of #45536, but the one
+item of its section, at both commits.
 
-The comparator already has a hint for one kind of misplaced alias. A rename whose new name is
+The comparator already had a hint for one kind of misplaced alias. A rename whose new name is
 the target of a new, already-deprecated name gets "…was that meant to be this name?"
 (#45865 at `dd66210`). Here neither half is a rename: the removed name's statement went
-nowhere, and the stray alias points somewhere else. **Proposed:** pair them by last
-component. A name that arrives deprecated and that no rename's hint claims would be paired
-with a name this PR removes or deprecates, in another namespace, with the same last
-component. At `4293ee9` the flagged removal would end "…;
-`MeasureTheory.mem_Lp_iff_eLpNorm_lt_top`, new and already deprecated, has its last name: was
-that meant to be this name?". At the head the stray alias would carry a note that its name
-never existed and that `MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top`, deprecated here too, has
-the same last name. Across the 29 recordings, four names arrive deprecated, and the pairing
-fires only on this one:
+nowhere, and the stray alias points somewhere else. **Since 2026-11-18 the two are paired by
+last component** (`namespace_slips`). A name that arrives deprecated and that no rename's hint
+claims is paired with a name this PR removes or deprecates, in another namespace, with the
+same last component. Only the names tie them, so the report asks and does not join the two
+items. At `4293ee9` the flagged removal ends "…; `MeasureTheory.mem_Lp_iff_eLpNorm_lt_top`,
+new and already deprecated, differs from it only in namespace: was that meant to be this
+name?". At the head the stray alias, listed and not flagged, reads "alias →
+`MeasureTheory.memLp_iff_eLpNorm_of_ne_zero`; `MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top`,
+deprecated here too, differs from it only in namespace". Across the 29 recordings, four names
+arrive deprecated, and with every field the pairing fires only on this one:
 * #45865 at `dd66210`'s misplaced alias, which the rename hint already claims;
 * #45070's `ENNReal.tsum_biUnion'`, a deliberate restoration, which nothing pairs with;
 * this alias, at both commits.
 
+At step 2a, which pairs no renames, it also notes #45865's alias beside the root
+`denseRange_subtype_val`, which that PR deprecates: true, though the alias was meant for
+`Dense.denseRange_val`.
+
 A `to_additive` or `to_dual` alias generated under a name that never existed would pair
 with its own source, deprecated in the same PR, whenever the translation keeps the last
-component. So the pairing should skip generated names, which `dep-misnamed` already covers
-where they matter. The recordings have no such case to measure. The proposal and that
-consideration are in `STATUS.md`, item 4, and are not built.
-
-Made first, on 2026-11-18 (`STATUS.md`, *Log*): names that arrive deprecated have a section
-of their own, "new names already deprecated", apart from names that existed and gained a
-deprecation. The stray alias is not 1 of 5 deprecations here, or 1 of 570 in a rename the
-size of #45536, but the one item of its section, at both commits. With that section, the
-pairing's message at the head is a note, not a flag.
+component. So the pairing skips generated names, which `dep-misnamed` already covers where
+they matter (the user, 2026-11-18). The recordings have no such case to measure.
 
 ## Statements
 
@@ -241,8 +243,8 @@ names are on both sides, nor connect the stray alias's `+` line to the `-`.
   state something else.
 * **The names diff already shipped seems to have worked.** It showed the one removed name,
   and the next commit, less than two hours after the Build, was "missing deprecation".
-* **A misplaced alias that is not part of a rename goes unremarked.** The last-component
-  pairing (*A stray alias*) would have pointed at it, on both commits.
+* **A misplaced alias that is not part of a rename went unremarked.** The last-component
+  pairing (*A stray alias*), made from it, points at it on both commits.
 * **The statement class mixes generalisations with breaking changes.** 19 of 37 only drop
   `p ≠ 0`. The 5 that make an argument implicit break callers that pass it by position, and
   3 of them get no diff because of the budget. The hypotheses-removed class would split them.

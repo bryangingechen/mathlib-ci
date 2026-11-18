@@ -44,7 +44,10 @@
   "removed": [
    {
     "name": "MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top",
-    "warn": "removed without a deprecation"
+    "warn": "removed without a deprecation; MeasureTheory.mem_Lp_iff_eLpNorm_lt_top, new and already deprecated, differs from it only in namespace: was that meant to be this name?",
+    "refs": [
+     "MeasureTheory.mem_Lp_iff_eLpNorm_lt_top"
+    ]
    }
   ],
   "added": [

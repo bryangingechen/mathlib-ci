@@ -33,12 +33,13 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   branch as its base (`api-fingerprint/comparator` at `02b34c0`): on every recording it
   classifies as the prototype does at 2a, it lists a change of kind and of `meta`, and on hosted runners it
   takes 4 to 5 s and 546 MB on two dumps of all of `Mathlib`. When #99 merges it is
-  retargeted to master and marked ready. **Next:** the user's read of it (item 2). One
-  commit on its branch is not pushed: `4d7de0d`, new names already deprecated (2026-11-18).
+  retargeted to master and marked ready. **Next:** the user's read of it (item 2). Two
+  commits on its branch are not pushed (2026-11-18): `4d7de0d`, new names already
+  deprecated, and `86396cc`, the pairing by last component.
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  16 case-study recordings of 10 PRs, 422 tests. `demo/demo.html` is current; the published
+  16 case-study recordings of 10 PRs, 426 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
@@ -258,9 +259,9 @@ before making it. Commit each item when it is done, with this file updated in th
   #99's `6d4d41a`: `b162a53`, the rename `c6c4697`, the change of kind `04bfc2d` and the
   `dsimp` fix `c4bb0b8`, rebased onto `mt` on 2026-11-17 as `81d1263`, `1baa665`, `165c2f5`
   and `690bfbe`, and the `meta` class `02b34c0`; all pushed. Then `4d7de0d`, new names
-  already deprecated, **not pushed** (below); #101's description says 112 tests, to correct
-  when it is.
-  `scripts/pr_summary/compareApi.py`, 916 lines against the prototype's 2,057, and 114 tests
+  already deprecated, and `86396cc`, the pairing by last component, **not pushed** (below);
+  #101's description says 112 tests, and lists neither, to correct when they are.
+  `scripts/pr_summary/compareApi.py`, 950 lines against the prototype's 2,102, and 118 tests
   of it in `tests/decls_diff/test_compare_api.py`, on rows written in the tests; no recording
   is moved. It reads with `apiDump.read_api`, compares on `comparable_fields`, and prints the
   classes as JSON. `shippedCheck.py` runs it and the prototype at 2a's fields on every
@@ -322,31 +323,11 @@ before making it. Commit each item when it is done, with this file updated in th
   * a deprecation that gains `protected`. **Decided** 2026-11-15: it stays a note, since
     noted items now lead their class in the comment, and one of the two recorded is
     deliberate.
-* **New names already deprecated, a class of their own** (from #46064; **decided** by the
-  user 2026-11-18). **Made** 2026-11-18 (*Log*), in the prototype and on #101's branch as
-  `4d7de0d`, not pushed; `shippedCheck.py` finds every recording the same. #45070's headline
-  now reads "1 new name already deprecated; nothing else changed.", **for the user to
-  confirm**. The plan, as it was made: "Newly deprecated" held two things: a name on both sides
-  that gained `@[deprecated]` (`new_deprecations`), whose alias is checked against the old
-  statement, and a name that arrives deprecated with nothing pairing it (`additions`), told
-  apart only by the word "new" in "new deprecated alias →". A deprecated alias keeps an old
-  name working, so the second is either a restored name (#45070) or an alias under the wrong
-  name, and the reviewer's question is why it exists at all. #46064's stray alias was 1 of
-  the class's 5, and would be 1 of #45536's 570. The 29 recordings have 4 such names, one
-  per recording. Split them out:
-  * heading "new names already deprecated", and "new name(s) already deprecated" in the
-    headline; listed, not flagged;
-  * shape component "deprecations", so that no recording's shape changes. The
-    deprecation-only headline counts them apart: #45070's reads "1 declaration deprecated (1
-    in favour of existing names)" today, for a name that did not exist at the base. Its new
-    wording is **for the user to confirm** when made;
-  * every name that arrives deprecated and that `dep-misnamed` and `dep-renamed` do not
-    take: #45070's, #46064's at both commits, and #45865's at `dd66210`, which its rename's
-    warning still names too. A generated one says "generated from …";
-  * in the prototype first, with tests, then on #101's branch as one commit, not pushed, so
-    that `shippedCheck.py` still finds every recording the same. `dep` is a 2a field, so it
-    belongs in #101 rather than a later half.
-  Item 4's pairing by last component builds on it, and is next.
+* **New names already deprecated, a class of their own: made** 2026-11-18 (*Log*; `DESIGN.md`,
+  *Change classes*), from #46064, in the prototype and on #101's branch as `4d7de0d`, not
+  pushed. **For the user to confirm:** #45070's headline, "1 new name already deprecated;
+  nothing else changed.", in place of "1 declaration deprecated (1 in favour of existing
+  names)".
 * **Run it on dumps of all of `Mathlib`**, from live PRs' artifacts once the dumper has
   landed: what unchanged downstream modules add, and its time and memory on 363k rows a
   side, **measured on hosted runners, not the laptop** (the user, 2026-11-15), from a
@@ -418,43 +399,14 @@ before making it. Commit each item when it is done, with this file updated in th
   definition's `v` still need comparing, since neither is in the public `.olean`. **Proposed**
   beside it, not decided: mathlib4's olean report retired with step 5, on a condition of its
   own (`CI_INTEGRATION.md`, *Step 5*), with the hash now part of that condition.
-* **A stray alias paired by last component** (from #46064, 2026-11-18). A name that arrives
-  deprecated, which no rename's hint claims, would be paired with a name this PR removes or
-  deprecates in another namespace that has the same last component. At #46064's `4293ee9`
-  the flagged removal of `MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top` would end "…;
-  `MeasureTheory.mem_Lp_iff_eLpNorm_lt_top`, new and already deprecated, differs from it
-  only in namespace: was that meant to be this name?". Two names with the same last
-  component can differ only in namespace; "has its last name", the first wording, was hard
-  to parse. At the head the stray alias gets a note, not a flag (**decided** by the user
-  2026-11-18), in its own section once names that arrive deprecated have one (item 2): its
-  name never existed, and `MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top`, deprecated here too,
-  differs from it only in namespace. A flag was suggested only while the alias was hidden
-  among the deprecations. Of the four names that arrive deprecated in the 29 recordings, it
-  fires only on that one. It does not fire on #45070's restored name, and it skips #45865's
-  misplaced alias, which the rename hint already claims (`data/case-studies/46064/README.md`,
-  *A stray alias*). **Planned**, and next: item 2's section is made. The wording is **for
-  the user to confirm**. **Not built.**
-  * **What it adds.** A name that arrives deprecated already gets the `since` check. It is
-    also paired with a removed name in three ways: by statement (`dep-misnamed`, #45536's
-    `to_additive` slip), by target with a removed deprecated name (`dep-renamed`, #45735),
-    and as the target of a rename (the hint, #45865). Each has evidence beyond the names;
-    this pairing has only the names, so it asks and does not join the two items. One that
-    pairs with nothing is only listed, as "new deprecated alias → …". That is the stray
-    alias's case: its statement is the `MemLp` lemma's, not the removed `Lp` lemma's.
-    Flagging every such name is not an option, since #45070 restored one deliberately.
-  * **`to_additive` and `to_dual` (the user's point).** A translated alias can arrive
-    deprecated under a name that never existed. When the translation keeps the last
-    component, as `to_additive` does across namespaces (`Monoid.foo` → `AddMonoid.foo`),
-    the pairing would match the generated name with its own source, deprecated in the same
-    PR, and ask whether the alias is needed. **Proposed** (2026-11-18): skip generated names
-    (`g`) altogether, since the slip this is for is a hand-written alias, `dep-misnamed`
-    covers the generated slips that matter, and `g` is itself a heuristic. The narrower way
-    is to skip only a name whose `x` is the name it would pair with. The harmless case, `@[to_additive]` on an alias whose source
-    had no additive form at the base, which makes a deprecated name no one used, would then
-    stay listed. In the recordings the only generated names that arrive deprecated are
-    #45536's two at `72bf0a4`, both real, both `dep-misnamed`, so the noise is not measured.
-    Test it with a commit made for the purpose, as `40964-degen`, with a translated alias of
-    each shape.
+* **A stray alias paired by last component: made** 2026-11-18 (*Log*; `DESIGN.md`, *Change
+  classes*; `data/case-studies/46064/README.md`, *A stray alias*), from #46064, in the
+  prototype and on #101's branch as `86396cc`, not pushed. Generated names are skipped
+  altogether (the user, 2026-11-18). **For the user to confirm:** the wording, "…; `M`, new and
+  already deprecated, differs from it only in namespace: was that meant to be this name?" on
+  a removal, and "…; `N`, deprecated here too, differs from it only in namespace" on the
+  alias. **Not done:** a commit made for the purpose, as `40964-degen`, with a translated
+  alias of each shape, to see the skip on real dumps; no recording has one.
 * **Proofs changed: only those the PR's diff touches, at step 4** (from #46064; **decided**
   by the user 2026-11-18, not built). 36 of #46064's 50 "proofs changed" are theorems the PR
   did not edit, whose proofs go through `MemLp`, whose value changed: `pf` resolves cited
@@ -748,6 +700,17 @@ What was made, briefly; the commits and the write-ups have the rest.
   `stepSplit.py` prints what it did; `renameChains.py` only names the class. On #101's
   branch as `4d7de0d`, not pushed, and `shippedCheck.py` finds every recording the same. The
   demo page rebuilt for #45070. 422 tests; 114 of the shipped comparator.
+* **2026-11-18: a stray alias paired by last component** (`namespace_slips`; item 4). A new
+  name already deprecated, beside a name the PR removes or deprecates whose last component
+  is the same, is asked about: a flagged removal's or rename's warning ends "…; `M`, new and
+  already deprecated, differs from it only in namespace: was that meant to be this name?",
+  and once the name is deprecated the alias gets "…; `N`, deprecated here too, differs from
+  it only in namespace", a note. Removals first, each name once; names a rename's warning
+  names, and generated names (the user's choice), are skipped. With every field it fires on
+  #46064 at both commits and nowhere else; at 2a also on #45865 at `dd66210`, whose alias it
+  notes beside the root `denseRange_subtype_val`, which that PR deprecates. On #101's branch
+  as `86396cc`, not pushed; `shippedCheck.py` finds every recording the same. 426 tests; 118
+  of the shipped comparator.
 
 ## Environment
 

@@ -1121,6 +1121,8 @@ class Work:
     moved_to: dict = field(default_factory=dict)
     # changed name -> the removed name whose statement it now has (`shuffled_renames`)
     took_over: dict = field(default_factory=dict)
+    # new names already deprecated that a rename's warning names (`misnamed_aliases`)
+    hinted: set = field(default_factory=set)
 
     @property
     def base(self) -> dict:
@@ -1172,6 +1174,7 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
     removals(w)
     misnamed_aliases(w)
     additions(w)
+    namespace_slips(w)
     surviving_names(w)
     modules(w)
     fold_made_for_fields(delta)
@@ -1565,6 +1568,7 @@ def misnamed_aliases(w: Work) -> None:
             it.warn += (f"; {m}, new and already deprecated, points there: was that meant to be "
                         "this name?")
             it.refs.append(m)
+            w.hinted.add(m)
 
 
 def additions(w: Work) -> None:
@@ -1603,6 +1607,47 @@ def additions(w: Work) -> None:
     for a in sorted(w.added - w.unmatched - w.accounted):
         if head[a].get("rs"):
             w.delta.add("aux", Item(a, "added"))
+
+
+def namespace_slips(w: Work) -> None:
+    """Adds to the warning of a `removed` or `renamed` item, or to the note of an
+    `added-deprecated` one, and to no class.
+
+    A new name already deprecated, beside a name this PR removes or deprecates that differs
+    from it only in namespace: most likely the alias meant for that name, written in the wrong
+    namespace. #46064 at `4293ee9` removed `MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top` and,
+    inside `namespace MeasureTheory`, wrote `alias mem_Lp_iff_eLpNorm_lt_top`, a name that
+    never existed, pointing at a `MemLp` lemma. Nothing but the names ties the two, so this
+    asks and does not join them. A removal left with no alias gets the question in its
+    warning; once the name is deprecated, as at #46064's head, the stray alias gets a note,
+    since all that is left is a name no one used. Removals come first, and each name pairs
+    once. A name a rename's warning already names (`misnamed_aliases`) is skipped, and so is
+    a generated one: a translation that keeps the last component, as `to_additive` does across
+    namespaces, would pair with its own source, and `dep-misnamed` covers the generated slips
+    that matter (the user, 2026-11-18). Of the 29 recordings, it fires on #46064 at both
+    commits, and at step 2a, where no rename is paired, on #45865 at `dd66210` too: its alias
+    `Dense.denseRange_subtype_val`, meant for `Dense.denseRange_val`, is noted beside the root
+    `denseRange_subtype_val`, which the PR deprecates."""
+    head = w.head
+    born = defaultdict(list)
+    for it in w.delta.items.get("added-deprecated", []):
+        if it.name not in w.hinted and not head[it.name].get("g"):
+            born[short(it.name)].append(it)
+    if not born:
+        return
+    # A removal not flagged (an instance at step 2a) is not asked about.
+    for cls in ("removed", "renamed"):
+        for it in w.delta.items.get(cls, []):
+            if it.warn and born.get(short(it.name)):
+                b = born[short(it.name)].pop(0)
+                it.warn += (f"; {b.name}, new and already deprecated, differs from it only in "
+                            "namespace: was that meant to be this name?")
+                it.refs.append(b.name)
+    for it in w.delta.items.get("deprecated", []):
+        if born.get(short(it.name)):
+            b = born[short(it.name)].pop(0)
+            b.note += f"; {it.name}, deprecated here too, differs from it only in namespace"
+            b.refs.append(it.name)
 
 
 # -- names on both sides

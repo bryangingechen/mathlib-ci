@@ -4,7 +4,7 @@ SHAPE: mixed: removals + statement changes + binder permutations + deprecations 
        1 removal without deprecation; 37 statements changed; 2 statements with arguments reordered; 3 definition bodies changed; 3 deprecations; 1 new name already deprecated; 59 new declarations; 3 docstring changes; 2 module docstring changes; 50 proofs changed.
 
 NEEDS ATTENTION: 4
-    !! MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top: removed without a deprecation
+    !! MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top: removed without a deprecation; MeasureTheory.mem_Lp_iff_eLpNorm_lt_top, new and already deprecated, differs from it only in namespace: was that meant to be this name?
     !! ProbabilityTheory.Kernel.HasSubgaussianMGF.isFiniteMeasure: now states something else; its old statement moved to ProbabilityTheory.Kernel.HasSubgaussianMGF.ae_isFiniteMeasure
     !! MeasureTheory.SimpleFunc.memLp_zero: statement under the old name changed
     !! MeasureTheory.memLp_zero_iff_aestronglyMeasurable: statement under the old name changed
