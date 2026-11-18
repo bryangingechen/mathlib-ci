@@ -833,6 +833,50 @@ declarations pass the dumper's `isReasonable`; 128 are definitions.
 * At 352k rows, about 90 MB raw and 4.5 MB gzipped for the types alone, against 35.9 MB and
   2.7 MB for all of step 1's `api.jsonl`. A sample this small gives an order of magnitude.
 
+### Proofs changed, and the PR's diff
+
+Measured 2026-11-18 by `proofsTouched.py`, for the proof class at step 4 (`STATUS.md`, item
+4). The class lists a theorem whose `pf` moved while its statement held. `pf` resolves each
+constant a proof cites by its content, so a theorem the PR never edited is listed when
+something its proof goes through changed. On all of `Mathlib` that would be every such
+theorem downstream (#46064's write-up, *Proofs*). The measurement counts how many listed
+theorems the PR's diff touches. It covers the 12 recordings with proof changes, using
+`git diff -U0` between each recording's commits, with each declaration's span read from the
+head's source.
+
+| recording | proofs changed | touched | why the rest changed |
+|---|---|---|---|
+| #45118, a golf | 1 | 1 | |
+| #38489 | 1 | 1 | |
+| #44647, `to_dual` | 6 | 6 | |
+| #43348, a file split | 11 | 10 | 1, `IsPGroup.isNilpotent`, not traced |
+| #46072, `by exact` removed | 6 | 1 | 5 are `semhash` noise (*Case studies*); the 1 touched is the one proof that is another term |
+| #45302, a move | 3 | 0 | not traced |
+| #45097, lemmas generalised | 12 | 2 | 10 cite a lemma the PR restated: `Finset.measurableSet_biInter` is `s.finite_toSet.measurableSet_biInter h` at both commits, and reaches `MeasurableSet.biInter` |
+| #45526, hypotheses removed | 67 | 24 | 43 likewise, sampled: `Algebra.TensorProduct.algebraMap_apply'` rewrites with `algebraMap_apply`, which lost `[SMulCommClass R S A]` |
+| #46064, `MemLp` redefined | 50 | 14 | 36 go through `MemLp`, whose value changed |
+| #44011, `set_option` removed | 70 | 59 | 11 elaborate differently: e.g. `PreservesZeroMorphisms` instances written `where`, with no fields, filled in by a default |
+| #45277, `set_option` removed | 180 | 96 | 84 elaborate differently: e.g. `truncGEMap_id` is `simp [truncGEMap, truncGE]` at both commits, and the PR made what it unfolds `@[implicit_reducible]` |
+| **total** | **457** | **228** | |
+
+Every theorem left out is in a file the PR touched, outside the lines it touched. None is a
+proof a reviewer would act on, since whether it still compiles is the build's question. The
+last two rows weigh against resolving a proof's references by name: there the proof's own
+term changed. At library scale, a PR that changes attributes or reducibility would list
+every proof downstream whose `simp` or instance search now runs differently.
+
+The span matters. Of the 457, the diff touches this many under each span:
+
+| span | touched |
+|---|---|
+| from the name's line down to the next line at column 0 | 209 |
+| from the name's line down to the next line that starts a declaration, about what the gaps between consecutive `l`s give | 226 |
+| as the first, with the lines directly above the name at column 0: attributes, docstring, `set_option … in` | 228 |
+
+A pure deletion counts against the lines on both sides of it. Otherwise a removed
+`set_option … in` above a name counts against the declaration before it. Counting only the
+line before a deletion, the first span touched 194.
+
 ## Reference
 
 * **Test commits.** #42362 = `7bd8067d23d8` (base `df0e56f998c`); #40040 = `d390e9b73ccc`

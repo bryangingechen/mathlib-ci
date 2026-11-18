@@ -176,6 +176,12 @@ the names whose meaning changed into rename-chain patterns, each with the compar
 its names land in. Run it after recording a PR with renames or deprecations: a new pattern, or
 a name that lands in no class, is a case the report does not describe yet.
 
+`proofsTouched.py` counts, for each recording with proof changes, how many of the theorems in
+"proofs changed" lie in a declaration the PR's diff touches. That is the rule for the proof
+class at step 4. It needs a mathlib4 clone with every recording's commits (`--mathlib4`,
+default `../mathlib4`), and `--list` prints the names left out. Run it after recording a PR
+with proof changes.
+
 ## Running a case study
 
 `caseStudy.sh` runs the comparison on any PR, open or merged, as CI would see it:
