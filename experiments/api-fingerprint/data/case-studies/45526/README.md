@@ -125,13 +125,14 @@ policy question; the flag is right that the alias does not keep it.
 
 ## At steps 2a and 2b
 
-Both say "3 declarations deprecated (3 renamed); nothing else changed.", with no flag, in
-1.3 KB. Statements are held back at both: 2a has no `t`, and 2b tells a real change from an
-instance path only with `s`. The first deprecation check where `te` differs waits for step 4,
-so the three flags do too. "Nothing else changed" is wrong for a PR that changes 364
-statements: it is the headline `STATUS.md` (item 2) already says the renderer's PR must fix,
-and this is its plainest case. The comparator's 2a half, mathlib-ci #101, classifies this
-recording as the prototype does at 2a (`shippedCheck.py`).
+Both say "3 declarations deprecated (3 renamed); nothing else changed (statements and
+definition bodies are not compared).", with no flag, in 1.3 KB. Statements are held back at
+both: 2a has no `t`, and 2b tells a real change from an instance path only with `s`. The
+first deprecation check where `te` differs waits for step 4, so the three flags do too. Until
+2026-11-18 the headline stopped at "nothing else changed", which is wrong for a PR that
+changes 364 statements; it now names what was not compared (`not_compared`), and this was its
+plainest case. The comparator's 2a half, mathlib-ci #101, classifies this recording as the
+prototype does at 2a (`shippedCheck.py`).
 
 ## What it says about the tool
 

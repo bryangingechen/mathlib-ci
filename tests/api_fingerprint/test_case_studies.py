@@ -1625,8 +1625,10 @@ class Test45526:
     @pytest.mark.parametrize("step", ["2a", "2b"])
     def test_steps_2a_and_2b(self, step: str) -> None:
         """Statements held back, and the first deprecation check where `te` differs waits for
-        step 4, so no flag; and the headline says "nothing else changed", which is wrong."""
+        step 4, so no flag; and the headline says that statements were not compared, at 2b
+        too, where 388 type hashes differ that only `s` can place."""
         s = step_run(CASES / "45526" / "45526", "2026-10-31", step)
         assert {c: len(its) for c, its in s.items.items() if its} == {"deprecated": 3, "aux": 6}
         assert s.warnings() == []
-        assert headline(s) == "3 declarations deprecated (3 renamed); nothing else changed."
+        assert headline(s) == ("3 declarations deprecated (3 renamed); nothing else changed "
+                               "(statements and definition bodies are not compared).")

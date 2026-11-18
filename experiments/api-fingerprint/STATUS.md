@@ -37,7 +37,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  14 case-study recordings of 9 PRs, 398 tests. `demo/demo.html` is current; the published
+  14 case-study recordings of 9 PRs, 404 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -281,8 +281,9 @@ before making it. Commit each item when it is done, with this file updated in th
     confirm**). The prototype keeps its names, which its phase-1 verdict
     (`dedup_verdict`) and `--expect` keys use; `shippedCheck.py` maps them;
   * no headline, text report or Markdown: those go with the renderer. The prototype's
-    headlines say "no statement changed" and "nothing else changed", which 2a cannot say;
-    **to fix in the renderer's PR**;
+    headlines said "no statement changed" and "nothing else changed", which 2a cannot say.
+    Made 2026-11-18 in the prototype (`not_compared`; *Log*), for the renderer's PR to carry
+    over; the wording **for the user to confirm**;
   * `Item` has no `tier`, `detail` or `old_stmt_at`, and there are no `COUNT_WORDS`: 2b's
     half and the renderer add them (explained to the user 2026-11-15; **not yet confirmed**).
 * **`a` compared across versions is moved** to the PR that first bumps `a`. **Decided**
@@ -608,6 +609,14 @@ What was made, briefly; the commits and the write-ups have the rest.
   artifacts. Also corrected: the public `.olean` holds each exported declaration's axioms
   (`exportedAxiomsExt`), so a matching hash should rule out a new `sorryAx` (from the source,
   not measured). `data/case-studies/46072/README.md`, *The public `.olean`s*.
+* **2026-11-18: the headline names what was not compared** (`not_compared`), where it says
+  that nothing else changed. #45526 at 2a and 2b: "3 declarations deprecated (3 renamed);
+  nothing else changed (statements and definition bodies are not compared)." At 2b
+  statements are named only when a type hash differs that only `s` could place, so #45118
+  at 2b still vouches for them; #45097, #40964 and `40964-degen` at 2a, and #45097 at 2b,
+  no longer say "no statement changed". With every field no headline moved; "1 new
+  declarations" and the like are singular now. `regenFixtures.sh`, `stepSplit.py` and
+  `shippedCheck.py` as before. The wording **for the user to confirm**. 404 tests.
 
 ## Environment
 

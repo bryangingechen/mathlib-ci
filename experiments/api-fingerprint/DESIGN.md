@@ -605,6 +605,15 @@ The shape is the set of components present, minus noise: `deprecation removal`,
 * Proofs change alongside almost anything, so `proof changes` is the shape only when it is all
   there is.
 
+The headline is a sentence for the shape, or the per-class counts for a mixed one. Where it
+says that nothing else changed (`no API change`, `deprecations`, `additions`, `moves`,
+`de-duplication`), it names what the dumps were not compared on (`not_compared`): statements
+without `t`, or at step 2b when a type hash differs that only `s` could place, and definition
+bodies without `semhash`'s `pi`, and it leaves "statement" out of what it lists as unchanged.
+#45526 at 2a and 2b, 364 statements changed: "3 declarations deprecated (3 renamed); nothing
+else changed (statements and definition bodies are not compared)." With every field the
+headline is as before.
+
 Exit status: by default `compareApi.py` still exits 0 only for a pure de-duplication, which was
 phase 1's contract. `--expect SHAPE[,SHAPE…]` makes it 0 when the shape is one of those listed.
 In CI, the step will always exit 0 (`CI_INTEGRATION.md`, *What ships*).
