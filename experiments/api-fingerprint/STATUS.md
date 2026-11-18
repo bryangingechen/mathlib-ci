@@ -37,7 +37,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  14 case-study recordings of 9 PRs, 394 tests. `demo/demo.html` is current; the published
+  14 case-study recordings of 9 PRs, 398 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -303,8 +303,9 @@ before making it. Commit each item when it is done, with this file updated in th
   **Decided** 2026-11-12: a table of each version's tags, both sides compared on the older's.
 * **Comparator changes from #45735**, each small (`data/case-studies/45735/README.md`, *What
   it says about the tool*):
-  * word a rename whose alias went to a neighbour as a rename, in the loop that pairs a
-    rename with a misnamed new alias;
+  * word a rename whose alias went to a neighbour as a rename. Made 2026-11-18 (*Log*), as
+    a pass of its own after the renames, in the prototype; it needs a T4, so it belongs to
+    the comparator at step 3 and not to #101 or 2b's half;
   * link the warning box's names when the section falls back to module links. Made
     2026-11-18 (*Log*), in the prototype, for the renderer's PR to carry over;
   * from #45865 at `63b3dea` (`data/case-studies/45865/README.md`, *What it says about the
@@ -591,6 +592,13 @@ What was made, briefly; the commits and the write-ups have the rest.
   `warn_loc`). #45735 at `9b01678` has its 35 items linked to their lines, 28.0 KB against
   23.0 KB; #45526's 3 and #45277's 1 are linked too. No report or JSON moved, and no
   fixture's Markdown, so the demo page is as it was. 394 tests.
+* **2026-11-18: a rename whose alias went to a neighbour reads as a rename**
+  (`renames_aliased_elsewhere`). #45735 at `9b01678`: `coe_le_enorm` and `enorm_ne_top` were
+  "removed without a deprecation" and are "renamed to `coe_le_eNorm` with no deprecated
+  alias left behind; the alias pointing there is `enorm_lt_coe`, an existing name that used
+  to state something else"; 24 renames and 2 removals, not 22 and 4, and still 35 flagged.
+  No other recording moved, `stepSplit.py` prints what it did, and `shippedCheck.py` finds
+  the same on every recording. The wording **for the user to confirm**. 398 tests.
 
 ## Environment
 

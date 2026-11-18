@@ -423,7 +423,7 @@ belongs to a shape component, or to none for noise.
 | class | component | flagged for attention | rollout step |
 |---|---|---|---|
 | removed without deprecation | removals | always; worded as a decision for instances, and says so when a generated name's source lost its attribute. Without `t` it reads "removed or renamed", since no rename is paired | 2a; instances flagged from 2b |
-| renamed without a deprecated alias | removals | always; names a new, already deprecated name that points at the rename's target | 2b |
+| renamed without a deprecated alias | removals | always; names a new, already deprecated name that points at the rename's target, or, from step 3, an existing name made an alias of it that used to state something else | 2b |
 | deprecated alias made under another name (the old name has none) | removals | always | 2b |
 | deprecated alias renamed (an older alias's name is gone, and a new one arrives deprecated) | removals | always; past the `--cutoff`, worded as removing the new name | 2a, paired by target alone (proposed); 2b |
 | modules deleted without `deprecated_module` | removals | always | 2a |
@@ -497,6 +497,12 @@ How differences are assigned:
   also pairs across surviving names. A removed name is matched against the *head* statement
   of names that survived but changed (T4), and a changed name's *base* statement against the
   new names. That is how #38489's shuffle of two names is caught (`FINDINGS.md`).
+  A new name that a deprecation points at is that deprecation's target and is not paired, so
+  a last pass (`renames_aliased_elsewhere`) looks there: a removed name whose statement is
+  under such a target, when the alias is an existing name whose own statement changed (T4),
+  is a rename whose alias was written under a neighbour's name, and its warning names that
+  alias. #45735 at `9b01678` has two, from `add_deprecations.sh` on consecutive lines. An
+  alias that still states what it did is a duplicate deprecated, and pairs nothing.
 * **A name that is new at the merge base but arrives already deprecated** is a deprecation,
   not an addition. #45070's restored alias reads as `deprecations`. When a removed name's
   statement is under such an alias, though, the alias was meant for the removed name and made

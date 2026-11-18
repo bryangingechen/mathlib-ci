@@ -194,15 +194,16 @@ now an alias of `coe_le_eNorm`, which states `r ≤ ‖x‖ₑ ↔ r ≤ ‖x‖
 `enorm_lt_coe` would get a deprecation warning and a different lemma. The pair below them went
 the same way.
 
-The report gives these six as four kinds of item:
+The report gives these six as three kinds of item:
 
-> * `coe_le_enorm` — removed without a deprecation
+> * `coe_le_enorm` — renamed to `coe_le_eNorm` with no deprecated alias left behind; the alias
+>   pointing there is `enorm_lt_coe`, an existing name that used to state something else
 > * `enorm_le_coe` — renamed to `eNorm_le_coe` with no deprecated alias left behind
 > * `coe_lt_enorm` — renamed to `coe_lt_eNorm` with no deprecated alias left behind
 > * `enorm_lt_coe` — alias of `coe_le_eNorm`, which states something else; `eNorm_lt_coe`
 >   (new) states what the old name did
 
-All four are right, but `coe_le_enorm` was renamed too; see *What it says about the tool*.
+As posted, the first read "removed without a deprecation"; see *What it says about the tool*.
 
 ### Class fields: 4
 
@@ -395,7 +396,11 @@ needs a reviewer's attention.
   statement: `coe_le_eNorm`, and `enorm_lt_coe`, the alias meant for it. The rename pairing
   wants exactly one. `renameChains.py` has both ("old statement at: new, newly-deprecated").
   Better: "renamed to `coe_le_eNorm`; the alias that states this is `enorm_lt_coe`, whose old
-  statement was something else".
+  statement was something else". **Made on 2026-11-18** (`renames_aliased_elsewhere`): it
+  and `enorm_ne_top` are *renamed without a deprecated alias*, 24 and not 22, with 2 removals
+  and not 4, and each warning names its neighbour's alias (above). The pairing takes the
+  alias's statement really changed, so it waits for `s` at step 3: at 2a and 2b the two stay
+  removals, flagged as before.
 * **`@[to_fun]` copies are not tied to their source.** The dumper reads the translation maps
   of `to_additive` and `to_dual` only, so `Integrable.fun_smul_enorm` is an item of its own
   rather than listed under `Integrable.smul_enorm`, and there is no "its translation …" note.

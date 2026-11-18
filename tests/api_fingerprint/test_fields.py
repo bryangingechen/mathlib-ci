@@ -73,6 +73,18 @@ class TestWithoutTypeHashes:
         assert d.title("removed") == "removed without deprecation"
         assert cmp([rec("old", t=1)], [rec("new", t=1)], STEP_2B).items.keys() == {"renamed"}
 
+    def test_a_rename_aliased_under_a_neighbour_waits_for_s(self) -> None:
+        """Naming it a rename takes the alias's statement really changed (T4), which without
+        `s` or `semhash` no name's is: at 2a and 2b it stays a removal, flagged either way."""
+        alias = {"k": "plain", "of": "b_new"}
+        base = [rec("b_old", t=1), rec("c_old", t=2)]
+        head = [rec("b_new", t=1), rec("c_new", t=2),
+                rec("c_old", t=1, dep=dep(to="b_new"), al=alias)]
+        assert cmp(base, head, STEP_2A).items["removed"][0].warn == (
+            "removed or renamed without a deprecation")
+        d = cmp(base, head, STEP_2B)
+        assert names(d, "removed") == ["b_old"] and not d.items.get("renamed")
+
     def test_a_removed_instance_is_listed_and_not_flagged(self) -> None:
         inst = rec("instFoo", a=["instance:1000"])
         d = cmp([inst], [], STEP_2A)

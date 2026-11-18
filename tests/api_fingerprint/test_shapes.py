@@ -377,6 +377,38 @@ class TestRemovals:
         it = cmp([rec("old", t=1), rec("other", t=2)], head).items["renamed"][0]
         assert it.warn == "renamed to new with no deprecated alias left behind"
 
+    ALIAS = {"k": "plain", "of": "b_new"}
+    # `add_deprecations.sh` on two lemmas renamed on consecutive lines (#45735 at `9b01678`):
+    # one alias, from the second old name to the first new one.
+    RUN_BASE = [rec("b_old", t=1, s="B"), rec("c_old", t=2, s="C")]
+    RUN_HEAD = [rec("b_new", t=1, s="B"), rec("c_new", t=2, s="C"),
+                rec("c_old", t=1, s="B", dep=dep(to="b_new"), al=ALIAS)]
+
+    def test_a_rename_whose_alias_went_to_a_neighbour(self) -> None:
+        d = cmp(self.RUN_BASE, self.RUN_HEAD)
+        it = d.items["renamed"][0]
+        assert it.name == "b_old" and it.refs == ["b_new", "c_old"]
+        assert it.note == "now b_new; the alias pointing there is c_old"
+        assert it.warn == ("renamed to b_new with no deprecated alias left behind; the alias "
+                           "pointing there is c_old, an existing name that used to state "
+                           "something else")
+        assert not d.items.get("removed") and not d.items.get("added")
+        # The alias's own item is as before: its old statement is under a new name.
+        assert d.items["deprecated"][0].old_stmt_at == "c_new"
+
+    def test_an_alias_that_states_what_it_did_is_a_duplicate_deprecated(self) -> None:
+        """`c_old` stated what `b_old` did and still does, as an alias of the new name: that
+        says nothing of where `b_old` went."""
+        head = [rec("b_new", t=1, s="B"),
+                rec("c_old", t=1, s="B", dep=dep(to="b_new"), al=self.ALIAS)]
+        d = cmp([rec("b_old", t=1, s="B"), rec("c_old", t=1, s="B")], head)
+        assert names(d, "removed") == ["b_old"] and not d.items.get("renamed")
+        assert d.items["removed"][0].warn == "removed without a deprecation"
+
+    def test_only_a_name_that_stated_the_alias_target_is_paired(self) -> None:
+        d = cmp([*self.RUN_BASE, rec("other", t=3, s="D")], self.RUN_HEAD)
+        assert names(d, "renamed") == ["b_old"] and names(d, "removed") == ["other"]
+
     def test_a_to_dual_line_deleted(self) -> None:
         """#45865 at `e9b576f` deleted `@[to_dual (attr := simp)]`. Only the generated side
         has the pair's `x`, so the source's row is the same whether or not it kept the

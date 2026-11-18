@@ -1047,7 +1047,7 @@ class Test45735At9b01678:
     def test_shape_and_counts(self, d: Delta) -> None:
         assert d.shape() == "mixed: removals + deprecations + docstring changes"
         assert {c: len(its) for c, its in d.items.items() if its} == {
-            "deprecated": 303, "removed": 4, "renamed": 22, "dep-renamed": 4,
+            "deprecated": 303, "removed": 2, "renamed": 24, "dep-renamed": 4,
             "dep-retargeted": 3, "doc": 14, "mod-doc": 7}
         assert len(d.warnings()) == 35
         tiers = collections.Counter(it.tier for it in d.items["deprecated"])
@@ -1069,30 +1069,36 @@ class Test45735At9b01678:
     def test_renamed_without_alias(self, d: Delta) -> None:
         """16 names end their line or follow one that does; 4 are class fields the script does
         not see, two of them copied into `ENormedCommMonoid` from a second parent and declared
-        nowhere; 2 were renamed on consecutive lines (`test_consecutive_lines`)."""
+        nowhere; 4 were renamed on consecutive lines, 2 of them with their alias under a
+        neighbour's name (`test_consecutive_lines`)."""
         its = {it.name: it for it in d.items["renamed"]}
         assert set(its) == END_OF_LINE_AT_9B01678 | FIELDS_AT_9B01678 | {
-            "coe_lt_enorm", "enorm_le_coe"}
+            "coe_lt_enorm", "enorm_le_coe", "coe_le_enorm", "enorm_ne_top"}
         for n, it in its.items():
             new = it.refs[0]
-            assert it.warn == f"renamed to {new} with no deprecated alias left behind", n
+            assert it.warn.startswith(f"renamed to {new} with no deprecated alias left behind"), n
+            assert (len(it.refs) == 2) == (n in ("coe_le_enorm", "enorm_ne_top")), n
             assert new in d.head and n not in d.head and st(d.base[n]) == st(d.head[new]), n
 
     def test_consecutive_lines(self, d: Delta) -> None:
         """Four renamed lemmas on consecutive lines got one alias, from the last old name to the
         first new name, and two more got one the same way. The names whose alias went to a
-        neighbour read as removed, not renamed, since two names now hold their old statement.
-        A fix to that should change this test."""
+        neighbour read as renamed, and their warnings name that alias; until 2026-11-18 they
+        read as removed, since the new name was taken as the alias's target."""
         wrong = {it.name: it for it in d.items["deprecated"] if it.old_stmt_at
                  and not it.name.startswith("MeasureTheory.")}
         assert {n: (d.head[n]["al"]["of"], it.old_stmt_at) for n, it in wrong.items()} == {
             "enorm_lt_coe": ("coe_le_eNorm", "eNorm_lt_coe"),
             "enorm_lt_top": ("eNorm_ne_top", "eNorm_lt_top")}
         assert all("which states something else" in it.warn for it in wrong.values())
-        removed = {it.name: it for it in d.items["removed"]}
+        renamed = {it.name: it for it in d.items["renamed"]}
         for old, new, alias in [("coe_le_enorm", "coe_le_eNorm", "enorm_lt_coe"),
                                 ("enorm_ne_top", "eNorm_ne_top", "enorm_lt_top")]:
-            assert removed[old].warn == "removed without a deprecation", old
+            assert renamed[old].warn == (
+                f"renamed to {new} with no deprecated alias left behind; the alias pointing "
+                f"there is {alias}, an existing name that used to state something else"), old
+            assert renamed[old].note == f"now {new}; the alias pointing there is {alias}", old
+            assert renamed[old].refs == [new, alias], old
             assert st(d.base[old]) == st(d.head[new]) == st(d.head[alias]), old
 
     def test_additive_names_not_given(self, d: Delta) -> None:

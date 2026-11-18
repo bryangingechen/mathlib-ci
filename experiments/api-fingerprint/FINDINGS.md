@@ -445,8 +445,11 @@ same blind spot.
   target. Two come from `add_deprecations.sh` pairing the last old name of a run of
   consecutive lines with the first new name.
 * **removed; its statement is under a new name and under a neighbour's alias** (2): the other
-  half of the same bug. The comparator says "removed without a deprecation", because its
-  rename pairing wants one name holding the old statement, and here two do.
+  half of the same bug. The comparator said "removed without a deprecation", because the
+  new name was taken as the neighbour's alias's target before renames were paired. Since
+  2026-11-18 it says "renamed to `coe_le_eNorm` with no deprecated alias left behind; the
+  alias pointing there is `enorm_lt_coe`, an existing name that used to state something
+  else".
 * **born deprecated → an existing name** (4), each paired with an older deprecated alias of
   the same target that is gone (*removed, were deprecated*). The find-and-replace renamed the
   older aliases themselves. Neither half was flagged; *deprecated alias renamed* now pairs

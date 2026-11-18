@@ -1141,12 +1141,13 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
     new_deprecations(w)
     pair_renamed_deprecations(w)
     explained_removals(w)
-    # These three pair a name with the name that states what it did, which takes `t`.
+    # These four pair a name with the name that states what it did, which takes `t`.
     # Without it a rename stays a removal and an addition.
     if w.has("t"):
         changed_statements(w)
         renames(w)
         shuffled_renames(w)
+        renames_aliased_elsewhere(w)
     removals(w)
     misnamed_aliases(w)
     additions(w)
@@ -1458,6 +1459,37 @@ def shuffled_renames(w: Work) -> None:
                                         "something else, with no deprecated alias left behind"))
         else:
             still.append(n)
+    w.unexplained = still
+
+
+def renames_aliased_elsewhere(w: Work) -> None:
+    """A removed name whose statement now lives under a new name that a deprecation already
+    points at, from an existing name that used to state something else: `renamed`.
+
+    `new_deprecations` took the new name as that deprecation's target, so `renames` never saw
+    it, and the old name read as removed with no word of where it went. #45735 at `9b01678`:
+    `add_deprecations.sh` gave two lemmas renamed on consecutive lines one alias, from the
+    second old name to the first new one, `alias enorm_lt_coe := coe_le_eNorm`, so
+    `coe_le_enorm` had no alias, and the one meant for it was under its neighbour's name.
+    Only an alias whose own statement changed (T4) counts: one that states what it did is the
+    deprecation of a duplicate, and says nothing of this name."""
+    base, head = w.base, w.head
+    aliases = defaultdict(list)
+    for it in w.delta.items.get("deprecated", []):
+        t = dep_target(head[it.name]) if it.name in w.newly and it.tier == "T4" else None
+        if t in w.added and not head[t].get("dep"):
+            aliases[t].append(it.name)
+    still = []
+    for n in w.unexplained:
+        t = next((t for t in sorted(aliases) if w.same_statement(base[n], head[t])), None)
+        if t is None:
+            still.append(n)
+            continue
+        a = aliases.pop(t)[0]
+        w.delta.add("renamed", Item(
+            n, f"now {t}; the alias pointing there is {a}", refs=[t, a],
+            warn=f"renamed to {t} with no deprecated alias left behind; the alias pointing "
+                 f"there is {a}, an existing name that used to state something else"))
     w.unexplained = still
 
 

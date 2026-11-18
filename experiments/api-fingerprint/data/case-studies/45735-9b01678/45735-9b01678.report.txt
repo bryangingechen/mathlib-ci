@@ -1,12 +1,10 @@
 base 45735-9b01678.base.jsonl: 635 declarations
 head 45735-9b01678.head.jsonl: 938 declarations
 SHAPE: mixed: removals + deprecations + docstring changes
-       4 removals without deprecation; 22 renames without an alias; 4 deprecated aliases renamed; 303 deprecations; 3 older deprecations re-pointed; 14 docstring changes; 7 module docstring changes.
+       2 removals without deprecation; 24 renames without an alias; 4 deprecated aliases renamed; 303 deprecations; 3 older deprecations re-pointed; 14 docstring changes; 7 module docstring changes.
 
 NEEDS ATTENTION: 35
-    !! coe_le_enorm: removed without a deprecation
     !! enorm_map: removed without a deprecation (its translation enorm_map' did get one)
-    !! enorm_ne_top: removed without a deprecation
     !! enorm_norm: removed without a deprecation (its translation enorm_norm' did get one)
     !! ContinuousENorm.continuous_enorm: renamed to ContinuousENorm.continuous_eNorm with no deprecated alias left behind
     !! ENormSMulClass.enorm_smul: renamed to ENormSMulClass.eNorm_smul with no deprecated alias left behind
@@ -30,6 +28,8 @@ NEEDS ATTENTION: 35
     !! Submodule.enorm_starProjection_eq_infEDist: renamed to Submodule.eNorm_starProjection_eq_infEDist with no deprecated alias left behind
     !! coe_lt_enorm: renamed to coe_lt_eNorm with no deprecated alias left behind
     !! enorm_le_coe: renamed to eNorm_le_coe with no deprecated alias left behind
+    !! coe_le_enorm: renamed to coe_le_eNorm with no deprecated alias left behind; the alias pointing there is enorm_lt_coe, an existing name that used to state something else
+    !! enorm_ne_top: renamed to eNorm_ne_top with no deprecated alias left behind; the alias pointing there is enorm_lt_top, an existing name that used to state something else
     !! ContinuousLinearMap.le_opNorm_enorm: deprecated alias renamed to ContinuousLinearMap.le_opNorm_eNorm, so code using the old name now fails instead of warning; keep the old name
     !! enorm_eq_nnnorm: deprecated alias renamed to eNorm_eq_nnnorm, so code using the old name now fails instead of warning; keep the old name
     !! ofReal_norm_eq_enorm: deprecated alias renamed to ofReal_norm_eq_eNorm, so code using the old name now fails instead of warning; keep the old name
@@ -40,13 +40,11 @@ NEEDS ATTENTION: 35
     !! enorm_lt_coe: alias of coe_le_eNorm, which states something else; eNorm_lt_coe (new) states what the old name did
     !! enorm_lt_top: alias of eNorm_ne_top, which states something else; eNorm_lt_top (new) states what the old name did
 
-removed without deprecation: 4
-    coe_le_enorm
+removed without deprecation: 2
     enorm_map
-    enorm_ne_top
     enorm_norm
 
-renamed without a deprecated alias: 22
+renamed without a deprecated alias: 24
     ContinuousENorm.continuous_enorm  [now ContinuousENorm.continuous_eNorm]
     ENormSMulClass.enorm_smul  [now ENormSMulClass.eNorm_smul]
     ENormedAddCommMonoid.enorm_eq_zero  [now ENormedAddCommMonoid.eNorm_eq_zero]
@@ -69,6 +67,8 @@ renamed without a deprecated alias: 22
     Submodule.enorm_starProjection_eq_infEDist  [now Submodule.eNorm_starProjection_eq_infEDist]
     coe_lt_enorm  [now coe_lt_eNorm]
     enorm_le_coe  [now eNorm_le_coe]
+    coe_le_enorm  [now coe_le_eNorm; the alias pointing there is enorm_lt_coe]
+    enorm_ne_top  [now eNorm_ne_top; the alias pointing there is enorm_lt_top]
 
 deprecated alias renamed: 4
     ContinuousLinearMap.le_opNorm_enorm  [now ContinuousLinearMap.le_opNorm_eNorm, deprecated 2026-06-27 → ContinuousLinearMap.le_opENorm]
@@ -430,6 +430,6 @@ hand-written -> attribute-generated: 0
 
 ======================================================================
 VERDICT: not a pure de-duplication
-        4  declarations removed
-       26  declarations renamed
+        2  declarations removed
+       28  declarations renamed
       306  deprecations changed

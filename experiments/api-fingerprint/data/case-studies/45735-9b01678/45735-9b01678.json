@@ -2,7 +2,7 @@
  "sha": "9b01678adc542bbbf4b0ff558d702c11d7e381ef",
  "shape": "mixed: removals + deprecations + docstring changes",
  "shape_key": "mixed",
- "headline": "4 removals without deprecation; 22 renames without an alias; 4 deprecated aliases renamed; 303 deprecations; 3 older deprecations re-pointed; 14 docstring changes; 7 module docstring changes.",
+ "headline": "2 removals without deprecation; 24 renames without an alias; 4 deprecated aliases renamed; 303 deprecations; 3 older deprecations re-pointed; 14 docstring changes; 7 module docstring changes.",
  "declarations": {
   "base": 635,
   "head": 938
@@ -2972,23 +2972,33 @@
     "refs": [
      "eNorm_le_coe"
     ]
+   },
+   {
+    "name": "coe_le_enorm",
+    "note": "now coe_le_eNorm; the alias pointing there is enorm_lt_coe",
+    "warn": "renamed to coe_le_eNorm with no deprecated alias left behind; the alias pointing there is enorm_lt_coe, an existing name that used to state something else",
+    "refs": [
+     "coe_le_eNorm",
+     "enorm_lt_coe"
+    ]
+   },
+   {
+    "name": "enorm_ne_top",
+    "note": "now eNorm_ne_top; the alias pointing there is enorm_lt_top",
+    "warn": "renamed to eNorm_ne_top with no deprecated alias left behind; the alias pointing there is enorm_lt_top, an existing name that used to state something else",
+    "refs": [
+     "eNorm_ne_top",
+     "enorm_lt_top"
+    ]
    }
   ],
   "removed": [
-   {
-    "name": "coe_le_enorm",
-    "warn": "removed without a deprecation"
-   },
    {
     "name": "enorm_map",
     "warn": "removed without a deprecation (its translation enorm_map' did get one)",
     "refs": [
      "enorm_map'"
     ]
-   },
-   {
-    "name": "enorm_ne_top",
-    "warn": "removed without a deprecation"
    },
    {
     "name": "enorm_norm",
