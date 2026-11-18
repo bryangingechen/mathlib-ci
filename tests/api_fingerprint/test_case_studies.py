@@ -16,7 +16,7 @@ import pytest
 from conftest import DATA_DIR
 
 from compareApi import (Delta, attach_sem, compare, dsimp_by_owner, headline, load, made_for,
-                        parse_date, translation_partners)
+                        parse_date, split_group, statement_parts, translation_partners)
 from pruneDumps import paths
 from renderDelta import line_diff, render_markdown, statement_lines
 from stepSplit import run as step_run
@@ -1495,3 +1495,120 @@ class Test46072:
         s = step_run(CASES / "46072" / "46072", "2026-11-16", step)
         assert {c: len(its) for c, its in s.items.items() if its} == {"attrs": 1}
         assert headline(s) == "1 attribute change."
+
+
+def binders_read(s: str) -> tuple[list[str], str]:
+    """A printed statement's binders and hypotheses, one per name and instance names dropped
+    (`split_group`), an explicit binder `(h : p)` read as `p →`, since Lean prints a binder
+    nothing refers to as an arrow; and its conclusion."""
+    parts, rest = statement_parts(s)
+    out = []
+    for kind, text in parts:
+        for b in (split_group(text) if kind in ("∀", "→") else [text + " →"]):
+            m = re.fullmatch(r"\(([^\s:]+) : (.*)\)", b)
+            out.append(m.group(2) + " →" if m else b)
+    return out, rest
+
+
+def removed_binders(b: str, h: str) -> list[str] | None:
+    """What `b` loses to become `h`, if `h` is `b` less some binders or hypotheses with the
+    same conclusion; else None."""
+    (old, oc), (new, nc) = binders_read(b), binders_read(h)
+    if oc != nc or len(new) >= len(old):
+        return None
+    k, gone = 0, []
+    for x in old:
+        if k < len(new) and new[k] == x:
+            k += 1
+        else:
+            gone.append(x)
+    return gone if k == len(new) else None
+
+
+class Test45526:
+    """`chore: remove straightforward redundant theorem hypotheses`, at `1cd672edbe28`, merged
+    as `a2f96aabcf7`: 363 of its 364 statements are the old ones less some binders or
+    hypotheses. The one that is not, `instHasTensorXTensorUnit_1`, now assumes `Additive` in
+    place of `PreservesColimit (Functor.empty C)`. The three renames each drop a hypothesis,
+    and their aliases state the new statements, so they are flagged (`45526/README.md`)."""
+
+    REVIEWED_PROOFS = {"SimplexCategoryGenRel.mem_isAdmissible_iff",
+                       "le_iff_norm_sqrt_mul_sqrt_inv"}
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("45526")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "mixed: statement changes + deprecations"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "statement": 364, "value": 44, "deprecated": 3, "proof": 67, "noise-stmt": 21,
+            "aux": 6}
+        assert headline(d) == ("364 statements changed; 44 definition bodies changed; "
+                               "3 deprecations; 67 proofs changed.")
+
+    def test_the_three_renames_are_flagged(self, d: Delta) -> None:
+        """Each alias states the new lemma, which lacks a hypothesis the old name took: two
+        drop `G.Adj s t`; the third drops `j < m + L.length`, which Lean prints into the
+        binder notation `∀ j < m + L.length, …`, so the printed type reads otherwise."""
+        renames = {it.name: it.note.split("→ ")[1].split(" ")[0] for it in d.items["deprecated"]}
+        assert sorted(n for _, it in d.warnings() for n in [it.name]) == sorted(renames)
+        assert {it.warn for _, it in d.warnings()} == {"statement under the old name changed"}
+        G = "SimpleGraph.edge{}_replaceVertex"
+        for old in (G.format("Set") + "_of_adj", G.format("Finset") + "_of_adj"):
+            assert removed_binders(d.base[old]["s"], d.head[renames[old]]["s"]) == ["G.Adj s t →"]
+        old = "SimplexCategoryGenRel.mem_isAdmissible_of_lt_and_eval_eq_eval_add_one"
+        assert "∀ j < m + L.length," in flat(d.base[old]["s"])
+        assert removed_binders(d.base[old]["s"], d.head[renames[old]]["s"]) is None
+
+    def test_the_statements_only_lose_binders(self, d: Delta) -> None:
+        stmts = names_in(d, "statement")
+        gone = {n: removed_binders(d.base[n]["s"], d.head[n]["s"]) for n in stmts}
+        assert [n for n, g in gone.items() if g is None] == [
+            "HomologicalComplex.instHasTensorXTensorUnit_1"]
+        lost = [g for g in gone.values() if g]
+        assert collections.Counter(map(len, lost)) == {1: 310, 2: 38, 3: 2, 4: 13}
+        kinds = collections.Counter("[" if x[0] == "[" else "{" if x[0] in "{⦃" else "explicit"
+                                    for g in lost for x in g)
+        assert kinds == {"[": 415, "{": 2, "explicit": 27}
+        positional = [g for g in lost if any(x[0] not in "[{⦃" for x in g)]
+        assert (len(positional), len(lost) - len(positional)) == (21, 342)
+        assert collections.Counter(d.base[n]["k"] for n in stmts) == {"thm": 329, "def": 35}
+        assert len({d.base[n]["m"] for n in stmts}) == 110
+
+    def test_a_binder_that_loses_its_last_use_prints_as_an_arrow(self, d: Delta) -> None:
+        n = "MeasureTheory.Martingale.stoppedValue_min_ae_eq_condExp"
+        assert "∀ (hτ : MeasureTheory.IsStoppingTime ℱ τ)" in flat(d.base[n]["s"])
+        assert "MeasureTheory.IsStoppingTime ℱ τ →" in flat(d.head[n]["s"])
+        [g] = [removed_binders(d.base[n]["s"], d.head[n]["s"])]
+        assert len(g) == 1 and g[0].startswith("[h_sf_min : MeasureTheory.SigmaFinite")
+
+    def test_the_one_that_is_not_a_removal(self, d: Delta) -> None:
+        """The file assumes `Additive` throughout; the section's `PreservesColimit` went, and
+        the instance now takes the stronger `Additive` instead. Listed as a name, no diff."""
+        n = "HomologicalComplex.instHasTensorXTensorUnit_1"
+        b, h = flat(d.base[n]["s"]), flat(d.head[n]["s"])
+        assert "PreservesColimit (CategoryTheory.Functor.empty C)" in b and "Additive" not in b
+        assert "PreservesColimit" not in h and "((CategoryTheory.MonoidalCategory.curriedTensor C).obj X₁).Additive" in h
+        md = render_markdown(d, headline(d), "1cd672edbe28")
+        assert f"  * `{n}`\n  * " in md
+
+    def test_bodies_and_proofs_are_the_adaptations(self, d: Delta) -> None:
+        stmts, vals = names_in(d, "statement"), names_in(d, "value")
+        assert len(vals & stmts) == 35 and len(vals - stmts) == 9
+        assert self.REVIEWED_PROOFS <= names_in(d, "proof")
+        assert {n.rsplit(".", 1)[1] for n in names_in(d, "aux")} == {"congr_simp"}
+
+    def test_each_shown_diff_is_what_was_removed(self, d: Delta) -> None:
+        n = "Finset.expect_pow"
+        diff = line_diff(statement_lines(d.base[n]["s"]), statement_lines(d.head[n]["s"]))
+        assert [ln for ln in diff if ln[0] in "-+"] == ["-       [SMulCommClass ℚ≥0 M M]"]
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        """Statements held back, and the first deprecation check where `te` differs waits for
+        step 4, so no flag; and the headline says "nothing else changed", which is wrong."""
+        s = step_run(CASES / "45526" / "45526", "2026-10-31", step)
+        assert {c: len(its) for c, its in s.items.items() if its} == {"deprecated": 3, "aux": 6}
+        assert s.warnings() == []
+        assert headline(s) == "3 declarations deprecated (3 renamed); nothing else changed."

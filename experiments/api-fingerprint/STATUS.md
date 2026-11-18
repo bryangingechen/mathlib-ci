@@ -37,7 +37,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  13 case-study recordings of 8 PRs, 382 tests. `demo/demo.html` is current; the published
+  14 case-study recordings of 9 PRs, 392 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3).
@@ -360,13 +360,20 @@ before making it. Commit each item when it is done, with this file updated in th
 
 * **A class for hypotheses removed** (the user's idea, 2026-11-17). A statement whose binders
   and hypotheses are the old ones less some, with the same conclusion, is a generalisation,
-  and its item could say "hypothesis removed: `c.Rel (c.prev j) j`" in place of a diff. In
-  the recordings: 6 of the 142 T4s, all #45277's (2 lemmas and their 4 generated copies), and
-  none with one added. A case of *Splitting T4 into "backwards compatible" or not*
-  (`CI_INTEGRATION.md`). Removing an explicit hypothesis still breaks a caller that passes it
-  by position. **Open:** whether it is its own class, listed and not flagged; a PR that
-  removes unused hypotheses, recorded, would say more than #45277 does. `statement_parts`
-  (below, *Log*) is the reading it would compare.
+  and its item could say "`[SMulCommClass M N N]` removed" in place of a diff. #45526,
+  recorded for it (`data/case-studies/45526/README.md`): 363 of its 364 statements are such,
+  342 losing only instance or implicit arguments and 21 an explicit argument or hypothesis,
+  which a caller passing it by position must drop. The one that is not,
+  `instHasTensorXTensorUnit_1`, assumes something stronger, and the comment lists it as one
+  name among 40 of 364, no diff; as a class, the removals would leave it alone under
+  statement changes. Read from the printed type, two things need care: a binder that loses
+  its last use prints as an arrow, `(hτ : p)` as `p →`, and a hypothesis inside a binder
+  notation, `∀ j < n,`, cannot be read (one of #45526's renames). Before it, the recordings
+  had 6 of 142 T4s, all #45277's. **Proposed:** a class "hypotheses removed", listed and
+  not flagged, each item naming what went, split by whether an explicit argument or
+  hypothesis went; read from `statement_parts` at step 3, or from the `Expr` with a dumper
+  field. Also from #45526, **proposed**: a deprecated alias whose new name drops a
+  hypothesis says so, "alias → `edgeSet_replaceVertex` (new name), which drops `G.Adj s t`".
 * **`semantic_hash`'s `max`.** Its hashes move when universe parameters are renamed, because
   Lean orders a `max`'s arguments by name (#45302). **Proposed:** a PR there rather than the
   report `CI_INTEGRATION.md`'s step 4 lists. Its `HashOptions` taking this repository's
@@ -573,6 +580,14 @@ What was made, briefly; the commits and the write-ups have the rest.
   *Rendering*). Over the 142 T4s the diffs are 1,094 lines, not 1,652; #45277's comment is
   28.8 KB, not 41.6 KB, and #45097's and `40964-degen`'s shrink too. No report or JSON moved.
   382 tests.
+* **2026-11-17: #45526** (redundant hypotheses removed, 126 modules, merged; the user named
+  #45555, which merged master into #45525's branch), at `1cd672e` against `c1cc962aa0e`,
+  362 s, `cache get` into a scratch `MATHLIB_CACHE_DIR`: 364 statements changed, 3 flagged.
+  363 of the 364 only lose binders or hypotheses; `instHasTensorXTensorUnit_1` now assumes
+  `Additive` in place of `PreservesColimit (Functor.empty C)`, which the user's review by
+  hand did not mention. The three flags are renames whose aliases state the new, shorter
+  statements. At 2a and 2b: "3 declarations deprecated (3 renamed); nothing else changed",
+  the headline item 2 already says the renderer must fix. #101 agrees. 392 tests.
 
 ## Environment
 
