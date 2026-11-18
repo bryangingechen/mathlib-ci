@@ -153,8 +153,65 @@ the 161 theorems. It also finds the one place where the PR changes more than sty
   step 2 has no `semhash`. The guard on `st` kept 28 more out here, but only because those
   statements mention the definitions.
 
+## The public `.olean`s
+
+Measured on 2026-11-18 for `CI_INTEGRATION.md`, *Coverage*: does a module that is rebuilt and
+exports the same content get a byte-identical public `.olean`? This PR is the case for it. It
+changes only proofs, and its one change that is not style is a control.
+
+Both sides' caches were fetched whole into `.worktrees/api-probe`, the base's from master's
+and the head's from the fork's (`lake exe cache get`, then `lake exe cache
+--repo=user202729/mathlib4 get`), and `oleanHashes.py` compared each module's artifacts
+(`46072.oleans.txt`). Of 8,685 modules, 2,202 have the same cache name on both sides, so the
+same archive, and are not compared. CI rebuilt the other 6,483 for the head: the 146 the PR
+touches and the 6,337 downstream of one, the same set as the one read from the headers'
+`import` lines.
+
+| artifact the same on both sides | touched, of 146 | downstream, of 6,337 |
+|---|---|---|
+| public `.olean` | 138 | 6,336 |
+| `.olean.private` | 102 | 6,335 |
+| `.olean.server` | 62 | 6,336 |
+| `.ir` | 146 | 6,337 |
+| `.ilean` | 4 | 6,337 |
+
+**The idea holds.** A hash of the public `.olean` would call 8,676 modules unchanged, where the
+cache calls 2,202. 2,673 modules are downstream of a touched module whose public `.olean`
+changed, 2,495 of them below `DirectSum.Module`, and 2,672 of those kept their bytes. The base
+was built by master's CI and the head by the fork's, so two runs agree.
+
+**Every difference in bytes is a difference in content.** `oleanDiff.lean` reads a module's two
+public `.olean`s and compares their constants structurally, and then each extension's entries
+(`46072.oleandiff.txt`). Of the 9 modules:
+
+* `LaurentSeries`, the control: `derivative_apply` is now in `defeqAttr` and
+  `backwardDefeqAttr`, and its `simp` entry changed. No constant changed, since a theorem's
+  public `.olean` entry has its statement and not its proof.
+* Six, each holding a definition whose `Prop` field the PR rewrote (*Five definitions, and
+  what cites them*): the `_proof_n` theorems state other things, and the definition's value,
+  which names them, changed with them. These are `congrLinearEquiv`, `arrowCongr'`,
+  `PerfectionMap.lift` (one more `_proof_n`), `modelWithCornersEuclideanHalfSpace` with its
+  `eq_1`, and `limitCone` with its `@[to_additive]` copy and its entry in
+  `ToAdditive.translations`. `AddCircle.openPartialHomeomorphCoe`'s six `_proof_n` state the
+  same six things under other numbers, and the file is the same size.
+* `Nat.Squarefree`: `minSqFacAux`, defined by well-founded recursion, has one `_proof_n` fewer
+  after the `have` the PR rewrote. So its `_unary`, `_unsafe_rec`, `eq_def` and `eq_1` changed.
+* `MeasureTheory.Constructions.Pi`, the one downstream: `MeasurableEquiv.arrowCongr'.eq_1`.
+  Lean generated it there, for a `simp only [MeasurableEquiv.arrowCongr', …]`. It states
+  `arrowCongr'`'s body, which names the changed `_proof_n`.
+
+Only `LaurentSeries`'s difference is one a caller sees, and it is the one the comparison
+lists. The other eight are proofs inside definitions, which the dumper's hashes erase. So where
+the hash moves the fingerprint still decides, and here it would find what it finds now.
+
+**Lake's `.olean.hash` will do.** Lake writes it beside each artifact with `computeBinFileHash`,
+a 64-bit hash of the bytes (`Lake/Build/Trace.lean`, v4.36.0-rc2), and the cache's archives
+carry it. Over the 38,898 rebuilt artifacts, two `.hash` files were equal exactly when the
+sha256s were. Recomputed with Lake's function on six artifacts, each `.hash` file was exact.
+
 ## Files
 
 * `46072.{base,head}.jsonl`, `46072.{base,head}.sem.jsonl`: the dumps, pruned to the rows the comparison reads (`pruneDumps.py`).
 * `46072.report.txt`, `46072.md`, `46072.json`: the comparison, derived from them by `regenFixtures.sh`.
 * `proofAuxProbe.lean` and `46072.{base,head}.proofaux.txt`: the probe of the five definitions' auxiliary proofs, and its output at each side (*Five definitions, and what cites them*).
+* `oleanHashes.py` and `46072.oleans.txt`: each module's artifacts at both sides, compared; `oleanDiff.lean` and `46072.oleandiff.txt`: what differs in the 9 public `.olean`s whose bytes differ (*The public `.olean`s*). The snapshots `oleanHashes.py` compares are not kept, at 7.8 MB a side.

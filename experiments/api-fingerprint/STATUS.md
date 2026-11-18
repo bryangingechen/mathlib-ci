@@ -376,13 +376,14 @@ before making it. Commit each item when it is done, with this file updated in th
   Lean orders a `max`'s arguments by name (#45302). **Proposed:** a PR there rather than the
   report `CI_INTEGRATION.md`'s step 4 lists. Its `HashOptions` taking this repository's
   choices as options was discussed, not decided (*Step 4*).
-* **A hash of each module's public `.olean`: measure it first** (`CI_INTEGRATION.md`,
-  *Coverage*). Does a module rebuilt with the same exports get a byte-identical public
-  `.olean`? `cache get` the touched files of a PR that edits only proofs, #46072's say, at
-  both sides, and compare the modules whose cache file differs, touched or downstream (`lake
-  exe cache lookup`; an import graph read from more than the headers has false edges). If
-  they differ, drop the idea. **Proposed** beside it, not decided: mathlib4's olean report
-  retired with step 5, on a condition of its own (`CI_INTEGRATION.md`, *Step 5*).
+* **A hash of each module's public `.olean`: measured, and it holds** (2026-11-18, on #46072;
+  `CI_INTEGRATION.md`, *Coverage*). The next question is the field. **Proposed, not
+  decided:** a module-row field holding the contents of Lake's `.olean.hash`. It would be a
+  dumper change and a version bump. When it ships, and whether the comparator then skips
+  modules whose hash matches, are both open. Where the hash matches, `d` and an unexposed
+  definition's `v` still need comparing, since neither is in the public `.olean`. **Proposed**
+  beside it, not decided: mathlib4's olean report retired with step 5, on a condition of its
+  own (`CI_INTEGRATION.md`, *Step 5*), with the hash now part of that condition.
 
 **5. When a PR calls for it.** Each needs the dumper changed, or every recording dumped again,
 and no recorded PR is waiting on one. Once the dumper PR has landed, each dumper change is also
@@ -599,6 +600,14 @@ What was made, briefly; the commits and the write-ups have the rest.
   to state something else"; 24 renames and 2 removals, not 22 and 4, and still 35 flagged.
   No other recording moved, `stepSplit.py` prints what it did, and `shippedCheck.py` finds
   the same on every recording. The wording **for the user to confirm**. 398 tests.
+* **2026-11-18: the public `.olean` hash measured, on #46072.** Both sides' caches were fetched
+  whole. Of the 6,483 modules CI rebuilt, 138 of 146 touched and 6,336 of 6,337 downstream
+  kept their public `.olean`'s bytes. Every one of the 9 that differ differs in content: one
+  `defeq`, the control, and `_proof_n` theorems of exposed definitions (`oleanDiff.lean`).
+  Lake's `.olean.hash` is a hash of the bytes, and agreed with sha256 on all 38,898 rebuilt
+  artifacts. Also corrected: the public `.olean` holds each exported declaration's axioms
+  (`exportedAxiomsExt`), so a matching hash should rule out a new `sorryAx` (from the source,
+  not measured). `data/case-studies/46072/README.md`, *The public `.olean`s*.
 
 ## Environment
 
@@ -617,8 +626,8 @@ What was made, briefly; the commits and the write-ups have the rest.
     `api-fingerprint/comparator`. `ci-dev/api-comparator-timing`, local, is that branch at
     `b162a53` with the timing workflow on top.
   * `.worktrees/api-hasher`: 2b, on `api-fingerprint/hasher`. `.worktrees/api-probe` is at
-    `724f52a7e07`, the test dump's commit, with every `Mathlib` olean from `cache get`
-    (2026-11-17, for `mt`).
+    `51dc6ac6b4c`, #46072's head, with every `Mathlib` olean from `cache get` (2026-11-18,
+    for the `.olean` hash).
   * `.worktrees/related-dependency-prs`: not this work's.
   * `../mathlib4/.worktrees/fix-add-deprecations`: `fix-add-deprecations`, source only.
   * `../mathlib4/ci-tools`: detached at this repository's `b286c7e`, for editing the Lean files
@@ -631,6 +640,6 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1 and v4.36.0-rc2. Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 17 GB free on 2026-11-12, with `.worktrees/api-probe` at 8.5 GB and
-  `~/.cache/mathlib` at 3.5 GB. It has swung between
+* **Disk:** 7.3 GB free on 2026-11-18, with `.worktrees/api-probe` at 8.5 GB and
+  `~/.cache/mathlib` at 5.3 GB (3.5 GB on 2026-11-12). It has swung between
   4 and 31 GB with things outside this work, so check before a batch of runs.

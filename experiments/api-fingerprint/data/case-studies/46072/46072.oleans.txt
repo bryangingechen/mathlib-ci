@@ -1,0 +1,42 @@
+8685 modules; same cache name 2202, different 6483
+same cache name, different bytes: 0
+rebuilt artifacts: 38898; Lake's .hash and sha256 disagree on equality for 0
+downstream of a touched module by header imports: 6337; equal to the rebuilt modules not touched: True
+
+touched: 146 modules
+  .olean          same   138  differs     8
+  .olean.private  same   102  differs    44
+  .olean.server   same    62  differs    84
+  .ir             same   146  differs     0
+  .ir.sig         same   146  differs     0
+  .ilean          same     4  differs   142
+  public .olean differs: Mathlib.Algebra.DirectSum.Module, 776760 -> 775216 bytes
+  public .olean differs: Mathlib.Data.Nat.Squarefree, 88608 -> 88360 bytes
+  public .olean differs: Mathlib.Geometry.Manifold.Instances.Real, 341552 -> 343000 bytes
+  public .olean differs: Mathlib.MeasureTheory.MeasurableSpace.Embedding, 852736 -> 852104 bytes
+  public .olean differs: Mathlib.RingTheory.LaurentSeries, 647296 -> 647312 bytes
+  public .olean differs: Mathlib.RingTheory.Perfection, 1380920 -> 1385408 bytes
+  public .olean differs: Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic, 1099200 -> 1105632 bytes
+  public .olean differs: Mathlib.Topology.Instances.AddCircle.Defs, 435824 -> 435824 bytes
+
+downstream: 6337 modules
+  .olean          same  6336  differs     1
+  .olean.private  same  6335  differs     2
+  .olean.server   same  6336  differs     1
+  .ir             same  6337  differs     0
+  .ir.sig         same  6337  differs     0
+  .ilean          same  6337  differs     0
+  public .olean differs: Mathlib.MeasureTheory.Constructions.Pi, 389968 -> 388560 bytes
+
+downstream of each touched module whose public .olean differs:
+  Mathlib.Algebra.DirectSum.Module: 2495, of which 0 differ
+  Mathlib.Data.Nat.Squarefree: 82, of which 0 differ
+  Mathlib.Geometry.Manifold.Instances.Real: 6, of which 0 differ
+  Mathlib.MeasureTheory.MeasurableSpace.Embedding: 739, of which 1 differ
+  Mathlib.RingTheory.LaurentSeries: 0, of which 0 differ
+  Mathlib.RingTheory.Perfection: 4, of which 0 differ
+  Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic: 3, of which 0 differ
+  Mathlib.Topology.Instances.AddCircle.Defs: 943, of which 0 differ
+  all: 2673, of which 1 differ
+
+public .olean, all modules: 1.82 GB

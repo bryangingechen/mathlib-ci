@@ -392,15 +392,14 @@ label on the same comparison. Why:
   already serves every module the PR does not touch, so the byte comparison reports the
   changed modules and their dependents as removed. mathlib-ci#30, which hardened
   `olean_diff.py`, is being closed instead, since the fingerprint should supersede the report.
-* **Its one advantage carries over, or is not one.** Byte identity covers what the
-  fingerprint does not probe. The module `.olean` hash (*Open questions*, *Coverage*) would
-  bring it into the dump, with no second side's oleans. And if a rebuilt module that exports
-  the same content gets different bytes, the report's "public changes" are every module the
-  cache rebuilt, which tells nothing the cache did not.
+* **Its one advantage carries over.** Byte identity covers what the fingerprint does not
+  probe. The module `.olean` hash (*Open questions*, *Coverage*) brings it into the dump, with
+  no second side's oleans. On #46072, a rebuilt module that exports the same content kept its
+  bytes (measured 2026-11-18), so the hash says more than the cache does.
 
 It belongs with this step's cleanup, but on a condition of its own rather than step 1's: the
 comment is visible (step 2's third PR) and compares `t` on both sides (step 2b), since
-without `t` no statement is compared; and if the measurement under *Coverage* holds, the
+without `t` no statement is compared; and, since the measurement under *Coverage* held, the
 `.olean` hash ships first. Nothing else here waits on it, so if that comes before step 5, it
 can go then. mathlib4's PR first, removing the two workflows, then this repository's, so that
 no pin move breaks the command in between.
@@ -553,40 +552,46 @@ Not in the rollout yet. Several are maintainer calls rather than tool decisions.
   `Mathlib/Tactic/Translate/Core.lean`, instead of the declaration-range heuristic behind `g`.
   It would also be useful to linters and doc tooling.
 * **A hash of each module's public `.olean`** (SnirBroshi, on mathlib4#38230): a field of the
-  module row, the file found through the search path as `src`'s is through `LEAN_SRC_PATH`,
-  or `null` if it is not there. The fingerprint sees only what it probes. A public `.olean`
-  byte-identical on both sides changes nothing a downstream module elaborates against, probed
-  or not: the 352 attributes in `data/unchecked-attrs.txt`, notation and macros, and `scoped`
-  entries (*Policy*) included. Docstrings are not in it but in `.olean.server` (one of
-  `Mathlib.Order.Bounds.Basic`'s is found there and not in its `.olean`), so `d` is compared
-  regardless. The comparator would then know which modules are certainly unchanged, without
-  either job needing the other side's oleans. That is what mathlib4's olean report has over
-  the fingerprint, and with it the report could be retired (*Step 5*).
+  module row, read from Lake's `.olean.hash` beside the file, which is found through the
+  search path as `src`'s is through `LEAN_SRC_PATH`, or `null` if it is not there. The
+  fingerprint sees only what it probes. A public `.olean` byte-identical on both sides changes
+  nothing a downstream module elaborates against, probed or not: the 352 attributes in
+  `data/unchecked-attrs.txt`, notation and macros, and `scoped` entries (*Policy*) included.
+  The comparator would then know which modules are certainly unchanged, without either job
+  needing the other side's oleans. That is what mathlib4's olean report has over the
+  fingerprint, and with it the report could be retired (*Step 5*).
 
-  **Unverified, and the first thing to measure:** whether a module that is rebuilt but
-  exports the same content gets a byte-identical public `.olean`. Where a module's inputs are
-  unchanged, the cache serves both sides the same file, so identity there is guaranteed and
-  tells nothing. The cases that matter are the modules a PR touches and those that import
-  one: a proof-only change and the modules downstream of it, or a fixture the comparator
-  calls "no API change". **If those differ in bytes anyway, the idea is dead:** the hash
-  would say "unchanged" only where the cache already did.
+  Not in it: docstrings, which are in `.olean.server` (one of `Mathlib.Order.Bounds.Basic`'s
+  is found there and not in its `.olean`). Also not in it: proofs, and the bodies of
+  definitions that are not exposed, which are in `.olean.private`. `countableSupClosure`, in
+  `Mathlib.Order.CountableSupClosed` at `51dc6ac6b4c`, is an axiom in the public part and a
+  definition only in the private one. So `d` is compared regardless, and so is `v` for a
+  definition that is not exposed. A theorem's statement is in it, and so is the list of axioms
+  each exported declaration depends on (below).
 
-  Checked 2026-11-17, on `.worktrees/api-probe` at `724f52a7e07`: a theorem's proof is not
-  in the public `.olean`. `Mathlib.Order.Bounds.Basic`'s holds 341 theorems as axioms, their
-  statements only, and 42 with a proof, every one an auxiliary `…._simp_1` or `_simp_2`; its
-  `.olean.private` holds 413 with their proofs. So a proof-only change has a chance. Not
-  measured: #46072, recorded the same day, edits only proofs, over 146 modules, and is the
-  case, but neither side's cache files for its touched modules are on disk any more. Its one
-  attribute change, `derivative_apply` now `@[defeq]`, should move its module's bytes, a
-  control. It would also show whether the `_proof_n` it found stating something else
-  (`data/case-studies/46072/README.md`) reach the public `.olean`. Lake writes a 64-bit hash
-  beside each file, `.olean.hash`; if it is of the bytes (unchecked), the dumper can read it
-  rather than hash all of `Mathlib`'s public `.olean`s, 1.82 GB.
+  **Measured on 2026-11-18 on #46072: it holds** (`data/case-studies/46072/README.md`, *The
+  public `.olean`s*). The PR edits only proofs, in 146 modules. CI rebuilt those and the 6,337
+  downstream of them, and 138 and 6,336 of them kept their public `.olean` byte for byte. So
+  the hash would call 8,676 of 8,685 modules unchanged, where the cache calls 2,202. Each of
+  the 9 that differ differs in content:
+  * `derivative_apply`'s new `defeq`, the control;
+  * the `_proof_n` of seven definitions whose proof fields, or `have`, the PR rewrote;
+  * one downstream module's equation lemma for one of those definitions.
+
+  Only the first is visible to a caller, and the fingerprint lists it. The rest are proofs
+  inside exposed definitions, which the dumper's hashes erase. So where the hash moves, the
+  fingerprint decides, as it does now. Lake's `.olean.hash` is a 64-bit hash of the bytes
+  (`computeBinFileHash`). On the 38,898 rebuilt artifacts it was equal exactly where the
+  sha256 was. The dumper can read it and need not hash 1.82 GB of `.olean`s. The measurement
+  is one PR on one toolchain, and every change in that PR but one is to a proof.
 * **An axiom / `sorryAx` column.** It is cheap, and it sees what no comparison of the API can:
   the axioms a proof depends on. A green build plus an unchanged API does not rule out a new
-  one, and plausibly neither does a byte-identical public `.olean` (above), which holds a
-  theorem's statement but not its proof. Where that hash matches, axioms would be the one
-  thing left; elsewhere, so is anything the fingerprint does not probe.
+  one. A byte-identical public `.olean` (above) should, by its source, though not measured.
+  On v4.36.0-rc2 the public part holds, for each declaration it exports, the axioms it depends
+  on, collected through the private bodies (`exportedAxiomsExt`,
+  `Lean/Util/CollectAxioms.lean`). `collectAxioms` reads those without walking a proof, so
+  the column would cost little more than a lookup. Where the hash moves, the column would say
+  whether axioms are why.
 * **A mirror check for `to_additive`.** Its pairs plausibly are semantically hash-equal, which
   would give a real "the generated additive lemma mirrors its source" check. Measure it.
 
