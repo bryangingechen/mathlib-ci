@@ -156,9 +156,16 @@ before making it. Commit each item when it is done, with this file updated in th
     `724f52a7e07`, its files merged equal #99's rows on those fields, and `imports.json` is
     the same bytes. `dumpPortCheck.py` checks this, and serves each later feature's port.
     The test dump is recorded in `tests/apidiff/data/order-bounds-basic/`.
-  * **Next:** the Python half. That is `apidiff/`, with the reader merging files, the
-    engine's phases with names' steps, the delta, the default rendering, the CLI and the
-    tests. Then a smoke check for `dump.sh`, and all of `Mathlib` through `dumpPortCheck.py`.
+  * **The analysis half: done**, `01e57c0`: `apidiff/`, with the reader merging files, the
+    feature API, the engine's phases, the delta as JSON, and the names feature ported from
+    #101. There is also a phrasebook for names' notes, `python3 -m apidiff compare`, and 30
+    tests (`tests/apidiff`, with its workflow). On all 31 recordings at names' fields it gives
+    #101's items, notes, refs, folded names and shape (`enginePortCheck.py`, 2,471 items).
+    The relations' fold engine is left for translations, its first user.
+  * **Next:** the rendering, from the delta alone. That is the default style, by module pair
+    and noise, Markdown and text, and the link builder, checked against `renderDelta.py` at
+    names' fields. With it come `render`, `run` and `explain` in the CLI. Then a smoke check
+    for `dump.sh`, and all of `Mathlib` through `dumpPortCheck.py`.
   * **Untested on v4.37.0-rc1,** which mathlib4 master is on since 2026-11-19 18:29 UTC. The
     probe and the dump half were checked on v4.36.0-rc2 and v4.36.0.
 
@@ -827,6 +834,8 @@ What was made, briefly; the commits and the write-ups have the rest.
   `ci-dev/api-arch-probe` (`7cde8bb`, pushed with the user's yes; run 44593787339). Both hold
   on 364,321 declarations. The two processes at once took 20–26 s, against 26–36 s for #99's
   dumper.
+* **2026-11-19: PR 1's analysis half** on `api-fingerprint/core` (`01e57c0`): the engine and
+  names, the same as #101 on every recording at names' fields (`enginePortCheck.py`).
 * **2026-11-19: PR 1's dump half** on `api-fingerprint/core` (`2c36934`). It adds the
   `apidump/` package with the framework and names, the Mathlib script, and `dump.sh`. Its
   rows equal #99's on names' fields on 14 roots (`dumpPortCheck.py`).
