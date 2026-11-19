@@ -162,10 +162,20 @@ before making it. Commit each item when it is done, with this file updated in th
     tests (`tests/apidiff`, with its workflow). On all 31 recordings at names' fields it gives
     #101's items, notes, refs, folded names and shape (`enginePortCheck.py`, 2,471 items).
     The relations' fold engine is left for translations, its first user.
-  * **Next:** the rendering, from the delta alone. That is the default style, by module pair
-    and noise, Markdown and text, and the link builder, checked against `renderDelta.py` at
-    names' fields. With it come `render`, `run` and `explain` in the CLI. Then a smoke check
-    for `dump.sh`, and all of `Mathlib` through `dumpPortCheck.py`.
+  * **Next: the rendering,** from the delta alone. That is the default style, by module
+    pair and noise, Markdown and text, and the link builder, checked against `renderDelta.py`
+    at names' fields. With it come `render`, `run` and `explain` in the CLI. It needs:
+    * **more context in the delta:** each referenced module's sides, and whether its file is
+      in the diff (`Sources.changed`); and the renamed modules (`renamed_modules`), as a
+      summary fact;
+    * **the headline in the phrasebook,** with its gaps. **For the user:** at names' fields
+      the prototype's headline says nothing of attributes and docstrings, which are then not
+      compared either: "N new declarations; nothing existing changed (statements and
+      definition bodies not compared)". The proposal is a `[coverage]` table in the profile,
+      mapping what a headline vouches for to the fields it needs. The headline would then
+      name every gap, which differs from the prototype at partial fields (the plan's open
+      question 6).
+  * **Then:** a smoke check for `dump.sh`, and all of `Mathlib` through `dumpPortCheck.py`.
   * **Untested on v4.37.0-rc1,** which mathlib4 master is on since 2026-11-19 18:29 UTC. The
     probe and the dump half were checked on v4.36.0-rc2 and v4.36.0.
 

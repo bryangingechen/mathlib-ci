@@ -558,7 +558,7 @@ scripts/pr_summary/
   dump.sh                      the entry point
   apidiff/                     Python package, standard library only
     __main__.py                `python3 -m apidiff dump|compare|render|run|explain`
-    core/{fields,reader,explain,compare,fold,summary,delta,policy}.py
+    core/{fields,reader,feature,engine,delta,policy}.py
     features/{names,deprecations,statements,attributes,docs,modifiers,generated,translations}.py
     render/{styles,phrasebook,links,markdown,text}.py
     profiles/mathlib.toml
@@ -568,7 +568,9 @@ tests/apidiff/                 a test file per feature and per core module; the 
                                recorded again in the new layout
 ```
 
-The names are proposals.
+As built on `api-fingerprint/core` (`01e57c0`), Explain, Compare, Fold and Summarise are one
+module, `core/engine.py`, about 250 lines. `core/feature.py` is what a feature registers. They
+can be split once they grow.
 
 ## Running it locally
 
@@ -602,6 +604,17 @@ still lands first, in the same PR as its analysis.
    * the CLI and the tests.
 
    It is not wired up: the action still runs `declsDiff.py`.
+
+   **As built so far** (`api-fingerprint/core`, 2026-11-19):
+   * the dump half (`2c36934`);
+   * the analysis half (`01e57c0`), with every phase's place in the engine.
+
+   Two choices were made in building:
+   * **The relations' fold engine** is left for translations, its first user. Names' fold of
+     sub-declarations happens in `leftovers`, as #101's does.
+   * **`dump.sh` fails unless `imports.json` is written,** as well as `api.jsonl`, since the
+     action's import report reads it. So a failure of the Mathlib script still fails the
+     dump while that script writes `imports.json`.
 2. **The wiring,** which is the first visible step. The action runs `apidiff` when the label is
    set, and always exits 0. In mathlib4, `build_template.yml` calls `dump.sh`, and
    `decls-diff.yml` checks the label and passes `--pr` and the commits.
