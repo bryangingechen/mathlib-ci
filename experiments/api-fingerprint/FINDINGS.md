@@ -962,8 +962,28 @@ So both hold on these roots:
   then run interpreted. So the project script and the core can share one definition of which
   declarations are dumped, and one writer.
 
-**Not yet run on all of `Mathlib`.** That needs about 8 GB of oleans, and the laptop had
-3.5 GB free.
+**On all of `Mathlib`, on hosted runners**, both hold too. This was mathlib-ci run 44593787339,
+on 2026-11-19, from the branch `ci-dev/api-arch-probe` (`7cde8bb`: #99's tip with the probe
+and `arch_probe.yml`). It dumped mathlib4 `70cebc908bc`, the last master commit on v4.36.0,
+which has 364,321 declarations and 8,729 modules. On each of three runners, the merged files
+were #99's dump row for row, and `imports.json` was the same bytes. Each process ran alone,
+and then the two new ones ran at once, in two rounds:
+
+| runner | #99's dumper | the core | the project script | both at once |
+|---|---|---|---|---|
+| EPYC 9V45 | 26.9, 25.6 s | 11.4, 11.6 s | 19.2, 19.9 s | 19.9, 20.2 s |
+| EPYC 9V74 | 36.2, 34.4 s | 13.7, 13.5 s | 25.2, 24.7 s | 25.1, 26.1 s |
+| EPYC 9V74 | 35.5, 34.7 s | 14.2, 13.6 s | 25.1, 25.2 s | 25.7, 25.5 s |
+| peak memory, as `time -v` reports it | 9.3 GB | 6.8 GB | 9.2 GB | |
+
+* **The project script is the slow one.** Run at once, the two take as long as it does alone:
+  20–26 s, against 26–36 s for #99's dumper. It writes only `x`, `al`, `dg` and
+  `imports.json`, so most of its time is presumably the import, with Mathlib's tactic
+  modules, and interpretation; that was not measured apart.
+* **The core alone takes 11–14 s**, all of the Lean-core fields included.
+* **Building the core** with `lake --dir` took 2.5–2.8 s, and 0.14 s once built.
+* **Sizes, gzipped:** 5.84 MB for #99's `api.jsonl`. The new `api.jsonl` is 5.78 MB and
+  `api.mathlib.jsonl` 0.34 MB, 6.11 MB in all, with rows for 32,406 declarations.
 
 On the laptop, with the 13 roots, #99's dumper took 8.7 s at 2.2 GB peak. Run at once, the
 core took 1.2 s at 0.85 GB, and the project script 3.1 s at 2.3 GB. Only the ratios mean

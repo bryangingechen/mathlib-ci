@@ -89,8 +89,9 @@ than Mathlib can use it, and runnable locally as a tool.
   that process reads.
 * **The processes run at once.** On hosted runners, the hasher and the dumper run at once took
   28–42 s, which is 2a's time. One after the other they took 44–63 s (`FINDINGS.md`, *The
-  hasher as an executable*). The core should also be faster than today's interpreted dumper,
-  since all of it is compiled, but that is unmeasured.
+  hasher as an executable*). The probe measured 2a's fields split this way: the core alone
+  took 11–14 s, and the two at once 20–26 s, against 26–36 s for #99's dumper (*The probe
+  that decides the Lean layout*).
 * **Files follow processes, not features.** A feature's fields can come from two processes:
   * deprecations' `dep` comes from the core, and its `al` from the project script;
   * an attribute that Mathlib registers, such as `fun_prop` or `gcongr` (`STATUS.md`,
@@ -164,13 +165,15 @@ the implementation* has the steps.
 If the compiled read fails, the fallback is to dump the core fields from the `lean --run`
 script and compile only the hashes, as 2b already does. The files stay the same.
 
-**Run 2026-11-19 on 14 small roots: both hold** (`FINDINGS.md`, *The core compiled, and a
-project script that imports it*; `coreProbe/`):
+**Run 2026-11-19: both hold, on 14 small roots and on all of `Mathlib`** (`FINDINGS.md`, *The
+core compiled, and a project script that imports it*; `coreProbe/`):
 * The core's executable and a project script that imports its module together wrote #99's
   dump, row for row, once merged by name with `d` read as empty where `dg` is true.
 * Every field was exercised, `rs` included.
+* On hosted runners, the two at once took 20–26 s, against 26–36 s for #99's dumper. The
+  project script is the slower of the two; the core alone took 11–14 s.
 
-Not yet run on all of `Mathlib`.
+So the core fields run compiled, and the project script shares the package's framework.
 
 ## Analysis
 
@@ -539,8 +542,8 @@ Names and data are the dumps' own strings, for the renderer to escape, as today.
 
 **Decided** (the user, 2026-11-19): mirrored trees, with one Lean module and one Python module
 per feature under the same name, rather than one directory per feature holding both. Each tree
-then stays
-conventional: a plain Lake package and a plain Python package. A test checks that the fields
+then stays conventional: a plain Lake package and a plain Python package. A test checks that
+the fields
 each Lean module writes, read from the test dump's headers, are the ones its Python module
 specifies.
 

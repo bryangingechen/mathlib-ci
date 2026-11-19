@@ -17,9 +17,10 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   * features as the unit of code.
 
   The user is happy to have #99 and #101 closed or reworked completely if that makes the
-  architecture easier to understand. **The probe** (item 0) holds on 14 small roots
-  (2026-11-19): the core's fields can be read by a compiled executable, and the project script
-  can import the core's package. It is not yet run on all of `Mathlib`. Items 1, 1b and 2 below describe the code the rework ports and the PRs it
+  architecture easier to understand. **The probe** (item 0) holds, on 14 small roots and on
+  all of `Mathlib` on hosted runners (2026-11-19). The core's fields can be read by a compiled
+  executable, and the project script can import the core's package. **PR 1, the core, is
+  started** on `api-fingerprint/core`, with its dump half done. Items 1, 1b and 2 below describe the code the rework ports and the PRs it
   replaces. Their own next steps (#99's review, 2b's PR, #101 marked ready, the renderer's
   PR) wait on the plan.
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
@@ -130,24 +131,38 @@ before making it. Commit each item when it is done, with this file updated in th
 (`DEVELOPING.md`, *Committing*).
 
 **0. The architecture plan** (`ARCHITECTURE.md`, 2026-11-19).
-* **The probe: both hold on 14 small roots** (2026-11-19; `FINDINGS.md`, *The core compiled,
-  and a project script that imports it*; `coreProbe/`). It asked two things:
+* **The probe: both hold, on 14 small roots and on all of `Mathlib`** (2026-11-19;
+  `FINDINGS.md`, *The core compiled, and a project script that imports it*; `coreProbe/`). It
+  asked two things:
   * (a) whether a compiled executable reads the Lean-core extensions' entries as #99's
     `lean --run` dumper does;
   * (b) whether a `lean --run` script can import the core package's modules.
 
   The core's executable and a project script that imports its module wrote #99's dump row for
   row, once merged by name, with `d` read as empty where `dg` is true. Every field was
-  exercised, `rs` included.
-* **Next: all of `Mathlib`, on hosted runners** (the user, 2026-11-19), from a `ci-dev/…`
-  branch, which also times it. The laptop has 3.5 GB free, against the 8 GB it needs.
+  exercised, `rs` included. On all of `Mathlib`, on three hosted runners (run 44593787339,
+  from `ci-dev/api-arch-probe`, pushed with the user's yes), the two at once took 20–26 s,
+  against 26–36 s for #99's dumper.
 * **Reported to the user,** 2026-11-19. Three of the plan's open questions are answered
   (above, *Answered by the user on 2026-11-19*). Still open: the core as a Lake package,
   which the probe supports; the order of PRs; comparers on `renamed` links; what a port
   changes.
-* **Then PR 1, the core,** on a branch from mathlib-ci's master in a worktree.
+* **PR 1, the core: started** on `api-fingerprint/core`, from master `b712eb8`, in
+  `.worktrees/api-core`. Not pushed.
+  * **The dump half: done**, `2c36934`. It adds the `apidump/` package, with
+    `ApiDump.Core` (the framework) and `ApiDump.Names` (`k`, `m`, `rs`, `l`, `src`).
+    `apidumpMathlib.lean` writes `imports.json` and a header-only `api.mathlib.jsonl`, and
+    `dump.sh` builds the package and runs both processes at once. On 14 roots at
+    `724f52a7e07`, its files merged equal #99's rows on those fields, and `imports.json` is
+    the same bytes. `dumpPortCheck.py` checks this, and serves each later feature's port.
+    The test dump is recorded in `tests/apidiff/data/order-bounds-basic/`.
+  * **Next:** the Python half. That is `apidiff/`, with the reader merging files, the
+    engine's phases with names' steps, the delta, the default rendering, the CLI and the
+    tests. Then a smoke check for `dump.sh`, and all of `Mathlib` through `dumpPortCheck.py`.
+  * **Untested on v4.37.0-rc1,** which mathlib4 master is on since 2026-11-19 18:29 UTC. The
+    probe and the dump half were checked on v4.36.0-rc2 and v4.36.0.
 
-Nothing but the probe is built yet. Until the plan is agreed, items 1, 1b and 2 are kept as they are: their
+The probe and PR 1's dump half are built; the rest is not. Until the plan is agreed, items 1, 1b and 2 are kept as they are: their
 code is what the rework ports, and their branches are what each port is checked against.
 
 **1. Step 2a's dumper PR: mathlib-ci #99**, opened 2026-11-12. The reasons are in
@@ -805,8 +820,16 @@ What was made, briefly; the commits and the write-ups have the rest.
   `README.md`, `CI_INTEGRATION.md` and `DESIGN.md` point to it.
 * **2026-11-19: the probe run on 14 small roots** (item 0; `FINDINGS.md`, *The core compiled,
   and a project script that imports it*). Both (a) and (b) hold: merged, the core's and the
-  project script's files are #99's dump, on 1,592 rows covering every field. Not yet run on
-  all of `Mathlib`.
+  project script's files are #99's dump, on 1,592 rows covering every field.
+* **2026-11-19: the user answered three of the plan's questions:** `dump.sh`, `d` at version
+  2 with `dg`, and mirrored trees.
+* **2026-11-19: the probe on all of `Mathlib`**, on three hosted runners, from
+  `ci-dev/api-arch-probe` (`7cde8bb`, pushed with the user's yes; run 44593787339). Both hold
+  on 364,321 declarations. The two processes at once took 20–26 s, against 26–36 s for #99's
+  dumper.
+* **2026-11-19: PR 1's dump half** on `api-fingerprint/core` (`2c36934`). It adds the
+  `apidump/` package with the framework and names, the Mathlib script, and `dump.sh`. Its
+  rows equal #99's on names' fields on 14 roots (`dumpPortCheck.py`).
 
 ## Environment
 
@@ -828,6 +851,10 @@ What was made, briefly; the commits and the write-ups have the rest.
     architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
     has the oleans of the probe's 14 roots' cones only, all of them already in
     `~/.cache/mathlib`.
+  * `.worktrees/arch-probe-ci`: this repository's `ci-dev/api-arch-probe`, pushed: #99's tip
+    with the probe and its timing workflow. Not for merging; delete it once the user agrees.
+  * `.worktrees/api-core`: this repository's `api-fingerprint/core`, PR 1 of the rework, from
+    master `b712eb8`. Local only.
   * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2a's dumper PR,
     from master at `42b31a4`.
   * `.worktrees/api-comparator`: the comparator's 2a half, #101, on
