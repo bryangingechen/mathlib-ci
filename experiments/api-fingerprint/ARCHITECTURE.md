@@ -109,7 +109,7 @@ than Mathlib can use it, and runnable locally as a tool.
 | translations | | `x` |
 | statements | `t`, `te`, `v`, `nu`, `uo` | |
 
-**`d` and `alias` docstrings. Proposed:**
+**`d` and `alias` docstrings. Decided** (the user, 2026-11-19):
 * The core cannot read Batteries' alias registry, so it hashes every docstring.
 * The project script writes `dg`, true where the docstring is the one `alias` generates
   (`isAliasDocstring`).
@@ -119,7 +119,8 @@ than Mathlib can use it, and runnable locally as a tool.
 
 ### One entry point
 
-**Proposed:** mathlib-ci owns one script, `dump.sh OUT_DIR ROOT…`, that does the whole dump:
+**Decided** (the user, 2026-11-19): mathlib-ci owns one script, `dump.sh OUT_DIR ROOT…`, that
+does the whole dump:
 1. builds the core with `lake --dir`, which takes 2.2 s, or 0.14 s when already built;
 2. starts both processes and waits for them;
 3. checks what they wrote.
@@ -128,9 +129,9 @@ mathlib4's `build_template.yml` calls it once, in place of `lean --run
 dumpReasonableDecls.lean`, and every later change to the dump is then a pin move. `--out-dir`
 already uploads whatever the directory holds.
 
-The alternative is for the project script to start the core itself. That keeps today's
+The alternative was for the project script to start the core itself. That keeps today's
 command and needs no mathlib4 change, at the cost of a Lean script that builds and spawns a
-process. **For the user to choose.**
+process.
 
 ### What stays compatible
 
@@ -536,8 +537,9 @@ Names and data are the dumps' own strings, for the renderer to escape, as today.
 
 ## Code layout
 
-**Proposed:** mirrored trees, with one Lean module and one Python module per feature under the
-same name, rather than one directory per feature holding both. Each tree then stays
+**Decided** (the user, 2026-11-19): mirrored trees, with one Lean module and one Python module
+per feature under the same name, rather than one directory per feature holding both. Each tree
+then stays
 conventional: a plain Lake package and a plain Python package. A test checks that the fields
 each Lean module writes, read from the test dump's headers, are the ones its Python module
 specifies.
@@ -641,13 +643,18 @@ still lands first, in the same PR as its analysis.
 * analysis as Explain then Compare, joined by links;
 * this plan written up now, and the implementation left to a later session.
 
+**Answered** by the user later on 2026-11-19, after the probe on small roots:
+* the entry point is `dump.sh`, with a one-time mathlib4 change (*One entry point*);
+* `d` goes to version 2, with `dg` (*Which process reads each field*);
+* mirrored trees (*Code layout*);
+* the probe on all of `Mathlib` runs on hosted runners, from a `ci-dev/…` branch.
+
 **For the user:**
 
-1. **The entry point:** `dump.sh` with a one-time mathlib4 change, or the project script
-   starting the core (*One entry point*).
+1. *Answered: `dump.sh`.*
 2. **The core as a Lake package,** which keeps the reason behind *Why the Lean files have no
    Lake project* (*What stays compatible*).
-3. **`d` at version 2, with `dg`** (*Which process reads each field*).
+3. *Answered: `d` at version 2, with `dg`.*
 4. **The order of PRs, and what happens to #99 and #101** (*The rework, in order*).
 5. **Comparers on `renamed` links.** Today nothing is compared across a rename, so a rename
    that also drops `@[simp]` or changes module says nothing about it. They are off in the
@@ -657,7 +664,7 @@ still lands first, in the same PR as its analysis.
    a new deprecation today reports lost attributes or a lost docstring, never both, because of
    an `elif`; as two comparers it would report both. Each such case is decided as the port
    meets it, and listed in its PR.
-7. **Mirrored trees, or a directory per feature** (*Code layout*).
+7. *Answered: mirrored trees.*
 
 Unchanged by this plan, and still open in `STATUS.md`:
 * the wordings waiting for the user's confirmation: the generated classes, the headlines, the

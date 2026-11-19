@@ -60,6 +60,12 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
 
 ## Answered by the user on 2026-11-19
 
+* **After the probe on small roots** (item 0), three of the plan's open questions:
+  * the entry point is `dump.sh` in mathlib-ci, with a one-time mathlib4 change;
+  * `d` goes to version 2, with `dg`;
+  * the code is laid out as mirrored trees.
+
+  And the probe on all of `Mathlib` runs on hosted runners, from a pushed `ci-dev/…` branch.
 * **Rework the architecture** (from a discussion of #99 with its reviewer): the core as
   scaffolding joining separate components, for configurability, for projects other than
   Mathlib, and for running locally. #99 and #101 may be closed or reworked completely if that
@@ -133,10 +139,12 @@ before making it. Commit each item when it is done, with this file updated in th
   The core's executable and a project script that imports its module wrote #99's dump row for
   row, once merged by name, with `d` read as empty where `dg` is true. Every field was
   exercised, `rs` included.
-* **Next: all of `Mathlib`.** It needs about 8 GB of oleans, and the laptop has 3.5 GB free.
-  Either free disk, or run it on hosted runners from a `ci-dev/…` branch, which also times
-  it; pushing that needs the user's yes.
-* **Report to the user,** with the plan's open questions (*Decisions and open questions*).
+* **Next: all of `Mathlib`, on hosted runners** (the user, 2026-11-19), from a `ci-dev/…`
+  branch, which also times it. The laptop has 3.5 GB free, against the 8 GB it needs.
+* **Reported to the user,** 2026-11-19. Three of the plan's open questions are answered
+  (above, *Answered by the user on 2026-11-19*). Still open: the core as a Lake package,
+  which the probe supports; the order of PRs; comparers on `renamed` links; what a port
+  changes.
 * **Then PR 1, the core,** on a branch from mathlib-ci's master in a worktree.
 
 Nothing but the probe is built yet. Until the plan is agreed, items 1, 1b and 2 are kept as they are: their
