@@ -729,6 +729,10 @@ What was made, briefly; the commits and the write-ups have the rest.
   `02b34c0`: `4d7de0d` and `86396cc`. 238 tests in `tests/decls_diff`, 118 of them the
   comparator's; its CI passed. Its description now names the class "new names already
   deprecated" and the question in a removal's warning, and says 118 tests, not 112.
+* **2026-11-19: fields spread over several files, measured** for the architecture plan
+  (`FINDINGS.md`, *Fields spread over several files*; `layoutBench.py`). On the 2b dry run's
+  dump, on the laptop: a second file costs 1.4 times the one file's read and 1.6 MB gzipped,
+  one file per field 7.9 times and 3 times the size.
 
 ## Environment
 

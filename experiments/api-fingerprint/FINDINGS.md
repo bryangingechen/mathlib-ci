@@ -879,6 +879,40 @@ A pure deletion counts against the lines on both sides of it. Otherwise a remove
 `set_option … in` above a name counts against the declaration before it. Counting only the
 line before a deletion, the first span touched 194.
 
+### Fields spread over several files
+
+Measured 2026-11-19 for `ARCHITECTURE.md`, which proposes a file per process that dumps, joined
+by name in the reader, rather than one file. The question was what reading costs when a dump's
+fields are spread over several files. `layoutBench.py` splits one dump into each layout, then
+reads and merges each in a fresh process, best of 3. The dump is the 2b dry run's,
+`~/.cache/mathlib-api-fingerprint/full-dumps/2b/api.jsonl`: master `1d2d28f3e26`, 362,720
+declarations and 8,705 modules, every 2b field but `mt`. **On the laptop**, so only the ratios
+mean anything (the user, 2026-11-15: time on hosted runners only):
+
+| layout | files | raw | gzipped | read one side | peak memory |
+|---|---|---|---|---|---|
+| one file, as today | 1 | 71.5 MB | 14.4 MB | 1.0× (0.78 s) | 390 MB |
+| the hashes apart, every row in both, as 2b's hasher writes them | 2 | 87.0 MB | 16.0 MB | 1.4× | 462 MB |
+| one per group of fields, a row only where it has a value | 7 | 101.9 MB | 17.5 MB | 1.9× | 446 MB |
+| one per group of fields, every row in each | 7 | 164.5 MB | 25.5 MB | 3.6× | 454 MB |
+| one per field, a row only where it has a value | 16 | 169.6 MB | 25.8 MB | 3.9× | 427 MB |
+| one per field, every row in each | 16 | 303.8 MB | 43.0 MB | 7.9× | 386 MB |
+
+The groups are `ARCHITECTURE.md`'s features: names (`k`, `m`, `l`, `rs`), deprecations (`dep`,
+`al`), attributes, docs, modifiers (`p`, `g`), translations and statements (the hashes). Each
+file repeats every name it has a row for, which is where both the time and the size go: a
+file is read once per row, and the names do not compress away.
+
+So a second file costs about 0.4 of the one file's read per side, and 1.6 MB gzipped. For
+scale, the whole comparator takes 4.1–4.9 s on hosted runners (*The comparator on all of
+`Mathlib`*), in a workflow with no tight time limit. A file per field costs 4 to 8 times
+the read and 2 to 3 times the artifact, and buys nothing that a file per process does not.
+
+What a file per process buys was measured before (*The hasher as an executable*). On hosted
+runners, the hasher then the dumper with `--hashes` took 44–63 s. The two at once, each writing
+its own file, took 28–42 s, which is 2a's time. The join is what makes them run one after the
+other, and it costs 2–4 s itself.
+
 ## Reference
 
 * **Test commits.** #42362 = `7bd8067d23d8` (base `df0e56f998c`); #40040 = `d390e9b73ccc`
