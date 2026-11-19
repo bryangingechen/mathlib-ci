@@ -163,6 +163,14 @@ the implementation* has the steps.
 If the compiled read fails, the fallback is to dump the core fields from the `lean --run`
 script and compile only the hashes, as 2b already does. The files stay the same.
 
+**Run 2026-11-19 on 14 small roots: both hold** (`FINDINGS.md`, *The core compiled, and a
+project script that imports it*; `coreProbe/`):
+* The core's executable and a project script that imports its module together wrote #99's
+  dump, row for row, once merged by name with `d` read as empty where `dg` is true.
+* Every field was exercised, `rs` included.
+
+Not yet run on all of `Mathlib`.
+
 ## Analysis
 
 ### What it works on

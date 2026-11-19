@@ -913,6 +913,62 @@ runners, the hasher then the dumper with `--hashes` took 44–63 s. The two at o
 its own file, took 28–42 s, which is 2a's time. The join is what makes them run one after the
 other, and it costs 2–4 s itself.
 
+### The core compiled, and a project script that imports it
+
+Run 2026-11-19 as `ARCHITECTURE.md`'s probe (*The probe that decides the Lean layout*). It asks
+two things:
+* (a) whether a compiled executable reads the Lean-core extensions' entries as `lean --run`
+  does;
+* (b) whether a `lean --run` script can import a module of the core's package beside
+  Mathlib's.
+
+`coreProbe/` holds the probe:
+* **The package.** A copy of `apiHasher`'s, with no dependencies. `CoreProbe.lean` is #99's
+  dumper (`6d4d41a`) without what needs more than `import Lean`, and `Main.lean` is its
+  executable. The definitions are unchanged, except two:
+  * `d` hashes every docstring;
+  * the file writer and the empty-extension gate are pulled out, for the project script to
+    share.
+* **`ProjectProbe.lean`**, the project script. It imports `CoreProbe` beside
+  `Mathlib.Tactic.ToDual`, `ToAdditive`, `Batteries.Tactic.Alias` and `ImportGraph`. It
+  writes `x`, `al`, `dg` and `imports.json` through the package's `reasonableDecls`, `gate`
+  and `writeDumpFile`. `dg` is true where the docstring is the one `alias` generates.
+* **`run.sh`** runs #99's dumper, then the core and the project script at once.
+* **`compare.py`** merges the two new files by name and reads `d` as empty where `dg` is true.
+  It then compares the result with #99's rows and header.
+
+The runs were on mathlib4 `724f52a7e07`, the test dump's commit (v4.36.0-rc2), in
+`.worktrees/arch-probe`, with the oleans of the roots' import cones:
+
+| roots | rows | what the rows exercise | the merged files against #99's dump |
+|---|---|---|---|
+| the test dump's two | 414 | `k`, `l`, `m`, `p`, `d`, `g`, `x`, `al`, `mt`, `md`, `src`; in `a`, `simp`, reducibility, instances, `defeq` | the same, and #99's dump is the recorded test dump byte for byte |
+| those two and 11 more | 1,592 | also `rs` (22), `dep` (126), `dm` and `imp` (2), `norm_cast`, `push_cast`, `ext`, `simp-unfold` | the same |
+| `Mathlib.Tactic.Linter` | 118 | `imports.json` (25 modules); no translation in the cone, so both dumpers' gates leave out `x`, each with the same warnings | the same, `imports.json` byte for byte |
+
+The 11 roots were picked from the 2b dry run's dump as the modules with the smallest import
+cones that have each field not yet exercised:
+* `Order.BooleanAlgebra.Set` and `Data.Set.Basic`;
+* `Data.Nat.Log` and `Logic.Function.Basic`;
+* `Data.List.Induction` and `Data.Tree.Basic`;
+* `Data.Rat.Init`, `Data.Nat.Cast.Defs` and `Algebra.Notation.Defs`;
+* `Tactic.Linter.DeprecatedModule` and `Tactic.Linter.AuxLemma`.
+
+So both hold on these roots:
+* **(a)** The executable reads every Lean-core field as #99's dumper does. That includes
+  `isReservedName`, whose predicates are registered when Lean initialises.
+* **(b)** A `lean --run` script can import the package's module. The package's
+  `.lake/build/lib/lean` goes ahead of `lake env`'s `LEAN_PATH`. The package's definitions
+  then run interpreted. So the project script and the core can share one definition of which
+  declarations are dumped, and one writer.
+
+**Not yet run on all of `Mathlib`.** That needs about 8 GB of oleans, and the laptop had
+3.5 GB free.
+
+On the laptop, with the 13 roots, #99's dumper took 8.7 s at 2.2 GB peak. Run at once, the
+core took 1.2 s at 0.85 GB, and the project script 3.1 s at 2.3 GB. Only the ratios mean
+anything.
+
 ## Reference
 
 * **Test commits.** #42362 = `7bd8067d23d8` (base `df0e56f998c`); #40040 = `d390e9b73ccc`

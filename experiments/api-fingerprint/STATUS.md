@@ -17,8 +17,9 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   * features as the unit of code.
 
   The user is happy to have #99 and #101 closed or reworked completely if that makes the
-  architecture easier to understand. The implementation starts in a later session, with the
-  probe (item 0). Items 1, 1b and 2 below describe the code the rework ports and the PRs it
+  architecture easier to understand. **The probe** (item 0) holds on 14 small roots
+  (2026-11-19): the core's fields can be read by a compiled executable, and the project script
+  can import the core's package. It is not yet run on all of `Mathlib`. Items 1, 1b and 2 below describe the code the rework ports and the PRs it
   replaces. Their own next steps (#99's review, 2b's PR, #101 marked ready, the renderer's
   PR) wait on the plan.
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
@@ -122,16 +123,23 @@ marks an answer shown and not objected to, which is not the same as decided: con
 before making it. Commit each item when it is done, with this file updated in the same commit
 (`DEVELOPING.md`, *Committing*).
 
-**0. The architecture plan** (`ARCHITECTURE.md`, 2026-11-19). Next, in a later session:
-* **The probe** (*Starting the implementation* there), on a mathlib4 checkout built from the
-  cache. It asks two things:
+**0. The architecture plan** (`ARCHITECTURE.md`, 2026-11-19).
+* **The probe: both hold on 14 small roots** (2026-11-19; `FINDINGS.md`, *The core compiled,
+  and a project script that imports it*; `coreProbe/`). It asked two things:
   * (a) whether a compiled executable reads the Lean-core extensions' entries as #99's
     `lean --run` dumper does;
   * (b) whether a `lean --run` script can import the core package's modules.
+
+  The core's executable and a project script that imports its module wrote #99's dump row for
+  row, once merged by name, with `d` read as empty where `dg` is true. Every field was
+  exercised, `rs` included.
+* **Next: all of `Mathlib`.** It needs about 8 GB of oleans, and the laptop has 3.5 GB free.
+  Either free disk, or run it on hosted runners from a `ci-dev/…` branch, which also times
+  it; pushing that needs the user's yes.
 * **Report to the user,** with the plan's open questions (*Decisions and open questions*).
 * **Then PR 1, the core,** on a branch from mathlib-ci's master in a worktree.
 
-Nothing is built yet. Until the plan is agreed, items 1, 1b and 2 are kept as they are: their
+Nothing but the probe is built yet. Until the plan is agreed, items 1, 1b and 2 are kept as they are: their
 code is what the rework ports, and their branches are what each port is checked against.
 
 **1. Step 2a's dumper PR: mathlib-ci #99**, opened 2026-11-12. The reasons are in
@@ -787,11 +795,15 @@ What was made, briefly; the commits and the write-ups have the rest.
   * the handoff.
 
   `README.md`, `CI_INTEGRATION.md` and `DESIGN.md` point to it.
+* **2026-11-19: the probe run on 14 small roots** (item 0; `FINDINGS.md`, *The core compiled,
+  and a project script that imports it*). Both (a) and (b) hold: merged, the core's and the
+  project script's files are #99's dump, on 1,592 rows covering every field. Not yet run on
+  all of `Mathlib`.
 
 ## Environment
 
-* **Toolchains** in `~/.elan`: v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.0-rc2, v4.34.1,
-  v4.35.0-rc3, v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2.
+* **Toolchains** in `~/.elan`: v4.21.0-rc3, v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.0-rc2,
+  v4.34.1, v4.35.0-rc3, v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2, v4.36.0, v4.37.0-rc1.
 * **Worktrees.** Remove a mathlib4 one with `git -C ../mathlib4 worktree remove --force PATH`.
   * `.worktrees/api-probe`, at this repository's root (`/.worktrees/` is in
     `.git/info/exclude`), is a **mathlib4** worktree, left by `redump.sh` and since used for
@@ -801,6 +813,13 @@ What was made, briefly; the commits and the write-ups have the rest.
     Check `git log -1` before using it.
     `runPR.sh` and `caseStudy.sh` run `cache get` before each dump; before a dump by hand, do
     the same (`DEVELOPING.md`, *Gotchas*).
+    **Moved 2026-11-19, by nothing this work records,** to `093debd93f2` (a commit on
+    mathlib4's `bump/v4.37.0`, v4.37.0-rc1), with 5,924 Mathlib oleans in a 5.2 GB
+    `.lake/build`. Left as it was, in case that work is someone else's.
+  * `.worktrees/arch-probe`, at this repository's root: a **mathlib4** worktree for the
+    architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
+    has the oleans of the probe's 14 roots' cones only, all of them already in
+    `~/.cache/mathlib`.
   * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2a's dumper PR,
     from master at `42b31a4`.
   * `.worktrees/api-comparator`: the comparator's 2a half, #101, on
@@ -819,7 +838,10 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1 and v4.36.0-rc2. Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 11 GB free after #46064's runs on 2026-11-18. It was 19 GB, from 11 GB, once
+* **Disk:** 3.5 GB free on 2026-11-19, after the probe, against 4.1 GB before it; it was
+  11 GB after #46064's runs on 2026-11-18. Most of the drop was not this work's (see
+  `api-probe` above). `~/.cache/mathlib` is 6.6 GB.
+  Before that: 11 GB free after #46064's runs on 2026-11-18. It was 19 GB, from 11 GB, once
   `.worktrees/api-probe/.lake/build` was removed; the worktree is now 3.2 GB.
   `~/.cache/mathlib` is 5.5 GB after #46064, and was 5.3 GB (3.5 GB on
   2026-11-12), 0.7 GB of it written since 2026-11-17, mostly the `.olean` hash's `cache get`
