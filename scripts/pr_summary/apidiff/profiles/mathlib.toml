@@ -1,0 +1,17 @@
+# Mathlib's profile: `core/policy.py`.
+
+roots = ["Mathlib"]
+
+# The features, in the order their steps run within a phase or slot. `names` comes first:
+# every other feature builds on it.
+features = ["names"]
+
+# What each finding weighs: ignore, note, warn or error. A finding not named here is a note.
+# The comment always exits 0; `error` is for a gate, once live traffic shows which findings
+# can be trusted.
+[policy]
+
+[render]
+max-items-per-class = 40
+max-statement-diffs = 10
+links = "github-pr-files"
