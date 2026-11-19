@@ -263,8 +263,9 @@ So the core fields run compiled, and the project script shares the package's fra
    * Then custom folders run: attributes puts `dsimp` lemmas under the definition they are
      named after, and statements folds a structure's fields.
 7. **Summarise.**
-   * The counts, the shape (components plus the features' shape rules), and the coverage
-     gaps.
+   * The counts, the shape (components plus the features' shape rules), and the coverage:
+     for each entry of the profile's `[coverage]`, whether its fields were compared, less any
+     a feature reports it could not vouch for (statements' unplaced statements).
    * Then the profile's policy gives each finding a severity: `ignore`, `note`, `warn` or
      `error`.
 
@@ -483,11 +484,13 @@ The renderer: this directory's `renderDelta.py`, and `declsDiff.py`.
 {
   "schema": 1,
   "fields": ["a", "d", "dep", "k", "m", "n"],
-  "gaps": ["statements", "definition bodies"],
+  "coverage": [{"what": "names", "compared": true},
+               {"what": "statements", "compared": false},
+               {"what": "theorem proofs", "compared": false, "api": false}],
   "shape": ["deprecations"],
-  "counts": {"base": 362288, "head": 362290},
+  "counts": {"base": 362288, "head": 362290, "removed": 0, "added": 2},
   "classes": {"deprecated": {"title": "newly deprecated", "component": "deprecations",
-                             "style": "diffs"}},
+                             "style": "diffs", "count": ["deprecation", "deprecations"]}},
   "links": [{"kind": "deprecated", "base": "foo", "head": "foo", "target": "bar",
              "by": "deprecations.new_deprecations"}],
   "items": [{"cls": "deprecated", "name": "foo",
@@ -497,12 +500,15 @@ The renderer: this directory's `renderDelta.py`, and `declsDiff.py`.
                            "target": "bar", "attrs": ["simp"]}],
              "refs": ["bar"], "children": {}, "by": "deprecations.new_deprecations"}],
   "context": {"locations": {"foo": {"m": "Mathlib.Foo", "l": 12, "side": "head"}},
-              "modules": {"in_diff": ["Mathlib.Foo"], "renamed": {}},
+              "modules": {"Mathlib.Foo": {"side": "both", "changed": true}},
+              "renamed": {},
               "statements": {}}
 }
 ```
 
-Names and data are the dumps' own strings, for the renderer to escape, as today.
+Names and data are the dumps' own strings, for the renderer to escape, as today. As built in
+PR 1 (`8b218f9`), the delta has all of this but `statements`, which comes with the statements
+feature.
 
 ## Configuration
 
@@ -520,11 +526,34 @@ Names and data are the dumps' own strings, for the renderer to escape, as today.
   since-after-pr = "warn"
   since-before-pr = { severity = "note", days = 30 }
 
+  # What a headline saying that nothing else changed vouches for, and the fields each
+  # needs. Where fewer are compared than not, the headline says which were.
+  [coverage]
+  names = []
+  modules = ["m"]
+  kinds = ["k"]
+  deprecations = ["dep"]
+  statements = ["t"]
+  "definition bodies" = ["v", "pi"]
+  "theorem proofs" = { fields = ["pf"], api = false }
+  attributes = ["a"]
+  docstrings = ["d"]
+  "`protected` and `meta`" = ["p", "mt"]
+
   [render]
+  repo = "leanprover-community/mathlib4"
   max-items-per-class = 40
   max-statement-diffs = 10
-  links = "github-pr-files"
+  max-linked-section = 30000
   ```
+
+* **The headline names what it cannot vouch for. Decided** (the user, 2026-11-19). Where
+  fewer `[coverage]` entries were compared than not, it says which were: "329 new
+  declarations; nothing existing changed (only names, modules and kinds are compared)".
+  Otherwise it says which were not: "(statements and definition bodies are not compared)".
+  At every field it reads as the prototype's. At names' fields the prototype's said
+  "nothing existing changed" of #45735, which deprecated 329 names. An entry with `api =
+  false` counts only in the headline of a PR with no API change.
 
 * **In CI, the profile and the features come from mathlib-ci's checkout,** never from the
   PR, because the comparison workflow is the one that edits the comment.
@@ -560,7 +589,7 @@ scripts/pr_summary/
     __main__.py                `python3 -m apidiff dump|compare|render|run|explain`
     core/{fields,reader,feature,engine,delta,policy}.py
     features/{names,deprecations,statements,attributes,docs,modifiers,generated,translations}.py
-    render/{styles,phrasebook,links,markdown,text}.py
+    render/{view,styles,phrasebook,links,inline,markdown,text}.py
     profiles/mathlib.toml
   declsDiff.py                 as today, until step 5 drops its name-only section
   updateDeclsDiffSection.py    as today: it patches the comment
@@ -607,14 +636,19 @@ still lands first, in the same PR as its analysis.
 
    **As built so far** (`api-fingerprint/core`, 2026-11-19):
    * the dump half (`2c36934`);
-   * the analysis half (`01e57c0`), with every phase's place in the engine.
+   * the analysis half (`01e57c0`), with every phase's place in the engine;
+   * the rendering (`8b218f9`), with `render` and `explain` in the CLI.
 
-   Two choices were made in building:
+   Four choices were made in building:
    * **The relations' fold engine** is left for translations, its first user. Names' fold of
      sub-declarations happens in `leftovers`, as #101's does.
    * **`dump.sh` fails unless `imports.json` is written,** as well as `api.jsonl`, since the
      action's import report reads it. So a failure of the Mathlib script still fails the
      dump while that script writes `imports.json`.
+   * **Rendering reads the delta's JSON,** through `render/view.py`, even in one process.
+     So nothing it shows can come from anywhere else.
+   * **The Markdown's escaping is its own module,** `render/inline.py`, which the styles and
+     the page both import.
 2. **The wiring,** which is the first visible step. The action runs `apidiff` when the label is
    set, and always exits 0. In mathlib4, `build_template.yml` calls `dump.sh`, and
    `decls-diff.yml` checks the label and passes `--pr` and the commits.
@@ -644,9 +678,10 @@ still lands first, in the same PR as its analysis.
 * **Analysis:** on every recording, at the PR's fields, the new engine gives the same items in
   the same classes with the same refs as #101's comparator and the prototype. Its findings'
   severities match today's warnings and notes. `shippedCheck.py` and `stepSplit.py` do this
-  for #101 against the prototype; a new check does it for the new engine.
-* **Rendering:** the Markdown equals the prototype's for the same fields, on every fixture.
-  `buildDemo.py` already renders a fixture at a given step.
+  for #101 against the prototype, and `enginePortCheck.py` for the new engine against #101.
+* **Rendering:** the Markdown equals the prototype's for the same fields, on every recording,
+  once the prototype's is given the changes decided so far. `renderPortCheck.py` does this,
+  and lists those changes (`DECIDED`, `UNFLAGGED`); each feature's port adds its own.
 * **Time and memory:** measured on all of `Mathlib`, on hosted runners, from a `ci-dev/…`
   branch as before. Ask before pushing it.
 
@@ -663,7 +698,9 @@ still lands first, in the same PR as its analysis.
 * the entry point is `dump.sh`, with a one-time mathlib4 change (*One entry point*);
 * `d` goes to version 2, with `dg` (*Which process reads each field*);
 * mirrored trees (*Code layout*);
-* the probe on all of `Mathlib` runs on hosted runners, from a `ci-dev/…` branch.
+* the probe on all of `Mathlib` runs on hosted runners, from a `ci-dev/…` branch;
+* the headline, when only some fields are compared, says what was compared where fewer were
+  compared than not (*Configuration*). That is the first of question 6's cases.
 
 **For the user:**
 

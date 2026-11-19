@@ -20,7 +20,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   architecture easier to understand. **The probe** (item 0) holds, on 14 small roots and on
   all of `Mathlib` on hosted runners (2026-11-19). The core's fields can be read by a compiled
   executable, and the project script can import the core's package. **PR 1, the core, is
-  started** on `api-fingerprint/core`, with its dump half done. Items 1, 1b and 2 below describe the code the rework ports and the PRs it
+  started** on `api-fingerprint/core`, with its dump, analysis and rendering halves done. Items 1, 1b and 2 below describe the code the rework ports and the PRs it
   replaces. Their own next steps (#99's review, 2b's PR, #101 marked ready, the renderer's
   PR) wait on the plan.
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
@@ -81,6 +81,12 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
 * **Written up** as `ARCHITECTURE.md`. The implementation is for a later session, with
   everything ready for handoff (*Starting the implementation* there). Its open questions,
   for the user, are listed under *Decisions and open questions*.
+* **The headline when only some fields are compared** (item 0). At names' fields the
+  prototype's said "329 new declarations; nothing existing changed" of #45735, which deprecated
+  329 names. The answer: a `[coverage]` table in the profile names what a headline vouches
+  for and the fields each needs. Where fewer were compared than not, the headline says which
+  were ("only names, modules and kinds are compared"); otherwise, which were not. At every
+  field it reads as the prototype's.
 
 ## Answered by the user on 2026-11-15, and what is still open
 
@@ -162,20 +168,27 @@ before making it. Commit each item when it is done, with this file updated in th
     tests (`tests/apidiff`, with its workflow). On all 31 recordings at names' fields it gives
     #101's items, notes, refs, folded names and shape (`enginePortCheck.py`, 2,471 items).
     The relations' fold engine is left for translations, its first user.
-  * **Next: the rendering,** from the delta alone. That is the default style, by module
-    pair and noise, Markdown and text, and the link builder, checked against `renderDelta.py`
-    at names' fields. With it come `render`, `run` and `explain` in the CLI. It needs:
-    * **more context in the delta:** each referenced module's sides, and whether its file is
-      in the diff (`Sources.changed`); and the renamed modules (`renamed_modules`), as a
-      summary fact;
-    * **the headline in the phrasebook,** with its gaps. **For the user:** at names' fields
-      the prototype's headline says nothing of attributes and docstrings, which are then not
-      compared either: "N new declarations; nothing existing changed (statements and
-      definition bodies not compared)". The proposal is a `[coverage]` table in the profile,
-      mapping what a headline vouches for to the fields it needs. The headline would then
-      name every gap, which differs from the prototype at partial fields (the plan's open
-      question 6).
-  * **Then:** a smoke check for `dump.sh`, and all of `Mathlib` through `dumpPortCheck.py`.
+  * **The rendering: done**, `8b218f9`. It reads the delta's JSON alone (`render/view.py`),
+    with the styles `list`, `by-module-pair` and `noise`, the link builder, Markdown and text,
+    and the headline with the coverage the user chose (*Answered by the user on 2026-11-19*).
+    The delta now carries count words, `coverage` in place of `gaps`, and each module's sides
+    and whether its file is in the diff. The CLI gained `render` and `explain`. On all 31
+    recordings at names' fields its Markdown equals `renderDelta.py`'s, once the prototype's
+    is given three decided changes (`renderPortCheck.py`, `DECIDED` and `UNFLAGGED`):
+    * the headline's coverage;
+    * #101's titles, with no "without deprecation" before `dep` and `rs` are compared;
+    * #101's removals, unflagged until then.
+
+    It is also equal with the link limit lowered, which takes the modules-only path.
+  * **Next:** a smoke check for `dump.sh`, and all of `Mathlib` through `dumpPortCheck.py`.
+    `run` in the CLI, which dumps each side, comes after CI (`ARCHITECTURE.md`, *Running it
+    locally*).
+  * **Left for the features that need them:** the `grouped-by-note` and `diffs` styles, the
+    copies and `dsimp` decorations, the headlines of the other shapes, the "theorem proofs"
+    coverage's sentence ("and no proof term either"), and the warning box's sentences, which
+    come from findings. The `routine` flag is read from an item's data, for deprecations to
+    set. "receives 1 moved declarations" is the prototype's and #101's slip, kept for the
+    port; the phrasebook can fix it in one line.
   * **Untested on v4.37.0-rc1,** which mathlib4 master is on since 2026-11-19 18:29 UTC. The
     probe and the dump half were checked on v4.36.0-rc2 and v4.36.0.
 
@@ -849,6 +862,10 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **2026-11-19: PR 1's dump half** on `api-fingerprint/core` (`2c36934`). It adds the
   `apidump/` package with the framework and names, the Mathlib script, and `dump.sh`. Its
   rows equal #99's on names' fields on 14 roots (`dumpPortCheck.py`).
+* **2026-11-19: PR 1's rendering** on `api-fingerprint/core` (`8b218f9`): Markdown and text
+  from the delta's JSON alone, `render` and `explain` in the CLI, and the headline's coverage
+  as the user chose. Equal to `renderDelta.py`'s Markdown on all 31 recordings at names'
+  fields, after the decided changes (`renderPortCheck.py`). 46 tests in tests/apidiff.
 
 ## Environment
 
