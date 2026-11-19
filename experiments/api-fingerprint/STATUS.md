@@ -1,13 +1,26 @@
 # API fingerprints: status
 
 Where the work stands, what is next, and the local environment. Keep it short: when an item is
-done, give it a line in *Log* and put its detail where it belongs. The plan is in
-`CI_INTEGRATION.md`, how the prototype works in `DESIGN.md`, the evidence in `FINDINGS.md`,
+done, give it a line in *Log* and put its detail where it belongs. The architecture plan is
+in `ARCHITECTURE.md`, the pipeline and rollout in `CI_INTEGRATION.md`, how the prototype works
+in `DESIGN.md`, the evidence in `FINDINGS.md`,
 how to work on it in `DEVELOPING.md`, and each case study's story in its write-up,
 `data/case-studies/PR/README.md`.
 
-## Where it stands (2026-11-17)
+## Where it stands (2026-11-19)
 
+* **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
+  #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
+  * three stages, dump, analysis and rendering, meeting in versioned files;
+  * a file per process, not per field;
+  * analysis as Explain, which matches names into links, then Compare;
+  * features as the unit of code.
+
+  The user is happy to have #99 and #101 closed or reworked completely if that makes the
+  architecture easier to understand. The implementation starts in a later session, with the
+  probe (item 0). Items 1, 1b and 2 below describe the code the rework ports and the PRs it
+  replaces. Their own next steps (#99's review, 2b's PR, #101 marked ready, the renderer's
+  PR) wait on the plan.
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
   #45710, as `7b1df80a1fe` on 2026-11-11, which moves the `get-mathlib-ci` pin to `42b31a4` and
   switches both workflows to the dump directory.
@@ -43,6 +56,23 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
+
+## Answered by the user on 2026-11-19
+
+* **Rework the architecture** (from a discussion of #99 with its reviewer): the core as
+  scaffolding joining separate components, for configurability, for projects other than
+  Mathlib, and for running locally. #99 and #101 may be closed or reworked completely if that
+  makes the final architecture easier to understand.
+* **Agreed in discussion:**
+  * three stages;
+  * a file per process, after the measurement (`FINDINGS.md`, *Fields spread over several
+    files*);
+  * the feature as the unit of code, with dump, analysis and rendering parts, in place of the
+    user's first idea of a module per field;
+  * analysis as Explain then Compare, joined by links.
+* **Written up** as `ARCHITECTURE.md`. The implementation is for a later session, with
+  everything ready for handoff (*Starting the implementation* there). Its open questions,
+  for the user, are listed under *Decisions and open questions*.
 
 ## Answered by the user on 2026-11-15, and what is still open
 
@@ -91,6 +121,18 @@ for its split. **Proposed**
 marks an answer shown and not objected to, which is not the same as decided: confirm it
 before making it. Commit each item when it is done, with this file updated in the same commit
 (`DEVELOPING.md`, *Committing*).
+
+**0. The architecture plan** (`ARCHITECTURE.md`, 2026-11-19). Next, in a later session:
+* **The probe** (*Starting the implementation* there), on a mathlib4 checkout built from the
+  cache. It asks two things:
+  * (a) whether a compiled executable reads the Lean-core extensions' entries as #99's
+    `lean --run` dumper does;
+  * (b) whether a `lean --run` script can import the core package's modules.
+* **Report to the user,** with the plan's open questions (*Decisions and open questions*).
+* **Then PR 1, the core,** on a branch from mathlib-ci's master in a worktree.
+
+Nothing is built yet. Until the plan is agreed, items 1, 1b and 2 are kept as they are: their
+code is what the rework ports, and their branches are what each port is checked against.
 
 **1. Step 2a's dumper PR: mathlib-ci #99**, opened 2026-11-12. The reasons are in
 `CI_INTEGRATION.md`, *Step 2*.
@@ -733,6 +775,18 @@ What was made, briefly; the commits and the write-ups have the rest.
   (`FINDINGS.md`, *Fields spread over several files*; `layoutBench.py`). On the 2b dry run's
   dump, on the laptop: a second file costs 1.4 times the one file's read and 1.6 MB gzipped,
   one file per field 7.9 times and 3 times the size.
+* **2026-11-19: the architecture plan written** (`ARCHITECTURE.md`; item 0). It covers:
+  * the dump as a compiled core and a Mathlib script, each writing its own file;
+  * analysis in phases: prepare, Explain in four slots, Compare on links, rollup, annotate,
+    fold, summarise;
+  * what a feature registers;
+  * findings in place of sentences, with a policy per profile;
+  * rendering from the delta alone;
+  * where each function of #99, 2b, #101 and the prototype goes;
+  * the rework's order and checks;
+  * the handoff.
+
+  `README.md`, `CI_INTEGRATION.md` and `DESIGN.md` point to it.
 
 ## Environment
 

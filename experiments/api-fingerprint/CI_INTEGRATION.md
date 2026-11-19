@@ -4,6 +4,10 @@
 2a and 2b, and steps 3–5 are proposed. Where the work stands is in `STATUS.md`, how the
 prototype works in `DESIGN.md`, and the evidence in `FINDINGS.md`.
 
+**2026-11-19:** `ARCHITECTURE.md` proposes the architecture that steps 2 to 5 are to be rebuilt
+on. Once agreed, it replaces *What ships* and step 2's *The PRs, in order* below. The
+pipeline, *Cost*, *Decisions* and step 1 still hold.
+
 ## In short
 
 * **It plugs into the existing pipeline.** It needs no new job, no second build and no new

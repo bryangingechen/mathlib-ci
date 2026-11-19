@@ -18,13 +18,16 @@ de-duplication PR changes nothing in the API?
 <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>.
 
 **Status:** step 1 of the rollout, JSONL in place of `decls.txt` with no visible change, has
-shipped; step 2, in two halves, is next. Where the work stands is in `STATUS.md`.
+shipped. Steps 2 to 5 are to be rebuilt on the architecture plan of 2026-11-19
+(`ARCHITECTURE.md`), starting with a probe in a later session. Where the work stands is in
+`STATUS.md`.
 
 ## Where to read next
 
 | doc | read it for |
 |---|---|
-| `CI_INTEGRATION.md` | **the plan**: where this plugs into mathlib's CI, what ships, the rollout steps, cost, open questions |
+| `ARCHITECTURE.md` | **the architecture plan** (2026-11-19, proposed): dump, analysis and rendering as stages meeting in two file formats; a file per process; analysis as Explain then Compare; features; where today's code goes; the rework's order; the handoff |
+| `CI_INTEGRATION.md` | **the pipeline and the rollout**: where this plugs into mathlib's CI, the rollout steps, cost, open questions. Its *What ships* and step 2's list of PRs give way to `ARCHITECTURE.md` once that is agreed |
 | `DESIGN.md` | **how it works now**: every dump field, the import modes, the hashes, the statement tiers, the change classes, rendering, known limits |
 | `FINDINGS.md` | **the evidence**: both phases of the experiment, the sweep, the 14 fixtures, the #38489 miss, all measurements |
 | `DEVELOPING.md` | **how to work on it**: editing the Lean files, tests, recording a fixture, running a case study, checks after a toolchain bump, gotchas |

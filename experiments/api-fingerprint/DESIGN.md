@@ -3,7 +3,8 @@
 What `apiFingerprint.lean`, `semhash/`, `compareApi.py` and `renderDelta.py` compute, as of
 2026-11-02. This is the behaviour the *Rollout* in `CI_INTEGRATION.md` ports into mathlib's
 CI. Each field and class below says which rollout step brings it there. For the evidence
-behind each choice, see `FINDINGS.md`. The production format of step 1, merged in
+behind each choice, see `FINDINGS.md`. The architecture the shipped code is to have is in
+`ARCHITECTURE.md` (2026-11-19). The production format of step 1, merged in
 mathlib-ci as `42b31a4`, is specified in `scripts/pr_summary/dumpReasonableDecls.lean`,
 section *The API dump*.
 
