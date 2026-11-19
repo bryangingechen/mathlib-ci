@@ -10,8 +10,9 @@
 4. **Rollup.** Items made from other items, such as new modules from the moves into them.
 5. **Annotate.** Findings and data added to items that exist.
 6. **Fold.** Items regrouped under others.
-7. **Summarise.** The counts, the shape and the coverage gaps; then the profile's policy gives
-   each finding a severity.
+7. **Summarise.** The counts, the shape, and the coverage: which of the profile's
+   `[coverage]` were compared, less any a feature could not vouch for; then the profile's
+   policy gives each finding a severity.
 
 The engine runs names in sorted order and features in the profile's order, so the same dumps
 always give the same delta. Analysis writes no sentence and reads no severity.
@@ -20,9 +21,10 @@ always give the same delta. Analysis writes no sentence and reads no severity.
 from __future__ import annotations
 
 import datetime
+from collections import Counter, defaultdict
 from collections.abc import Iterable
 
-from .delta import ClassInfo, Delta, Item, Link
+from .delta import ClassInfo, Covered, Delta, Item, Link
 from .feature import PHASES, SLOTS, Feature, Step
 from .fields import Field
 from .reader import Dump, comparable, reduce_rows
@@ -140,11 +142,12 @@ class Run:
                 == {k: v for k, v in h.items() if k not in location})
 
 
-def analyse(base: Dump, head: Dump, features: list[Feature], policy=None,
+def analyse(base: Dump, head: Dump, features: list[Feature], profile=None,
             date: datetime.date | None = None,
             cutoff: datetime.date | None = None) -> Delta:
     """Classify every difference between two dumps, on the fields both have at the version
-    the features read. The dumps' rows are reduced to those fields in place."""
+    the features read. The dumps' rows are reduced to those fields in place. Without a
+    `profile`, findings get no severity and nothing is vouched for."""
     specs = check_features(features)
     fields = comparable(base, head, specs)
     reduce_rows(base, specs, fields)
@@ -180,7 +183,8 @@ def analyse(base: Dump, head: Dump, features: list[Feature], policy=None,
     for f in features:
         components.update(f.components)
         for c in f.classes.values():
-            infos[c.key] = (c.rank, ClassInfo(c.title_for(fields), c.component, c.style))
+            title, count = c.words(fields)
+            infos[c.key] = (c.rank, ClassInfo(title, c.component, c.style, count))
     present = {it.cls for it in run.items if it.under is None}
     classes = {k: i for k, (_, i) in sorted(infos.items(), key=lambda kv: kv[1][0])
                if k in present}
@@ -188,36 +192,94 @@ def analyse(base: Dump, head: Dump, features: list[Feature], policy=None,
                    key=lambda c: components.get(c, 1_000_000))
     order = {k: r for k, (r, _) in infos.items()}
     items = sorted(run.items, key=lambda it: order.get(it.cls, 1_000_000))  # stable
-    if policy is not None:
+    coverage: list[Covered] = []
+    if profile is not None:
         for it in items:
             for f in it.findings:
-                f.severity = policy.severity(f.code)
+                f.severity = profile.severity(f.code)
+        coverage = [Covered(c.what, run.has(*c.fields) and c.what not in gaps, c.api)
+                    for c in profile.coverage]
+    listed = {c.what for c in coverage}
+    coverage += [Covered(g, False) for g in dict.fromkeys(gaps) if g not in listed]
     return Delta(
         fields=fields,
         counts={"base": len(run.base), "head": len(run.head),
                 "removed": len(run.removed), "added": len(run.added)},
-        classes=classes, items=items, links=run.links, shape=shape, gaps=gaps,
+        classes=classes, items=items, links=run.links, shape=shape, coverage=coverage,
         dropped={"base": base.dropped, "head": head.dropped},
         context=context(run, items),
     )
 
 
 def context(run: Run, items: list[Item]) -> dict:
-    """What the comment needs about where things are: for every name an item lists or refers
-    to, its module and line and the side they are from; and the modules each side's `src` puts
-    in the PR's diff."""
-    locations = {}
+    """What the comment needs about where things are.
+
+    * `locations`: for every declaration an item lists or refers to, its module and line, and
+      the side they are from: the head's for a name on both sides.
+    * `modules`: for every module an item lists or refers to, and every module of a location,
+      the sides it is on, and whether its file is in the PR's diff (`changed`). That is null
+      when the dumps cannot say: neither side dumped the module, or one side's row has no
+      `src`.
+    * `renamed`: deleted module -> the new module the diff most likely shows it renamed to
+      (`renamed_modules`).
+    """
+    locations: dict[str, dict] = {}
+    mods: set[str] = set()
     for it in items:
-        for n in [it.name, *it.refs, *(c for cs in it.children.values() for c in cs)]:
-            if n in locations or it.module:
+        names = [it.name, *it.refs, *(c for cs in it.children.values() for c in cs)]
+        if it.module:
+            mods.add(it.name)
+            names = names[1:]
+        for n in names:
+            if n in run.bmods or n in run.hmods:
+                mods.add(n)
+            if n in locations:
                 continue
             row, side = ((run.head[n], "head") if n in run.head
                          else (run.base[n], "base") if n in run.base else (None, None))
             if row is not None:
                 locations[n] = {"m": row.get("m"), "l": row.get("l"), "side": side}
-    in_diff = None
-    if any("src" in r for r in run.bmods.values()) and any("src" in r for r in run.hmods.values()):
-        mods = set(run.bmods) | set(run.hmods)
-        in_diff = sorted(m for m in mods
-                         if run.bmods.get(m, {}).get("src") != run.hmods.get(m, {}).get("src"))
-    return {"locations": locations, "modules": {"in_diff": in_diff}}
+    mods |= {loc["m"] for loc in locations.values() if loc["m"] is not None}
+    return {"locations": locations,
+            "modules": {m: module_context(run, m) for m in sorted(mods)},
+            "renamed": renamed_modules(run)}
+
+
+def module_context(run: Run, mod: str) -> dict:
+    b, h = run.bmods.get(mod), run.hmods.get(mod)
+    side = ("both" if b is not None and h is not None else "base" if b is not None
+            else "head" if h is not None else None)
+    if side is None:
+        changed = None
+    elif side != "both":
+        changed = True
+    elif b.get("src") is None or h.get("src") is None:
+        changed = None
+    else:
+        changed = b["src"] != h["src"]
+    return {"side": side, "changed": changed}
+
+
+def renamed_modules(run: Run) -> dict[str, str]:
+    """Deleted module -> the new module the diff most likely shows it renamed to.
+
+    GitHub pairs a deleted file with an added one whose contents are mostly the same, and
+    files the pair under the new path, so the old path has no anchor. Only hashes of the
+    contents are dumped, so the declarations stand in for them: a deleted module is taken as
+    renamed to the new module that received more than half of its declarations. Mathlib moves
+    files without leaving a stub (`deprecated_module` stubs are added later, in batches): 136
+    files from May to October 2026, nearly all at 97% similarity or more."""
+    total: Counter = Counter()
+    into: dict[str, Counter] = defaultdict(Counter)
+    for n, r in run.base.items():
+        if r.get("m") in run.mods_removed:
+            total[r["m"]] += 1
+            h = run.head.get(n)
+            if h and h.get("m") in run.mods_added:
+                into[r["m"]][h["m"]] += 1
+    out: dict[str, str] = {}
+    for m in sorted(into):
+        dst, k = into[m].most_common(1)[0]
+        if 2 * k > total[m] and dst not in out.values():
+            out[m] = dst
+    return out

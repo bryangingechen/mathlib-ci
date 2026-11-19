@@ -76,7 +76,6 @@ def test_a_location_alone_is_no_change():
     head = dump(decl("a", l=2), mods=[{"mod": "M", "src": "2"}])
     d, _ = run(base, head)
     assert d.items == []
-    assert d.context["modules"]["in_diff"] == ["M"]
 
 
 def test_without_rs_a_removed_name_realised_on_demand_is_a_removal():

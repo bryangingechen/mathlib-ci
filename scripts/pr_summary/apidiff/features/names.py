@@ -33,14 +33,22 @@ F.field("l", 1, None, is_int, location=True)
 F.field("src", 1, None, is_str, module=True, location=True)
 
 F.cls("removed", "removed or renamed", "removals", 0,
-      fuller=(("dep", "rs"), "removed or renamed without deprecation"))
+      count=("removal or rename", "removals or renames"),
+      fuller=(("dep", "rs"), "removed or renamed without deprecation",
+              ("removal or rename without deprecation",
+               "removals or renames without deprecation")))
 F.cls("mod-removed", "modules deleted", "removals", 20,
-      fuller=(("dm",), "modules deleted without `deprecated_module`"))
-F.cls("added", "new declarations", "additions", 120)
-F.cls("mod-added", "new modules", "additions", 130)
-F.cls("mod-split", "new modules made of moved declarations", "moves", 140)
-F.cls("moved", "moved to another module", "moves", 150, style="by-module-pair")
-F.cls("kind", "kind changed", "kind changes", 160)
+      count=("module deleted", "modules deleted"),
+      fuller=(("dm",), "modules deleted without `deprecated_module`",
+              ("module deleted", "modules deleted")))
+F.cls("added", "new declarations", "additions", 120,
+      count=("new declaration", "new declarations"))
+F.cls("mod-added", "new modules", "additions", 130, count=("new module", "new modules"))
+F.cls("mod-split", "new modules made of moved declarations", "moves", 140,
+      count=("module split off", "modules split off"))
+F.cls("moved", "moved to another module", "moves", 150, count=("move", "moves"),
+      style="by-module-pair")
+F.cls("kind", "kind changed", "kind changes", 160, count=("change of kind", "changes of kind"))
 F.cls("aux", "auxiliary declarations realised on demand", None, 230, style="noise")
 
 F.component("removals", 0)

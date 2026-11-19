@@ -9,8 +9,12 @@
   sides). Explain makes links; Compare runs on them.
 * An item **folded** under another (`under`, with the relation in `fold`) is listed with it,
   not in its class: a sub-declaration under its declaration, a translation under its source.
+* The **coverage** says, for each thing the profile says a headline can vouch for, whether it
+  was compared (`policy.Coverage`).
+* The **context** is what the comment needs about where things are (`engine.context`).
 
 Every link and item names the step that made it (`by`), so explaining a name is a lookup.
+Rendering reads the delta as JSON (`to_json`), and nothing else (`render/view.py`).
 """
 
 from __future__ import annotations
@@ -65,12 +69,23 @@ class Link:
 
 @dataclass
 class ClassInfo:
-    """What rendering needs of a class: its heading for the fields compared, its shape
-    component (None for noise, listed but never shaping the PR), and its section style."""
+    """What rendering needs of a class: its heading and count words for the fields compared,
+    its shape component (None for noise, listed but never shaping the PR), and its section
+    style."""
 
     title: str
     component: str | None
     style: str
+    count: tuple[str, str] = ("", "")
+
+
+@dataclass(frozen=True)
+class Covered:
+    """One entry of the profile's `[coverage]`, and whether it was compared (`policy.py`)."""
+
+    what: str
+    compared: bool
+    api: bool = True
 
 
 @dataclass
@@ -81,9 +96,9 @@ class Delta:
     items: list[Item]
     links: list[Link]
     shape: list[str]  # the components present, in order
-    gaps: list[str]   # what could not be compared, as the features say it
+    coverage: list[Covered]  # what a headline can vouch for, in the profile's order
     dropped: dict[str, list[tuple[str, str]]]  # side -> files left out, with the reason
-    context: dict     # what the comment needs about where things are (`Run.context`)
+    context: dict     # what the comment needs about where things are (`engine.context`)
     _under: dict | None = field(default=None, repr=False)
 
     def listed(self, cls: str) -> list[Item]:
@@ -130,12 +145,14 @@ class Delta:
         return {
             "schema": DELTA_SCHEMA,
             "fields": sorted(self.fields),
-            "gaps": self.gaps,
+            "coverage": [{"what": c.what, "compared": c.compared}
+                         | ({} if c.api else {"api": False}) for c in self.coverage],
             "shape": self.shape,
             "counts": self.counts,
             "dropped": {side: [{"file": f, "why": w} for f, w in d]
                         for side, d in self.dropped.items() if d},
             "classes": {k: {"title": c.title, "component": c.component, "style": c.style}
+                        | ({"count": list(c.count)} if c.component else {})
                         for k, c in self.classes.items()},
             "links": [{"kind": l.kind, "base": l.base, "head": l.head, "by": l.by}
                       | ({"module": True} if l.module else {}) | ({"data": l.data} if l.data else {})

@@ -31,15 +31,20 @@ class Cls:
     # Where it is listed: lower first. Today's order of classes (#101's `CLASSES`), times 10,
     # so that each feature places its own classes without naming the others'.
     rank: int
+    # How the headline counts its items: one, and more than one. Noise is never counted.
+    count: tuple[str, str] = ("", "")
+    # How rendering lays out its section (`render/styles.py`).
     style: str = "list"
-    # A fuller title, used when every field it names is compared: "removed or renamed without
-    # deprecation" says what a name was not, which needs `dep` and `rs`.
-    fuller: tuple[tuple[str, ...], str] | None = None
+    # Fuller words, used when every field named is compared: "removed or renamed without
+    # deprecation" says what a name was not, which needs `dep` and `rs`. The fields, the
+    # title, and the count words.
+    fuller: tuple[tuple[str, ...], str, tuple[str, str]] | None = None
 
-    def title_for(self, fields: frozenset[str]) -> str:
+    def words(self, fields: frozenset[str]) -> tuple[str, tuple[str, str]]:
+        """The title and count words for the fields compared."""
         if self.fuller and all(f in fields for f in self.fuller[0]):
-            return self.fuller[1]
-        return self.title
+            return self.fuller[1], self.fuller[2]
+        return self.title, self.count
 
 
 @dataclass(frozen=True)
@@ -116,5 +121,7 @@ class Feature:
         return self._step("fold", **kw)
 
     def summary(self, **kw):
-        """`fn(run) -> list[str]`: what could not be compared, in words for the summary."""
+        """`fn(run) -> list[str]`: the coverage the step could not vouch for although its
+        fields were compared, by the names in the profile's `[coverage]`: "statements", when a
+        statement whose hash differs could not be placed."""
         return self._step("summarise", **kw)

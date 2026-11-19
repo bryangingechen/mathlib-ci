@@ -6,12 +6,34 @@ roots = ["Mathlib"]
 # every other feature builds on it.
 features = ["names"]
 
+# What a headline saying that nothing else changed vouches for, in the order it names them,
+# and the fields each needs compared. Where fewer are compared than not, the headline says
+# which were compared ("only names, modules and kinds are compared"); otherwise, which were not
+# (the user, 2026-11-19). A feature can also report one not compared although its fields were,
+# as statements does for a statement it could not place. `api = false`: not part of the API, so
+# named only by a headline saying that no API changed.
+[coverage]
+names = []
+modules = ["m"]
+kinds = ["k"]
+deprecations = ["dep"]
+statements = ["t"]
+"definition bodies" = ["v", "pi"]
+"theorem proofs" = { fields = ["pf"], api = false }
+attributes = ["a"]
+docstrings = ["d"]
+"`protected` and `meta`" = ["p", "mt"]
+
 # What each finding weighs: ignore, note, warn or error. A finding not named here is a note.
 # The comment always exits 0; `error` is for a gate, once live traffic shows which findings
 # can be trusted.
 [policy]
 
 [render]
+repo = "leanprover-community/mathlib4"
 max-items-per-class = 40
 max-statement-diffs = 10
-links = "github-pr-files"
+# A link to a line costs about 140 characters, and GitHub caps a comment at 65,536, shared
+# with the rest of the PR summary. A section longer than this with a link on every name is
+# rendered again with links to its files only.
+max-linked-section = 30000
