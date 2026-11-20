@@ -1897,3 +1897,206 @@ class Test46064Translated:
             "from it only in namespace: was that meant to be this name?")}
         assert {c: len(its) for c, its in s.items.items() if its} == {
             "removed": 1, "deprecated": 1, "added-deprecated": 3, "added": 3}
+
+
+# The three `simps!` definitions of #46167 that now generate `_obj` only; each name is the
+# lemmas' common prefix, `_map` and `_obj` to add.
+SIMPS_46167 = ("CategoryTheory.Mon.EquivLaxMonoidalFunctorPUnit.monToLaxMonoidalObj",
+               "CategoryTheory.AddMon.EquivLaxMonoidalFunctorPUnit.addMonToLaxMonoidalObj",
+               "CategoryTheory.CommMon.EquivLaxBraidedFunctorPUnit.commMonToLaxBraidedObj")
+MOVED_TO_CORE_46167 = ("Ordering.dthen", "Ordering.dthen_eq_then")
+
+
+class Test46167:
+    """`chore: bump toolchain to v4.37.0-rc1`, at `093debd93f2e`, merged as `31ce06eaadf`: the
+    first toolchain bump recorded, each side dumped by its own Lean, without `semhash`. Of the
+    5 flags, 3 are real, `@[simp]` `_map` lemmas no longer generated since `@[simps!]` became
+    `@[simps! obj]`. The other 2 moved into Lean core, which no dump of `Mathlib` sees. The
+    three `_obj` lemmas "made hand-written" are still generated: `g` reads a `simps` lemma made
+    from a projection list as hand-written (`46167/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("46167")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "mixed: removals + statement changes + deprecations + additions"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "removed": 5, "value": 1, "undedup": 3, "deprecated": 2, "added": 2, "aux": 53}
+        assert headline(d) == ("5 removals without deprecation; 1 definition body changed; 3 "
+                               "generated declarations made hand-written; 2 deprecations; 2 new "
+                               "declarations.")
+        flagged = [*(n + "_map" for n in SIMPS_46167), *MOVED_TO_CORE_46167]
+        assert {it.name: it.warn for _, it in d.warnings()} == {
+            n: "removed without a deprecation" for n in flagged}
+
+    def test_dropped_simps_lemmas(self, d: Delta) -> None:
+        """The 3 real flags: each `_map` lemma was generated and `@[simp]`, and only its `_obj`
+        sibling is left."""
+        for n in SIMPS_46167:
+            r = d.base[n + "_map"]
+            assert (r["k"], r["a"], r["g"]) == ("thm", ["simp"], True), n
+            assert n + "_map" not in d.head and n + "_obj" in d.head, n
+
+    def test_moved_into_core(self, d: Delta) -> None:
+        """Not removals: v4.37.0-rc1 has both names, and core's `dthen_eq_then` takes `{o₁ o₂}`
+        where Mathlib's took them explicitly. Core is not dumped, so the report says "removed"
+        and nothing about the binders (`STATUS.md`, item 5)."""
+        assert {n: d.base[n]["m"] for n in MOVED_TO_CORE_46167} == {
+            "Ordering.dthen": "Mathlib.Data.Ordering.Basic",
+            "Ordering.dthen_eq_then": "Mathlib.Data.Ordering.Lemmas"}
+        assert not set(MOVED_TO_CORE_46167) & set(d.head)
+        assert flat(d.base["Ordering.dthen_eq_then"]["s"]) == (
+            "∀ (o₁ o₂ : Ordering), (o₁.dthen fun x => o₂) = o₁.then o₂")
+        assert all(it.refs == [] for it in d.items["removed"])
+
+    def test_simps_with_a_projection_list_reads_as_hand_written(self, d: Delta) -> None:
+        """The same edit turns `g` off for the `_obj` lemmas, which are still generated: an
+        explicit list gives each lemma the projection's identifier as its selection range.
+        Nothing else about them changed (`46167/README.md`, *`simps` with a list of
+        projections*)."""
+        assert names_in(d, "undedup") == {n + "_obj" for n in SIMPS_46167}
+        for n in names_in(d, "undedup"):
+            assert (d.base[n]["g"], d.head[n]["g"]) == (True, False), n
+            assert {k: v for k, v in d.base[n].items() if k not in ("g", "l")} == \
+                   {k: v for k, v in d.head[n].items() if k not in ("g", "l")}, n
+
+    def test_mkSol_is_the_new_Leans_term(self, d: Delta) -> None:
+        """The same source, elaborated to another term by v4.37.0-rc1. Of the rows on both
+        sides, it is the one whose `v` moved, and no `t` moved."""
+        n = "LinearRecurrence.mkSol"
+        assert names_in(d, "value") == {n}
+        assert d.base[n]["t"] == d.head[n]["t"] and d.base[n]["v"] != d.head[n]["v"]
+        both = d.base.keys() & d.head.keys()
+        assert len(both) == 9
+        assert [m for m in both if d.base[m]["t"] != d.head[m]["t"]] == []
+        assert [m for m in both if d.base[m].get("v") != d.head[m].get("v")] == [n]
+
+    def test_deprecations_already_in_force(self, d: Delta) -> None:
+        """Old deprecations, newly on these declarations: `elabClean`'s syntax had one, and
+        `#count_heartbeats` had `deprecated_syntax`, which is not the attribute."""
+        assert {it.name: (it.note, it.warn) for it in d.items["deprecated"]} == {
+            "Mathlib.Linter.CountHeartbeats.countHeartbeats": (
+                "no replacement: use `#count_heartbeats in` or `set_option trace.profiler true` "
+                "with `set_option trace.profiler.useHeartbeats true`; `since` is 112 days "
+                "before the PR", ""),
+            "Mathlib.Tactic.elabClean": (
+                "no replacement: `clean%` is not used/needed anymore; `since` is 77 days before "
+                "the PR", "")}
+        for n in names_in(d, "deprecated"):
+            assert "dep" not in d.base[n] and d.head[n]["dep"]["to"] is None, n
+        assert names_in(d, "added") == {"CategoryTheory.IsIso.hom_inv_id_map_apply",
+                                        "CategoryTheory.IsIso.inv_hom_id_map_apply"}
+
+    def test_auxiliary_declarations_and_the_comments_counts(self, d: Delta) -> None:
+        """53 realised on demand, 52 added and `Turing.TM1.SupportsStmt.eq_def` removed, not
+        counted in the headline. The comment's "+54" and "−6" are the raw name sets, these
+        included."""
+        aux = collections.Counter(it.note for it in d.items["aux"])
+        assert aux == {"added": 52, "removed": 1}
+        assert [it.name for it in d.items["aux"] if it.note == "removed"] == [
+            "Turing.TM1.SupportsStmt.eq_def"]
+        assert names_diff(d) == (2 + 52, 5 + 1)
+        md = (CASES / "46167" / "46167.md").read_text()
+        assert "* **+54** new declarations" in md and "* **−6** removed declarations" in md
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        """The same 5 flags; `v` is held back, so `mkSol` is not listed."""
+        s = step_run(CASES / "46167" / "46167", "2026-11-19", step)
+        gone = {"2a": "removed or renamed", "2b": "removed"}[step]
+        flagged = [*(n + "_map" for n in SIMPS_46167), *MOVED_TO_CORE_46167]
+        assert {it.name: it.warn for _, it in s.warnings()} == {
+            n: f"{gone} without a deprecation" for n in flagged}
+        assert headline(s) == {
+            "2b": "5 removals without deprecation; 3 generated declarations made hand-written; "
+                  "2 deprecations; 2 new declarations.",
+            "2a": "5 removals or renames without deprecation; 3 generated declarations made "
+                  "hand-written; 2 deprecations; 2 new declarations."}[step]
+
+
+# #46196's five statements whose `.1` became a `.val` that resolves to another coercion: the
+# first three to `PNat.val`, the last two to `NumberField.RingOfIntegers.val`, read from the
+# source, since the dump does not record which.
+COERCIONS_SWAPPED_46196 = {
+    "divisorsAntidiagonalFactors_eq", "sigmaAntidiagonalEquivProd_symm_apply_fst",
+    "sigmaAntidiagonalEquivProd_symm_apply_snd", "IsPrimitiveRoot.coe_toInteger",
+    "NumberField.house.exists_ne_zero_int_vec_house_le",
+}
+AESOP_PROOFS_46196 = {"Finset.Icc_map_sectR", "Finset.Ioo_map_sectL", "Finset.uIcc_map_sectR"}
+
+
+class Test46196:
+    """`chore: do not exempt Subtype or Fin from the numeric projections linter`, at
+    `a055f0b5e13f`, merged as `4dbecbe2ebe`: a sweep of `.1` → `.val` over 1,370 modules,
+    which should change no term. Nothing is flagged. The report finds the 6 declarations where
+    it did: on `ℕ+` and `𝓞 K`, `.val` is `PNat.val` or `RingOfIntegers.val`, not `Subtype.val`.
+    Both print `↑`, so 5 statements are T2s, worded as instance paths though they are
+    coercions swapped (`46196/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("46196")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "statement changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "value": 1, "proof": 4, "noise-stmt": 5}
+        assert headline(d) == "1 definition body changed; 4 proofs changed."
+        assert d.warnings() == [] and names_diff(d) == (0, 0)
+
+    def test_coercions_swapped_read_as_instance_paths(self, d: Delta) -> None:
+        """Each prints the same, `↑`, with another type hash: T2. The note names an instance
+        path, which these are not (`STATUS.md`, item 4, *T2's wording*); `ti` is proposed to
+        tell the two apart (item 5)."""
+        its = {it.name: it for it in d.items["noise-stmt"]}
+        assert its.keys() == COERCIONS_SWAPPED_46196
+        assert {n for n, _ in d.tiers["T2"]} == COERCIONS_SWAPPED_46196
+        for n, it in its.items():
+            b, h = d.base[n], d.head[n]
+            assert (it.tier, it.note) == ("T2", "pretty-prints identically (instance-path "
+                                                "difference)"), n
+            assert b["k"] == "thm" and "↑" in b["s"], n
+            assert b["s"] == h["s"] and b["t"] != h["t"] and b["te"] != h["te"], n
+
+    def test_instReprPNat_is_the_same_swap(self, d: Delta) -> None:
+        """`reprPrec n.1` → `reprPrec n.val`: the one definition whose term changed."""
+        assert names_in(d, "value") == {"instReprPNat"}
+        r, s = d.base["instReprPNat"], d.head["instReprPNat"]
+        assert r["t"] == s["t"] and r["v"] != s["v"]
+
+    def test_proofs(self, d: Delta) -> None:
+        """One proof is touched, `inertiaDeg_eq_of_not_dvd`, the effect of `coe_toInteger`'s
+        new statement. The other three are `aesop` proofs no line touched. All four kept `st`
+        and `pi`; only `pf` moved."""
+        touched = "IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd"
+        assert names_in(d, "proof") == AESOP_PROOFS_46196 | {touched}
+        assert {d.base[n]["m"] for n in AESOP_PROOFS_46196} == {
+            "Mathlib.Order.Interval.Finset.Basic"}
+        sb, sh = sem_rows("46196", "base"), sem_rows("46196", "head")
+        for n in names_in(d, "proof"):
+            assert (sb[n]["st"], sb[n]["pi"]) == (sh[n]["st"], sh[n]["pi"]), n
+            assert sb[n]["pf"] != sh[n]["pf"], n
+
+    def test_semhash_moved_where_the_fingerprint_held(self, d: Delta) -> None:
+        """10 `pi`s moved. Four of them, `termination_by n.val` in `PNat.strongInductionOn`
+        and what is built on it, and the linter's `allowsNumericProj`, which calls the private
+        declaration the PR changed, kept `t` and `v`, so they are rightly not listed."""
+        sb, sh = sem_rows("46196", "base"), sem_rows("46196", "head")
+        moved = {n for n in sb if sb[n]["pi"] != sh[n]["pi"]}
+        assert len(moved) == 10
+        held = {n for n in moved if (d.base[n]["t"], d.base[n].get("v"))
+                == (d.head[n]["t"], d.head[n].get("v"))}
+        assert held == {"PNat.strongInductionOn", "PNat.caseStrongInductionOn",
+                        "PNat.strongInductionOn.eq_def", "Mathlib.Linter.allowsNumericProj"}
+        listed = {it.name for its in d.items.values() for it in its}
+        assert not held & listed
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        """No API change: 2b has `t` but does not report a statement whose `te` differs, and
+        neither step compares `v`."""
+        s = step_run(CASES / "46196" / "46196", "2026-11-19", step)
+        assert {c: len(its) for c, its in s.items.items() if its} == {}
+        assert headline(s) == ("No declaration, attribute or docstring changed (statements, "
+                               "definition bodies and theorem proofs are not compared).")

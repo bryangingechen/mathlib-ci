@@ -56,7 +56,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  19 case-study recordings of 12 PRs, 434 tests. `demo/demo.html` is current; the published
+  19 case-study recordings of 12 PRs, 450 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
@@ -492,17 +492,9 @@ branches are what each port is checked against.
 
 **4. Small, any time.**
 
-* **Next: pin #46167's and #46196's findings in tests** (recorded 2026-11-20, *Log*; not done,
-  the session ended). Add `Test46167` and `Test46196` to
-  `tests/api_fingerprint/test_case_studies.py`, as for #46064. Each write-up's *Result* gives
-  the facts:
-  * #46167: shape, headline and the 5 warnings; the 3 `undedup` items and their `g` on both
-    sides; `mkSol` with the same `t`; 53 `aux`, 52 added; at 2a and 2b the same 5 flags.
-  * #46196: the 5 `noise-stmt` items with the same `s` and different `t`; `instReprPNat` the
-    one `value`; the 4 `proof` items, and their `st` the same; "no API change" at 2a and 2b.
-
-  Then update the tests count above. Not yet confirmed with the user: the write-ups' reading
-  of each item.
+* **The user's read of #46167's and #46196's write-ups.** Their findings are pinned in
+  `Test46167` and `Test46196` (2026-11-20, *Log*). Not yet confirmed with the user: the
+  write-ups' reading of each item.
 * **A toolchain bump at library scale** (from #46167; not measured). CI compares all of
   `Mathlib` on a bump. On #46167's 31 touched modules the new Lean moved one body and realised
   53 auxiliary declarations. **Proposed:** dump all of `Mathlib` at master just before and at
@@ -946,6 +938,15 @@ What was made, briefly; the commits and the write-ups have the rest.
   `shippedCheck.py`, `enginePortCheck.py` and `renderPortCheck.py` find all 33 recordings the
   same. `renameChains.py` finds no new pattern. Tests pinning the two are not written (item 4).
   434 tests.
+* **2026-11-20: #46167's and #46196's findings pinned**, in `Test46167` and `Test46196`
+  (`tests/api_fingerprint/test_case_studies.py`), 16 tests. For #46167: the 5 flags, 3 of them
+  generated `@[simp]` `_map` lemmas and 2 the names moved into core, with `dthen_eq_then`'s
+  explicit binders at the base; the 3 `_obj` lemmas whose `g` alone turned off; `mkSol` the
+  one `v` moved and no `t`; 53 auxiliary declarations, in the comment's "+54" and "−6"; the
+  same 5 flags at 2a and 2b. For #46196: the 5 T2s with the same `s`, other `t` and `te`, and
+  the instance-path note, which is wrong for them; `instReprPNat` the one body; the 4 proofs
+  with `st` and `pi` held; the 4 declarations whose `pi` moved but `t` and `v` held, none
+  listed; "no API change" at 2a and 2b. 450 tests.
 
 ## Environment
 
