@@ -2183,3 +2183,92 @@ class Test45667:
         assert {c: len(its) for c, its in s.items.items() if its} == {}
         assert not s.proofs_compared
         assert headline(s).endswith("theorem proofs are not compared).")
+
+    def test_unsafe_rec_probe(self) -> None:
+        """`unsafeRecProbe.lean` on the 12 modules: 18 of the 20 opaques have an `_unsafe_rec`,
+        each `meta` and `partial`, and its `Expr.hash` moved for exactly the PR's 5."""
+        (b, bc), (h, hc) = (probe_rows(CASES / "45667" / f"45667.{s}.unsaferec.tsv")
+                            for s in ("base", "head"))
+        assert bc == hc == "# opaques 20; with _unsafe_rec 18 (18 meta); other implemented_by 5"
+        assert b.keys() == h.keys() and len(b) == 20
+        rec = {n for n, r in b.items() if len(r) == 5}
+        assert len(rec) == 18 and all(b[n][1:3] == ["meta=true", "partial"] for n in rec)
+        assert {n for n in rec if b[n][3] != h[n][3]} == RECURSIVE_PARTIALS_45667
+
+
+PAIR = CASES / "45667" / "pair"
+
+
+def probe_rows(path) -> tuple[dict[str, list[str]], str]:
+    """`unsafeRecProbe.lean`'s output: each opaque's columns after its name, and the count."""
+    lines = path.read_text().splitlines()
+    return {ln.split("\t")[0]: ln.split("\t")[1:] for ln in lines[:-1]}, lines[-1]
+
+
+def pair_rows(side: str, kind: str) -> dict[str, dict]:
+    """One of the pair's dumps (`45667/pair/SIDE.KIND.jsonl`), by name; module rows left out."""
+    rows = map(json.loads, (PAIR / f"{side}.{kind}.jsonl").read_text().splitlines())
+    return {r["n"]: r for r in rows if "n" in r}
+
+
+def pair_moved(kind: str, key: str) -> dict[str, str]:
+    """For each of the pair's names, `key` from v1 to v2: null on both sides, moved or held."""
+    a, b = pair_rows("v1", kind), pair_rows("v2", kind)
+    assert a.keys() == b.keys()
+    return {n: "null" if a[n][key] is None and b[n][key] is None
+            else "moved" if a[n][key] != b[n][key] else "held" for n in a}
+
+
+class TestUnsafeRecPair:
+    """Two one-module projects declaring the same six names (`45667/pair/`), made to check `v`
+    from `_unsafe_rec` with the dumper's own hasher. v2 changes `pRec`'s code, only a `match`
+    pattern of `pPat` and of `dPat`, and `oSafe`'s `unsafe` implementation. Found there: a
+    change only to a pattern is not in `v`, for any definition (`45667/README.md`, *The five
+    not listed*)."""
+
+    def test_v_by_dumper(self) -> None:
+        """The README's table: the dumper as it is, with `unsafeRec.diff`, and with both."""
+        same = {"pSame": "held", "callers": "held", "oSafe": "null"}
+        assert pair_moved("now", "v") == {
+            "pRec": "null", "pPat": "null", "dPat": "held", "pSame": "null", "callers": "held",
+            "oSafe": "null"}
+        assert pair_moved("unsafeRec", "v") == {
+            "pRec": "moved", "pPat": "held", "dPat": "held", **same}
+        assert pair_moved("both", "v") == {
+            "pRec": "moved", "pPat": "moved", "dPat": "moved", **same}
+
+    def test_pi(self) -> None:
+        """`semhash` hides an opaque's body, so `pi` sees only `dPat`'s pattern, and moves for
+        its caller too."""
+        assert pair_moved("sem", "pi") == {
+            "pRec": "held", "pPat": "held", "dPat": "moved", "pSame": "held",
+            "callers": "moved", "oSafe": "held"}
+
+    @pytest.mark.parametrize("kind", ["now", "unsafeRec", "both"])
+    def test_nothing_else_moved(self, kind: str) -> None:
+        a, b = pair_rows("v1", kind), pair_rows("v2", kind)
+        for n in a:
+            assert {k for k in a[n].keys() | b[n].keys()
+                    if k != "v" and a[n].get(k) != b[n].get(k)} == set(), n
+
+    def test_patterns_are_in_the_matcher(self) -> None:
+        """`inspect.lean`: `dPat`'s value and `pPat._unsafe_rec`'s cite their `match_1`, an
+        internal name. From v1 to v2 the matcher's `Expr.hash` moved and the citer's held,
+        while `pRec._unsafe_rec`'s moved with its code."""
+        rows = {s: {ln.split("\t")[0]: ln.split("\t")[1:]
+                    for ln in (PAIR / f"{s}.inspect.tsv").read_text().splitlines()}
+                for s in ("v1", "v2")}
+        def moved(n: str) -> bool:
+            return rows["v1"][n][-1] != rows["v2"][n][-1]
+        for citer, matcher in (("dPat", "dPat.match_1"), ("pPat._unsafe_rec", "pPat.match_1")):
+            assert matcher in rows["v1"][citer][3].removeprefix("cites=[").rstrip("]").split(", ")
+            assert rows["v1"][matcher][1] == "internal=true"
+            assert moved(matcher) and not moved(citer), citer
+        assert moved("pRec._unsafe_rec") and not moved("pSame._unsafe_rec")
+
+    def test_probe_on_the_pair(self) -> None:
+        """The checked-in probe agrees: `pRec`'s `_unsafe_rec` moved, `pPat`'s held."""
+        (b, bc), (h, hc) = (probe_rows(PAIR / f"{s}.probe.tsv") for s in ("v1", "v2"))
+        assert bc == hc == "# opaques 4; with _unsafe_rec 3 (0 meta); other implemented_by 1"
+        assert {n for n in b if len(b[n]) == 5 and b[n][3] != h[n][3]} == {"pRec"}
+        assert b["oSafe"] == ["UnsafeRecTest", "no _unsafe_rec"]

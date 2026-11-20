@@ -1014,6 +1014,10 @@ What was made, briefly; the commits and the write-ups have the rest.
   `partial def` or an ordinary `def`; `pi` sees the ordinary `def`'s, with its caller's. With
   both, exactly the 3 changed moved. An `unsafe` `@[implemented_by]` target is seen by none
   (items 4 and 5). Every output was made again from the checked-in files and agrees.
+* **2026-11-20: the probe's and the pair's findings pinned**: in `Test45667`, the probe's 18
+  `_unsafe_rec`s with exactly the PR's 5 moved; `TestUnsafeRecPair`, 7 tests, the write-up's
+  table column by column, no other field moved with any of the three dumpers, the patterns in
+  the matcher, and the probe on the pair. 467 tests.
 
 ## Environment
 
