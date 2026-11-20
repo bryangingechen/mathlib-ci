@@ -1,0 +1,217 @@
+name: API dump smoke check
+
+# Runs `dump.sh` in a checkout of mathlib4 master, on the test dump's roots, weekly and on every
+# push or PR that touches the dump. mathlib4 pins this repository by commit, so a change here
+# cannot break Mathlib until the pin moves; but a toolchain bump on Mathlib's side can break the
+# pinned dump. This fails when:
+#
+# * the core or the Mathlib script does not compile, or fails;
+# * a process warns, which it does when an extension it reads reads as empty, leaving out the
+#   fields it feeds (`apidump/ApiDump/Core.lean`, *Extensions read as empty*);
+# * a file's header lists other fields, or other versions, than the same file in the recorded
+#   test dump, `tests/apidiff/data/order-bounds-basic/`, whose headers a test ties to the
+#   fields the analysis reads;
+# * the reader cannot use the dump, or leaves one of its files out.
+#
+# A failure of the weekly run or of a push to master is posted to Zulip, in
+# #nightly-testing-mathlib > "API dump smoke check failure", with what failed and the output
+# that says why. A failure on a PR or a manual run only shows in the run.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - scripts/pr_summary/apidump/**
+      - scripts/pr_summary/apidumpMathlib.lean
+      - scripts/pr_summary/dump.sh
+      - scripts/pr_summary/apidiff/core/**
+      - tests/apidiff/data/**
+      - .github/workflows/apidump_smoke_check.yml
+  pull_request:
+    paths:
+      - scripts/pr_summary/apidump/**
+      - scripts/pr_summary/apidumpMathlib.lean
+      - scripts/pr_summary/dump.sh
+      - scripts/pr_summary/apidiff/core/**
+      - tests/apidiff/data/**
+      - .github/workflows/apidump_smoke_check.yml
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The test dump's roots: the headers are checked against its own.
+  ROOTS: Mathlib.Order.Bounds.Basic Mathlib.Order.Defs.PartialOrder
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mathlib-ci
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ci
+
+      - name: Checkout mathlib4 master
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: leanprover-community/mathlib4
+          ref: master
+          path: mathlib4
+
+      - name: Configure Lean
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+          lake-package-directory: mathlib4
+
+      - name: Fetch the oleans the dump needs
+        id: fetch
+        working-directory: mathlib4
+        run: |
+          # The roots, and what the Mathlib script imports beyond Lean and the core's package,
+          # read from its `import` lines so that this stays in step as features add to them.
+          read -ra roots <<< "${ROOTS}"
+          mapfile -t imports < <(sed -n 's/^import \([A-Za-z0-9_.]*\).*/\1/p' \
+            ../ci/scripts/pr_summary/apidumpMathlib.lean | grep -vE '^(Lean|ApiDump)(\.|$)')
+          files=()
+          for m in "${roots[@]}" "${imports[@]}"; do
+            case "${m}" in Mathlib.*) files+=("${m//.//}.lean") ;; esac
+          done
+          lake exe cache get "${files[@]}"
+          lake build "${roots[@]}" "${imports[@]}"
+
+      - name: Dump the roots
+        id: dump
+        working-directory: mathlib4
+        run: |
+          set -o pipefail
+          read -ra roots <<< "${ROOTS}"
+          status=0
+          ../ci/scripts/pr_summary/dump.sh ../dump "${roots[@]}" 2>../dump.stderr \
+            | tee ../dump.stdout || status=$?
+          cat ../dump.stderr >&2
+          exit "${status}"
+
+      - name: Check the headers against the test dump's, and read the dump
+        id: check
+        run: |
+          python3 - <<'EOF'
+          import json
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "ci/scripts/pr_summary")
+          from apidiff.core.reader import DumpError, read_dump
+
+          recorded = Path("ci/tests/apidiff/data/order-bounds-basic")
+          dump = Path("dump")
+
+          def header(path):
+              with path.open() as f:
+                  return json.loads(f.readline())["fields"]
+
+          def show(fields):
+              return ", ".join(f"{k} {v}" for k, v in sorted(fields.items())) or "nothing"
+
+          problems = [ln for ln in Path("dump.stderr").read_text().splitlines()
+                      if ln.startswith(("warning:", "::warning::"))]
+          want = {p.name: header(p) for p in recorded.glob("api*.jsonl")}
+          got = {p.name: header(p) for p in dump.glob("api*.jsonl")}
+          for name in sorted(want.keys() | got.keys()):
+              if name not in got:
+                  problems.append(f"{name} was not written")
+              elif name not in want:
+                  problems.append(f"{name} was written, and the test dump has no such file")
+              elif got[name] != want[name]:
+                  problems.append(f"{name}'s header lists {show(got[name])}; "
+                                  f"the test dump's lists {show(want[name])}")
+          try:
+              d = read_dump(dump)
+              problems += [f"the reader left out {name}: {why}" for name, why in d.dropped]
+              print(f"{len(d.decls)} declarations and {len(d.modules)} modules, "
+                    f"fields {show(d.fields)}")
+          except DumpError as e:
+              problems.append(f"the reader cannot use the dump: {e}")
+
+          Path("check.errors").write_text("".join(f"{p}\n" for p in problems))
+          for p in problems:
+              print(f"::error::{p}")
+          sys.exit(1 if problems else 0)
+          EOF
+
+      - name: Write the Zulip report
+        id: report
+        if: >-
+          failure() && github.repository == 'leanprover-community/mathlib-ci'
+          && (github.event_name == 'schedule' || github.event_name == 'push')
+        env:
+          FETCH: ${{ steps.fetch.outcome }}
+          DUMP: ${{ steps.dump.outcome }}
+          CHECK: ${{ steps.check.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # The earliest of the steps above that failed; the ones after it were skipped.
+          # shellcheck disable=SC2016 # The backticks are literal Markdown.
+          if [ "${DUMP}" = failure ]; then
+            what="\`dump.sh\` failed on ${ROOTS// /, }"
+            cat dump.stdout dump.stderr > details 2>/dev/null || true
+          elif [ "${CHECK}" = failure ]; then
+            what="the dump warned, or its headers or files are not the test dump's"
+            cp check.errors details 2>/dev/null || true
+          elif [ "${FETCH}" = failure ]; then
+            what='fetching or building the oleans the dump needs failed'
+          else
+            what='a setup step failed'
+          fi
+          mathlib=$(git -C mathlib4 rev-parse HEAD 2>/dev/null) || mathlib=
+          if [ -n "${mathlib}" ]; then
+            against="mathlib4 [\`${mathlib:0:10}\`](${GITHUB_SERVER_URL}/leanprover-community/mathlib4/commit/${mathlib})"
+          else
+            against='mathlib4 master'
+          fi
+          ci="mathlib-ci [\`${GITHUB_SHA:0:10}\`](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA})"
+
+          # Zulip takes at most 10000 bytes; the output is cut at a line before 7000.
+          limit=7000
+          {
+            echo "❌ The API dump smoke check [failed](${RUN_URL}) on ${against} with ${ci}: ${what}."
+            if [ -s details ]; then
+              echo
+              echo '```spoiler Output'
+              echo '~~~text'
+              if [ "$(wc -c < details)" -gt "${limit}" ]; then
+                printf '%s\n' "$(head -c "${limit}" details | sed '$d')"
+                echo '… (cut: the full output is in the run log)'
+              else
+                printf '%s\n' "$(cat details)"
+              fi
+              echo '~~~'
+              echo '```'
+            fi
+          } > report.md
+          cat report.md
+
+          delimiter=$(cat /proc/sys/kernel/random/uuid)
+          {
+            echo "message<<${delimiter}"
+            cat report.md
+            echo "${delimiter}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Post the report on Zulip
+        if: failure() && steps.report.outcome == 'success'
+        uses: zulip/github-actions-zulip/send-message@f675f2b4eb2a95fae974215476dcb7ad8dfeff6b # v2.0.2
+        with:
+          api-key: ${{ secrets.ZULIP_MATHLIB_CI_BOT_API_KEY }}
+          email: 'github-mathlib-ci-bot@leanprover.zulipchat.com'
+          organization-url: 'https://leanprover.zulipchat.com'
+          to: 'nightly-testing-mathlib'
+          type: 'stream'
+          topic: 'API dump smoke check failure'
+          content: ${{ steps.report.outputs.message }}
