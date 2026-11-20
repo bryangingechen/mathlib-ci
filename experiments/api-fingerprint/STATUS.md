@@ -947,6 +947,12 @@ What was made, briefly; the commits and the write-ups have the rest.
   the instance-path note, which is wrong for them; `instReprPNat` the one body; the 4 proofs
   with `st` and `pi` held; the 4 declarations whose `pi` moved but `t` and `v` held, none
   listed; "no API change" at 2a and 2b. 450 tests.
+* **2026-11-20: the no-change headline no longer claims proofs vacuously**
+  (`compareApi.compare`). "And no proof term either" needed every theorem to carry a proof
+  hash, which dumps with no theorem satisfy. #45667's recording (next entry), pruned to its
+  17 changed definitions, claimed it at steps 2a and 2b, which compare no proof, and
+  `renderPortCheck.py` found the rework's headline different there. Some row must now carry
+  a proof hash too. No recorded report moved. 452 tests.
 
 ## Environment
 

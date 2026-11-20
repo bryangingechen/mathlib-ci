@@ -1214,6 +1214,15 @@ class TestProofs:
         from compareApi import headline
         assert "proofs are not compared" in headline(cmp([rec("a")], [rec("a")]))
 
+    def test_no_theorem_is_no_claim(self) -> None:
+        """#45667, pruned to definitions: with no theorem and no proof hash, "every theorem has
+        a proof hash" holds vacuously, and once claimed "no proof term either"."""
+        from compareApi import headline
+        r = rec("f", k="def", v=7)
+        assert "proofs are not compared" in headline(cmp([r], [dict(r)]))
+        s = rec("f", k="def", v=7, sem={"st": 1, "pi": 1, "pf": 3})
+        assert "no proof term either" in headline(cmp([s], [dict(s)]))
+
 
 class TestNormalise:
     def test_old_dumps_carry_deprecation_as_an_attribute(self) -> None:

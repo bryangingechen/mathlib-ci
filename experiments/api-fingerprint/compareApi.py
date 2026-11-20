@@ -1149,11 +1149,15 @@ def compare(base: dict, head: dict, bmods: dict, hmods: dict,
     """Classify every difference between two dumps. `fields` are the fields they are compared
     on, and the rows must be `Row`s with no others (`project`); `None` is every field."""
     delta = Delta(base, head, bmods=bmods, hmods=hmods, fields=fields)
-    # Only claim proofs were compared if every theorem has a proof hash. (`pf` is legitimately
-    # null for a declaration with no value, such as an inductive.)
-    delta.proofs_compared = bool(base or head) and all(
-        r["k"] != "thm" or sem_of(r, "pf") is not None or sem_of(r, "h") is not None
-        for r in [*base.values(), *head.values()])
+    # Only claim proofs were compared if every theorem has a proof hash, and some row has one.
+    # (`pf` is legitimately null for a declaration with no value, such as an inductive.)
+    # Without the second, dumps with no theorem claim it vacuously: #45667's, pruned to its 17
+    # changed definitions, read "and no proof term either" at steps 2a and 2b, which compare
+    # no proof.
+    rows = [*base.values(), *head.values()]
+    hashed = [sem_of(r, "pf") is not None or sem_of(r, "h") is not None for r in rows]
+    delta.proofs_compared = any(hashed) and all(
+        h or r["k"] != "thm" for r, h in zip(rows, hashed))
     bn, hn = set(base), set(head)
     made = kinds_changed(base, head, bn - hn, hn - bn)
     gone = {n for ns in made.values() for n in ns}
