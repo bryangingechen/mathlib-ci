@@ -989,6 +989,13 @@ On the laptop, with the 13 roots, #99's dumper took 8.7 s at 2.2 GB peak. Run at
 core took 1.2 s at 0.85 GB, and the project script 3.1 s at 2.3 GB. Only the ratios mean
 anything.
 
+**PR 1's `dump.sh` on all of `Mathlib`**, on the laptop on 2026-11-20, with the names feature
+alone (`api-fingerprint/core` at `608d6f1`). It dumped mathlib4 `5f78f9ce46f`, master on
+v4.37.0-rc1, which has 366,018 declarations and 8,730 modules. The files merged equal #99's dump
+(`6d4d41a`) on `n`, `k`, `m`, `rs`, `l`, `mod` and `src`, row for row (374,748 rows), and
+`imports.json` is the same bytes (`dumpPortCheck.py`). Neither dump warned. So #99's dumper,
+the core and the Mathlib script all run on v4.37.0-rc1 unchanged.
+
 ## Reference
 
 * **Test commits.** #42362 = `7bd8067d23d8` (base `df0e56f998c`); #40040 = `d390e9b73ccc`

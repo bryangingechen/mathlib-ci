@@ -20,7 +20,9 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   architecture easier to understand. **The probe** (item 0) holds, on 14 small roots and on
   all of `Mathlib` on hosted runners (2026-11-19). The core's fields can be read by a compiled
   executable, and the project script can import the core's package. **PR 1, the core, is
-  started** on `api-fingerprint/core`, with its dump, analysis and rendering halves done. Items 1, 1b and 2 below describe the code the rework ports and the PRs it
+  built** on `api-fingerprint/core`: its dump, analysis and rendering halves, and a weekly
+  smoke check of `dump.sh`. Its dump equals #99's on all of `Mathlib` at names' fields, on
+  v4.37.0-rc1. Items 1, 1b and 2 below describe the code the rework ports and the PRs it
   replaces. Their own next steps (#99's review, 2b's PR, #101 marked ready, the renderer's
   PR) wait on the plan.
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
@@ -153,7 +155,7 @@ before making it. Commit each item when it is done, with this file updated in th
   (above, *Answered by the user on 2026-11-19*). Still open: the core as a Lake package,
   which the probe supports; the order of PRs; comparers on `renamed` links; what a port
   changes.
-* **PR 1, the core: started** on `api-fingerprint/core`, from master `b712eb8`, in
+* **PR 1, the core: built** on `api-fingerprint/core`, from master `b712eb8`, in
   `.worktrees/api-core`. Not pushed.
   * **The dump half: done**, `2c36934`. It adds the `apidump/` package, with
     `ApiDump.Core` (the framework) and `ApiDump.Names` (`k`, `m`, `rs`, `l`, `src`).
@@ -180,20 +182,36 @@ before making it. Commit each item when it is done, with this file updated in th
     * #101's removals, unflagged until then.
 
     It is also equal with the link limit lowered, which takes the modules-only path.
-  * **Next:** a smoke check for `dump.sh`, and all of `Mathlib` through `dumpPortCheck.py`.
-    `run` in the CLI, which dumps each side, comes after CI (`ARCHITECTURE.md`, *Running it
-    locally*).
+  * **The smoke check: done**, `608d6f1`, `.github/workflows/apidump_smoke_check.yml`. It
+    replaces #99's. It runs `dump.sh` on the test dump's two roots in mathlib4 master, weekly
+    and on every change to the dump. It fails on a process failing or warning, on a header
+    that is not the recorded test dump's, and on a dump the reader cannot use or reads only in
+    part. The oleans it fetches are read from the Mathlib script's `import` lines. Its steps
+    were run by hand on mathlib4 `5f78f9ce46f` and pass; its check fails as it should on
+    broken copies of the test dump. Failures post to Zulip, in "API dump smoke check
+    failure".
+  * **All of `Mathlib` through `dumpPortCheck.py`: the same** (2026-11-20; `FINDINGS.md`,
+    *The core compiled, and a project script that imports it*). At mathlib4 `5f78f9ce46f`
+    (v4.37.0-rc1), the merged files equal #99's dump on names' fields, on 374,748 rows, and
+    `imports.json` is the same bytes. Neither warned.
+  * **Next, for the user:** whether PR 1 is ready to open, and so the open questions it
+    depends on: the core as a Lake package (question 2) and the order of PRs, with what
+    happens to #99 and #101 (question 4). Before it opens, its time on hosted runners from a
+    `ci-dev/…` branch, which needs the user's yes to push. `run` in the CLI, which dumps each
+    side, comes after CI (`ARCHITECTURE.md`, *Running it locally*).
   * **Left for the features that need them:** the `grouped-by-note` and `diffs` styles, the
     copies and `dsimp` decorations, the headlines of the other shapes, the "theorem proofs"
     coverage's sentence ("and no proof term either"), and the warning box's sentences, which
     come from findings. The `routine` flag is read from an item's data, for deprecations to
     set. "receives 1 moved declarations" is the prototype's and #101's slip, kept for the
     port; the phrasebook can fix it in one line.
-  * **Untested on v4.37.0-rc1,** which mathlib4 master is on since 2026-11-19 18:29 UTC. The
-    probe and the dump half were checked on v4.36.0-rc2 and v4.36.0.
+  * **Tested on v4.37.0-rc1,** which mathlib4 master is on since 2026-11-19 18:29 UTC, by the
+    run on all of `Mathlib` above. The probe and the dump half were first checked on
+    v4.36.0-rc2 and v4.36.0.
 
-The probe and PR 1's dump half are built; the rest is not. Until the plan is agreed, items 1, 1b and 2 are kept as they are: their
-code is what the rework ports, and their branches are what each port is checked against.
+The probe and PR 1 are built; the wiring and the features are not. Until the plan is agreed,
+items 1, 1b and 2 are kept as they are: their code is what the rework ports, and their
+branches are what each port is checked against.
 
 **1. Step 2a's dumper PR: mathlib-ci #99**, opened 2026-11-12. The reasons are in
 `CI_INTEGRATION.md`, *Step 2*.
@@ -866,6 +884,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   from the delta's JSON alone, `render` and `explain` in the CLI, and the headline's coverage
   as the user chose. Equal to `renderDelta.py`'s Markdown on all 31 recordings at names'
   fields, after the decided changes (`renderPortCheck.py`). 46 tests in tests/apidiff.
+* **2026-11-20: PR 1's smoke check** on `api-fingerprint/core` (`608d6f1`), in place of #99's.
+  `dump.sh` on all of `Mathlib` at `5f78f9ce46f` (v4.37.0-rc1) equals #99's dump at names'
+  fields (`dumpPortCheck.py`). PR 1 is built.
 
 ## Environment
 
@@ -887,6 +908,11 @@ What was made, briefly; the commits and the write-ups have the rest.
     architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
     has the oleans of the probe's 14 roots' cones only, all of them already in
     `~/.cache/mathlib`.
+  * `.worktrees/arch-master`, at this repository's root: a **mathlib4** worktree made
+    2026-11-20 at master `5f78f9ce46f` (v4.37.0-rc1), with all of `Mathlib`'s oleans, a
+    6.9 GB `.lake/build`. For dumps of all of `Mathlib` by each feature's port. Its `cache get`
+    ran with `MATHLIB_CACHE_DIR` in the session's scratchpad, so `~/.cache/mathlib` was not
+    touched.
   * `.worktrees/arch-probe-ci`: this repository's `ci-dev/api-arch-probe`, pushed: #99's tip
     with the probe and its timing workflow. Not for merging; delete it once the user agrees.
   * `.worktrees/api-core`: this repository's `api-fingerprint/core`, PR 1 of the rework, from
@@ -909,7 +935,9 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1 and v4.36.0-rc2. Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 3.5 GB free on 2026-11-19, after the probe, against 4.1 GB before it; it was
+* **Disk:** 42 GB free on 2026-11-20, after `.worktrees/arch-master`'s 6.9 GB; 51 GB before
+  it. `~/.cache/mathlib` was 0.7 GB, emptied by something outside this work.
+  Before that: 3.5 GB free on 2026-11-19, after the probe, against 4.1 GB before it; it was
   11 GB after #46064's runs on 2026-11-18. Most of the drop was not this work's (see
   `api-probe` above). `~/.cache/mathlib` is 6.6 GB.
   Before that: 11 GB free after #46064's runs on 2026-11-18. It was 19 GB, from 11 GB, once

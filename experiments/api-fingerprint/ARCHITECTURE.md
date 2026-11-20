@@ -634,10 +634,12 @@ still lands first, in the same PR as its analysis.
 
    It is not wired up: the action still runs `declsDiff.py`.
 
-   **As built so far** (`api-fingerprint/core`, 2026-11-19):
+   **As built** (`api-fingerprint/core`, 2026-11-19 and 20):
    * the dump half (`2c36934`);
    * the analysis half (`01e57c0`), with every phase's place in the engine;
-   * the rendering (`8b218f9`), with `render` and `explain` in the CLI.
+   * the rendering (`8b218f9`), with `render` and `explain` in the CLI;
+   * a weekly smoke check of `dump.sh` on mathlib4 master (`608d6f1`), in place of #99's.
+     It checks each file's header against the recorded test dump's.
 
    Four choices were made in building:
    * **The relations' fold engine** is left for translations, its first user. Names' fold of
