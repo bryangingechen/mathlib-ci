@@ -495,8 +495,9 @@ branches are what each port is checked against.
 * **The user's read of #46167's and #46196's write-ups.** Their findings are pinned in
   `Test46167` and `Test46196` (2026-11-20, *Log*). Not yet confirmed with the user: the
   write-ups' reading of each item.
-* **#45667's write-up** (2026-11-20, *Log*): not yet read by the user, and its findings not
-  yet pinned in `test_case_studies.py`.
+* **The user's read of #45667's write-up.** Its findings are pinned in `Test45667`
+  (2026-11-20, *Log*). Not yet confirmed with the user: the write-up's reading, and the
+  proposal below.
 * **`meta` bodies, a class of their own** (from #45667; `data/case-studies/45667/README.md`,
   *The shape of a tactic PR*). A tactic PR changes `meta` code only, which the compiler
   will not let a definition that is not `meta` use. The `value` class files a changed body
@@ -978,6 +979,11 @@ What was made, briefly; the commits and the write-ups have the rest.
   `enginePortCheck.py` and `renderPortCheck.py` find all 34 recordings the same; no rename,
   so `renameChains.py` was not run, and no proof changed, so neither was `proofsTouched.py`.
   Tests pinning it are not written (item 4). 452 tests.
+* **2026-11-20: #45667's findings pinned**, in `Test45667`, 7 tests: the 11 bodies, each a
+  `meta` `def` with `t` held and `v` and `pi` moved; every kept row `meta`; the 5 recursive
+  `partial def`s absent from the pruned dumps, every field of theirs held; the 6 callers whose
+  `pi` alone moved, none listed; "no API change" at 2a and 2b, with no claim about proofs.
+  459 tests.
 
 ## Environment
 

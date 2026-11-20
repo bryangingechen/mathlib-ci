@@ -2100,3 +2100,86 @@ class Test46196:
         assert {c: len(its) for c, its in s.items.items() if its} == {}
         assert headline(s) == ("No declaration, attribute or docstring changed (statements, "
                                "definition bodies and theorem proofs are not compared).")
+
+
+BODIES_45667 = {
+    "Mathlib.Tactic.applyFunTarget", "Mathlib.Tactic.Basify.elimEntryFor?",
+    "Mathlib.Tactic.Basify.opsFor", "Mathlib.Tactic.Basify.isAtom", "Lean.MVarId.casesType",
+    "Mathlib.Tactic.ComputeDegree.twoHeadsArgs", "Lean.Elab.Tactic.getMemType",
+    "Mathlib.Tactic.Linarith.isNNRealProp", "Mathlib.Tactic.Linarith.isNatProp",
+    "Mathlib.Tactic.Linarith.isNatCoe", "Mathlib.Meta.Positivity.evalPow",
+}
+# `partial def`s that call themselves: an `opaque` each, with the code in `_unsafe_rec`.
+RECURSIVE_PARTIALS_45667 = {
+    "Mathlib.Tactic.Abel.eval", "Mathlib.Tactic.CancelDenoms.findCancelFactor",
+    "Mathlib.Tactic.Linarith.getNatComparisons", "Mathlib.MoveAdd.getAddends",
+    "Tactic.ReduceModChar.typeToCharP",
+}
+CALLERS_45667 = {
+    "Mathlib.Tactic.Basify.generalizeAtoms", "Mathlib.Tactic.Basify.isRegisteredType",
+    "Mathlib.Tactic.ComputeDegree.splitApply", "Mathlib.Tactic.Linarith.natToInt",
+    "Mathlib.Tactic.Linarith.defaultPreprocessors", "Mathlib.Tactic.elabCasesType",
+}
+
+
+class Test45667:
+    """`fix(Tactic): improve metadata handling in a dozen tactics`, at `4d26ba52ae3a`, open:
+    16 functions gain `consumeMData` or `cleanupAnnotations` before a match, and nothing else
+    under `Mathlib/` changes. The report lists 11, each real. The other 5 are recursive
+    `partial def`s, whose code no field sees. All are `meta` (`45667/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("45667")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "statement changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {"value": 11}
+        assert headline(d) == "11 definition bodies changed."
+        assert d.warnings() == [] and names_diff(d) == (0, 0)
+        assert not any(d.tiers.values())
+
+    def test_eleven_bodies_all_meta(self, d: Delta) -> None:
+        """Each a `def` with the same type and another body, and `pi` moved with it. The
+        "statement changes" of the shape is the `value` class's component; no statement
+        changed (`STATUS.md`, item 4, *`meta` bodies*)."""
+        assert names_in(d, "value") == BODIES_45667
+        sb, sh = sem_rows("45667", "base"), sem_rows("45667", "head")
+        for n in BODIES_45667:
+            b, h = d.base[n], d.head[n]
+            assert (b["k"], b.get("mt"), h.get("mt")) == ("def", True, True), n
+            assert b["t"] == h["t"] and b["v"] != h["v"], n
+            assert sb[n]["st"] == sh[n]["st"] and sb[n]["pi"] != sh[n]["pi"], n
+
+    def test_every_row_is_meta(self, d: Delta) -> None:
+        """The pruned dumps keep the 11 and the 6 callers below, and all 17 are `meta`."""
+        assert d.base.keys() == d.head.keys() == BODIES_45667 | CALLERS_45667
+        assert all(r.get("mt") for r in [*d.base.values(), *d.head.values()])
+
+    def test_recursive_partials_are_unseen(self, d: Delta) -> None:
+        """Their `v` hashes the opaque's inhabitant, not the code, so every field of theirs held
+        and `pruneDumps.py` dropped them (`opaq`, with `v` and `pi` held, in the full dumps).
+        Their modules' rows are there."""
+        assert not RECURSIVE_PARTIALS_45667 & (d.base.keys() | d.head.keys())
+        assert {"Mathlib.Tactic.Abel", "Mathlib.Tactic.CancelDenoms.Core",
+                "Mathlib.Tactic.MoveAdd", "Mathlib.Tactic.ReduceModChar"} <= d.bmods.keys()
+
+    def test_callers_moved_only_in_semhash(self, d: Delta) -> None:
+        """`pi` resolves a cited constant by content, so it moved for 6 callers of the changed
+        functions; `t` and `v` held, so none is listed."""
+        sb, sh = sem_rows("45667", "base"), sem_rows("45667", "head")
+        moved = {n for n in sb if sb[n]["pi"] != sh[n]["pi"]}
+        assert moved == BODIES_45667 | CALLERS_45667
+        for n in CALLERS_45667:
+            assert (d.base[n]["t"], d.base[n]["v"]) == (d.head[n]["t"], d.head[n]["v"]), n
+        listed = {it.name for its in d.items.values() for it in its}
+        assert not CALLERS_45667 & listed
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        """No API change, and no claim about proofs: the dumps hold no theorem, which once
+        made "and no proof term either" hold vacuously (`95ca14c`)."""
+        s = step_run(CASES / "45667" / "45667", "2026-11-11", step)
+        assert {c: len(its) for c, its in s.items.items() if its} == {}
+        assert not s.proofs_compared
+        assert headline(s).endswith("theorem proofs are not compared).")
