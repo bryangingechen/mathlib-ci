@@ -1,0 +1,12 @@
+callers	def/Lean.DefinitionSafety.safe	internal=false	impl_by=-	cites=[pRec, pPat, dPat, pSame, oSafe]	Expr.hash=3477387542
+dPat	def/Lean.DefinitionSafety.safe	internal=false	impl_by=-	cites=[dPat.match_1]	Expr.hash=346969414
+dPat.match_1	def/Lean.DefinitionSafety.safe	internal=true	impl_by=-	cites=[]	Expr.hash=3390642709
+oImpl	def/Lean.DefinitionSafety.unsafe	internal=false	impl_by=-	cites=[]	Expr.hash=1781966511
+oSafe	opaque/unsafe=false	internal=false	impl_by=oImpl	cites=[]	Expr.hash=4178730570
+pPat	opaque/unsafe=false	internal=false	impl_by=-	cites=[]	Expr.hash=656243340
+pPat._unsafe_rec	def/Lean.DefinitionSafety.partial	internal=true	impl_by=-	cites=[pPat.match_1, pPat._unsafe_rec]	Expr.hash=2480196721
+pPat.match_1	def/Lean.DefinitionSafety.safe	internal=true	impl_by=-	cites=[]	Expr.hash=2056635127
+pRec	opaque/unsafe=false	internal=false	impl_by=-	cites=[]	Expr.hash=656243340
+pRec._unsafe_rec	def/Lean.DefinitionSafety.partial	internal=true	impl_by=-	cites=[pRec._unsafe_rec]	Expr.hash=1592904648
+pSame	opaque/unsafe=false	internal=false	impl_by=-	cites=[]	Expr.hash=656243340
+pSame._unsafe_rec	def/Lean.DefinitionSafety.partial	internal=true	impl_by=-	cites=[pSame._unsafe_rec]	Expr.hash=2053143605

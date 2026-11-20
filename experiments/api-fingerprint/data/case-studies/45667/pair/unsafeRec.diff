@@ -1,0 +1,14 @@
+--- a/experiments/api-fingerprint/apiFingerprint.lean
++++ b/experiments/api-fingerprint/apiFingerprint.lean
+@@ -590,7 +590,10 @@
+       kind := declKind ci
+       typeHash := hashE env orders lp (erase := false) ci.type
+       typeHashErased := (hashE env orders lp (erase := true) ci.type).toUInt32
+-      valHash := if ci.isTheorem then none else ci.value?.map (hashE env orders lp (erase := false))
++      valHash := if ci.isTheorem then none else
++        (match ci with
++         | .opaqueInfo _ => (env.find? (Compiler.mkUnsafeRecName n)).bind (·.value?)
++         | _ => ci.value?).map (hashE env orders lp (erase := false))
+       -- Trimmed: #40964 moved a docstring's `-/` up onto its last line, which changed only the
+       -- trailing whitespace. Lean keeps it on v4.35, and since v4.36 in a Verso docstring.
+       -- An alias's generated docstring is left out (`isAliasDocstring`).

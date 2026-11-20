@@ -1,0 +1,5 @@
+oSafe	UnsafeRecTest	no _unsafe_rec
+pPat	UnsafeRecTest	meta=false	partial	2480196721	0
+pRec	UnsafeRecTest	meta=false	partial	1592904648	0
+pSame	UnsafeRecTest	meta=false	partial	2053143605	0
+# opaques 4; with _unsafe_rec 3 (0 meta); other implemented_by 1

@@ -1,0 +1,14 @@
+--- a/experiments/api-fingerprint/apiFingerprint.lean
++++ b/experiments/api-fingerprint/apiFingerprint.lean
+@@ -185,6 +185,11 @@
+   | .mvar _ => 5
+   | .sort l => if erase then 7 else mixHash 7 (hashLvl lp l.normalize)
+   | .const n us => if isTheorem env n then proofHash else
++      -- A matcher by its content, not its name: a change only to a `match` pattern is in
++      -- `foo.match_k`, which `foo`'s value cites by name. A matcher is not recursive.
++      match (if Meta.isMatcherCore env n then env.find? n else none) with
++      | some ci => mixHash 67 (go (ci.instantiateValueLevelParams! us))
++      | none =>
+       mixHash 11 (mixHash (hash n) <| if erase then 0 else
+         (canonicalArgs orders n us).foldl (init := 0) fun h u => mixHash h (hashLvl lp u.normalize))
+   | e@(.app ..) => if isErasedProof env e then proofHash else spine e

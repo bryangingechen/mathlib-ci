@@ -1,0 +1,5 @@
+name = "urtest"
+defaultTargets = ["UnsafeRecTest"]
+
+[[lean_lib]]
+name = "UnsafeRecTest"

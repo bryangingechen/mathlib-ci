@@ -511,7 +511,9 @@ branches are what each port is checked against.
   have one, 159 `meta`. So it goes with the "tactic code changed" option: `v` for such an
   opaque hashes its `_unsafe_rec`, found by `Compiler.mkUnsafeRecName`, with a count on
   stderr so that a Lean that stops making them does not read as nothing changed. Not
-  decided.
+  decided. **Checked on a pair** 2026-11-20 (`45667/pair/`; *Log*): with the dumper's own
+  hasher, `v` so taken moves for a change to the code. It does not move for a change only to
+  a `match` pattern, which needs item 5's matcher change as well.
 * **A toolchain bump at library scale** (from #46167; not measured). CI compares all of
   `Mathlib` on a bump. On #46167's 31 touched modules the new Lean moved one body and realised
   53 auxiliary declarations. **Proposed:** dump all of `Mathlib` at master just before and at
@@ -599,6 +601,13 @@ and no recorded PR is waiting on one. Once the dumper PR has landed, each dumper
 a mathlib-ci PR and a version bump of its field.
 
 * `@[to_fun]` copies tied to their source (#45735);
+* **A cited matcher hashed by its content** (from #45667's pair;
+  `data/case-studies/45667/README.md`, *The five not listed*). A change only to a `match`
+  pattern is not in `v`, for any definition: the patterns are in `foo.match_k`, which `foo`'s
+  value cites by name. `pi` moves, and so does every caller's. `45667/pair/matcher.diff`
+  hashes a cited matcher by its content, and on the pair it sees the change, with nothing else
+  moved. **Proposed:** measure its cost on all of `Mathlib` first, since the hasher does not
+  memoise. No recorded PR is known to have such a change. Not decided;
 * **`ti`, a type hash with instance-implicit arguments erased** (from #46196;
   `data/case-studies/46196/README.md`). T2 now holds both instance paths and coercions
   swapped for others that print the same. `ti` would hold for the first and move for the
@@ -996,6 +1005,15 @@ What was made, briefly; the commits and the write-ups have the rest.
   more constants have an `@[implemented_by]` (item 4). Also corrected in the write-up: the
   dumper writes `v` as null for every opaque, not a hash of its inhabitant. `api-probe` was
   checked out at the base for it and is back at `4d26ba52ae3`.
+* **2026-11-20: the `_unsafe_rec` change on a pair, and a `match` pattern unseen** (picking
+  up the probe's two open cases). The probe is checked in as `45667/unsafeRecProbe.lean`,
+  with its outputs. A pair of one-module projects (`45667/pair/`, v4.36.0-rc2) was dumped by
+  the dumper as it is, with `v` for an opaque from its `_unsafe_rec`, and with a cited matcher
+  hashed by its content as well. The first sees a recursive `partial def`'s code change.
+  Neither it nor today's dumper sees a change only to a `match` pattern, whether in a
+  `partial def` or an ordinary `def`; `pi` sees the ordinary `def`'s, with its caller's. With
+  both, exactly the 3 changed moved. An `unsafe` `@[implemented_by]` target is seen by none
+  (items 4 and 5). Every output was made again from the checked-in files and agrees.
 
 ## Environment
 

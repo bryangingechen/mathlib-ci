@@ -1,0 +1,21 @@
+Lean.Elab.Tactic.finCasesAt	Mathlib.Tactic.FinCases	meta=true	partial	1253814802	0
+Lean.Elab.Tactic.unfoldCases	Mathlib.Tactic.FinCases	meta=true	partial	2085177618	0
+Mathlib.MoveAdd.getAddends	Mathlib.Tactic.MoveAdd	meta=true	partial	1650627566	0
+Mathlib.MoveAdd.getOps	Mathlib.Tactic.MoveAdd	meta=true	partial	1608256427	0
+Mathlib.MoveAdd.sumList	Mathlib.Tactic.MoveAdd	meta=true	partial	4227399303	0
+Mathlib.Tactic.Abel.eval	Mathlib.Tactic.Abel	meta=true	partial	254450079	0
+Mathlib.Tactic.Abel.evalAdd	Mathlib.Tactic.Abel	meta=true	partial	289253729	0
+Mathlib.Tactic.Abel.warn.abelTransparency	Mathlib.Tactic.Abel	no _unsafe_rec
+Mathlib.Tactic.Basify.basifyLoop	Mathlib.Tactic.Basify	meta=true	partial	1598772015	0
+Mathlib.Tactic.Basify.collectAtoms	Mathlib.Tactic.Basify	meta=true	partial	785189797	0
+Mathlib.Tactic.CancelDenoms.findCancelFactor	Mathlib.Tactic.CancelDenoms.Core	meta=true	partial	2374350244	0
+Mathlib.Tactic.CancelDenoms.mkProdPrf	Mathlib.Tactic.CancelDenoms.Core	meta=true	partial	3118776408	0
+Mathlib.Tactic.Linarith.findSquares	Mathlib.Tactic.Linarith.Preprocessing	meta=true	partial	424221563	0
+Mathlib.Tactic.Linarith.getNNRealCoes	Mathlib.Tactic.Linarith.NNRealPreprocessor	meta=true	partial	1646346443	0
+Mathlib.Tactic.Linarith.getNatComparisons	Mathlib.Tactic.Linarith.Preprocessing	meta=true	partial	376490101	0
+Mathlib.Tactic.Linarith.nnrealToRealTransform	Mathlib.Tactic.Linarith.Preprocessing	no _unsafe_rec
+Mathlib.Tactic.Linarith.removeNeAux	Mathlib.Tactic.Linarith.Preprocessing	meta=true	partial	4031222993	0
+Tactic.ReduceModChar.normIntNumeral'	Mathlib.Tactic.ReduceModChar	meta=true	partial	1247839611	0
+Tactic.ReduceModChar.normPow	Mathlib.Tactic.ReduceModChar	meta=true	partial	235516749	0
+Tactic.ReduceModChar.typeToCharP	Mathlib.Tactic.ReduceModChar	meta=true	partial	2770930619	0
+# opaques 20; with _unsafe_rec 18 (18 meta); other implemented_by 5

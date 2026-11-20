@@ -86,13 +86,48 @@ as its value (`isNonRecursive`, same file). That is why `isNatProp` and `isNNRea
 are dumped as `opaq`. The PR edits 5 of them.
 
 **What would see them, probed 2026-11-20.** `_unsafe_rec` is in the environment the dumper
-imports, as a `partial` definition whose value is the code. A probe imported each side as the
-dumper does and hashed the value at each opaque's `Compiler.mkUnsafeRecName`, with
+imports, as a `partial` definition whose value is the code. `unsafeRecProbe.lean` imported each
+side as the dumper does and hashed the value at each opaque's `Compiler.mkUnsafeRecName`, with
 `Expr.hash`. Of the 18, exactly the PR's 5 moved. On all of `Mathlib` at `5f78f9ce46f`
 (v4.37.0-rc1), 164 of 340 opaques have one, 159 of them `meta`, and 219 more constants have
 an `@[implemented_by]`, whose target hides code the same way when it is `unsafe`. So `v` for
 such an opaque could hash its `_unsafe_rec`. That is a dumper change, and worth making only if
 tactic code is listed at all (below). Not decided.
+
+**That change, and a gap it leaves, on a pair made for them** (`pair/`, 2026-11-20). Two
+one-module projects on v4.36.0-rc2 declare the same six names. v2 changes the code of `pRec`,
+a recursive `partial def`; only a `match` pattern of `pPat`, another, and of `dPat`, an
+ordinary `def`; and `oImpl`, the `unsafe` implementation of the opaque `oSafe`. `pSame`, a
+recursive `partial def`, and `callers`, which cites all five, are the same. Each side was
+dumped by the dumper as it is, with `unsafeRec.diff` (`v` for an opaque hashes its
+`_unsafe_rec`, with the dumper's own hasher), and with that and `matcher.diff` (below).
+`semhash` ran as `caseStudy.sh` runs it.
+
+| | v2 changes | `v` | with `unsafeRec.diff` | with both diffs | `pi` |
+|---|---|---|---|---|---|
+| `pRec` | its code | null | moved | moved | held |
+| `pPat` | a pattern | null | held | moved | held |
+| `dPat` | a pattern | held | held | moved | moved |
+| `oSafe` | its implementation | null | null | null | held |
+| `pSame` | nothing | null | held | held | held |
+| `callers` | nothing | held | held | held | moved |
+
+No other field moved, with any of the three dumpers.
+
+**A change only to a `match` pattern is not in `v`, for any definition.** Lean puts the
+patterns in an auxiliary `foo.match_k`. `foo`'s value, or its `_unsafe_rec`'s, cites it by
+name (`v1.inspect.tsv`), the dumper's hasher hashes a cited constant by its name, and the
+dumper skips `foo.match_k` as an internal name. `pi` sees `dPat`'s, since `semhash` resolves a
+cited constant by its content, but every caller's `pi` moves with it. That is why the
+comparator lists no `pi` that moves alone. `matcher.diff` hashes a cited matcher by its
+content (`Meta.isMatcherCore`, its value at the cited universes), and sees both. Not
+measured: its cost on all of `Mathlib`, since the hasher does not memoise and hashes a matcher
+again at each citation, and whether any recorded PR has such a change. Not decided
+(`STATUS.md` item 5).
+
+**An `unsafe` implementation is not seen either.** The dumper skips an `unsafe` definition,
+and the opaque's own value does not depend on it. How many of `Mathlib`'s 219
+`@[implemented_by]` targets are `unsafe` was not counted.
 
 ## The shape of a tactic PR
 
@@ -140,7 +175,11 @@ too.
   modules.
 * **Recursive `partial def`s are invisible**: 18 of the 30 in these modules, and 5 of the
   PR's 16 functions. Their code is in an internal `_unsafe_rec`, not in their value. A
-  probe finds it there, and its hash moves for exactly these 5.
+  probe finds it there, and its hash moves for exactly these 5. On a pair, `v` taken from it
+  with the dumper's own hasher moves for a change to the code.
+* **A change only to a `match` pattern is not in `v`**, in a recursive `partial def` or an
+  ordinary `def`, found on the same pair. Hashing a cited matcher by its content sees it. Not
+  measured on `Mathlib`.
 * **"Statement changes" is the wrong name for a PR that changes only `meta` code.** A class of
   its own is proposed.
 * **Nothing is flagged, which is right.** No name was removed, renamed or deprecated.
@@ -154,3 +193,32 @@ too.
   sides.
 * `45667.report.txt`, `45667.md`, `45667.json`: the comparison, derived from them by
   `regenFixtures.sh`.
+* `unsafeRecProbe.lean` and `45667.{base,head}.unsaferec.tsv`: the `_unsafe_rec` probe, run on
+  the 12 modules.
+* `pair/`: the pair. `v1/` and `v2/` are Lake projects of one module, `UnsafeRecTest`.
+  `inspect.lean` and `{v1,v2}.inspect.tsv`: every constant Lean made, internal ones included.
+  `unsafeRec.diff` and `matcher.diff`: the two changes, each against `apiFingerprint.lean` at
+  `8c2466e`. `{v1,v2}.{now,unsafeRec,both}.jsonl`: the dumps by the dumper as it is, with the
+  first diff, and with both. `{v1,v2}.sem.jsonl`: `semhash`'s. `{v1,v2}.probe.tsv`: the probe
+  on the pair.
+
+The probe was run by hand in `.worktrees/api-probe` at each side, after `cache get` for the 12
+modules, and with `--all Mathlib` in `.worktrees/arch-master`:
+
+```bash
+lake env lean --run data/case-studies/45667/unsafeRecProbe.lean MOD… > OUT.unsaferec.tsv
+```
+
+The pair, for each of `v1` and `v2`, with `DUMPER` the dumper as it is or with the diffs
+applied by `patch`, and `SEMHASH` the build `caseStudy.sh` makes for v4.36.0-rc2. The dumper
+imports Mathlib, so it runs in `.worktrees/api-probe`, which is on the same toolchain:
+
+```bash
+cd pair/v1 && lake build
+lake env lean --run ../inspect.lean > ../v1.inspect.tsv
+lake env lean --run ../../unsafeRecProbe.lean UnsafeRecTest > ../v1.probe.tsv
+"$SEMHASH" --dir . --out ../v1.sem.jsonl --exact UnsafeRecTest
+cd .worktrees/api-probe
+LEAN_PATH=$(lake env printenv LEAN_PATH):PAIR/v1/.lake/build/lib/lean \
+  lean --run DUMPER --out PAIR/v1.now.jsonl --exact UnsafeRecTest
+```
