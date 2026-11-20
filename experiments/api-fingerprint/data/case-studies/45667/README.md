@@ -75,18 +75,24 @@ function the PR changed, and `pi` resolves a cited constant by content. The comp
 `partial def`s that call themselves. Lean adds such a definition as an `opaque` whose value is
 an inhabitant of its type, built by `mkInhabitantFor` (`addAndCompilePartial`,
 `Lean/Elab/PreDefinition/Main.lean`, v4.36.0). The code goes into `eval._unsafe_rec`, which
-the compiler compiles in the opaque's place (`Lean/Compiler/LCNF/ToDecl.lean`). The dumper hashes the opaque's value, which
-does not depend on the code. It skips `_unsafe_rec` as an internal name. So all 5 have the
-same `v` on both sides, and the same `pi`.
+the compiler compiles in the opaque's place (`Lean/Compiler/LCNF/ToDecl.lean`). The dumper
+writes `v` as null for every opaque, since `ConstantInfo.value?` returns an opaque's value only
+with `allowOpaque`, and that value would not depend on the code anyway. It skips `_unsafe_rec`
+as an internal name. So all 5 have `v` null on both sides, and the same `pi`.
 
 A `partial def` that does not call itself is added as an ordinary definition, with its code
 as its value (`isNonRecursive`, same file). That is why `isNatProp` and `isNNRealProp`, both
 `partial def`, are listed. In the 12 modules, 18 of the 30 `partial def`s call themselves and
 are dumped as `opaq`. The PR edits 5 of them.
 
-**What would see them:** `v` for such an opaque could hash its `_unsafe_rec`'s value instead.
-That would be a dumper change, and only for code. Not proposed, unless a reviewer wants tactic
-code compared at all (below).
+**What would see them, probed 2026-11-20.** `_unsafe_rec` is in the environment the dumper
+imports, as a `partial` definition whose value is the code. A probe imported each side as the
+dumper does and hashed the value at each opaque's `Compiler.mkUnsafeRecName`, with
+`Expr.hash`. Of the 18, exactly the PR's 5 moved. On all of `Mathlib` at `5f78f9ce46f`
+(v4.37.0-rc1), 164 of 340 opaques have one, 159 of them `meta`, and 219 more constants have
+an `@[implemented_by]`, whose target hides code the same way when it is `unsafe`. So `v` for
+such an opaque could hash its `_unsafe_rec`. That is a dumper change, and worth making only if
+tactic code is listed at all (below). Not decided.
 
 ## The shape of a tactic PR
 
@@ -133,7 +139,8 @@ too.
   of the 16, each real, with no noise: no statement, attribute or docstring moved in the 12
   modules.
 * **Recursive `partial def`s are invisible**: 18 of the 30 in these modules, and 5 of the
-  PR's 16 functions. Their code is in an internal `_unsafe_rec`, not in their value.
+  PR's 16 functions. Their code is in an internal `_unsafe_rec`, not in their value. A
+  probe finds it there, and its hash moves for exactly these 5.
 * **"Statement changes" is the wrong name for a PR that changes only `meta` code.** A class of
   its own is proposed.
 * **Nothing is flagged, which is right.** No name was removed, renamed or deprecated.

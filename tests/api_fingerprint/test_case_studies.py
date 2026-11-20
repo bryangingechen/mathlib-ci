@@ -2157,9 +2157,9 @@ class Test45667:
         assert all(r.get("mt") for r in [*d.base.values(), *d.head.values()])
 
     def test_recursive_partials_are_unseen(self, d: Delta) -> None:
-        """Their `v` hashes the opaque's inhabitant, not the code, so every field of theirs held
-        and `pruneDumps.py` dropped them (`opaq`, with `v` and `pi` held, in the full dumps).
-        Their modules' rows are there."""
+        """An opaque's `v` is null, and its code is in an internal `_unsafe_rec`, so every
+        field of theirs held and `pruneDumps.py` dropped them (`opaq`, with `v` null and `pi`
+        held, in the full dumps). Their modules' rows are there."""
         assert not RECURSIVE_PARTIALS_45667 & (d.base.keys() | d.head.keys())
         assert {"Mathlib.Tactic.Abel", "Mathlib.Tactic.CancelDenoms.Core",
                 "Mathlib.Tactic.MoveAdd", "Mathlib.Tactic.ReduceModChar"} <= d.bmods.keys()

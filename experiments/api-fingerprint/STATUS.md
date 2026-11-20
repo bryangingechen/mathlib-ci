@@ -506,8 +506,12 @@ branches are what each port is checked against.
   component, or `meta` bodies left out. Comparator only, since `mt` is in 2a's dumper, and
   for step 4, where `v` is first compared. Beside it: a recursive `partial def`'s code is
   not seen at all, since Lean puts it in an internal `_unsafe_rec` (5 of #45667's 16
-  functions). A `v` hashed from `_unsafe_rec` is not proposed unless tactic code is to be
-  compared.
+  functions). **Probed** 2026-11-20 (the user's question; *Log*): `_unsafe_rec` is where the
+  dumper looks, and its hash moves for exactly #45667's 5. On all of `Mathlib`, 164 opaques
+  have one, 159 `meta`. So it goes with the "tactic code changed" option: `v` for such an
+  opaque hashes its `_unsafe_rec`, found by `Compiler.mkUnsafeRecName`, with a count on
+  stderr so that a Lean that stops making them does not read as nothing changed. Not
+  decided.
 * **A toolchain bump at library scale** (from #46167; not measured). CI compares all of
   `Mathlib` on a bump. On #46167's 31 touched modules the new Lean moved one body and realised
   53 auxiliary declarations. **Proposed:** dump all of `Mathlib` at master just before and at
@@ -984,6 +988,14 @@ What was made, briefly; the commits and the write-ups have the rest.
   `partial def`s absent from the pruned dumps, every field of theirs held; the 6 callers whose
   `pi` alone moved, none listed; "no API change" at 2a and 2b, with no claim about proofs.
   459 tests.
+* **2026-11-20: `_unsafe_rec` probed** (the user asked whether a recursive `partial def`
+  could be seen as changed). A probe importing as the dumper does finds all 18 `_unsafe_rec`s
+  in #45667's modules, as `partial` definitions holding the code; hashed with `Expr.hash`,
+  exactly the PR's 5 moved between base and head. On all of `Mathlib` at `5f78f9ce46f`
+  (`.worktrees/arch-master`, 100 s, 2.6 GB): 164 of 340 opaques have one, 159 `meta`; 219
+  more constants have an `@[implemented_by]` (item 4). Also corrected in the write-up: the
+  dumper writes `v` as null for every opaque, not a hash of its inhabitant. `api-probe` was
+  checked out at the base for it and is back at `4d26ba52ae3`.
 
 ## Environment
 
