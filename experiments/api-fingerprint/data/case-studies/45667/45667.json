@@ -1,0 +1,47 @@
+{
+ "sha": "4d26ba52ae3a5dff04226816950356cff35064e1",
+ "shape": "statement changes",
+ "shape_key": "statement-changes",
+ "headline": "11 definition bodies changed.",
+ "declarations": {
+  "base": 17,
+  "head": 17
+ },
+ "classes": {
+  "value": [
+   {
+    "name": "Lean.Elab.Tactic.getMemType"
+   },
+   {
+    "name": "Lean.MVarId.casesType"
+   },
+   {
+    "name": "Mathlib.Meta.Positivity.evalPow"
+   },
+   {
+    "name": "Mathlib.Tactic.Basify.elimEntryFor?"
+   },
+   {
+    "name": "Mathlib.Tactic.Basify.isAtom"
+   },
+   {
+    "name": "Mathlib.Tactic.Basify.opsFor"
+   },
+   {
+    "name": "Mathlib.Tactic.ComputeDegree.twoHeadsArgs"
+   },
+   {
+    "name": "Mathlib.Tactic.Linarith.isNNRealProp"
+   },
+   {
+    "name": "Mathlib.Tactic.Linarith.isNatCoe"
+   },
+   {
+    "name": "Mathlib.Tactic.Linarith.isNatProp"
+   },
+   {
+    "name": "Mathlib.Tactic.applyFunTarget"
+   }
+  ]
+ }
+}

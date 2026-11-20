@@ -1628,7 +1628,7 @@ def namespace_slips(w: Work) -> None:
     once. A name a rename's warning already names (`misnamed_aliases`) is skipped, and so is
     a generated one: a translation that keeps the last component, as `to_additive` does across
     namespaces, would pair with its own source, and `dep-misnamed` covers the generated slips
-    that matter (the user, 2026-11-18). Of the 33 recordings, it fires on #46064 at both
+    that matter (the user, 2026-11-18). Of the 34 recordings, it fires on #46064 at both
     commits, and at step 2a, where no rename is paired, on #45865 at `dd66210` too: its alias
     `Dense.denseRange_subtype_val`, meant for `Dense.denseRange_val`, is noted beside the root
     `denseRange_subtype_val`, which the PR deprecates. It also fires on `46064-translated`, a

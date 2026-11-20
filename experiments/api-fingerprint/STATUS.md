@@ -495,6 +495,18 @@ branches are what each port is checked against.
 * **The user's read of #46167's and #46196's write-ups.** Their findings are pinned in
   `Test46167` and `Test46196` (2026-11-20, *Log*). Not yet confirmed with the user: the
   write-ups' reading of each item.
+* **#45667's write-up** (2026-11-20, *Log*): not yet read by the user, and its findings not
+  yet pinned in `test_case_studies.py`.
+* **`meta` bodies, a class of their own** (from #45667; `data/case-studies/45667/README.md`,
+  *The shape of a tactic PR*). A tactic PR changes `meta` code only, which the compiler
+  will not let a definition that is not `meta` use. The `value` class files a changed body
+  under "statement changes", so #45667's shape reads "statement changes" with no statement
+  changed. **Proposed, not decided:** a class "tactic code changed" with its own shape
+  component, or `meta` bodies left out. Comparator only, since `mt` is in 2a's dumper, and
+  for step 4, where `v` is first compared. Beside it: a recursive `partial def`'s code is
+  not seen at all, since Lean puts it in an internal `_unsafe_rec` (5 of #45667's 16
+  functions). A `v` hashed from `_unsafe_rec` is not proposed unless tactic code is to be
+  compared.
 * **A toolchain bump at library scale** (from #46167; not measured). CI compares all of
   `Mathlib` on a bump. On #46167's 31 touched modules the new Lean moved one body and realised
   53 auxiliary declarations. **Proposed:** dump all of `Mathlib` at master just before and at
@@ -953,6 +965,19 @@ What was made, briefly; the commits and the write-ups have the rest.
   17 changed definitions, claimed it at steps 2a and 2b, which compare no proof, and
   `renderPortCheck.py` found the rework's headline different there. Some row must now carry
   a proof hash too. No recorded report moved. 452 tests.
+* **2026-11-20: #45667 recorded** (`fix(Tactic): improve metadata handling in a dozen
+  tactics`, open, from a fork; `4d26ba5`, 12 modules, 89 s, with `semhash`). The first
+  recording whose every change is tactic code: 16 functions gain `consumeMData` or
+  `cleanupAnnotations` before a match. The report lists 11 of them as definition bodies
+  changed, each real, and nothing else. The other 5 are recursive `partial def`s, which Lean
+  adds as an `opaque` with an inhabitant as its value and its code in an internal
+  `_unsafe_rec`: no field sees them (item 4). All 16 are `meta`, so "statement changes" is
+  the wrong name for the shape (item 4, proposed). 6 callers' `pi` moved with `t` and `v`
+  held, rightly not listed. Steps 2a and 2b: no API change, as CI's step-1 comment says. The
+  pruned dumps hold no theorem, which found the vacuous headline above. `shippedCheck.py`,
+  `enginePortCheck.py` and `renderPortCheck.py` find all 34 recordings the same; no rename,
+  so `renameChains.py` was not run, and no proof changed, so neither was `proofsTouched.py`.
+  Tests pinning it are not written (item 4). 452 tests.
 
 ## Environment
 
@@ -970,6 +995,10 @@ What was made, briefly; the commits and the write-ups have the rest.
     **Moved 2026-11-19 by the user's run of #46167** to `093debd93f2` (#46167's head, on
     mathlib4's `bump/v4.37.0`, v4.37.0-rc1), with 5,924 Mathlib oleans in a 5.2 GB
     `.lake/build`. The user ran #46196 the same day, perhaps here too.
+    **Moved 2026-11-20 by #45667's run** to `4d26ba52ae3` (#45667's head, from the fork,
+    v4.36.0-rc2), with a 1.3 GB `.lake/build` after it. That run's `cache get` used a
+    `MATHLIB_CACHE_DIR` in the session's scratchpad, 159 MB, so `~/.cache/mathlib` was not
+    touched.
   * `.worktrees/arch-probe`, at this repository's root: a **mathlib4** worktree for the
     architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
     has the oleans of the probe's 14 roots' cones only, all of them already in
@@ -1001,7 +1030,8 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1, v4.36.0-rc2 and v4.36.0 (built by the user's #46196 run). Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 42 GB free on 2026-11-20, after `.worktrees/arch-master`'s 6.9 GB; 51 GB before
+* **Disk:** 40 GB free on 2026-11-20, after #45667's run.
+  Before that: 42 GB free on 2026-11-20, after `.worktrees/arch-master`'s 6.9 GB; 51 GB before
   it. `~/.cache/mathlib` was 0.7 GB, emptied by something outside this work.
   Before that: 3.5 GB free on 2026-11-19, after the probe, against 4.1 GB before it; it was
   11 GB after #46064's runs on 2026-11-18. Most of the drop was not this work's (see
