@@ -1,0 +1,58 @@
+{
+ "sha": "a055f0b5e13fb4db57a47f0048d930834397f39b",
+ "shape": "statement changes",
+ "shape_key": "statement-changes",
+ "headline": "1 definition body changed; 4 proofs changed.",
+ "declarations": {
+  "base": 14,
+  "head": 14
+ },
+ "classes": {
+  "proof": [
+   {
+    "name": "Finset.Icc_map_sectR"
+   },
+   {
+    "name": "Finset.Ioo_map_sectL"
+   },
+   {
+    "name": "Finset.uIcc_map_sectR"
+   },
+   {
+    "name": "IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd"
+   }
+  ],
+  "noise-stmt": [
+   {
+    "name": "IsPrimitiveRoot.coe_toInteger",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "NumberField.house.exists_ne_zero_int_vec_house_le",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "divisorsAntidiagonalFactors_eq",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "sigmaAntidiagonalEquivProd_symm_apply_fst",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   },
+   {
+    "name": "sigmaAntidiagonalEquivProd_symm_apply_snd",
+    "note": "pretty-prints identically (instance-path difference)",
+    "tier": "T2"
+   }
+  ],
+  "value": [
+   {
+    "name": "instReprPNat"
+   }
+  ]
+ }
+}

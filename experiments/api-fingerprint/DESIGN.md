@@ -513,7 +513,7 @@ How differences are assigned:
   Its shape component is *deprecations*, so #45070 reads as `deprecations`, "1 new name
   already deprecated; nothing else changed". Its item says where it points in a deprecation's
   words, without "(new name)", and a generated one adds "generated from `X`". Listed, not
-  flagged, since #45070's was deliberate. Of the 31 recordings, 5 have one with every field,
+  flagged, since #45070's was deliberate. Of the 33 recordings, 5 have one with every field,
   `46064-translated`, a commit made for the purpose, three; and #45536 at `72bf0a4` two more
   at 2a. When a removed name's statement is under such an
   alias, though, the alias was meant for the removed name and made under another: *deprecated

@@ -1,0 +1,286 @@
+{
+ "sha": "093debd93f2ed88e0d064b8853f25cd1fe55fe54",
+ "shape": "mixed: removals + statement changes + deprecations + additions",
+ "shape_key": "mixed",
+ "headline": "5 removals without deprecation; 1 definition body changed; 3 generated declarations made hand-written; 2 deprecations; 2 new declarations.",
+ "declarations": {
+  "base": 15,
+  "head": 63
+ },
+ "classes": {
+  "deprecated": [
+   {
+    "name": "Mathlib.Linter.CountHeartbeats.countHeartbeats",
+    "note": "no replacement: use `#count_heartbeats in` or `set_option trace.profiler true` with `set_option trace.profiler.useHeartbeats true`; `since` is 112 days before the PR",
+    "tier": "T1",
+    "since": "2026-07-30"
+   },
+   {
+    "name": "Mathlib.Tactic.elabClean",
+    "note": "no replacement: `clean%` is not used/needed anymore; `since` is 77 days before the PR",
+    "tier": "T1",
+    "since": "2026-09-03"
+   }
+  ],
+  "aux": [
+   {
+    "name": "Turing.TM1.SupportsStmt.eq_def",
+    "note": "removed"
+   },
+   {
+    "name": "Nat.nthRoot.go.eq_def",
+    "note": "added"
+   },
+   {
+    "name": "Nat.nthRoot.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "Nat.nthRoot.match_1.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "Nat.nthRoot.match_3.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "Nat.nthRoot.match_3.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "Nat.nthRoot.match_3.congr_eq_3",
+    "note": "added"
+   },
+   {
+    "name": "Sigma.mk.hcongr_4",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.SupportsStmt.eq_def",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.SupportsStmt.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.SupportsStmt.match_1.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.SupportsStmt.match_1.congr_eq_3",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.SupportsStmt.match_1.congr_eq_4",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.SupportsStmt.match_1.congr_eq_5",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.SupportsStmt.match_1.congr_eq_6",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.SupportsStmt.match_1.congr_eq_7",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.step.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.step.match_1.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stepAux.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stepAux.match_1.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stepAux.match_1.congr_eq_3",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stepAux.match_1.congr_eq_4",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stepAux.match_1.congr_eq_5",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stepAux.match_1.congr_eq_6",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stepAux.match_1.congr_eq_7",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stmts₁.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stmts₁.match_1.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stmts₁.match_1.congr_eq_3",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stmts₁.match_1.congr_eq_4",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stmts₁.match_1.congr_eq_5",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stmts₁.match_1.congr_eq_6",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2.stmts₁.match_1.congr_eq_7",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.stRun.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.stRun.match_1.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.stRun.match_1.congr_eq_3",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.tr.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.tr.match_1.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.tr.match_1.congr_eq_3",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.trStmts₁.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.trStmts₁.match_1.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.trStmts₁.match_1.congr_eq_3",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.trStmts₁.match_1.congr_eq_4",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.trStmts₁.match_1.congr_eq_5",
+    "note": "added"
+   },
+   {
+    "name": "Turing.TM2to1.trStmts₁.match_1.congr_eq_6",
+    "note": "added"
+   },
+   {
+    "name": "WithBot.sumHomeomorph.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "WithBot.sumHomeomorph.match_1.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "WithTop.sumHomeomorph.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "WithTop.sumHomeomorph.match_1.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "Zsqrtd.Nonneg.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "Zsqrtd.Nonnegg.match_1.congr_eq_1",
+    "note": "added"
+   },
+   {
+    "name": "Zsqrtd.Nonnegg.match_1.congr_eq_2",
+    "note": "added"
+   },
+   {
+    "name": "Zsqrtd.Nonnegg.match_1.congr_eq_3",
+    "note": "added"
+   },
+   {
+    "name": "Zsqrtd.Nonnegg.match_1.congr_eq_4",
+    "note": "added"
+   }
+  ],
+  "removed": [
+   {
+    "name": "CategoryTheory.AddMon.EquivLaxMonoidalFunctorPUnit.addMonToLaxMonoidalObj_map",
+    "warn": "removed without a deprecation"
+   },
+   {
+    "name": "CategoryTheory.CommMon.EquivLaxBraidedFunctorPUnit.commMonToLaxBraidedObj_map",
+    "warn": "removed without a deprecation"
+   },
+   {
+    "name": "CategoryTheory.Mon.EquivLaxMonoidalFunctorPUnit.monToLaxMonoidalObj_map",
+    "warn": "removed without a deprecation"
+   },
+   {
+    "name": "Ordering.dthen",
+    "warn": "removed without a deprecation"
+   },
+   {
+    "name": "Ordering.dthen_eq_then",
+    "warn": "removed without a deprecation"
+   }
+  ],
+  "added": [
+   {
+    "name": "CategoryTheory.IsIso.hom_inv_id_map_apply"
+   },
+   {
+    "name": "CategoryTheory.IsIso.inv_hom_id_map_apply"
+   }
+  ],
+  "undedup": [
+   {
+    "name": "CategoryTheory.AddMon.EquivLaxMonoidalFunctorPUnit.addMonToLaxMonoidalObj_obj"
+   },
+   {
+    "name": "CategoryTheory.CommMon.EquivLaxBraidedFunctorPUnit.commMonToLaxBraidedObj_obj"
+   },
+   {
+    "name": "CategoryTheory.Mon.EquivLaxMonoidalFunctorPUnit.monToLaxMonoidalObj_obj"
+   }
+  ],
+  "value": [
+   {
+    "name": "LinearRecurrence.mkSol"
+   }
+  ]
+ }
+}

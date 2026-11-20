@@ -1,0 +1,30 @@
+base 46196.base.jsonl: 14 declarations
+head 46196.head.jsonl: 14 declarations
+SHAPE: statement changes
+       1 definition body changed; 4 proofs changed.
+
+definition bodies changed: 1
+    instReprPNat
+
+proofs changed (statement unchanged): 4
+    Finset.Icc_map_sectR
+    Finset.Ioo_map_sectL
+    Finset.uIcc_map_sectR
+    IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd
+
+statements differing only in instance paths (T2): 5
+    IsPrimitiveRoot.coe_toInteger  [pretty-prints identically (instance-path difference)]
+    NumberField.house.exists_ne_zero_int_vec_house_le  [pretty-prints identically (instance-path difference)]
+    divisorsAntidiagonalFactors_eq  [pretty-prints identically (instance-path difference)]
+    sigmaAntidiagonalEquivProd_symm_apply_fst  [pretty-prints identically (instance-path difference)]
+    sigmaAntidiagonalEquivProd_symm_apply_snd  [pretty-prints identically (instance-path difference)]
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 5
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        1  values changed

@@ -9,6 +9,8 @@ label	pr	sha	base	date	toolchain	title
 45865	45865	63b3dea6c552e429e2792129a15022b03a9293de	a6d0337367044acc66858551f5da2899a5d774b4	2026-11-11	v4.36.0-rc2	chore: rename lemmas about Subtype.val using subtypeVal
 46064	46064	b1a7aaf280d4a8c31ce6e1f9efb1dba267e48df0	bb3798b8ca9bdd3c81ccdbcf5273fea6cef76a6f	2026-11-18	v4.36.0-rc2	chore: change the definition of MemLp to use the inhomogeneous norm
 46072	46072	51dc6ac6b4cfbb13bd878ef189b2808522c980e9	c1cc962aa0ead632c537be6c1f5b24ebc5540bc1	2026-11-16	v4.36.0-rc2	chore: remove redundant 'by exact'
+46167	46167	093debd93f2ed88e0d064b8853f25cd1fe55fe54	9a4f164603e49a733b11970e56a41d9e9e68f280	2026-11-19	v4.37.0-rc1	chore: bump toolchain to v4.37.0-rc1
+46196	46196	a055f0b5e13fb4db57a47f0048d930834397f39b	d33c49ca43873d3746194325da62640cc893c9d9	2026-11-19	v4.36.0	chore: do not exempt `Subtype` or `Fin` from the numeric projections linter
 40964-degen	-	154a08c5f3df0a6bfaa495c35d92b54a14dd84c2	1144844f8ec4c7d4bfcacb94b5a99f3518dcae1d	2026-11-10	v4.35.0-rc4	test: de-generalise three TopModuleCat declarations (a commit made for the purpose on #40964's head)
 45536-72bf0a4	45536	72bf0a4ee871526cc6568ba967bcc60c4e96c96f	dd0b07efc4b3882225689e9dfaf85c1d83e01062	2026-11-03	v4.36.0-rc2	chore: rename `nnnorm` -> `nnNorm`
 45735-9b01678	45735	9b01678adc542bbbf4b0ff558d702c11d7e381ef	9c8f67d65b5d8c67f658e4666accdfa45fa57a76	2026-11-06	v4.36.0-rc2	chore: rename `enorm` to `eNorm`

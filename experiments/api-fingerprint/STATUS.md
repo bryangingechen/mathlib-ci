@@ -56,7 +56,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  17 case-study recordings of 10 PRs, 432 tests. `demo/demo.html` is current; the published
+  19 case-study recordings of 12 PRs, 434 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
@@ -492,6 +492,32 @@ branches are what each port is checked against.
 
 **4. Small, any time.**
 
+* **Next: pin #46167's and #46196's findings in tests** (recorded 2026-11-20, *Log*; not done,
+  the session ended). Add `Test46167` and `Test46196` to
+  `tests/api_fingerprint/test_case_studies.py`, as for #46064. Each write-up's *Result* gives
+  the facts:
+  * #46167: shape, headline and the 5 warnings; the 3 `undedup` items and their `g` on both
+    sides; `mkSol` with the same `t`; 53 `aux`, 52 added; at 2a and 2b the same 5 flags.
+  * #46196: the 5 `noise-stmt` items with the same `s` and different `t`; `instReprPNat` the
+    one `value`; the 4 `proof` items, and their `st` the same; "no API change" at 2a and 2b.
+
+  Then update the tests count above. Not yet confirmed with the user: the write-ups' reading
+  of each item.
+* **A toolchain bump at library scale** (from #46167; not measured). CI compares all of
+  `Mathlib` on a bump. On #46167's 31 touched modules the new Lean moved one body and realised
+  53 auxiliary declarations. **Proposed:** dump all of `Mathlib` at master just before and at
+  `31ce06eaadf`, the bump's merge, and compare. That needs both sides' oleans, about 7 GB
+  each. Also open: whether `semhash` hashes from two toolchains' builds agree. At step 4 a
+  bump's two sides come from two builds, and `caseStudy.sh` refuses to compare them. To test,
+  run each side's build on #46167's recording.
+* **T2's wording** (from #46196). "pretty-prints identically (instance-path difference)" is
+  wrong for #46196's 5 T2s, which are coercions swapped (`Subtype.val` → `PNat.val`, →
+  `RingOfIntegers.val`), and `rw` sees them. **Proposed:** name no cause until `ti` (item 5)
+  can tell, for example "pretty-prints identically: an instance path, or a coercion that prints
+  as `↑`". Not decided.
+* **The comment's +/− counts include auxiliary declarations** (from #46167: "+54" against 2
+  new declarations). Not decided whether to leave them out.
+
 * **A class for hypotheses removed** (the user's idea, 2026-11-17). A statement whose binders
   and hypotheses are the old ones less some, with the same conclusion, is a generalisation,
   and its item could say "`[SMulCommClass M N N]` removed" in place of a diff. #45526,
@@ -564,6 +590,22 @@ and no recorded PR is waiting on one. Once the dumper PR has landed, each dumper
 a mathlib-ci PR and a version bump of its field.
 
 * `@[to_fun]` copies tied to their source (#45735);
+* **`ti`, a type hash with instance-implicit arguments erased** (from #46196;
+  `data/case-studies/46196/README.md`). T2 now holds both instance paths and coercions
+  swapped for others that print the same. `ti` would hold for the first and move for the
+  second. **Proposed:** check it on #45277's 54 and #45526's 21 T2s, all instance paths, and
+  on #46196's 5, none. Not decided;
+* **`g` for `simps` lemmas from a projection list** (from #46167;
+  `data/case-studies/46167/README.md`). All 705 such lemmas in #46196's 1,370 modules read as
+  hand-written, because `simps` gives them the projection's identifier as selection range.
+  **Proposed:** also generated when a one-line selection range is shorter than the name's last
+  component. Check on all of `Mathlib` first, anonymous instances above all. Not decided;
+* **Names moved to a dependency** (from #46167: `Ordering.dthen` and `dthen_eq_then`, now in
+  core, flagged as removed; core's `dthen_eq_then` takes its arguments implicitly). Options: a
+  names-only listing of the dependencies' constants on each side, or a note on removals in a
+  PR that changes `lean-toolchain` or `lake-manifest.json`. Not decided;
+* **The Lean version in the dump's header** (from #46167), so the comparator can say when the
+  two sides were dumped by different Leans. Small. Not decided;
 * **`semhash`'s proofs resolved as the dumper's are** (#46072). `pf` resolves a cited constant
   through its `pi`, and `pi` a `_proof_n` through its statement, which depends on how the
   proof was written, so 5 of #46072's 6 proofs changed are theorems no line touched. **Proposed:**
@@ -888,6 +930,23 @@ What was made, briefly; the commits and the write-ups have the rest.
   `dump.sh` on all of `Mathlib` at `5f78f9ce46f` (v4.37.0-rc1) equals #99's dump at names'
   fields (`dumpPortCheck.py`). PR 1 is built.
 
+* **2026-11-20: #46167 and #46196 recorded**, from the user's runs of 2026-11-19 in
+  `/private/tmp/46167` and `/private/tmp/46196`. Both PRs merged on 2026-11-19 with the
+  recorded diffs. Write-ups checked against the source at both commits:
+  * **#46167** (bump to v4.37.0-rc1, 31 modules, 215 s, without `semhash`): 5 flags, 3 real,
+    which are `@[simp]` `_map` lemmas no longer generated. The other 2, `Ordering.dthen` and
+    `dthen_eq_then`, moved into Lean core, and `dthen_eq_then`'s arguments became implicit. The
+    3 "made hand-written" are a misreading by `g` (item 5): 705 of 3,036 `simps` lemmas in
+    #46196's modules. `mkSol`'s body is the new Lean's term.
+  * **#46196** (`.1` → `.val`, 1,370 modules, 976 s): nothing flagged. The 5 T2s are coercions
+    swapped, `Subtype.val` → `PNat.val` or `RingOfIntegers.val`, not instance paths (items 4
+    and 5). `instReprPNat` is the same swap. 3 of 4 proofs changed are untouched `aesop`
+    proofs.
+
+  `shippedCheck.py`, `enginePortCheck.py` and `renderPortCheck.py` find all 33 recordings the
+  same. `renameChains.py` finds no new pattern. Tests pinning the two are not written (item 4).
+  434 tests.
+
 ## Environment
 
 * **Toolchains** in `~/.elan`: v4.21.0-rc3, v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.0-rc2,
@@ -901,9 +960,9 @@ What was made, briefly; the commits and the write-ups have the rest.
     Check `git log -1` before using it.
     `runPR.sh` and `caseStudy.sh` run `cache get` before each dump; before a dump by hand, do
     the same (`DEVELOPING.md`, *Gotchas*).
-    **Moved 2026-11-19, by nothing this work records,** to `093debd93f2` (a commit on
+    **Moved 2026-11-19 by the user's run of #46167** to `093debd93f2` (#46167's head, on
     mathlib4's `bump/v4.37.0`, v4.37.0-rc1), with 5,924 Mathlib oleans in a 5.2 GB
-    `.lake/build`. Left as it was, in case that work is someone else's.
+    `.lake/build`. The user ran #46196 the same day, perhaps here too.
   * `.worktrees/arch-probe`, at this repository's root: a **mathlib4** worktree for the
     architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
     has the oleans of the probe's 14 roots' cones only, all of them already in
@@ -934,7 +993,7 @@ What was made, briefly; the commits and the write-ups have the rest.
   days.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
-  v4.36.0-rc1 and v4.36.0-rc2. Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
+  v4.36.0-rc1, v4.36.0-rc2 and v4.36.0 (built by the user's #46196 run). Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
 * **Disk:** 42 GB free on 2026-11-20, after `.worktrees/arch-master`'s 6.9 GB; 51 GB before
   it. `~/.cache/mathlib` was 0.7 GB, emptied by something outside this work.
   Before that: 3.5 GB free on 2026-11-19, after the probe, against 4.1 GB before it; it was

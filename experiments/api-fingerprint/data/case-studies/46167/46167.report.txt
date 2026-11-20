@@ -1,0 +1,61 @@
+base 46167.base.jsonl: 15 declarations
+head 46167.head.jsonl: 63 declarations
+SHAPE: mixed: removals + statement changes + deprecations + additions
+       5 removals without deprecation; 1 definition body changed; 3 generated declarations made hand-written; 2 deprecations; 2 new declarations.
+
+NEEDS ATTENTION: 5
+    !! CategoryTheory.AddMon.EquivLaxMonoidalFunctorPUnit.addMonToLaxMonoidalObj_map: removed without a deprecation
+    !! CategoryTheory.CommMon.EquivLaxBraidedFunctorPUnit.commMonToLaxBraidedObj_map: removed without a deprecation
+    !! CategoryTheory.Mon.EquivLaxMonoidalFunctorPUnit.monToLaxMonoidalObj_map: removed without a deprecation
+    !! Ordering.dthen: removed without a deprecation
+    !! Ordering.dthen_eq_then: removed without a deprecation
+
+removed without deprecation: 5
+    CategoryTheory.AddMon.EquivLaxMonoidalFunctorPUnit.addMonToLaxMonoidalObj_map
+    CategoryTheory.CommMon.EquivLaxBraidedFunctorPUnit.commMonToLaxBraidedObj_map
+    CategoryTheory.Mon.EquivLaxMonoidalFunctorPUnit.monToLaxMonoidalObj_map
+    Ordering.dthen
+    Ordering.dthen_eq_then
+
+definition bodies changed: 1
+    LinearRecurrence.mkSol
+
+attribute-generated -> hand-written: 3
+    CategoryTheory.AddMon.EquivLaxMonoidalFunctorPUnit.addMonToLaxMonoidalObj_obj
+    CategoryTheory.CommMon.EquivLaxBraidedFunctorPUnit.commMonToLaxBraidedObj_obj
+    CategoryTheory.Mon.EquivLaxMonoidalFunctorPUnit.monToLaxMonoidalObj_obj
+
+newly deprecated: 2
+    Mathlib.Linter.CountHeartbeats.countHeartbeats  [no replacement: use `#count_heartbeats in` or `set_option trace.profiler true` with `set_option trace.profiler.useHeartbeats true`; `since` is 112 days before the PR]
+    Mathlib.Tactic.elabClean  [no replacement: `clean%` is not used/needed anymore; `since` is 77 days before the PR]
+
+new declarations: 2
+    CategoryTheory.IsIso.hom_inv_id_map_apply
+    CategoryTheory.IsIso.inv_hom_id_map_apply
+
+auxiliary declarations realised on demand: 53
+    Turing.TM1.SupportsStmt.eq_def  [removed]
+    Nat.nthRoot.go.eq_def  [added]
+    Nat.nthRoot.match_1.congr_eq_1  [added]
+    Nat.nthRoot.match_1.congr_eq_2  [added]
+    Nat.nthRoot.match_3.congr_eq_1  [added]
+    Nat.nthRoot.match_3.congr_eq_2  [added]
+    Nat.nthRoot.match_3.congr_eq_3  [added]
+    Sigma.mk.hcongr_4  [added]
+    Turing.TM2.SupportsStmt.eq_def  [added]
+    Turing.TM2.SupportsStmt.match_1.congr_eq_1  [added]
+    ... and 43 more (--verbose to list)
+
+statement tiers:
+T2 statement differs, pretty-prints the same: 0
+T3 statement differs by a binder permutation: 0
+T4 statement really changed: 0
+hand-written -> attribute-generated: 0
+
+======================================================================
+VERDICT: not a pure de-duplication
+        5  declarations removed
+        2  declarations added
+        1  values changed
+        3  generated -> hand-written
+        2  deprecations changed
