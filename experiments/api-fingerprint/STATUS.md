@@ -47,12 +47,13 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   and with `v`; `api-fingerprint/hasher` is rewritten so, one commit on #99's tip (`0d29ef5`
   on `6d4d41a`, pushed 2026-11-17). Its PR waits for #99 to merge.
   **The comparator's 2a half** is mathlib-ci #101, a draft opened 2026-11-15 with #99's
-  branch as its base (`api-fingerprint/comparator` at `86396cc`): on every recording it
+  branch as its base (`api-fingerprint/comparator` at `b1cfa4b`): on every recording it
   classifies as the prototype does at 2a, it lists a change of kind and of `meta`, and on hosted runners it
   takes 4 to 5 s and 546 MB on two dumps of all of `Mathlib`. When #99 merges it is
   retargeted to master and marked ready. **Next:** the user's read of it (item 2).
   `4d7de0d`, new names already deprecated, and `86396cc`, the pairing by last component,
-  pushed 2026-11-18, and its description brought up to date.
+  pushed 2026-11-18, and its description brought up to date. `b1cfa4b`, the `protected`
+  warning saying where the word goes, pushed 2026-11-20 with the user's yes.
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
@@ -376,13 +377,15 @@ branches are what each port is checked against.
   PR at `t`, as the dumper's is, since 2a's half needs none of `changed_statements`,
   `renames` and `shuffled_renames`, where the subtle cases are.
 * **2a's half is mathlib-ci #101**, a draft opened 2026-11-15 with #99's branch as its base:
-  `api-fingerprint/comparator` at `86396cc`, in `.worktrees/api-comparator`, seven commits on
+  `api-fingerprint/comparator` at `b1cfa4b`, in `.worktrees/api-comparator`, eight commits on
   #99's `6d4d41a`: `b162a53`, the rename `c6c4697`, the change of kind `04bfc2d` and the
   `dsimp` fix `c4bb0b8`, rebased onto `mt` on 2026-11-17 as `81d1263`, `1baa665`, `165c2f5`
   and `690bfbe`, the `meta` class `02b34c0`, then `4d7de0d`, new names already deprecated,
-  and `86396cc`, the pairing by last component; all pushed, the last two on 2026-11-18, when
-  #101's description was given both and its count of tests corrected to 118.
-  `scripts/pr_summary/compareApi.py`, 950 lines against the prototype's 2,102, and 118 tests
+  and `86396cc`, the pairing by last component; all pushed, those two on 2026-11-18, when
+  #101's description was given both and its count of tests corrected to 118. Then
+  `b1cfa4b`, the `protected` warning saying where the word goes, pushed 2026-11-20, and the
+  description's count made 119.
+  `scripts/pr_summary/compareApi.py`, 950 lines against the prototype's 2,102, and 119 tests
   of it in `tests/decls_diff/test_compare_api.py`, on rows written in the tests; no recording
   is moved. It reads with `apiDump.read_api`, compares on `comparable_fields`, and prints the
   classes as JSON. `shippedCheck.py` runs it and the prototype at 2a's fields on every
@@ -528,12 +531,8 @@ branches are what each port is checked against.
   full name, where that line is an error ("protected declarations must be in a namespace");
   there it is `protected alias UniformContinuous.nndist := …`, wrong inside the namespace.
   The dumps cannot tell which applies. It reverses the 2026-11-15 decision that the warning
-  writes the whole line. Two things are left:
-  * **#101's branch still writes the line**, so `shippedCheck.py` finds 6 recordings
-    differing, by these words alone. The port is the same change to `new_deprecation` and to
-    its test in `test_compare_api.py`; tried on a copy of the branch's `scripts/pr_summary`,
-    `shippedCheck.py` finds none differing and the comparator's 118 tests pass. **Waiting on
-    the user's yes**: it is a commit on a pushed PR's branch.
+  writes the whole line.
+  * **On #101's branch too: done** 2026-11-20 as `b1cfa4b`, pushed with the user's yes (*Log*).
   * **The warning for an alias past a `protected` target still writes its line**, "write
     `protected alias nnnorm_map := LinearIsometry.nnNorm_map`" (`check_old_statement`). Its
     reason, "the short name skips it", already takes the alias to be inside the namespace,
@@ -1081,6 +1080,10 @@ What was made, briefly; the commits and the write-ups have the rest.
   the same, as names' fields have no `p`. #101's branch is not changed: `shippedCheck.py`
   finds those 6 differing from it, and none from a copy with the port (item 4, waiting on the
   user). 478 tests, one new, for an `Iff` alias.
+* **2026-11-20: the same on #101's branch**, `b1cfa4b`, pushed with the user's yes: the
+  change to `new_deprecation`, its test reworded, and one new for an `Iff` alias.
+  `shippedCheck.py` finds no recording differing, of 3,218 items; `tests/decls_diff`, 239, of
+  which the comparator's 119. #101's description gives the new count.
 
 ## Environment
 
