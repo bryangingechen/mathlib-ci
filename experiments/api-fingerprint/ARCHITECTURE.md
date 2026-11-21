@@ -1,6 +1,8 @@
 # API fingerprints: the architecture plan
 
-**Status, 2026-11-19: proposed, not built.** This is the architecture that steps 2 to 5 are to
+**Status, 2026-11-21: the probe done, and PR 1 built but not opened.** PR 1 is to be split:
+first PR 0, which rebuilds master's code on this architecture with no visible change, then
+three small PRs (*The rework, in order*). This is the architecture that steps 2 to 5 are to
 be rebuilt on. It comes from a discussion of #99 with its reviewer, and with the user, on
 2026-11-18 and 11-19. Where it differs from `CI_INTEGRATION.md`, it replaces that file's
 *What ships* and step 2's *The PRs, in order*. The pipeline, *Cost*, *Decisions* and step 1
@@ -128,7 +130,8 @@ does the whole dump:
 
 mathlib4's `build_template.yml` calls it once, in place of `lean --run
 dumpReasonableDecls.lean`, and every later change to the dump is then a pin move. `--out-dir`
-already uploads whatever the directory holds.
+already uploads whatever the directory holds. The call changes right after PR 0, while
+`dump.sh` writes the same bytes as `dumpReasonableDecls.lean` (*The switch*).
 
 The alternative was for the project script to start the core itself. That keeps today's
 command and needs no mathlib4 change, at the cost of a Lean script that builds and spawns a
@@ -377,7 +380,9 @@ that is always on.
 ### Where today's code goes
 
 The dumper: `dumpReasonableDecls.lean` on #99 (`6d4d41a`), and `ApiHasher.lean` on 2b
-(`0d29ef5`).
+(`0d29ef5`). Master's `dumpReasonableDecls.lean` is a subset of #99's, with `declKind` and `m`
+as its only fields. Its parts go where #99's do, in PR 0. Its `--out`, `--api-out` and
+`--imports-out` flags go with it at *The switch*.
 
 | today | in the new layout |
 |---|---|
@@ -398,7 +403,7 @@ The comparator: `compareApi.py` and `apiDump.py` on #101 (`86396cc`), and this d
 
 | today | in the new layout |
 |---|---|
-| `read_api`, `_parse`, `_read_header`, `comparable_fields`, `value` | the core reader, which merges files |
+| `read_api`, `_parse`, `_read_header`, `comparable_fields`, `value` | the core reader, which merges files; master's `apiDump.py` goes there in PR 0, with `declsDiff.py`'s `read_decls` |
 | `EMPTY`, `_CHECKS`, `NEVER_COMPARED`, `check_rows` | field specs, in each feature; the reader checks rows against them |
 | `Item`, `Delta`, `CLASSES`, `COMPONENTS`, `to_json` | the core delta and class registry; each class moves to its feature |
 | `kinds_changed`, `made_for`, `INDUCTIVE_MADE`, `NESTED_MADE`, `CONSTRUCTOR_MADE` | names: the made-by-Lean relation, in prepare |
@@ -441,7 +446,9 @@ The renderer: this directory's `renderDelta.py`, and `declsDiff.py`.
 | `Links`, `Sources`, `renamed_modules`, `module_path` | the link builder; renamed modules become a summary fact |
 | `esc`, `code`, `fenced`, `with_refs`, `wrap` | the Markdown format |
 | `render_markdown`, `_render` | the Markdown renderer, with the counts read from the delta |
-| `declsDiff.py`'s stamp, `MERGE_HINT`, escaping, `--with-heading` and `<details>` threshold | the Markdown renderer |
+| `declsDiff.py`'s `compute_diff`, `render_override`, `sanitize`, `MAX_RENDERED_LINES` and `DETAILS_LINE_THRESHOLD` | `render/namesdiff.py`, the old section's format, in PR 0, until step 5 |
+| `declsDiff.py`'s stamp, `MERGE_HINT`, escaping, `--with-heading` and `<details>` threshold | also the new Markdown renderer's |
+| `declsDiff.py`'s `main`, `load_side` and `api_status` | `declsDiff.py`, the wrapper the action runs, in PR 0 |
 | `updateDeclsDiffSection.py` | unchanged |
 
 ## Rendering
@@ -489,6 +496,7 @@ The renderer: this directory's `renderDelta.py`, and `declsDiff.py`.
                {"what": "theorem proofs", "compared": false, "api": false}],
   "shape": ["deprecations"],
   "counts": {"base": 362288, "head": 362290, "removed": 0, "added": 2},
+  "names": {"removed": [], "added": ["bar", "bar_add"]},
   "classes": {"deprecated": {"title": "newly deprecated", "component": "deprecations",
                              "style": "diffs", "count": ["deprecation", "deprecations"]}},
   "links": [{"kind": "deprecated", "base": "foo", "head": "foo", "target": "bar",
@@ -508,7 +516,8 @@ The renderer: this directory's `renderDelta.py`, and `declsDiff.py`.
 
 Names and data are the dumps' own strings, for the renderer to escape, as today. As built in
 PR 1 (`8b218f9`), the delta has all of this but `statements`, which comes with the statements
-feature.
+feature, and `names`. `names` is the plain name diff that the old section renders from, until
+step 5; it comes in PR 0 (*PR 0*).
 
 ## Configuration
 
@@ -590,8 +599,10 @@ scripts/pr_summary/
     core/{fields,reader,feature,engine,delta,policy}.py
     features/{names,deprecations,statements,attributes,docs,modifiers,generated,translations}.py
     render/{view,styles,phrasebook,links,inline,markdown,text}.py
+    render/namesdiff.py        the old name-only section, until step 5
     profiles/mathlib.toml
-  declsDiff.py                 as today, until step 5 drops its name-only section
+  declsDiff.py                 the action's entry point, a wrapper over apidiff from PR 0,
+                               until step 5 drops its name-only section
   updateDeclsDiffSection.py    as today: it patches the comment
 tests/apidiff/                 a test file per feature and per core module; the test dump
                                recorded again in the new layout
@@ -616,55 +627,54 @@ All of this comes after CI.
 
 ## The rework, in order
 
-**Proposed.** Each feature PR carries its dump part, its analysis, and any rendering it needs.
+**PR 1 is split. Decided** (the user, 2026-11-21). PR 1, as built on `api-fingerprint/core`,
+is not opened. In its place:
+* **PR 0** rebuilds what master already does on the new architecture. It changes nothing
+  anyone sees: not the data dumped, not what is compared, not the comment.
+* **Three small PRs, 1a to 1c,** then add the rest of names and the new comment. Each is cut
+  from PR 1's code.
+
+PR 1's branch stays as the reference they are cut from and checked against, as #99 and #101
+are for the features. The split is the user's; the detail below is **proposed** (question 8
+of *Decisions and open questions*). Why split:
+* **PR 0 has a reference that already exists:** master's dumper and `tests/decls_diff`. Its
+  dump must be the same bytes, and those tests must pass with their assertions unchanged. No
+  judgement is needed to review it, only checking.
+* **mathlib4's one-time switch to `dump.sh` lands while the dump is the same bytes** from
+  either dumper. So a PR whose merge base was dumped by the old one compares as before. After
+  the switch, every change to the dump is a pin move.
+* **What reviewers must judge comes in pieces small enough to read.** That is names' classes
+  and the new comment.
+
+Each feature PR after that carries its dump part, its analysis, and any rendering it needs.
 The header gate makes that safe: a field is compared only once both sides' dumps have it. A
 feature's analysis therefore starts on a PR once that PR's merge base was dumped with the
-feature's fields. That is why the old plan put the dumpers first; here a feature's dump part
-still lands first, in the same PR as its analysis.
+feature's fields.
 
-0. **The probe** (*Starting the implementation*). No PR.
-1. **The core.** It holds:
-   * the Lake package, with the framework and names;
-   * `dump.sh`;
-   * the reader, merging files;
-   * every phase of the engine, with names' steps;
-   * the delta;
-   * the renderer's default style, in Markdown and text;
-   * the CLI and the tests.
-
-   It is not wired up: the action still runs `declsDiff.py`.
-
-   **As built** (`api-fingerprint/core`, 2026-11-19 and 20):
-   * the dump half (`2c36934`);
-   * the analysis half (`01e57c0`), with every phase's place in the engine;
-   * the rendering (`8b218f9`), with `render` and `explain` in the CLI;
-   * a weekly smoke check of `dump.sh` on mathlib4 master (`608d6f1`), in place of #99's.
-     It checks each file's header against the recorded test dump's.
-
-   Four choices were made in building:
-   * **The relations' fold engine** is left for translations, its first user. Names' fold of
-     sub-declarations happens in `leftovers`, as #101's does.
-   * **`dump.sh` fails unless `imports.json` is written,** as well as `api.jsonl`, since the
-     action's import report reads it. So a failure of the Mathlib script still fails the
-     dump while that script writes `imports.json`.
-   * **Rendering reads the delta's JSON,** through `render/view.py`, even in one process.
-     So nothing it shows can come from anywhere else.
-   * **The Markdown's escaping is its own module,** `render/inline.py`, which the styles and
-     the page both import.
-2. **The wiring,** which is the first visible step. The action runs `apidiff` when the label is
-   set, and always exits 0. In mathlib4, `build_template.yml` calls `dump.sh`, and
-   `decls-diff.yml` checks the label and passes `--pr` and the commits.
-3. **One PR per feature:**
-   * deprecations, with the project script for `al`;
+0. **The probe** (*The probe that decides the Lean layout*). No PR. Done, 2026-11-19.
+1. **PR 0, the refactor** (*PR 0* below). The comment is unchanged; the action runs the new
+   code through `declsDiff.py`.
+2. **The switch** (below): a mathlib4 PR calls `dump.sh`, and a mathlib-ci PR then deletes
+   `dumpReasonableDecls.lean`.
+3. **PR 1, in three** (below): 1a, names at `k` and `m`; 1b, the new comment, with `l` and
+   `src`; 1c, `rs`. None is wired up: the comment is still the old section.
+4. **The wiring,** which is the first visible step. The action runs `apidiff`'s new comment
+   when the label is set, and always exits 0. In mathlib4, `decls-diff.yml` checks the label
+   and passes `--pr` and the commits. (`build_template.yml` already calls `dump.sh`, from the
+   switch.)
+5. **One PR per feature:**
+   * deprecations, with the project script's first file, `api.mathlib.jsonl`, for `al`;
    * attributes;
    * docs;
    * modifiers together with generated;
    * translations, adding `x` to the project script;
    * statements, which moves the hasher's code into the core package and adds the `pairing`
      slot.
-4. **Then, as already planned:** `s` (step 3), `semhash` (step 4), cleanup (step 5).
+6. **Then, as already planned:** `s` (step 3), `semhash` (step 4), cleanup (step 5).
 
 **What happens to what exists. Proposed:**
+* `api-fingerprint/core` is not opened. It stays local until 1c merges, as what 1a to 1c are
+  cut from.
 * #99 and #101 stay open as the references the replacements are checked against. Once the
   replacements are open, #99 and #101 are closed with a note naming them. Closing them and
   posting the notes both need the user's yes.
@@ -672,8 +682,264 @@ still lands first, in the same PR as its analysis.
 * The old plan's renderer PR is not opened; `renderDelta.py` moves into the rendering package.
 * The prototype stays the reference until the port is complete.
 
+### What master does, which PR 0 keeps
+
+* **The dump.** mathlib4's `build_template.yml` runs, in the background:
+
+  ```
+  lake env lean --run "${CI_SCRIPTS_DIR}/pr_summary/dumpReasonableDecls.lean" \
+    --out-dir "$RUNNER_TEMP/import-graph" Mathlib
+  ```
+
+  It writes `api.jsonl`, with header `{"fields":{"k":1,"m":1,"mod":1,"n":1},"schema":1}`, a
+  row of `n`, `k` and `m` per declaration and of `mod` per module, and `imports.json`. Its
+  `--out`, `--api-out` and `--imports-out` are for local use; CI uses only `--out-dir`.
+* **The comparison.** The `decls-diff` action runs `declsDiff.py` on each side's directory.
+  * It reads `api.jsonl` through `apiDump.py`, or `decls.txt` where an artifact predates #98
+    (2026-11-11).
+  * It compares names only. `k` and `m` are read and never compared.
+  * It writes four things:
+    * the section: the stamp, the `+N` and `−M` counts, and a sorted `diff` block of `+NAME`
+      and `-NAME`, capped at 200 rows. With `--with-heading` it adds the heading, and a
+      `<details>` past 15 lines;
+    * every row, to `--diff-out`;
+    * the counts, to `--counts-file`;
+    * `--api-status`'s `used` or `absent`, with the fields at the same version in both
+      headers.
+* **The pin moves by itself.** mathlib4's `update_dependencies.yml` moves `get-mathlib-ci`'s
+  pin to mathlib-ci's `HEAD`. So nothing mathlib4 calls by name can be deleted in mathlib-ci
+  until mathlib4 has stopped calling it.
+
+### PR 0
+
+Built on a fresh branch from mathlib-ci's master, by cutting PR 1's files down, not from
+scratch. Every file named here is PR 1's unless it says otherwise.
+
+**The dump**, as *Code layout* lays it out:
+* **`apidump/`, the Lake package.**
+  * `ApiDump.Names` writes `k` and `m` only. `rs`, `l` and `src` come in 1b and 1c.
+  * `ApiDump.Core` keeps which declarations and modules are dumped, the file format,
+    `Feature`, `Reader`, `dump`, `writeDumpFile` and `parseArgs`.
+  * The rest of `Core` comes with its first user:
+    * the gate (`gate`, `fedBy` and `counts`) with `l`, in 1b;
+    * `loadExt` with `rs`, in 1c;
+    * `globalEntries` and `optJson` with attributes.
+* **`apidumpMathlib.lean` writes `imports.json` only.** `writeImportsDump` moves there from
+  `dumpReasonableDecls.lean` unchanged. It imports `ApiDump.Core` for `parseArgs`, so CI runs
+  the probe's (b), a `lean --run` script importing the package, from the start. It writes no
+  `api.mathlib.jsonl` until a field goes there, deprecations' `al`.
+* **`dump.sh OUT_DIR ROOT…`** builds the package and runs both processes at once. It fails if
+  either process fails, or if `api.jsonl` or `imports.json` is missing. The optional
+  `api.mathlib.jsonl`, and the warning when the Mathlib script fails, come with `al`.
+* **`dumpReasonableDecls.lean` stays,** untouched but for a line pointing at `dump.sh`, until
+  *The switch*: mathlib4 calls it by name.
+* **The weekly smoke check,** `.github/workflows/apidump_smoke_check.yml`. While both dumpers
+  exist, it also runs `dumpReasonableDecls.lean --out-dir`, and fails unless the two
+  directories are the same bytes.
+
+**The analysis**, `apidiff/`:
+* **`core/reader.py` replaces `apiDump.py`,** with the same checks of untrusted input and the
+  same messages, which `tests/decls_diff` pins.
+  * It also reads `decls.txt`, in a directory without `api.jsonl` or as a bare file. That
+    gives a dump whose header lists `n` alone, with no module rows, and the reader says which
+    file a side came from.
+  * That path stays until step 5 (`CI_INTEGRATION.md`, *Step 5*). master's artifacts are kept
+    90 days, so the last with `decls.txt` expires around 2027-02-09.
+  * Merging `api.*.jsonl` stays, with its tests, as the reader's contract, though no dump has
+    such a file yet.
+* **The core: `core/fields.py`, `core/feature.py`, `core/engine.py`, `core/delta.py`.** They
+  bring every phase and slot, the pool, claims, links, facts and the check of their order.
+* **`core/policy.py` reads only the profile's `roots` and `features`.** `[policy]` comes with
+  the first finding, in deprecations. `[coverage]` and `[render]` come with 1b.
+* **`features/names.py` registers no field and one step.** `leftovers` lists every removed
+  declaration as `removed` and every added one as `added`, with nothing folded. Modules are
+  not classified.
+* **A field's spec is registered by the PR whose step first reads it.** So `k` and `m` are
+  dumped but not read until 1a, and the reader leaves them out of rows (`reduce_rows`). The
+  Lean/Python check of fields (*Code layout*) lists them as dumped ahead of their reader
+  until then.
+* **The delta keeps the plain name diff.** `names` holds every removed and every added
+  declaration, sorted, beside the items.
+  * The old section renders from `names`, never from items. So later steps that claim names
+    (`aux`, what Lean made, renames, deprecations) cannot change it before step 5 drops it.
+  * In PR 0 the items are the same names, by construction.
+* **The delta grows without a new schema.** It is made and read in one run and never stored,
+  so a later PR can add to it without bumping its schema.
+  * PR 0's delta has `schema`, `fields`, `counts`, `names`, `classes` (titles only), `items`,
+    `links` and `dropped`.
+  * The shape comes in 1a; count words, styles, coverage and the context in 1b.
+* **The CLI is `python3 -m apidiff compare BASE HEAD`,** which prints the delta. `render` and
+  `explain` come in 1b.
+
+**The rendering**:
+* **`render/view.py`** reads the delta's JSON, as in PR 1, even in one process.
+* **`render/namesdiff.py` (new) is the old section's format.** `render_override`, `sanitize`,
+  the 200-row cap and the 15-line `<details>` threshold move there from `declsDiff.py`
+  unchanged.
+* **Its sentences stay in the module,** not in the phrasebook: the section is frozen, and goes
+  in step 5.
+
+**`declsDiff.py`** becomes a thin wrapper, still the action's entry point, with the same flags
+and outputs.
+* It reads each side with the reader, runs the engine, and passes the delta's JSON through
+  `view.py`. From that it writes the section, `--diff-out` and `--counts-file`.
+* `--api-status` still compares the two headers, as today.
+* `action.yml` does not change.
+* `apiDump.py` is deleted, since nothing else imports it. `scripts/README.md` says where its
+  job went.
+
+**Tests:**
+* **`tests/decls_diff` keeps its assertions unchanged.**
+  * A test that imports what moved changes only its import: `compute_diff`, `read_decls`,
+    `render_override`, `sanitize`, and the two limits. Review checks this with `git diff` of
+    the directory.
+  * `test_api_dump.py`'s reader tests move to `tests/apidiff/test_apidiff_reader.py`,
+    beside PR 1's.
+  * Its `test_lean_and_python_agree` becomes a check that both dumpers list the same fields
+    and the reader's keys, until `dumpReasonableDecls.lean` goes.
+* **The test dump.** `tests/decls_diff/data/order-bounds-basic/api.jsonl` moves to
+  `tests/apidiff/data/` unchanged, so git shows a rename at 100%. The smoke check reads its
+  header. Each PR that adds a field records it again; 1b does so on PR 1's two roots.
+* **`tests/apidiff` gains tests for:**
+  * the reader's `decls.txt` path;
+  * the engine, with toy features for the phases and facts that names does not use;
+  * names' two classes;
+  * the delta's `names`.
+* **Workflows.** `test_decls_diff.yml`'s paths gain `apidiff/**`, since `declsDiff.py` now runs
+  it. `test_apidiff.yml` comes from PR 1.
+
+**Checked by:**
+* **The dump.** On all of `Mathlib`, on one mathlib4 commit, `dump.sh` writes `api.jsonl` and
+  `imports.json` as the same bytes as `dumpReasonableDecls.lean --out-dir`. Also, run at
+  mathlib4 `079459b1486` on `Mathlib.Order.Bounds.Basic`, `dump.sh` writes the test dump's
+  `api.jsonl` unchanged.
+* **The comparison and the section.**
+  * `tests/decls_diff` passes, as above.
+  * On all 31 recordings, written out as dump directories, `declsDiff.py`'s four outputs are
+    the same bytes before and after, with and without `--with-heading`. A new port check in
+    the prototype, `refactorCheck.py`, does this.
+* **Time and memory,** on hosted runners, from a `ci-dev/…` branch; ask before pushing it.
+  * `dump.sh` is measured against step 1's 22–31 s. Building the core, 2.2 s or 0.14 s when
+    built, is new.
+  * `declsDiff.py` on two dumps of all of `Mathlib` is measured against its 411 MB today.
+    Both baselines are in `FINDINGS.md`, *Steps 2a and 2b, split, on `Mathlib`*. The engine
+    makes a `same` link per kept name, where today's code takes a set difference. #101,
+    which loops over every kept name, took 546 MB on 2a's dumps.
+
+**What changes although no one sees it:**
+* how the dump runs, once mathlib4 switches: a build of the core, and two processes;
+* `declsDiff.py`'s time and memory, as above;
+* new CI in mathlib-ci: the smoke check, and `test_apidiff.yml`.
+
+**Its size** is an estimate: about half of PR 1's 3,736 lines, tests and workflows included,
+since the framework is most of PR 1. Reviewers see phases, slots and facts with one step
+between them. So the description says in a line each what the empty phases and slots are
+for, rather than linking here: a link is a last resort (the user, 2026-11-15).
+
+### The switch
+
+1. **mathlib4 calls `dump.sh`.** Once mathlib4's pin includes PR 0, a mathlib4 PR changes
+   `build_template.yml`'s *dump declarations and transitive-import counts* step to:
+
+   ```
+   "${CI_SCRIPTS_DIR}/pr_summary/dump.sh" "$RUNNER_TEMP/import-graph" Mathlib
+   ```
+
+   * The pin gets there by `update_dependencies.yml`, or the PR moves it itself.
+   * Nothing else changes: the step still runs in the background, and the artifact holds the
+     same files, as the same bytes.
+   * It needs PR 0's timing first. Its description says that the dump is the same bytes from
+     a new entry point, and that later dump changes are pin moves.
+2. **mathlib-ci deletes `dumpReasonableDecls.lean`,** once mathlib4's master calls `dump.sh`,
+   and not before, since the next pin move would bring the deletion in. The same PR drops the
+   smoke check's comparison of the two dumpers and that dumper's half of the Lean/Python
+   check.
+
+### PR 1, in three
+
+Each PR is cut from `api-fingerprint/core`, stacked on the one before, and checked by the
+prototype's port checks at the fields it has reached. None is wired up. The comment is the old
+section throughout, and `tests/decls_diff` passes unchanged on each. After 1c the code is PR
+1's as built, plus PR 0's own parts: the old section's format, `decls.txt`, and the wrapper.
+`git diff api-fingerprint/core` then shows only those.
+
+**1a. Names at `k` and `m`.** No dump change: PR 0 already dumps `k` and `m`.
+* What it adds:
+  * fields `k` and `m`;
+  * prepare's `kinds_changed`, which claims what Lean made for a type whose kind changed
+    with the type (`made_for`);
+  * the comparers `kind` and `moved`, on `same` links;
+  * in `leftovers`, a sub-declaration folded under its declaration (`ancestor_in`), and
+    deleted modules (`mod-removed`);
+  * the rollup, which makes a new module `mod-split` or `mod-added`;
+  * classes `kind`, `moved`, `mod-removed`, `mod-added` and `mod-split`, with their
+    components and the shape;
+  * the phrasebook's notes for names, which the port check compares.
+* **Modules need `mod` in both headers.** A side read from `decls.txt` has no module rows, so
+  the module steps need `mod` listed in both headers. Without that, a `decls.txt` base would
+  make every module new.
+* **Checked by** `enginePortCheck.py` with `FIELDS=n,mod,k,m`, against #101 on all 31
+  recordings. It must find the same items in the same classes, with the same notes, refs,
+  folded names, names Lean made, headings and shape.
+
+**1b. The new comment, with `l` and `src`.**
+* What it adds:
+  * **The dump:** `l` and `src` in `Names`, the gate (`l` is its first user, through
+    "declaration ranges"), the reader's location fields, and the test dump recorded again;
+  * **the delta:** the context (locations, each module's sides and `changed`, the modules
+    renamed), count words, styles and coverage;
+  * **the rendering:**
+    * `inline.py`, `links.py`, `markdown.py` and `text.py`;
+    * `styles.py`, with `list` and `by-module-pair`;
+    * the phrasebook's headline, shape and warning box;
+  * the profile's `[coverage]` and `[render]`;
+  * `render` and `explain` in the CLI.
+* **The headline.** At these fields it says "only names, modules and kinds are compared",
+  which is true from 1a on.
+* **Checked by:**
+  * `dumpPortCheck.py`: `l` and `src` against #99, on all of `Mathlib`;
+  * `renderPortCheck.py`, given a `FIELDS` option as `enginePortCheck.py` has. At `n`,
+    `mod`, `k` and `m`, with `l` and `src` dumped, its Markdown must equal `renderDelta.py`'s
+    on every recording, once the decided changes are made. It must also be equal with the
+    link limit lowered.
+
+**1c. `rs`.**
+* What it adds:
+  * **the dump:** `rs` in `Names`, with `loadExt` to read the matchers, and the gate's
+    "matchers";
+  * **the analysis:**
+    * the `aux` slot (`removed_aux`);
+    * `leftovers`' `aux` for an added name realised on demand;
+    * `moved`'s `aux` for one that moved;
+  * class `aux`, and the `noise` style.
+* **Checked by PR 1's own checks, at all of names' fields:** `dumpPortCheck.py`, and
+  `enginePortCheck.py` and `renderPortCheck.py` without `FIELDS`.
+
+### PR 1 as built
+
+On `api-fingerprint/core` (2026-11-19 and 20), from master `b712eb8`, local:
+* the dump half (`2c36934`);
+* the analysis half (`01e57c0`), with every phase's place in the engine;
+* the rendering (`8b218f9`), with `render` and `explain` in the CLI;
+* a weekly smoke check of `dump.sh` on mathlib4 master (`608d6f1`), in place of #99's. It
+  checks each file's header against the recorded test dump's.
+
+Four choices were made in building it, and they carry over to PR 0 and 1a to 1c:
+* **The relations' fold engine** is left for translations, its first user. Names' fold of
+  sub-declarations happens in `leftovers`, as #101's does.
+* **`dump.sh` fails unless `imports.json` is written,** as well as `api.jsonl`, since the
+  action's import report reads it. So a failure of the Mathlib script still fails the dump
+  while that script writes `imports.json`.
+* **Rendering reads the delta's JSON,** through `render/view.py`, even in one process. So
+  nothing it shows can come from anywhere else.
+* **The Markdown's escaping is its own module,** `render/inline.py`, which the styles and the
+  page both import.
+
 ### How a port is checked
 
+* **The refactor, PR 0:** the same bytes as master's code. That means the same dump files on
+  all of `Mathlib`, and the same four outputs of `declsDiff.py` on every recording.
+  `tests/decls_diff` passes with its assertions unchanged (*PR 0*).
 * **Dump:** on all of `Mathlib`, the new files' merged rows equal those of #99's dumper
   (`6d4d41a`) and 2b's (`0d29ef5`) for the PR's fields, row for row, on the same mathlib4
   commit. The test dump is checked the same way.
@@ -704,13 +970,20 @@ still lands first, in the same PR as its analysis.
 * the headline, when only some fields are compared, says what was compared where fewer were
   compared than not (*Configuration*). That is the first of question 6's cases.
 
+**Answered** by the user on 2026-11-21: PR 1 is split. PR 0 first rebuilds master's live code
+on the architecture, changing neither the dump, nor what is compared, nor the comment. The rest
+follows in small PRs (*The rework, in order*). The plan is written in detail now, and the
+building is left to later sessions. PR 0 replaces the code master runs, rather than sitting
+unwired beside it; that was the recommendation the user said yes to.
+
 **For the user:**
 
 1. *Answered: `dump.sh`.*
 2. **The core as a Lake package,** which keeps the reason behind *Why the Lean files have no
    Lake project* (*What stays compatible*).
 3. *Answered: `d` at version 2, with `dg`.*
-4. **The order of PRs, and what happens to #99 and #101** (*The rework, in order*).
+4. **What happens to #99 and #101** (*The rework, in order*). The order of PRs up to the
+   wiring is answered by question 8's split.
 5. **Comparers on `renamed` links.** Today nothing is compared across a rename, so a rename
    that also drops `@[simp]` or changes module says nothing about it. They are off in the
    first version, so that the output matches today's. Turning them on is a separate decision,
@@ -720,6 +993,13 @@ still lands first, in the same PR as its analysis.
    an `elif`; as two comparers it would report both. Each such case is decided as the port
    meets it, and listed in its PR.
 7. *Answered: mirrored trees.*
+8. **The split in detail** (*The rework, in order*). The split is the user's; its detail is
+   **proposed**, written 2026-11-21:
+   * what PR 0 holds and leaves out;
+   * the old section rendered from the delta's `names`;
+   * a field's spec registered by its first reader;
+   * the switch in two steps;
+   * 1a to 1c and their order.
 
 Unchanged by this plan, and still open in `STATUS.md`:
 * the wordings waiting for the user's confirmation: the generated classes, the headlines, the
@@ -728,36 +1008,37 @@ Unchanged by this plan, and still open in `STATUS.md`:
 
 ## Starting the implementation
 
-For the session that builds this:
+For the session that builds PR 0 (*The rework, in order*, *PR 0*):
 
-1. **Read** this plan, then `STATUS.md` (*Where it stands*, *To do*), then `DEVELOPING.md`
-   (*Committing*, *The shipped scripts*, *Gotchas*). The code to port is in the worktrees that
-   `STATUS.md`'s *Environment* lists:
-   * #99 in `.worktrees/api-dumper`;
-   * 2b in `.worktrees/api-hasher`;
-   * #101 in `.worktrees/api-comparator`;
-   * the prototype in this directory.
-2. **Run the probe,** which decides the Lean layout.
-   * **Set up:**
-     * A mathlib4 checkout with `Mathlib` built from the cache. `.worktrees/api-probe` will
-       do: check `git log -1`, and note that its `.lake/build` was removed, so it needs
-       `lake exe cache get` after a check of the disk (`STATUS.md`, *Environment*).
-     * A copy of `apiHasher`'s package, with a module that computes the Lean-core fields
-       using #99's dumper's own code (`declRow`'s reads, `EntryIndex`, `moduleRow`).
-   * **(a) The compiled read.** Its rows for those fields should equal #99's dumper's, first
-     on the test dump's roots (`Mathlib.Order.Bounds.Basic`, `Mathlib.Order.Defs.PartialOrder`)
-     and then on all of `Mathlib`. If they do, the core fields run compiled.
-   * **(b) Importing the package.** Try a `lean --run` script that imports both a Mathlib
-     module and one of the package's modules, under `lake env`, with the package's
-     `.lake/build/lib/lean` added to `LEAN_PATH`.
-     * If it runs, the project script shares the package's framework: one definition of which
-       declarations are dumped, and one header writer.
-     * If not, the project script repeats `isReasonable`, and the reader's check that its
-       names are among `api.jsonl`'s keeps the two in step.
-   * **Then report to the user before PR 1.** The layout depends on (a), and the open
-     questions above may have answers by then.
-3. **Branch** from mathlib-ci's master, fetched first, in a worktree under `.worktrees/`. Do
-   not build on `prototype/api-fingerprint`, which holds the plan and the prototype. Commit as
-   you go, as `DEVELOPING.md` says, and push only when asked.
-4. **Time on hosted runners only** (the user, 2026-11-15), from a `ci-dev/…` branch, and ask
+1. **Read** *The rework, in order*, then `STATUS.md` (*Where it stands*, *To do*), then
+   `DEVELOPING.md` (*Committing*, *The shipped scripts*, *Gotchas*). The rest of this plan is
+   for reference. The code:
+   * PR 1, which PR 0 and 1a to 1c are cut from, in `.worktrees/api-core`;
+   * master's `dumpReasonableDecls.lean`, `apiDump.py`, `declsDiff.py` and
+     `tests/decls_diff`, which PR 0 must reproduce;
+   * for the features later: #99 in `.worktrees/api-dumper`, 2b in `.worktrees/api-hasher`,
+     #101 in `.worktrees/api-comparator`, and the prototype in this directory.
+2. **The probe is done** (2026-11-19). Both (a), the compiled read, and (b), a `lean --run`
+   script importing the package, hold (*The probe that decides the Lean layout*).
+3. **Branch** from mathlib-ci's master, fetched first, in a worktree under `.worktrees/`, such
+   as `api-fingerprint/refactor` in `.worktrees/api-refactor`. Do not build on
+   `prototype/api-fingerprint`, which holds the plan and the prototype. Commit as you go, as
+   `DEVELOPING.md` says, and push only when asked.
+4. **Build PR 0 in three commits:**
+   1. the dump half: the package, the Mathlib script, `dump.sh`, and the smoke check
+      comparing the two dumpers;
+   2. the analysis: the reader with `decls.txt`, the core, names, the delta, and `compare`;
+   3. the old section's format and `declsDiff.py` as a wrapper, with `apiDump.py` deleted
+      and the tests moved.
+
+   `refactorCheck.py` goes in a fourth commit, on `prototype/api-fingerprint`.
+5. **Run PR 0's checks:**
+   * The dump on all of `Mathlib` uses `.worktrees/arch-master`, which has every olean at
+     mathlib4 `5f78f9ce46f`.
+   * The test dump at `079459b1486` needs a checkout there with
+     `Mathlib.Order.Bounds.Basic`'s oleans. Check the disk first (`STATUS.md`,
+     *Environment*).
+6. **Time on hosted runners only** (the user, 2026-11-15), from a `ci-dev/…` branch, and ask
    before pushing it.
+7. **Report to the user before opening PR 0.** Opening it, and the mathlib4 PR of the switch,
+   need the user's yes.

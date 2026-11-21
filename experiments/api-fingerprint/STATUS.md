@@ -7,7 +7,7 @@ in `DESIGN.md`, the evidence in `FINDINGS.md`,
 how to work on it in `DEVELOPING.md`, and each case study's story in its write-up,
 `data/case-studies/PR/README.md`.
 
-## Where it stands (2026-11-19)
+## Where it stands (2026-11-21)
 
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
@@ -22,8 +22,12 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   executable, and the project script can import the core's package. **PR 1, the core, is
   built** on `api-fingerprint/core`: its dump, analysis and rendering halves, and a weekly
   smoke check of `dump.sh`. Its dump equals #99's on all of `Mathlib` at names' fields, on
-  v4.37.0-rc1. Items 1, 1b and 2 below describe the code the rework ports and the PRs it
-  replaces. Their own next steps (#99's review, 2b's PR, #101 marked ready, the renderer's
+  v4.37.0-rc1. **PR 1 is to be split** (the user, 2026-11-21). First comes PR 0, which
+  rebuilds master's live code on the architecture with no visible change. Then mathlib4
+  switches to `dump.sh`, and three small PRs, 1a to 1c, add the rest of names and the new
+  comment. `ARCHITECTURE.md`, *The rework, in order*, has the plan in detail, for later
+  sessions to build. Items 1, 1b and 2 below describe the code the rework ports and the PRs
+  it replaces. Their own next steps (#99's review, 2b's PR, #101 marked ready, the renderer's
   PR) wait on the plan.
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
   #45710, as `7b1df80a1fe` on 2026-11-11, which moves the `get-mathlib-ci` pin to `42b31a4` and
@@ -61,6 +65,19 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
+
+## Answered by the user on 2026-11-21
+
+* **PR 1 is split.** The user asked whether PR 1 could be split into a PR 0 that changes
+  neither the data dumped, nor what is compared, nor the comment, and only refactors the
+  existing code to fit the architecture, with scaffolding for the rest. The answer proposed:
+  * PR 0 replaces master's live code rather than sitting unwired beside it;
+  * it is checked as the same bytes as master's dump and outputs, with `tests/decls_diff`'s
+    assertions unchanged.
+
+  The user said yes, and asked for the plan in detail, with the building left to later
+  sessions. The plan is `ARCHITECTURE.md`, *The rework, in order*. Its detail is
+  **proposed** (question 8 there): what PR 0 holds, the switch, and 1a to 1c.
 
 ## Answered by the user on 2026-11-19
 
@@ -195,11 +212,20 @@ before making it. Commit each item when it is done, with this file updated in th
     *The core compiled, and a project script that imports it*). At mathlib4 `5f78f9ce46f`
     (v4.37.0-rc1), the merged files equal #99's dump on names' fields, on 374,748 rows, and
     `imports.json` is the same bytes. Neither warned.
-  * **Next, for the user:** whether PR 1 is ready to open, and so the open questions it
-    depends on: the core as a Lake package (question 2) and the order of PRs, with what
-    happens to #99 and #101 (question 4). Before it opens, its time on hosted runners from a
-    `ci-dev/…` branch, which needs the user's yes to push. `run` in the CLI, which dumps each
-    side, comes after CI (`ARCHITECTURE.md`, *Running it locally*).
+  * **Not to be opened as it is: split** (the user, 2026-11-21; *Answered by the user on
+    2026-11-21*). The branch stays local, as what PR 0 and 1a to 1c are cut from.
+  * **Next: build PR 0** (`ARCHITECTURE.md`, *The rework, in order* and *Starting the
+    implementation*). It goes on a fresh branch from master, cut down from this branch's
+    files. It is checked as the same bytes as master's dump and `declsDiff.py`'s outputs.
+    Then the switch, 1a, 1b and 1c, each with its own check.
+  * **Still open for the user** (`ARCHITECTURE.md`, *Decisions and open questions*):
+    * the core as a Lake package (question 2);
+    * what happens to #99 and #101 (question 4);
+    * the split's detail (question 8).
+
+    Before PR 0 opens, its time on hosted runners from a `ci-dev/…` branch, which needs the
+    user's yes to push. `run` in the CLI, which dumps each side, comes after CI
+    (`ARCHITECTURE.md`, *Running it locally*).
   * **Left for the features that need them:** the `grouped-by-note` and `diffs` styles, the
     copies and `dsimp` decorations, the headlines of the other shapes, the "theorem proofs"
     coverage's sentence ("and no proof term either"), and the warning box's sentences, which
@@ -210,7 +236,8 @@ before making it. Commit each item when it is done, with this file updated in th
     run on all of `Mathlib` above. The probe and the dump half were first checked on
     v4.36.0-rc2 and v4.36.0.
 
-The probe and PR 1 are built; the wiring and the features are not. Until the plan is agreed,
+The probe and PR 1 are built; PR 0, the switch, 1a to 1c, the wiring and the features are
+not. Until the plan is agreed,
 items 1, 1b and 2 are kept as they are: their code is what the rework ports, and their
 branches are what each port is checked against.
 
@@ -985,6 +1012,15 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **2026-11-20: PR 1's smoke check** on `api-fingerprint/core` (`608d6f1`), in place of #99's.
   `dump.sh` on all of `Mathlib` at `5f78f9ce46f` (v4.37.0-rc1) equals #99's dump at names'
   fields (`dumpPortCheck.py`). PR 1 is built.
+* **2026-11-21: PR 1's split planned** (`ARCHITECTURE.md`, *The rework, in order*), on the
+  user's yes.
+  * **PR 0** rebuilds master's dumper, `apiDump.py` and `declsDiff.py` on the architecture.
+    It changes nothing anyone sees, and is checked as the same bytes as master's code.
+  * **The switch:** mathlib4 calls `dump.sh`, then `dumpReasonableDecls.lean` goes. Not
+    before, since `update_dependencies.yml` moves mathlib4's pin to mathlib-ci's `HEAD` by
+    itself.
+  * **1a to 1c** follow: names at `k` and `m`; the new comment with `l` and `src`; then `rs`.
+    Each is checked by the port checks at the fields it has reached.
 
 * **2026-11-20: #46167 and #46196 recorded**, from the user's runs of 2026-11-19 in
   `/private/tmp/46167` and `/private/tmp/46196`. Both PRs merged on 2026-11-19 with the
@@ -1131,7 +1167,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   * `.worktrees/arch-probe-ci`: this repository's `ci-dev/api-arch-probe`, pushed: #99's tip
     with the probe and its timing workflow. Not for merging; delete it once the user agrees.
   * `.worktrees/api-core`: this repository's `api-fingerprint/core`, PR 1 of the rework, from
-    master `b712eb8`. Local only.
+    master `b712eb8`. Local only. Not to be opened: PR 0 and 1a to 1c are cut from it.
+    `git fetch origin` failed with an access error on 2026-11-21; `origin/master` was last
+    fetched at `b712eb8`. Fetch before branching PR 0.
   * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2a's dumper PR,
     from master at `42b31a4`.
   * `.worktrees/api-comparator`: the comparator's 2a half, #101, on
