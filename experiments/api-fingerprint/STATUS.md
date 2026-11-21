@@ -56,7 +56,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  21 case-study recordings of 14 PRs, 468 tests. `demo/demo.html` is current; the published
+  21 case-study recordings of 14 PRs, 477 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
@@ -514,8 +514,9 @@ branches are what each port is checked against.
   decided. **Checked on a pair** 2026-11-20 (`45667/pair/`; *Log*): with the dumper's own
   hasher, `v` so taken moves for a change to the code. It does not move for a change only to
   a `match` pattern, which needs item 5's matcher change as well.
-* **The user's read of #45788's write-up** (2026-11-20, *Log*): not yet read by the user, and
-  its findings not yet pinned in `test_case_studies.py`. A reviewer asked the user on the PR,
+* **The user's read of #45788's write-up.** Its findings are pinned in `Test45788`
+  (2026-11-20, *Log*). Not yet confirmed with the user: the write-up's reading, and the two
+  proposals below and under item 5. A reviewer asked the user on the PR,
   on 2026-11-12, to run `fix-add-deprecations` on it (item 3); not answered there. Posting the
   report on the PR is the user's call.
 * **The `protected` warning's line where the alias is written in full** (from #45788;
@@ -1051,6 +1052,11 @@ What was made, briefly; the commits and the write-ups have the rest.
   pattern, nothing new. `shippedCheck.py`, `enginePortCheck.py` and `renderPortCheck.py`
   find all 35 recordings the same. No proof changed, so `proofsTouched.py` was not run.
   Tests pinning it are not written (item 4). 468 tests.
+* **2026-11-20: #45788's findings pinned** in `Test45788`, 9 tests: the counts and CI's
+  +174 −0; every alias plain, to its name capitalised but `eDist_nnDist`, stating the old
+  statement; the one item and the warning's line as it is; the field; the `export` probe's
+  rows; the 41 restatements, of which `Dilation.mkOfNNDistEq` is listed for its docstring
+  alone (the write-up said none was, corrected); no chain; steps 2a and 2b. 477 tests.
 
 ## Environment
 

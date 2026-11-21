@@ -1196,6 +1196,138 @@ def names_diff(d: Delta) -> tuple[int, int]:
     return len(set(d.head) - set(d.base)), len(set(d.base) - set(d.head))
 
 
+# #45788's old names that were `protected` at the base.
+PROTECTED_45788 = {"Continuous.nndist", "Filter.Tendsto.nndist", "IsometryClass.nndist_eq",
+                   "IsometryEquiv.nndist_eq", "UniformContinuous.nndist"}
+
+
+def exports(name: str) -> list[list[str]]:
+    """`45788/exportProbe.lean`'s output: for each `export` alias, its module, the alias, its
+    target, whether the target is a constant and whether it is deprecated."""
+    return [ln.split("\t") for ln in (CASES / "45788" / name).read_text().splitlines()]
+
+
+class Test45788:
+    """`chore: rename nndist to nnDist`, at `8c0fc72502a3`, the author's third such rename after
+    #45536 and #45735, recorded before any report was posted on it: 174 deprecations, and one
+    item, real, whose suggested line is an error where the alias is written
+    (`45788/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("45788")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        """CI's Lean diff of names says +174 −0, as this does; the docstrings are the rename in
+        prose."""
+        assert d.shape() == "mixed: deprecations + docstring changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "deprecated": 174, "doc": 3, "mod-doc": 3}
+        tiers = collections.Counter(it.tier for it in d.items["deprecated"])
+        assert tiers == {"T1s": 173, "T1": 1}
+        assert [(c, it.name) for c, it in d.warnings()] == [
+            ("deprecated", "UniformContinuous.nndist")]
+        assert names_diff(d) == (174, 0)
+        assert {it.name: it.note for it in d.items["doc"]} == dict.fromkeys(
+            ["BoxIntegral.Box.distortion", "Dilation.mkOfNNDistEq", "Dilation.ratio_unique"],
+            "reworded")
+
+    def test_every_alias_to_its_new_name(self, d: Delta) -> None:
+        """Each alias is plain and points at its name with `nndist` capitalised, but one:
+        commit 3's `eDist_nnDist`. Each target is new and states what the old name did. All
+        date from 2026-11-07, and the 12 that `to_additive` makes have the additive names they
+        had at the base."""
+        renamed = {it.name: d.head[it.name]["al"] for it in d.items["deprecated"]}
+        assert {al["k"] for al in renamed.values()} == {"plain"}
+        renamed = {n: al["of"] for n, al in renamed.items()}
+        assert {n: t for n, t in renamed.items() if t != n.replace("nndist", "nnDist")} == {
+            "edist_nndist": "eDist_nnDist"}
+        assert all(t in d.head and t not in d.base for t in renamed.values())
+        assert all(st(d.base[n]) == st(d.head[t]) for n, t in renamed.items())
+        assert {d.head[n]["dep"]["since"] for n in renamed} == {"2026-11-07"}
+        x = {n: d.head[n]["x"] for n in renamed if d.head[n].get("x")}
+        assert len(x) == 12 and x == {n: d.base[n]["x"] for n in renamed if d.base[n].get("x")}
+
+    def test_the_one_item(self, d: Delta) -> None:
+        """`UniformContinuous.nndist` lost `protected`; the other four old names that had it
+        kept it. The warning's line is the one for an alias inside its namespace, which is an
+        error where #45788 writes it, at the root under its full name
+        (`45788/aliasRoot.lean`). Pinned as it is until the proposed wording is decided."""
+        dep = {it.name: it for it in d.items["deprecated"]}
+        was = {n for n in dep if d.base[n]["p"]}
+        assert was == PROTECTED_45788
+        assert {n for n in was if not d.head[n]["p"]} == {"UniformContinuous.nndist"}
+        assert d.head["UniformContinuous.nnDist"]["p"]
+        assert [n for n, it in dep.items() if it.warn] == ["UniformContinuous.nndist"]
+        assert dep["UniformContinuous.nndist"].warn == (
+            "no longer `protected`, so `open UniformContinuous` now brings `nndist` into "
+            "scope; write `protected alias nndist := UniformContinuous.nnDist`")
+
+    def test_the_field(self, d: Delta) -> None:
+        """`NNDist.nndist`, the field, is now a plain alias of the field `NNDist.nnDist`: a
+        `def` on both sides, a projection and then an alias, with one type hash, so T1, the one
+        deprecation whose type mentions nothing renamed."""
+        b, h, new = d.base["NNDist.nndist"], d.head["NNDist.nndist"], d.head["NNDist.nnDist"]
+        assert (b["k"], h["k"], new["k"]) == ("def", "def", "def")
+        assert b["t"] == h["t"] == new["t"]
+        assert h["al"] == {"k": "plain", "of": "NNDist.nnDist"}
+        assert next(it.tier for it in d.items["deprecated"] if it.name == "NNDist.nndist") == "T1"
+
+    def test_the_export_no_dump_sees(self) -> None:
+        """The root `nndist` is `export NNDist (nndist)`, an alias in `aliasExtension`, which
+        the dumper does not read. At the head it points at the deprecated alias, and the new
+        export at the new field. `Mathlib` at `5f78f9ce46f` has 384 such aliases from 135
+        modules, 245 at the root, 3 to a deprecated constant."""
+        head = {r[1]: r[2:] for r in exports("45788.head.exports.tsv")}
+        assert head["nndist"] == ["NNDist.nndist", "true", "true"]
+        assert head["nnDist"] == ["NNDist.nnDist", "true", "false"]
+        rows = exports("master-5f78f9c.exports.tsv")
+        assert (len(rows), len({r[0] for r in rows})) == (384, 135)
+        assert sum("." not in r[1] for r in rows) == 245
+        assert all(r[3] == "true" for r in rows)
+        assert sorted(r[1] for r in rows if r[4] == "true") == [
+            "enorm", "nnnorm", "specializes_symmetric"]
+
+    def test_restatements_rightly_not_listed(self, d: Delta) -> None:
+        """41 declarations whose `t` moved and whose `semhash` statement held: 15 that mention
+        `nndist` under names of their own, and 13 theorems #45536 already named with `nnDist`,
+        with the 13 aliases it deprecated for them. `te` moved for all 41, so step 2b holds
+        them back too. None is listed for its statement; `Dilation.mkOfNNDistEq` is listed for
+        its docstring."""
+        t1s = {n for n, _ in d.tiers["T1s"]}
+        older = {n for n in t1s if d.base[n].get("dep")}
+        targets = {d.base[n]["dep"]["to"] for n in older}
+        assert (len(t1s), len(older), len(targets)) == (41, 13, 13) and targets < t1s
+        own = t1s - older - targets
+        assert len(own) == 15
+        assert {"dist_le_coe", "Dilation.mkOfNNDistEq", "lipschitzWith_lineMap"} < own
+        assert all(d.base[n]["te"] != d.head[n]["te"] for n in t1s)
+        listed = {(c, it.name) for c, its in d.items.items() for it in its if it.name in t1s}
+        assert listed == {("doc", "Dilation.mkOfNNDistEq")}
+
+    def test_no_deprecation_chain(self, d: Delta) -> None:
+        """The older deprecations keep their targets, as the description's "except in existing
+        deprecations" intends, and none points at a name this PR deprecates."""
+        new = {it.name for it in d.items["deprecated"]}
+        older = [n for n in d.base if d.base[n].get("dep") and n in d.head]
+        assert len(older) == 13
+        assert all(d.head[n]["dep"] == d.base[n]["dep"] for n in older)
+        assert not {d.head[n]["dep"]["to"] for n in older} & new
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, d: Delta, step: str) -> None:
+        """Both list what every field does, the item included, since the `protected` check reads
+        only `p`. Only `semhash` sees through the rename: at 2a no deprecation has a tier, and
+        at 2b only the field has one."""
+        s = step_run(CASES / "45788" / "45788", "2026-11-19", step)
+        assert {c: len(its) for c, its in s.items.items() if its} == {
+            "deprecated": 174, "doc": 3, "mod-doc": 3}
+        assert [(c, it.name, it.warn) for c, it in s.warnings()] == [
+            (c, it.name, it.warn) for c, it in d.warnings()]
+        tiers = collections.Counter(it.tier for it in s.items["deprecated"])
+        assert tiers == ({"T?": 174} if step == "2a" else {"T?": 173, "T1": 1})
+
+
 PROTECTED_WARNING = ("no longer `protected`, so `open LipschitzWith` now brings `subtype_val` "
                      "into scope; write `protected alias subtype_val := "
                      "LipschitzWith.subtypeVal`")

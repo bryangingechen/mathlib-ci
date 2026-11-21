@@ -119,8 +119,9 @@ is a dumper change at the names' fields. Not measured: how often a PR changes an
 
 ## Rightly not listed
 
-41 declarations whose type hash moved and whose `semhash` statement did not. None is listed,
-and none should be:
+41 declarations whose type hash moved and whose `semhash` statement did not. None is listed
+for its statement, and none should be. `Dilation.mkOfNNDistEq` is listed, for its docstring
+alone, one of the 3:
 
 * **15 that mention `nndist` and keep their names**, such as `dist_le_coe`,
   `Dilation.mkOfNNDistEq` and `lipschitzWith_lineMap`.
