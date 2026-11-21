@@ -25,8 +25,11 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   v4.37.0-rc1. **PR 1 is to be split** (the user, 2026-11-21). First comes PR 0, which
   rebuilds master's live code on the architecture with no visible change. Then mathlib4
   switches to `dump.sh`, and three small PRs, 1a to 1c, add the rest of names and the new
-  comment. `ARCHITECTURE.md`, *The rework, in order*, has the plan in detail, for later
-  sessions to build. Items 1, 1b and 2 below describe the code the rework ports and the PRs
+  comment. `ARCHITECTURE.md`, *The rework, in order*, has the plan in detail. **PR 0 is
+  built** (2026-11-21) on `api-fingerprint/refactor`, local, in three commits: its dump is
+  the same bytes as master's on all of `Mathlib`, and `declsDiff.py`'s outputs are the same
+  bytes on all 35 recordings (`refactorCheck.py`). Its time on hosted runners is next, then
+  the user's read before it opens (item 0). Items 1, 1b and 2 below describe the code the rework ports and the PRs
   it replaces. Their own next steps (#99's review, 2b's PR, #101 marked ready, the renderer's
   PR) wait on the plan.
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
@@ -214,17 +217,12 @@ before making it. Commit each item when it is done, with this file updated in th
     `imports.json` is the same bytes. Neither warned.
   * **Not to be opened as it is: split** (the user, 2026-11-21; *Answered by the user on
     2026-11-21*). The branch stays local, as what PR 0 and 1a to 1c are cut from.
-  * **Next: build PR 0** (`ARCHITECTURE.md`, *The rework, in order* and *Starting the
-    implementation*). It goes on a fresh branch from master, cut down from this branch's
-    files. It is checked as the same bytes as master's dump and `declsDiff.py`'s outputs.
-    Then the switch, 1a, 1b and 1c, each with its own check.
   * **Still open for the user** (`ARCHITECTURE.md`, *Decisions and open questions*):
     * the core as a Lake package (question 2);
     * what happens to #99 and #101 (question 4);
     * the split's detail (question 8).
 
-    Before PR 0 opens, its time on hosted runners from a `ci-dev/…` branch, which needs the
-    user's yes to push. `run` in the CLI, which dumps each side, comes after CI
+    `run` in the CLI, which dumps each side, comes after CI
     (`ARCHITECTURE.md`, *Running it locally*).
   * **Left for the features that need them:** the `grouped-by-note` and `diffs` styles, the
     copies and `dsimp` decorations, the headlines of the other shapes, the "theorem proofs"
@@ -235,8 +233,33 @@ before making it. Commit each item when it is done, with this file updated in th
   * **Tested on v4.37.0-rc1,** which mathlib4 master is on since 2026-11-19 18:29 UTC, by the
     run on all of `Mathlib` above. The probe and the dump half were first checked on
     v4.36.0-rc2 and v4.36.0.
+* **PR 0, the refactor: built** (2026-11-21) on `api-fingerprint/refactor`, from master
+  `b712eb8`, in `.worktrees/api-refactor`. Not pushed. `ARCHITECTURE.md`, *PR 0 as built*,
+  lists what it holds and the choices made in building it.
+  * **The dump half,** `71e4993`: the package writing `k` and `m`, `apidumpMathlib.lean`
+    writing `imports.json`, `dump.sh`, and the smoke check comparing the two dumpers. On all
+    of `Mathlib` at mathlib4 `5f78f9ce46f`, `dump.sh` and `dumpReasonableDecls.lean
+    --out-dir` write `api.jsonl` and `imports.json` as the same bytes; at `079459b1486`,
+    `dump.sh` writes the test dump's `api.jsonl` unchanged. The smoke check's steps, run by
+    hand, pass, and fail on three broken copies.
+  * **The analysis,** `8ca32e2`: the reader with `decls.txt`, the core, names with `removed`
+    and `added`, the delta with `names`, and `compare`. The test dump moves to
+    `tests/apidiff/data/`.
+  * **The wrapper,** `c758698`: `render/namesdiff.py`, `render/view.py`, `declsDiff.py` over
+    `apidiff`, `apiDump.py` deleted and its tests moved. `tests/decls_diff`'s assertions are
+    unchanged. 171 tests pass.
+  * **Checked** by `refactorCheck.py` (this directory): on all 35 recordings, on four layouts
+    of the dump directories, with and without `--with-heading`, and on seven edge cases,
+    master's `declsDiff.py` and PR 0's write the same files, exit codes and messages, byte
+    for byte: 294 runs of each. It finds four recordings differing when the cap is lowered.
+  * **Time and memory, locally only** (Python 3.15): on two dumps of all of `Mathlib`,
+    `declsDiff.py` 1.8 s and 476 MB, against master's 1.1 s and 409 MB. `dump.sh` 120 s
+    against 127 s on all of `Mathlib`, on a laptop, so not a measure of CI.
+  * **Next:** time `dump.sh` and `declsDiff.py` on hosted runners from a `ci-dev/…` branch,
+    which needs the user's yes to push. Then report to the user; opening PR 0 needs their
+    yes. Then the switch, 1a, 1b and 1c, each with its own check.
 
-The probe and PR 1 are built; PR 0, the switch, 1a to 1c, the wiring and the features are
+The probe, PR 1 and PR 0 are built; the switch, 1a to 1c, the wiring and the features are
 not. Until the plan is agreed,
 items 1, 1b and 2 are kept as they are: their code is what the rework ports, and their
 branches are what each port is checked against.
@@ -1131,6 +1154,12 @@ What was made, briefly; the commits and the write-ups have the rest.
   LinearIsometry`. The warning's line is right for each. #45536's author fixed all 7 there,
   qualifying the target (`protected alias nnnorm_map := LinearIsometry.nnNorm_map`, at
   `2b37ec6`), as #45735's did its 2 (`f4060b5`).
+* **2026-11-21: PR 0 built** on `api-fingerprint/refactor` (`71e4993`, `8ca32e2`,
+  `c758698`), cut from PR 1: `dump.sh` and the package at `k` and `m`, the reader with
+  `decls.txt`, the core, names listing `removed` and `added`, the old section rendered from
+  the delta's `names`, and `declsDiff.py` as a wrapper. The same bytes as master's dump on all
+  of `Mathlib`, and as master's `declsDiff.py` on all 35 recordings (`refactorCheck.py`, 294
+  runs). 171 tests in mathlib-ci's two suites.
 
 ## Environment
 
@@ -1170,6 +1199,13 @@ What was made, briefly; the commits and the write-ups have the rest.
     master `b712eb8`. Local only. Not to be opened: PR 0 and 1a to 1c are cut from it.
     `git fetch origin` failed with an access error on 2026-11-21; `origin/master` was last
     fetched at `b712eb8`. Fetch before branching PR 0.
+  * `.worktrees/api-refactor`: this repository's `api-fingerprint/refactor`, PR 0 of the
+    rework, from master `b712eb8` (fetched 2026-11-21 over HTTPS with `gh`'s credentials).
+    Local only. Its `apidump/.lake` holds the package built on v4.37.0-rc1.
+  * `.worktrees/refactor-testdump`, at this repository's root: a **mathlib4** worktree made
+    2026-11-21 at `079459b1486` (the test dump's commit, v4.36.0-rc2), with
+    `Mathlib.Order.Bounds.Basic`'s cone of oleans, a 1.1 GB `.lake`. Its `cache get` ran with
+    `MATHLIB_CACHE_DIR` in the session's scratchpad.
   * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2a's dumper PR,
     from master at `42b31a4`.
   * `.worktrees/api-comparator`: the comparator's 2a half, #101, on
@@ -1188,7 +1224,8 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1, v4.36.0-rc2 and v4.36.0 (built by the user's #46196 run). Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 31 GB free on 2026-11-20, after #45788's run; 37 GB before it.
+* **Disk:** 29 GB free on 2026-11-21, after PR 0's checks and `refactor-testdump`'s 1.1 GB.
+  Before that: 31 GB free on 2026-11-20, after #45788's run; 37 GB before it.
   Before that: 40 GB free on 2026-11-20, after #45667's run.
   Before that: 42 GB free on 2026-11-20, after `.worktrees/arch-master`'s 6.9 GB; 51 GB before
   it. `~/.cache/mathlib` was 0.7 GB, emptied by something outside this work.

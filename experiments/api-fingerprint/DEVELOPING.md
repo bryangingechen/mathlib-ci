@@ -67,6 +67,9 @@ tests in `tests/decls_diff/`.
   `../../.venv/bin/python` from a worktree.
 * **After changing the shipped comparator, or the prototype's at step 2a,** run
   `shippedCheck.py`: the two must classify every recording alike on 2a's fields.
+* **After changing PR 0's `declsDiff.py` or `apidiff`** (`.worktrees/api-refactor`), run
+  `refactorCheck.py`: on every recording, its `declsDiff.py` must write what master's does,
+  byte for byte.
 * **After changing the dumper's fields, record the test dump again.** Run the dumper with
   `--out-dir` on `Mathlib.Order.Bounds.Basic Mathlib.Order.Defs.PartialOrder` (the second for
   a structure) and copy `api.jsonl` into `tests/decls_diff/data/order-bounds-basic/`.

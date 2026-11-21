@@ -836,6 +836,43 @@ since the framework is most of PR 1. Reviewers see phases, slots and facts with 
 between them. So the description says in a line each what the empty phases and slots are
 for, rather than linking here: a link is a last resort (the user, 2026-11-15).
 
+### PR 0 as built
+
+On `api-fingerprint/refactor` (2026-11-21), from master `b712eb8`, local, in three commits as
+planned: the dump half (`71e4993`), the analysis (`8ca32e2`), and the wrapper (`c758698`).
+`refactorCheck.py` is in this directory. Its size: 2,623 lines added and 508 deleted, in 40
+files, against PR 1's 3,736 added; tests and workflows are 1,145 of the added. Most of the
+deletions are `apiDump.py` and its tests, moved.
+
+It was checked as planned (`STATUS.md`, item 0), but on 35 recordings, not 31: four case
+studies were recorded since the plan was written. Time on hosted runners is still to come.
+
+Choices made in building it, which carry over to 1a to 1c:
+* **Summarise is the engine's own end, not a feature phase.** `PHASES` ends at fold; the
+  summarise phase and `Feature.summary`, whose only job is coverage, come with coverage in 1b.
+  Every slot is there, each with a line in `core/feature.py` saying what it is for.
+* **What a later field or finding needs comes with it.**
+  * `Finding` has no `severity` until `[policy]`.
+  * `Cls` is a key, a title and a rank. Components come with the shape in 1a, count words and
+    style in 1b, and `fuller` with the fields it names.
+  * `Field` has no `location` until `l` and `src` in 1b, so `Run._same` compares whole rows,
+    reduced to the fields compared.
+  * `fields.py` has only `is_str` and `is_empty`; each other check comes with its field.
+* **The reader's entry point is `read_dump`.** It reads a directory's `api.jsonl`, merging
+  the others (`read_api`), or else its `decls.txt` (`read_names`). A lone file is read by its
+  suffix: `*.jsonl` is an API dump, any other a list of names. `Dump.source` says which.
+  `apiDump.comparable_fields` is `shared_fields`, beside `comparable`.
+* **`declsDiff.py` keeps its own choice of file,** so its messages are unchanged: it calls
+  `read_dump` on a directory with `api.jsonl`, and `read_names` on a `decls.txt` it has
+  checked. One output changed, on an input no dumper writes: a `decls.txt` that is not UTF-8
+  is refused with a message where it raised before.
+* **`compute_diff` and `read_decls` moved too,** to `render/namesdiff.py` and the reader, so
+  `test_diff.py` changes only its import. The section's rows are `compute_diff` of the
+  delta's removed and added names, which share none.
+* **The test dump moved in the second commit,** with the reader. The smoke check runs on its
+  one root, `Mathlib.Order.Bounds.Basic`, and reads the dump with the reader.
+* **The view is built from `Delta.to_json()`** in the same process, without writing it out.
+
 ### The switch
 
 1. **mathlib4 calls `dump.sh`.** Once mathlib4's pin includes PR 0, a mathlib4 PR changes
