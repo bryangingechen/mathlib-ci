@@ -56,7 +56,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  19 case-study recordings of 12 PRs, 450 tests. `demo/demo.html` is current; the published
+  21 case-study recordings of 14 PRs, 468 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
@@ -514,6 +514,19 @@ branches are what each port is checked against.
   decided. **Checked on a pair** 2026-11-20 (`45667/pair/`; *Log*): with the dumper's own
   hasher, `v` so taken moves for a change to the code. It does not move for a change only to
   a `match` pattern, which needs item 5's matcher change as well.
+* **The user's read of #45788's write-up** (2026-11-20, *Log*): not yet read by the user, and
+  its findings not yet pinned in `test_case_studies.py`. A reviewer asked the user on the PR,
+  on 2026-11-12, to run `fix-add-deprecations` on it (item 3); not answered there. Posting the
+  report on the PR is the user's call.
+* **The `protected` warning's line where the alias is written in full** (from #45788;
+  `data/case-studies/45788/README.md`, *The one item*). The warning writes
+  `protected alias nndist := UniformContinuous.nnDist`, right inside
+  `namespace UniformContinuous`, as on #45865. #45788 writes the alias at the root under its
+  full name, where that line is an error ("protected declarations must be in a namespace");
+  there it is `protected alias UniformContinuous.nndist := …`, wrong inside the namespace.
+  The dumps cannot tell which applies. **Proposed, not decided:** "write `protected` before
+  `alias`", or both lines. It reverses part of the user's 2026-11-15 decision that the warning
+  writes the whole line, so the user decides. #101's comparator has the same text.
 * **A toolchain bump at library scale** (from #46167; not measured). CI compares all of
   `Mathlib` on a bump. On #46167's 31 touched modules the new Lean moved one body and realised
   53 auxiliary declarations. **Proposed:** dump all of `Mathlib` at master just before and at
@@ -624,6 +637,14 @@ a mathlib-ci PR and a version bump of its field.
   PR that changes `lean-toolchain` or `lake-manifest.json`. Not decided;
 * **The Lean version in the dump's header** (from #46167), so the comparator can say when the
   two sides were dumped by different Leans. Small. Not decided;
+* **`export` aliases** (from #45788; `data/case-studies/45788/README.md`, *The field, and the
+  `export` no dump sees*). `export NNDist (nndist)` makes the root `nndist`, which the library
+  writes, an alias in `aliasExtension`, not a declaration, and the dumper does not read it.
+  #45788 keeps it, pointed at the deprecated `NNDist.nndist`, which is right; had it dropped
+  it, every bare `nndist` would break and no row would differ. `Mathlib` at `5f78f9ce46f` has
+  384 such aliases from 135 modules, 245 of them root names (`algebraMap`, `mul_smul`, `gcd`,
+  …), 3 to a deprecated constant. **Proposed, not decided:** a row for each, at the names'
+  fields. Not measured: how often a PR changes one;
 * **`semhash`'s proofs resolved as the dumper's are** (#46072). `pf` resolves a cited constant
   through its `pi`, and `pi` a `_proof_n` through its statement, which depends on how the
   proof was written, so 5 of #46072's 6 proofs changed are theorems no line touched. **Proposed:**
@@ -1018,6 +1039,18 @@ What was made, briefly; the commits and the write-ups have the rest.
   `_unsafe_rec`s with exactly the PR's 5 moved; `TestUnsafeRecPair`, 7 tests, the write-up's
   table column by column, no other field moved with any of the three dumpers, the patterns in
   the matcher, and the probe on the pair. 467 tests.
+* **2026-11-20: #45788 recorded** (`chore: rename nndist to nnDist`, open, from a fork, by
+  #45536's and #45735's author; `8c0fc72`, 64 modules, 242 s, with `semhash`). 174
+  deprecations, each to the new name and stating the old statement (173 T1s, the field
+  `NNDist.nndist` T1), 6 docstrings in prose, and 1 item, real: `UniformContinuous.nndist`
+  lost `protected`, while its two neighbours kept it. The warning's suggested line is an error
+  where the PR writes the alias, at the root in full (item 4, proposed). The root `nndist`
+  comes from `export NNDist (nndist)`, which no dump sees; the PR keeps it, rightly, and
+  `Mathlib` has 384 such aliases (item 5, proposed). 41 restatements rightly not listed. No
+  deprecation chain. Steps 2a and 2b list the same, item included. `renameChains.py`: one
+  pattern, nothing new. `shippedCheck.py`, `enginePortCheck.py` and `renderPortCheck.py`
+  find all 35 recordings the same. No proof changed, so `proofsTouched.py` was not run.
+  Tests pinning it are not written (item 4). 468 tests.
 
 ## Environment
 
@@ -1039,6 +1072,9 @@ What was made, briefly; the commits and the write-ups have the rest.
     v4.36.0-rc2), with a 1.3 GB `.lake/build` after it. That run's `cache get` used a
     `MATHLIB_CACHE_DIR` in the session's scratchpad, 159 MB, so `~/.cache/mathlib` was not
     touched.
+    **Moved 2026-11-20 by #45788's run** to `8c0fc72502a` (#45788's head, from the fork,
+    v4.36.0), with a 2.6 GB `.lake/build` after it. Its `cache get` too used a scratchpad
+    `MATHLIB_CACHE_DIR`, 232 MB.
   * `.worktrees/arch-probe`, at this repository's root: a **mathlib4** worktree for the
     architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
     has the oleans of the probe's 14 roots' cones only, all of them already in
@@ -1070,7 +1106,8 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1, v4.36.0-rc2 and v4.36.0 (built by the user's #46196 run). Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 40 GB free on 2026-11-20, after #45667's run.
+* **Disk:** 31 GB free on 2026-11-20, after #45788's run; 37 GB before it.
+  Before that: 40 GB free on 2026-11-20, after #45667's run.
   Before that: 42 GB free on 2026-11-20, after `.worktrees/arch-master`'s 6.9 GB; 51 GB before
   it. `~/.cache/mathlib` was 0.7 GB, emptied by something outside this work.
   Before that: 3.5 GB free on 2026-11-19, after the probe, against 4.1 GB before it; it was

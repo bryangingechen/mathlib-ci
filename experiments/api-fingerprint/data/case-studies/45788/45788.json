@@ -1,0 +1,1609 @@
+{
+ "sha": "8c0fc72502a302a81525dbee4041dbfc59aa881e",
+ "shape": "mixed: deprecations + docstring changes",
+ "shape_key": "mixed",
+ "headline": "174 deprecations; 3 docstring changes; 3 module docstring changes.",
+ "declarations": {
+  "base": 222,
+  "head": 396
+ },
+ "classes": {
+  "deprecated": [
+   {
+    "name": "AddOpposite.nndist_op",
+    "note": "alias → AddOpposite.nnDist_op (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "AddOpposite.nnDist_op"
+    ]
+   },
+   {
+    "name": "AddOpposite.nndist_unop",
+    "note": "alias → AddOpposite.nnDist_unop (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "AddOpposite.nnDist_unop"
+    ]
+   },
+   {
+    "name": "AffineIsometry.nndist_map",
+    "note": "alias → AffineIsometry.nnDist_map (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "AffineIsometry.nnDist_map"
+    ]
+   },
+   {
+    "name": "AntilipschitzWith.le_mul_nndist",
+    "note": "alias → AntilipschitzWith.le_mul_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "AntilipschitzWith.le_mul_nnDist"
+    ]
+   },
+   {
+    "name": "AntilipschitzWith.mul_le_nndist",
+    "note": "alias → AntilipschitzWith.mul_le_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "AntilipschitzWith.mul_le_nnDist"
+    ]
+   },
+   {
+    "name": "AntilipschitzWith.of_le_mul_nndist",
+    "note": "alias → AntilipschitzWith.of_le_mul_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "AntilipschitzWith.of_le_mul_nnDist"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.apply_le_nndist_zero",
+    "note": "alias → BoundedContinuousFunction.apply_le_nnDist_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "BoundedContinuousFunction.apply_le_nnDist_zero"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nndist_coe_le_nndist",
+    "note": "alias → BoundedContinuousFunction.nnDist_coe_le_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "BoundedContinuousFunction.nnDist_coe_le_nnDist"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nndist_eq",
+    "note": "alias → BoundedContinuousFunction.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "BoundedContinuousFunction.nnDist_eq"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nndist_eq_iSup",
+    "note": "alias → BoundedContinuousFunction.nnDist_eq_iSup (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "BoundedContinuousFunction.nnDist_eq_iSup"
+    ]
+   },
+   {
+    "name": "BoundedContinuousFunction.nndist_set_exists",
+    "note": "alias → BoundedContinuousFunction.nnDist_set_exists (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "BoundedContinuousFunction.nnDist_set_exists"
+    ]
+   },
+   {
+    "name": "BoxIntegral.Box.nndist_le_distortion_mul",
+    "note": "alias → BoxIntegral.Box.nnDist_le_distortion_mul (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "BoxIntegral.Box.nnDist_le_distortion_mul"
+    ]
+   },
+   {
+    "name": "Complex.nndist_conj_comm",
+    "note": "alias → Complex.nnDist_conj_comm (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Complex.nnDist_conj_comm"
+    ]
+   },
+   {
+    "name": "Complex.nndist_conj_conj",
+    "note": "alias → Complex.nnDist_conj_conj (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Complex.nnDist_conj_conj"
+    ]
+   },
+   {
+    "name": "Complex.nndist_conj_self",
+    "note": "alias → Complex.nnDist_conj_self (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Complex.nnDist_conj_self"
+    ]
+   },
+   {
+    "name": "Complex.nndist_of_im_eq",
+    "note": "alias → Complex.nnDist_of_im_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Complex.nnDist_of_im_eq"
+    ]
+   },
+   {
+    "name": "Complex.nndist_of_re_eq",
+    "note": "alias → Complex.nnDist_of_re_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Complex.nnDist_of_re_eq"
+    ]
+   },
+   {
+    "name": "Complex.nndist_self_conj",
+    "note": "alias → Complex.nnDist_self_conj (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Complex.nnDist_self_conj"
+    ]
+   },
+   {
+    "name": "Congruent.nndist_eq",
+    "note": "alias → Congruent.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Congruent.nnDist_eq"
+    ]
+   },
+   {
+    "name": "Congruent.of_nndist_eq",
+    "note": "alias → Congruent.of_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Congruent.of_nnDist_eq"
+    ]
+   },
+   {
+    "name": "Congruent.of_pairwise_nndist_eq",
+    "note": "alias → Congruent.of_pairwise_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Congruent.of_pairwise_nnDist_eq"
+    ]
+   },
+   {
+    "name": "Congruent.pairwise_nndist_eq",
+    "note": "alias → Congruent.pairwise_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Congruent.pairwise_nnDist_eq"
+    ]
+   },
+   {
+    "name": "Continuous.nndist",
+    "note": "alias → Continuous.nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Continuous.nnDist"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.nndist_le_opNNNorm",
+    "note": "alias → ContinuousLinearMap.nnDist_le_opNNNorm (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "ContinuousLinearMap.nnDist_le_opNNNorm"
+    ]
+   },
+   {
+    "name": "ContinuousMap.nndist_eq_iSup",
+    "note": "alias → ContinuousMap.nnDist_eq_iSup (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "ContinuousMap.nnDist_eq_iSup"
+    ]
+   },
+   {
+    "name": "Dilation.mk_coe_of_nndist_eq",
+    "note": "alias → Dilation.mk_coe_of_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Dilation.mk_coe_of_nnDist_eq"
+    ]
+   },
+   {
+    "name": "Dilation.nndist_eq",
+    "note": "alias → Dilation.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Dilation.nnDist_eq"
+    ]
+   },
+   {
+    "name": "Dilation.ratio_unique_of_nndist_ne_zero",
+    "note": "alias → Dilation.ratio_unique_of_nnDist_ne_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Dilation.ratio_unique_of_nnDist_ne_zero"
+    ]
+   },
+   {
+    "name": "EuclideanSpace.nndist_eq",
+    "note": "alias → EuclideanSpace.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "EuclideanSpace.nnDist_eq"
+    ]
+   },
+   {
+    "name": "Filter.Tendsto.nndist",
+    "note": "alias → Filter.Tendsto.nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Filter.Tendsto.nnDist"
+    ]
+   },
+   {
+    "name": "Fin.nndist_insertNth_insertNth",
+    "note": "alias → Fin.nnDist_insertNth_insertNth (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Fin.nnDist_insertNth_insertNth"
+    ]
+   },
+   {
+    "name": "Finsupp.nndist_def",
+    "note": "alias → Finsupp.nnDist_def (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Finsupp.nnDist_def"
+    ]
+   },
+   {
+    "name": "Hamming.nndist_eq_hammingDist",
+    "note": "alias → Hamming.nnDist_eq_hammingDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Hamming.nnDist_eq_hammingDist"
+    ]
+   },
+   {
+    "name": "HolderOnWith.nndist_le",
+    "note": "alias → HolderOnWith.nnDist_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "HolderOnWith.nnDist_le"
+    ]
+   },
+   {
+    "name": "HolderOnWith.nndist_le_of_le",
+    "note": "alias → HolderOnWith.nnDist_le_of_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "HolderOnWith.nnDist_le_of_le"
+    ]
+   },
+   {
+    "name": "HolderWith.nndist_le",
+    "note": "alias → HolderWith.nnDist_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "HolderWith.nnDist_le"
+    ]
+   },
+   {
+    "name": "HolderWith.nndist_le_of_le",
+    "note": "alias → HolderWith.nnDist_le_of_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "HolderWith.nnDist_le_of_le"
+    ]
+   },
+   {
+    "name": "Inseparable.nndist_eq_zero",
+    "note": "alias → Inseparable.nnDist_eq_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Inseparable.nnDist_eq_zero"
+    ]
+   },
+   {
+    "name": "Isometry.nndist_eq",
+    "note": "alias → Isometry.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Isometry.nnDist_eq"
+    ]
+   },
+   {
+    "name": "Isometry.of_nndist_eq",
+    "note": "alias → Isometry.of_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Isometry.of_nnDist_eq"
+    ]
+   },
+   {
+    "name": "IsometryClass.nndist_eq",
+    "note": "alias → IsometryClass.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "IsometryClass.nnDist_eq"
+    ]
+   },
+   {
+    "name": "IsometryEquiv.nndist_eq",
+    "note": "alias → IsometryEquiv.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "IsometryEquiv.nnDist_eq"
+    ]
+   },
+   {
+    "name": "LipschitzWith.nndist_le",
+    "note": "alias → LipschitzWith.nnDist_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "LipschitzWith.nnDist_le"
+    ]
+   },
+   {
+    "name": "Measurable.nndist",
+    "note": "alias → Measurable.nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Measurable.nnDist"
+    ]
+   },
+   {
+    "name": "MeasureTheory.VectorMeasure.nndist_integral_add_vectorMeasure_le_lintegral",
+    "note": "alias → MeasureTheory.VectorMeasure.nnDist_integral_add_vectorMeasure_le_lintegral (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "MeasureTheory.VectorMeasure.nnDist_integral_add_vectorMeasure_le_lintegral"
+    ]
+   },
+   {
+    "name": "MeasureTheory.nndist_integral_add_measure_le_lintegral",
+    "note": "alias → MeasureTheory.nnDist_integral_add_measure_le_lintegral (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "MeasureTheory.nnDist_integral_add_measure_le_lintegral"
+    ]
+   },
+   {
+    "name": "Metric.boundedSpace_iff_nndist",
+    "note": "alias → Metric.boundedSpace_iff_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Metric.boundedSpace_iff_nnDist"
+    ]
+   },
+   {
+    "name": "Metric.inseparable_iff_nndist",
+    "note": "alias → Metric.inseparable_iff_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Metric.inseparable_iff_nnDist"
+    ]
+   },
+   {
+    "name": "Metric.isBounded_iff_nndist",
+    "note": "alias → Metric.isBounded_iff_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Metric.isBounded_iff_nnDist"
+    ]
+   },
+   {
+    "name": "MulOpposite.nndist_op",
+    "note": "alias → MulOpposite.nnDist_op (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "MulOpposite.nnDist_op"
+    ]
+   },
+   {
+    "name": "MulOpposite.nndist_unop",
+    "note": "alias → MulOpposite.nnDist_unop (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "MulOpposite.nnDist_unop"
+    ]
+   },
+   {
+    "name": "NNDist.nndist",
+    "note": "alias → NNDist.nnDist (new name)",
+    "tier": "T1",
+    "since": "2026-11-07",
+    "refs": [
+     "NNDist.nnDist"
+    ]
+   },
+   {
+    "name": "NNRat.nndist_eq",
+    "note": "alias → NNRat.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "NNRat.nnDist_eq"
+    ]
+   },
+   {
+    "name": "NNReal.le_add_nndist",
+    "note": "alias → NNReal.le_add_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "NNReal.le_add_nnDist"
+    ]
+   },
+   {
+    "name": "NNReal.nndist_eq",
+    "note": "alias → NNReal.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "NNReal.nnDist_eq"
+    ]
+   },
+   {
+    "name": "NNReal.nndist_zero_eq_val",
+    "note": "alias → NNReal.nnDist_zero_eq_val (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "NNReal.nnDist_zero_eq_val"
+    ]
+   },
+   {
+    "name": "NNReal.nndist_zero_eq_val'",
+    "note": "alias → NNReal.nnDist_zero_eq_val' (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "NNReal.nnDist_zero_eq_val'"
+    ]
+   },
+   {
+    "name": "PiLp.nndist_apply_le",
+    "note": "alias → PiLp.nnDist_apply_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "PiLp.nnDist_apply_le"
+    ]
+   },
+   {
+    "name": "PiLp.nndist_eq_iSup",
+    "note": "alias → PiLp.nnDist_eq_iSup (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "PiLp.nnDist_eq_iSup"
+    ]
+   },
+   {
+    "name": "PiLp.nndist_eq_of_L1",
+    "note": "alias → PiLp.nnDist_eq_of_L1 (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "PiLp.nnDist_eq_of_L1"
+    ]
+   },
+   {
+    "name": "PiLp.nndist_eq_of_L2",
+    "note": "alias → PiLp.nnDist_eq_of_L2 (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "PiLp.nnDist_eq_of_L2"
+    ]
+   },
+   {
+    "name": "PiLp.nndist_eq_sum",
+    "note": "alias → PiLp.nnDist_eq_sum (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "PiLp.nnDist_eq_sum"
+    ]
+   },
+   {
+    "name": "PiLp.nndist_single_same",
+    "note": "alias → PiLp.nnDist_single_same (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "PiLp.nnDist_single_same"
+    ]
+   },
+   {
+    "name": "Real.nndist_eq",
+    "note": "alias → Real.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Real.nnDist_eq"
+    ]
+   },
+   {
+    "name": "Real.nndist_eq'",
+    "note": "alias → Real.nnDist_eq' (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Real.nnDist_eq'"
+    ]
+   },
+   {
+    "name": "Similar.exists_nndist_eq",
+    "note": "alias → Similar.exists_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Similar.exists_nnDist_eq"
+    ]
+   },
+   {
+    "name": "Similar.exists_pairwise_nndist_eq",
+    "note": "alias → Similar.exists_pairwise_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Similar.exists_pairwise_nnDist_eq"
+    ]
+   },
+   {
+    "name": "Similar.of_exists_nndist_eq",
+    "note": "alias → Similar.of_exists_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Similar.of_exists_nnDist_eq"
+    ]
+   },
+   {
+    "name": "Similar.of_exists_pairwise_nndist_eq",
+    "note": "alias → Similar.of_exists_pairwise_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Similar.of_exists_pairwise_nnDist_eq"
+    ]
+   },
+   {
+    "name": "Submodule.nndist_starProjection_eq_infNndist",
+    "note": "alias → Submodule.nnDist_starProjection_eq_infNndist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Submodule.nnDist_starProjection_eq_infNndist"
+    ]
+   },
+   {
+    "name": "Subtype.nndist_eq",
+    "note": "alias → Subtype.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Subtype.nnDist_eq"
+    ]
+   },
+   {
+    "name": "TensorProduct.nndist_tmul_le",
+    "note": "alias → TensorProduct.nnDist_tmul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "TensorProduct.nnDist_tmul_le"
+    ]
+   },
+   {
+    "name": "ULift.nndist_eq",
+    "note": "alias → ULift.nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "ULift.nnDist_eq"
+    ]
+   },
+   {
+    "name": "ULift.nndist_up_up",
+    "note": "alias → ULift.nnDist_up_up (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "ULift.nnDist_up_up"
+    ]
+   },
+   {
+    "name": "UniformContinuous.nndist",
+    "note": "alias → UniformContinuous.nnDist (new name)",
+    "warn": "no longer `protected`, so `open UniformContinuous` now brings `nndist` into scope; write `protected alias nndist := UniformContinuous.nnDist`",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "UniformContinuous.nnDist"
+    ]
+   },
+   {
+    "name": "Unitization.nndist_inr",
+    "note": "alias → Unitization.nnDist_inr (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "Unitization.nnDist_inr"
+    ]
+   },
+   {
+    "name": "WithLp.nndist_fst_le",
+    "note": "alias → WithLp.nnDist_fst_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "WithLp.nnDist_fst_le"
+    ]
+   },
+   {
+    "name": "WithLp.nndist_snd_le",
+    "note": "alias → WithLp.nnDist_snd_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "WithLp.nnDist_snd_le"
+    ]
+   },
+   {
+    "name": "WithLp.nndist_toLp_fst",
+    "note": "alias → WithLp.nnDist_toLp_fst (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "WithLp.nnDist_toLp_fst"
+    ]
+   },
+   {
+    "name": "WithLp.nndist_toLp_snd",
+    "note": "alias → WithLp.nnDist_toLp_snd (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "WithLp.nnDist_toLp_snd"
+    ]
+   },
+   {
+    "name": "WithLp.prod_nndist_eq_add",
+    "note": "alias → WithLp.prod_nnDist_eq_add (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "WithLp.prod_nnDist_eq_add"
+    ]
+   },
+   {
+    "name": "WithLp.prod_nndist_eq_of_L1",
+    "note": "alias → WithLp.prod_nnDist_eq_of_L1 (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "WithLp.prod_nnDist_eq_of_L1"
+    ]
+   },
+   {
+    "name": "WithLp.prod_nndist_eq_of_L2",
+    "note": "alias → WithLp.prod_nnDist_eq_of_L2 (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "WithLp.prod_nnDist_eq_of_L2"
+    ]
+   },
+   {
+    "name": "WithLp.prod_nndist_eq_sup",
+    "note": "alias → WithLp.prod_nnDist_eq_sup (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "WithLp.prod_nnDist_eq_sup"
+    ]
+   },
+   {
+    "name": "antilipschitzWith_iff_le_mul_nndist",
+    "note": "alias → antilipschitzWith_iff_le_mul_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "antilipschitzWith_iff_le_mul_nnDist"
+    ]
+   },
+   {
+    "name": "coe_nndist",
+    "note": "alias → coe_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "coe_nnDist"
+    ]
+   },
+   {
+    "name": "coe_nnreal_ennreal_nndist",
+    "note": "alias → coe_nnreal_ennreal_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "coe_nnreal_ennreal_nnDist"
+    ]
+   },
+   {
+    "name": "congruent_iff_nndist_eq",
+    "note": "alias → congruent_iff_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "congruent_iff_nnDist_eq"
+    ]
+   },
+   {
+    "name": "congruent_iff_pairwise_nndist_eq",
+    "note": "alias → congruent_iff_pairwise_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "congruent_iff_pairwise_nnDist_eq"
+    ]
+   },
+   {
+    "name": "continuous_nndist",
+    "note": "alias → continuous_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "continuous_nnDist"
+    ]
+   },
+   {
+    "name": "dist_nndist",
+    "note": "alias → dist_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "dist_nnDist"
+    ]
+   },
+   {
+    "name": "edist_nndist",
+    "note": "alias → eDist_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "eDist_nnDist"
+    ]
+   },
+   {
+    "name": "eq_of_nndist_eq_zero",
+    "note": "alias → eq_of_nnDist_eq_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "eq_of_nnDist_eq_zero"
+    ]
+   },
+   {
+    "name": "isClosedMap_nndist",
+    "note": "alias → isClosedMap_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "isClosedMap_nnDist"
+    ]
+   },
+   {
+    "name": "isProperMap_nndist",
+    "note": "alias → isProperMap_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "isProperMap_nnDist"
+    ]
+   },
+   {
+    "name": "isometry_iff_nndist_eq",
+    "note": "alias → isometry_iff_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "isometry_iff_nnDist_eq"
+    ]
+   },
+   {
+    "name": "measurable_nndist",
+    "note": "alias → measurable_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "measurable_nnDist"
+    ]
+   },
+   {
+    "name": "nndist_add_add_le",
+    "note": "alias → nnDist_add_add_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_add_add_le"
+    ]
+   },
+   {
+    "name": "nndist_add_left",
+    "note": "alias → nnDist_add_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_add_left"
+    ]
+   },
+   {
+    "name": "nndist_add_right",
+    "note": "alias → nnDist_add_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_add_right"
+    ]
+   },
+   {
+    "name": "nndist_center_homothety",
+    "note": "alias → nnDist_center_homothety (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_center_homothety"
+    ]
+   },
+   {
+    "name": "nndist_comm",
+    "note": "alias → nnDist_comm (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_comm"
+    ]
+   },
+   {
+    "name": "nndist_congr",
+    "note": "alias → nnDist_congr (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_congr"
+    ]
+   },
+   {
+    "name": "nndist_congr_left",
+    "note": "alias → nnDist_congr_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_congr_left"
+    ]
+   },
+   {
+    "name": "nndist_congr_right",
+    "note": "alias → nnDist_congr_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_congr_right"
+    ]
+   },
+   {
+    "name": "nndist_dist",
+    "note": "alias → nnDist_dist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_dist"
+    ]
+   },
+   {
+    "name": "nndist_div_left",
+    "note": "alias → nnDist_div_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_div_left"
+    ]
+   },
+   {
+    "name": "nndist_div_right",
+    "note": "alias → nnDist_div_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_div_right"
+    ]
+   },
+   {
+    "name": "nndist_edist",
+    "note": "alias → nnDist_edist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_edist"
+    ]
+   },
+   {
+    "name": "nndist_eq_zero",
+    "note": "alias → nnDist_eq_zero (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_eq_zero"
+    ]
+   },
+   {
+    "name": "nndist_homothety",
+    "note": "alias → nnDist_homothety (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_homothety"
+    ]
+   },
+   {
+    "name": "nndist_homothety_center",
+    "note": "alias → nnDist_homothety_center (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_homothety_center"
+    ]
+   },
+   {
+    "name": "nndist_homothety_self",
+    "note": "alias → nnDist_homothety_self (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_homothety_self"
+    ]
+   },
+   {
+    "name": "nndist_indicator",
+    "note": "alias → nnDist_indicator (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_indicator"
+    ]
+   },
+   {
+    "name": "nndist_inv_inv",
+    "note": "alias → nnDist_inv_inv (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_inv_inv"
+    ]
+   },
+   {
+    "name": "nndist_inv_inv₀",
+    "note": "alias → nnDist_inv_inv₀ (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_inv_inv₀"
+    ]
+   },
+   {
+    "name": "nndist_le_pi_nndist",
+    "note": "alias → nnDist_le_pi_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_le_pi_nnDist"
+    ]
+   },
+   {
+    "name": "nndist_left_lineMap",
+    "note": "alias → nnDist_left_lineMap (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_left_lineMap"
+    ]
+   },
+   {
+    "name": "nndist_left_midpoint",
+    "note": "alias → nnDist_left_midpoint (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_left_midpoint"
+    ]
+   },
+   {
+    "name": "nndist_lineMap_left",
+    "note": "alias → nnDist_lineMap_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_lineMap_left"
+    ]
+   },
+   {
+    "name": "nndist_lineMap_lineMap",
+    "note": "alias → nnDist_lineMap_lineMap (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_lineMap_lineMap"
+    ]
+   },
+   {
+    "name": "nndist_lineMap_right",
+    "note": "alias → nnDist_lineMap_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_lineMap_right"
+    ]
+   },
+   {
+    "name": "nndist_midpoint_left",
+    "note": "alias → nnDist_midpoint_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_midpoint_left"
+    ]
+   },
+   {
+    "name": "nndist_midpoint_midpoint_le",
+    "note": "alias → nnDist_midpoint_midpoint_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_midpoint_midpoint_le"
+    ]
+   },
+   {
+    "name": "nndist_midpoint_midpoint_le'",
+    "note": "alias → nnDist_midpoint_midpoint_le' (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_midpoint_midpoint_le'"
+    ]
+   },
+   {
+    "name": "nndist_midpoint_right",
+    "note": "alias → nnDist_midpoint_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_midpoint_right"
+    ]
+   },
+   {
+    "name": "nndist_mulIndicator",
+    "note": "alias → nnDist_mulIndicator (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_mulIndicator"
+    ]
+   },
+   {
+    "name": "nndist_mul_left",
+    "note": "alias → nnDist_mul_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_mul_left"
+    ]
+   },
+   {
+    "name": "nndist_mul_mul_le",
+    "note": "alias → nnDist_mul_mul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_mul_mul_le"
+    ]
+   },
+   {
+    "name": "nndist_mul_right",
+    "note": "alias → nnDist_mul_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_mul_right"
+    ]
+   },
+   {
+    "name": "nndist_neg_neg",
+    "note": "alias → nnDist_neg_neg (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_neg_neg"
+    ]
+   },
+   {
+    "name": "nndist_ofAdd",
+    "note": "alias → nnDist_ofAdd (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_ofAdd"
+    ]
+   },
+   {
+    "name": "nndist_ofDual",
+    "note": "alias → nnDist_ofDual (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_ofDual"
+    ]
+   },
+   {
+    "name": "nndist_ofMul",
+    "note": "alias → nnDist_ofMul (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_ofMul"
+    ]
+   },
+   {
+    "name": "nndist_one_left",
+    "note": "alias → nnDist_one_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_one_left"
+    ]
+   },
+   {
+    "name": "nndist_one_right",
+    "note": "alias → nnDist_one_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_one_right"
+    ]
+   },
+   {
+    "name": "nndist_pi_const",
+    "note": "alias → nnDist_pi_const (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_pi_const"
+    ]
+   },
+   {
+    "name": "nndist_pi_const_le",
+    "note": "alias → nnDist_pi_const_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_pi_const_le"
+    ]
+   },
+   {
+    "name": "nndist_pi_def",
+    "note": "alias → nnDist_pi_def (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_pi_def"
+    ]
+   },
+   {
+    "name": "nndist_pi_eq_iff",
+    "note": "alias → nnDist_pi_eq_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_pi_eq_iff"
+    ]
+   },
+   {
+    "name": "nndist_pi_le_iff",
+    "note": "alias → nnDist_pi_le_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_pi_le_iff"
+    ]
+   },
+   {
+    "name": "nndist_pi_lt_iff",
+    "note": "alias → nnDist_pi_lt_iff (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_pi_lt_iff"
+    ]
+   },
+   {
+    "name": "nndist_right_lineMap",
+    "note": "alias → nnDist_right_lineMap (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_right_lineMap"
+    ]
+   },
+   {
+    "name": "nndist_right_midpoint",
+    "note": "alias → nnDist_right_midpoint (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_right_midpoint"
+    ]
+   },
+   {
+    "name": "nndist_self",
+    "note": "alias → nnDist_self (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_self"
+    ]
+   },
+   {
+    "name": "nndist_self_homothety",
+    "note": "alias → nnDist_self_homothety (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_self_homothety"
+    ]
+   },
+   {
+    "name": "nndist_single_single",
+    "note": "alias → nnDist_single_single (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_single_single"
+    ]
+   },
+   {
+    "name": "nndist_smul",
+    "note": "alias → nnDist_smul (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_smul"
+    ]
+   },
+   {
+    "name": "nndist_smul_le",
+    "note": "alias → nnDist_smul_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_smul_le"
+    ]
+   },
+   {
+    "name": "nndist_smul₀",
+    "note": "alias → nnDist_smul₀ (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_smul₀"
+    ]
+   },
+   {
+    "name": "nndist_star_star",
+    "note": "alias → nnDist_star_star (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_star_star"
+    ]
+   },
+   {
+    "name": "nndist_sub_left",
+    "note": "alias → nnDist_sub_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_sub_left"
+    ]
+   },
+   {
+    "name": "nndist_sub_right",
+    "note": "alias → nnDist_sub_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_sub_right"
+    ]
+   },
+   {
+    "name": "nndist_toAdd",
+    "note": "alias → nnDist_toAdd (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_toAdd"
+    ]
+   },
+   {
+    "name": "nndist_toDual",
+    "note": "alias → nnDist_toDual (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_toDual"
+    ]
+   },
+   {
+    "name": "nndist_toMul",
+    "note": "alias → nnDist_toMul (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_toMul"
+    ]
+   },
+   {
+    "name": "nndist_triangle",
+    "note": "alias → nnDist_triangle (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_triangle"
+    ]
+   },
+   {
+    "name": "nndist_triangle_left",
+    "note": "alias → nnDist_triangle_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_triangle_left"
+    ]
+   },
+   {
+    "name": "nndist_triangle_right",
+    "note": "alias → nnDist_triangle_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_triangle_right"
+    ]
+   },
+   {
+    "name": "nndist_vadd",
+    "note": "alias → nnDist_vadd (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_vadd"
+    ]
+   },
+   {
+    "name": "nndist_vadd_cancel_left",
+    "note": "alias → nnDist_vadd_cancel_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_vadd_cancel_left"
+    ]
+   },
+   {
+    "name": "nndist_vadd_cancel_right",
+    "note": "alias → nnDist_vadd_cancel_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_vadd_cancel_right"
+    ]
+   },
+   {
+    "name": "nndist_vadd_left",
+    "note": "alias → nnDist_vadd_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_vadd_left"
+    ]
+   },
+   {
+    "name": "nndist_vadd_right",
+    "note": "alias → nnDist_vadd_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_vadd_right"
+    ]
+   },
+   {
+    "name": "nndist_vadd_vadd_le",
+    "note": "alias → nnDist_vadd_vadd_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_vadd_vadd_le"
+    ]
+   },
+   {
+    "name": "nndist_vsub_cancel_left",
+    "note": "alias → nnDist_vsub_cancel_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_vsub_cancel_left"
+    ]
+   },
+   {
+    "name": "nndist_vsub_cancel_right",
+    "note": "alias → nnDist_vsub_cancel_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_vsub_cancel_right"
+    ]
+   },
+   {
+    "name": "nndist_vsub_vsub_le",
+    "note": "alias → nnDist_vsub_vsub_le (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_vsub_vsub_le"
+    ]
+   },
+   {
+    "name": "nndist_zero_left",
+    "note": "alias → nnDist_zero_left (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_zero_left"
+    ]
+   },
+   {
+    "name": "nndist_zero_right",
+    "note": "alias → nnDist_zero_right (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "nnDist_zero_right"
+    ]
+   },
+   {
+    "name": "similar_iff_exists_nndist_eq",
+    "note": "alias → similar_iff_exists_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "similar_iff_exists_nnDist_eq"
+    ]
+   },
+   {
+    "name": "similar_iff_exists_pairwise_nndist_eq",
+    "note": "alias → similar_iff_exists_pairwise_nnDist_eq (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "similar_iff_exists_pairwise_nnDist_eq"
+    ]
+   },
+   {
+    "name": "uniformContinuous_nndist",
+    "note": "alias → uniformContinuous_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "uniformContinuous_nnDist"
+    ]
+   },
+   {
+    "name": "zero_eq_nndist",
+    "note": "alias → zero_eq_nnDist (new name)",
+    "tier": "T1s",
+    "since": "2026-11-07",
+    "refs": [
+     "zero_eq_nnDist"
+    ]
+   }
+  ],
+  "doc": [
+   {
+    "name": "BoxIntegral.Box.distortion",
+    "note": "reworded"
+   },
+   {
+    "name": "Dilation.mkOfNNDistEq",
+    "note": "reworded"
+   },
+   {
+    "name": "Dilation.ratio_unique",
+    "note": "reworded"
+   }
+  ],
+  "mod-doc": [
+   {
+    "name": "Mathlib.Analysis.BoxIntegral.Box.Basic",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Topology.MetricSpace.Defs",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+    "note": "changed"
+   }
+  ]
+ }
+}

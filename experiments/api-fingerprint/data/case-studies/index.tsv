@@ -7,6 +7,7 @@ label	pr	sha	base	date	toolchain	title
 45536	45536	2b37ec62a9aff0e09fc1a7d0773a40cca4fd7996	dd0b07efc4b3882225689e9dfaf85c1d83e01062	2026-11-05	v4.36.0-rc2	chore: rename `nnnorm` -> `nnNorm`
 45667	45667	4d26ba52ae3a5dff04226816950356cff35064e1	5f44e8099aaff86b8804252d5189966a5b3b8f78	2026-11-11	v4.36.0-rc2	fix(Tactic): improve metadata handling in a dozen tactics
 45735	45735	8624772259d215c4eb1bc1f467549e8391e7caf1	71441a1480b01c1575b19676576a9363ea9b7dc3	2026-11-07	v4.36.0-rc2	chore: rename `enorm` to `eNorm`
+45788	45788	8c0fc72502a302a81525dbee4041dbfc59aa881e	9a4f164603e49a733b11970e56a41d9e9e68f280	2026-11-19	v4.36.0	chore: rename `nndist` to `nnDist`
 45865	45865	63b3dea6c552e429e2792129a15022b03a9293de	a6d0337367044acc66858551f5da2899a5d774b4	2026-11-11	v4.36.0-rc2	chore: rename lemmas about Subtype.val using subtypeVal
 46064	46064	b1a7aaf280d4a8c31ce6e1f9efb1dba267e48df0	bb3798b8ca9bdd3c81ccdbcf5273fea6cef76a6f	2026-11-18	v4.36.0-rc2	chore: change the definition of MemLp to use the inhomogeneous norm
 46072	46072	51dc6ac6b4cfbb13bd878ef189b2808522c980e9	c1cc962aa0ead632c537be6c1f5b24ebc5540bc1	2026-11-16	v4.36.0-rc2	chore: remove redundant 'by exact'
