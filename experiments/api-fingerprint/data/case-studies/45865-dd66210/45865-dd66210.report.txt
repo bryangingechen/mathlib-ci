@@ -10,7 +10,7 @@ NEEDS ATTENTION: 7
     !! Set.preimage_subtype_val_Ioc: removed without a deprecation (its translation Set.preimage_subtype_val_Ico did get one)
     !! Dense.denseRange_val: renamed to Dense.denseRange_subtypeVal with no deprecated alias left behind; Dense.denseRange_subtype_val, new and already deprecated, points there: was that meant to be this name?
     !! Set.eq_preimage_subtype_val_iff: renamed to Set.eq_preimage_subtypeVal_iff with no deprecated alias left behind
-    !! LipschitzWith.subtype_val: no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected alias subtype_val := LipschitzWith.subtypeVal`
+    !! LipschitzWith.subtype_val: no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected` before `alias`
 
 removed without deprecation: 4
     AddAction.IsBlock.subtype_val_preimage

@@ -1154,7 +1154,7 @@ class Test45735At9b01678:
         """Three protected lemmas lost `protected` when deprecated. Two are the aliases past a
         `protected` target, whose warning already says to write `protected alias`. The third,
         `IntegrableAtFilter.enorm`, points at the right lemma, and is flagged for this alone.
-        A reviewer asked on the PR for exactly this check."""
+        A reviewer asked on the PR for exactly this check. Each is told once what to write."""
         dep = {it.name: it for it in d.items["deprecated"]}
         lost = {n for n in dep if d.base[n]["p"] and not d.head[n]["p"]}
         assert lost == {"MeasureTheory.StronglyMeasurable.enorm",
@@ -1162,9 +1162,8 @@ class Test45735At9b01678:
                         "MeasureTheory.IntegrableAtFilter.enorm"}
         assert dep["MeasureTheory.IntegrableAtFilter.enorm"].warn == (
             "no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings "
-            "`enorm` into scope; write `protected alias enorm := "
-            "MeasureTheory.IntegrableAtFilter.eNorm`")
-        assert all(dep[n].warn.count("protected alias") == 1 for n in lost)
+            "`enorm` into scope; write `protected` before `alias`")
+        assert all(dep[n].warn.count("; write `protected") == 1 for n in lost)
         assert not d.items.get("visibility")
 
     def test_a_deprecated_field_made_protected_is_noted_not_flagged(self, d: Delta) -> None:
@@ -1210,8 +1209,8 @@ def exports(name: str) -> list[list[str]]:
 class Test45788:
     """`chore: rename nndist to nnDist`, at `8c0fc72502a3`, the author's third such rename after
     #45536 and #45735, recorded before any report was posted on it: 174 deprecations, and one
-    item, real, whose suggested line is an error where the alias is written
-    (`45788/README.md`)."""
+    item, real, whose suggested line was an error where the alias is written, so the warning
+    now writes none (`45788/README.md`)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
@@ -1250,9 +1249,10 @@ class Test45788:
 
     def test_the_one_item(self, d: Delta) -> None:
         """`UniformContinuous.nndist` lost `protected`; the other four old names that had it
-        kept it. The warning's line is the one for an alias inside its namespace, which is an
-        error where #45788 writes it, at the root under its full name
-        (`45788/aliasRoot.lean`). Pinned as it is until the proposed wording is decided."""
+        kept it. The warning says where `protected` goes and writes no line: when recorded it
+        wrote the one for an alias inside its namespace, which is an error where #45788 writes
+        it, at the root under its full name (`45788/aliasRoot.lean`). The user chose this
+        wording on 2026-11-20."""
         dep = {it.name: it for it in d.items["deprecated"]}
         was = {n for n in dep if d.base[n]["p"]}
         assert was == PROTECTED_45788
@@ -1261,7 +1261,7 @@ class Test45788:
         assert [n for n, it in dep.items() if it.warn] == ["UniformContinuous.nndist"]
         assert dep["UniformContinuous.nndist"].warn == (
             "no longer `protected`, so `open UniformContinuous` now brings `nndist` into "
-            "scope; write `protected alias nndist := UniformContinuous.nnDist`")
+            "scope; write `protected` before `alias`")
 
     def test_the_field(self, d: Delta) -> None:
         """`NNDist.nndist`, the field, is now a plain alias of the field `NNDist.nnDist`: a
@@ -1329,8 +1329,7 @@ class Test45788:
 
 
 PROTECTED_WARNING = ("no longer `protected`, so `open LipschitzWith` now brings `subtype_val` "
-                     "into scope; write `protected alias subtype_val := "
-                     "LipschitzWith.subtypeVal`")
+                     "into scope; write `protected` before `alias`")
 # The 16 old names of #45865 that `to_additive` or `to_dual` paired at the base: 7 pairs and
 # 2 self-dual names.
 TRANSLATIONS_45865 = (

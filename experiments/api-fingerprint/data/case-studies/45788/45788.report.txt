@@ -4,7 +4,7 @@ SHAPE: mixed: deprecations + docstring changes
        174 deprecations; 3 docstring changes; 3 module docstring changes.
 
 NEEDS ATTENTION: 1
-    !! UniformContinuous.nndist: no longer `protected`, so `open UniformContinuous` now brings `nndist` into scope; write `protected alias nndist := UniformContinuous.nnDist`
+    !! UniformContinuous.nndist: no longer `protected`, so `open UniformContinuous` now brings `nndist` into scope; write `protected` before `alias`
 
 newly deprecated: 174
     AddOpposite.nndist_op  [alias → AddOpposite.nnDist_op (new name)]

@@ -678,7 +678,7 @@
    {
     "name": "UniformContinuous.nndist",
     "note": "alias → UniformContinuous.nnDist (new name)",
-    "warn": "no longer `protected`, so `open UniformContinuous` now brings `nndist` into scope; write `protected alias nndist := UniformContinuous.nnDist`",
+    "warn": "no longer `protected`, so `open UniformContinuous` now brings `nndist` into scope; write `protected` before `alias`",
     "tier": "T1s",
     "since": "2026-11-07",
     "refs": [

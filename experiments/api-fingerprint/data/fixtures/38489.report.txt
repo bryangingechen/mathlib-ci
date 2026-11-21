@@ -6,8 +6,8 @@ SHAPE: mixed: removals + statement changes + deprecations + additions + attribut
 NEEDS ATTENTION: 4
     !! ENNReal.tsum_biUnion': renamed onto ENNReal.tsum_biUnion, which used to state something else, with no deprecated alias left behind
     !! ENNReal.tsum_biUnion: now states what ENNReal.tsum_biUnion' did; its old statement moved to ENNReal.tsum_iUnion
-    !! Multipliable.tprod_union_disjoint: no longer `protected`, so `open Multipliable` now brings `tprod_union_disjoint` into scope; write `protected alias tprod_union_disjoint := Multipliable.tprod_union_of_disjoint`
-    !! Summable.tsum_union_disjoint: no longer `protected`, so `open Summable` now brings `tsum_union_disjoint` into scope; write `protected alias tsum_union_disjoint := Summable.tsum_union_of_disjoint`
+    !! Multipliable.tprod_union_disjoint: no longer `protected`, so `open Multipliable` now brings `tprod_union_disjoint` into scope; write `protected` before `alias`
+    !! Summable.tsum_union_disjoint: no longer `protected`, so `open Summable` now brings `tsum_union_disjoint` into scope; write `protected` before `alias`
 
 renamed without a deprecated alias: 1
     ENNReal.tsum_biUnion'  [now ENNReal.tsum_biUnion, an existing name whose statement changed]

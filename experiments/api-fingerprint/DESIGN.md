@@ -609,9 +609,14 @@ For each new deprecation, the comparator checks what a reviewer checks today:
   `Iff` aliases (`.mp` / `.mpr` directions) are not checked.
 * **The old name's `protected` is kept.** A deprecation that drops it is flagged: `open Foo`
   now brings the short name into scope, where it can clash with a root name. Reviewers asked
-  for it on #45536 and #45735, and #38489 merged with two. One that gains it is noted, not
-  flagged: `@[to_additive] protected alias` protects both copies, which #45735 needed for a
-  pair of fields only one of which had been protected.
+  for it on #45536 and #45735, and #38489 merged with two. The warning says where the word
+  goes, "write `protected` before `alias`", and writes no line. The line is
+  `protected alias old := Foo.new` inside `namespace Foo` and
+  `protected alias Foo.old := Foo.new` at the root, where #45788 writes its alias; each is
+  wrong in the other place, the first an error, and a dump does not say where an alias is
+  written. A name deprecated in place is told "keep it `protected`". One that gains it is
+  noted, not flagged: `@[to_additive] protected alias` protects both copies, which #45735
+  needed for a pair of fields only one of which had been protected.
 * **The `since` date** exists, parses, and is not after the PR's date (`--date`). It is noted
   if it is more than 30 days before the PR, because the removal clock starts at `since`.
 * **The target** is labelled as new in this PR or already existing. A target missing from the

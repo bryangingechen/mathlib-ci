@@ -1234,9 +1234,11 @@ def new_deprecation(w: Work, n: str) -> Item:
     # a root name. Gaining it is noted only: `@[to_additive] protected alias` makes both
     # copies protected, as #45735 did for a pair of fields only one of which had been.
     if b["p"] and not h["p"] and not wrote_protected:
-        # The line to write, as a reviewer of #45865 wrote it; an `alias ⟨_, _⟩` has no one line.
-        fix = (f"write `protected alias {short(n)} := {target}`" if al and al["k"] == "plain"
-               else "write `protected alias`" if al else "keep it `protected`")
+        # The word and where it goes, not the line: inside `namespace Foo` the alias is
+        # `protected alias old := Foo.new`, as a reviewer of #45865 wrote it, and at the root
+        # `protected alias Foo.old := Foo.new`, as #45788 has it. Each is wrong in the other
+        # place, the first an error, and a dump does not say where the alias is written.
+        fix = "write `protected` before `alias`" if al else "keep it `protected`"
         why = (f"no longer `protected`, so `open {namespace(n)}` now brings `{short(n)}` "
                f"into scope; {fix}")
         it.warn = f"{it.warn}; also {why}" if it.warn else why

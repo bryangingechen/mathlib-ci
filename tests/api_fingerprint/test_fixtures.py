@@ -50,10 +50,9 @@ def test_38489_rename_with_no_alias_is_caught() -> None:
     flagged = {it.name: it.warn for _, it in d.warnings()}
     assert "onto ENNReal.tsum_biUnion" in flagged["ENNReal.tsum_biUnion'"]
     assert "ENNReal.tsum_iUnion" in flagged["ENNReal.tsum_biUnion"]
-    for ns, n, to in (("Summable", "tsum_union_disjoint", "tsum_union_of_disjoint"),
-                      ("Multipliable", "tprod_union_disjoint", "tprod_union_of_disjoint")):
+    for ns, n in (("Summable", "tsum_union_disjoint"), ("Multipliable", "tprod_union_disjoint")):
         assert flagged[f"{ns}.{n}"] == (f"no longer `protected`, so `open {ns}` now brings `{n}` "
-                                        f"into scope; write `protected alias {n} := {ns}.{to}`")
+                                        "into scope; write `protected` before `alias`")
     assert len(flagged) == 4
 
 

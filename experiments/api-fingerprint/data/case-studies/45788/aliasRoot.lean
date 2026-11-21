@@ -7,7 +7,7 @@ import Batteries.Tactic.Alias
 
 protected theorem UC.nnDist : True := trivial
 
--- what the warning says to write, at the root as in `Constructions.lean:276`
+-- what the warning said to write until 2026-11-20, at the root as in `Constructions.lean:276`
 @[deprecated (since := "2026-11-07")] protected alias nndist := UC.nnDist
 
 -- the fix in full, as the PR writes its siblings

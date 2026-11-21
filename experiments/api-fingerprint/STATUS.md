@@ -56,7 +56,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  21 case-study recordings of 14 PRs, 477 tests. `demo/demo.html` is current; the published
+  21 case-study recordings of 14 PRs, 478 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
@@ -100,9 +100,9 @@ The detail is under the items below.
 * **The comparator** (item 2): a deprecated alias renamed is paired by target alone at 2a;
   the PR is to be as small as is reasonable, unless that makes later additions harder, so it
   leaves out what step 2 cannot run and is split at `t`; "removed or renamed", the
-  `protected` warning writing the whole line, and a deprecation that gains `protected` left
-  a note, as proposed. Descriptions should be easy to understand; a link to a document with
-  fuller explanations is a last resort.
+  `protected` warning writing the whole line (reversed 2026-11-20, item 4), and a deprecation
+  that gains `protected` left a note, as proposed. Descriptions should be easy to understand;
+  a link to a document with fuller explanations is a last resort.
 * **A dry-run branch may be pushed** to time the comparator on hosted runners, named
   `ci-dev/…`.
 * **#99's review:** the user is in contact with the reviewer by Zulip DM. Nothing to do here.
@@ -437,7 +437,8 @@ branches are what each port is checked against.
   * from #45865 at `63b3dea` (`data/case-studies/45865/README.md`, *What it says about the
     tool*): the `protected` warning writing the whole line, `write `protected alias subtype_val :=
     LipschitzWith.subtypeVal``, as the reviewer's suggestion did and as #45536's
-    protected-target warning does. Decided and made 2026-11-15, for a plain alias;
+    protected-target warning does. Decided and made 2026-11-15, for a plain alias. Reversed
+    2026-11-20, from #45788 (item 4): the warning says where the word goes;
   * flag a deprecation dated before its target existed. Always wrong, but needs the PR's
     creation date, which `caseStudy.sh` would add to `meta.json` and `decls-diff.yml` would
     pass. **Decided** 2026-11-15: not in the comparator PR; it is under item 5;
@@ -515,19 +516,30 @@ branches are what each port is checked against.
   hasher, `v` so taken moves for a change to the code. It does not move for a change only to
   a `match` pattern, which needs item 5's matcher change as well.
 * **The user's read of #45788's write-up.** Its findings are pinned in `Test45788`
-  (2026-11-20, *Log*). Not yet confirmed with the user: the write-up's reading, and the two
-  proposals below and under item 5. A reviewer asked the user on the PR,
+  (2026-11-20, *Log*). Not yet confirmed with the user: the write-up's reading, and the
+  proposal under item 5; the one below is decided. A reviewer asked the user on the PR,
   on 2026-11-12, to run `fix-add-deprecations` on it (item 3); not answered there. Posting the
   report on the PR is the user's call.
-* **The `protected` warning's line where the alias is written in full** (from #45788;
-  `data/case-studies/45788/README.md`, *The one item*). The warning writes
-  `protected alias nndist := UniformContinuous.nnDist`, right inside
+* **The `protected` warning says where the word goes, and writes no line** (from #45788;
+  `data/case-studies/45788/README.md`, *The one item*). **Decided by the user and made
+  2026-11-20** (*Log*): "…; write `protected` before `alias`", for a plain alias and an `Iff`
+  one. The warning wrote `protected alias nndist := UniformContinuous.nnDist`, right inside
   `namespace UniformContinuous`, as on #45865. #45788 writes the alias at the root under its
   full name, where that line is an error ("protected declarations must be in a namespace");
   there it is `protected alias UniformContinuous.nndist := …`, wrong inside the namespace.
-  The dumps cannot tell which applies. **Proposed, not decided:** "write `protected` before
-  `alias`", or both lines. It reverses part of the user's 2026-11-15 decision that the warning
-  writes the whole line, so the user decides. #101's comparator has the same text.
+  The dumps cannot tell which applies. It reverses the 2026-11-15 decision that the warning
+  writes the whole line. Two things are left:
+  * **#101's branch still writes the line**, so `shippedCheck.py` finds 6 recordings
+    differing, by these words alone. The port is the same change to `new_deprecation` and to
+    its test in `test_compare_api.py`; tried on a copy of the branch's `scripts/pr_summary`,
+    `shippedCheck.py` finds none differing and the comparator's 118 tests pass. **Waiting on
+    the user's yes**: it is a commit on a pushed PR's branch.
+  * **The warning for an alias past a `protected` target still writes its line**, "write
+    `protected alias nnnorm_map := LinearIsometry.nnNorm_map`" (`check_old_statement`). Its
+    reason, "the short name skips it", already takes the alias to be inside the namespace,
+    where the line is right; an alias written at the root with a short target would get both
+    wrong. Where the recordings' 9 are written is not checked. Not changed, and not asked of
+    the user yet.
 * **A toolchain bump at library scale** (from #46167; not measured). CI compares all of
   `Mathlib` on a bump. On #46167's 31 touched modules the new Lean moved one body and realised
   53 auxiliary declarations. **Proposed:** dump all of `Mathlib` at master just before and at
@@ -1057,6 +1069,18 @@ What was made, briefly; the commits and the write-ups have the rest.
   statement; the one item and the warning's line as it is; the field; the `export` probe's
   rows; the 41 restatements, of which `Dilation.mkOfNNDistEq` is listed for its docstring
   alone (the write-up said none was, corrected); no chain; steps 2a and 2b. 477 tests.
+* **2026-11-20: the `protected` warning says where the word goes** (item 4; the user's
+  choice, from #45788): "…; write `protected` before `alias`", for a plain alias and an `Iff`
+  one, in place of a line, `write `protected alias nndist := UniformContinuous.nnDist``,
+  which is an error where #45788 writes its alias. With every field 5 recordings moved, 6
+  warnings, by those words alone: #38489 (2), #45735 at `9b01678`, #45788, and #45865 at
+  `dd66210` and `e9b576f`. At 2a and 2b 6 moved, 10 warnings: those, 2 more of #45735's and
+  2 of #45536's at `72bf0a4`, aliases past a `protected` target, whose line had copied the
+  wrong target (`protected alias nnnorm_smul := nnNorm_smul`). The demo page
+  rebuilt for #38489. `enginePortCheck.py` and `renderPortCheck.py` find all 35 recordings
+  the same, as names' fields have no `p`. #101's branch is not changed: `shippedCheck.py`
+  finds those 6 differing from it, and none from a copy with the port (item 4, waiting on the
+  user). 478 tests, one new, for an `Iff` alias.
 
 ## Environment
 

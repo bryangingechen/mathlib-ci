@@ -35,7 +35,7 @@ NEEDS ATTENTION: 35
     !! ofReal_norm_eq_enorm: deprecated alias renamed to ofReal_norm_eq_eNorm, so code using the old name now fails instead of warning; keep the old name
     !! ofReal_norm_eq_enorm': deprecated alias renamed to ofReal_norm_eq_eNorm', so code using the old name now fails instead of warning; keep the old name
     !! MeasureTheory.AEStronglyMeasurable.enorm: alias of ENorm.eNorm, a definition; MeasureTheory.AEStronglyMeasurable.eNorm (new) states what the old name did, but is `protected`, so the short name `eNorm` skips it; write `protected alias enorm := MeasureTheory.AEStronglyMeasurable.eNorm`
-    !! MeasureTheory.IntegrableAtFilter.enorm: no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings `enorm` into scope; write `protected alias enorm := MeasureTheory.IntegrableAtFilter.eNorm`
+    !! MeasureTheory.IntegrableAtFilter.enorm: no longer `protected`, so `open MeasureTheory.IntegrableAtFilter` now brings `enorm` into scope; write `protected` before `alias`
     !! MeasureTheory.StronglyMeasurable.enorm: alias of ENorm.eNorm, a definition; MeasureTheory.StronglyMeasurable.eNorm (new) states what the old name did, but is `protected`, so the short name `eNorm` skips it; write `protected alias enorm := MeasureTheory.StronglyMeasurable.eNorm`
     !! enorm_lt_coe: alias of coe_le_eNorm, which states something else; eNorm_lt_coe (new) states what the old name did
     !! enorm_lt_top: alias of eNorm_ne_top, which states something else; eNorm_lt_top (new) states what the old name did

@@ -405,7 +405,7 @@ The comparator: `compareApi.py` and `apiDump.py` on #101 (`86396cc`), and this d
 | `ancestor_in` | names: the sub-declaration relation |
 | `new_deprecations`, `new_deprecation`, `points_at`, `dep_target`, `check_since`, `pair_renamed_deprecations`, the `dep` half of `explained_removals` | deprecations: the `deprecations` slot |
 | `new_deprecation`'s checks of attributes and docstring carried over | attributes and docs: comparers on `deprecated` links |
-| `new_deprecation`'s `protected` checks | modifiers: comparer on `deprecated` links; the line to write is the phrasebook's |
+| `new_deprecation`'s `protected` checks | modifiers: comparer on `deprecated` links; what to write is the phrasebook's |
 | the `rs` half of `explained_removals` | names: the `aux` slot |
 | `removals` | names: `leftovers`, with attributes' instance classifier; its two translation warnings become translations' annotators |
 | `additions` | names: `leftovers`, with deprecations' `added-deprecated` classifier, and `aux` for an added name realised on demand; "generated from" becomes a translations annotator |

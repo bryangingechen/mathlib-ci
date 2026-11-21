@@ -38,7 +38,8 @@ module docstring changes. **1 item needs attention, and it is real:**
 * **No deprecation chain.** The 451 older deprecated names in the 64 modules have the same
   targets on both sides. None points at a name this PR deprecates, as the description's "except
   in existing deprecations" intends.
-* **The fix the warning gives does not compile where the alias is** (*The one item*).
+* **The line the warning gave when recorded does not compile where the alias is.** Since
+  2026-11-20 it says where the word goes (*The one item*).
 
 `renameChains.py` finds one pattern, "alias → new name stating the old statement", for all 174
 names. CI's Lean declarations diff for the same commit says "**+174** new declarations, **−0**
@@ -62,12 +63,13 @@ their namespaces. The rule is that a deprecated alias is as `protected` as its o
 of #45536 asked for `protected` back on nine such aliases, and a reviewer of #45735 asked for
 the check, which the comparator makes since 2026-11-06.
 
-**The line the warning says to write does not compile there.** The warning says to write
-`protected alias nndist := UniformContinuous.nnDist`, the line as #45865's reviewer wrote it,
-inside the namespace. Line 276 is in no namespace (`namespace ULift` and `section Prod` close
-before it), and the alias is written under its full name. Pasted there, the line is an error:
-"protected declarations must be in a namespace" (`aliasRoot.lean`, with Batteries alone, on
-v4.36.0). What compiles there is what the PR writes for the two neighbours:
+**The line the warning said to write does not compile there.** When recorded, the warning
+said to write `protected alias nndist := UniformContinuous.nnDist`, the line as #45865's
+reviewer wrote it, inside the namespace. Line 276 is in no namespace (`namespace ULift` and
+`section Prod` close before it), and the alias is written under its full name. Pasted there,
+the line is an error: "protected declarations must be in a namespace" (`aliasRoot.lean`, with
+Batteries alone, on v4.36.0). What compiles there is what the PR writes for the two
+neighbours:
 
 ```lean
 @[deprecated (since := "2026-11-07")] protected alias UniformContinuous.nndist :=
@@ -77,10 +79,16 @@ v4.36.0). What compiles there is what the PR writes for the two neighbours:
 With it, `open UniformContinuous` no longer brings `nndist` into scope (`aliasRoot.lean`
 again). Inside `namespace UniformContinuous` this line would declare
 `UniformContinuous.UniformContinuous.nndist`, so neither line is right in both places. The
-dumps cannot tell which applies: `l` is a line and `src` a hash of the file. **Proposed, not
-decided:** "write `protected` before `alias`", or both lines. The user decided on 2026-11-15
-that this warning writes the whole line (`STATUS.md`), so the choice is the user's. #101's
-comparator has the same text.
+dumps cannot tell which applies: `l` is a line and `src` a hash of the file.
+
+**Decided by the user on 2026-11-20, and made:** the warning says where the word goes, which
+is right in both places:
+
+> no longer `protected`, so `open UniformContinuous` now brings `nndist` into scope; write
+> `protected` before `alias`
+
+It replaces the whole line, which the user chose on 2026-11-15 (`STATUS.md`). #101's
+comparator still writes the line.
 
 ## The field, and the `export` no dump sees
 
@@ -148,17 +156,19 @@ Both list what the full comparison lists: 174 deprecations, the 6 docstrings, an
 since the `protected` check reads only `p`. At 2a no deprecation has a tier. At 2b
 `NNDist.nndist` is T1 and the other 173 have none, since only `semhash` sees through a rename.
 `shippedCheck.py` finds that #101's comparator classifies the recording as the prototype does
-at 2a, item and warning included. `enginePortCheck.py` and `renderPortCheck.py` find the same
-of the rework's engine and rendering at names' fields, where the 174 are additions. So step
-2a, the first step to ship, would have put the item in the comment.
+at 2a, item included; its warning still writes the line (*The one item*).
+`enginePortCheck.py` and `renderPortCheck.py` find the same of the rework's engine and
+rendering at names' fields, where the 174 are additions. So step 2a, the first step to ship,
+would have put the item in the comment.
 
 ## What it says about the tool
 
 * **One item on the first recording, and it is real.** #45536's first recording had 24 items
   and #45735's had 35. The fix is one word.
-* **The `protected` warning's line is wrong where the alias is written in full at the root.**
-  It found the right problem, and its fix would not compile. The dumps cannot tell where the
-  alias is written. A fix is proposed.
+* **The `protected` warning's line was wrong where the alias is written in full at the
+  root.** It found the right problem, and its fix would not compile. The dumps cannot tell
+  where the alias is written, so since 2026-11-20 the warning says "write `protected` before
+  `alias`" and writes no line.
 * **`export` aliases are not dumped.** This PR keeps the old root name working through one,
   and is right to. Had it dropped the `export`, no row would differ. Mathlib has 384.
 * **`semhash` keeps 41 restatements out of the report.** At 2b they stay out because 2b
@@ -177,7 +187,8 @@ of the rework's engine and rendering at names' fields, where the 174 are additio
 * `exportProbe.lean`: every `export` alias that a `Mathlib` module among the imports adds.
   `45788.head.exports.tsv`: it on `Mathlib.Topology.MetricSpace.Pseudo.Defs` at the head.
   `master-5f78f9c.exports.tsv`: it on `Mathlib` at master `5f78f9ce46f`.
-* `aliasRoot.lean`: the warning's line and the full form, at the root, with Batteries alone.
+* `aliasRoot.lean`: the line the warning wrote when recorded, and the full form, at the root,
+  with Batteries alone.
 
 The probes were run by hand, the first in `.worktrees/api-probe` at the head after the run, the
 second in `.worktrees/arch-master` (37 s), and `aliasRoot.lean` in `.worktrees/api-probe`:

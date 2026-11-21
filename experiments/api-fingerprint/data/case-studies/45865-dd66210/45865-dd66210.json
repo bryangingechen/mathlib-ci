@@ -111,7 +111,7 @@
    {
     "name": "LipschitzWith.subtype_val",
     "note": "alias → LipschitzWith.subtypeVal (new name)",
-    "warn": "no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected alias subtype_val := LipschitzWith.subtypeVal`",
+    "warn": "no longer `protected`, so `open LipschitzWith` now brings `subtype_val` into scope; write `protected` before `alias`",
     "tier": "T1",
     "since": "2026-11-10",
     "refs": [

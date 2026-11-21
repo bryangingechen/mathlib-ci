@@ -151,15 +151,26 @@ class TestDeprecations:
                            "what the old name did")
 
     def test_an_alias_that_drops_protected_is_flagged(self) -> None:
-        """themathqueen on #45735: a protected lemma's deprecated alias should be protected."""
+        """themathqueen on #45735: a protected lemma's deprecated alias should be protected.
+        The warning gives the word and where it goes, not the line: that is
+        `protected alias old := Foo.new` inside `namespace Foo` and
+        `protected alias Foo.old := Foo.new` at the root (#45788), and no row says which."""
         base = [rec("Foo.old", p=True)]
         head = [rec("Foo.old", dep=dep(to="Foo.new"), al={"k": "plain", "of": "Foo.new"}),
                 rec("Foo.new", s="statement of Foo.old", p=True)]
         d = cmp(base, head)
         it = d.items["deprecated"][0]
         assert it.warn == ("no longer `protected`, so `open Foo` now brings `old` into scope; "
-                           "write `protected alias old := Foo.new`")
+                           "write `protected` before `alias`")
         assert d.warnings() == [("deprecated", it)] and not d.items.get("visibility")
+
+    def test_an_iff_alias_that_drops_protected_is_told_the_same(self) -> None:
+        """`protected alias ⟨old, _⟩ := Foo.new` takes the word in the same place."""
+        base = [rec("Foo.old", p=True)]
+        head = [rec("Foo.old", dep=dep(to="Foo.new"), al={"k": "forward", "of": "Foo.new"}),
+                rec("Foo.new", p=True)]
+        it = cmp(base, head).items["deprecated"][0]
+        assert it.warn.endswith("into scope; write `protected` before `alias`")
 
     def test_a_deprecated_theorem_that_drops_protected_is_flagged(self) -> None:
         """Deprecated in place rather than by an alias: keep the theorem protected."""
@@ -176,7 +187,7 @@ class TestDeprecations:
         it = cmp(base, head).items["deprecated"][0]
         assert it.warn.startswith("the old name's arguments are reordered:")
         assert it.warn.endswith("; also no longer `protected`, so `open Foo` now brings `old` "
-                                "into scope; write `protected alias old := Foo.new`")
+                                "into scope; write `protected` before `alias`")
 
     def test_an_alias_made_protected_is_noted_not_flagged(self) -> None:
         base = [rec("Foo.old")]

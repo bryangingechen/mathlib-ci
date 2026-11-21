@@ -154,7 +154,10 @@ Multramate's approval came with three more comments, all on the head:
   target its short name skips (#45536 at `72bf0a4`) already writes the whole line: "write
   `protected alias nnnorm_map := LinearIsometry.nnNorm_map`". Better here: "write
   `protected alias subtype_val := LipschitzWith.subtypeVal`", which is what the suggestion
-  says. Made 2026-11-15, for a plain alias.
+  says. Made 2026-11-15, for a plain alias. Reversed 2026-11-20: that line is an error where
+  #45788 writes its alias, at the root under its full name, and a dump does not say where an
+  alias is written. The warning says "write `protected` before `alias`"
+  (`../45788/README.md`, *The one item*).
 * **An alias's generated docstring is read as one written.** At `63b3dea` the one item was
   `Measurable.subtype_val`'s "docstring not carried over", when the docstring was the one
   `alias` generates (*Result*). Any PR that deprecates an existing plain alias and leaves it

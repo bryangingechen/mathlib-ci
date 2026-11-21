@@ -12,7 +12,7 @@
    {
     "name": "Multipliable.tprod_union_disjoint",
     "note": "alias → Multipliable.tprod_union_of_disjoint (new name); `since` is 163 days before the PR",
-    "warn": "no longer `protected`, so `open Multipliable` now brings `tprod_union_disjoint` into scope; write `protected alias tprod_union_disjoint := Multipliable.tprod_union_of_disjoint`",
+    "warn": "no longer `protected`, so `open Multipliable` now brings `tprod_union_disjoint` into scope; write `protected` before `alias`",
     "tier": "T1",
     "since": "2026-05-10",
     "refs": [
@@ -22,7 +22,7 @@
    {
     "name": "Summable.tsum_union_disjoint",
     "note": "alias → Summable.tsum_union_of_disjoint (new name); `since` is 163 days before the PR",
-    "warn": "no longer `protected`, so `open Summable` now brings `tsum_union_disjoint` into scope; write `protected alias tsum_union_disjoint := Summable.tsum_union_of_disjoint`",
+    "warn": "no longer `protected`, so `open Summable` now brings `tsum_union_disjoint` into scope; write `protected` before `alias`",
     "tier": "T1",
     "since": "2026-05-10",
     "refs": [
