@@ -540,7 +540,9 @@ How differences are assigned:
   name, the warning says so and gives the line to write: "…, but is `protected`, so the short
   name `nnNorm_map` skips it; write `protected alias nnnorm_map := LinearIsometry.nnNorm_map`",
   with `protected` if the old name had it, or "write it in full" if the alias is in another
-  namespace. #45536's author took the warning without this for a false positive. A shuffle
+  namespace. The line is right only inside the namespace, where all 9 recorded are written
+  (checked 2026-11-20; `STATUS.md`, item 4). #45536's author took the warning without this
+  for a false positive. A shuffle
   reads the same way from both ends: "now states what `foo'` did; its old statement moved to
   `foo_univ`".
 * **An older deprecation whose target changed** is re-pointed, as a rename's find-and-replace

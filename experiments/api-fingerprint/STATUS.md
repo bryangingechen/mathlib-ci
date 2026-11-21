@@ -536,9 +536,14 @@ branches are what each port is checked against.
   * **The warning for an alias past a `protected` target still writes its line**, "write
     `protected alias nnnorm_map := LinearIsometry.nnNorm_map`" (`check_old_statement`). Its
     reason, "the short name skips it", already takes the alias to be inside the namespace,
-    where the line is right; an alias written at the root with a short target would get both
-    wrong. Where the recordings' 9 are written is not checked. Not changed, and not asked of
-    the user yet.
+    where the line is right; an alias written at the root with a short target would get the
+    line wrong. **Checked** 2026-11-20 (*Log*): all 9 recorded (#45536 at `72bf0a4`, 7;
+    #45735 at `9b01678`, 2) are written inside their namespace under the short name, so the
+    line is right for each, and both authors fixed theirs in that form. Not changed.
+    **Proposed, not decided:** keep the line; or, to be right in both places as the other
+    warning now is, name the target in full and say where `protected` goes, "…; write the
+    target in full, `LinearIsometry.nnNorm_map`, and `protected` before `alias`". For the
+    user.
 * **A toolchain bump at library scale** (from #46167; not measured). CI compares all of
   `Mathlib` on a bump. On #46167's 31 touched modules the new Lean moved one body and realised
   53 auxiliary declarations. **Proposed:** dump all of `Mathlib` at master just before and at
@@ -1084,6 +1089,12 @@ What was made, briefly; the commits and the write-ups have the rest.
   change to `new_deprecation`, its test reworded, and one new for an `Iff` alias.
   `shippedCheck.py` finds no recording differing, of 3,218 items; `tests/decls_diff`, 239, of
   which the comparator's 119. #101's description gives the new count.
+* **2026-11-20: where the 9 aliases past a `protected` target are written** (item 4), read
+  from mathlib4 at each recording's head: every one inside its namespace, under its short
+  name, with the short target, `alias nnnorm_map := nnNorm_map` in `namespace
+  LinearIsometry`. The warning's line is right for each. #45536's author fixed all 7 there,
+  qualifying the target (`protected alias nnnorm_map := LinearIsometry.nnNorm_map`, at
+  `2b37ec6`), as #45735's did its 2 (`f4060b5`).
 
 ## Environment
 
