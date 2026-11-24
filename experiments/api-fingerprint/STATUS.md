@@ -30,7 +30,8 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   the same bytes as master's on all of `Mathlib`, and `declsDiff.py`'s outputs are the same
   bytes on all 35 recordings (`refactorCheck.py`). On hosted runners (2026-11-24) `dump.sh`
   is 1.1–2.7 s faster than master's dumper, with the same bytes, and `declsDiff.py` 0.6–0.8 s
-  slower and 16 MB larger, with the same outputs. Next is the user's read before it opens
+  slower and 16 MB larger, with the same outputs. A draft description is in
+  `PR0_DESCRIPTION.md`, for the user to rewrite. Next is the user's read before it opens
   (item 0). Items 1, 1b and 2 below describe the code the rework ports and the PRs
   it replaces. Their own next steps (#99's review, 2b's PR, #101 marked ready, the renderer's
   PR) wait on the plan.
@@ -268,6 +269,10 @@ before making it. Commit each item when it is done, with this file updated in th
       mathlib4 PR measures that.
   * **Python.** The action runs the runner's `python3`. On ubuntu-latest that is now
     ubuntu-26.04's Python 3.14.4. The 171 tests also pass on Python 3.12 (2026-11-24).
+  * **The description: drafted** (2026-11-24) as `PR0_DESCRIPTION.md`, which the user will
+    rewrite before it opens. It follows #99's style, and says in a line each what the
+    unused phases and slots are for. One placeholder is left: what to say about #99 and #101
+    (`ARCHITECTURE.md`, question 4).
   * **Next:** the user's read, then their yes to open it. Then the switch, 1a, 1b and 1c,
     each with its own check.
 
@@ -1177,6 +1182,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   than master's dumper in every round, and wrote the same bytes. `declsDiff.py` was 0.6–0.8 s
   slower and 16 MB larger (402–404 MB), with the same outputs on three pairs of dumps of all
   of `Mathlib`.
+* **2026-11-24: PR 0's description drafted**, `PR0_DESCRIPTION.md`, for the user to
+  rewrite: what PR 0 holds, a line on each unused phase and slot, how it was checked, and the
+  hosted runners' numbers.
 
 ## Environment
 
