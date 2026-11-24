@@ -1001,6 +1001,59 @@ v4.37.0-rc1, which has 366,018 declarations and 8,730 modules. The files merged 
 `imports.json` is the same bytes (`dumpPortCheck.py`). Neither dump warned. So #99's dumper,
 the core and the Mathlib script all run on v4.37.0-rc1 unchanged.
 
+### PR 0 on hosted runners
+
+Run 2026-11-24, as `ARCHITECTURE.md`, *PR 0*, plans its check of time and memory. This was
+mathlib-ci run 45502337503, from the branch `ci-dev/api-refactor-timing` (`432da53`: PR 0's tip
+`c758698` with `refactor_timing.yml`), pushed with the user's yes. It ran on three runners, each
+ubuntu-26.04 with 4 vCPUs, 16 GB and Python 3.14.4. PR 0 was measured against mathlib-ci master
+`b712eb8`, on mathlib4 master `aad247f928b` (v4.37.0-rc1), with 366,447 declarations and 8,735
+modules.
+
+**The dump.** `dump.sh` against master's `dumpReasonableDecls.lean --out-dir`, in two rounds,
+with the order swapped in the second. `apidump/.lake` was removed before each `dump.sh`, so the
+core was built from nothing, as it will be in every CI run.
+
+| runner | master's dumper | `dump.sh`, the build included |
+|---|---|---|
+| Xeon Platinum 8573C | 22.2, 21.0 s | 19.5, 19.9 s |
+| EPYC 9V74 | 18.7, 18.4 s | 16.2, 17.2 s |
+| Xeon 6975P-C | 18.4, 17.4 s | 15.9, 16.1 s |
+| peak RSS of the largest process (`time -v`) | 9.5 GB | 8.2 GB |
+| largest rise in memory in use (`free`'s "used", every 0.2 s) | 2.2–2.7 GB | 2.6–2.8 GB |
+
+* **`dump.sh` was faster in every round:** by 2.5–2.7 s when master's dumper ran first, and by
+  1.1–1.3 s when `dump.sh` did.
+* **Building the core** took 2.7–3.0 s from nothing, and 0.14 s once built.
+* **The two directories were the same bytes** on all three runners: `api.jsonl`, 36,494,766
+  bytes, and `imports.json`, 412,287 bytes.
+* **Memory.** Run at once, the two processes raised memory in use by 0.1–0.5 GB more than
+  master's one process. Peak RSS counts the mapped oleans, so it does not add across the two.
+* **On older commits too.** For the comparison below, `dump.sh` also built the core and dumped
+  `c3f47a8ee91` (v4.36.0) in 19.1–24.5 s, and `ad205c14a0c` in 16.3–19.8 s.
+* **Not measured: contention.** The runner was otherwise idle. In mathlib4, `post_steps` runs
+  the dump beside its other checks, where step 1's dump took 22–31 s (*Where the dump's time
+  lands in CI*). `dump.sh` keeps two cores busy where master's dumper kept one. The switch's
+  mathlib4 PR is where that gets measured.
+
+**`declsDiff.py`.** master's and PR 0's, with the flags the `decls-diff` action passes, three
+times each. The pairs were `aad247f928b` against itself, against 10 commits back
+(`ad205c14a0c`: +19 −4), and against 150 back (`c3f47a8ee91`, v4.36.0: +2,777 −70, past the
+200-row cap).
+
+| runner | master's | PR 0's |
+|---|---|---|
+| Xeon Platinum 8573C | 1.76–1.83 s | 2.45–2.52 s |
+| EPYC 9V74 | 1.68–1.75 s | 2.45–2.47 s |
+| Xeon 6975P-C | 1.45–1.51 s | 2.08–2.14 s |
+| peak RSS | 386–387 MB | 402–404 MB |
+
+* **PR 0's is 0.6–0.8 s slower and 16 MB larger.** The size of the delta makes no difference:
+  every pair took the same time within 0.05 s. The 411 MB baseline of *Steps 2a and 2b,
+  split, on `Mathlib`* was the laptop's; on these runners, master's took 387 MB.
+* **The outputs were the same** in all nine pairs of runs on each runner: the four files, what
+  was printed, and the exit code.
+
 ## Reference
 
 * **Test commits.** #42362 = `7bd8067d23d8` (base `df0e56f998c`); #40040 = `d390e9b73ccc`

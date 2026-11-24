@@ -845,7 +845,10 @@ files, against PR 1's 3,736 added; tests and workflows are 1,145 of the added. M
 deletions are `apiDump.py` and its tests, moved.
 
 It was checked as planned (`STATUS.md`, item 0), but on 35 recordings, not 31: four case
-studies were recorded since the plan was written. Time on hosted runners is still to come.
+studies were recorded since the plan was written. On hosted runners (2026-11-24, `FINDINGS.md`,
+*PR 0 on hosted runners*), `dump.sh` was 1.1–2.7 s faster than master's dumper, the core's build
+from nothing included, and wrote the same bytes. `declsDiff.py` was 0.6–0.8 s slower and 16 MB
+larger, at 402–404 MB, and wrote the same outputs.
 
 Choices made in building it, which carry over to 1a to 1c:
 * **Summarise is the engine's own end, not a feature phase.** `PHASES` ends at fold; the

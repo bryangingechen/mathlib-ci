@@ -7,7 +7,7 @@ in `DESIGN.md`, the evidence in `FINDINGS.md`,
 how to work on it in `DEVELOPING.md`, and each case study's story in its write-up,
 `data/case-studies/PR/README.md`.
 
-## Where it stands (2026-11-21)
+## Where it stands (2026-11-24)
 
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
@@ -28,8 +28,10 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   comment. `ARCHITECTURE.md`, *The rework, in order*, has the plan in detail. **PR 0 is
   built** (2026-11-21) on `api-fingerprint/refactor`, local, in three commits: its dump is
   the same bytes as master's on all of `Mathlib`, and `declsDiff.py`'s outputs are the same
-  bytes on all 35 recordings (`refactorCheck.py`). Its time on hosted runners is next, then
-  the user's read before it opens (item 0). Items 1, 1b and 2 below describe the code the rework ports and the PRs
+  bytes on all 35 recordings (`refactorCheck.py`). On hosted runners (2026-11-24) `dump.sh`
+  is 1.1–2.7 s faster than master's dumper, with the same bytes, and `declsDiff.py` 0.6–0.8 s
+  slower and 16 MB larger, with the same outputs. Next is the user's read before it opens
+  (item 0). Items 1, 1b and 2 below describe the code the rework ports and the PRs
   it replaces. Their own next steps (#99's review, 2b's PR, #101 marked ready, the renderer's
   PR) wait on the plan.
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
@@ -255,9 +257,19 @@ before making it. Commit each item when it is done, with this file updated in th
   * **Time and memory, locally only** (Python 3.15): on two dumps of all of `Mathlib`,
     `declsDiff.py` 1.8 s and 476 MB, against master's 1.1 s and 409 MB. `dump.sh` 120 s
     against 127 s on all of `Mathlib`, on a laptop, so not a measure of CI.
-  * **Next:** time `dump.sh` and `declsDiff.py` on hosted runners from a `ci-dev/…` branch,
-    which needs the user's yes to push. Then report to the user; opening PR 0 needs their
-    yes. Then the switch, 1a, 1b and 1c, each with its own check.
+  * **On hosted runners: done** (2026-11-24; `FINDINGS.md`, *PR 0 on hosted runners*). This
+    was run 45502337503, from `ci-dev/api-refactor-timing` (`432da53`), pushed with the
+    user's yes, on mathlib4 master `aad247f928b`, on three runners.
+    * `dump.sh` took 15.9–19.9 s, the core's build from nothing (2.7–3.0 s) included.
+      master's dumper took 17.4–22.2 s. The two wrote the same bytes on every runner.
+    * `declsDiff.py` took 2.1–2.5 s and 402–404 MB, against master's 1.5–1.8 s and 387 MB,
+      with the same outputs on three pairs, the largest +2,777 −70.
+    * Not measured: `dump.sh`'s two processes beside `post_steps`' other checks. The switch's
+      mathlib4 PR measures that.
+  * **Python.** The action runs the runner's `python3`. On ubuntu-latest that is now
+    ubuntu-26.04's Python 3.14.4. The 171 tests also pass on Python 3.12 (2026-11-24).
+  * **Next:** the user's read, then their yes to open it. Then the switch, 1a, 1b and 1c,
+    each with its own check.
 
 The probe, PR 1 and PR 0 are built; the switch, 1a to 1c, the wiring and the features are
 not. Until the plan is agreed,
@@ -1160,6 +1172,11 @@ What was made, briefly; the commits and the write-ups have the rest.
   the delta's `names`, and `declsDiff.py` as a wrapper. The same bytes as master's dump on all
   of `Mathlib`, and as master's `declsDiff.py` on all 35 recordings (`refactorCheck.py`, 294
   runs). 171 tests in mathlib-ci's two suites.
+* **2026-11-24: PR 0 timed on hosted runners** (run 45502337503, `ci-dev/api-refactor-timing`,
+  pushed with the user's yes). `dump.sh`, building the core from nothing, was 1.1–2.7 s faster
+  than master's dumper in every round, and wrote the same bytes. `declsDiff.py` was 0.6–0.8 s
+  slower and 16 MB larger (402–404 MB), with the same outputs on three pairs of dumps of all
+  of `Mathlib`.
 
 ## Environment
 
@@ -1202,6 +1219,12 @@ What was made, briefly; the commits and the write-ups have the rest.
   * `.worktrees/api-refactor`: this repository's `api-fingerprint/refactor`, PR 0 of the
     rework, from master `b712eb8` (fetched 2026-11-21 over HTTPS with `gh`'s credentials).
     Local only. Its `apidump/.lake` holds the package built on v4.37.0-rc1.
+  * `.worktrees/refactor-timing-ci`: this repository's `ci-dev/api-refactor-timing`, pushed
+    2026-11-24 with the user's yes: PR 0's tip with its timing workflow, `432da53`. Not for
+    merging; delete it once the user agrees. On 2026-11-24 SSH to GitHub failed ("Permission
+    denied (publickey)": the key could not be read). The push went over HTTPS with `gh`'s
+    credentials: `git -c credential.helper='!gh auth git-credential' push
+    https://github.com/leanprover-community/mathlib-ci.git BRANCH`.
   * `.worktrees/refactor-testdump`, at this repository's root: a **mathlib4** worktree made
     2026-11-21 at `079459b1486` (the test dump's commit, v4.36.0-rc2), with
     `Mathlib.Order.Bounds.Basic`'s cone of oleans, a 1.1 GB `.lake`. Its `cache get` ran with
