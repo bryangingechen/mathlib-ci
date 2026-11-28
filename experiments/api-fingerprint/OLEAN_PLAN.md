@@ -11,8 +11,10 @@ real base's dump of all of `Mathlib`, every field but `src`. A guard by type say
 extension's entries cannot be decoded with the head's types (*The guard*). **The user decided
 on 2026-11-28** (question 3): **(d)**, one Lean tool that reads both sides from the oleans; its
 rendering in Lean too, once a binary's cost in the posting workflow is measured; and PR 0 held.
-*Building, for (d)* is the proposed order. **Open:** an index of master's olean hashes from
-Cache (question 4), about 380–430 KB a commit compressed.
+*Building, for (d)* is the proposed order. Its step 0, the renderer's cost, is done on the
+laptop (*The renderer's cost*): a port of the Markdown rendering writes the Python's bytes,
+faster, as a 3.2 MB binary; hosted runners are next. **Open:** an index of master's olean
+hashes from Cache (question 4), about 380–430 KB a commit compressed.
 
 Written from a discussion with the user on 2026-11-27, after someone outside this work described
 a "constant checker" of their own. The plan was to test that design on our recordings and on
@@ -432,7 +434,10 @@ question 3 was answered. Each step's detail is written in the session that build
    executable that reads a large delta and writes Markdown. Measure its binary's size and what
    it links, and on hosted runners three ways to get it: a binary downloaded from mathlib-ci,
    a toolchain installed and the package built, and either one restored from the Actions
-   cache. No PR: a timing run on a `ci-dev/…` branch, pushed with the user's yes.
+   cache. No PR: a timing run on a `ci-dev/…` branch, pushed with the user's yes. **Done on the
+   laptop** (2026-11-28, *The renderer's cost*). The port writes the Python's bytes on 111
+   renderings, takes 1.2–1.8 s on a 100 MB delta against the Python's 1.9–3.6 s, and is a
+   3.2 MB binary that links nothing of Lean's. The hosted runners' half waits for the push.
 1. **Master's index** (question 4), with archive names and all three olean hashes. It comes
    first, because a PR can use it only once its merge base has it, as with step 1's
    `api.jsonl`. It should come from Cache if its maintainers agree. Until then there are two
@@ -900,3 +905,74 @@ steps come from this recording.
   the first pass and reading both sides' oleans. The grading itself took 83 ms. Peak RSS 3.0 GB.
   The first run took 26 s for the same work, 20 s of it freeing the environment at exit (*The
   checker, as built*).
+
+### The renderer's cost (step 0, on the laptop)
+
+*Building, for (d)*, step 0, on 2026-11-28: what a renderer in Lean costs, before the posting
+workflow is asked to run one. `renderProbe/` is a Lake package with its own `lean-toolchain`
+(v4.37.0-rc1), which needs no Mathlib.
+
+* **What it is.** A port of `apidiff`'s Markdown rendering (`api-fingerprint/core`, `render/`)
+  on the paths a delta at names' fields takes:
+  * the `list`, `by-module-pair` and `noise` styles, and the warning box;
+  * the phrasebook's notes for names, and its headlines;
+  * links into a PR's Files changed tab, or at a commit for a file outside the diff, with the
+    re-render that links only modules past `max-linked-section`.
+
+  It has 826 lines of Lean (`Render.lean` 563, `Json.lean` 196, `Sha256.lean` 67), where the
+  Python's `render/` has 653.
+* **It writes the Python's bytes.** It was compared on the deltas of all 35 recordings at names'
+  fields, and on two deltas of all of `Mathlib` that PR 1's engine wrote from #44270's head dump
+  (`pair44270/head.jsonl`):
+  * *everything*: an empty base against it, 113 MB, 366,199 items;
+  * *rename*: every name in every other module renamed, 96 MB, 355,911 items.
+
+  Each was rendered three ways: with links into a PR, with a base commit too, and with no links.
+  All 111 outputs equal the Python's byte for byte.
+* **Three things a Lean renderer does itself:**
+  * **JSON in order.** `Lean.Json` keeps an object's keys sorted, and the delta's `classes`
+    gives the sections' order by its keys' order. So the probe reads JSON itself (`Json.lean`).
+    A delta that Lean writes should give order with arrays.
+  * **Unicode classes.** Python's `\s` and `\w` are Unicode classes, and Lean's core has no
+    Unicode tables. `pySpace` is `str.isspace`'s short list. `pyWord` approximates `\w` by ASCII
+    letters, digits and `_`, with the letter-like characters Lean allows in identifiers
+    (`Lean.isLetterLike`, `isSubScriptAlnum`). On these deltas the names that notes mention are
+    module names, so nothing tells the two apart.
+  * **SHA-256**, for GitHub's `#diff-…` anchors.
+* **The binary must not import `Lean`.** `render` imports only `Init` and `Std`. It is 3.2 MB on
+  macOS arm64, 0.8 MB gzipped, and links only the system's `libc++` and `libSystem`. `leanjson`,
+  which imports `Lean.Data.Json.Parser` to time it, is 116 MB, since an executable links the
+  whole import closure. The analysis needs `Lean`; the renderer is a target of its own.
+* **Built from nothing,** with the toolchain installed: 5.2 s.
+* **Time and memory,** on an Apple M4, five runs each, against `python3 -m apidiff render
+  --format markdown` on Python 3.15.2. *synth* is the synthetic delta below.
+
+  | delta | bytes | items | Lean | Python | `Lean.Json.parse` alone |
+  |---|---|---|---|---|---|
+  | everything | 113 MB | 366,199 | 1.19–1.67 s, 582–672 MB | 2.97–3.60 s, 0.75–1.30 GB | 0.97–1.45 s |
+  | rename | 96 MB | 355,911 | 1.17–1.22 s, 584 MB | 2.49–2.65 s, 1.15–1.30 GB | 0.82–0.97 s |
+  | synth | 114 MB | 358,076 | 1.17–1.77 s, 581–674 MB | 1.92–2.64 s, 0.63–0.79 GB | 0.94–1.24 s |
+  | #46196's | 866 B | 0 | under 0.01 s, 4.6 MB | 0.35–0.53 s, 25 MB | |
+
+  On the large ones, Lean's time goes mostly to reading the delta (about 0.6 s) and building the
+  view (0.35–0.6 s); the Markdown itself takes 0.1–0.4 s. Its own reader is about as fast as
+  `Lean.Json.parse`. A delta at names' fields for a real PR is small: the 35 recordings' are
+  0.8 MB in all.
+* **For hosted runners** (`renderProbe/p0/`):
+  * `synth.py` writes a synthetic delta of about the same shape as *everything*, so that a
+    runner needs neither the dumps nor the engine: 114 MB, 358,076 items, 8,595 modules. The
+    same seed gives the same bytes (sha256 `f122a55b…`), and both renderers write the same
+    Markdown from it (`e285171b…`).
+  * `small.tar.xz` holds the 35 recordings' deltas with the Python's Markdown, 43 KB.
+  * `render_timing.yml` is the workflow, for a `ci-dev/api-render-timing` branch. One job
+    installs elan and the toolchain and builds the renderer, then leaves the binary as an
+    artifact and in the Actions cache, with the toolchain. Then three fresh runners get the
+    renderer five ways:
+    * the artifact, standing in for a binary that mathlib-ci publishes;
+    * a public release asset of about its size (elan's, 5.3 MB);
+    * the binary from the Actions cache;
+    * the toolchain from the Actions cache, with the renderer built;
+    * everything installed and built from nothing.
+
+    Each runner then renders the small deltas, checked against the Python's Markdown, and the
+    synthetic delta three times. It is not pushed yet: that needs the user's yes.

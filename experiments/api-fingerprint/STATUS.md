@@ -30,9 +30,14 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   but `src`. A guard by type (`oleancheck --guard`) withholds an extension whose entry type the
   PR changed, as #44270 changed the translations'. **The user chose (d)** on 2026-11-28
   (*Answered by the user on 2026-11-28*): rendering in Lean once its cost is measured, and PR 0
-  held. **Next:** `OLEAN_PLAN.md`, *Building, for (d)*, proposed: step 0, the renderer's cost
-  in the posting workflow, then master's index, then the tool with names only. Also open: the
-  index of master's olean hashes, proposed for Cache, about 380–430 KB a commit compressed.
+  held. `OLEAN_PLAN.md`, *Building, for (d)*, is the proposed order. **Its step 0 is done on
+  the laptop** (2026-11-28, *The renderer's cost*). A port of the Markdown rendering
+  (`renderProbe/`) writes the Python's bytes on 111 renderings, takes 1.2–1.8 s on a 100 MB
+  delta against the Python's 1.9–3.6 s, and is a 3.2 MB binary importing only `Init` and `Std`.
+  **Next:** its hosted runners' half, `renderProbe/p0/render_timing.yml` on a
+  `ci-dev/api-render-timing` branch, once the user says yes to the push. Then master's index,
+  then the tool with names only. Also open: the index of master's olean hashes, proposed for
+  Cache, about 380–430 KB a commit compressed.
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -1282,6 +1287,13 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **2026-11-28: question 3 answered** (*Answered by the user on 2026-11-28*): (d), rendering in
   Lean once measured, PR 0 held. `OLEAN_PLAN.md`'s build sketch rewritten for (d) as *Building,
   for (d)*, proposed. `ARCHITECTURE.md` and `CI_INTEGRATION.md` say what the answer changes.
+* **2026-11-28: the renderer's cost, on the laptop** (`OLEAN_PLAN.md`, *The renderer's cost*;
+  `renderProbe/`). A Lean port of `apidiff`'s Markdown rendering at names' fields, with its own
+  JSON reader (`Lean.Json` sorts keys) and SHA-256. Its output equalled the Python's on the 35
+  recordings' deltas and two of all of `Mathlib`, three ways each. It took 1.2–1.8 s on 96–114 MB
+  deltas against 1.9–3.6 s, in a 3.2 MB binary; one importing `Lean.Data.Json` is 116 MB. The
+  hosted runners' workflow (`p0/render_timing.yml`) and a synthetic 114 MB delta
+  (`p0/synth.py`) are ready, not pushed.
 
 ## Environment
 

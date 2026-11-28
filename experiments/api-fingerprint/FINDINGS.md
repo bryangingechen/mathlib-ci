@@ -1139,6 +1139,22 @@ the base.
   14–19 s on the laptop, against 4–14 s alone, and peak RSS stayed within the laptop's own
   spread, 3.0–4.7 GB.
 
+### A renderer in Lean
+
+2026-11-28, on the laptop (`OLEAN_PLAN.md`, *The renderer's cost*; `renderProbe/`). After the
+user chose (d), with rendering in Lean once its cost was measured:
+* **A port of `apidiff`'s Markdown rendering writes the Python's bytes.** It covers the paths a
+  delta at names' fields takes, in 826 lines of Lean. On the 35 recordings' deltas and two
+  of all of `Mathlib`, rendered three ways each, all 111 outputs were equal.
+* **It is faster, and lighter on the largest deltas.** On 96–114 MB deltas, with 356k–366k
+  items, it took 1.2–1.8 s and 0.58–0.67 GB, against the Python's 1.9–3.6 s and 0.63–1.30 GB.
+  On a real PR's delta, under 0.01 s against 0.35–0.53 s.
+* **The binary must import only `Init` and `Std`.** Then it is 3.2 MB, 0.8 MB gzipped. One that
+  imports `Lean.Data.Json.Parser` is 116 MB, since an executable links its whole import closure.
+* **`Lean.Json` cannot read the delta as written:** it sorts an object's keys, and the delta
+  gives its sections' order by its keys' order. Python's Unicode `\s` and `\w`, and SHA-256 for
+  GitHub's anchors, the renderer does itself.
+
 ## Reference
 
 * **Test commits.** #42362 = `7bd8067d23d8` (base `df0e56f998c`); #40040 = `d390e9b73ccc`
