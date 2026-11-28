@@ -9,6 +9,11 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
 
 ## Where it stands (2026-11-24)
 
+* **Statements graded from the base's oleans** (2026-11-27, proposed): `OLEAN_PLAN.md`. An
+  outside "constant checker" reads the merge base's oleans for only the changed modules, and
+  grades each constant against the head's in the head's environment. That could replace 2b's
+  hashes, `--pp` and `semhash` as the statement comparison. **Next:** the probe, P1 to P4, in
+  a fresh session. Then the user's decision. PR 0 and 1a to 1c are not blocked (proposed).
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -1185,6 +1190,11 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **2026-11-24: PR 0's description drafted**, `PR0_DESCRIPTION.md`, for the user to
   rewrite: what PR 0 holds, a line on each unused phase and slot, how it was checked, and the
   hosted runners' numbers.
+* **2026-11-27: `OLEAN_PLAN.md`**, from a discussion with the user of dumps, live workers and
+  an outside checker that reads the base's oleans. It holds the probe (P1 to P6), the six
+  recordings it runs on, and the decision and build that follow. Measured for it on
+  `.worktrees/arch-master`: master's per-module `.olean.hash` list is 156 KB gzipped for 8,729
+  modules.
 
 ## Environment
 

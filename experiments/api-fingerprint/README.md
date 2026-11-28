@@ -27,6 +27,7 @@ shipped. Steps 2 to 5 are to be rebuilt on the architecture plan of 2026-11-19
 | doc | read it for |
 |---|---|
 | `ARCHITECTURE.md` | **the architecture plan** (2026-11-19, proposed): dump, analysis and rendering as stages meeting in two file formats; a file per process; analysis as Explain then Compare; features; where today's code goes; the rework's order; the handoff |
+| `OLEAN_PLAN.md` | **statements graded from the base's oleans** (2026-11-27, proposed): an outside checker's design, the probe that tests it on our recordings, the decisions it leads to, and a sketch of the build |
 | `CI_INTEGRATION.md` | **the pipeline and the rollout**: where this plugs into mathlib's CI, the rollout steps, cost, open questions. Its *What ships* and step 2's list of PRs give way to `ARCHITECTURE.md` once that is agreed |
 | `DESIGN.md` | **how it works now**: every dump field, the import modes, the hashes, the statement tiers, the change classes, rendering, known limits |
 | `FINDINGS.md` | **the evidence**: both phases of the experiment, the sweep, the 14 fixtures, the #38489 miss, all measurements |
