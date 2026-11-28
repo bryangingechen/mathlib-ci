@@ -1,0 +1,16 @@
+{"bm":"Mathlib.Tactic.Translate.Core","k":"def","n":"Mathlib.Tactic.Translate.getRelevantArg","t":{"bi":true,"c":[["Mathlib.Tactic.Translate.Config"],["Option","Lean.Syntax"]],"g":"not-defeq","ms":5}}
+{"bm":"Mathlib.Tactic.Translate.Core","k":"def","n":"Mathlib.Tactic.Translate.insertTranslationChecked","t":{"bi":true,"c":[[],["optParam","Bool.false"]],"g":"not-defeq","ms":2}}
+{"bm":"Mathlib.Tactic.Translate.Core","k":"def","n":"Mathlib.Tactic.Translate.insertTranslation","t":{"bi":true,"g":"not-defeq","ms":1}}
+{"k":"def","m":"Mathlib.Tactic.Translate.Core","n":"Mathlib.Tactic.Translate.addTranslationFor","s":"new"}
+{"bm":"Mathlib.Tactic.Translate.Expr","k":"thm","n":"Mathlib.Tactic.Translate.TranslationInfo.mk.inj","t":{"bi":true,"c":[[],["Bool"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.mk"],"g":"not-defeq"}}
+{"bm":"Mathlib.Tactic.Translate.Expr","k":"thm","n":"Mathlib.Tactic.Translate.TranslationInfo.mk.injEq","t":{"bi":true,"c":[[],["Bool"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.mk"],"g":"not-defeq"}}
+{"bm":"Mathlib.Tactic.Translate.Expr","k":"def","n":"Mathlib.Tactic.Translate.TranslationInfo.mk.noConfusion","t":{"bi":true,"c":[[],["Bool"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.mk"],"g":"not-defeq"},"v":{"c":[[],["Bool"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.mk"],"g":"differs"}}
+{"bm":"Mathlib.Tactic.Translate.Expr","k":"ctor","n":"Mathlib.Tactic.Translate.TranslationInfo.mk","t":{"bi":true,"c":[[],["Bool"]],"g":"not-defeq"}}
+{"bm":"Mathlib.Tactic.Translate.Expr","k":"def","n":"Mathlib.Tactic.Translate.TranslationInfo.casesOn","t":{"c":[[],["Bool"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.mk"],"g":"not-defeq"},"v":{"c":[[],["Bool"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.mk","Mathlib.Tactic.Translate.TranslationInfo.rec"],"g":"differs"}}
+{"bm":"Mathlib.Tactic.Translate.Expr","k":"def","n":"Mathlib.Tactic.Translate.TranslationInfo.noConfusion","t":{"g":"same"},"v":{"c":[[],["Bool"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.casesOn"],"g":"differs"}}
+{"bm":"Mathlib.Tactic.Translate.Expr","k":"rec","n":"Mathlib.Tactic.Translate.TranslationInfo.rec","t":{"c":[[],["Bool"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.mk"],"g":"not-defeq"}}
+{"bm":"Mathlib.Tactic.Translate.Expr","k":"def","n":"Mathlib.Tactic.Translate.TranslationInfo.recOn","t":{"c":[[],["Bool"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.mk"],"g":"not-defeq"},"v":{"c":[[],["Bool"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.mk","Mathlib.Tactic.Translate.TranslationInfo.rec"],"g":"differs"}}
+{"bm":"Mathlib.Tactic.Translate.Expr","k":"def","n":"Mathlib.Tactic.Translate.TranslationInfo.noConfusionType","t":{"g":"same"},"v":{"c":[[],["Bool"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.casesOn"],"g":"differs"}}
+{"bm":"Mathlib.Tactic.Translate.Expr","k":"thm","n":"Mathlib.Tactic.Translate.TranslationInfo.mk.sizeOf_spec","t":{"bi":true,"c":[[],["Bool","Bool._sizeOf_inst"]],"dc":["Mathlib.Tactic.Translate.TranslationInfo.mk"],"g":"not-defeq"}}
+{"k":"def","m":"Mathlib.Tactic.Translate.Expr","n":"Mathlib.Tactic.Translate.TranslationInfo.unfold","s":"new"}
+{"k":"def","m":"Mathlib.Tactic.Translate.ToDual","n":"Mathlib.Tactic.ToDual.«commandTo_dual_for_:=_»","s":"new"}

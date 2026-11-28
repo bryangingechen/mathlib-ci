@@ -1,5 +1,5 @@
 name = "oleanProbe"
-defaultTargets = ["OleanCheck", "oleancheck"]
+defaultTargets = ["OleanCheck", "oleancheck", "entrydiff"]
 
 [[lean_lib]]
 name = "OleanCheck"
@@ -8,3 +8,7 @@ name = "OleanCheck"
 name = "oleancheck"
 root = "Main"
 supportInterpreter = true
+
+[[lean_exe]]
+name = "entrydiff"
+root = "EntryDiff"

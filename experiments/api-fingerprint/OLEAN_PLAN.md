@@ -1,16 +1,16 @@
 # Statements from the base's oleans: the plan
 
-**Status, 2026-11-27: P1 to P4 done** (*Results*). Recall holds on all six recordings, the
+**Status, 2026-11-28: P1 to P5 done** (*Results*). Recall holds on all six recordings, the
 noise is proofs, and the base's archives come by name in under a second. On hosted runners a
 narrow or a wide PR's check takes 6–20 s and fits inside `post_steps`'s slack; checking every
 module takes 2 to 3.3 minutes, in 7.4 GB at most. **The user decided on 2026-11-27** to grade
-statements this way (*The decision*). **Open:** the line between Lean and Python (question 3).
-Running diffs locally points to (d), one Lean tool that reads everything from the oleans, and
-P5 decides whether (d) is possible. **P5 is under way:** the base's environment can be imported
-from the head's build and the base's archives of the modules whose olean files differ, and the
-dumper run on it gave the recorded base dump on all six recordings, `src` apart (*The base
-view*). Also open: an index of master's olean hashes from Cache
-(question 4), about 380–430 KB a commit compressed.
+statements this way (*The decision*). **P5 found (d) possible.** The base's whole environment
+imports from the head's build and the base's archives of the modules whose olean files differ
+(*The base view*). The dumper run on it gave the six recordings' base dumps, and on #44270 the
+real base's dump of all of `Mathlib`, every field but `src`. A guard by type says when an
+extension's entries cannot be decoded with the head's types (*The guard*). **Open:** the line
+between Lean and Python (question 3), for the user, now that (d) is possible; and an index of
+master's olean hashes from Cache (question 4), about 380–430 KB a commit compressed.
 `ARCHITECTURE.md`'s statements feature changes once question 3 is decided.
 
 Written from a discussion with the user on 2026-11-27, after someone outside this work described
@@ -183,10 +183,11 @@ it covers what (d) reads in place of the dump:
 * docstrings from `.olean.server`, the module docstrings among them;
 * `meta` markers from `.olean.private`.
 
-**As run (2026-11-27):** not one extension at a time. Lean's `importModules` can import the
-base's whole environment from the head's build and the base's archives of the modules whose
+**As run (2026-11-27 and 28):** not one extension at a time. Lean's `importModules` can import
+the base's whole environment from the head's build and the base's archives of the modules whose
 olean files differ (*The base view*, in *Results*). The dumper then reads every field from it
-with its own code.
+with its own code. The guard compares entry types, not modules (*The guard*). It was tested on
+#44270, which changed the entry type of `to_additive`'s and `to_dual`'s translations.
 
 ### P6 (later). Toolchain bumps
 
@@ -295,10 +296,25 @@ open, and question 4, which waits on Cache.
      `runPR.sh` does, about 7 GB and minutes.
    * **(a) and (b)** need both dumps and the facts, so the same as (c) and more.
 
-   So the target is (d), and (c) is a step towards it only if P5 is slow to land. **P5 decides
-   whether (d) is possible**: whether the base's attributes, deprecations, aliases,
-   translations and docstrings can be decoded from its oleans in the head's process. Two
-   consequences:
+   So the target is (d), and (c) is a step towards it only if P5 is slow to land. **P5 found
+   (d) possible** (2026-11-28, *The base view*). The base's environment imports from the
+   head's build and the base's archives of the modules whose olean files differ, and every
+   field of the dump reads from it with the dumper's own code. What (d) then needs:
+   * **the list with all three hashes,** as question 4 proposes: a module whose
+     `.olean.server` or `.olean.private` alone differs is part of the base view (#46196: 857 of
+     its 873 modules, 68 MB of archives in all);
+   * **`loadExts := false` for the base view**, as `--entries` imports. With the full import,
+     every extension's import hook would run over the base's entries with the head's code,
+     Mathlib's own included, and the guard covers only the extensions the dump decodes;
+   * **the guard,** for each decoded extension whose types are not Lean's (`al`, `x`), from
+     the checker (*The guard*);
+   * **`src` from the PR's diff,** since the base view's source files are the head's;
+   * **the dependencies unchanged,** or in the list: a bump of Batteries changes its oleans,
+     and the snapshots here cover `Mathlib` only.
+
+   One process can hold both environments (*Both environments in one process*), so the analysis
+   can query both; or the dump runs twice, on the head and on the base view, at the cost of one
+   more dump. Two consequences:
    * **(d) replaces the dump in the comparison,** and so `dump.sh` on master and PR 0's
      Python, once it lands. PR 0 could still ship first, as the interim.
    * **Rendering is a smaller question of its own.** A Lean renderer keeps one tool, but then
@@ -348,8 +364,8 @@ open, and question 4, which waits on Cache.
      them.
    * **Selecting by `.olean.server` selects many more modules.** Declaration ranges are stored
      there, so a shifted line changes it: #46196 has 16 public `.olean`s that differ, and up to
-     857 server or private (P2). Their archives are small, and for those modules the checker
-     would read only the docstrings.
+     857 server or private (P2). Their archives are small: the base view took 873 modules'
+     archives, 68 MB, and fetched and unpacked them in 3.5 s on the laptop (P5).
 5. **The bump path is planned, and not built now** (the user). Until it is, a bump PR gets
    today's names diff.
 6. **2b's hasher branch is kept,** for the bump path and related tooling (the user). #99 and
@@ -415,13 +431,19 @@ Answered in *The decision*:
 * local diffs point to (d), if P5 shows that it is possible;
 * the index is 377–454 KB a commit compressed.
 
+**The third session (2026-11-27 and 28)** ran P5 on the laptop (*The base view* and after):
+the base view on the six recordings, then #44270 against a real base on all of `Mathlib`, with
+the guard and both environments in one process. It used the first session's snapshots and
+archives (its scratchpad), and moved `.worktrees/api-probe` through the recordings' heads and
+#44270's two sides, then back to #46196's head.
+
 Two questions are open:
-* **Question 3, the line between Lean and Python,** for the user to decide.
+* **Question 3, the line between Lean and Python,** for the user to decide. P5 found (d)
+  possible.
 * **Question 4.** The proposal is that Cache publish each master commit's index of olean hashes,
   which needs Cache's maintainers.
 
-**Next, proposed:** P5, which decides whether (d) is possible. Nothing is built until question
-3 is decided.
+Nothing is built until question 3 is decided.
 
 ## Results
 
@@ -687,6 +709,79 @@ Each run's output is in `oleanProbe/results/LABEL/p5.*.txt`.
 * **On the laptop the base view cost little.** The dumps from it took 9.2, 148, 26, 96, 52 and
   312 s, against the head's 3.1, 105, 27, 48, 52 and 353 s, in 2.2–4.6 GB at most against
   2.8–4.3 GB. These dumps use `--pp`'s full import, and the base view's files were read cold.
+
+### All of `Mathlib` against a real base: #44270 (P5)
+
+#44270 (`to_dual_for`) added a field, `unfold : Bool`, to `TranslationInfo`. That is the entry
+type of `to_additive`'s and `to_dual`'s translations, which the dump decodes for `x`. Base
+`389347a7c1c`, head `6066db18d42`, v4.35.0-rc3. The head is #44270's merge commit, and the base
+the last commit before it whose oleans are in the cache; between the two only `nolints.json`
+changed besides #44270. `oleanProbe/p5pair.sh`
+dumped all of `Mathlib` with `--entries` three times: from the base's own build, from the head's,
+and from the base view. `p5compare.py` compared the two base dumps (`results/44270/`).
+
+* **The base view gave the real base's dump.** All 357,601 declarations and 8,595 module rows
+  are in both, equal in every field but 3 modules' `src`. Against the head, the PR changed `l`
+  in 66 rows, `t` and `te` in 11, `v` in 10 and `d` in 2, and added 3 names. No row's `x`
+  changed.
+* **852 modules differed, in all three files:** the ones holding translation entries, whose
+  layout changed. Their archives were 46.1 MB.
+* **The three dumps took 682, 668 and 736 s** (base, head, base view), in 3.2–3.4 GB. This is
+  the prototype, which hashes every type and value; `dump.sh`'s core took 11–14 s on hosted
+  runners (`ARCHITECTURE.md`, *The probe that decides the Lean layout*).
+
+### The guard (P5)
+
+The dump decodes the base's entries with the head's types. For Lean's own extensions the
+toolchain fixes them. For Batteries' aliases and Mathlib's translations a PR can change them, as
+#44270 did, and then the entries must not be decoded: they can only be compared as bytes.
+
+* **By module, as planned, it raises false alarms.** It asks whether a module declaring an entry
+  type, or registering the extension, has a different public `.olean`. On #46196 it fired for
+  both translation extensions, because `Translate.Reorder` changed. But that PR changed only
+  `.1` to `.val` in function bodies there: the checker's P1 run found no constant of that module
+  changed.
+* **By type, as built, it is exact on both.** `oleancheck --guard EXT=TYPE` collects `TYPE` and
+  the inductive types its constructors' fields mention, through type aliases, leaving out
+  `Init`, `Std` and `Lean`. It compares each, and each of its constructors, against the base's,
+  structurally and by the list of constructors, as the checker compares constants. For the
+  translations that is 10 constants, `TranslationInfo`, `Reorder`, `Permutation`, `ArgReorder`
+  and `RelevantArg` with their constructors; for aliases, `AliasInfo` and its 3. On #46196 all
+  three extensions decode. On #44270 both translation extensions are bytes only
+  (`TranslationInfo.mk` changed), and aliases decode. It costs nothing beyond the checker's
+  reading of the selected modules.
+* **Unguarded, the head's type read #44270's base entries correctly, by luck of layout.**
+  `p5/translationGuard.lean` decoded all 26,077 and 15,242 base entries with the head's
+  `TranslationInfo`. Each `translation` matched the head's entry of the same name, and `unfold`,
+  which the base's objects do not have, read as `false`. The new field is a scalar, stored after
+  the object fields, so the read lands just past the base's object, plausibly on the next
+  object's header, whose reference count is 0 in a compacted region. A field added before the
+  others would shift them all, and a pointer would be read from the wrong place.
+* **The fallback says which modules, not which declarations.** `entrydiff` found the
+  translations' entries different as bytes in every module that has them, 669 for `to_additive`
+  and 191 for `to_dual`, because every entry's layout changed. Alias entries were the same bytes
+  in all 852 modules, so saving entries again adds no noise. After a type change, then, the
+  comparison can say that a module's translations changed, and no more. It took 4.1 s for the
+  852 modules.
+
+### Both environments in one process (P5)
+
+`p5/twoEnvs.lean` imports `Mathlib` from the head's build, from the base view, or both, at the
+exported level with `loadExts := false`, as the checker imports. On #44270's base view, run twice
+each on the laptop (`results/44270/p5.twoEnvs.txt` has the second run):
+
+| | head alone | base view alone | both |
+|---|---|---|---|
+| import | 13.3–16.8 s | 4.3–14.1 s | the head 3.4–13.5 s, then the base view 14.2–19.3 s |
+| peak RSS | 3.0–4.7 GB | 3.2–4.0 GB | 3.4–4.4 GB |
+
+* **Both fit, and each environment is its own.** The base view's 852 modules have 100,004
+  constants, all in the head, 12 with another type: the 12 the checker's first pass finds.
+* **The second import was the slower,** 14–19 s where the base view alone took 4–14 s.
+  Probably its files cannot be mapped at the addresses the first import took, and are read and
+  relocated instead. Not checked.
+* **Peak RSS did not double,** but the laptop's figures vary by 1.7 GB between runs of the same
+  import.
 
 ### #46072, the noise control
 

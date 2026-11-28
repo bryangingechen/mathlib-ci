@@ -1,0 +1,7 @@
+852 modules, 6762 entry arrays saved, 2971 ms
+  Mathlib.Tactic.ToAdditive.translations (exported): 669 modules
+  Mathlib.Tactic.ToAdditive.translations (server): 669 modules
+  Mathlib.Tactic.ToAdditive.translations (private): 669 modules
+  Mathlib.Tactic.ToDual.translations (exported): 191 modules
+  Mathlib.Tactic.ToDual.translations (server): 191 modules
+  Mathlib.Tactic.ToDual.translations (private): 191 modules

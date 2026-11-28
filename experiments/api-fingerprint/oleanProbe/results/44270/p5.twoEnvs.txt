@@ -1,0 +1,14 @@
+== head
+head: 651410 constants, 11063 modules, 13309 ms
+       19.83 real         1.35 user         2.93 sys
+          4717461504  maximum resident set size
+== view
+view: 651405 constants, 11063 modules, 4290 ms
+        5.43 real         1.31 user         2.11 sys
+          4027187200  maximum resident set size
+== both
+head: 651410 constants, 11063 modules, 3428 ms
+view: 651405 constants, 11063 modules, 14194 ms
+the view's 852 modules: 100004 constants, 0 not in the head, 12 with another type (1657 ms)
+       20.59 real         3.76 user         6.37 sys
+          4374855680  maximum resident set size

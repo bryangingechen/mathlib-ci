@@ -1,0 +1,6 @@
+Mathlib.Tactic.ToAdditive.translations: base entries: 26077
+Mathlib.Tactic.ToAdditive.translations: translation as the head's: 26077
+Mathlib.Tactic.ToAdditive.translations: unfold read as false, the head's false: 26077
+Mathlib.Tactic.ToDual.translations: base entries: 15242
+Mathlib.Tactic.ToDual.translations: translation as the head's: 15242
+Mathlib.Tactic.ToDual.translations: unfold read as false, the head's false: 15242

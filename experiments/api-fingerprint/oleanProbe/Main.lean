@@ -7,7 +7,7 @@ import OleanCheck
 lake --dir path/to/oleanProbe build            # from the head's mathlib checkout
 lake env path/to/oleanProbe/.lake/build/bin/oleancheck \
   --base-dir DIR --modules FILE --out FILE [--load-exts] [--private] [--values] [--no-erase] \
-  [--heartbeats N]
+  [--heartbeats N] [--guard EXT=TYPE]…
 ```
 
 `DIR` holds the base's public `.olean`s of the modules listed in `FILE`, one module per line, at
@@ -17,6 +17,14 @@ for each base constant that is not the same as the head's, for each base constan
 (`"s": "new"`). Internal names (`foo._proof_1`, `foo._unary`, private names) are skipped, as the
 dumper skips them, and counted. Unsafe constants are not skipped, though the dumper skips them:
 their rows say `"unsafe": true`. A theorem's value is not compared. Each module's counts and time go to stdout.
+
+`--guard EXT=TYPE` (P5): whether the extension `EXT`, whose entries are `TYPE` or hold it, can be
+decoded from the base's oleans with the head's types. It collects `TYPE` and the inductive types
+its constructors' fields mention, through type aliases, leaving out Lean's own (`Init`, `Std`,
+`Lean`), which the toolchain fixes. Each of those, and each of its constructors, declared in a
+listed module, is compared with the base's: by its type, structurally, and by its list of
+constructors. Prints `guard: EXT: decode` if none changed, and otherwise the ones that did: then
+`EXT`'s entries can only be compared as bytes (`entrydiff`).
 -/
 
 open Lean Meta OleanCheck
@@ -29,10 +37,11 @@ structure Args where
   loadExts : Bool := false
   level : OLeanLevel := .exported
   cfg : CheckConfig := {}
+  guards : Array (Name × Name) := #[]
 
 def usage : String :=
   "usage: oleancheck --base-dir DIR --modules FILE --out FILE [--root MOD] [--load-exts] \
-  [--private] [--values] [--no-erase] [--heartbeats N]"
+  [--private] [--values] [--no-erase] [--heartbeats N] [--guard EXT=TYPE]…"
 
 partial def parse : List String → Args → Option Args
   | [], a => if a.baseDir.toString.isEmpty || a.modules.toString.isEmpty || a.out.toString.isEmpty
@@ -45,9 +54,46 @@ partial def parse : List String → Args → Option Args
   | "--private" :: r, a => parse r { a with level := .private }
   | "--values" :: r, a => parse r { a with cfg := { a.cfg with values := true } }
   | "--no-erase" :: r, a => parse r { a with cfg := { a.cfg with erase := false } }
+  | "--guard" :: g :: r, a => match g.splitOn "=" with
+    | [e, t] => parse r { a with guards := a.guards.push (e.toName, t.toName) }
+    | _ => none
   | "--heartbeats" :: n :: r, a =>
     n.toNat?.bind fun n => parse r { a with cfg := { a.cfg with heartbeats := n } }
   | _, _ => none
+
+/-- Is `n` declared in Lean's own modules, which the toolchain fixes? -/
+def isCore (env : Environment) (n : Name) : Bool :=
+  match env.getModuleIdxFor? n with
+  | some i =>
+    [`Init, `Std, `Lean].contains (env.allImportedModuleNames[i.toNat]?.getD .anonymous).getRoot
+  | none => true
+
+/-- `root`, and the inductive types its constructors' fields mention, through definitions of
+type formers (aliases such as `abbrev Foo := List Bar`), with their constructors: what an entry
+of type `root` is laid out by. Lean's own are left out. -/
+partial def typeClosure (env : Environment) (root : Name) : Array Name :=
+  go [root] {} #[]
+where
+  isTypeFormer (t : Expr) : Bool := match t with
+    | .forallE _ _ b _ => isTypeFormer b
+    | .mdata _ b => isTypeFormer b
+    | .sort _ => true
+    | _ => false
+  next (e : Expr) : List Name := e.getUsedConstants.toList
+  go : List Name → NameSet → Array Name → Array Name
+    | [], _, out => out
+    | n :: rest, seen, out =>
+      if seen.contains n || isCore env n then go rest (seen.insert n) out else
+      let seen := seen.insert n
+      match env.find? n with
+      | some (.inductInfo i) =>
+        let fields := i.ctors.foldl (fun acc c => match env.find? c with
+          | some ci => acc ++ next ci.type
+          | none => acc) []
+        go (fields ++ rest) seen (out.push n ++ i.ctors.toArray)
+      | some (.defnInfo d) =>
+        if isTypeFormer d.type then go (next d.value ++ rest) seen (out.push n) else go rest seen out
+      | _ => go rest seen out
 
 def runMeta (env : Environment) (hb : Nat) (x : MetaM α) : IO α := do
   let ctx : Core.Context := { fileName := "<oleancheck>", fileMap := default,
@@ -110,6 +156,31 @@ unsafe def main (argv : List String) : IO UInt32 := do
       if let some hc := env.find? b.name then
         if (structural a.cfg isThmB isThmH b.levelParams hc.levelParams b.type hc.type).grade.isNone then
           changed := changed.insert b.name b.type
+  -- The guard: can each extension's base entries be decoded with the head's types?
+  unless a.guards.isEmpty do
+    let selected : NameSet := mods.foldl (·.insert ·) {}
+    let baseConsts : NameMap ConstantInfo := sides.foldl (init := {}) fun m (_, bc, _, _) =>
+      bc.foldl (fun m c => m.insert c.name c) m
+    for (ext, ty) in a.guards do
+      unless env.contains ty do
+        IO.println s!"guard: {ext}: bytes only, the head lacks {ty}"; continue
+      let closure := typeClosure env ty
+      let mut moved := #[]
+      for n in closure do
+        unless selected.contains (moduleOf env n) do continue
+        let some h := env.find? n | continue
+        let same := match baseConsts.find? n with
+          | none => false
+          | some b =>
+            let st := structural a.cfg (fun _ => false) (fun _ => false) b.levelParams h.levelParams
+              b.type h.type
+            let ctors := match b, h with
+              | .inductInfo x, .inductInfo y => x.ctors == y.ctors
+              | _, _ => true
+            ctors && st.grade.any (["same", "binder-names", "universe-names"].contains ·)
+        unless same do moved := moved.push n
+      let verdict := if moved.isEmpty then "decode" else s!"bytes only, changed: {moved}"
+      IO.println s!"guard: {ext}: {verdict} ({closure.size} constants: {closure.extract 0 12})"
   IO.println s!"first pass: {changed.size} constants with changed types, \
     {(← IO.monoMsNow) - tAll} ms"
   let mut tEnd ← IO.monoMsNow

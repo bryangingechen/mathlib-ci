@@ -1,0 +1,860 @@
+imported Mathlib in 15303 ms (loadExts false, level Lean.OLeanLevel.exported)
+guard: Mathlib.Tactic.ToAdditive.translations: bytes only, changed: #[Mathlib.Tactic.Translate.TranslationInfo.mk] (10 constants: #[Mathlib.Tactic.Translate.TranslationInfo, Mathlib.Tactic.Translate.TranslationInfo.mk, Mathlib.Tactic.Translate.Reorder, Mathlib.Tactic.Translate.Reorder.mk, Mathlib.Tactic.Translate.Permutation, Mathlib.Tactic.Translate.ArgReorder, Mathlib.Tactic.Translate.ArgReorder.mk, Mathlib.Tactic.Translate.RelevantArg, Mathlib.Tactic.Translate.RelevantArg.noArg, Mathlib.Tactic.Translate.RelevantArg.arg])
+guard: Mathlib.Tactic.ToDual.translations: bytes only, changed: #[Mathlib.Tactic.Translate.TranslationInfo.mk] (10 constants: #[Mathlib.Tactic.Translate.TranslationInfo, Mathlib.Tactic.Translate.TranslationInfo.mk, Mathlib.Tactic.Translate.Reorder, Mathlib.Tactic.Translate.Reorder.mk, Mathlib.Tactic.Translate.Permutation, Mathlib.Tactic.Translate.ArgReorder, Mathlib.Tactic.Translate.ArgReorder.mk, Mathlib.Tactic.Translate.RelevantArg, Mathlib.Tactic.Translate.RelevantArg.noArg, Mathlib.Tactic.Translate.RelevantArg.arg])
+guard: Batteries.Tactic.Alias.aliasExt: decode (4 constants: #[Batteries.Tactic.Alias.AliasInfo, Batteries.Tactic.Alias.AliasInfo.plain, Batteries.Tactic.Alias.AliasInfo.forward, Batteries.Tactic.Alias.AliasInfo.reverse])
+first pass: 12 constants with changed types, 2162 ms
+Mathlib.Algebra.AffineMonoid.Basic: 18 base, 18 head, 2 ms: internal 2, same 16
+Mathlib.Algebra.AffineMonoid.Irreducible: 10 base, 10 head, 1 ms: same 10
+Mathlib.Algebra.AffineMonoid.UniqueSums: 2 base, 2 head, 0 ms: same 2
+Mathlib.Algebra.BigOperators.Expect: 67 base, 67 head, 5 ms: internal 3, same 64
+Mathlib.Algebra.BigOperators.Fin: 215 base, 215 head, 15 ms: internal 41, same 174
+Mathlib.Algebra.BigOperators.Finprod: 314 base, 314 head, 23 ms: internal 13, same 301
+Mathlib.Algebra.BigOperators.Finsupp.Basic: 147 base, 147 head, 12 ms: internal 9, same 138
+Mathlib.Algebra.BigOperators.Group.Finset.Basic: 294 base, 294 head, 23 ms: internal 12, same 282
+Mathlib.Algebra.BigOperators.Group.Finset.Defs: 164 base, 164 head, 11 ms: internal 20, same 144
+Mathlib.Algebra.BigOperators.Group.Finset.Gaps: 6 base, 6 head, 1 ms: same 6
+Mathlib.Algebra.BigOperators.Group.Finset.Indicator: 14 base, 14 head, 1 ms: same 14
+Mathlib.Algebra.BigOperators.Group.Finset.Interval: 8 base, 8 head, 0 ms: same 8
+Mathlib.Algebra.BigOperators.Group.Finset.Lemmas: 12 base, 12 head, 1 ms: same 12
+Mathlib.Algebra.BigOperators.Group.Finset.Pi: 2 base, 2 head, 1 ms: same 2
+Mathlib.Algebra.BigOperators.Group.Finset.Piecewise: 92 base, 92 head, 6 ms: internal 6, same 86
+Mathlib.Algebra.BigOperators.Group.Finset.Powerset: 8 base, 8 head, 1 ms: same 8
+Mathlib.Algebra.BigOperators.Group.Finset.Preimage: 6 base, 6 head, 0 ms: same 6
+Mathlib.Algebra.BigOperators.Group.Finset.Sigma: 27 base, 27 head, 3 ms: same 27
+Mathlib.Algebra.BigOperators.Group.List.Basic: 132 base, 132 head, 9 ms: internal 14, same 118
+Mathlib.Algebra.BigOperators.Group.List.Defs: 23 base, 23 head, 2 ms: internal 7, same 16
+Mathlib.Algebra.BigOperators.Group.List.Lemmas: 34 base, 34 head, 1 ms: internal 10, same 24
+Mathlib.Algebra.BigOperators.Group.Multiset.Basic: 66 base, 66 head, 6 ms: internal 2, same 64
+Mathlib.Algebra.BigOperators.Group.Multiset.Defs: 38 base, 38 head, 2 ms: internal 5, same 33
+Mathlib.Algebra.BigOperators.GroupWithZero.Action: 16 base, 16 head, 1 ms: same 16
+Mathlib.Algebra.BigOperators.Intervals: 58 base, 58 head, 5 ms: internal 1, same 57
+Mathlib.Algebra.BigOperators.NatAntidiagonal: 12 base, 12 head, 1 ms: same 12
+Mathlib.Algebra.BigOperators.Option: 6 base, 6 head, 0 ms: same 6
+Mathlib.Algebra.BigOperators.Pi: 56 base, 56 head, 4 ms: internal 12, same 44
+Mathlib.Algebra.BigOperators.Ring.Finset: 59 base, 59 head, 4 ms: internal 5, same 54
+Mathlib.Algebra.Category.Grp.Basic: 507 base, 507 head, 26 ms: internal 207, same 300
+Mathlib.Algebra.Category.Grp.EpiMono: 89 base, 89 head, 7 ms: internal 13, same 76
+Mathlib.Algebra.Category.Grp.FilteredColimits: 94 base, 94 head, 5 ms: internal 48, same 46
+Mathlib.Algebra.Category.Grp.FiniteGrp: 88 base, 88 head, 3 ms: internal 42, same 46
+Mathlib.Algebra.Category.Grp.Limits: 347 base, 347 head, 18 ms: internal 249, same 98
+Mathlib.Algebra.Category.Grp.Ulift: 53 base, 53 head, 3 ms: internal 22, same 31
+Mathlib.Algebra.Category.Grp.Yoneda: 56 base, 56 head, 6 ms: internal 34, same 22
+Mathlib.Algebra.Category.Grp.Zero: 20 base, 20 head, 2 ms: same 20
+Mathlib.Algebra.Category.MonCat.Adjunctions: 62 base, 62 head, 2 ms: internal 40, same 22
+Mathlib.Algebra.Category.MonCat.Basic: 462 base, 462 head, 24 ms: internal 180, same 282
+Mathlib.Algebra.Category.MonCat.FilteredColimits: 132 base, 132 head, 6 ms: internal 74, same 58
+Mathlib.Algebra.Category.MonCat.Limits: 235 base, 235 head, 11 ms: internal 161, same 74
+Mathlib.Algebra.Category.MonCat.Yoneda: 56 base, 56 head, 5 ms: internal 34, same 22
+Mathlib.Algebra.Category.Semigrp.Basic: 379 base, 379 head, 18 ms: internal 144, same 235
+Mathlib.Algebra.Colimit.DirectLimit: 603 base, 603 head, 17 ms: internal 419, same 184
+Mathlib.Algebra.Exact.Basic: 106 base, 106 head, 7 ms: internal 30, same 76
+Mathlib.Algebra.Field.Opposite: 108 base, 108 head, 2 ms: internal 88, same 20
+Mathlib.Algebra.FiniteSupport.Basic: 70 base, 70 head, 5 ms: same 70
+Mathlib.Algebra.FiniteSupport.Defs: 6 base, 6 head, 0 ms: internal 2, same 4
+Mathlib.Algebra.FiveLemma: 21 base, 21 head, 3 ms: same 21
+Mathlib.Algebra.Free: 458 base, 458 head, 22 ms: internal 170, same 288
+Mathlib.Algebra.FreeMonoid.Basic: 272 base, 272 head, 13 ms: internal 90, same 182
+Mathlib.Algebra.FreeMonoid.Count: 25 base, 25 head, 2 ms: internal 5, same 20
+Mathlib.Algebra.FreeMonoid.FreeSemigroup: 33 base, 33 head, 1 ms: internal 12, same 21
+Mathlib.Algebra.FreeMonoid.Symbols: 14 base, 14 head, 1 ms: internal 4, same 10
+Mathlib.Algebra.Group.Action.Basic: 77 base, 77 head, 4 ms: internal 27, same 50
+Mathlib.Algebra.Group.Action.Defs: 344 base, 344 head, 22 ms: internal 56, same 288
+Mathlib.Algebra.Group.Action.End: 63 base, 63 head, 3 ms: internal 23, same 40
+Mathlib.Algebra.Group.Action.Faithful: 37 base, 37 head, 2 ms: internal 2, same 35
+Mathlib.Algebra.Group.Action.Hom: 50 base, 50 head, 2 ms: internal 34, same 16
+Mathlib.Algebra.Group.Action.Opposite: 52 base, 52 head, 2 ms: internal 20, same 32
+Mathlib.Algebra.Group.Action.Option: 21 base, 21 head, 1 ms: internal 4, same 17
+Mathlib.Algebra.Group.Action.Pi: 56 base, 56 head, 3 ms: internal 18, same 38
+Mathlib.Algebra.Group.Action.Pointwise.Finset: 117 base, 117 head, 8 ms: internal 21, same 96
+Mathlib.Algebra.Group.Action.Pointwise.Set.Basic: 155 base, 155 head, 10 ms: internal 25, same 130
+Mathlib.Algebra.Group.Action.Pointwise.Set.Finite: 12 base, 12 head, 1 ms: internal 4, same 8
+Mathlib.Algebra.Group.Action.Pretransitive: 34 base, 34 head, 2 ms: internal 2, same 32
+Mathlib.Algebra.Group.Action.Prod: 50 base, 50 head, 2 ms: internal 27, same 23
+Mathlib.Algebra.Group.Action.Sigma: 26 base, 26 head, 1 ms: internal 8, same 18
+Mathlib.Algebra.Group.Action.Sum: 29 base, 29 head, 2 ms: internal 8, same 21
+Mathlib.Algebra.Group.Action.TransferInstance: 19 base, 19 head, 1 ms: internal 8, same 11
+Mathlib.Algebra.Group.Action.Units: 61 base, 61 head, 3 ms: internal 24, same 37
+Mathlib.Algebra.Group.Basic: 511 base, 511 head, 33 ms: internal 64, same 447
+Mathlib.Algebra.Group.Center: 137 base, 137 head, 8 ms: internal 31, same 106
+Mathlib.Algebra.Group.Commutator: 6 base, 6 head, 1 ms: internal 2, same 4
+Mathlib.Algebra.Group.Commute.Basic: 62 base, 62 head, 4 ms: internal 12, same 50
+Mathlib.Algebra.Group.Commute.Defs: 80 base, 80 head, 4 ms: internal 18, same 62
+Mathlib.Algebra.Group.Commute.Hom: 16 base, 16 head, 1 ms: internal 4, same 12
+Mathlib.Algebra.Group.Commute.Units: 92 base, 92 head, 4 ms: internal 34, same 58
+Mathlib.Algebra.Group.Conj: 127 base, 127 head, 7 ms: internal 42, same 85
+Mathlib.Algebra.Group.Defs: 116 base, 116 head, 5 ms: internal 36, same 80
+Mathlib.Algebra.Group.DivInvMonoid: 297 base, 297 head, 18 ms: internal 60, same 237
+Mathlib.Algebra.Group.Embedding: 18 base, 18 head, 1 ms: internal 4, same 14
+Mathlib.Algebra.Group.End: 305 base, 305 head, 17 ms: internal 98, same 207
+Mathlib.Algebra.Group.Equiv.Basic: 135 base, 135 head, 6 ms: internal 54, same 81
+Mathlib.Algebra.Group.Equiv.Defs: 331 base, 331 head, 19 ms: internal 80, same 251
+Mathlib.Algebra.Group.Equiv.Finite: 6 base, 6 head, 0 ms: internal 4, same 2
+Mathlib.Algebra.Group.Equiv.Opposite: 185 base, 185 head, 7 ms: internal 97, same 88
+Mathlib.Algebra.Group.Even: 64 base, 64 head, 3 ms: internal 16, same 48
+Mathlib.Algebra.Group.Ext: 56 base, 56 head, 5 ms: same 56
+Mathlib.Algebra.Group.Fin.Tuple: 34 base, 34 head, 2 ms: internal 1, same 33
+Mathlib.Algebra.Group.FunLike: 238 base, 238 head, 5 ms: internal 174, same 64
+Mathlib.Algebra.Group.Graph: 48 base, 48 head, 4 ms: internal 12, same 36
+Mathlib.Algebra.Group.Hom.Basic: 148 base, 148 head, 6 ms: internal 62, same 86
+Mathlib.Algebra.Group.Hom.Defs: 630 base, 630 head, 34 ms: internal 174, same 456
+Mathlib.Algebra.Group.Hom.Instances: 222 base, 222 head, 8 ms: internal 138, same 84
+Mathlib.Algebra.Group.Ideal: 34 base, 34 head, 2 ms: internal 6, same 28
+Mathlib.Algebra.Group.Indicator: 60 base, 60 head, 4 ms: internal 4, same 56
+Mathlib.Algebra.Group.InjSurj: 238 base, 238 head, 6 ms: internal 172, same 66
+Mathlib.Algebra.Group.Irreducible.Defs: 30 base, 30 head, 1 ms: internal 4, same 26
+Mathlib.Algebra.Group.Irreducible.Indecomposable: 34 base, 34 head, 3 ms: internal 4, same 30
+Mathlib.Algebra.Group.Irreducible.Lemmas: 21 base, 21 head, 1 ms: same 21
+Mathlib.Algebra.Group.IsApply: 172 base, 172 head, 10 ms: internal 44, same 128
+Mathlib.Algebra.Group.IsCommutative: 28 base, 28 head, 0 ms: internal 18, same 10
+Mathlib.Algebra.Group.MinimalAxioms: 34 base, 34 head, 1 ms: internal 30, same 4
+Mathlib.Algebra.Group.Monoid: 493 base, 493 head, 29 ms: internal 92, same 401
+Mathlib.Algebra.Group.Opposite: 263 base, 263 head, 8 ms: internal 159, same 104
+Mathlib.Algebra.Group.PUnit: 50 base, 50 head, 1 ms: internal 32, same 18
+Mathlib.Algebra.Group.Pi.Basic: 205 base, 205 head, 6 ms: internal 124, same 81
+Mathlib.Algebra.Group.Pi.Lemmas: 238 base, 238 head, 14 ms: internal 70, same 168
+Mathlib.Algebra.Group.Pi.Torsion: 4 base, 4 head, 0 ms: same 4
+Mathlib.Algebra.Group.Pi.Units: 38 base, 38 head, 1 ms: internal 20, same 18
+Mathlib.Algebra.Group.Pointwise.Finset.Basic: 652 base, 652 head, 37 ms: internal 167, same 485
+Mathlib.Algebra.Group.Pointwise.Finset.BigOperators: 8 base, 8 head, 1 ms: internal 2, same 6
+Mathlib.Algebra.Group.Pointwise.Finset.Density: 4 base, 4 head, 0 ms: same 4
+Mathlib.Algebra.Group.Pointwise.Finset.Interval: 22 base, 22 head, 2 ms: same 22
+Mathlib.Algebra.Group.Pointwise.Finset.Scalar: 186 base, 186 head, 12 ms: internal 24, same 162
+Mathlib.Algebra.Group.Pointwise.Set.Basic: 517 base, 517 head, 30 ms: internal 138, same 379
+Mathlib.Algebra.Group.Pointwise.Set.BigOperators: 48 base, 48 head, 4 ms: internal 2, same 46
+Mathlib.Algebra.Group.Pointwise.Set.Card: 24 base, 24 head, 2 ms: same 24
+Mathlib.Algebra.Group.Pointwise.Set.Finite: 61 base, 61 head, 3 ms: internal 21, same 40
+Mathlib.Algebra.Group.Pointwise.Set.Lattice: 134 base, 134 head, 11 ms: same 134
+Mathlib.Algebra.Group.Pointwise.Set.ListOfFn: 10 base, 10 head, 0 ms: internal 4, same 6
+Mathlib.Algebra.Group.Pointwise.Set.Scalar: 164 base, 164 head, 12 ms: internal 18, same 146
+Mathlib.Algebra.Group.Pointwise.Set.SelfInv: 54 base, 54 head, 3 ms: internal 8, same 46
+Mathlib.Algebra.Group.Prod: 445 base, 445 head, 20 ms: internal 224, same 221
+Mathlib.Algebra.Group.SelfInv: 42 base, 42 head, 3 ms: internal 10, same 32
+Mathlib.Algebra.Group.Semiconj.Basic: 24 base, 24 head, 1 ms: internal 8, same 16
+Mathlib.Algebra.Group.Semiconj.Defs: 33 base, 33 head, 2 ms: internal 12, same 21
+Mathlib.Algebra.Group.Semiconj.Units: 28 base, 28 head, 2 ms: internal 8, same 20
+Mathlib.Algebra.Group.Semigroup: 281 base, 281 head, 19 ms: internal 30, same 251
+Mathlib.Algebra.Group.Shrink: 114 base, 114 head, 5 ms: internal 60, same 54
+Mathlib.Algebra.Group.Subgroup.Actions: 27 base, 27 head, 1 ms: internal 8, same 19
+Mathlib.Algebra.Group.Subgroup.Basic: 449 base, 449 head, 28 ms: internal 120, same 329
+Mathlib.Algebra.Group.Subgroup.Defs: 460 base, 460 head, 23 ms: internal 174, same 286
+Mathlib.Algebra.Group.Subgroup.Even: 38 base, 38 head, 2 ms: internal 16, same 22
+Mathlib.Algebra.Group.Subgroup.Finite: 89 base, 89 head, 6 ms: internal 16, same 73
+Mathlib.Algebra.Group.Subgroup.Finsupp: 11 base, 11 head, 1 ms: same 11
+Mathlib.Algebra.Group.Subgroup.Ker: 282 base, 282 head, 19 ms: internal 62, same 220
+Mathlib.Algebra.Group.Subgroup.Lattice: 299 base, 299 head, 16 ms: internal 104, same 195
+Mathlib.Algebra.Group.Subgroup.Map: 294 base, 294 head, 18 ms: internal 90, same 204
+Mathlib.Algebra.Group.Subgroup.MulOpposite: 88 base, 88 head, 4 ms: internal 32, same 56
+Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas: 84 base, 84 head, 5 ms: internal 16, same 68
+Mathlib.Algebra.Group.Subgroup.Order: 21 base, 21 head, 2 ms: internal 4, same 17
+Mathlib.Algebra.Group.Subgroup.Pointwise: 149 base, 149 head, 11 ms: internal 18, same 131
+Mathlib.Algebra.Group.Subgroup.ZPowers.Basic: 73 base, 73 head, 4 ms: internal 24, same 49
+Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas: 25 base, 25 head, 1 ms: internal 3, same 22
+Mathlib.Algebra.Group.Submonoid.Basic: 164 base, 164 head, 7 ms: internal 81, same 83
+Mathlib.Algebra.Group.Submonoid.BigOperators: 40 base, 40 head, 3 ms: internal 4, same 36
+Mathlib.Algebra.Group.Submonoid.Defs: 358 base, 358 head, 16 ms: internal 158, same 200
+Mathlib.Algebra.Group.Submonoid.Finite: 8 base, 8 head, 0 ms: same 8
+Mathlib.Algebra.Group.Submonoid.Finsupp: 13 base, 13 head, 1 ms: same 13
+Mathlib.Algebra.Group.Submonoid.Membership: 162 base, 162 head, 10 ms: internal 44, same 118
+Mathlib.Algebra.Group.Submonoid.MulAction: 39 base, 39 head, 3 ms: internal 10, same 29
+Mathlib.Algebra.Group.Submonoid.MulOpposite: 128 base, 128 head, 7 ms: internal 36, same 92
+Mathlib.Algebra.Group.Submonoid.Operations: 585 base, 585 head, 35 ms: internal 190, same 395
+Mathlib.Algebra.Group.Submonoid.Pointwise: 113 base, 113 head, 7 ms: internal 32, same 81
+Mathlib.Algebra.Group.Submonoid.Saturation: 185 base, 185 head, 9 ms: internal 70, same 115
+Mathlib.Algebra.Group.Submonoid.Support: 44 base, 44 head, 3 ms: internal 10, same 34
+Mathlib.Algebra.Group.Submonoid.Units: 197 base, 197 head, 11 ms: internal 62, same 135
+Mathlib.Algebra.Group.Subsemigroup.Basic: 120 base, 120 head, 5 ms: internal 60, same 60
+Mathlib.Algebra.Group.Subsemigroup.Defs: 219 base, 219 head, 11 ms: internal 76, same 143
+Mathlib.Algebra.Group.Subsemigroup.Lemmas: 2 base, 2 head, 0 ms: same 2
+Mathlib.Algebra.Group.Subsemigroup.Membership: 32 base, 32 head, 3 ms: internal 2, same 30
+Mathlib.Algebra.Group.Subsemigroup.MulOpposite: 122 base, 122 head, 7 ms: internal 34, same 88
+Mathlib.Algebra.Group.Subsemigroup.Operations: 368 base, 368 head, 19 ms: internal 132, same 236
+Mathlib.Algebra.Group.Support: 12 base, 12 head, 1 ms: same 12
+Mathlib.Algebra.Group.Torsion: 47 base, 47 head, 3 ms: internal 4, same 43
+Mathlib.Algebra.Group.TransferInstance: 124 base, 124 head, 5 ms: internal 73, same 51
+Mathlib.Algebra.Group.ULift: 184 base, 184 head, 4 ms: internal 131, same 53
+Mathlib.Algebra.Group.UniqueProds.Basic: 125 base, 125 head, 9 ms: internal 14, same 111
+Mathlib.Algebra.Group.Units.Basic: 173 base, 173 head, 11 ms: internal 21, same 152
+Mathlib.Algebra.Group.Units.Defs: 376 base, 376 head, 18 ms: internal 139, same 237
+Mathlib.Algebra.Group.Units.Equiv: 128 base, 128 head, 6 ms: internal 46, same 82
+Mathlib.Algebra.Group.Units.Hom: 126 base, 126 head, 7 ms: internal 47, same 79
+Mathlib.Algebra.Group.Units.Opposite: 38 base, 38 head, 1 ms: internal 24, same 14
+Mathlib.Algebra.Group.WithOne.Basic: 85 base, 85 head, 3 ms: internal 40, same 45
+Mathlib.Algebra.Group.WithOne.Defs: 182 base, 182 head, 6 ms: internal 102, same 80
+Mathlib.Algebra.Group.WithOne.Map: 26 base, 26 head, 1 ms: internal 6, same 20
+Mathlib.Algebra.Homology.ComplexShape: 72 base, 72 head, 4 ms: internal 21, same 51
+Mathlib.Algebra.Module.Congruence.Defs: 144 base, 144 head, 6 ms: internal 68, same 76
+Mathlib.Algebra.Module.FunLike: 19 base, 19 head, 1 ms: internal 10, same 9
+Mathlib.Algebra.Module.PUnit: 50 base, 50 head, 2 ms: internal 23, same 27
+Mathlib.Algebra.Module.PointwisePi: 7 base, 7 head, 1 ms: same 7
+Mathlib.Algebra.Module.ULift: 80 base, 80 head, 2 ms: internal 51, same 29
+Mathlib.Algebra.MonoidAlgebra.Basic: 297 base, 297 head, 17 ms: internal 114, same 183
+Mathlib.Algebra.MonoidAlgebra.Cardinal: 23 base, 23 head, 2 ms: same 23
+Mathlib.Algebra.MonoidAlgebra.Defs: 601 base, 601 head, 28 ms: internal 234, same 367
+Mathlib.Algebra.MonoidAlgebra.MapDomain: 282 base, 282 head, 15 ms: internal 95, same 187
+Mathlib.Algebra.MonoidAlgebra.Module: 174 base, 174 head, 9 ms: internal 77, same 97
+Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors: 13 base, 13 head, 1 ms: same 13
+Mathlib.Algebra.MonoidAlgebra.Opposite: 16 base, 16 head, 1 ms: internal 6, same 10
+Mathlib.Algebra.MonoidAlgebra.PointwiseSMul: 12 base, 12 head, 1 ms: internal 4, same 8
+Mathlib.Algebra.MonoidAlgebra.Support: 30 base, 30 head, 2 ms: internal 2, same 28
+Mathlib.Algebra.Notation: 56 base, 56 head, 3 ms: internal 12, same 44
+Mathlib.Algebra.Notation.Defs: 104 base, 104 head, 6 ms: internal 13, same 91
+Mathlib.Algebra.Notation.FiniteSupport: 4 base, 4 head, 0 ms: internal 2, same 2
+Mathlib.Algebra.Notation.Indicator: 99 base, 99 head, 7 ms: internal 12, same 87
+Mathlib.Algebra.Notation.Lemmas: 16 base, 16 head, 1 ms: same 16
+Mathlib.Algebra.Notation.Pi.Basic: 44 base, 44 head, 3 ms: internal 6, same 38
+Mathlib.Algebra.Notation.Pi.Defs: 86 base, 86 head, 5 ms: internal 23, same 63
+Mathlib.Algebra.Notation.Prod: 83 base, 83 head, 5 ms: internal 13, same 70
+Mathlib.Algebra.Notation.Support: 99 base, 99 head, 6 ms: internal 11, same 88
+Mathlib.Algebra.Opposites: 192 base, 192 head, 10 ms: internal 55, same 137
+Mathlib.Algebra.Order.AddTorsor: 52 base, 52 head, 4 ms: internal 4, same 48
+Mathlib.Algebra.Order.Antidiag.Prod: 80 base, 80 head, 5 ms: internal 18, same 62
+Mathlib.Algebra.Order.Archimedean.Basic: 68 base, 68 head, 5 ms: internal 3, same 65
+Mathlib.Algebra.Order.Archimedean.Class: 459 base, 459 head, 23 ms: internal 194, same 265
+Mathlib.Algebra.Order.Archimedean.Defs: 24 base, 24 head, 2 ms: internal 2, same 22
+Mathlib.Algebra.Order.Archimedean.Submonoid: 2 base, 2 head, 0 ms: same 2
+Mathlib.Algebra.Order.BigOperators.Group.Finset: 184 base, 184 head, 13 ms: internal 2, same 182
+Mathlib.Algebra.Order.BigOperators.Group.List: 62 base, 62 head, 5 ms: internal 2, same 60
+Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite: 40 base, 40 head, 3 ms: same 40
+Mathlib.Algebra.Order.BigOperators.Group.Multiset: 44 base, 44 head, 3 ms: same 44
+Mathlib.Algebra.Order.Group.Abs: 86 base, 86 head, 7 ms: internal 4, same 82
+Mathlib.Algebra.Order.Group.Action.Synonym: 56 base, 56 head, 2 ms: internal 24, same 32
+Mathlib.Algebra.Order.Group.Basic: 30 base, 30 head, 2 ms: same 30
+Mathlib.Algebra.Order.Group.CompleteLattice: 12 base, 12 head, 1 ms: same 12
+Mathlib.Algebra.Order.Group.Cone: 110 base, 110 head, 6 ms: internal 42, same 68
+Mathlib.Algebra.Order.Group.Cyclic: 25 base, 25 head, 1 ms: internal 8, same 17
+Mathlib.Algebra.Order.Group.Defs: 42 base, 42 head, 3 ms: internal 8, same 34
+Mathlib.Algebra.Order.Group.DenselyOrdered: 16 base, 16 head, 1 ms: internal 2, same 14
+Mathlib.Algebra.Order.Group.Equiv: 24 base, 24 head, 1 ms: internal 8, same 16
+Mathlib.Algebra.Order.Group.Finset: 18 base, 18 head, 1 ms: internal 1, same 17
+Mathlib.Algebra.Order.Group.Ideal: 4 base, 4 head, 1 ms: same 4
+Mathlib.Algebra.Order.Group.Indicator: 56 base, 56 head, 4 ms: same 56
+Mathlib.Algebra.Order.Group.Lattice: 30 base, 30 head, 2 ms: internal 4, same 26
+Mathlib.Algebra.Order.Group.MinMax: 22 base, 22 head, 1 ms: same 22
+Mathlib.Algebra.Order.Group.Opposite: 52 base, 52 head, 2 ms: internal 24, same 28
+Mathlib.Algebra.Order.Group.OrderIso: 56 base, 56 head, 4 ms: internal 14, same 42
+Mathlib.Algebra.Order.Group.PartialSups: 4 base, 4 head, 0 ms: same 4
+Mathlib.Algebra.Order.Group.PiLex: 2 base, 2 head, 0 ms: same 2
+Mathlib.Algebra.Order.Group.Pointwise.Bounds: 58 base, 58 head, 4 ms: internal 8, same 50
+Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice: 32 base, 32 head, 2 ms: same 32
+Mathlib.Algebra.Order.Group.Pointwise.Interval: 253 base, 253 head, 20 ms: internal 2, same 251
+Mathlib.Algebra.Order.Group.PosPart: 155 base, 155 head, 9 ms: internal 33, same 122
+Mathlib.Algebra.Order.Group.Synonym: 662 base, 662 head, 24 ms: internal 368, same 294
+Mathlib.Algebra.Order.Group.Unbundled.Abs: 132 base, 132 head, 10 ms: internal 16, same 116
+Mathlib.Algebra.Order.Group.Unbundled.Basic: 334 base, 334 head, 22 ms: internal 57, same 277
+Mathlib.Algebra.Order.Group.Unbundled.Int: 30 base, 30 head, 2 ms: internal 3, same 27
+Mathlib.Algebra.Order.Group.Units: 2 base, 2 head, 1 ms: same 2
+Mathlib.Algebra.Order.Hom.Basic: 44 base, 44 head, 3 ms: internal 6, same 38
+Mathlib.Algebra.Order.Hom.GroupNorm: 53 base, 53 head, 3 ms: internal 4, same 49
+Mathlib.Algebra.Order.Hom.Monoid: 381 base, 381 head, 24 ms: internal 102, same 279
+Mathlib.Algebra.Order.Interval.Basic: 257 base, 257 head, 10 ms: internal 125, same 132
+Mathlib.Algebra.Order.Interval.Set.Group: 48 base, 48 head, 4 ms: same 48
+Mathlib.Algebra.Order.IsBotOne: 82 base, 82 head, 5 ms: internal 14, same 68
+Mathlib.Algebra.Order.Monoid.Basic: 24 base, 24 head, 2 ms: internal 8, same 16
+Mathlib.Algebra.Order.Monoid.Canonical.Defs: 72 base, 72 head, 4 ms: internal 12, same 60
+Mathlib.Algebra.Order.Monoid.Defs: 81 base, 81 head, 5 ms: internal 24, same 57
+Mathlib.Algebra.Order.Monoid.Lex: 102 base, 102 head, 4 ms: internal 44, same 58
+Mathlib.Algebra.Order.Monoid.LocallyFiniteOrder: 41 base, 41 head, 3 ms: internal 16, same 25
+Mathlib.Algebra.Order.Monoid.OrderDual: 4 base, 4 head, 0 ms: same 4
+Mathlib.Algebra.Order.Monoid.Prod: 12 base, 12 head, 1 ms: same 12
+Mathlib.Algebra.Order.Monoid.Submonoid: 22 base, 22 head, 1 ms: internal 8, same 14
+Mathlib.Algebra.Order.Monoid.Unbundled.Basic: 450 base, 450 head, 33 ms: internal 38, same 412
+Mathlib.Algebra.Order.Monoid.Unbundled.Defs: 132 base, 132 head, 10 ms: internal 6, same 126
+Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE: 32 base, 32 head, 2 ms: internal 2, same 30
+Mathlib.Algebra.Order.Monoid.Unbundled.MinMax: 32 base, 32 head, 3 ms: same 32
+Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual: 16 base, 16 head, 1 ms: same 16
+Mathlib.Algebra.Order.Monoid.Unbundled.Pow: 99 base, 99 head, 7 ms: internal 12, same 87
+Mathlib.Algebra.Order.Monoid.Unbundled.WithTop: 351 base, 351 head, 18 ms: internal 116, same 235
+Mathlib.Algebra.Order.Monoid.Units: 56 base, 56 head, 2 ms: internal 30, same 26
+Mathlib.Algebra.Order.Monoid.WithTop: 8 base, 8 head, 1 ms: same 8
+Mathlib.Algebra.Order.Monovary: 236 base, 236 head, 17 ms: internal 24, same 212
+Mathlib.Algebra.Order.Pi: 51 base, 51 head, 3 ms: internal 18, same 33
+Mathlib.Algebra.Order.Quantale: 84 base, 84 head, 5 ms: internal 20, same 64
+Mathlib.Algebra.Order.Ring.Abs: 67 base, 67 head, 5 ms: internal 10, same 57
+Mathlib.Algebra.Order.Ring.WithTop: 222 base, 222 head, 7 ms: internal 135, same 87
+Mathlib.Algebra.Order.Sum: 4 base, 4 head, 0 ms: same 4
+Mathlib.Algebra.Order.UpperLower: 172 base, 172 head, 7 ms: internal 80, same 92
+Mathlib.Algebra.PEmptyInstances: 6 base, 6 head, 0 ms: internal 4, same 2
+Mathlib.Algebra.Pointwise.Stabilizer: 64 base, 64 head, 6 ms: same 64
+Mathlib.Algebra.PresentedMonoid.Basic: 64 base, 64 head, 3 ms: internal 34, same 30
+Mathlib.Algebra.Regular.Basic: 70 base, 70 head, 4 ms: internal 8, same 62
+Mathlib.Algebra.Regular.Defs: 28 base, 28 head, 2 ms: internal 8, same 20
+Mathlib.Algebra.Regular.Opposite: 36 base, 36 head, 2 ms: internal 12, same 24
+Mathlib.Algebra.Regular.Pi: 14 base, 14 head, 0 ms: internal 7, same 7
+Mathlib.Algebra.Regular.Prod: 20 base, 20 head, 1 ms: internal 7, same 13
+Mathlib.Algebra.Regular.SMul: 69 base, 69 head, 5 ms: internal 9, same 60
+Mathlib.Algebra.Regular.ULift: 26 base, 26 head, 1 ms: internal 13, same 13
+Mathlib.Algebra.Ring.NonZeroDivisors: 31 base, 31 head, 2 ms: internal 3, same 28
+Mathlib.Algebra.Ring.Opposite: 215 base, 215 head, 6 ms: internal 149, same 66
+Mathlib.Algebra.Ring.Periodic: 105 base, 105 head, 8 ms: internal 4, same 101
+Mathlib.Algebra.Symmetrized: 135 base, 135 head, 5 ms: internal 64, same 71
+Mathlib.Algebra.Torsor.Basic: 116 base, 116 head, 6 ms: internal 45, same 71
+Mathlib.Algebra.Torsor.Defs: 119 base, 119 head, 8 ms: internal 25, same 94
+Mathlib.Algebra.Tropical.Basic: 400 base, 400 head, 15 ms: internal 197, same 203
+Mathlib.Algebra.Tropical.BigOperators: 32 base, 32 head, 3 ms: same 32
+Mathlib.Algebra.Tropical.Lattice: 51 base, 51 head, 1 ms: internal 38, same 13
+Mathlib.Algebra.WithConv: 97 base, 97 head, 6 ms: internal 23, same 74
+Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected: 37 base, 37 head, 2 ms: internal 8, same 29
+Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno: 187 base, 187 head, 13 ms: internal 95, same 92
+Mathlib.Analysis.LConvolution: 32 base, 32 head, 2 ms: internal 10, same 22
+Mathlib.Analysis.Normed.Group.Basic: 496 base, 496 head, 31 ms: internal 92, same 404
+Mathlib.Analysis.Normed.Group.Bounded: 43 base, 43 head, 3 ms: internal 2, same 41
+Mathlib.Analysis.Normed.Group.Constructions: 257 base, 257 head, 11 ms: internal 118, same 139
+Mathlib.Analysis.Normed.Group.Continuity: 117 base, 117 head, 8 ms: internal 18, same 99
+Mathlib.Analysis.Normed.Group.Defs: 445 base, 445 head, 23 ms: internal 156, same 289
+Mathlib.Analysis.Normed.Group.Int: 11 base, 11 head, 0 ms: internal 1, same 10
+Mathlib.Analysis.Normed.Group.Lemmas: 4 base, 4 head, 1 ms: same 4
+Mathlib.Analysis.Normed.Group.NullSubmodule: 21 base, 21 head, 0 ms: internal 12, same 9
+Mathlib.Analysis.Normed.Group.Pointwise: 110 base, 110 head, 9 ms: same 110
+Mathlib.Analysis.Normed.Group.Quotient: 183 base, 183 head, 8 ms: internal 102, same 81
+Mathlib.Analysis.Normed.Group.Real: 42 base, 42 head, 2 ms: internal 4, same 38
+Mathlib.Analysis.Normed.Group.Seminorm: 510 base, 510 head, 24 ms: internal 207, same 303
+Mathlib.Analysis.Normed.Group.Subgroup: 58 base, 58 head, 2 ms: internal 36, same 22
+Mathlib.Analysis.Normed.Group.Ultra: 94 base, 94 head, 6 ms: internal 20, same 74
+Mathlib.Analysis.Normed.Group.Uniform: 198 base, 198 head, 13 ms: internal 18, same 180
+Mathlib.Analysis.Normed.Lp.WithLp: 114 base, 114 head, 7 ms: internal 26, same 88
+Mathlib.Analysis.Normed.Module.TransferInstance: 18 base, 18 head, 0 ms: internal 12, same 6
+Mathlib.Analysis.Normed.Order.Hom.Basic: 42 base, 42 head, 2 ms: internal 26, same 16
+Mathlib.Analysis.Normed.Order.UpperLower: 34 base, 34 head, 2 ms: same 34
+Mathlib.Analysis.Subadditive: 19 base, 19 head, 1 ms: internal 4, same 15
+Mathlib.Basic.Finite.Prod: 37 base, 37 head, 3 ms: internal 3, same 34
+Mathlib.Basic.Nontrivial.Basic: 21 base, 21 head, 1 ms: internal 4, same 17
+Mathlib.CategoryTheory.Adjunction.Basic: 334 base, 334 head, 22 ms: internal 115, same 219
+Mathlib.CategoryTheory.Balanced: 11 base, 11 head, 1 ms: internal 1, same 10
+Mathlib.CategoryTheory.Category.Basic: 114 base, 114 head, 6 ms: internal 26, same 88
+Mathlib.CategoryTheory.Category.Preorder: 99 base, 99 head, 6 ms: internal 40, same 59
+Mathlib.CategoryTheory.CommSq: 92 base, 92 head, 6 ms: internal 25, same 67
+Mathlib.CategoryTheory.Comma.Arrow: 196 base, 196 head, 8 ms: internal 77, same 119
+Mathlib.CategoryTheory.Comma.Basic: 371 base, 371 head, 25 ms: internal 119, same 252
+Mathlib.CategoryTheory.Discrete.Basic: 173 base, 173 head, 9 ms: internal 62, same 111
+Mathlib.CategoryTheory.EpiMono: 168 base, 168 head, 9 ms: internal 47, same 121
+Mathlib.CategoryTheory.EqToHom: 137 base, 137 head, 6 ms: internal 66, same 71
+Mathlib.CategoryTheory.Equivalence: 316 base, 316 head, 19 ms: internal 89, same 227
+Mathlib.CategoryTheory.Functor.Basic: 53 base, 53 head, 3 ms: internal 17, same 36
+Mathlib.CategoryTheory.Functor.Category: 89 base, 89 head, 5 ms: internal 33, same 56
+Mathlib.CategoryTheory.Functor.Const: 42 base, 42 head, 2 ms: internal 21, same 21
+Mathlib.CategoryTheory.Functor.EpiMono: 103 base, 103 head, 6 ms: internal 18, same 85
+Mathlib.CategoryTheory.Functor.FullyFaithful: 125 base, 125 head, 8 ms: internal 34, same 91
+Mathlib.CategoryTheory.Functor.ReflectsIso.Basic: 16 base, 16 head, 1 ms: internal 1, same 15
+Mathlib.CategoryTheory.Iso: 221 base, 221 head, 13 ms: internal 59, same 162
+Mathlib.CategoryTheory.LiftingProperties.Adjunction: 25 base, 25 head, 1 ms: internal 15, same 10
+Mathlib.CategoryTheory.LiftingProperties.Basic: 30 base, 30 head, 2 ms: internal 4, same 26
+Mathlib.CategoryTheory.Limits.Cones: 791 base, 791 head, 48 ms: internal 320, same 471
+Mathlib.CategoryTheory.Limits.HasLimits: 440 base, 440 head, 25 ms: internal 142, same 298
+Mathlib.CategoryTheory.Limits.IsLimit: 370 base, 370 head, 19 ms: internal 172, same 198
+Mathlib.CategoryTheory.Limits.Shapes.IsTerminal: 210 base, 210 head, 7 ms: internal 123, same 87
+Mathlib.CategoryTheory.Limits.Shapes.Products: 498 base, 498 head, 23 ms: internal 224, same 274
+Mathlib.CategoryTheory.Limits.Shapes.StrongEpi: 48 base, 48 head, 3 ms: internal 4, same 44
+Mathlib.CategoryTheory.Limits.Shapes.Terminal: 108 base, 108 head, 6 ms: internal 37, same 71
+Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks: 315 base, 315 head, 13 ms: internal 151, same 164
+Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms: 223 base, 223 head, 12 ms: internal 66, same 157
+Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects: 84 base, 84 head, 5 ms: internal 18, same 66
+Mathlib.CategoryTheory.Monoidal.Cartesian.Grp: 206 base, 206 head, 12 ms: internal 78, same 128
+Mathlib.CategoryTheory.Monoidal.Cartesian.Mod: 42 base, 42 head, 3 ms: internal 13, same 29
+Mathlib.CategoryTheory.Monoidal.Cartesian.Mon: 319 base, 319 head, 16 ms: internal 148, same 171
+Mathlib.CategoryTheory.Monoidal.Cartesian.Normal: 34 base, 34 head, 2 ms: internal 6, same 28
+Mathlib.CategoryTheory.Monoidal.Discrete: 85 base, 85 head, 3 ms: internal 54, same 31
+Mathlib.CategoryTheory.Monoidal.Grp: 681 base, 681 head, 34 ms: internal 279, same 402
+Mathlib.CategoryTheory.Monoidal.Mod: 324 base, 324 head, 19 ms: internal 104, same 220
+Mathlib.CategoryTheory.Monoidal.Mon: 983 base, 983 head, 49 ms: internal 406, same 577
+Mathlib.CategoryTheory.NatIso: 117 base, 117 head, 6 ms: internal 49, same 68
+Mathlib.CategoryTheory.NatTrans: 35 base, 35 head, 3 ms: internal 8, same 27
+Mathlib.CategoryTheory.Opposites: 351 base, 351 head, 21 ms: internal 98, same 253
+Mathlib.CategoryTheory.Retract: 101 base, 101 head, 6 ms: internal 30, same 71
+Mathlib.CategoryTheory.Whiskering: 226 base, 226 head, 64 ms: internal 54, same 172
+Mathlib.Combinatorics.Additive.AP.Three.Defs: 95 base, 95 head, 7 ms: internal 15, same 80
+Mathlib.Combinatorics.Additive.ApproximateSubgroup: 42 base, 42 head, 3 ms: internal 4, same 38
+Mathlib.Combinatorics.Additive.CauchyDavenport: 9 base, 9 head, 0 ms: internal 2, same 7
+Mathlib.Combinatorics.Additive.Convolution: 45 base, 45 head, 4 ms: internal 6, same 39
+Mathlib.Combinatorics.Additive.CovBySMul: 28 base, 28 head, 1 ms: internal 8, same 20
+Mathlib.Combinatorics.Additive.Dissociation: 51 base, 51 head, 3 ms: internal 19, same 32
+Mathlib.Combinatorics.Additive.DoublingConst: 90 base, 90 head, 6 ms: internal 20, same 70
+Mathlib.Combinatorics.Additive.ETransform: 50 base, 50 head, 4 ms: internal 6, same 44
+Mathlib.Combinatorics.Additive.Energy: 63 base, 63 head, 4 ms: internal 14, same 49
+Mathlib.Combinatorics.Additive.FreimanHom: 124 base, 124 head, 9 ms: internal 16, same 108
+Mathlib.Combinatorics.Additive.PluenneckeRuzsa: 36 base, 36 head, 3 ms: same 36
+Mathlib.Combinatorics.Additive.RuzsaCovering: 4 base, 4 head, 0 ms: same 4
+Mathlib.Combinatorics.Additive.SmallTripling: 4 base, 4 head, 1 ms: same 4
+Mathlib.Combinatorics.Additive.VerySmallDoubling: 31 base, 31 head, 1 ms: internal 14, same 17
+Mathlib.Combinatorics.Enumerative.Composition: 300 base, 300 head, 16 ms: internal 116, same 184
+Mathlib.Combinatorics.Enumerative.DoubleCounting: 31 base, 31 head, 2 ms: internal 4, same 27
+Mathlib.Combinatorics.Hindman: 72 base, 72 head, 5 ms: internal 8, same 64
+Mathlib.Combinatorics.Quiver.Basic: 43 base, 43 head, 3 ms: internal 9, same 34
+Mathlib.Combinatorics.Quiver.Path.Weight: 40 base, 40 head, 2 ms: internal 18, same 22
+Mathlib.Combinatorics.Quiver.Prefunctor: 44 base, 44 head, 3 ms: internal 9, same 35
+Mathlib.Combinatorics.SimpleGraph.Cayley: 48 base, 48 head, 3 ms: internal 12, same 36
+Mathlib.Data.DFinsupp.BigOperators: 103 base, 103 head, 8 ms: internal 15, same 88
+Mathlib.Data.DFinsupp.Submonoid: 9 base, 9 head, 1 ms: same 9
+Mathlib.Data.Fin.Tuple.Reflection: 72 base, 72 head, 2 ms: internal 49, same 23
+Mathlib.Data.Finset.Lattice.Fold: 264 base, 264 head, 19 ms: internal 31, same 233
+Mathlib.Data.Finset.Lattice.Prod: 18 base, 18 head, 2 ms: same 18
+Mathlib.Data.Finset.Max: 127 base, 127 head, 9 ms: internal 13, same 114
+Mathlib.Data.Finset.MulAntidiagonal: 38 base, 38 head, 3 ms: internal 6, same 32
+Mathlib.Data.Finset.NoncommProd: 97 base, 97 head, 7 ms: internal 15, same 82
+Mathlib.Data.Finset.Order: 3 base, 3 head, 0 ms: same 3
+Mathlib.Data.Finset.SMulAntidiagonal: 26 base, 26 head, 2 ms: internal 4, same 22
+Mathlib.Data.Finset.Sym: 77 base, 77 head, 5 ms: internal 25, same 52
+Mathlib.Data.Finsupp.Antidiagonal: 11 base, 11 head, 1 ms: internal 3, same 8
+Mathlib.Data.Finsupp.Basic: 318 base, 318 head, 21 ms: internal 66, same 252
+Mathlib.Data.Finsupp.Multiset: 58 base, 58 head, 4 ms: internal 13, same 45
+Mathlib.Data.Finsupp.Option: 34 base, 34 head, 3 ms: internal 5, same 29
+Mathlib.Data.Fintype.BigOperators: 56 base, 56 head, 4 ms: same 56
+Mathlib.Data.Fintype.Card: 104 base, 104 head, 8 ms: internal 3, same 101
+Mathlib.Data.Fintype.Order: 75 base, 75 head, 4 ms: internal 26, same 49
+Mathlib.Data.Fintype.Perm: 42 base, 42 head, 2 ms: internal 26, same 16
+Mathlib.Data.Fintype.WithTopBot: 10 base, 10 head, 0 ms: internal 6, same 4
+Mathlib.Data.Int.GCD: 59 base, 59 head, 4 ms: internal 16, same 43
+Mathlib.Data.List.MinMax: 107 base, 107 head, 7 ms: internal 16, same 91
+Mathlib.Data.List.Sort: 258 base, 258 head, 17 ms: internal 45, same 213
+Mathlib.Data.Multiset.Bind: 84 base, 84 head, 6 ms: internal 10, same 74
+Mathlib.Data.Multiset.Fintype: 92 base, 92 head, 5 ms: internal 32, same 60
+Mathlib.Data.Multiset.Lattice: 31 base, 31 head, 2 ms: internal 4, same 27
+Mathlib.Data.Nat.Choose.Sum: 24 base, 24 head, 3 ms: same 24
+Mathlib.Data.Nat.Factorization.Basic: 81 base, 81 head, 7 ms: same 81
+Mathlib.Data.Nat.Pairing: 32 base, 32 head, 2 ms: internal 5, same 27
+Mathlib.Data.Part: 262 base, 262 head, 18 ms: internal 51, same 211
+Mathlib.Data.Set.Finite.Lattice: 74 base, 74 head, 6 ms: internal 7, same 67
+Mathlib.Data.Set.Finite.Lemmas: 10 base, 10 head, 0 ms: internal 1, same 9
+Mathlib.Data.Set.Lattice.Order: 26 base, 26 head, 2 ms: same 26
+Mathlib.Data.Set.MulAntidiagonal: 30 base, 30 head, 3 ms: internal 6, same 24
+Mathlib.Data.Set.SMulAntidiagonal: 24 base, 24 head, 1 ms: internal 4, same 20
+Mathlib.Data.Set.Subsingleton: 103 base, 103 head, 7 ms: internal 20, same 83
+Mathlib.Data.Sym.Sym2: 314 base, 314 head, 19 ms: internal 100, same 214
+Mathlib.Data.Vector.Basic: 167 base, 167 head, 10 ms: internal 56, same 111
+Mathlib.Data.Vector.Zip: 7 base, 7 head, 0 ms: internal 1, same 6
+Mathlib.Data.ZMod.Basic: 274 base, 274 head, 19 ms: internal 62, same 212
+Mathlib.Data.ZMod.QuotientGroup: 47 base, 47 head, 7 ms: internal 17, same 30
+Mathlib.Dynamics.Ergodic.Action.Basic: 26 base, 26 head, 2 ms: internal 2, same 24
+Mathlib.Dynamics.Ergodic.Action.OfMinimal: 28 base, 28 head, 3 ms: same 28
+Mathlib.Dynamics.Ergodic.Action.Regular: 4 base, 4 head, 0 ms: same 4
+Mathlib.Dynamics.FixedPoints.Prufer: 2 base, 2 head, 0 ms: same 2
+Mathlib.Dynamics.Minimal: 34 base, 34 head, 3 ms: internal 2, same 32
+Mathlib.Dynamics.PeriodicPts.Defs: 136 base, 136 head, 10 ms: internal 16, same 120
+Mathlib.Dynamics.SymbolicDynamics.Basic: 121 base, 121 head, 8 ms: internal 28, same 93
+Mathlib.Dynamics.Transitive: 30 base, 30 head, 3 ms: internal 2, same 28
+Mathlib.Geometry.Group.Growth.LinearLowerBound: 10 base, 10 head, 1 ms: internal 2, same 8
+Mathlib.Geometry.Group.Growth.QuotientInter: 5 base, 5 head, 0 ms: same 5
+Mathlib.Geometry.Manifold.Algebra.LieGroup: 73 base, 73 head, 7 ms: internal 3, same 70
+Mathlib.Geometry.Manifold.Algebra.Monoid: 198 base, 198 head, 16 ms: internal 26, same 172
+Mathlib.Geometry.Manifold.Algebra.SMul: 101 base, 101 head, 8 ms: internal 10, same 91
+Mathlib.Geometry.Manifold.Algebra.SmoothFunctions: 195 base, 195 head, 8 ms: internal 138, same 57
+Mathlib.Geometry.Manifold.ContMDiff.Basic: 68 base, 68 head, 5 ms: internal 8, same 60
+Mathlib.Geometry.Manifold.GroupLieAlgebra: 52 base, 52 head, 4 ms: internal 20, same 32
+Mathlib.Geometry.Manifold.Instances.Quotient: 8 base, 8 head, 0 ms: internal 6, same 2
+Mathlib.Geometry.Manifold.Sheaf.Smooth: 178 base, 178 head, 16 ms: internal 116, same 62
+Mathlib.GroupTheory.Archimedean: 7 base, 7 head, 0 ms: same 7
+Mathlib.GroupTheory.ArchimedeanDensely: 126 base, 126 head, 6 ms: internal 70, same 56
+Mathlib.GroupTheory.Commensurable: 54 base, 54 head, 4 ms: internal 16, same 38
+Mathlib.GroupTheory.Commutator.Basic: 198 base, 198 head, 15 ms: internal 22, same 176
+Mathlib.GroupTheory.Commutator.Finite: 12 base, 12 head, 1 ms: same 12
+Mathlib.GroupTheory.Complement: 228 base, 228 head, 16 ms: internal 51, same 177
+Mathlib.GroupTheory.Congruence.Basic: 161 base, 161 head, 9 ms: internal 94, same 67
+Mathlib.GroupTheory.Congruence.BigOperators: 34 base, 34 head, 2 ms: internal 10, same 24
+Mathlib.GroupTheory.Congruence.Defs: 425 base, 425 head, 22 ms: internal 186, same 239
+Mathlib.GroupTheory.Congruence.Hom: 132 base, 132 head, 6 ms: internal 68, same 64
+Mathlib.GroupTheory.Congruence.Opposite: 30 base, 30 head, 1 ms: internal 20, same 10
+Mathlib.GroupTheory.Coprod.Basic: 390 base, 390 head, 25 ms: internal 136, same 254
+Mathlib.GroupTheory.Coset.Basic: 290 base, 290 head, 13 ms: internal 150, same 140
+Mathlib.GroupTheory.Coset.Card: 26 base, 26 head, 2 ms: internal 4, same 22
+Mathlib.GroupTheory.Coset.Defs: 118 base, 118 head, 5 ms: internal 52, same 66
+Mathlib.GroupTheory.CosetCover: 28 base, 28 head, 2 ms: same 28
+Mathlib.GroupTheory.Descent: 12 base, 12 head, 1 ms: same 12
+Mathlib.GroupTheory.Divisible: 109 base, 109 head, 4 ms: internal 62, same 47
+Mathlib.GroupTheory.EckmannHilton: 29 base, 29 head, 1 ms: internal 13, same 16
+Mathlib.GroupTheory.Exponent: 143 base, 143 head, 11 ms: internal 8, same 135
+Mathlib.GroupTheory.FiniteAbelian.Basic: 17 base, 17 head, 1 ms: internal 1, same 16
+Mathlib.GroupTheory.FiniteIndexNormalSubgroup: 146 base, 146 head, 6 ms: internal 70, same 76
+Mathlib.GroupTheory.FinitelyPresentedGroup: 43 base, 43 head, 3 ms: internal 4, same 39
+Mathlib.GroupTheory.Finiteness: 245 base, 245 head, 17 ms: internal 22, same 223
+Mathlib.GroupTheory.Focal: 43 base, 43 head, 3 ms: internal 7, same 36
+Mathlib.GroupTheory.FreeGroup.Basic: 409 base, 409 head, 23 ms: internal 122, same 287
+Mathlib.GroupTheory.FreeGroup.CyclicallyReduced: 52 base, 52 head, 4 ms: internal 10, same 42
+Mathlib.GroupTheory.FreeGroup.IsFreeGroup: 160 base, 160 head, 8 ms: internal 56, same 104
+Mathlib.GroupTheory.FreeGroup.Reduce: 169 base, 169 head, 10 ms: internal 40, same 129
+Mathlib.GroupTheory.Goursat: 30 base, 30 head, 3 ms: internal 10, same 20
+Mathlib.GroupTheory.GroupAction.Basic: 95 base, 95 head, 7 ms: internal 17, same 78
+Mathlib.GroupTheory.GroupAction.Blocks: 200 base, 200 head, 14 ms: internal 46, same 154
+Mathlib.GroupTheory.GroupAction.CardCommute: 6 base, 6 head, 0 ms: same 6
+Mathlib.GroupTheory.GroupAction.Defs: 213 base, 213 head, 13 ms: internal 74, same 139
+Mathlib.GroupTheory.GroupAction.DomAct.Basic: 202 base, 202 head, 9 ms: internal 84, same 118
+Mathlib.GroupTheory.GroupAction.Embedding: 20 base, 20 head, 1 ms: internal 6, same 14
+Mathlib.GroupTheory.GroupAction.FixedPoints: 47 base, 47 head, 4 ms: same 47
+Mathlib.GroupTheory.GroupAction.FixingSubgroup: 54 base, 54 head, 4 ms: internal 10, same 44
+Mathlib.GroupTheory.GroupAction.Hom: 645 base, 645 head, 33 ms: internal 297, same 348
+Mathlib.GroupTheory.GroupAction.IterateAct: 64 base, 64 head, 3 ms: internal 26, same 38
+Mathlib.GroupTheory.GroupAction.MultiplePrimitivity: 45 base, 45 head, 15 ms: internal 2, same 43
+Mathlib.GroupTheory.GroupAction.MultipleTransitivity: 84 base, 84 head, 6 ms: internal 16, same 68
+Mathlib.GroupTheory.GroupAction.Period: 28 base, 28 head, 3 ms: same 28
+Mathlib.GroupTheory.GroupAction.Pointwise: 26 base, 26 head, 2 ms: same 26
+Mathlib.GroupTheory.GroupAction.Primitive: 65 base, 65 head, 4 ms: internal 8, same 57
+Mathlib.GroupTheory.GroupAction.Quotient: 162 base, 162 head, 8 ms: internal 78, same 84
+Mathlib.GroupTheory.GroupAction.SubMulAction: 340 base, 340 head, 17 ms: internal 142, same 198
+Mathlib.GroupTheory.GroupAction.SubMulAction.Closure: 20 base, 20 head, 1 ms: internal 4, same 16
+Mathlib.GroupTheory.GroupAction.SubMulAction.Combination: 57 base, 57 head, 3 ms: internal 21, same 36
+Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup: 236 base, 236 head, 225 ms: internal 150, same 86
+Mathlib.GroupTheory.GroupAction.SubMulAction.OfStabilizer: 86 base, 86 head, 11 ms: internal 36, same 50
+Mathlib.GroupTheory.GroupAction.Support: 10 base, 10 head, 1 ms: internal 2, same 8
+Mathlib.GroupTheory.GroupAction.Transitive: 8 base, 8 head, 0 ms: same 8
+Mathlib.GroupTheory.GroupExtension.Basic: 86 base, 86 head, 4 ms: internal 43, same 43
+Mathlib.GroupTheory.GroupExtension.Defs: 269 base, 269 head, 16 ms: internal 77, same 192
+Mathlib.GroupTheory.Index: 349 base, 349 head, 24 ms: internal 26, same 323
+Mathlib.GroupTheory.IndexNormal: 11 base, 11 head, 0 ms: same 11
+Mathlib.GroupTheory.IsSubnormal: 70 base, 70 head, 5 ms: internal 9, same 61
+Mathlib.GroupTheory.MonoidLocalization.Away: 43 base, 43 head, 2 ms: internal 21, same 22
+Mathlib.GroupTheory.MonoidLocalization.Basic: 372 base, 372 head, 23 ms: internal 104, same 268
+Mathlib.GroupTheory.MonoidLocalization.Cardinality: 2 base, 2 head, 0 ms: same 2
+Mathlib.GroupTheory.MonoidLocalization.DivPairs: 14 base, 14 head, 0 ms: internal 8, same 6
+Mathlib.GroupTheory.MonoidLocalization.Finite: 4 base, 4 head, 1 ms: same 4
+Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup: 53 base, 53 head, 2 ms: internal 32, same 21
+Mathlib.GroupTheory.MonoidLocalization.Lemmas: 4 base, 4 head, 0 ms: same 4
+Mathlib.GroupTheory.MonoidLocalization.Maps: 206 base, 206 head, 13 ms: internal 58, same 148
+Mathlib.GroupTheory.MonoidLocalization.Order: 74 base, 74 head, 2 ms: internal 52, same 22
+Mathlib.GroupTheory.Nilpotent: 317 base, 317 head, 18 ms: internal 66, same 251
+Mathlib.GroupTheory.NoncommCoprod: 37 base, 37 head, 3 ms: internal 10, same 27
+Mathlib.GroupTheory.NoncommPiCoprod: 65 base, 65 head, 3 ms: internal 28, same 37
+Mathlib.GroupTheory.Order.Min: 22 base, 22 head, 1 ms: internal 6, same 16
+Mathlib.GroupTheory.OrderOfElement: 519 base, 519 head, 32 ms: internal 110, same 409
+Mathlib.GroupTheory.OreLocalization.Basic: 246 base, 246 head, 12 ms: internal 103, same 143
+Mathlib.GroupTheory.OreLocalization.Cardinality: 12 base, 12 head, 1 ms: same 12
+Mathlib.GroupTheory.OreLocalization.OreSet: 68 base, 68 head, 4 ms: internal 24, same 44
+Mathlib.GroupTheory.Perm.Cycle.Type: 110 base, 110 head, 7 ms: internal 16, same 94
+Mathlib.GroupTheory.QuotientGroup.Basic: 291 base, 291 head, 18 ms: internal 170, same 121
+Mathlib.GroupTheory.QuotientGroup.Defs: 251 base, 251 head, 11 ms: internal 120, same 131
+Mathlib.GroupTheory.QuotientGroup.Finite: 34 base, 34 head, 1 ms: internal 22, same 12
+Mathlib.GroupTheory.QuotientGroup.Simple: 4 base, 4 head, 0 ms: same 4
+Mathlib.GroupTheory.Rank: 29 base, 29 head, 2 ms: internal 4, same 25
+Mathlib.GroupTheory.ResiduallyFinite: 38 base, 38 head, 3 ms: internal 2, same 36
+Mathlib.GroupTheory.Schreier: 23 base, 23 head, 2 ms: same 23
+Mathlib.GroupTheory.SpecificGroups.Cyclic: 196 base, 196 head, 13 ms: internal 40, same 156
+Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic: 93 base, 93 head, 6 ms: internal 7, same 86
+Mathlib.GroupTheory.SpecificGroups.KleinFour: 48 base, 48 head, 3 ms: internal 8, same 40
+Mathlib.GroupTheory.SpecificGroups.VirtuallyCyclic: 32 base, 32 head, 2 ms: internal 2, same 30
+Mathlib.GroupTheory.Subgroup.Center: 63 base, 63 head, 4 ms: internal 12, same 51
+Mathlib.GroupTheory.Subgroup.Centralizer: 72 base, 72 head, 5 ms: internal 12, same 60
+Mathlib.GroupTheory.Subgroup.Saturated: 15 base, 15 head, 1 ms: internal 2, same 13
+Mathlib.GroupTheory.Subgroup.Simple: 32 base, 32 head, 3 ms: internal 2, same 30
+Mathlib.GroupTheory.Submonoid.Center: 131 base, 131 head, 5 ms: internal 68, same 63
+Mathlib.GroupTheory.Submonoid.Centralizer: 42 base, 42 head, 3 ms: internal 12, same 30
+Mathlib.GroupTheory.Submonoid.Inverses: 111 base, 111 head, 5 ms: internal 56, same 55
+Mathlib.GroupTheory.Subsemigroup.Center: 20 base, 20 head, 1 ms: internal 10, same 10
+Mathlib.GroupTheory.Subsemigroup.Centralizer: 34 base, 34 head, 2 ms: internal 10, same 24
+Mathlib.GroupTheory.Subsemigroup.Lemmas: 2 base, 2 head, 0 ms: same 2
+Mathlib.GroupTheory.Torsion: 211 base, 211 head, 11 ms: internal 66, same 145
+Mathlib.GroupTheory.Transfer: 60 base, 60 head, 5 ms: internal 20, same 40
+Mathlib.MeasureTheory.Constructions.BorelSpace.Basic: 144 base, 144 head, 10 ms: internal 11, same 133
+Mathlib.MeasureTheory.Constructions.Pi: 146 base, 146 head, 11 ms: internal 13, same 133
+Mathlib.MeasureTheory.Constructions.Polish.Basic: 106 base, 106 head, 7 ms: internal 14, same 92
+Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable: 12 base, 12 head, 1 ms: same 12
+Mathlib.MeasureTheory.Function.AEEqFun: 281 base, 281 head, 15 ms: internal 92, same 189
+Mathlib.MeasureTheory.Function.AEEqFun.DomAct: 38 base, 38 head, 2 ms: internal 20, same 18
+Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic: 62 base, 62 head, 6 ms: internal 25, same 37
+Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous: 2 base, 2 head, 0 ms: same 2
+Mathlib.MeasureTheory.Function.SimpleFunc: 463 base, 463 head, 22 ms: internal 181, same 282
+Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable: 180 base, 180 head, 13 ms: internal 16, same 164
+Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic: 177 base, 177 head, 13 ms: internal 8, same 169
+Mathlib.MeasureTheory.Group.AEStabilizer: 30 base, 30 head, 2 ms: internal 10, same 20
+Mathlib.MeasureTheory.Group.Action: 86 base, 86 head, 6 ms: internal 10, same 76
+Mathlib.MeasureTheory.Group.Arithmetic: 361 base, 361 head, 25 ms: internal 39, same 322
+Mathlib.MeasureTheory.Group.Convolution: 49 base, 49 head, 3 ms: internal 6, same 43
+Mathlib.MeasureTheory.Group.Defs: 50 base, 50 head, 4 ms: internal 6, same 44
+Mathlib.MeasureTheory.Group.FoelnerFilter: 56 base, 56 head, 4 ms: internal 6, same 50
+Mathlib.MeasureTheory.Group.FundamentalDomain: 218 base, 218 head, 16 ms: internal 25, same 193
+Mathlib.MeasureTheory.Group.Integral: 38 base, 38 head, 3 ms: same 38
+Mathlib.MeasureTheory.Group.IntegralConvolution: 4 base, 4 head, 1 ms: same 4
+Mathlib.MeasureTheory.Group.LIntegral: 15 base, 15 head, 1 ms: same 15
+Mathlib.MeasureTheory.Group.MeasurableEquiv: 110 base, 110 head, 5 ms: internal 45, same 65
+Mathlib.MeasureTheory.Group.Measure: 223 base, 223 head, 18 ms: internal 6, same 217
+Mathlib.MeasureTheory.Group.ModularCharacter: 24 base, 24 head, 1 ms: internal 10, same 14
+Mathlib.MeasureTheory.Group.Pointwise: 4 base, 4 head, 0 ms: same 4
+Mathlib.MeasureTheory.Group.Prod: 104 base, 104 head, 8 ms: internal 16, same 88
+Mathlib.MeasureTheory.MeasurableSpace.Basic: 80 base, 80 head, 6 ms: internal 11, same 69
+Mathlib.MeasureTheory.MeasurableSpace.Constructions: 226 base, 226 head, 17 ms: internal 21, same 205
+Mathlib.MeasureTheory.MeasurableSpace.Instances: 26 base, 26 head, 2 ms: internal 2, same 24
+Mathlib.MeasureTheory.Measure.AEMeasurable: 67 base, 67 head, 5 ms: internal 11, same 56
+Mathlib.MeasureTheory.Measure.Content: 76 base, 76 head, 6 ms: internal 11, same 65
+Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym: 65 base, 65 head, 5 ms: same 65
+Mathlib.MeasureTheory.Measure.EverywherePos: 23 base, 23 head, 2 ms: internal 1, same 22
+Mathlib.MeasureTheory.Measure.Haar.Basic: 148 base, 148 head, 13 ms: internal 31, same 117
+Mathlib.MeasureTheory.Measure.Haar.Extension: 66 base, 66 head, 4 ms: internal 32, same 34
+Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar: 34 base, 34 head, 2 ms: internal 8, same 26
+Mathlib.MeasureTheory.Measure.Haar.NormedSpace: 26 base, 26 head, 3 ms: same 26
+Mathlib.MeasureTheory.Measure.Haar.Quotient: 26 base, 26 head, 3 ms: same 26
+Mathlib.MeasureTheory.Measure.Haar.Unique: 78 base, 78 head, 7 ms: internal 4, same 74
+Mathlib.MeasureTheory.Measure.Hausdorff: 99 base, 99 head, 8 ms: internal 8, same 91
+Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving: 44 base, 44 head, 3 ms: internal 4, same 40
+Mathlib.MeasureTheory.Measure.Restrict: 187 base, 187 head, 14 ms: internal 10, same 177
+Mathlib.MeasureTheory.Measure.WithDensity: 91 base, 91 head, 7 ms: internal 2, same 89
+Mathlib.MeasureTheory.Order.Group.Lattice: 26 base, 26 head, 2 ms: same 26
+Mathlib.MeasureTheory.OuterMeasure.AE: 84 base, 84 head, 5 ms: internal 15, same 69
+Mathlib.NumberTheory.Divisors: 168 base, 168 head, 11 ms: internal 35, same 133
+Mathlib.NumberTheory.EulerProduct.Basic: 29 base, 29 head, 2 ms: same 29
+Mathlib.NumberTheory.NumberField.InfinitePlace.Basic: 115 base, 115 head, 7 ms: internal 21, same 94
+Mathlib.NumberTheory.SumPrimeReciprocals: 11 base, 11 head, 1 ms: same 11
+Mathlib.NumberTheory.WellApproximable: 25 base, 25 head, 2 ms: internal 4, same 21
+Mathlib.Order.Atoms: 313 base, 313 head, 20 ms: internal 59, same 254
+Mathlib.Order.Basic: 386 base, 386 head, 21 ms: internal 98, same 288
+Mathlib.Order.Birkhoff: 56 base, 56 head, 4 ms: internal 24, same 32
+Mathlib.Order.Bounded: 79 base, 79 head, 6 ms: same 79
+Mathlib.Order.BoundedOrder.Basic: 255 base, 255 head, 13 ms: internal 79, same 176
+Mathlib.Order.BoundedOrder.Lattice: 30 base, 30 head, 2 ms: internal 4, same 26
+Mathlib.Order.BoundedOrder.Monotone: 20 base, 20 head, 2 ms: same 20
+Mathlib.Order.Bounds.Basic: 387 base, 387 head, 25 ms: internal 74, same 313
+Mathlib.Order.Bounds.Defs: 70 base, 70 head, 4 ms: internal 16, same 54
+Mathlib.Order.Bounds.Image: 101 base, 101 head, 8 ms: same 101
+Mathlib.Order.Bounds.Lattice: 8 base, 8 head, 1 ms: internal 1, same 7
+Mathlib.Order.Bounds.OrderIso: 14 base, 14 head, 1 ms: internal 4, same 10
+Mathlib.Order.CompleteBooleanAlgebra: 501 base, 501 head, 22 ms: internal 250, same 251
+Mathlib.Order.CompleteLattice.Basic: 356 base, 356 head, 25 ms: internal 48, same 308
+Mathlib.Order.CompleteLattice.Defs: 190 base, 190 head, 11 ms: internal 58, same 132
+Mathlib.Order.CompleteLattice.Finset: 46 base, 46 head, 4 ms: same 46
+Mathlib.Order.CompleteLattice.Group: 8 base, 8 head, 0 ms: same 8
+Mathlib.Order.CompleteLattice.Lemmas: 64 base, 64 head, 4 ms: internal 16, same 48
+Mathlib.Order.Completion: 84 base, 84 head, 4 ms: internal 35, same 49
+Mathlib.Order.ConditionallyCompleteLattice.Basic: 278 base, 278 head, 14 ms: internal 103, same 175
+Mathlib.Order.ConditionallyCompleteLattice.Defs: 85 base, 85 head, 4 ms: internal 35, same 50
+Mathlib.Order.ConditionallyCompleteLattice.Finset: 63 base, 63 head, 5 ms: internal 2, same 61
+Mathlib.Order.ConditionallyCompleteLattice.Group: 16 base, 16 head, 2 ms: same 16
+Mathlib.Order.ConditionallyCompleteLattice.Indexed: 142 base, 142 head, 11 ms: internal 4, same 138
+Mathlib.Order.ConditionallyCompletePartialOrder.Basic: 36 base, 36 head, 2 ms: internal 1, same 35
+Mathlib.Order.ConditionallyCompletePartialOrder.Defs: 53 base, 53 head, 4 ms: internal 6, same 47
+Mathlib.Order.ConditionallyCompletePartialOrder.Indexed: 57 base, 57 head, 4 ms: same 57
+Mathlib.Order.CountableSupClosed: 112 base, 112 head, 7 ms: internal 22, same 90
+Mathlib.Order.Cover: 250 base, 250 head, 15 ms: internal 65, same 185
+Mathlib.Order.Defs.Lattice: 177 base, 177 head, 11 ms: internal 29, same 148
+Mathlib.Order.Defs.LinearOrder: 135 base, 135 head, 9 ms: internal 29, same 106
+Mathlib.Order.Defs.PartialOrder: 112 base, 112 head, 7 ms: internal 19, same 93
+Mathlib.Order.Defs.Prop: 4 base, 4 head, 0 ms: same 4
+Mathlib.Order.Defs.Unbundled: 233 base, 233 head, 16 ms: internal 29, same 204
+Mathlib.Order.Directed: 93 base, 93 head, 7 ms: internal 6, same 87
+Mathlib.Order.Disjoint: 218 base, 218 head, 13 ms: internal 43, same 175
+Mathlib.Order.Filter.AtTopBot.Basic: 99 base, 99 head, 8 ms: internal 8, same 91
+Mathlib.Order.Filter.AtTopBot.BigOperators: 8 base, 8 head, 0 ms: same 8
+Mathlib.Order.Filter.AtTopBot.CompleteLattice: 18 base, 18 head, 2 ms: same 18
+Mathlib.Order.Filter.AtTopBot.CountablyGenerated: 20 base, 20 head, 1 ms: same 20
+Mathlib.Order.Filter.AtTopBot.Defs: 28 base, 28 head, 2 ms: internal 2, same 26
+Mathlib.Order.Filter.AtTopBot.Disjoint: 8 base, 8 head, 1 ms: same 8
+Mathlib.Order.Filter.AtTopBot.Finite: 14 base, 14 head, 1 ms: same 14
+Mathlib.Order.Filter.AtTopBot.Finset: 19 base, 19 head, 1 ms: same 19
+Mathlib.Order.Filter.AtTopBot.Group: 58 base, 58 head, 4 ms: internal 8, same 50
+Mathlib.Order.Filter.AtTopBot.Map: 10 base, 10 head, 1 ms: internal 2, same 8
+Mathlib.Order.Filter.AtTopBot.Monoid: 48 base, 48 head, 4 ms: same 48
+Mathlib.Order.Filter.AtTopBot.Prod: 18 base, 18 head, 1 ms: same 18
+Mathlib.Order.Filter.AtTopBot.Tendsto: 40 base, 40 head, 3 ms: same 40
+Mathlib.Order.Filter.Basic: 440 base, 440 head, 28 ms: internal 73, same 367
+Mathlib.Order.Filter.Defs: 164 base, 164 head, 7 ms: internal 62, same 102
+Mathlib.Order.Filter.EventuallyConst: 64 base, 64 head, 4 ms: internal 9, same 55
+Mathlib.Order.Filter.Germ.Basic: 457 base, 457 head, 14 ms: internal 267, same 190
+Mathlib.Order.Filter.Germ.OrderedMonoid: 6 base, 6 head, 0 ms: same 6
+Mathlib.Order.Filter.IndicatorFunction: 34 base, 34 head, 2 ms: same 34
+Mathlib.Order.Filter.IsBounded: 123 base, 123 head, 8 ms: internal 11, same 112
+Mathlib.Order.Filter.Pointwise: 564 base, 564 head, 27 ms: internal 187, same 377
+Mathlib.Order.Filter.Ring: 6 base, 6 head, 1 ms: same 6
+Mathlib.Order.Filter.Ultrafilter.Basic: 22 base, 22 head, 1 ms: internal 1, same 21
+Mathlib.Order.GaloisConnection.Basic: 155 base, 155 head, 8 ms: internal 55, same 100
+Mathlib.Order.GaloisConnection.Defs: 131 base, 131 head, 7 ms: internal 37, same 94
+Mathlib.Order.Heyting.Basic: 481 base, 481 head, 23 ms: internal 166, same 315
+Mathlib.Order.Hom.Basic: 450 base, 450 head, 26 ms: internal 124, same 326
+Mathlib.Order.Hom.Bounded: 327 base, 327 head, 14 ms: internal 136, same 191
+Mathlib.Order.Hom.BoundedLattice: 302 base, 302 head, 17 ms: internal 94, same 208
+Mathlib.Order.Hom.CompleteLattice: 343 base, 343 head, 20 ms: internal 103, same 240
+Mathlib.Order.Hom.Lattice: 337 base, 337 head, 16 ms: internal 117, same 220
+Mathlib.Order.Hom.Set: 77 base, 77 head, 5 ms: internal 26, same 51
+Mathlib.Order.Hom.WithTopBot: 196 base, 196 head, 7 ms: internal 99, same 97
+Mathlib.Order.Interval.Finset.Basic: 295 base, 295 head, 19 ms: internal 36, same 259
+Mathlib.Order.Interval.Finset.Defs: 402 base, 402 head, 18 ms: internal 162, same 240
+Mathlib.Order.Interval.Finset.DenselyOrdered: 4 base, 4 head, 1 ms: same 4
+Mathlib.Order.Interval.Set.Basic: 331 base, 331 head, 19 ms: internal 57, same 274
+Mathlib.Order.Interval.Set.Card: 28 base, 28 head, 2 ms: internal 1, same 27
+Mathlib.Order.Interval.Set.Defs: 63 base, 63 head, 2 ms: internal 33, same 30
+Mathlib.Order.Interval.Set.Disjoint: 86 base, 86 head, 5 ms: internal 21, same 65
+Mathlib.Order.Interval.Set.Image: 118 base, 118 head, 9 ms: same 118
+Mathlib.Order.Interval.Set.LinearOrder: 169 base, 169 head, 11 ms: internal 10, same 159
+Mathlib.Order.Interval.Set.OrdConnected: 59 base, 59 head, 4 ms: internal 1, same 58
+Mathlib.Order.Interval.Set.OrderEmbedding: 10 base, 10 head, 1 ms: same 10
+Mathlib.Order.Interval.Set.OrderIso: 24 base, 24 head, 1 ms: internal 6, same 18
+Mathlib.Order.Interval.Set.Pi: 64 base, 64 head, 5 ms: same 64
+Mathlib.Order.Interval.Set.SuccPred: 45 base, 45 head, 3 ms: same 45
+Mathlib.Order.Interval.Set.WithBotTop: 58 base, 58 head, 5 ms: same 58
+Mathlib.Order.Irreducible: 82 base, 82 head, 4 ms: internal 24, same 58
+Mathlib.Order.Iterate: 25 base, 25 head, 2 ms: same 25
+Mathlib.Order.Lattice: 319 base, 319 head, 12 ms: internal 150, same 169
+Mathlib.Order.LatticeIntervals: 125 base, 125 head, 4 ms: internal 66, same 59
+Mathlib.Order.LiminfLimsup: 291 base, 291 head, 15 ms: internal 99, same 192
+Mathlib.Order.Max: 150 base, 150 head, 9 ms: internal 22, same 128
+Mathlib.Order.MinMax: 62 base, 62 head, 4 ms: same 62
+Mathlib.Order.Minimal: 243 base, 243 head, 14 ms: internal 59, same 184
+Mathlib.Order.ModularLattice: 161 base, 161 head, 9 ms: internal 49, same 112
+Mathlib.Order.Monotone.Basic: 154 base, 154 head, 10 ms: internal 16, same 138
+Mathlib.Order.Monotone.Defs: 147 base, 147 head, 8 ms: internal 31, same 116
+Mathlib.Order.Notation: 86 base, 86 head, 5 ms: internal 17, same 69
+Mathlib.Order.OrdContinuous: 46 base, 46 head, 3 ms: internal 6, same 40
+Mathlib.Order.OrderDual: 97 base, 97 head, 5 ms: internal 28, same 69
+Mathlib.Order.Preorder.Finite: 29 base, 29 head, 2 ms: same 29
+Mathlib.Order.Prod.Lex.Basic: 64 base, 64 head, 3 ms: internal 23, same 41
+Mathlib.Order.RelClasses: 283 base, 283 head, 18 ms: internal 31, same 252
+Mathlib.Order.SetNotation: 50 base, 50 head, 2 ms: internal 22, same 28
+Mathlib.Order.Shrink: 34 base, 34 head, 2 ms: internal 14, same 20
+Mathlib.Order.SuccPred.Archimedean: 80 base, 80 head, 5 ms: internal 16, same 64
+Mathlib.Order.SuccPred.Basic: 393 base, 393 head, 22 ms: internal 112, same 281
+Mathlib.Order.SuccPred.CompleteLinearOrder: 47 base, 47 head, 4 ms: same 47
+Mathlib.Order.SuccPred.Limit: 303 base, 303 head, 18 ms: internal 70, same 233
+Mathlib.Order.SupClosed: 193 base, 193 head, 12 ms: internal 47, same 146
+Mathlib.Order.SymmDiff: 201 base, 201 head, 14 ms: internal 28, same 173
+Mathlib.Order.TypeTags: 40 base, 40 head, 1 ms: internal 22, same 18
+Mathlib.Order.ULift: 38 base, 38 head, 3 ms: internal 6, same 32
+Mathlib.Order.UpperLower.Basic: 100 base, 100 head, 7 ms: internal 10, same 90
+Mathlib.Order.UpperLower.Closure: 144 base, 144 head, 7 ms: internal 46, same 98
+Mathlib.Order.UpperLower.CompleteLattice: 297 base, 297 head, 12 ms: internal 146, same 151
+Mathlib.Order.UpperLower.Principal: 66 base, 66 head, 4 ms: internal 18, same 48
+Mathlib.Order.WellFounded: 103 base, 103 head, 7 ms: internal 17, same 86
+Mathlib.Order.WellFoundedSet: 171 base, 171 head, 10 ms: internal 40, same 131
+Mathlib.Order.WithBot: 596 base, 596 head, 31 ms: internal 203, same 393
+Mathlib.Order.WithBotTop: 26 base, 26 head, 1 ms: internal 9, same 17
+Mathlib.Order.Zorn: 21 base, 21 head, 2 ms: same 21
+Mathlib.Probability.Density: 58 base, 58 head, 4 ms: internal 9, same 49
+Mathlib.Probability.HasLaw: 58 base, 58 head, 4 ms: internal 5, same 53
+Mathlib.Probability.IdentDistrib: 56 base, 56 head, 4 ms: internal 3, same 53
+Mathlib.Probability.Independence.Basic: 212 base, 212 head, 15 ms: internal 27, same 185
+Mathlib.Probability.Independence.Conditional: 131 base, 131 head, 9 ms: internal 22, same 109
+Mathlib.Probability.Independence.Kernel.IndepFun: 90 base, 90 head, 6 ms: internal 8, same 82
+Mathlib.Probability.Process.Adapted: 88 base, 88 head, 7 ms: same 88
+Mathlib.Probability.Process.Stopping: 155 base, 155 head, 12 ms: internal 5, same 150
+Mathlib.RingTheory.Bialgebra.MonoidAlgebra: 148 base, 148 head, 12 ms: internal 52, same 96
+Mathlib.RingTheory.Coalgebra.MonoidAlgebra: 29 base, 29 head, 1 ms: internal 12, same 17
+Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra: 24 base, 24 head, 2 ms: internal 14, same 10
+Mathlib.RingTheory.TensorProduct.MonoidAlgebra: 77 base, 77 head, 4 ms: internal 42, same 35
+Mathlib.SetTheory.Cardinal.Basic: 247 base, 247 head, 16 ms: internal 24, same 223
+Mathlib.SetTheory.Cardinal.Free: 35 base, 35 head, 2 ms: internal 8, same 27
+Mathlib.SetTheory.Cardinal.Order: 209 base, 209 head, 10 ms: internal 69, same 140
+Mathlib.Tactic.CategoryTheory.CancelIso: 7 base, 7 head, 0 ms: internal 2, same 5
+Mathlib.Tactic.CategoryTheory.Reassoc: 11 base, 11 head, 1 ms: internal 2, same 9
+Mathlib.Tactic.Group: 8 base, 8 head, 0 ms: internal 7, same 1
+Mathlib.Tactic.Inclusion.Extension.Interval: 157 base, 157 head, 8 ms: internal 52, same 105
+Mathlib.Tactic.ToAdditive: 0 base, 0 head, 0 ms: 
+Mathlib.Tactic.ToDual: 12 base, 12 head, 1 ms: internal 8, same 4
+Mathlib.Tactic.Translate.Core: 87 base, 88 head, 12 ms: internal 19, new 1, same 65, t:not-defeq 3
+Mathlib.Tactic.Translate.Expr: 81 base, 83 head, 6 ms: internal 17, new 1, same 54, t:not-defeq 8, t:same 2, v:differs 5
+Mathlib.Tactic.Translate.ToAdditive: 17 base, 17 head, 1 ms: internal 3, same 14
+Mathlib.Tactic.Translate.ToDual: 22 base, 24 head, 1 ms: internal 5, new 1, same 17
+Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic: 366 base, 366 head, 23 ms: internal 214, same 152
+Mathlib.Topology.Algebra.Category.ProfiniteGrp.Completion: 92 base, 92 head, 3 ms: internal 54, same 38
+Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits: 100 base, 100 head, 8 ms: internal 70, same 30
+Mathlib.Topology.Algebra.ClopenNhdofOne: 6 base, 6 head, 1 ms: same 6
+Mathlib.Topology.Algebra.ConstMulAction: 205 base, 205 head, 14 ms: internal 17, same 188
+Mathlib.Topology.Algebra.Constructions: 74 base, 74 head, 5 ms: internal 10, same 64
+Mathlib.Topology.Algebra.Constructions.DomMulAct: 88 base, 88 head, 5 ms: internal 8, same 80
+Mathlib.Topology.Algebra.ContinuousMonoidHom: 421 base, 421 head, 45 ms: internal 152, same 269
+Mathlib.Topology.Algebra.Equicontinuity: 4 base, 4 head, 7 ms: same 4
+Mathlib.Topology.Algebra.FilterBasis: 150 base, 150 head, 18 ms: internal 37, same 113
+Mathlib.Topology.Algebra.Group.Basic: 133 base, 133 head, 10 ms: internal 18, same 115
+Mathlib.Topology.Algebra.Group.ClosedSubgroup: 80 base, 80 head, 4 ms: internal 28, same 52
+Mathlib.Topology.Algebra.Group.Compact: 2 base, 2 head, 0 ms: same 2
+Mathlib.Topology.Algebra.Group.CompactOpen: 56 base, 56 head, 3 ms: internal 18, same 38
+Mathlib.Topology.Algebra.Group.ContinuousDiv: 67 base, 67 head, 5 ms: internal 12, same 55
+Mathlib.Topology.Algebra.Group.ContinuousInv: 109 base, 109 head, 6 ms: internal 14, same 95
+Mathlib.Topology.Algebra.Group.Defs: 82 base, 82 head, 6 ms: internal 6, same 76
+Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup: 12 base, 12 head, 1 ms: same 12
+Mathlib.Topology.Algebra.Group.Extension: 20 base, 20 head, 1 ms: internal 2, same 18
+Mathlib.Topology.Algebra.Group.GroupTopology: 140 base, 140 head, 6 ms: internal 66, same 74
+Mathlib.Topology.Algebra.Group.Neighborhood: 59 base, 59 head, 5 ms: internal 2, same 57
+Mathlib.Topology.Algebra.Group.OpenMapping: 6 base, 6 head, 0 ms: same 6
+Mathlib.Topology.Algebra.Group.Order: 37 base, 37 head, 3 ms: same 37
+Mathlib.Topology.Algebra.Group.Pointwise: 106 base, 106 head, 9 ms: same 106
+Mathlib.Topology.Algebra.Group.Quotient: 46 base, 46 head, 3 ms: internal 4, same 42
+Mathlib.Topology.Algebra.Group.Subgroup: 57 base, 57 head, 3 ms: internal 22, same 35
+Mathlib.Topology.Algebra.Group.SubmonoidClosure: 26 base, 26 head, 2 ms: internal 2, same 24
+Mathlib.Topology.Algebra.Group.Torsor: 64 base, 64 head, 3 ms: internal 14, same 50
+Mathlib.Topology.Algebra.Group.Units: 50 base, 50 head, 3 ms: internal 21, same 29
+Mathlib.Topology.Algebra.Group.ZPow: 26 base, 26 head, 2 ms: same 26
+Mathlib.Topology.Algebra.Indicator: 8 base, 8 head, 0 ms: same 8
+Mathlib.Topology.Algebra.InfiniteSum.Basic: 246 base, 246 head, 18 ms: internal 22, same 224
+Mathlib.Topology.Algebra.InfiniteSum.ConditionalInt: 36 base, 36 head, 2 ms: internal 4, same 32
+Mathlib.Topology.Algebra.InfiniteSum.Constructions: 79 base, 79 head, 6 ms: internal 5, same 74
+Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval: 6 base, 6 head, 0 ms: same 6
+Mathlib.Topology.Algebra.InfiniteSum.Defs: 79 base, 79 head, 5 ms: internal 17, same 62
+Mathlib.Topology.Algebra.InfiniteSum.DiscreteConvolution: 92 base, 92 head, 6 ms: internal 24, same 68
+Mathlib.Topology.Algebra.InfiniteSum.Group: 103 base, 103 head, 8 ms: same 103
+Mathlib.Topology.Algebra.InfiniteSum.Module: 37 base, 37 head, 2 ms: internal 8, same 29
+Mathlib.Topology.Algebra.InfiniteSum.NatInt: 114 base, 114 head, 9 ms: internal 3, same 111
+Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean: 11 base, 11 head, 1 ms: same 11
+Mathlib.Topology.Algebra.InfiniteSum.Order: 89 base, 89 head, 7 ms: same 89
+Mathlib.Topology.Algebra.InfiniteSum.Ring: 42 base, 42 head, 4 ms: same 42
+Mathlib.Topology.Algebra.InfiniteSum.UniformOn: 154 base, 154 head, 10 ms: internal 16, same 138
+Mathlib.Topology.Algebra.IsUniformGroup.Basic: 165 base, 165 head, 12 ms: internal 24, same 141
+Mathlib.Topology.Algebra.IsUniformGroup.Constructions: 16 base, 16 head, 1 ms: same 16
+Mathlib.Topology.Algebra.IsUniformGroup.Defs: 198 base, 198 head, 13 ms: internal 32, same 166
+Mathlib.Topology.Algebra.IsUniformGroup.DiscreteSubgroup: 20 base, 20 head, 2 ms: internal 4, same 16
+Mathlib.Topology.Algebra.Module.TransferInstance: 12 base, 12 head, 1 ms: internal 2, same 10
+Mathlib.Topology.Algebra.Monoid: 324 base, 324 head, 22 ms: internal 52, same 272
+Mathlib.Topology.Algebra.Monoid.Defs: 78 base, 78 head, 6 ms: internal 4, same 74
+Mathlib.Topology.Algebra.MulAction: 92 base, 92 head, 7 ms: internal 2, same 90
+Mathlib.Topology.Algebra.Nonarchimedean.Basic: 36 base, 36 head, 3 ms: internal 3, same 33
+Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected: 4 base, 4 head, 0 ms: same 4
+Mathlib.Topology.Algebra.OpenSubgroup: 394 base, 394 head, 19 ms: internal 154, same 240
+Mathlib.Topology.Algebra.Order.Archimedean: 13 base, 13 head, 1 ms: same 13
+Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete: 6 base, 6 head, 1 ms: same 6
+Mathlib.Topology.Algebra.Order.Group: 24 base, 24 head, 2 ms: same 24
+Mathlib.Topology.Algebra.Order.Support: 4 base, 4 head, 0 ms: same 4
+Mathlib.Topology.Algebra.Order.UpperLower: 20 base, 20 head, 2 ms: internal 1, same 19
+Mathlib.Topology.Algebra.ProperAction.Basic: 47 base, 47 head, 3 ms: internal 2, same 45
+Mathlib.Topology.Algebra.ProperAction.CompactlyGenerated: 6 base, 6 head, 1 ms: same 6
+Mathlib.Topology.Algebra.ProperAction.Torsor: 2 base, 2 head, 0 ms: same 2
+Mathlib.Topology.Algebra.ProperConstSMul: 24 base, 24 head, 2 ms: internal 2, same 22
+Mathlib.Topology.Algebra.RestrictedProduct.Basic: 293 base, 293 head, 10 ms: internal 172, same 121
+Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace: 78 base, 78 head, 5 ms: internal 12, same 66
+Mathlib.Topology.Algebra.Semigroup: 4 base, 4 head, 1 ms: same 4
+Mathlib.Topology.Algebra.SeparationQuotient.Basic: 278 base, 278 head, 9 ms: internal 163, same 115
+Mathlib.Topology.Algebra.SeparationQuotient.Hom: 12 base, 12 head, 0 ms: internal 8, same 4
+Mathlib.Topology.Algebra.Support: 144 base, 144 head, 11 ms: internal 13, same 131
+Mathlib.Topology.Algebra.UniformConvergence: 224 base, 224 head, 9 ms: internal 116, same 108
+Mathlib.Topology.Algebra.UniformMulAction: 72 base, 72 head, 4 ms: internal 16, same 56
+Mathlib.Topology.Bornology.BoundedOperation: 45 base, 45 head, 3 ms: internal 7, same 38
+Mathlib.Topology.Connected.PathComponentOne: 10 base, 10 head, 0 ms: internal 4, same 6
+Mathlib.Topology.Connected.PathConnected: 178 base, 178 head, 12 ms: internal 30, same 148
+Mathlib.Topology.Constructions: 314 base, 314 head, 23 ms: internal 28, same 286
+Mathlib.Topology.ContinuousMap.Algebra: 438 base, 438 head, 16 ms: internal 239, same 199
+Mathlib.Topology.ContinuousMap.Bounded.Basic: 283 base, 283 head, 16 ms: internal 113, same 170
+Mathlib.Topology.ContinuousMap.CompactlySupported: 306 base, 306 head, 13 ms: internal 146, same 160
+Mathlib.Topology.ContinuousMap.Lattice: 8 base, 8 head, 0 ms: internal 2, same 6
+Mathlib.Topology.ContinuousMap.LocallyConstant: 26 base, 26 head, 1 ms: internal 14, same 12
+Mathlib.Topology.ContinuousMap.Units: 38 base, 38 head, 1 ms: internal 20, same 18
+Mathlib.Topology.Covering.Quotient: 135 base, 135 head, 7 ms: internal 48, same 87
+Mathlib.Topology.EMetricSpace.Defs: 257 base, 257 head, 16 ms: internal 48, same 209
+Mathlib.Topology.EMetricSpace.Diam: 27 base, 27 head, 2 ms: internal 1, same 26
+Mathlib.Topology.EMetricSpace.MulOpposite: 14 base, 14 head, 0 ms: internal 6, same 8
+Mathlib.Topology.EMetricSpace.Weak: 107 base, 107 head, 3 ms: internal 66, same 41
+Mathlib.Topology.Germ: 40 base, 40 head, 2 ms: internal 16, same 24
+Mathlib.Topology.Homotopy.HSpaces: 77 base, 77 head, 3 ms: internal 41, same 36
+Mathlib.Topology.Inseparable: 215 base, 215 head, 14 ms: internal 30, same 185
+Mathlib.Topology.List: 38 base, 38 head, 2 ms: internal 11, same 27
+Mathlib.Topology.LocallyConstant.Algebra: 391 base, 391 head, 11 ms: internal 246, same 145
+Mathlib.Topology.LocallyConstant.Basic: 167 base, 167 head, 9 ms: internal 40, same 127
+Mathlib.Topology.Maps.Strict.Group: 22 base, 22 head, 1 ms: internal 10, same 12
+Mathlib.Topology.MetricSpace.Algebra: 70 base, 70 head, 5 ms: internal 5, same 65
+Mathlib.Topology.MetricSpace.Basic: 82 base, 82 head, 3 ms: internal 41, same 41
+Mathlib.Topology.MetricSpace.Bounded: 111 base, 111 head, 8 ms: internal 4, same 107
+Mathlib.Topology.MetricSpace.HausdorffDistance: 124 base, 124 head, 8 ms: internal 6, same 118
+Mathlib.Topology.MetricSpace.IsometricSMul: 198 base, 198 head, 13 ms: internal 22, same 176
+Mathlib.Topology.MetricSpace.Pseudo.Constructions: 95 base, 95 head, 4 ms: internal 42, same 53
+Mathlib.Topology.MetricSpace.ThickenedIndicator: 40 base, 40 head, 3 ms: internal 3, same 37
+Mathlib.Topology.Order.Basic: 142 base, 142 head, 9 ms: internal 15, same 127
+Mathlib.Topology.Order.Bornology: 37 base, 37 head, 3 ms: internal 8, same 29
+Mathlib.Topology.Order.Cadlag: 114 base, 114 head, 8 ms: internal 8, same 106
+Mathlib.Topology.Order.Compact: 81 base, 81 head, 5 ms: internal 4, same 77
+Mathlib.Topology.Order.IsLUB: 62 base, 62 head, 5 ms: same 62
+Mathlib.Topology.Order.LeftRight: 44 base, 44 head, 3 ms: internal 4, same 40
+Mathlib.Topology.Order.LeftRightNhds: 72 base, 72 head, 6 ms: internal 1, same 71
+Mathlib.Topology.Order.Monotone: 77 base, 77 head, 6 ms: internal 12, same 65
+Mathlib.Topology.Order.OrderClosed: 226 base, 226 head, 15 ms: internal 16, same 210
+Mathlib.Topology.Order.SuccPred: 20 base, 20 head, 1 ms: same 20
+Mathlib.Topology.Order.WithTop: 58 base, 58 head, 3 ms: internal 24, same 34
+Mathlib.Topology.Path: 175 base, 175 head, 9 ms: internal 52, same 123
+Mathlib.Topology.Semicontinuity.Basic: 206 base, 206 head, 14 ms: internal 16, same 190
+Mathlib.Topology.Separation.Basic: 248 base, 248 head, 17 ms: internal 17, same 231
+Mathlib.Topology.Separation.DisjointCover: 9 base, 9 head, 1 ms: same 9
+Mathlib.Topology.UniformSpace.Basic: 225 base, 225 head, 14 ms: internal 38, same 187
+Mathlib.Topology.UniformSpace.Equiv: 167 base, 167 head, 9 ms: internal 55, same 112
+Mathlib.Topology.UniformSpace.HeineCantor: 10 base, 10 head, 1 ms: same 10
+Mathlib.Topology.WithTopology: 64 base, 64 head, 3 ms: internal 23, same 41
+all 852 modules, 8266 ms (between modules 2 ms): internal 29420, new 3, same 70571, t:not-defeq 11, t:same 2, v:differs 5
+       25.69 real         8.46 user         2.41 sys
+          3407822848  maximum resident set size

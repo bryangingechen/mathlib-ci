@@ -1,0 +1,5 @@
+base at 389347a7c1c 2026-10-03, leanprover/lean4:v4.35.0-rc3
+real.base: 681.65 real, 3.42 GB peak RSS
+head at 6066db18d42 2026-10-04, leanprover/lean4:v4.35.0-rc3
+head: 667.80 real, 3.38 GB peak RSS
+view.base: 736.26 real, 3.16 GB peak RSS

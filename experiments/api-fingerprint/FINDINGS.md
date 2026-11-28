@@ -1121,6 +1121,24 @@ every recorded row, in every field but a module's `src`, which hashes the head's
 That took the base's archives of 28 to 873 modules, 2.1 to 68 MB, and no checkout or build of
 the base.
 
+* **On all of `Mathlib` against a real base** (#44270, v4.35.0-rc3), the dump from the base
+  view equalled the dump from the base's own build on all 357,601 declarations and 8,595 module
+  rows, every field but 3 modules' `src`. It needed 852 modules' archives, 46 MB.
+* **#44270 changed an entry type the dump decodes:** it added `unfold : Bool` to
+  `TranslationInfo`, the entry type of `to_additive`'s and `to_dual`'s translations. Read with
+  the head's type, every base entry still gave the right `translation`, and `unfold` read as
+  `false`, a field the base's objects do not have. That is luck of layout: the field comes
+  after the others.
+* **The guard compares types, not modules.** By module, it fired on #46196, whose
+  `Translate.Reorder` changed only in function bodies. By type (`oleancheck --guard`), it
+  compares the entry type and the inductive types inside it with the base's: on #46196 every
+  extension decodes, and on #44270 the translations are compared as bytes only. As bytes, every
+  module holding translations differed (669 and 191), since every entry's layout changed; alias
+  entries were the same bytes in all 852 modules.
+* **One process can hold the head's environment and the base view's.** The second import took
+  14–19 s on the laptop, against 4–14 s alone, and peak RSS stayed within the laptop's own
+  spread, 3.0–4.7 GB.
+
 ## Reference
 
 * **Test commits.** #42362 = `7bd8067d23d8` (base `df0e56f998c`); #40040 = `d390e9b73ccc`

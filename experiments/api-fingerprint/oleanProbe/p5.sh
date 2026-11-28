@@ -46,8 +46,8 @@ dump () {  # side extra-args… -- mods…
   local extra=()
   while [ "$1" != "--" ]; do extra+=("$1"); shift; done
   shift
-  ( cd "$WT" && LEAN_PATH="$LP" LEAN_SRC_PATH="$LSP" /usr/bin/time -l "$LEAN" --run "$FP/apiFingerprint.lean" \
-      --out "$P/new/$LABEL.$side.jsonl" "${DUMP_ARGS[@]}" --exact ${extra[@]+"${extra[@]}"} "$@" ) \
+  ( cd "$WT" && LEAN_PATH="$LP" LEAN_SRC_PATH="$LSP" /usr/bin/time -l "$LEAN" \
+      --run "$FP/apiFingerprint.lean" --out "$P/new/$LABEL.$side.jsonl" "${DUMP_ARGS[@]}" --exact ${extra[@]+"${extra[@]}"} "$@" ) \
     >"$P/$side.dump.log" 2>&1
   printf '%s: %d modules, %s, %s\n' "$side" "$#" \
     "$(grep -o '[0-9.]* real' "$P/$side.dump.log")" \

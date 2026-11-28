@@ -23,11 +23,14 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   **The user decided** the same day to grade statements this way (*Answered by the user on
   2026-11-27*). **Next:** the line between Lean and Python, options (a) to (d) in *The
   decision*'s question 3, which may change PR 0 and 1a to 1c. Local diffs point to (d), and P5
-  decides whether it is possible. **P5 is under way** (2026-11-27, *The base view*): the
-  base's environment imports from the head's build and the base's archives of the modules
-  whose olean files differ, and the dumper run on it gave all six recordings' base dumps, `src`
-  apart. Also next: an index of master's olean hashes, proposed for Cache, about 380–430 KB a
-  commit compressed.
+  decides whether it is possible. **P5 is done** (2026-11-28, *The base view* and after) and
+  found (d) possible. The base's environment imports from the head's build and the base's
+  archives of the modules whose olean files differ. The dumper run on it gave all six
+  recordings' base dumps, and on #44270 the real base's dump of all of `Mathlib`, every field
+  but `src`. A guard by type (`oleancheck --guard`) withholds an extension whose entry type the
+  PR changed, as #44270 changed the translations'. **Next:** the user's decision on question 3,
+  with (d) shown possible. Also next: an index of master's olean hashes, proposed for Cache,
+  about 380–430 KB a commit compressed.
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -103,7 +106,7 @@ After the olean probe (`OLEAN_PLAN.md`, *The decision*, which has each answer in
   named one: Explain and rendering in Lean, in the posting workflow. Four are written up, (a)
   to (d). The user wants diffs that can run locally, with a Lean analysis tool reused there.
   That points to (d): one Lean tool that needs only what Cache serves publicly, if P5 shows the
-  base's extension entries can be decoded. **P5 is under way** (*Where it stands*).
+  base's extension entries can be decoded. **P5 found (d) possible** (*Where it stands*).
 * **Attributes and docstrings:** the user asked whether Cache's uploads hold them, or could.
   They do: each archive holds all three olean files and their hashes. What is missing is an
   index of those hashes per master commit. **Proposed:** Cache publishes it. Measured on
@@ -1252,6 +1255,16 @@ What was made, briefly; the commits and the write-ups have the rest.
   environment from the head's build. On all six recordings the dump from it passed
   `rebuildDumps.py` against the recorded base, with only `src` moved: 28 to 873 modules' archives,
   2.1 to 68 MB, and no checkout or build of the base.
+* **2026-11-28: the olean probe, P5, all of `Mathlib` and the guard** (`OLEAN_PLAN.md`, *All of
+  `Mathlib` against a real base*, *The guard*, *Both environments in one process*;
+  `oleanProbe/results/44270/`). On #44270 (base `389347a7c1c`, head `6066db18d42`, v4.35.0-rc3)
+  the base view's dump of all of `Mathlib` equalled the real base's on 357,601 declarations and
+  8,595 modules, `src` of 3 apart (`p5pair.sh`). #44270 changed `TranslationInfo`, and the
+  checker's new `--guard`, by type, withholds the translations there and nowhere in the six
+  recordings; the first guard, by module, fired falsely on #46196. Read unguarded, the base's
+  translation entries came out right by luck of layout (`p5/translationGuard.lean`). As bytes
+  (`entrydiff`, new), every module with translations differed. One process held both
+  environments (`p5/twoEnvs.lean`).
 
 ## Environment
 
@@ -1279,6 +1292,9 @@ What was made, briefly; the commits and the write-ups have the rest.
     **Moved 2026-11-27 by the olean probe** (`oleanProbe/probe.sh`) through each probe PR's
     base and head, and left at `a055f0b5e13` (#46196's head, v4.36.0), with all of `Mathlib`'s
     oleans in a 6.7 GB `.lake/build`. Its `cache get`s used a scratchpad `MATHLIB_CACHE_DIR`.
+    **Moved 2026-11-27 and 28 by P5** through the six recordings' heads and #44270's base and
+    head (v4.35.0-rc3), then put back at `a055f0b5e13` with all of `Mathlib`'s oleans. Its
+    `cache get`s used scratchpad `MATHLIB_CACHE_DIR`s.
   * `.worktrees/arch-probe`, at this repository's root: a **mathlib4** worktree for the
     architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
     has the oleans of the probe's 14 roots' cones only, all of them already in
@@ -1329,7 +1345,8 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1, v4.36.0-rc2 and v4.36.0 (built by the user's #46196 run). Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 19 GB free on 2026-11-27 after the olean probe (13 GB at its lowest), from 21 GB before it.
+* **Disk:** 21 GB free on 2026-11-28 after P5, from 18 GB before it (15 GB at its lowest).
+  Before that: 19 GB free on 2026-11-27 after the olean probe (13 GB at its lowest), from 21 GB before it.
   Before that: 29 GB free on 2026-11-21, after PR 0's checks and `refactor-testdump`'s 1.1 GB.
   Before that: 31 GB free on 2026-11-20, after #45788's run; 37 GB before it.
   Before that: 40 GB free on 2026-11-20, after #45667's run.
