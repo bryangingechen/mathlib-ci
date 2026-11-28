@@ -73,22 +73,23 @@ jobs:
         working-directory: mathlib4
         run: |
           probe=../ci/oleanProbe
+          since() { awk -v s="$1" -v e="$(date +%s.%N)" 'BEGIN { printf "%.2f", e - s }'; }
           for case in narrow:$NARROW:user202729 wide:$WIDE:jano-wol all:$WIDE:jano-wol; do
             IFS=: read -r name sha fork <<<"$case"
             echo "== $name: $sha"
             git checkout -q "$sha"
             start=$(date +%s.%N)
             lake exe cache --repo="$fork/mathlib4" get > "../cache-$name.log" 2>&1
-            echo "cache get: $(echo "$(date +%s.%N) - $start" | bc) s"; tail -2 "../cache-$name.log"
+            echo "cache get: $(since "$start") s"; tail -2 "../cache-$name.log"
             start=$(date +%s.%N)
             lake --dir "$probe" build > /dev/null
-            echo "checker build: $(echo "$(date +%s.%N) - $start" | bc) s"
+            echo "checker build: $(since "$start") s"
             out=../out-$name
             rm -rf "$out"; mkdir -p "$out/cache"
             start=$(date +%s.%N)
             python3 "$probe/hashlist.py" select "$probe/c1cc962.list.tsv" . "$out" \
               $([ "$name" = all ] && echo --all)
-            echo "selection: $(echo "$(date +%s.%N) - $start" | bc) s"
+            echo "selection: $(since "$start") s"
             MATHLIB_CACHE_DIR="$out/cache" "$probe/unpack.sh" "$out/ltars.txt" "$out/base"
             rm -rf "$out/base/ltar" "$out/cache"
             LEAN_PATH="$(lake env printenv LEAN_PATH)" /usr/bin/time -v -o "../time-$name.txt" \

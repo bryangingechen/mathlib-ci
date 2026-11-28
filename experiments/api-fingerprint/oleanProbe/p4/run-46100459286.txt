@@ -1,0 +1,257 @@
+# OLEAN_PLAN.md, P4: mathlib-ci run 46100459286, branch ci-dev/api-olean-timing at f7d9363,
+# 2026-11-28 02:56-03:05 UTC, ubuntu-26.04 (image 20261122.9). What each runner printed in
+# 'The machine' and 'Three cases', then run 1's /usr/bin/time -v files. The rows (check.jsonl)
+# were the laptop's, but for their 'ms' timings: narrow = results/46072, wide = results/45526,
+# and the every-module case's rows were the wide case's.
+
+## timing (1)
+4
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+Thread(s) per core:                      2
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1076       10955          45        4342       14906
+Swap:           3071           0        3071
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   43G  103G  30% /
+== narrow: 51dc6ac6b4cfbb13bd878ef189b2808522c980e9
+cache get: 61.46 s
+Decompressed 9100 file(s)
+Already decompressed 9100 file(s)
+checker build: 4.04 s
+8685 modules listed, 8685 at the head; selected 9
+selection: 0.34 s
+9 archives (0 from MATHLIB_CACHE_DIR, 9 downloaded), 1.1 MB; fetch 0.14 s, unpack 0.05 s
+imported Mathlib in 1377 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 23 constants with changed types, 156 ms
+all 9 modules, 217 ms (between modules 0 ms): internal 827, same 1040, t:proofs 1, t:same 7, v:proofs 7
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.78
+	Maximum resident set size (kbytes): 4903320
+/dev/root       145G   51G   94G  35% /
+== wide: 1cd672edbe283222d638028d6de8780303cac10e
+cache get: 46.00 s
+Decompressed 8244 file(s)
+Already decompressed 9100 file(s)
+checker build: 0.14 s
+8685 modules listed, 8685 at the head; selected 136
+selection: 0.33 s
+136 archives (0 from MATHLIB_CACHE_DIR, 136 downloaded), 12.5 MB; fetch 0.35 s, unpack 0.41 s
+imported Mathlib in 1340 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 661 constants with changed types, 3504 ms
+all 136 modules, 6475 ms (between modules 1 ms): gone 8, internal 4295, new 3, same 9039, t:deps 83, t:not-defeq 366, t:proofs 1, t:same 30, t:unknown 4, v:deps 34, v:differs 32, v:proofs 2, v:unknown 2
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.87
+	Maximum resident set size (kbytes): 4991860
+/dev/root       145G   51G   94G  36% /
+== all: 1cd672edbe283222d638028d6de8780303cac10e
+cache get: 3.25 s
+No files to download
+Already decompressed 9100 file(s)
+checker build: 0.14 s
+8685 modules listed, 8685 at the head; selected 8685
+selection: 0.16 s
+8685 archives (0 from MATHLIB_CACHE_DIR, 8685 downloaded), 425.9 MB; fetch 11.65 s, unpack 22.79 s
+imported Mathlib in 13179 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 661 constants with changed types, 45048 ms
+all 8685 modules, 62779 ms (between modules 7 ms): gone 8, internal 142085, new 3, same 360365, t:deps 83, t:not-defeq 366, t:proofs 1, t:same 30, t:unknown 4, v:deps 34, v:differs 32, v:proofs 2, v:unknown 2
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:16.41
+	Maximum resident set size (kbytes): 7713864
+/dev/root       145G   51G   94G  36% /
+| case | checker wall | peak RSS | modules |
+|---|---|---|---|
+| narrow | 0:01.78 | 4788 MB | 9 |
+| wide | 0:07.87 | 4874 MB | 136 |
+| all | 1:16.41 | 7533 MB | 8685 |
+
+## timing (2)
+4
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+Thread(s) per core:                      2
+CPU(s) scaling MHz:                      130%
+CPU max MHz:                             2300.0000
+CPU min MHz:                             800.0000
+               total        used        free      shared  buff/cache   available
+Mem:           15982        1450       10581          46        4340       14531
+Swap:           3071           0        3071
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   43G  103G  30% /
+== narrow: 51dc6ac6b4cfbb13bd878ef189b2808522c980e9
+cache get: 68.23 s
+Decompressed 9100 file(s)
+Already decompressed 9100 file(s)
+checker build: 4.86 s
+8685 modules listed, 8685 at the head; selected 9
+selection: 0.63 s
+9 archives (0 from MATHLIB_CACHE_DIR, 9 downloaded), 1.1 MB; fetch 0.21 s, unpack 0.07 s
+imported Mathlib in 1668 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 23 constants with changed types, 307 ms
+all 9 modules, 425 ms (between modules 0 ms): internal 827, same 1040, t:proofs 1, t:same 7, v:proofs 7
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.30
+	Maximum resident set size (kbytes): 4896120
+/dev/root       145G   51G   94G  35% /
+== wide: 1cd672edbe283222d638028d6de8780303cac10e
+cache get: 56.16 s
+Decompressed 8244 file(s)
+Already decompressed 9100 file(s)
+checker build: 0.15 s
+8685 modules listed, 8685 at the head; selected 136
+selection: 0.49 s
+136 archives (0 from MATHLIB_CACHE_DIR, 136 downloaded), 12.5 MB; fetch 0.55 s, unpack 0.62 s
+imported Mathlib in 1603 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 661 constants with changed types, 6420 ms
+all 136 modules, 11734 ms (between modules 1 ms): gone 8, internal 4295, new 3, same 9039, t:deps 83, t:not-defeq 366, t:proofs 1, t:same 30, t:unknown 4, v:deps 34, v:differs 32, v:proofs 2, v:unknown 2
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.55
+	Maximum resident set size (kbytes): 4985248
+/dev/root       145G   51G   94G  36% /
+== all: 1cd672edbe283222d638028d6de8780303cac10e
+cache get: 3.38 s
+No files to download
+Already decompressed 9100 file(s)
+checker build: 0.15 s
+8685 modules listed, 8685 at the head; selected 8685
+selection: 0.19 s
+8685 archives (0 from MATHLIB_CACHE_DIR, 8685 downloaded), 425.9 MB; fetch 23.10 s, unpack 25.12 s
+imported Mathlib in 23916 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 661 constants with changed types, 87460 ms
+all 8685 modules, 121089 ms (between modules 27 ms): gone 8, internal 142085, new 3, same 360365, t:deps 83, t:not-defeq 366, t:proofs 1, t:same 30, t:unknown 4, v:deps 34, v:differs 32, v:proofs 2, v:unknown 2
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:25.38
+	Maximum resident set size (kbytes): 7674428
+/dev/root       145G   51G   94G  36% /
+| case | checker wall | peak RSS | modules |
+|---|---|---|---|
+| narrow | 0:02.30 | 4781 MB | 9 |
+| wide | 0:13.55 | 4868 MB | 136 |
+| all | 2:25.38 | 7494 MB | 8685 |
+
+## timing (3)
+4
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+Thread(s) per core:                      2
+               total        used        free      shared  buff/cache   available
+Mem:           15700        1239       10506          46        4336       14461
+Swap:              0           0           0
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   39G  106G  27% /
+== narrow: 51dc6ac6b4cfbb13bd878ef189b2808522c980e9
+cache get: 49.63 s
+Decompressed 9100 file(s)
+Already decompressed 9100 file(s)
+checker build: 3.84 s
+8685 modules listed, 8685 at the head; selected 9
+selection: 0.43 s
+9 archives (0 from MATHLIB_CACHE_DIR, 9 downloaded), 1.1 MB; fetch 0.11 s, unpack 0.05 s
+imported Mathlib in 1219 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 23 constants with changed types, 225 ms
+all 9 modules, 311 ms (between modules 0 ms): internal 827, same 1040, t:proofs 1, t:same 7, v:proofs 7
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.68
+	Maximum resident set size (kbytes): 4895796
+/dev/mapper/cow-root  145G   47G   98G  33% /
+== wide: 1cd672edbe283222d638028d6de8780303cac10e
+cache get: 38.06 s
+Decompressed 8244 file(s)
+Already decompressed 9100 file(s)
+checker build: 0.14 s
+8685 modules listed, 8685 at the head; selected 136
+selection: 0.18 s
+136 archives (0 from MATHLIB_CACHE_DIR, 136 downloaded), 12.5 MB; fetch 0.34 s, unpack 0.49 s
+imported Mathlib in 948 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 661 constants with changed types, 4632 ms
+all 136 modules, 8524 ms (between modules 0 ms): gone 8, internal 4295, new 3, same 9039, t:deps 83, t:not-defeq 366, t:proofs 1, t:same 30, t:unknown 4, v:deps 34, v:differs 32, v:proofs 2, v:unknown 2
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.63
+	Maximum resident set size (kbytes): 4981800
+/dev/mapper/cow-root  145G   48G   98G  33% /
+== all: 1cd672edbe283222d638028d6de8780303cac10e
+cache get: 2.49 s
+No files to download
+Already decompressed 9100 file(s)
+checker build: 0.14 s
+8685 modules listed, 8685 at the head; selected 8685
+selection: 0.14 s
+8685 archives (0 from MATHLIB_CACHE_DIR, 8685 downloaded), 425.9 MB; fetch 11.87 s, unpack 23.93 s
+imported Mathlib in 8155 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 661 constants with changed types, 62141 ms
+all 8685 modules, 86143 ms (between modules 16 ms): gone 8, internal 142085, new 3, same 360365, t:deps 83, t:not-defeq 366, t:proofs 1, t:same 30, t:unknown 4, v:deps 34, v:differs 32, v:proofs 2, v:unknown 2
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:34.60
+	Maximum resident set size (kbytes): 7559596
+/dev/mapper/cow-root  145G   48G   98G  33% /
+| case | checker wall | peak RSS | modules |
+|---|---|---|---|
+| narrow | 0:01.68 | 4781 MB | 9 |
+| wide | 0:09.63 | 4865 MB | 136 |
+| all | 1:34.60 | 7382 MB | 8685 |
+
+## timing (1), time-narrow.txt
+	Command being timed: "../ci/oleanProbe/.lake/build/bin/oleancheck --base-dir ../out-narrow/base/.lake/build/lib/lean --modules ../out-narrow/modules.txt --out ../out-narrow/check.jsonl"
+	User time (seconds): 0.87
+	System time (seconds): 0.61
+	Percent of CPU this job got: 83%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4903320
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 86161
+	Voluntary context switches: 48
+	Involuntary context switches: 7
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+## timing (1), time-wide.txt
+	Command being timed: "../ci/oleanProbe/.lake/build/bin/oleancheck --base-dir ../out-wide/base/.lake/build/lib/lean --modules ../out-wide/modules.txt --out ../out-wide/check.jsonl"
+	User time (seconds): 7.07
+	System time (seconds): 0.55
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4991860
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 113883
+	Voluntary context switches: 142
+	Involuntary context switches: 62
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 280
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+## timing (1), time-all.txt
+	Command being timed: "../ci/oleanProbe/.lake/build/bin/oleancheck --base-dir ../out-all/base/.lake/build/lib/lean --modules ../out-all/modules.txt --out ../out-all/check.jsonl"
+	User time (seconds): 61.03
+	System time (seconds): 2.80
+	Percent of CPU this job got: 83%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:16.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7713864
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 15747
+	Minor (reclaiming a frame) page faults: 974795
+	Voluntary context switches: 39868
+	Involuntary context switches: 573
+	Swaps: 0
+	File system inputs: 3503048
+	File system outputs: 1656
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

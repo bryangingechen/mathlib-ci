@@ -1089,6 +1089,29 @@ The check excludes the import (15–20 s cold on this laptop; 0.9–1.7 s on hos
 * **Freeing the environment at exit cost 20 s** after a cold import (#45526); the checker now
   leaks it.
 
+**On hosted runners** (P4, `OLEAN_PLAN.md`, *Cost on hosted runners*). mathlib-ci run
+46100459286, from `ci-dev/api-olean-timing` (`f7d9363`), pushed with the user's yes. Three
+runners, ubuntu-26.04 with 4 vCPUs and 16 GB: EPYC 9V45, Xeon Platinum 8573C, Xeon 6975P-C.
+Each ran the steps as a PR's job would, against base `c1cc962aa0e`'s hash list.
+
+| case | modules | selection | base archives, fetch + unpack | the checker, wall | peak RSS |
+|---|---|---|---|---|---|
+| narrow, #46072 | 9 | 0.34–0.63 s | 1.1 MB, 0.16–0.28 s | 1.7–2.3 s | 4.7 GB |
+| wide, #45526 | 136 | 0.18–0.49 s | 12.5 MB, 0.76–1.17 s | 7.9–13.6 s | 4.8 GB |
+| every module | 8,685 | 0.14–0.19 s | 425.9 MB, 34–48 s | 76–145 s | 7.2–7.4 GB |
+
+* **The rows were the laptop's**, apart from the timings. Checking every module gave exactly the
+  wide case's 495 rows: the 8,549 modules whose public `.olean` hash is unchanged reported
+  nothing.
+* **The checker's import took 0.95–1.7 s**, and 8–24 s in the every-module case. There it read
+  1.8 GB from disk, after the base's 8,685 archives had been unpacked. Its first pass, finding
+  the constants whose types changed, was 45–87 s of that case's checking.
+* **Building the checker** took 3.8–4.9 s from nothing, 0.14–0.15 s once built.
+* **Against `post_steps`.** Suppose the checker ran after the dump, beside the other checks. The
+  narrow case would add 6.1–8.1 s and the wide 13–20 s, building included; both chains would end
+  before the other checks' 67–95 s. Every module would add 115–199 s, up to about 2.7 minutes
+  past them. Not measured: contention with those checks for the 4 cores.
+
 ## Reference
 
 * **Test commits.** #42362 = `7bd8067d23d8` (base `df0e56f998c`); #40040 = `d390e9b73ccc`

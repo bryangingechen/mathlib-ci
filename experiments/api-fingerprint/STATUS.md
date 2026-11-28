@@ -17,10 +17,11 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   the noise is proofs (and one binder now named), T2 splits into instance paths, coercion swaps
   and changed dependencies by the checker's flags, and the base's archives come by name in
   under a second. Docstrings live in `.olean.server`, so the public hash does not select a
-  docstring-only change. **Next:** P4 on hosted runners, in a fresh session, as the user asked
-  (`OLEAN_PLAN.md`, *Starting*): its branch `ci-dev/api-olean-timing` is ready locally,
-  uncommitted, and is pushed only with the user's yes. Then the user's decision. PR 0 and 1a
-  to 1c are not blocked (proposed).
+  docstring-only change. **P4 is done** on hosted runners (2026-11-27, *Cost on hosted
+  runners*). A narrow or a wide PR's check took 6–20 s, building included, and would end inside
+  `post_steps`'s slack. Every module selected took 2 to 3.3 minutes, in 7.4 GB at most.
+  **Next:** the user's decision (`OLEAN_PLAN.md`, *The decision*, and *Starting* for the
+  suggested answers). PR 0 and 1a to 1c are not blocked (proposed).
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -1209,6 +1210,13 @@ What was made, briefly; the commits and the write-ups have the rest.
   recordings recall is complete. From them: hygienic binder names compared as equal, the
   `deps` grade, the `inst` flag, unsafe constants kept (the user), the environment leaked at
   exit, parallel fetching, and selection from master's list alone (`hashlist.py`).
+* **2026-11-27: the olean probe, P4, on hosted runners** (`OLEAN_PLAN.md`, *Cost on hosted
+  runners*; `oleanProbe/p4/run-46100459286.txt`). mathlib-ci run 46100459286, from
+  `ci-dev/api-olean-timing` at `f7d9363`, pushed with the user's yes over HTTPS. On three
+  runners, the checker took 1.7–2.3 s on #46072's 9 modules and 7.9–13.6 s on #45526's 136, in
+  4.7–4.8 GB. With every module selected it took 76–145 s in 7.2–7.4 GB, after 34–48 s fetching
+  and unpacking 426 MB of the base's archives. Its rows were the laptop's. Checking every module
+  added no row to #45526's.
 
 ## Environment
 
@@ -1261,9 +1269,9 @@ What was made, briefly; the commits and the write-ups have the rest.
     credentials: `git -c credential.helper='!gh auth git-credential' push
     https://github.com/leanprover-community/mathlib-ci.git BRANCH`.
   * `.worktrees/olean-timing-ci`: this repository's `ci-dev/api-olean-timing`, made
-    2026-11-27 from master `b712eb8`, with the olean checker, the base's hash list and P4's
-    timing workflow **uncommitted** in it (copies in `oleanProbe/` and `oleanProbe/p4/`).
-    Local only, not pushed; not for merging.
+    2026-11-27 from master `b712eb8`, pushed 2026-11-27 with the user's yes: the olean checker,
+    the base's hash list and P4's timing workflow, `f7d9363` (copies in `oleanProbe/` and
+    `oleanProbe/p4/`). Not for merging; delete it once the user agrees.
   * `.worktrees/refactor-testdump`, at this repository's root: a **mathlib4** worktree made
     2026-11-21 at `079459b1486` (the test dump's commit, v4.36.0-rc2), with
     `Mathlib.Order.Bounds.Basic`'s cone of oleans, a 1.1 GB `.lake`. Its `cache get` ran with

@@ -1,8 +1,10 @@
 # Statements from the base's oleans: the plan
 
-**Status, 2026-11-27: P1 to P3 done on the laptop** (*Results*). Recall holds on all six
-recordings, the noise is proofs, and the base's archives come by name in under a second. P4 is
-ready to push, in a fresh session (*Starting*). Written from a discussion with the user on
+**Status, 2026-11-27: P1 to P4 done** (*Results*). Recall holds on all six recordings, the
+noise is proofs, and the base's archives come by name in under a second. On hosted runners a
+narrow or a wide PR's check takes 6–20 s and fits inside `post_steps`'s slack; checking every
+module takes 2 to 3.3 minutes, in 7.4 GB at most. **Next: the user's decision** (*The decision*).
+Written from a discussion with the user on
 2026-11-27, after someone outside this work described a "constant checker" of their own. The
 plan is to test that design on our recordings and on hosted runners first, and to build only
 once the user has read the results (*The decision*). Nothing in `ARCHITECTURE.md` changes
@@ -243,29 +245,22 @@ in:
 (*Environment*) and `DEVELOPING.md` (*Committing*, *Gotchas*); built `oleanProbe/`; ran the six
 recordings. The outside checker's code had not been shared.
 
-**For the session that runs P4.** The user asked for the push and the run to be done in a fresh
-session; confirm with them before pushing.
-1. Read *Results*, then `DEVELOPING.md`, *Gotchas* (pushing over HTTPS with `gh`'s credentials).
-2. The branch is `ci-dev/api-olean-timing`, in the worktree `.worktrees/olean-timing-ci`, made
-   from mathlib-ci master `b712eb8`. Its files are there, **uncommitted**: `oleanProbe/` (the
-   checker's six source files from the prototype at `aa03582`: `.gitignore`, `lakefile.toml`,
-   `OleanCheck.lean`, `Main.lean`, `hashlist.py`, `unpack.sh`), `oleanProbe/c1cc962.list.tsv`
-   (the base's hash list) and `.github/workflows/olean_timing.yml`. If the worktree is gone,
-   copy them again from `oleanProbe/` and `oleanProbe/p4/` here.
-3. With the user's yes, commit them there ("TIMING ONLY: …", as `432da53` was) and push.
-4. Watch the run (`gh run watch`). For each of the three runners and the three cases (narrow
-   #46072, wide #45526, every module), record `cache get`'s time, the selection's, the
-   archives' bytes and fetch time, unpacking, and the checker's import, first pass, total and
-   peak RSS. Compare them with `post_steps`'s slack (`CI_INTEGRATION.md`, *Cost*) and with the
-   runner's 16 GB. Things that may go wrong: disk in the every-module case (the workflow frees
-   the runner's preinstalled tools first), and the forks' caches having expired.
-5. Write the numbers into *Results* (a P4 section) and `FINDINGS.md`, *Statements from the
-   base's oleans*; update `STATUS.md`; commit on `prototype/api-fingerprint`.
-6. Report to the user, with *The decision*'s questions, before building anything. The P1 to P3
-   report suggested answers to questions 2 and 4: cosmetic are `same`, `universe-names`,
-   `proofs` and instance paths (`inst`); `binder-names`, `defeq-default` and `deps` are shown
-   with what they mean; docstrings stay in the dump unless master's list carries
-   `.olean.server`'s hash too.
+**The second session (2026-11-27)** ran P4 (*Cost on hosted runners*), in a fresh session as the
+user asked. With the user's yes it committed the timing branch's files as `f7d9363` on
+`ci-dev/api-olean-timing` (worktree `.worktrees/olean-timing-ci`, from mathlib-ci master
+`b712eb8`), pushed over HTTPS with `gh`'s credentials, and recorded run 46100459286. The one
+change from `p4/olean_timing.yml` as first kept: steps are timed with `awk`, not `bc`, which the
+runner image may lack. The branch is still on the remote.
+
+**Next: the user's decision** (*The decision*), before anything is built. Suggested answers so
+far:
+* Questions 2 and 4, from P1 to P3: cosmetic are `same`, `universe-names`, `proofs` and instance
+  paths (`inst`); `binder-names`, `defeq-default` and `deps` are shown with what they mean;
+  docstrings stay in the dump unless master's list carries `.olean.server`'s hash too.
+* Cost, from P4: run the checker after the dump in `post_steps`'s background chain. A narrow or a
+  wide PR then adds nothing to the job's time. A PR that selects thousands of modules adds up to
+  about 2.7 minutes. A cap on the modules selected, past which the comment keeps today's names
+  diff, would bound that. The user would choose the cap.
 
 ## Results
 
@@ -422,6 +417,69 @@ the toolchain's `leantar`. The archive names come from the list (`hashlist.py`).
 
 On the laptop, over its home connection. One at a time, #45526's took 11.5–13.9 s. On #46072
 the downloaded files were the same bytes as `cache get`'s.
+
+### Cost on hosted runners (P4)
+
+mathlib-ci run 46100459286 (2026-11-27), from `ci-dev/api-olean-timing` (`f7d9363`: the checker
+at `aa03582` with `p4/olean_timing.yml`), pushed with the user's yes. Three runners, ubuntu-26.04
+with 4 vCPUs and 16 GB: an AMD EPYC 9V45, a Xeon Platinum 8573C, and a Xeon 6975P-C on AWS. Each
+ran the three cases in turn, as the PR's job would. It fetched the head's oleans with `cache
+get`, selected modules from base `c1cc962aa0e`'s list, fetched the base's archives by name, and
+ran the checker. What each runner printed is in `oleanProbe/p4/run-46100459286.txt`.
+
+| | narrow (#46072) | wide (#45526) | every module |
+|---|---|---|---|
+| modules selected | 9 | 136 | 8,685 |
+| selection | 0.34–0.63 s | 0.18–0.49 s | 0.14–0.19 s |
+| base archives | 1.1 MB | 12.5 MB | 425.9 MB |
+| fetch | 0.11–0.21 s | 0.34–0.55 s | 11.7–23.1 s |
+| unpack | 0.05–0.07 s | 0.41–0.62 s | 22.8–25.1 s |
+| the checker's import | 1.2–1.7 s | 0.95–1.6 s | 8.2–23.9 s |
+| its first pass | 0.16–0.31 s | 3.5–6.4 s | 45–87 s |
+| all modules, first pass included | 0.22–0.43 s | 6.5–11.7 s | 63–121 s |
+| the checker, wall | 1.7–2.3 s | 7.9–13.6 s | 76–145 s |
+| its peak RSS (`time -v`) | 4.7 GB | 4.8 GB | 7.2–7.4 GB |
+
+* **The rows are the laptop's.** Run 1's `check.jsonl` matched the laptop's row for row, apart
+  from the `ms` timings: narrow `results/46072`'s 8 rows, and wide `results/45526`'s 495.
+* **Checking every module gave the wide case's 495 rows, and nothing more.** The 8,549 modules
+  whose public `.olean` hash is unchanged reported nothing. On #45526, selecting by the hash
+  lost nothing, and checking the rest only cost time.
+* **What comes before the checker is mostly there already.** The head's `cache get` took 50–68 s
+  from nothing (9,100 files), and 38–56 s for the wide head after the narrow one. `post_steps`
+  already runs it for the dump, so it costs nothing new. Building the checker took 3.8–4.9 s from
+  nothing and 0.14–0.15 s once built, close to the dump's core (2.7–3.0 s).
+* **The every-module case read from disk.** Its import took 8–24 s, where the other cases took
+  0.95–1.7 s. Run 1's checker read 1.8 GB from disk there, with 15,747 major page faults; the
+  narrow and wide cases read nothing. Probably unpacking the base's 8,685 archives pushed the
+  head's oleans out of the page cache. Its first pass, over all 8,685 modules, was 45–87 s of
+  the 63–121 s.
+* **The checker uses one core.** In run 1 its user time was 0.87, 7.1 and 61 s, against wall
+  times of 1.8, 7.9 and 76 s. The runner has 4. Splitting the work across modules was not tried.
+* **Memory.** Peak RSS counts the mapped oleans. The laptop reported 2.6–3.0 GB for the narrow and
+  wide work. By the same measure the dump's largest process peaks at 8.2–9.5 GB, mapping the
+  same head oleans (`FINDINGS.md`, *PR 0 on hosted runners*). 7.4 GB at most leaves room in 16 GB.
+* **Disk and caches were no trouble.** The runners had 145 GB disks with 103 GB free at the
+  start, so freeing the preinstalled tools was not needed. Both forks' caches were still
+  there. So were the base's archives in master's container, from a commit of 2026-10-31.
+* **The outside author's numbers** for 8,742 modules were 16 s and 12.8 GB, on a machine not
+  known (their question 5). Theirs may not include a first pass, or grading at three
+  transparencies.
+* **The slowest runner throughout was the Xeon Platinum 8573C**, as in *PR 0 on hosted runners*.
+
+**Against `post_steps`'s slack** (`CI_INTEGRATION.md`, *Cost*). `post_steps` runs the dump
+(22–31 s) in the background, beside its other checks (67–95 s). In 12 master runs it ended
+between 112 s before and 30 s after "Test and lint". Suppose the checker ran after the dump, in
+the same background chain, built from nothing. On each runner, the new work (build, selection,
+fetch, unpack, check) would be:
+* narrow: 6.1–8.1 s, so the chain would end at about 28–39 s, inside the other checks' 67 s;
+* wide: 13–20 s, ending at about 35–51 s, also inside;
+* every module: 115–199 s, ending at about 137–230 s. That is 42–163 s past the other checks:
+  `post_steps` would take up to about 2.7 minutes longer. In runs with no slack, all of it would
+  land on the workflow's total. It fits the job's 30-minute timeout and the runner's 16 GB.
+
+Not measured: the checker running beside `post_steps`'s other checks, which share the 4 cores.
+The six recordings selected 3 to 140 modules.
 
 ### #46072, the noise control
 
