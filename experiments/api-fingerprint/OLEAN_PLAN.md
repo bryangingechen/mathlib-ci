@@ -4,8 +4,10 @@
 noise is proofs, and the base's archives come by name in under a second. On hosted runners a
 narrow or a wide PR's check takes 6–20 s and fits inside `post_steps`'s slack; checking every
 module takes 2 to 3.3 minutes, in 7.4 GB at most. **The user decided on 2026-11-27** to grade
-statements this way (*The decision*). **Open:** the line between Lean and Python (question 3,
-with its options), and an index of master's olean hashes from Cache (question 4).
+statements this way (*The decision*). **Open:** the line between Lean and Python (question 3).
+Running diffs locally points to (d), one Lean tool that reads everything from the oleans, and
+P5 decides whether (d) is possible. Also open: an index of master's olean hashes from Cache
+(question 4), about 380–430 KB a commit compressed.
 `ARCHITECTURE.md`'s statements feature changes once question 3 is decided.
 
 Written from a discussion with the user on 2026-11-27, after someone outside this work described
@@ -172,7 +174,11 @@ Decode a few extensions' raw base entries in the head's process: reducibility, `
 `deprecated` and docstrings. Compare them with the dump's `a`, `dep` and `d`. This measures
 the work per extension, and tests a guard: an extension whose registering module changed in
 the PR is compared as bytes only, since its entry type may have changed. It decides question 4
-of *The decision*.
+of *The decision*. Since the user's answers of 2026-11-27 it also decides question 3's (d), so
+it covers what (d) reads in place of the dump:
+* aliases (`al`) and translations (`x`), which are Batteries' and Mathlib's own extensions;
+* docstrings from `.olean.server`, the module docstrings among them;
+* `meta` markers from `.olean.private`.
 
 ### P6 (later). Toolchain bumps
 
@@ -211,8 +217,8 @@ open, and question 4, which waits on Cache.
 1. **Statements are graded this way** (the user: yes), in place of 2b's hashes as the statement
    comparison, of `--pp` (step 3) and of `semhash` (step 4).
 2. **No grade is called cosmetic.** The user asked to drop that framing, and to go back to how
-   the declaration diff was looked at before: by the parts of a declaration. Read so, which the
-   user has not yet confirmed: the checker reports facts about each part of a declaration, not
+   the declaration diff was looked at before: by the parts of a declaration. Read so, and
+   confirmed by the user: the checker reports facts about each part of a declaration, not
    one grade with a verdict. The parts are its kind, its universe parameters, its statement and
    its value. The statements feature (`ARCHITECTURE.md`, *The features*) turns those facts into
    its classes, as the tiers did. The comment keeps its sections by part. The facts the checker
@@ -267,6 +273,28 @@ open, and question 4, which waits on Cache.
    * whether Explain should pair names by their terms, which (c) and (d) allow;
    * what a toolchain or a binary costs in the posting workflow, for (b), which can be measured;
    * which language the maintainers would rather keep this in.
+
+   **Diffs run locally point to (d)** (the user, 2026-11-27: people should be able to run these
+   diffs locally, and an analysis tool in Lean could be reused there). Locally, a contributor
+   has the head's environment, built in their checkout. What each option needs beyond that:
+   * **(d)** needs only what Cache serves publicly: the base's index, and the archives of the
+     modules whose hashes differ. These are the same steps as in CI, so one Lean tool serves
+     both. In `post_steps` it writes the delta, and the trusted workflow renders it. Locally it
+     renders straight away. A base with no cache, such as a local branch, could be read from a
+     build directory, as the probe's `--base-dir` does.
+   * **(c)** also needs the base's dump. Locally that means downloading master's artifact,
+     which GitHub serves only with a token, or dumping the base from a second full build: what
+     `runPR.sh` does, about 7 GB and minutes.
+   * **(a) and (b)** need both dumps and the facts, so the same as (c) and more.
+
+   So the target is (d), and (c) is a step towards it only if P5 is slow to land. **P5 decides
+   whether (d) is possible**: whether the base's attributes, deprecations, aliases,
+   translations and docstrings can be decoded from its oleans in the head's process. Two
+   consequences:
+   * **(d) replaces the dump in the comparison,** and so `dump.sh` on master and PR 0's
+     Python, once it lands. PR 0 could still ship first, as the interim.
+   * **Rendering is a smaller question of its own.** A Lean renderer keeps one tool, but then
+     the posting workflow needs a toolchain or a binary to run it; that cost is to be measured.
 4. **Attributes and docstrings: from the oleans, if Cache publishes an index.** The user asked
    whether they are in what Cache uploads for master, and if not, whether Cache could be changed
    to upload them. They are there. Each module's archive holds three olean files and their
@@ -284,6 +312,25 @@ open, and question 4, which waits on Cache.
      `dump.sh`. It would be written by the job that uploads the archives, and served at a
      public URL, so `post_steps` would need no `actions: read` for it. This is a change to
      mathlib4, for Cache's maintainers.
+
+   **Its size,** measured 2026-11-27 on `.worktrees/arch-master` (mathlib4 `5f78f9ce46f`,
+   8,729 modules). It reads Lake's three `.hash` files per module, which took 7.5 s, with
+   random stand-ins for the archive names. Those are 64-bit hashes too, so they compress no
+   better.
+
+   | contents, one line per module | raw | gzip -9 | zstd -19 |
+   |---|---|---|---|
+   | name, public hash | 503 KB | 151 KB | |
+   | name, public hash, archive | 652 KB | 245 KB | |
+   | name, archive, all three hashes (TSV) | 949 KB | 426 KB | 377 KB |
+   | the same as JSONL | 1,237 KB | 454 KB | 379 KB |
+
+   The four hashes alone are 279 KB of incompressible bytes, so 377 KB is near the floor.
+   Master took 750 commits in the 30 days to `5f78f9ce46f`, 25 a day, so at most about 4 GB a
+   year gzipped. It is at most, because CI builds only the last commit of a bors batch. A
+   merge base inside a batch has no archives and no index; that gap is the same as today's for
+   master's dump (`FINDINGS.md`, #45354). For scale, one commit's full set of archives is
+   426 MB (P4).
 
    Two things to know:
    * **Lake's own artifact cache already uploads such mappings.** mathlib4 tries Lake's cache
@@ -352,13 +399,21 @@ runner image may lack. The branch is still on the remote.
 * no cap on the modules checked;
 * the branches are kept.
 
+The user then confirmed the reading of question 2, and asked:
+* whether a Lean analysis tool, reusable for local diffs, is (c) or (d);
+* how big Cache's index would be.
+
+Answered in *The decision*:
+* local diffs point to (d), if P5 shows that it is possible;
+* the index is 377–454 KB a commit compressed.
+
 Two questions are open:
-* **Question 3, the line between Lean and Python.** The user wants every option laid out before
-  deciding; they are (a) to (d) there.
+* **Question 3, the line between Lean and Python,** for the user to decide.
 * **Question 4.** The proposal is that Cache publish each master commit's index of olean hashes,
   which needs Cache's maintainers.
 
-Nothing is built until question 3 is decided.
+**Next, proposed:** P5, which decides whether (d) is possible. Nothing is built until question
+3 is decided.
 
 ## Results
 

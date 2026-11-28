@@ -22,8 +22,9 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   `post_steps`'s slack. Every module selected took 2 to 3.3 minutes, in 7.4 GB at most.
   **The user decided** the same day to grade statements this way (*Answered by the user on
   2026-11-27*). **Next:** the line between Lean and Python, options (a) to (d) in *The
-  decision*'s question 3, which may change PR 0 and 1a to 1c; and an index of master's olean
-  hashes, proposed for Cache.
+  decision*'s question 3, which may change PR 0 and 1a to 1c. Local diffs point to (d), and P5
+  decides whether it is possible, so P5 is proposed next. Also next: an index of master's olean
+  hashes, proposed for Cache, about 380–430 KB a commit compressed.
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -93,14 +94,17 @@ After the olean probe (`OLEAN_PLAN.md`, *The decision*, which has each answer in
 * **Statements are graded from the base's oleans,** in place of 2b's hashes, `--pp` and
   `semhash`.
 * **No grade is called cosmetic.** The checker's results are read as facts about each part of
-  a declaration, as the declaration diff was looked at before (that reading is not yet
-  confirmed by the user).
+  a declaration, as the declaration diff was looked at before (the user confirmed this
+  reading).
 * **The line between Lean and Python is open.** The user asked for every option first, and
   named one: Explain and rendering in Lean, in the posting workflow. Four are written up, (a)
-  to (d).
+  to (d). The user wants diffs that can run locally, with a Lean analysis tool reused there.
+  That points to (d): one Lean tool that needs only what Cache serves publicly, if P5 shows the
+  base's extension entries can be decoded. **Proposed next:** P5.
 * **Attributes and docstrings:** the user asked whether Cache's uploads hold them, or could.
   They do: each archive holds all three olean files and their hashes. What is missing is an
-  index of those hashes per master commit. **Proposed:** Cache publishes it.
+  index of those hashes per master commit. **Proposed:** Cache publishes it. Measured on
+  `5f78f9ce46f`: 949 KB raw, 426 KB gzipped, 377 KB with zstd, for 8,729 modules.
 * **The bump path** is planned, and not built now.
 * **2b's hasher branch is kept,** for the bump path and related tooling. #99 and #101 can be
   closed at any time.
