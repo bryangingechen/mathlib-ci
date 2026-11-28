@@ -6,7 +6,10 @@ narrow or a wide PR's check takes 6–20 s and fits inside `post_steps`'s slack;
 module takes 2 to 3.3 minutes, in 7.4 GB at most. **The user decided on 2026-11-27** to grade
 statements this way (*The decision*). **Open:** the line between Lean and Python (question 3).
 Running diffs locally points to (d), one Lean tool that reads everything from the oleans, and
-P5 decides whether (d) is possible. Also open: an index of master's olean hashes from Cache
+P5 decides whether (d) is possible. **P5 is under way:** the base's environment can be imported
+from the head's build and the base's archives of the modules whose olean files differ, and the
+dumper run on it gave the recorded base dump on all six recordings, `src` apart (*The base
+view*). Also open: an index of master's olean hashes from Cache
 (question 4), about 380–430 KB a commit compressed.
 `ARCHITECTURE.md`'s statements feature changes once question 3 is decided.
 
@@ -179,6 +182,11 @@ it covers what (d) reads in place of the dump:
 * aliases (`al`) and translations (`x`), which are Batteries' and Mathlib's own extensions;
 * docstrings from `.olean.server`, the module docstrings among them;
 * `meta` markers from `.olean.private`.
+
+**As run (2026-11-27):** not one extension at a time. Lean's `importModules` can import the
+base's whole environment from the head's build and the base's archives of the modules whose
+olean files differ (*The base view*, in *Results*). The dumper then reads every field from it
+with its own code.
 
 ### P6 (later). Toolchain bumps
 
@@ -633,6 +641,52 @@ fetch, unpack, check) would be:
 
 Not measured: the checker running beside `post_steps`'s other checks, which share the 4 cores.
 The six recordings selected 3 to 140 modules.
+
+### The base view (P5)
+
+The plan was to decode a few extensions' entries from the base's oleans, one at a time. Lean
+offers more than that. `importModules` takes, for any module, the files to read it from (`arts`,
+an `ImportArtifacts` for each module; Lake passes them so), and reads every other module from
+the search path. A module whose three olean files have the same Lake hashes on both sides is the
+same bytes on both sides, so there the head's build can stand in for the base's. Given the base's
+files for every module where any of the three differs, `importModules` builds the base's own
+environment, from the head's build and those files alone: the **base view**. Every reader then
+works on it unchanged: Lean's accessors, the dumper's, and Batteries' and Mathlib's.
+
+* **`apiFingerprint.lean --arts FILE`** passes those files to `importModules`.
+* **`oleanProbe/baseview.sh`** builds the base view. `baseview.py` lists the modules whose
+  `.olean`, `.olean.server` or `.olean.private` differs, or which the head lacks; `unpack.sh`
+  fetches the base's archives of those by name; `baseview.py` writes the `--arts` file. All three
+  files must be the base's: the dumper imports at the private level, and docstrings and ranges
+  are in `.olean.server`.
+* **`oleanProbe/p5.sh`** runs it on a recording. It checks the head out and fetches its oleans,
+  builds the base view, and dumps both sides as `runPR.sh` does (the touched modules, `--pp
+  --exact`): the base from the base view, with no checkout or build of the base.
+  `rebuildDumps.py` then checks both dumps against the recording, letting `src` differ. `src`
+  hashes the source files on the search path, and in the base view those are the head's.
+
+| PR | base view's modules (only `.olean.server` or `.olean.private` differ) | archives | modules dumped | rows, base / head | fields that differ from the recording |
+|---|---|---|---|---|---|
+| #45083 | 46 (43) | 5.5 MB | 1 | 9 / 9 | `src` of 1 module |
+| #46072 | 110 (101) | 9.0 MB | 146 | 191 / 191 | `src` of 146 modules |
+| #44011 | 28 (11) | 2.1 MB | 18 | 438 / 445 | `src` of 18 modules |
+| #45277 | 312 (172) | 20.4 MB | 109 | 2,026 / 2,036 | `src` of 109 modules |
+| #45526 | 254 (118) | 21.3 MB | 126 | 620 / 617 | `src` of 126 modules |
+| #46196 | 873 (857) | 68.0 MB | 1,370 | 1,384 / 1,384 | `src` of 1,370 modules |
+
+Each run's output is in `oleanProbe/results/LABEL/p5.*.txt`.
+
+* **All six reproduce the recorded base dump.** Every recorded row, on both sides, is equal to
+  the new dump's in every field but a module's `src`. That includes what these PRs changed: `a`
+  in 1,031 rows over four PRs, `d` in 1, `dep` and `al` in 3 each, and 23 names added and 9
+  removed. It also includes `t`, `te`, `v`, `s`, `l`, `g` and `rs`. The rebuilt pairs classify
+  as the full new dumps do, which is `rebuildDumps.py`'s second check.
+* **`src` is the one field the base view cannot give,** since it hashes the base's source. Its
+  use is to say whether a file is in the PR's diff, which CI and a local run both have.
+* **Not exercised by these six:** none of them changes `x`, `md`, `p`, `mt` or `dm`.
+* **On the laptop the base view cost little.** The dumps from it took 9.2, 148, 26, 96, 52 and
+  312 s, against the head's 3.1, 105, 27, 48, 52 and 353 s, in 2.2–4.6 GB at most against
+  2.8–4.3 GB. These dumps use `--pp`'s full import, and the base view's files were read cold.
 
 ### #46072, the noise control
 

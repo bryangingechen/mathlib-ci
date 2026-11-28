@@ -1112,6 +1112,15 @@ Each ran the steps as a PR's job would, against base `c1cc962aa0e`'s hash list.
   before the other checks' 67–95 s. Every module would add 115–199 s, up to about 2.7 minutes
   past them. Not measured: contention with those checks for the 4 cores.
 
+**The base's dump from the base view** (P5, `OLEAN_PLAN.md`, *The base view*). Lean's
+`importModules` takes the files to read for any module (`arts`). Given the base's archives of
+every module whose `.olean`, `.olean.server` or `.olean.private` differs, it imports the base's
+environment from the head's build, since every other module's files are the same bytes on both
+sides. The dumper run on that, with `--arts`, gave each of the six recordings' base dumps:
+every recorded row, in every field but a module's `src`, which hashes the head's sources there.
+That took the base's archives of 28 to 873 modules, 2.1 to 68 MB, and no checkout or build of
+the base.
+
 ## Reference
 
 * **Test commits.** #42362 = `7bd8067d23d8` (base `df0e56f998c`); #40040 = `d390e9b73ccc`

@@ -1,0 +1,7 @@
+8695 base modules; 28 differ from the head's or are not there:
+     17  .olean, .olean.server, .olean.private
+      8  .olean.private
+      2  .olean.server
+      1  .olean.server, .olean.private
+28 archives (28 from MATHLIB_CACHE_DIR, 0 downloaded), 2.1 MB; fetch 0.24 s, unpack 0.19 s
+28 modules in /private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/4fdedd8f-6bbc-4fd2-b7e9-649ea4e0b409/scratchpad/p5/44011/base/arts.json

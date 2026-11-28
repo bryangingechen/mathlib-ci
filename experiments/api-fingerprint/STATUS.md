@@ -23,8 +23,11 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   **The user decided** the same day to grade statements this way (*Answered by the user on
   2026-11-27*). **Next:** the line between Lean and Python, options (a) to (d) in *The
   decision*'s question 3, which may change PR 0 and 1a to 1c. Local diffs point to (d), and P5
-  decides whether it is possible, so P5 is proposed next. Also next: an index of master's olean
-  hashes, proposed for Cache, about 380–430 KB a commit compressed.
+  decides whether it is possible. **P5 is under way** (2026-11-27, *The base view*): the
+  base's environment imports from the head's build and the base's archives of the modules
+  whose olean files differ, and the dumper run on it gave all six recordings' base dumps, `src`
+  apart. Also next: an index of master's olean hashes, proposed for Cache, about 380–430 KB a
+  commit compressed.
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -100,7 +103,7 @@ After the olean probe (`OLEAN_PLAN.md`, *The decision*, which has each answer in
   named one: Explain and rendering in Lean, in the posting workflow. Four are written up, (a)
   to (d). The user wants diffs that can run locally, with a Lean analysis tool reused there.
   That points to (d): one Lean tool that needs only what Cache serves publicly, if P5 shows the
-  base's extension entries can be decoded. **Proposed next:** P5.
+  base's extension entries can be decoded. **P5 is under way** (*Where it stands*).
 * **Attributes and docstrings:** the user asked whether Cache's uploads hold them, or could.
   They do: each archive holds all three olean files and their hashes. What is missing is an
   index of those hashes per master commit. **Proposed:** Cache publishes it. Measured on
@@ -1243,6 +1246,12 @@ What was made, briefly; the commits and the write-ups have the rest.
   4.7–4.8 GB. With every module selected it took 76–145 s in 7.2–7.4 GB, after 34–48 s fetching
   and unpacking 426 MB of the base's archives. Its rows were the laptop's. Checking every module
   added no row to #45526's.
+* **2026-11-27: the olean probe, P5, the base view** (`OLEAN_PLAN.md`, *The base view*;
+  `oleanProbe/baseview.sh`, `p5.sh`). `importModules` with the base's files for the modules
+  whose olean files differ (`--arts`, new in `apiFingerprint.lean`) imports the base's
+  environment from the head's build. On all six recordings the dump from it passed
+  `rebuildDumps.py` against the recorded base, with only `src` moved: 28 to 873 modules' archives,
+  2.1 to 68 MB, and no checkout or build of the base.
 
 ## Environment
 

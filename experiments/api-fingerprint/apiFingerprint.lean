@@ -58,7 +58,7 @@ After the declarations, one line per *module* under the roots:
 ## Usage
 
 ```
-lake env lean --run apiFingerprint.lean [--out FILE] [--attrs-out FILE] [--pp] [--entries] ROOT [ROOT ...]
+lake env lean --run apiFingerprint.lean [--out FILE] [--attrs-out FILE] [--pp] [--entries] [--arts FILE] ROOT [ROOT ...]
 ```
 
 `--pp` pretty-prints every type. On all of `Mathlib` that roughly doubles the walk and the
@@ -68,6 +68,13 @@ gzipped output (FINDINGS.md, *Cost at library scale*).
 attributes and translations from the per-module entries instead of the extension states. See
 *Attributes from module entries*. It cannot be combined with `--pp` or `--attrs-out`, which
 need the full import.
+
+`--arts FILE` imports the modules it names from the files it gives, and every other module from
+the search path as usual. `FILE` is a JSON array of pairs, a module name and Lean's
+`ImportArtifacts`, `[[olean, olean.server, olean.private], [ir.sig, ir]]`. Given the merge
+base's files for every module whose olean files differ from the head's, it imports the base's
+environment from the head's build (`oleanProbe/baseview.sh`; `OLEAN_PLAN.md`, P5). `src` still hashes the source
+files on the search path, which are the head's.
 
 ## Known gaps
 
@@ -650,6 +657,7 @@ structure DumpConfig where
   withPP    : Bool := false
   exact     : Bool := false
   entries   : Bool := false
+  arts      : Option System.FilePath := none
   roots     : Array Name := #[]
 
 def helpText : String :=
@@ -665,6 +673,8 @@ Options:
       --exact           select only the ROOT modules themselves, not modules under them
       --entries         import with loadExts := false and read attributes and translations
                         from per-module entries instead of extension states
+      --arts FILE       import the modules FILE names from the files it gives: a JSON array
+                        of [module, [[olean, olean.server, olean.private], [ir.sig, ir]]]
   -h, --help            show this message
 
 Each ROOT is a module name (e.g. Mathlib.Order.Bounds.Basic, or Mathlib). It is imported,
@@ -679,6 +689,7 @@ partial def parseArgs : List String → DumpConfig → IO DumpConfig
   | "--entries" :: r, cfg => parseArgs r { cfg with entries := true }
   | "-o" :: f :: r, cfg | "--out" :: f :: r, cfg => parseArgs r { cfg with out := f }
   | "--attrs-out" :: f :: r, cfg => parseArgs r { cfg with attrsOut := some f }
+  | "--arts" :: f :: r, cfg => parseArgs r { cfg with arts := some f }
   | a :: r, cfg =>
     -- an option that reached here is unknown, or was given without its argument
     if a.startsWith "-" then throw <| IO.userError s!"unknown or incomplete option: {a}"
@@ -692,8 +703,16 @@ unsafe def run (cfg : DumpConfig) : IO Unit := do
   -- set, the instance table and EVERY `NameMapExtension` — including `to_additive`'s and
   -- `to_dual`'s translation maps — silently read as empty. So: `importModules` with
   -- `loadExts := true`, and no `freeRegions`. `--entries` does without the states.
+  -- `--arts`: some modules from given files, such as the merge base's, the rest as usual.
+  let arts : NameMap ImportArtifacts ← match cfg.arts with
+    | none => pure {}
+    | some f => do
+      let ps ← IO.ofExcept <| (Json.parse (← IO.FS.readFile f)).bind
+        (fromJson? · : Json → Except String (Array (String × ImportArtifacts)))
+      IO.eprintln s!"importing {ps.size} modules from {f}"
+      pure <| ps.foldl (fun m (k, a) => m.insert k.toName a) {}
   let env ← importModules (cfg.roots.map ({ module := · })) {} (trustLevel := 1024)
-    (loadExts := !cfg.entries)
+    (loadExts := !cfg.entries) (arts := arts)
   let env ← if cfg.entries then loadMapExts env else pure env
   let (rows, _) ← ((collect cfg.roots cfg.exact cfg.withPP cfg.entries).run' {} {}).toIO
     { fileName := "<apiFingerprint>", fileMap := default } { env }

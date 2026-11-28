@@ -1,0 +1,3 @@
+dump: --pp --exact
+base: 1 modules, 9.16 real, 2.66 GB peak RSS
+head: 1 modules, 3.11 real, 2.80 GB peak RSS
