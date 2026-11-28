@@ -46,8 +46,12 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   (`f006b93`; *The renderer, in the package*): `scripts/pr_summary/apidiff/`, whose
   `apidiff-render` writes the Python's bytes on 323 renderings (the 35 recordings, five made
   deltas and three of all of `Mathlib`), reads the delta as untrusted, and passes `lake test`
-  at every recording's toolchain. **Next:** its second commit, reading both sides: `index`,
-  selection, fetching and the two imports. The
+  at every recording's toolchain. **Its second commit is done** (`73ed210`; *Reading both
+  sides*): `apidiff index` writes a commit's index, and `apidiff run` selects the base's
+  modules whose olean files differ, fetches and checks their archives, and imports the head
+  and the base view. On the six probed recordings it selects exactly what `baseview.py`
+  listed, and on the laptop it imports both sides in 28–50 s and about 6 GB. **Next:** its
+  third commit, the engine, names and the delta, with `run` and `explain`. The
   renderer's release is left for later (the user, 2026-11-28); it matters only at step 3.
   Also open: the index of master's olean hashes, proposed for Cache, about 380–430 KB a commit
   compressed.
@@ -1320,6 +1324,14 @@ What was made, briefly; the commits and the write-ups have the rest.
   323 renderings the Python's bytes (`leanRenderCheck.py`, new), 13 hostile deltas as meant,
   1.1–1.3 s on deltas of all of `Mathlib`, and `lake test` (72 renderings) passing at six
   toolchains, v4.35.0-rc3 to v4.37.0-rc1.
+* **2026-11-28: step 2's second commit, reading both sides** (`OLEAN_PLAN.md`, *Reading both
+  sides*). `73ed210` on `api-fingerprint/tool`: `apidiff index` and `apidiff run`, which
+  selects, fetches, checks and imports the base view beside the head. `leanSidesCheck.py`
+  (new): on the six recordings, twice, `index` equals each head's snapshot and `run` selects
+  what `baseview.py` listed, with #46196's 873 archives also downloaded (2.2 s); on two small
+  projects built from source, the selection, the base view, and three refusals. Selection
+  0.3–0.7 s; imports 15–27 s and 13–14 s on the laptop, in about 6 GB. Disk freed with the
+  user's leave, 16 to 30 GB.
 
 ## Environment
 
@@ -1350,15 +1362,20 @@ What was made, briefly; the commits and the write-ups have the rest.
     **Moved 2026-11-27 and 28 by P5** through the six recordings' heads and #44270's base and
     head (v4.35.0-rc3), then put back at `a055f0b5e13` with all of `Mathlib`'s oleans. Its
     `cache get`s used scratchpad `MATHLIB_CACHE_DIR`s.
+    **Moved 2026-11-28 by `leanSidesCheck.py recordings`** (step 2, commit 2), twice, through
+    the six recordings' heads, and left at `a055f0b5e13` (#46196's head, v4.36.0) with all of
+    `Mathlib`'s oleans. Its `cache get`s used the first olean session's scratchpad
+    `MATHLIB_CACHE_DIR`, which holds the six recordings' archives.
   * `.worktrees/arch-probe`, at this repository's root: a **mathlib4** worktree for the
     architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
     has the oleans of the probe's 14 roots' cones only, all of them already in
-    `~/.cache/mathlib`.
+    `~/.cache/mathlib`. Its `.lake/build` was removed on 2026-11-28, as `arch-master`'s.
   * `.worktrees/arch-master`, at this repository's root: a **mathlib4** worktree made
     2026-11-20 at master `5f78f9ce46f` (v4.37.0-rc1), with all of `Mathlib`'s oleans, a
     6.9 GB `.lake/build`. For dumps of all of `Mathlib` by each feature's port. Its `cache get`
     ran with `MATHLIB_CACHE_DIR` in the session's scratchpad, so `~/.cache/mathlib` was not
-    touched.
+    touched. **Its `.lake/build` was removed on 2026-11-28** to free space, with the user's
+    leave; `lake exe cache get` there restores it.
   * `.worktrees/arch-probe-ci`: this repository's `ci-dev/api-arch-probe`, pushed: #99's tip
     with the probe and its timing workflow. Not for merging; delete it once the user agrees.
   * `.worktrees/api-core`: this repository's `api-fingerprint/core`, PR 1 of the rework, from
@@ -1387,11 +1404,13 @@ What was made, briefly; the commits and the write-ups have the rest.
     `OLEAN_PLAN.md`'s *Building, for (d)*, from master `b712eb8` (fetched 2026-11-28 over HTTPS
     with `gh`'s credentials; the local `master` branch is behind, at `b4e1aba`). Local only.
     Its `scripts/pr_summary/apidiff/` has an untracked `lean-toolchain` (v4.37.0-rc1), ignored,
-    for building it there; `.lake` holds that build.
+    for building it there; `.lake` holds that build. Two commits: `f006b93`, the renderer, and
+    `73ed210`, reading both sides.
   * `.worktrees/refactor-testdump`, at this repository's root: a **mathlib4** worktree made
     2026-11-21 at `079459b1486` (the test dump's commit, v4.36.0-rc2), with
     `Mathlib.Order.Bounds.Basic`'s cone of oleans, a 1.1 GB `.lake`. Its `cache get` ran with
-    `MATHLIB_CACHE_DIR` in the session's scratchpad.
+    `MATHLIB_CACHE_DIR` in the session's scratchpad. Its `.lake/build` was removed on
+    2026-11-28, as `arch-master`'s.
   * `.worktrees/api-dumper`: this repository's `api-fingerprint/dumper`, step 2a's dumper PR,
     from master at `42b31a4`.
   * `.worktrees/api-comparator`: the comparator's 2a half, #101, on
@@ -1410,7 +1429,16 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1, v4.36.0-rc2 and v4.36.0 (built by the user's #46196 run). Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 21 GB free on 2026-11-28 after P5, from 18 GB before it (15 GB at its lowest).
+* **Disk:** 30 GB free on 2026-11-28 after step 2's second commit and a cleanup the user
+  allowed. It had fallen to 8.8 GB, mostly to swap: the laptop has 16 GB of memory, other
+  programs held 17 GB of swap, and the tool's two imports of `Mathlib` reach 8.7 GB of memory
+  footprint. Removed: three worktrees' `.lake/build` (above, 7.7 GB), P5's unpacked base views
+  and dumps, its `pair44270/base`, the olean checker's base oleans, and old renderer probes'
+  outputs, all of which can be made again. Kept: the first olean session's snapshots and
+  `mcache` (3.5 GB, the six recordings' archives), and #44270's archives (`mcache44270`) and
+  dumps, which step 2's third commit checks against. P5's selection lists are now in
+  `oleanProbe/results/LABEL/p5.ltars.txt`.
+  Before that: 21 GB free on 2026-11-28 after P5, from 18 GB before it (15 GB at its lowest).
   Before that: 19 GB free on 2026-11-27 after the olean probe (13 GB at its lowest), from 21 GB before it.
   Before that: 29 GB free on 2026-11-21, after PR 0's checks and `refactor-testdump`'s 1.1 GB.
   Before that: 31 GB free on 2026-11-20, after #45788's run; 37 GB before it.

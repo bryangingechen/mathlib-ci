@@ -75,6 +75,11 @@ tests in `tests/decls_diff/`.
   `apidiff-render` first. It must write the core's Python's bytes on every recording and on
   `edges`; `--large FILE` adds a delta of all of `Mathlib` (`renderProbe/p0/synth.py` writes
   one), and `--write-tests DIR` writes `lake test`'s cases again.
+* **After changing how the tool reads both sides** (`apidiff index`, selection, fetching, the
+  imports), run `leanSidesCheck.py small`, which builds two small projects from source at the
+  package's `lean-toolchain` and needs no network. On the recordings, `leanSidesCheck.py
+  recordings` moves a mathlib4 worktree through each head and needs the olean probe's snapshots
+  (`OLEAN_PLAN.md`, *Reading both sides*, has the command).
 * **After changing the dumper's fields, record the test dump again.** Run the dumper with
   `--out-dir` on `Mathlib.Order.Bounds.Basic Mathlib.Order.Defs.PartialOrder` (the second for
   a structure) and copy `api.jsonl` into `tests/decls_diff/data/order-bounds-basic/`.

@@ -460,7 +460,8 @@ question 3 was answered. Each step's detail is written in the session that build
    delta, and its rendering as Markdown and text. This is 1a to 1c's content, ported. It is
    not wired up. It is checked against `api-fingerprint/core`'s Python on every recording
    whose two sides' oleans are still in the cache. *Step 2 in detail* is the plan. **Begun**
-   (2026-11-28): its first commit, the renderer, is done (*The renderer, in the package*).
+   (2026-11-28): its first commit, the renderer, is done (*The renderer, in the package*), and
+   its second, reading both sides (*Reading both sides*).
 3. **The wiring,** the first visible step. mathlib4's `post_steps` runs the tool after the
    head's `cache get`. The posting workflow renders the new comment when the label is set,
    and always exits 0.
@@ -535,16 +536,21 @@ moved or of another kind. It writes the delta, or prints it as text. Nothing is 
   `.olean`, `.olean.server` and `.olean.private`. A header names the toolchain. All three
   hashes, because the base view needs every module any of whose files differ: one module's
   files from two commits would not fit together. `apidiff index` writes it from a build
-  directory and `cache lookup`'s output, for Cache or master's job to run (step 1).
+  directory and `cache lookup`'s output, for Cache or master's job to run (step 1). *As
+  built* (commit 2): the header also gives each dependency's revision, and `apidiff index
+  LOOKUP` reads the build that the search path finds, under `lake env` in the checkout, as
+  `run` does.
 * **`--base-dir DIR`** reads the base from a build directory instead. That serves a base Cache
   does not have, such as a local branch, and the tests.
 * **Fetching** runs `curl` once for all the archives, from the URL in the profile, and reuses
   those already in `MATHLIB_CACHE_DIR`. The toolchain's `leantar` unpacks them, as `unpack.sh`
   does. Lean's core has no HTTP client, and both tools are on every runner. The unpacked
   `.hash` files must match the index, which catches a stale index or a wrong archive before the
-  import.
+  import. *As built*: each unpacked file is hashed as Lake hashes it, rather than its `.hash`
+  file read, and downloads go to the work directory, never into `MATHLIB_CACHE_DIR`.
 * **A base that another toolchain wrote** stops `run` with a message, since the head's Lean
-  cannot read it (step 6).
+  cannot read it (step 6). *As built*, so does a dependency at another revision: the index
+  lists the project's own modules, so the base view would read the head's dependency.
 
 **The delta and its rendering**
 * **Whether a module's file is in the diff** comes from the diff's list of files: `--changed
@@ -578,7 +584,8 @@ own. Only so is the check against the Python exact.
 * `apidiff run (--base-index FILE | --base-dir DIR) [--changed FILE] [--out DELTA]`.
 * `apidiff explain NAME`, with `run`'s options: what each side's environment says of the
   name, and which step made each of its links and items.
-* `apidiff index BUILD LOOKUP`.
+* `apidiff index LOOKUP [--out FILE]` (*as built*; `BUILD` is the search path's).
+* `run` and `explain` also take `--profile FILE` and `--work DIR` (*as built*).
 * `apidiff-render DELTA --format markdown|text`, with the options above and the Python's
   options for links.
 
@@ -589,7 +596,8 @@ own. Only so is the check against the Python exact.
    *The renderer, in the package*).
 2. **Reading both sides:** `index`, selection, fetching and the two imports. On the six
    recordings it selects the modules `baseview.py` listed, and fetches the same archives. The
-   two imports' time and memory at the private level are measured on the laptop.
+   two imports' time and memory at the private level are measured on the laptop. **Done**
+   (2026-11-28, `73ed210`; *Reading both sides*).
 3. **The engine, names and the delta,** with `run` and `explain`. The checks:
    * on every recording whose two sides have archives in the cache, the delta equals the
      Python's on the recorded dumps, as parsed JSON with keys in order, given the diff's
@@ -647,6 +655,10 @@ order, starting with step 0, the renderer's cost.
 **The fourth session (2026-11-28)** began step 2 on the user's "Let's continue work on the
 plan": `.worktrees/api-tool` on `api-fingerprint/tool`, and its first commit, the renderer
 (*The renderer, in the package*), checked by `leanRenderCheck.py`.
+
+**The fifth session (2026-11-28)**, on the same words, built step 2's second commit, reading
+both sides (*Reading both sides*), checked by `leanSidesCheck.py`. With the user's leave it
+removed recreatable oleans to free disk (`STATUS.md`, *Environment*, *Disk*).
 
 One question is open: **question 4.** The proposal is that Cache publish each master commit's
 index of olean hashes, which needs Cache's maintainers.
@@ -1214,3 +1226,86 @@ with no `lean-toolchain`, whose library `ApiDiffRender` imports only `Init` and 
 * **Lake** needs the test driver named `«render-test»` in `testDriver`: a bare `render-test` is
   "unknown".
 
+
+### Reading both sides (step 2, commit 2)
+
+`73ed210` on `api-fingerprint/tool` (2026-11-28): the library `ApiDiff` and the executable
+`apidiff`, with `index` and `run`. `run` reads both sides and stops: the analysis is commit 3.
+`apidiff` links `Lean` and `Lake`, for Lake's TOML parser and hashes, and is 117 MB on macOS.
+
+* **`apidiff index LOOKUP`**, under `lake env` in a built checkout, writes the index: a header
+  (`apidiff-index 1`, the toolchain, each dependency's revision from `lake-manifest.json`), an
+  empty line, then a line per module that LOOKUP (`cache lookup 'Mathlib.+'`) lists: the
+  module, its archive, and the Lake hashes of its `.olean`, `.olean.server` and
+  `.olean.private`, tab-separated, sorted by name as strings. On #46196's head: 8,726 modules,
+  949 KB, as estimated in question 4.
+* **`apidiff run (--base-index FILE | --base-dir DIR)`**, in the head's checkout:
+  * **selects** each base module any of whose three files has another Lake hash at the head, or
+    which the head lacks. The head's files are found once per root, under the first search-path
+    entry with a directory named for it. Lean's own `findWithExt` changed at v4.36.0 (it now
+    checks that the file exists, and `findRootWithExt` is new), so the package has its own,
+    the same at every toolchain;
+  * **fetches** the selected modules' archives from `MATHLIB_CACHE_DIR`, or in one `curl` from
+    the profile's URL into `WORK/ltar` (never into `MATHLIB_CACHE_DIR`), and unpacks them into
+    `WORK/base` with the toolchain's `leantar`;
+  * **checks** each unpacked file, hashed as Lake hashes it, against the index;
+  * **imports** the profile's roots, at the private level with `loadExts := false`: the head,
+    then the base view, with the base's files of the selected modules as `arts`;
+  * **stops** on another toolchain, or a dependency at another revision, before fetching.
+
+  It writes `WORK/selection.tsv` (module, archive, why) and logs each stage to standard error,
+  ending with the modules under the roots that only one side has.
+* **`--base-dir DIR`** makes the index from DIR's own `lib/lean` (Lake's `.hash` files) and reads
+  the base's files there.
+* **The profile** (`profiles/mathlib.toml`) has the roots and `[cache] url`, read with Lake's
+  TOML parser; an unknown key is an error. Features, coverage and policy join it in commit 3.
+* **Lake's `.hash` files are hex,** and Lake's reader takes exactly 16 digits. 2 of the 52,548
+  in #46196's build hold 15, the hash without its leading zero (`Mathlib.Topology.Order.Real`'s
+  `.olean.hash` is `985716560142465`; the file hashes to `0985716560142465`). Lake would hash
+  such a file again; `apidiff` pads it, and so does the check when it makes an index from a
+  snapshot, which has 1 or 2 such values a side.
+
+**Checked** by `leanSidesCheck.py` (new):
+* **`small`**: two projects built from source at v4.37.0-rc1, plain and in the module system.
+  The head changes `Small.B`'s docstring, drops `Small.C` (two constants) and adds `Small.D`
+  (one). With `--base-dir`, both select exactly `Small` (its imports changed), `Small.B` and
+  `Small.C` (the head lacks it). `Small.B`'s docstring is in `.olean.server` alone in the
+  module system, and in the `.olean` otherwise. The base view has `Small.C` and not `Small.D`,
+  and one constant more than the head. A stale `.hash` file, another toolchain and another
+  dependency are each refused, with exit 1.
+* **`recordings`**, the six of *The base view*, in `.worktrees/api-probe`, run twice (before
+  and after the finder above; both as below). `apidiff index` on each head's build equals the
+  index made from its `sides.sh` snapshot. `run` with the base's index, made from the base's
+  snapshot, selects the modules `baseview.py` listed (`oleanProbe/results/LABEL/p5.ltars.txt`),
+  with their archives, in its order and for its reasons, then imports both sides. #46196 was
+  run again with an empty `MATHLIB_CACHE_DIR`, and all 873 archives were downloaded from
+  `cache.mathlib.org`.
+
+  ```bash
+  MATHLIB_CACHE_DIR=SNAP/mcache python3 leanSidesCheck.py recordings \
+    --wt ../../.worktrees/api-probe --snap SNAP --work DIR --download 46196
+  ```
+
+  SNAP is the first olean session's scratchpad (`STATUS.md`, *Environment*, *Disk*).
+
+On an Apple M4, the second run, with 7.9 GB of swap in use:
+
+| PR | toolchain | selected | archives | select | unpack | check | head import | base view import | peak RSS |
+|---|---|---|---|---|---|---|---|---|---|
+| #46072 | v4.36.0-rc2 | 110 | 9.0 MB | 0.67 s | 0.20 s | 0.05 s | 26.6 s | 12.6 s | 5.99 GB |
+| #45526 | v4.36.0-rc2 | 254 | 21.3 MB | 0.34 s | 0.28 s | 0.09 s | 16.5 s | 12.8 s | 5.95 GB |
+| #44011 | v4.36.0-rc2 | 28 | 2.1 MB | 0.35 s | 0.04 s | 0.01 s | 15.5 s | 13.2 s | 6.08 GB |
+| #45277 | v4.36.0-rc2 | 312 | 20.4 MB | 0.35 s | 0.50 s | 0.09 s | 17.4 s | 13.5 s | 6.15 GB |
+| #45083 | v4.36.0-rc1 | 46 | 5.5 MB | 0.36 s | 0.09 s | 0.02 s | 17.0 s | 14.4 s | 5.94 GB |
+| #46196 | v4.36.0 | 873 | 68.0 MB | 0.35 s | 1.45 s | 0.32 s | 20.9 s | 14.5 s | 6.20 GB |
+| #46196, downloaded | | 873 | 68.0 MB in 2.18 s | 0.42 s | 1.19 s | 0.28 s | 22.9 s | 13.1 s | 6.35 GB |
+
+* **The imports are the cost,** and the laptop's are slow: hosted runners imported `Mathlib` in
+  0.9–1.7 s in P4. In the first run, with 15.9–17.7 GB of 16 GB's swap in use by other
+  programs, the head took 70–147 s and the base view 28–82 s, at 2.6–3.9 GB peak RSS and
+  8.7 GB of memory footprint. Hosted runners come with step 3.
+* **The base view is the faster import** here, as in P5 (*Both environments in one process*),
+  though it is imported second.
+* **Selection** took 6.4–7.3 s at first, with Lean's `findWithExt` per module: the checkout's
+  build is the ninth search-path entry. Finding each root once and reading the hashes in
+  parallel made it 0.3–0.7 s.
