@@ -459,9 +459,10 @@ question 3 was answered. Each step's detail is written in the session that build
 2. **The tool, names only:** selection, fetching and the base view, then Explain for names, the
    delta, and its rendering as Markdown and text. This is 1a to 1c's content, ported. It is
    not wired up. It is checked against `api-fingerprint/core`'s Python on every recording
-   whose two sides' oleans are still in the cache. *Step 2 in detail* is the plan. **Begun**
-   (2026-11-28): its first commit, the renderer, is done (*The renderer, in the package*), and
-   its second, reading both sides (*Reading both sides*).
+   whose two sides' oleans are still in the cache. *Step 2 in detail* is the plan. **Done**
+   (2026-11-28) in three commits: the renderer (*The renderer, in the package*), reading both
+   sides (*Reading both sides*), and the engine with names (*The engine, names and the
+   delta*).
 3. **The wiring,** the first visible step. mathlib4's `post_steps` runs the tool after the
    head's `cache get`. The posting workflow renders the new comment when the label is set,
    and always exits 0.
@@ -598,7 +599,11 @@ own. Only so is the check against the Python exact.
    recordings it selects the modules `baseview.py` listed, and fetches the same archives. The
    two imports' time and memory at the private level are measured on the laptop. **Done**
    (2026-11-28, `73ed210`; *Reading both sides*).
-3. **The engine, names and the delta,** with `run` and `explain`. The checks:
+3. **The engine, names and the delta,** with `run` and `explain`. **Done** (2026-11-28,
+   `af04b6e`; *The engine, names and the delta*), checked otherwise than planned in two ways: the Python reads
+   full dumps of both sides, since the recordings' cover only the touched modules, and the
+   recordings are the six probed ones and #44270, whose archives were kept; the others were not
+   counted. The checks as planned:
    * on every recording whose two sides have archives in the cache, the delta equals the
      Python's on the recorded dumps, as parsed JSON with keys in order, given the diff's
      files. Counting those recordings comes first. The six probed ones have archives, and give
@@ -659,6 +664,9 @@ plan": `.worktrees/api-tool` on `api-fingerprint/tool`, and its first commit, th
 **The fifth session (2026-11-28)**, on the same words, built step 2's second commit, reading
 both sides (*Reading both sides*), checked by `leanSidesCheck.py`. With the user's leave it
 removed recreatable oleans to free disk (`STATUS.md`, *Environment*, *Disk*).
+
+**The sixth session (2026-11-28)**, on the same words, built step 2's third commit, the engine
+with names (*The engine, names and the delta*), checked by `leanEngineCheck.py`.
 
 One question is open: **question 4.** The proposal is that Cache publish each master commit's
 index of olean hashes, which needs Cache's maintainers.
@@ -1309,3 +1317,109 @@ On an Apple M4, the second run, with 7.9 GB of swap in use:
 * **Selection** took 6.4–7.3 s at first, with Lean's `findWithExt` per module: the checkout's
   build is the ninth search-path entry. Finding each root once and reading the hashes in
   parallel made it 0.3–0.7 s.
+
+### The engine, names and the delta (step 2, commit 3)
+
+`af04b6e` on `api-fingerprint/tool` (2026-11-28): `apidiff run` compares both sides and writes
+the delta, or prints it as text, and `apidiff explain NAME` says what each side's environment
+says of a name and which step listed it. The Python's engine and names feature
+(`.worktrees/api-core`'s `core/engine.py`, `feature.py`, `delta.py` and `features/names.py`)
+are ported step for step.
+
+* **`ApiDiff/Sides.lean`:** each side's declarations, by the dumper's rule (reasonable, under the
+  roots), with names' facts read from the environment: `k` from the `ConstantInfo`, `m` from the
+  module index, `rs` from `isReservedName` once the matchers are loaded, and `l` from
+  `findDeclarationRanges?`. Only the declarations of the compared modules get facts: those
+  selected, and those that one side lacks. Every declaration that counts is counted. The gate
+  counts the matchers' and the declaration ranges' entries on each side, and leaves out `rs` or
+  `l` as the dumper does.
+* **`ApiDiff/Engine.lean`:** the phases, Explain's slots, the pool, links, items and the
+  context, as the Python has them. A feature is a value made for each run, holding its own
+  state, so names' `made` is a reference its steps share rather than a fact the engine checks.
+  Names are strings, as `Name.toString` writes them, sorted as strings.
+* **`ApiDiff/Delta.lean`:** the delta, schema 1, written as Python's `json.dumps(indent=1,
+  ensure_ascii=False)` writes it (`J.render`, beside the renderer's reader), so the two engines'
+  deltas can be compared as bytes. `dropped` is always empty: there are no dump files.
+* **`ApiDiff/Features/Names.lean`:** names' six steps and eight classes.
+* **The profile** gains `features`, `[coverage]` and `[policy]`, as the Python's.
+* **`ApiDiff/Compat.lean`:** loading the matchers needs `setState (log := .unlogged)` from
+  v4.36.0-rc1, where the matchers' extension logs its writes, and has no `log` before. An
+  elaborator picks the call by whether the toolchain declares `EnvExtension.WriteLog`. The
+  package builds at all six toolchains of the recordings, v4.35.0-rc3 to v4.37.0-rc1, and `lake
+  test` passes at v4.35.0-rc3, v4.36.0 and v4.37.0-rc1.
+* **Whether a module's file is in the diff** comes from `--changed FILE` or `--base-commit REV`
+  (`git diff --no-renames --name-only REV HEAD`), as *Step 2 in detail* planned; without either,
+  it is null, which the renderer links as a file in the diff.
+* **`--all-modules`** compares every declaration; the checks use it to show that comparing only
+  the selected modules loses nothing.
+
+**Checked** by `leanEngineCheck.py` (new), against the Python run on dumps of the same commits.
+The recordings' own dumps cover only the modules each PR touched, so their counts cannot equal a
+run over all of `Mathlib`, and a name realised in a module the PR did not touch is missing from
+them. The Python therefore reads full dumps of both sides, from the core dumper (`apidump/` on
+`api-fingerprint/core`), and the two deltas must be the same bytes.
+
+* **`small`**: two projects built from source at v4.37.0-rc1, plain and in the module system,
+  made to reach all eight classes. The Python's delta has 18 removed with what is folded under
+  them, 2 modules deleted, 16 added, a new module, 2 modules split off (one a rename, which
+  `renamed` pairs), 5 moves, 2 changes of kind (a structure made a definition, with the 10 names
+  Lean made for it, and a definition made a theorem), and 3 `congr_simp` lemmas, one gone, one
+  new and one realised in another module. Both Lean deltas, on the 42 and 30 declarations of the
+  selected modules and on all 47 and 35, are the Python's bytes. `explain` says what is meant of
+  a moved name, an unchanged one (not compared), a type whose kind changed, a name Lean made for
+  it, a `congr_simp` lemma and a deleted module. `eq_1` and the like are internal details, which
+  never count, so the lemmas realised on demand are `simp`'s `congr_simp`.
+* **`recordings`**: the six of *The base view*, in `.worktrees/api-probe`, each side's oleans
+  from the first olean session's `mcache` and dumped by the core dumper (17–30 s a side), with
+  the diff's files from `git diff`. **All six deltas are the Python's bytes, both ways.** Three
+  are empty, as at names' fields before; #44011 has 7 added and a `congr_simp` realised, #45277
+  2 removed, 7 added and 7 `aux`, #45526 3 added and 7 `aux`.
+* **`pair44270`**: #44270 at v4.35.0-rc3, where the core dumper does not build (its
+  `setState` takes `log`). The Python read P5's prototype dumps of both sides, reduced to names'
+  fields and sorted by name; the Lean tool, the index made from P5's base snapshot and the
+  archives in `mcache44270`. **The same bytes, both ways**: 3 added, out of 357,601 and 357,604.
+
+```bash
+MATHLIB_CACHE_DIR=SNAP/mcache python3 leanEngineCheck.py recordings \
+  --wt ../../.worktrees/api-probe --snap SNAP --work DIR [--reuse]
+MATHLIB_CACHE_DIR=P5/mcache44270 python3 leanEngineCheck.py pair44270 \
+  --wt ../../.worktrees/api-probe --pair P5/pair44270 --work DIR
+```
+
+SNAP is the first olean session's scratchpad and P5 the third's (`STATUS.md`, *Environment*,
+*Disk*).
+
+**Each side is read straight after its own import.** At first `run` imported both and then read
+both. The side read second, the head, took 37 s for the pass over its 809,000 constants, against
+0.6–0.9 s for the base view read first: its pages had been paged out while the base view was
+imported. The modules compared are known before either import: those selected, and any the
+base's index lacks, which only the head can have. If a module on one side only falls outside
+those (a module the head's build holds that its roots no longer import), both sides are read
+again with it; no pair here did.
+
+On an Apple M4, the second run, after that change, with 8.3 GB of 9.2 GB of swap in use by
+everything on the laptop:
+
+| pair | toolchain | selected | declarations compared | head import, read | base view import, read | analysis | peak RSS |
+|---|---|---|---|---|---|---|---|
+| #46072 | v4.36.0-rc2 | 110 | 8,435 of 360,213 | 18.3 s, 0.46 s | 12.7 s, 0.40 s | 0.01 s | 6.03 GB |
+| #45083 | v4.36.0-rc1 | 46 | 4,813 of 358,420 | 16.4 s, 0.52 s | 34.9 s, 13.5 s | 0.02 s | 5.60 GB |
+| #44011 | v4.36.0-rc2 | 28 | 3,242 of 362,044 | 38.7 s, 15.4 s | 16.8 s, 0.60 s | 0.01 s | 6.00 GB |
+| #45277 | v4.36.0-rc2 | 312 | 19,136 of 363,045 | 16.4 s, 5.09 s | 29.2 s, 8.04 s | 0.05 s | 5.14 GB |
+| #45526 | v4.36.0-rc2 | 254 | 14,887 of 360,209 | 14.2 s, 0.44 s | 11.1 s, 0.51 s | 0.02 s | 6.53 GB |
+| #46196 | v4.36.0 | 873 | 67,169 of 364,161 | 19.3 s, 0.74 s | 12.1 s, 0.59 s | 0.09 s | 6.38 GB |
+| #44270 | v4.35.0-rc3 | 852 | 70,528 of 357,604 | 17.8 s, 0.63 s | 12.8 s, 0.55 s | 0.10 s | 6.37 GB |
+| the same, every module | | | all | 16.0–24.3 s, 2.4–2.9 s | 11.4–13.1 s, 1.3–1.4 s | 0.59–0.73 s | 6.48–6.86 GB |
+
+* **The imports are still the cost,** as in *Reading both sides*; hosted runners come with step 3.
+* **Reading a side's selected declarations takes about half a second.** The three slow reads,
+  5–15 s, came with an import twice as slow as the rest: the laptop was paging. Every module's
+  facts take 1.3–2.9 s a side, so comparing only the selected modules saves about 3 s here.
+* **The analysis is under 0.1 s** on the selected declarations, and 0.6–0.7 s on all of them.
+* **`apidiff-render` is 3.3 MB, as before;** the JSON writer it now carries is small.
+
+**Not checked:** the other 29 recordings were not counted for archives. Each would need full
+dumps of both sides, about 8 minutes, and the classes the six do not reach, `moved`,
+`mod-added`, `mod-removed`, `mod-split` and `kind`, are reached by `small`. The selection was
+not checked again against `baseview.py` (`leanSidesCheck.py recordings`): its code did not
+change. Time and memory on hosted runners come with step 3.

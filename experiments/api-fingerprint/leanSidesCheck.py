@@ -111,7 +111,8 @@ def whys(log: str) -> dict[str, int]:
 # --- small projects --------------------------------------------------------------------------
 
 LAKEFILE = 'name = "small"\ndefaultTargets = ["Small"]\n\n[[lean_lib]]\nname = "Small"\n'
-PROFILE = '# The small projects\' profile.\nroots = ["Small"]\n\n[cache]\nurl = "file:///nonexistent"\n'
+PROFILE = ('# The small projects\' profile.\nroots = ["Small"]\nfeatures = ["names"]\n\n'
+           '[cache]\nurl = "file:///nonexistent"\n')
 
 
 def sources(module: bool) -> tuple[dict[str, str], dict[str, str]]:

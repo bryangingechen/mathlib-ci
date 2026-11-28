@@ -50,11 +50,19 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   sides*): `apidiff index` writes a commit's index, and `apidiff run` selects the base's
   modules whose olean files differ, fetches and checks their archives, and imports the head
   and the base view. On the six probed recordings it selects exactly what `baseview.py`
-  listed, and on the laptop it imports both sides in 28–50 s and about 6 GB. **Next:** its
-  third commit, the engine, names and the delta, with `run` and `explain`. The
-  renderer's release is left for later (the user, 2026-11-28); it matters only at step 3.
-  Also open: the index of master's olean hashes, proposed for Cache, about 380–430 KB a commit
-  compressed.
+  listed, and on the laptop it imports both sides in 28–50 s and about 6 GB. **Its third
+  commit is done** (`af04b6e`; *The engine, names and the delta*), and with it step 2: `apidiff
+  run` compares both sides with names and writes the delta, and `apidiff explain` says what
+  each side says of a name. Its deltas are the core's Python's bytes on two small projects that
+  reach every names class, on the six recordings on all of `Mathlib`, and on #44270 at
+  v4.35.0-rc3, comparing the selected modules and every module alike. The Python read full
+  dumps of both sides, since the recordings' own cover only the touched modules; the other 29
+  recordings were not counted for archives. On the laptop a side's selected declarations read
+  in about half a second and the analysis takes under 0.1 s; the imports are still the cost.
+  **Next,** for the user to choose: the plan's step 1, master's index of olean hashes, proposed
+  for Cache (about 380–430 KB a commit compressed; question 4) or one of its stand-ins; or step
+  3, the wiring, the first visible step, which also times the tool on hosted runners and needs
+  the renderer's release, left for later (the user, 2026-11-28).
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -1332,6 +1340,13 @@ What was made, briefly; the commits and the write-ups have the rest.
   projects built from source, the selection, the base view, and three refusals. Selection
   0.3–0.7 s; imports 15–27 s and 13–14 s on the laptop, in about 6 GB. Disk freed with the
   user's leave, 16 to 30 GB.
+* **2026-11-28: step 2's third commit, the engine with names** (`OLEAN_PLAN.md`, *The engine,
+  names and the delta*). `af04b6e` on `api-fingerprint/tool`: the core's Python engine, delta
+  and names feature ported to Lean, `run` writing the delta or text, and `explain`.
+  `leanEngineCheck.py` (new): the Python's delta, byte for byte, on two small projects reaching
+  all eight names classes, on the six recordings on all of `Mathlib` (full dumps of both sides
+  by the core dumper), and on #44270 at v4.35.0-rc3, each on the selected modules and on every
+  module. Reading each side straight after its own import cut its read from 37 s to under 1 s.
 
 ## Environment
 
@@ -1366,6 +1381,10 @@ What was made, briefly; the commits and the write-ups have the rest.
     the six recordings' heads, and left at `a055f0b5e13` (#46196's head, v4.36.0) with all of
     `Mathlib`'s oleans. Its `cache get`s used the first olean session's scratchpad
     `MATHLIB_CACHE_DIR`, which holds the six recordings' archives.
+    **Moved 2026-11-28 by `leanEngineCheck.py`** (step 2, commit 3), twice, through the six
+    recordings' bases and heads, then #44270's head (`6066db18d42`, v4.35.0-rc3, from P5's
+    `mcache44270`), and put back at `a055f0b5e13` (#46196's head, v4.36.0) with all of
+    `Mathlib`'s oleans, 6.7 GB.
   * `.worktrees/arch-probe`, at this repository's root: a **mathlib4** worktree for the
     architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
     has the oleans of the probe's 14 roots' cones only, all of them already in
@@ -1404,8 +1423,8 @@ What was made, briefly; the commits and the write-ups have the rest.
     `OLEAN_PLAN.md`'s *Building, for (d)*, from master `b712eb8` (fetched 2026-11-28 over HTTPS
     with `gh`'s credentials; the local `master` branch is behind, at `b4e1aba`). Local only.
     Its `scripts/pr_summary/apidiff/` has an untracked `lean-toolchain` (v4.37.0-rc1), ignored,
-    for building it there; `.lake` holds that build. Two commits: `f006b93`, the renderer, and
-    `73ed210`, reading both sides.
+    for building it there; `.lake` holds that build. Three commits: `f006b93`, the renderer,
+    `73ed210`, reading both sides, and `af04b6e`, the engine with names.
   * `.worktrees/refactor-testdump`, at this repository's root: a **mathlib4** worktree made
     2026-11-21 at `079459b1486` (the test dump's commit, v4.36.0-rc2), with
     `Mathlib.Order.Bounds.Basic`'s cone of oleans, a 1.1 GB `.lake`. Its `cache get` ran with
@@ -1429,7 +1448,10 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1, v4.36.0-rc2 and v4.36.0 (built by the user's #46196 run). Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 30 GB free on 2026-11-28 after step 2's second commit and a cleanup the user
+* **Disk:** 28 GB free on 2026-11-28 after step 2's third commit (24 GB at its lowest). Its
+  scratchpad (`34e6587e…`) keeps the full core dumps of the six recordings' sides and #44270's reduced ones,
+  531 MB, which `leanEngineCheck.py recordings --reuse` reads again.
+  Before that: 30 GB free on 2026-11-28 after step 2's second commit and a cleanup the user
   allowed. It had fallen to 8.8 GB, mostly to swap: the laptop has 16 GB of memory, other
   programs held 17 GB of swap, and the tool's two imports of `Mathlib` reach 8.7 GB of memory
   footprint. Removed: three worktrees' `.lake/build` (above, 7.7 GB), P5's unpacked base views
