@@ -11,10 +11,12 @@ real base's dump of all of `Mathlib`, every field but `src`. A guard by type say
 extension's entries cannot be decoded with the head's types (*The guard*). **The user decided
 on 2026-11-28** (question 3): **(d)**, one Lean tool that reads both sides from the oleans; its
 rendering in Lean too, once a binary's cost in the posting workflow is measured; and PR 0 held.
-*Building, for (d)* is the proposed order. Its step 0, the renderer's cost, is done on the
-laptop (*The renderer's cost*): a port of the Markdown rendering writes the Python's bytes,
-faster, as a 3.2 MB binary; hosted runners are next. **Open:** an index of master's olean
-hashes from Cache (question 4), about 380–430 KB a commit compressed.
+*Building, for (d)* is the proposed order. **Its step 0, the renderer's cost, is done**
+(*The renderer's cost*, and *on hosted runners*). A Lean port of the Markdown rendering writes
+the Python's bytes. On the runners it renders a 114 MB delta in 1.2–1.5 s, from a binary that
+downloads in under a second; a toolchain and a build would take 17–23 s. **Open:** an index of
+master's olean hashes from Cache (question 4), about 380–430 KB a commit compressed; and how
+the renderer is published, proposed in step 0.
 
 Written from a discussion with the user on 2026-11-27, after someone outside this work described
 a "constant checker" of their own. The plan was to test that design on our recordings and on
@@ -434,10 +436,15 @@ question 3 was answered. Each step's detail is written in the session that build
    executable that reads a large delta and writes Markdown. Measure its binary's size and what
    it links, and on hosted runners three ways to get it: a binary downloaded from mathlib-ci,
    a toolchain installed and the package built, and either one restored from the Actions
-   cache. No PR: a timing run on a `ci-dev/…` branch, pushed with the user's yes. **Done on the
-   laptop** (2026-11-28, *The renderer's cost*). The port writes the Python's bytes on 111
-   renderings, takes 1.2–1.8 s on a 100 MB delta against the Python's 1.9–3.6 s, and is a
-   3.2 MB binary that links nothing of Lean's. The hosted runners' half waits for the push.
+   cache. No PR: a timing run on a `ci-dev/…` branch, pushed with the user's yes. **Done**
+   (2026-11-28, *The renderer's cost* and *on hosted runners*). The port writes the Python's
+   bytes on 111 renderings. It takes 1.2–1.5 s and 0.7 GB on a 114 MB delta on the runners, and
+   is a binary of 7.1 MB, 2.0 MB gzipped, that links only glibc. A 5.3 MB download from a
+   GitHub release took a quarter of a second. A toolchain and a build took 17–23 s, and the
+   Actions cache made the toolchain no faster. Each runner's build was the same bytes.
+   **Proposed:** mathlib-ci publishes the renderer as a release asset, and the posting workflow
+   downloads it and checks its sha256, pinned beside mathlib-ci's commit. Building it there
+   from source is the fallback.
 1. **Master's index** (question 4), with archive names and all three olean hashes. It comes
    first, because a PR can use it only once its merge base has it, as with step 1's
    `api.jsonl`. It should come from Cache if its maintainers agree. Until then there are two
@@ -975,4 +982,47 @@ workflow is asked to run one. `renderProbe/` is a Lake package with its own `lea
     * everything installed and built from nothing.
 
     Each runner then renders the small deltas, checked against the Python's Markdown, and the
-    synthetic delta three times. It is not pushed yet: that needs the user's yes.
+    synthetic delta three times. Run on 2026-11-28, with the user's yes (*The renderer's cost on
+    hosted runners*).
+
+### The renderer's cost on hosted runners (step 0)
+
+mathlib-ci run 46124757433 (2026-11-28), from `ci-dev/api-render-timing` (`baca404`: the probe
+at the prototype's `2ee637e`, with `p0/render_timing.yml`), pushed with the user's yes. One
+runner built, then three ran the timing, all ubuntu-26.04 with 4 vCPUs: an AMD EPYC 9V45, an
+EPYC 9V74 and a Xeon 6975P-C on AWS. What each printed is in `renderProbe/p0/run-46124757433.txt`.
+
+| | EPYC 9V45 | EPYC 9V74 | Xeon 6975P-C |
+|---|---|---|---|
+| (a) the artifact (`download-artifact`) | 1.03 s | 1.49 s | 2.17 s |
+| (b) a 5.3 MB release asset (`curl`) | 0.24 s | 0.27 s | 0.26 s |
+| (c) the binary from the Actions cache | 0.78 s | 1.20 s | 2.27 s |
+| (d) the toolchain from the Actions cache, then the build | 16.6 + 2.3 s | 18.0 + 3.1 s | 18.7 + 2.9 s |
+| (e) elan, the toolchain and the build, from nothing | 0.5 + 17.7 + 2.5 s | 0.9 + 18.7 + 3.3 s | 1.1 + 14.4 + 2.9 s |
+| the 114 MB synthetic delta, three runs | 1.21–1.22 s | 1.48–1.50 s | 1.42–1.44 s |
+| its peak RSS | 704 MB | 704 MB | 704 MB |
+
+* **The same bytes everywhere.** On every runner the 35 recordings' deltas rendered as the
+  Python's Markdown, and the synthetic delta's Markdown had the laptop's hash. Each runner's
+  own build of the renderer was the same bytes as the build job's: it is reproducible.
+* **The binary.** On Linux x86-64 it is 7.1 MB, with debug information, and 2.0 MB gzipped. It
+  links only glibc (`libc`, `libm`, `libpthread`, `libdl`, `librt`). `leanjson`, which imports
+  `Lean.Data.Json.Parser`, is 137 MB.
+* **A binary is fetched in about a quarter of a second.** A 5.3 MB GitHub release asset, elan's,
+  standing in for the renderer's, took 0.24–0.27 s. The artifact and the cache took 0.8–2.3 s, most of it the actions' own setup;
+  those routes also need a token or a cache key that the posting workflow would have to manage.
+* **A toolchain is not worth installing there.** It is 3.4 GB unpacked, and took 14–19 s from
+  GitHub, and 17–19 s from the Actions cache (822 MB compressed), so caching it saves nothing.
+  With it, the build took 2.3–3.3 s.
+* **Rendering the worst case is cheap.** The synthetic delta, 358,076 items, took 1.21–1.50 s:
+  0.50–0.72 s reading the JSON, 0.39–0.47 s building the view, 0.10–0.12 s the Markdown. Peak RSS
+  was 704 MB.
+
+**Proposed, from this:**
+* mathlib-ci publishes the renderer as a GitHub release asset, built by its own workflow from a
+  tagged commit, stripped or not.
+* The posting workflow downloads it by URL and checks its sha256 against one recorded beside
+  the mathlib-ci commit it pins (`get-mathlib-ci`). Since the build is reproducible, anyone can
+  rebuild that commit and compare the hash, so the binary is as trusted as the pinned source.
+* If the download fails, the posting workflow builds from the pinned source: 17–23 s.
+* Either way it adds under a second to the posting workflow, and keeps it free of a toolchain.

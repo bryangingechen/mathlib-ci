@@ -1154,6 +1154,11 @@ user chose (d), with rendering in Lean once its cost was measured:
 * **`Lean.Json` cannot read the delta as written:** it sorts an object's keys, and the delta
   gives its sections' order by its keys' order. Python's Unicode `\s` and `\w`, and SHA-256 for
   GitHub's anchors, the renderer does itself.
+* **On hosted runners** (run 46124757433), the renderer took 1.21–1.50 s and 704 MB on a 114 MB
+  synthetic delta, and wrote the Python's bytes on the 35 recordings' deltas. Its Linux binary is
+  7.1 MB, 2.0 MB gzipped, links only glibc, and builds reproducibly. A 5.3 MB release asset
+  downloaded in 0.24–0.27 s. A toolchain took 14–19 s, and the Actions cache did not make it
+  faster, so the posting workflow should download the binary rather than build it.
 
 ## Reference
 

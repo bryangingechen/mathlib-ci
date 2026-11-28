@@ -1,0 +1,90 @@
+mathlib-ci run 46124757433, 2026-11-28, `ci-dev/api-render-timing` at baca404 (renderProbe at
+the prototype's 2ee637e). What each job printed, from its log, timestamps removed.
+
+== build
+Cloud: Azure
+Image: ubuntu-26.04
+elan: 0.50 s
+toolchain: 14.16 s, 3.4G
+build render: 3.31 s
+build leanjson: 1.05 s
+-rwxr-xr-x 1 runner runner 136698816 Nov 28 08:13 leanjson
+-rwxr-xr-x 1 runner runner   7083616 Nov 28 08:13 render
+ci/renderProbe/.lake/build/bin/render: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped
+	linux-vdso.so.1 (0x00007a6ca5962000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007a6ca5000000)
+	libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007a6ca594a000)
+	libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x00007a6ca5945000)
+	librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x00007a6ca5940000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007a6ca531e000)
+render gzipped: 2004319 bytes
+Artifact render has been successfully uploaded! Final size is 2062882 bytes. Artifact ID is 15255451206
+
+== timing (1)
+Cloud: Azure
+Image: ubuntu-26.04
+Model name:                              AMD EPYC 9V45 96-Core Processor
+a: artifact, 7083616 bytes, 1.03 s
+b: release asset, 5341840 bytes, 0.24 s
+Cache Size: ~2 MB (1936270 B)
+c: binary from the cache, 0.78 s
+Cache Size: ~822 MB (862312377 B)
+d: toolchain from the cache, 3.4G, 16.63 s
+d: build, 2.34 s
+e: elan, 0.51 s
+e: toolchain, 3.4G, 17.69 s
+e: build, 2.50 s
+e: the same bytes as the artifact
+small: 35 the same as the Python's, 0 not, 1.78 s for all
+synth: 114160109 bytes, 2.98 s
+synth.json: OK
+large 1: read 10 parse 497 view 399 render+write 96 ms; 114160109 bytes, 358076 items; 0:01.22 wall, 703636 KB
+large 2: read 10 parse 498 view 392 render+write 98 ms; 114160109 bytes, 358076 items; 0:01.22 wall, 703660 KB
+large 3: read 10 parse 495 view 394 render+write 96 ms; 114160109 bytes, 358076 items; 0:01.21 wall, 703460 KB
+synth.md: OK
+
+== timing (2)
+Cloud: Azure
+Image: ubuntu-26.04
+Model name:                              AMD EPYC 9V74 80-Core Processor
+a: artifact, 7083616 bytes, 1.49 s
+b: release asset, 5341840 bytes, 0.27 s
+Cache Size: ~2 MB (1936270 B)
+c: binary from the cache, 1.20 s
+Cache Size: ~822 MB (862312377 B)
+d: toolchain from the cache, 3.4G, 18.01 s
+d: build, 3.05 s
+e: elan, 0.86 s
+e: toolchain, 3.4G, 18.72 s
+e: build, 3.34 s
+e: the same bytes as the artifact
+small: 35 the same as the Python's, 0 not, 0.72 s for all
+synth: 114160109 bytes, 3.89 s
+synth.json: OK
+large 1: read 14 parse 687 view 451 render+write 115 ms; 114160109 bytes, 358076 items; 0:01.48 wall, 703648 KB
+large 2: read 14 parse 690 view 468 render+write 116 ms; 114160109 bytes, 358076 items; 0:01.50 wall, 703724 KB
+large 3: read 14 parse 691 view 460 render+write 121 ms; 114160109 bytes, 358076 items; 0:01.50 wall, 703704 KB
+synth.md: OK
+
+== timing (3)
+Cloud: AWS
+Image: ubuntu-26.04
+Model name:                              Intel(R) Xeon(R) 6975P-C
+a: artifact, 7083616 bytes, 2.17 s
+b: release asset, 5341840 bytes, 0.26 s
+Cache Size: ~2 MB (1936270 B)
+c: binary from the cache, 2.27 s
+Cache Size: ~822 MB (862312377 B)
+d: toolchain from the cache, 3.4G, 18.74 s
+d: build, 2.85 s
+e: elan, 1.14 s
+e: toolchain, 3.4G, 14.41 s
+e: build, 2.93 s
+e: the same bytes as the artifact
+small: 35 the same as the Python's, 0 not, 1.52 s for all
+synth: 114160109 bytes, 3.33 s
+synth.json: OK
+large 1: read 26 parse 723 view 406 render+write 104 ms; 114160109 bytes, 358076 items; 0:01.44 wall, 703744 KB
+large 2: read 25 parse 714 view 399 render+write 103 ms; 114160109 bytes, 358076 items; 0:01.42 wall, 703516 KB
+large 3: read 25 parse 711 view 402 render+write 101 ms; 114160109 bytes, 358076 items; 0:01.43 wall, 703668 KB
+synth.md: OK
