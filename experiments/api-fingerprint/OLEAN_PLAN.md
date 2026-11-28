@@ -16,8 +16,8 @@ rendering in Lean too, once a binary's cost in the posting workflow is measured;
 the Python's bytes. On the runners it renders a 114 MB delta in 1.2–1.5 s, from a binary that
 downloads in under a second; a toolchain and a build would take 17–23 s. **Open:** an index of
 master's olean hashes from Cache (question 4), about 380–430 KB a commit compressed; how
-the renderer is published, proposed in step 0; and step 2, the tool with names only, whose
-detail is proposed (*Step 2 in detail*).
+the renderer is published, proposed in step 0 and left by the user for later; and step 2, the
+tool with names only, whose detail is proposed (*Step 2 in detail*).
 
 Written from a discussion with the user on 2026-11-27, after someone outside this work described
 a "constant checker" of their own. The plan was to test that design on our recordings and on
@@ -420,16 +420,15 @@ question 3 was answered. Each step's detail is written in the session that build
   * the feature as the unit of code, now one Lean module each;
   * the phrasebook and the profile.
 * **Changed:**
-  * the dump files stop being the interface between stages, since the dumper's readers run on
-    each environment in the analysis's own process;
+  * no dump files: the analysis reads both environments in its own process;
   * a feature compares from the day it lands. One tool reads both sides, so no header gate
     waits for a merge base dumped with the feature's fields;
   * no Python tree beside the Lean one;
   * master publishes its index, not a dump.
 * **Mathlib's own extensions** (`x`, `al`) need Mathlib's and Batteries' types. Today a
   `lean --run` project script reads them beside the compiled core. How that script joins the
-  tool's process is a design question for step 2. The guard by type (*The guard*) decides
-  whether their base entries are decoded.
+  tool's process is a design question for step 4, with translations. The guard by type (*The
+  guard*) decides whether their base entries are decoded.
 
 **The steps, in order:**
 
@@ -457,12 +456,10 @@ question 3 was answered. Each step's detail is written in the session that build
      base's source. Every archive whose name differs from the head's is fetched, and the hashes
      inside it are compared. On a PR that rebuilds everything that is up to 426 MB, which took
      34–48 s to fetch and unpack in P4. Not measured as a whole.
-2. **The tool, names only:** selection, fetching, the base view and the guard, then Explain for
-   names, the delta, and its rendering as Markdown and text. This is 1a to 1c's content, ported.
-   It is not wired up. It is checked against `api-fingerprint/core`'s Python
-   (`enginePortCheck.py`, `renderPortCheck.py`): the same items, notes and Markdown on every
-   recording whose two sides' oleans are still in the cache. *Step 2 in detail* is the
-   proposal.
+2. **The tool, names only:** selection, fetching and the base view, then Explain for names, the
+   delta, and its rendering as Markdown and text. This is 1a to 1c's content, ported. It is
+   not wired up. It is checked against `api-fingerprint/core`'s Python on every recording
+   whose two sides' oleans are still in the cache. *Step 2 in detail* is the proposal.
 3. **The wiring,** the first visible step. mathlib4's `post_steps` runs the tool after the
    head's `cache get`. The posting workflow renders the new comment when the label is set,
    and always exits 0.
@@ -486,72 +483,122 @@ question 3 was answered. Each step's detail is written in the session that build
 
 **Proposed** (2026-11-28), for the user to confirm before it is built.
 
-**Where.** A branch, `api-fingerprint/tool`, from mathlib-ci's master (`b4e1aba`), in
-`.worktrees/api-tool`, as PR 0 was built (`ARCHITECTURE.md`, *Starting the implementation*).
-One Lake package, `scripts/pr_summary/apidiff/`, which takes the Python package's place and
-name. Like `apidump/` it has no `lean-toolchain`. It is built with the toolchain of the
-checkout whose oleans it reads, and the workflow that releases the renderer names its own.
-It has two libraries, so that the renderer never links `Lean`:
-* **the rendering,** importing only `Init` and `Std`: `renderProbe/`'s code moved in (its
-  ordered JSON, now with a writer, the view, the Markdown, the phrasebook and SHA-256), with
-  text added. Its executable, `apidiff-render`, is the binary the posting workflow downloads;
-* **the analysis,** importing `Lean`: the sides, the readers, the engine, the names feature
-  and the delta. Its executable, `apidiff`, links the rendering too, for text locally.
+Step 2 gives one command, run in a mathlib checkout that has the head's oleans. It reads the
+base from Cache's archives or from a build directory, and finds which names are gone, new,
+moved or of another kind. It writes the delta, or prints it as text. Nothing is wired up.
 
-**Rows stay the interface, in memory.** The readers are `apidump/`'s code, moved in (the
-framework's choice of declarations and modules, and `Names`). They write each side's rows as
-`Json` objects keyed by `n` and `mod`, as they would write a dump file, but into memory. The
-engine reads rows. So one engine runs on two environments, in CI and locally, and on two dump
-files, which `compare` keeps reading. That lets the engine's port be checked on every
-recording, oleans or not.
+**The package**
+* **One Lake package, `scripts/pr_summary/apidiff/`,** on a branch `api-fingerprint/tool` from
+  mathlib-ci's master, in `.worktrees/api-tool`. It replaces master's dumper and `declsDiff.py`'s
+  analysis at step 5. One package keeps the delta's writer and its reader together.
+* **No `lean-toolchain`.** It is built with the toolchain of the checkout it reads, since only
+  that toolchain can import the checkout's oleans. The cost is that it uses parts of Lean that
+  change between releases, such as `importModules`'s `arts`. It must build at each
+  recording's toolchain, and the wiring adds a weekly build on mathlib4's master, as
+  `apidump/` has.
+* **Two libraries.** The rendering imports only `Init` and `Std`. Its executable,
+  `apidiff-render`, is what the posting workflow runs: importing even `Lean.Data.Json` made
+  the binary 137 MB rather than 7.1 MB (*The renderer's cost on hosted runners*). The analysis
+  imports `Lean`. Its executable, `apidiff`, links the rendering too, to print text.
 
-**`src` becomes "is the file in the diff".** In the base view the source files are the
-head's, so the base's `src` cannot be read. `src` has one use: the context's `changed` for each
-module (`engine.module_context`). From environments, the answer comes from the diff's list of
-files: `--changed FILE`, or `git diff --name-only` when both commits are local. From dump
-files, it is `src` compared, as now.
+**Reading both sides**
+* **Both environments in one process.** The head is imported from its build. The base view is
+  imported from the head's build and the base's archives of the selected modules (*The base
+  view*). The same code then reads both sides, so no field can be read differently on the two.
+  Statements, in step 4, needs both sides' terms in one process anyway. The base view is used,
+  rather than the base's oleans read raw, because Lean's own accessors work on it unchanged.
+* **At the private level, with `loadExts := false`,** as the dumper imports. The private level
+  gives each constant's kind as declared, where the public `.olean` exports a theorem as an
+  axiom. No import hook runs over the base's entries. A feature loads only the extensions it
+  reads, as names loads the matchers for `rs`.
+* **The features query the environments; there are no rows.** Kind, module, line, and whether
+  a name is realised on demand come from `ConstantInfo`, module indices,
+  `findDeclarationRanges?` and `isReservedName`. A dump's machinery served two files written by
+  different versions of the dumper: field versions, empty values, validating the input. One
+  tool reading both sides needs none of it, and the values keep Lean's types, as statements
+  will need for its terms. Which declarations count is the dumper's rule: reasonable
+  (`isReasonable`), and under the roots.
+* **Only the selected modules' declarations are compared.** A module whose three olean files
+  have the same hashes on both sides is the same bytes, so none of its declarations is gone,
+  new or changed. #46196's base view is 873 modules of 8,685. The risk is a fact about a
+  declaration that depends on another module. The checks below also run every recording with
+  every module selected.
+* **Names are sorted as strings** wherever order shows, as the Python sorts them. `Name`'s own
+  order differs.
 
-**The commands.**
-* `apidiff index BUILD LOOKUP`: one commit's index, from its build directory and `cache
-  lookup`'s output. It writes one line per module: its name, its archive's name and its three
-  Lake hashes. This is what Cache, or master's job, would run (step 1).
-* `apidiff run (--base-index FILE | --base-dir DIR) [--changed FILE] [--out DELTA]`, from the
-  head's checkout with its oleans:
-  1. it selects the modules any of whose three hashes differ, or which the head lacks;
-  2. it fetches the base's archives of those by name, as `unpack.sh` does (`curl`, then the
-     toolchain's `leantar`), or takes them from `--base-dir`;
-  3. it imports the head's `Mathlib` and the base view in one process;
-  4. it reads both sides' rows, and writes the delta, or prints text without `--out`.
-* `apidiff compare BASE HEAD` and `apidiff explain NAME BASE HEAD`, on dump files, as now.
-* `apidiff-render DELTA --format markdown|text`, with the Python's options.
+**Selecting and fetching the base**
+* **The index** has a line per module: its name, its archive's name, and the Lake hashes of its
+  `.olean`, `.olean.server` and `.olean.private`. A header names the toolchain. All three
+  hashes, because the base view needs every module any of whose files differ: one module's
+  files from two commits would not fit together. `apidiff index` writes it from a build
+  directory and `cache lookup`'s output, for Cache or master's job to run (step 1).
+* **`--base-dir DIR`** reads the base from a build directory instead. That serves a base Cache
+  does not have, such as a local branch, and the tests.
+* **Fetching** runs `curl` once for all the archives, from the URL in the profile, and reuses
+  those already in `MATHLIB_CACHE_DIR`. The toolchain's `leantar` unpacks them, as `unpack.sh`
+  does. Lean's core has no HTTP client, and both tools are on every runner. The unpacked
+  `.hash` files must match the index, which catches a stale index or a wrong archive before the
+  import.
+* **A base that another toolchain wrote** stops `run` with a message, since the head's Lean
+  cannot read it (step 6).
 
-**What names do not need yet:**
-* **The guard.** Every names field is read through Lean's own types: `ConstantInfo`, module
-  indices, matchers and declaration ranges. The toolchain fixes those. The guard comes with
-  the first feature that decodes Batteries' or Mathlib's entries, aliases and translations, in
-  step 4.
-* **A bump.** A base whose oleans another toolchain wrote stops `run` with a message (step 6).
+**The delta and its rendering**
+* **Whether a module's file is in the diff** comes from the diff's list of files: `--changed
+  FILE`, or `git diff --name-only` when the base commit is local. The Python compared each
+  side's `src`, a hash of the source file, but the base view's source files are the head's.
+  The list is also exactly what the Files changed tab shows.
+* **The delta is the Python's, schema 1,** written with the rendering library's JSON, which
+  keeps keys in order. The renderer, already equal to the Python's, then reads it unchanged,
+  and the engine's port is checked against the Python's delta exactly. The order of classes is
+  the order of an object's keys; an array would be sturdier, in a later schema.
+* **The renderer's settings are its options:** `--repo`, `--max-items-per-class`,
+  `--max-statement-diffs` and `--max-linked-section`, with the profile's values as defaults.
+  They describe the comment, and GitHub's limit of 65,536 characters, not the project. The
+  renderer then reads nothing but the delta, and needs no TOML reader, which it could only get
+  from Lake.
+* **The profile** keeps the analysis's settings: roots, features, coverage, policy and the
+  cache's URL. The analysis reads it with Lake's TOML parser (`libLake.a` is in the
+  toolchain).
 
-**The profile** stays TOML. The renderer needs `[render]` and cannot link Lake, so a small
-reader of the subset the profile uses goes in the rendering library, and both executables use
-it.
+**The engine** keeps the Python's phases and Explain's slots, so later features land in them
+without changing it. A feature is a value made at setup, holding its own state. A feature that
+reads another's facts takes that feature as an argument, so the type checker orders them. Steps
+still name the fields they need, but only the gate can turn one off: an extension read as empty
+on either side leaves out the fields it feeds.
 
-**Built and checked in three commits:**
-1. **The package, with the renderer moved in,** and text rendering added. Its Markdown and
-   text equal the Python's on the 35 recordings' deltas, and on the two of all of `Mathlib`,
-   with and without links (`renderPortCheck.py`'s inputs).
-2. **The engine, the names feature and the delta,** with `compare` and `explain`. On every
-   recording, `apidiff compare` writes the Python's delta byte for byte: `indent=1`, keys in
-   the Python's order, which the ordered JSON keeps. `tests/apidiff`'s cases for the engine
-   and names are ported, and run the binary on the same small dumps.
-3. **The sides and `run`:** `index`, selection, fetching, the base view, and the readers on
-   environments. On the six recordings, each side's rows equal the recorded dump at names'
-   fields but `src`, as in P5. With the diff's files given, `run`'s delta equals `compare`'s
-   on the recorded dumps. #44270 does the same on all of `Mathlib`. Time and memory are
-   measured on the laptop; hosted runners wait for step 3.
+**The port changes no output.** A change that would, such as taking renamed files from git
+rather than from where their declarations went, waits until step 2 is done, in a commit of its
+own. Only so is the check against the Python exact.
 
-Not in step 2: the wiring, step 1's index from master, the release of the renderer, and every
-feature but names.
+**The commands**
+* `apidiff run (--base-index FILE | --base-dir DIR) [--changed FILE] [--out DELTA]`.
+* `apidiff explain NAME`, with `run`'s options: what each side's environment says of the
+  name, and which step made each of its links and items.
+* `apidiff index BUILD LOOKUP`.
+* `apidiff-render DELTA --format markdown|text`, with the options above and the Python's
+  options for links.
+
+**Built and checked in three commits**
+1. **The package, with the renderer moved in** from `renderProbe/`, and text added. Its
+   Markdown and text equal the Python's on the 35 recordings' deltas and on the synthetic one
+   of 114 MB, with links, without, and with a low link limit.
+2. **Reading both sides:** `index`, selection, fetching and the two imports. On the six
+   recordings it selects the modules `baseview.py` listed, and fetches the same archives. The
+   two imports' time and memory at the private level are measured on the laptop.
+3. **The engine, names and the delta,** with `run` and `explain`. The checks:
+   * on every recording whose two sides have archives in the cache, the delta equals the
+     Python's on the recorded dumps, as parsed JSON with keys in order, given the diff's
+     files. Counting those recordings comes first. The six probed ones have archives, and give
+     `removed`, `added` and `aux`. The fixtures are master commits, and would add `moved`,
+     `mod-added` and `mod-removed`;
+   * the same with every module selected, which shows that comparing only the selected ones
+     loses nothing;
+   * #44270, on all of `Mathlib`;
+   * small base and head projects built from source, as `entriesCheck/` builds them, for the
+     classes no such recording gives: `kind` and `mod-split` at least;
+   * time and memory on the laptop. Hosted runners come with step 3.
+
+Not in step 2: the wiring, master's index, the renderer's release, and every feature but names.
 
 ## Starting
 
@@ -594,9 +641,6 @@ order, starting with step 0, the renderer's cost.
 
 One question is open: **question 4.** The proposal is that Cache publish each master commit's
 index of olean hashes, which needs Cache's maintainers.
-
-**The fifth session (2026-11-28)** did step 0 on the laptop and on hosted runners. **The
-sixth (2026-11-28)** wrote *Step 2 in detail*, for the user to confirm before it is built.
 
 ## Results
 

@@ -38,12 +38,13 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   a toolchain takes 14–19 s, cached or not. **Proposed:** the renderer is a release asset, its
   sha256 pinned beside mathlib-ci's commit, built from source only as a fallback. **Step 2,
   the tool with names only, is detailed** (2026-11-28, *Step 2 in detail*, proposed): one Lake
-  package replacing `apidiff/`, on a new branch from master. Its rows stay the interface, in
-  memory, so the engine's port is checked byte for byte on every recording. `src` becomes the
-  diff's file list. It is built in three commits: the renderer, the engine, then the sides
-  and `run`. **Next:** the user's read of the renderer's release and of step 2's detail, then
-  step 2. Also open: the index of master's olean hashes, proposed for Cache, about 380–430 KB
-  a commit compressed.
+  package on a new branch from master. It imports both environments in one process and its
+  features query them directly, with no rows, comparing only the selected modules'
+  declarations. It is built in three commits: the renderer, reading both sides, then the
+  engine with names. **Next:** the user's read of step 2's detail, then step 2. The
+  renderer's release is left for later (the user, 2026-11-28); it matters only at step 3.
+  Also open: the index of master's olean hashes, proposed for Cache, about 380–430 KB a commit
+  compressed.
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -1306,9 +1307,6 @@ What was made, briefly; the commits and the write-ups have the rest.
   runners: the Python's bytes on 35 deltas and the synthetic one's hash; 1.21–1.50 s and 704 MB
   on 114 MB; a 7.1 MB binary, reproducible; a 5.3 MB release asset in 0.24–0.27 s; a toolchain in
   14–19 s from GitHub or the Actions cache alike, and the build in 2.3–3.3 s.
-* **2026-11-28: step 2 detailed** (`OLEAN_PLAN.md`, *Step 2 in detail*), proposed: the Lake
-  package, its two libraries and commands, rows in memory as the engine's interface, `src`
-  from the diff, no guard for names, and three commits with their checks.
 
 ## Environment
 
