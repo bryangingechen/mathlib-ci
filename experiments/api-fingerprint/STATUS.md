@@ -17,9 +17,10 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   the noise is proofs (and one binder now named), T2 splits into instance paths, coercion swaps
   and changed dependencies by the checker's flags, and the base's archives come by name in
   under a second. Docstrings live in `.olean.server`, so the public hash does not select a
-  docstring-only change. **Next:** P4 on hosted runners, whose branch
-  `ci-dev/api-olean-timing` is ready locally and waits on the user's yes to push; then the
-  user's decision. PR 0 and 1a to 1c are not blocked (proposed).
+  docstring-only change. **Next:** P4 on hosted runners, in a fresh session, as the user asked
+  (`OLEAN_PLAN.md`, *Starting*): its branch `ci-dev/api-olean-timing` is ready locally,
+  uncommitted, and is pushed only with the user's yes. Then the user's decision. PR 0 and 1a
+  to 1c are not blocked (proposed).
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -1260,8 +1261,9 @@ What was made, briefly; the commits and the write-ups have the rest.
     credentials: `git -c credential.helper='!gh auth git-credential' push
     https://github.com/leanprover-community/mathlib-ci.git BRANCH`.
   * `.worktrees/olean-timing-ci`: this repository's `ci-dev/api-olean-timing`, made
-    2026-11-27 from master `b712eb8`: the olean checker, the base's hash list and P4's timing
-    workflow. Local only, not pushed; not for merging.
+    2026-11-27 from master `b712eb8`, with the olean checker, the base's hash list and P4's
+    timing workflow **uncommitted** in it (copies in `oleanProbe/` and `oleanProbe/p4/`).
+    Local only, not pushed; not for merging.
   * `.worktrees/refactor-testdump`, at this repository's root: a **mathlib4** worktree made
     2026-11-21 at `079459b1486` (the test dump's commit, v4.36.0-rc2), with
     `Mathlib.Order.Bounds.Basic`'s cone of oleans, a 1.1 GB `.lake`. Its `cache get` ran with

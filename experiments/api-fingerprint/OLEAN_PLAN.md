@@ -1,8 +1,8 @@
 # Statements from the base's oleans: the plan
 
 **Status, 2026-11-27: P1 to P3 done on the laptop** (*Results*). Recall holds on all six
-recordings, the noise is proofs, and the base's archives come by name in under a second. P4
-waits on the user's yes to push its branch. Written from a discussion with the user on
+recordings, the noise is proofs, and the base's archives come by name in under a second. P4 is
+ready to push, in a fresh session (*Starting*). Written from a discussion with the user on
 2026-11-27, after someone outside this work described a "constant checker" of their own. The
 plan is to test that design on our recordings and on hosted runners first, and to build only
 once the user has read the results (*The decision*). Nothing in `ARCHITECTURE.md` changes
@@ -238,16 +238,34 @@ in:
 
 ## Starting
 
-For the session that runs the probe:
-1. Read this file. Then read `data/case-studies/46072/README.md` (*The public `.olean`s*) and
-   `oleanDiff.lean`, then `STATUS.md` (*Environment*) and `DEVELOPING.md` (*Committing*,
-   *Gotchas*).
-2. If the outside checker's code has been shared, start from it.
-3. Work on `prototype/api-fingerprint`, in `oleanProbe/`. Commit each result once it is
-   checked, with `STATUS.md` updated in the same commit.
-4. Do P1 to P3 locally, in that order. Stop and report if P1's recall check misses anything.
-5. Ask before pushing the `ci-dev/…` branch for P4.
-6. Report to the user, with *The decision*'s questions, before building anything.
+**The first session (2026-11-27)** did P1 to P3 (*Results*): read this file,
+`data/case-studies/46072/README.md` (*The public `.olean`s*), `oleanDiff.lean`, `STATUS.md`
+(*Environment*) and `DEVELOPING.md` (*Committing*, *Gotchas*); built `oleanProbe/`; ran the six
+recordings. The outside checker's code had not been shared.
+
+**For the session that runs P4.** The user asked for the push and the run to be done in a fresh
+session; confirm with them before pushing.
+1. Read *Results*, then `DEVELOPING.md`, *Gotchas* (pushing over HTTPS with `gh`'s credentials).
+2. The branch is `ci-dev/api-olean-timing`, in the worktree `.worktrees/olean-timing-ci`, made
+   from mathlib-ci master `b712eb8`. Its files are there, **uncommitted**: `oleanProbe/` (the
+   checker's six source files from the prototype at `aa03582`: `.gitignore`, `lakefile.toml`,
+   `OleanCheck.lean`, `Main.lean`, `hashlist.py`, `unpack.sh`), `oleanProbe/c1cc962.list.tsv`
+   (the base's hash list) and `.github/workflows/olean_timing.yml`. If the worktree is gone,
+   copy them again from `oleanProbe/` and `oleanProbe/p4/` here.
+3. With the user's yes, commit them there ("TIMING ONLY: …", as `432da53` was) and push.
+4. Watch the run (`gh run watch`). For each of the three runners and the three cases (narrow
+   #46072, wide #45526, every module), record `cache get`'s time, the selection's, the
+   archives' bytes and fetch time, unpacking, and the checker's import, first pass, total and
+   peak RSS. Compare them with `post_steps`'s slack (`CI_INTEGRATION.md`, *Cost*) and with the
+   runner's 16 GB. Things that may go wrong: disk in the every-module case (the workflow frees
+   the runner's preinstalled tools first), and the forks' caches having expired.
+5. Write the numbers into *Results* (a P4 section) and `FINDINGS.md`, *Statements from the
+   base's oleans*; update `STATUS.md`; commit on `prototype/api-fingerprint`.
+6. Report to the user, with *The decision*'s questions, before building anything. The P1 to P3
+   report suggested answers to questions 2 and 4: cosmetic are `same`, `universe-names`,
+   `proofs` and instance paths (`inst`); `binder-names`, `defeq-default` and `deps` are shown
+   with what they mean; docstrings stay in the dump unless master's list carries
+   `.olean.server`'s hash too.
 
 ## Results
 
