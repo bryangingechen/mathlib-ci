@@ -1,0 +1,22 @@
+imported Mathlib in 16489 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 18 constants with changed types, 314 ms
+Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence: 54 base, 53 head, 6 ms: internal 19, same 35
+Mathlib.Algebra.Homology.ShortComplex.Ab: 28 base, 28 head, 2 ms: internal 6, same 22
+Mathlib.Algebra.Homology.ShortComplex.Abelian: 128 base, 128 head, 13 ms: internal 67, same 61
+Mathlib.Algebra.Homology.ShortComplex.Basic: 223 base, 223 head, 2 ms: internal 59, same 164
+Mathlib.Algebra.Homology.ShortComplex.Exact: 282 base, 281 head, 6 ms: internal 85, same 196, t:same 1, v:proofs 1
+Mathlib.Algebra.Homology.ShortComplex.FunctorEquivalence: 54 base, 54 head, 2 ms: internal 21, same 33
+Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex: 313 base, 316 head, 3 ms: internal 60, same 253
+Mathlib.Algebra.Homology.ShortComplex.Homology: 394 base, 396 head, 5 ms: internal 55, same 339
+Mathlib.Algebra.Homology.ShortComplex.LeftHomology: 420 base, 423 head, 19 ms: internal 113, new 1, same 305, t:same 2, v:proofs 2
+Mathlib.Algebra.Homology.ShortComplex.Limits: 68 base, 68 head, 0 ms: internal 26, same 42
+Mathlib.Algebra.Homology.ShortComplex.Preadditive: 338 base, 338 head, 9 ms: internal 122, same 216
+Mathlib.Algebra.Homology.ShortComplex.PreservesHomology: 206 base, 222 head, 3 ms: internal 52, same 154
+Mathlib.Algebra.Homology.ShortComplex.RightHomology: 524 base, 524 head, 10 ms: internal 148, new 2, same 373, t:same 3, v:proofs 3
+Mathlib.Algebra.Homology.ShortComplex.SnakeLemma: 289 base, 293 head, 5 ms: internal 87, new 5, same 200, t:proofs 1, t:same 1, v:proofs 1
+Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomologyZero: 44 base, 43 head, 4 ms: internal 22, same 22
+Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree: 288 base, 287 head, 40 ms: internal 70, same 218
+Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree: 306 base, 305 head, 74 ms: internal 85, same 221
+all 17 modules, 517 ms (between modules 0 ms): internal 1097, new 8, same 2854, t:proofs 1, t:same 7, v:proofs 7
+       18.11 real         1.10 user         2.23 sys
+          2885173248  maximum resident set size

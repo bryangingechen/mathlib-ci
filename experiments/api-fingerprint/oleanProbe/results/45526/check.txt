@@ -1,0 +1,141 @@
+imported Mathlib in 14866 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 661 constants with changed types, 3682 ms
+Mathlib.Algebra.BigOperators.Expect: 67 base, 67 head, 7 ms: internal 3, same 63, t:not-defeq 1
+Mathlib.Algebra.BigOperators.GroupWithZero.Action: 16 base, 16 head, 1 ms: same 12, t:not-defeq 4
+Mathlib.Algebra.Category.ModuleCat.Differentials.Basic: 33 base, 33 head, 4 ms: internal 18, same 14, t:same 1, v:deps 1
+Mathlib.Algebra.Central.End: 5 base, 5 head, 1 ms: same 1, t:not-defeq 4
+Mathlib.Algebra.CharP.Basic: 24 base, 24 head, 1 ms: same 23, t:not-defeq 1
+Mathlib.Algebra.ContinuedFractions.Computation.ApproximationCorollaries: 4 base, 4 head, 0 ms: same 2, t:not-defeq 2
+Mathlib.Algebra.Group.Irreducible.Indecomposable: 34 base, 34 head, 1 ms: internal 4, same 28, t:not-defeq 2
+Mathlib.Algebra.Homology.HomologySequence: 106 base, 106 head, 18 ms: internal 57, same 47, t:not-defeq 2
+Mathlib.Algebra.Homology.HomotopyFiber: 41 base, 41 head, 24 ms: internal 2, same 33, t:not-defeq 6
+Mathlib.Algebra.Homology.Monoidal: 49 base, 50 head, 8 ms: internal 18, same 21, t:deps 1, t:not-defeq 8, t:same 1, v:deps 2, v:differs 3
+Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex: 304 base, 304 head, 4 ms: internal 59, same 243, t:not-defeq 2
+Mathlib.Algebra.Homology.ShortComplex.QuasiIso: 30 base, 30 head, 1 ms: internal 3, same 26, t:not-defeq 1
+Mathlib.Algebra.Homology.SpectralObject.EpiMono: 99 base, 97 head, 5 ms: internal 59, same 38, t:unknown 2
+Mathlib.Algebra.Lie.BaseChange: 53 base, 54 head, 1 ms: internal 33, same 20
+Mathlib.Algebra.Lie.Weights.Basic: 137 base, 137 head, 4 ms: internal 23, same 113, t:not-defeq 1
+Mathlib.Algebra.MonoidAlgebra.Degree: 82 base, 82 head, 1 ms: internal 5, same 76, t:not-defeq 1
+Mathlib.Algebra.Order.GroupWithZero.Basic: 359 base, 359 head, 3 ms: internal 36, same 322, t:not-defeq 1
+Mathlib.Algebra.Order.Ring.Canonical: 19 base, 19 head, 1 ms: internal 1, same 15, t:not-defeq 3
+Mathlib.Algebra.Order.Ring.Unbundled.Basic: 130 base, 130 head, 4 ms: internal 10, same 115, t:not-defeq 5
+Mathlib.Algebra.QuadraticAlgebra.Basic: 160 base, 160 head, 4 ms: internal 47, same 112, t:not-defeq 1
+Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Formula: 144 base, 144 head, 3 ms: internal 16, same 127, t:not-defeq 1
+Mathlib.AlgebraicGeometry.Pullbacks: 244 base, 244 head, 469 ms: internal 114, same 129, t:same 1, v:deps 1
+Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms: 87 base, 88 head, 1 ms: internal 32, new 1, same 53, t:not-defeq 2
+Mathlib.AlgebraicTopology.SimplicialSet.FiniteColimits: 8 base, 8 head, 0 ms: same 7, t:not-defeq 1
+Mathlib.Analysis.AbsoluteValue.Equivalence: 33 base, 33 head, 1 ms: internal 3, same 29, t:not-defeq 1
+Mathlib.Analysis.Analytic.Composition: 119 base, 119 head, 3 ms: internal 39, same 79, t:not-defeq 1
+Mathlib.Analysis.Analytic.Polynomial: 13 base, 13 head, 2 ms: same 11, t:not-defeq 2
+Mathlib.Analysis.BoundedVariation: 30 base, 30 head, 3 ms: same 24, t:not-defeq 6
+Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity: 149 base, 149 head, 20 ms: internal 83, same 42, t:not-defeq 24
+Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Pi: 18 base, 18 head, 1 ms: internal 14, same 3, t:not-defeq 1
+Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts: 8 base, 8 head, 3 ms: same 7, t:not-defeq 1
+Mathlib.Analysis.Convex.Combination: 62 base, 62 head, 2 ms: internal 3, same 58, t:not-defeq 1
+Mathlib.Analysis.Convex.Continuous: 34 base, 34 head, 1 ms: same 32, t:not-defeq 2
+Mathlib.Analysis.Convex.Gauge: 83 base, 83 head, 2 ms: internal 1, same 80, t:not-defeq 2
+Mathlib.Analysis.Convex.Mul: 21 base, 21 head, 9 ms: internal 1, same 11, t:not-defeq 9
+Mathlib.Analysis.Distribution.SchwartzSpace.Basic: 323 base, 323 head, 15 ms: internal 151, same 170, t:not-defeq 2, v:differs 1
+Mathlib.Analysis.Distribution.SchwartzSpace.Deriv: 65 base, 65 head, 3 ms: internal 28, same 36, t:not-defeq 1
+Mathlib.Analysis.Distribution.TemperedDistribution: 152 base, 152 head, 12 ms: internal 78, same 73, t:not-defeq 1
+Mathlib.Analysis.InnerProductSpace.Laplacian: 59 base, 59 head, 3 ms: internal 15, same 40, t:not-defeq 4
+Mathlib.Analysis.InnerProductSpace.Reproducing: 101 base, 101 head, 6 ms: internal 15, same 85, t:not-defeq 1
+Mathlib.Analysis.Meromorphic.Divisor: 51 base, 51 head, 1 ms: internal 3, same 47, t:not-defeq 1
+Mathlib.Analysis.Meromorphic.Order: 87 base, 87 head, 1 ms: internal 1, same 84, t:not-defeq 2
+Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt: 59 base, 59 head, 4 ms: internal 31, same 23, t:not-defeq 5
+Mathlib.Analysis.Normed.Module.Basic: 201 base, 200 head, 3 ms: internal 72, same 128, t:same 1, v:deps 1
+Mathlib.Analysis.Normed.Operator.Extend: 70 base, 70 head, 5 ms: internal 32, same 28, t:not-defeq 10, v:differs 2
+Mathlib.Analysis.RCLike.Inner: 41 base, 41 head, 1 ms: internal 7, same 33, t:not-defeq 1
+Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic: 209 base, 209 head, 6 ms: internal 82, same 122, t:not-defeq 5
+Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.IntegralRepresentation: 43 base, 43 head, 0 ms: internal 2, same 40, t:not-defeq 1
+Mathlib.CategoryTheory.Abelian.Basic: 216 base, 216 head, 8 ms: internal 86, same 120, t:not-defeq 10
+Mathlib.CategoryTheory.Abelian.Pseudoelements: 43 base, 43 head, 1 ms: internal 2, same 40, t:not-defeq 1
+Mathlib.CategoryTheory.Functor.FullyFaithful: 125 base, 125 head, 1 ms: internal 34, same 90, t:not-defeq 1
+Mathlib.CategoryTheory.Functor.KanExtension.Adjunction: 105 base, 105 head, 3 ms: internal 36, same 67, t:not-defeq 2
+Mathlib.CategoryTheory.Functor.ReflectsIso.Exact: 8 base, 8 head, 1 ms: same 4, t:not-defeq 4
+Mathlib.CategoryTheory.Limits.Fubini: 191 base, 195 head, 12 ms: internal 85, same 100, t:not-defeq 6, v:differs 2
+Mathlib.CategoryTheory.Limits.Preserves.Shapes.AbelianImages: 34 base, 34 head, 18 ms: internal 6, same 2, t:deps 5, t:not-defeq 20, t:same 1, v:deps 1, v:differs 2
+Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels: 63 base, 63 head, 4 ms: internal 15, same 44, t:not-defeq 4
+Mathlib.CategoryTheory.Limits.Shapes.Diagonal: 138 base, 141 head, 17 ms: gone 1, internal 55, same 55, t:deps 1, t:not-defeq 26, v:differs 4
+Mathlib.CategoryTheory.Limits.Shapes.Images: 369 base, 369 head, 4 ms: internal 90, same 277, t:not-defeq 2
+Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms: 232 base, 232 head, 2 ms: internal 74, same 153, t:not-defeq 5
+Mathlib.CategoryTheory.Sites.Coherent.SequentialLimit: 8 base, 8 head, 1 ms: internal 5, same 2, t:not-defeq 1
+Mathlib.Combinatorics.Additive.AP.Three.Defs: 95 base, 95 head, 1 ms: internal 15, same 78, t:not-defeq 2
+Mathlib.Combinatorics.SimpleGraph.Operations: 47 base, 49 head, 0 ms: internal 10, new 2, same 35, t:not-defeq 2
+Mathlib.Data.List.Sort: 258 base, 258 head, 2 ms: internal 45, same 212, t:not-defeq 1
+Mathlib.Data.QPF.Multivariate.Constructions.Cofix: 47 base, 47 head, 0 ms: internal 12, same 34, t:not-defeq 1
+Mathlib.Data.Set.MulAntidiagonal: 30 base, 30 head, 2 ms: internal 6, same 18, t:not-defeq 6
+Mathlib.Data.Sym.Sym2: 313 base, 313 head, 2 ms: internal 100, same 212, t:not-defeq 1
+Mathlib.Geometry.Convex.ConvexSpace.Barycenter: 14 base, 14 head, 1 ms: internal 5, t:not-defeq 9, v:differs 2
+Mathlib.Geometry.RingedSpace.OpenImmersion: 230 base, 230 head, 16 ms: internal 48, same 179, t:not-defeq 3
+Mathlib.GroupTheory.Perm.Cycle.Basic: 174 base, 174 head, 2 ms: internal 28, same 145, t:not-defeq 1
+Mathlib.GroupTheory.QuotientGroup.Basic: 291 base, 291 head, 9 ms: internal 170, same 119, t:not-defeq 2
+Mathlib.GroupTheory.Sylow: 163 base, 163 head, 2 ms: internal 41, same 121, t:not-defeq 1
+Mathlib.LinearAlgebra.Basis.Defs: 150 base, 150 head, 4 ms: internal 35, same 112, t:not-defeq 3, v:differs 1
+Mathlib.LinearAlgebra.BilinearForm.TensorProduct: 75 base, 72 head, 42 ms: gone 1, internal 54, same 8, t:deps 2, t:not-defeq 8, t:same 2, v:deps 2, v:differs 3, v:unknown 1
+Mathlib.LinearAlgebra.Dimension.StrongRankCondition: 79 base, 79 head, 0 ms: internal 8, same 70, t:not-defeq 1
+Mathlib.LinearAlgebra.Dual.BaseChange: 36 base, 36 head, 11 ms: internal 22, same 13, t:deps 1
+Mathlib.LinearAlgebra.Finsupp.LSum: 62 base, 62 head, 2 ms: internal 17, same 44, t:not-defeq 1
+Mathlib.LinearAlgebra.FreeModule.PID: 105 base, 105 head, 6 ms: internal 41, same 63, t:not-defeq 1
+Mathlib.LinearAlgebra.Matrix.Determinant.Basic: 94 base, 94 head, 1 ms: internal 4, same 89, t:not-defeq 1
+Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat.Monoidal: 33 base, 33 head, 17 ms: internal 16, same 8, t:deps 7, t:same 2, v:deps 2
+Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat.Symmetric: 7 base, 7 head, 3 ms: internal 4, same 2, t:same 1, v:deps 1
+Mathlib.LinearAlgebra.QuadraticForm.TensorProduct: 56 base, 52 head, 11 ms: gone 4, internal 37, same 5, t:not-defeq 9, t:same 1, v:deps 1, v:differs 4
+Mathlib.LinearAlgebra.QuadraticForm.TensorProduct.Isometries: 38 base, 39 head, 35 ms: internal 9, same 1, t:deps 28, v:deps 5
+Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Relations: 5 base, 5 head, 2 ms: t:not-defeq 5
+Mathlib.LinearAlgebra.TensorProduct.Quotient: 78 base, 78 head, 57 ms: internal 49, same 28, t:same 1, v:deps 1
+Mathlib.LinearAlgebra.TensorProduct.Tower: 293 base, 293 head, 39 ms: internal 150, same 122, t:deps 7, t:not-defeq 12, t:same 2, v:deps 2, v:differs 2, v:unknown 1
+Mathlib.Logic.Function.Basic: 302 base, 302 head, 2 ms: internal 24, same 277, t:not-defeq 1
+Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1: 69 base, 69 head, 10 ms: internal 10, same 56, t:not-defeq 3
+Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2: 54 base, 54 head, 42 ms: internal 15, same 38, t:not-defeq 1
+Mathlib.MeasureTheory.Function.EssSup: 104 base, 104 head, 1 ms: internal 43, same 55, t:not-defeq 6
+Mathlib.MeasureTheory.Function.LpSeminorm.Basic: 173 base, 173 head, 1 ms: internal 8, same 164, t:not-defeq 1
+Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic: 253 base, 250 head, 2 ms: internal 42, same 209, t:unknown 2
+Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus: 89 base, 89 head, 2 ms: internal 8, same 80, t:not-defeq 1
+Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts: 33 base, 33 head, 4 ms: same 28, t:not-defeq 5
+Mathlib.MeasureTheory.Integral.LebesgueNormedSpace: 1 base, 1 head, 0 ms: t:not-defeq 1
+Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue: 112 base, 112 head, 1 ms: internal 6, same 105, t:not-defeq 1
+Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar: 72 base, 72 head, 2 ms: internal 7, same 64, t:not-defeq 1
+Mathlib.NumberTheory.ArithmeticFunction.Zeta: 42 base, 42 head, 0 ms: internal 8, same 33, t:not-defeq 1
+Mathlib.NumberTheory.FLT.Basic: 21 base, 21 head, 0 ms: same 20, t:not-defeq 1
+Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne: 129 base, 129 head, 3 ms: internal 31, same 97, t:not-defeq 1
+Mathlib.NumberTheory.NumberField.Cyclotomic.Galois: 27 base, 27 head, 2 ms: internal 9, same 17, t:not-defeq 1
+Mathlib.NumberTheory.NumberField.Discriminant.Different: 11 base, 11 head, 2 ms: internal 1, same 9, t:not-defeq 1
+Mathlib.Probability.Kernel.IonescuTulcea.Maps: 44 base, 44 head, 4 ms: internal 26, same 2, t:not-defeq 16, v:differs 4
+Mathlib.Probability.Kernel.IonescuTulcea.PartialTraj: 35 base, 35 head, 32 ms: internal 5, same 25, t:deps 4, t:same 1, v:deps 1
+Mathlib.Probability.Kernel.IonescuTulcea.Traj: 79 base, 79 head, 9 ms: internal 21, same 57, t:deps 1
+Mathlib.Probability.Martingale.Basic: 72 base, 72 head, 2 ms: same 70, t:not-defeq 2
+Mathlib.Probability.Martingale.OptionalSampling: 10 base, 10 head, 1 ms: same 9, t:not-defeq 1
+Mathlib.Probability.Process.HittingTime: 51 base, 51 head, 0 ms: internal 2, same 48, t:not-defeq 1
+Mathlib.Probability.ProductMeasure: 49 base, 49 head, 11 ms: internal 5, same 41, t:deps 3
+Mathlib.RingTheory.Coalgebra.CoassocSimps: 60 base, 60 head, 3 ms: internal 7, same 53
+Mathlib.RingTheory.Coalgebra.Convolution: 92 base, 92 head, 2 ms: internal 55, same 36, t:not-defeq 1
+Mathlib.RingTheory.Coalgebra.TensorProduct: 68 base, 66 head, 11 ms: gone 1, internal 40, same 21, t:deps 3, t:not-defeq 1, t:same 2, v:deps 2
+Mathlib.RingTheory.Coprime.Basic: 176 base, 176 head, 1 ms: internal 34, same 139, t:not-defeq 3
+Mathlib.RingTheory.Etale.Kaehler: 102 base, 102 head, 13 ms: internal 81, same 18, t:deps 3
+Mathlib.RingTheory.Extension.Cotangent.BaseChange: 34 base, 34 head, 39 ms: internal 16, same 17, t:deps 1
+Mathlib.RingTheory.Extension.Cotangent.Basic: 176 base, 176 head, 86 ms: internal 102, same 70, t:deps 3, t:same 1, v:deps 1
+Mathlib.RingTheory.Flat.Basic: 73 base, 73 head, 3 ms: internal 2, same 70, t:not-defeq 1
+Mathlib.RingTheory.Flat.Equalizer: 102 base, 101 head, 133 ms: internal 69, same 32, t:same 1, v:deps 1
+Mathlib.RingTheory.FractionalIdeal.Norm: 16 base, 16 head, 2 ms: internal 4, same 10, t:not-defeq 2
+Mathlib.RingTheory.FractionalIdeal.Operations: 188 base, 188 head, 3 ms: internal 56, same 131, t:not-defeq 1
+Mathlib.RingTheory.Grassmannian: 40 base, 40 head, 1 ms: internal 9, same 31
+Mathlib.RingTheory.Ideal.GoingDown: 14 base, 14 head, 1 ms: internal 1, same 11, t:not-defeq 2
+Mathlib.RingTheory.Ideal.GoingUp: 61 base, 61 head, 9 ms: same 60, t:not-defeq 1
+Mathlib.RingTheory.Ideal.Operations: 265 base, 265 head, 3 ms: internal 42, same 222, t:not-defeq 1
+Mathlib.RingTheory.IsTensorProduct: 171 base, 170 head, 12 ms: internal 70, same 99, t:same 2, v:deps 2
+Mathlib.RingTheory.Kaehler.Basic: 212 base, 211 head, 119 ms: internal 126, same 71, t:deps 5, t:not-defeq 6, t:proofs 1, t:same 3, v:deps 1, v:differs 1, v:proofs 2
+Mathlib.RingTheory.Kaehler.TensorProduct: 70 base, 69 head, 22 ms: internal 42, same 20, t:deps 6, t:same 2, v:deps 2
+Mathlib.RingTheory.MvPolynomial.Symmetric.Defs: 90 base, 90 head, 2 ms: internal 26, same 63, t:not-defeq 1
+Mathlib.RingTheory.Smooth.Kaehler: 120 base, 120 head, 1247 ms: internal 92, same 27, t:same 1, v:deps 1
+Mathlib.RingTheory.Smooth.Quotient: 4 base, 4 head, 0 ms: internal 1, same 3
+Mathlib.RingTheory.TensorProduct.Basic: 190 base, 190 head, 6 ms: internal 106, same 79, t:not-defeq 5
+Mathlib.RingTheory.TensorProduct.Maps: 289 base, 288 head, 18 ms: gone 1, internal 149, same 133, t:deps 2, t:not-defeq 1, t:same 3, v:deps 3
+Mathlib.RingTheory.Unramified.Locus: 17 base, 17 head, 1 ms: internal 1, same 15, t:not-defeq 1
+Mathlib.SetTheory.Ordinal.Basic: 371 base, 371 head, 3 ms: internal 109, same 261, t:not-defeq 1
+Mathlib.Tactic.LinearCombination.Lemmas: 68 base, 68 head, 1 ms: internal 3, same 62, t:not-defeq 3
+Mathlib.Topology.Algebra.SeparationQuotient.Basic: 278 base, 279 head, 1 ms: internal 163, same 113, t:not-defeq 2, v:differs 1
+Mathlib.Topology.MetricSpace.HausdorffDimension: 76 base, 76 head, 6 ms: internal 3, same 71, t:not-defeq 2
+all 136 modules, 6577 ms (between modules 1 ms): gone 8, internal 4295, new 3, same 9039, t:deps 83, t:not-defeq 366, t:proofs 1, t:same 30, t:unknown 4, v:deps 34, v:differs 32, v:proofs 2, v:unknown 2
+       22.55 real         6.94 user         2.22 sys
+          3010740224  maximum resident set size

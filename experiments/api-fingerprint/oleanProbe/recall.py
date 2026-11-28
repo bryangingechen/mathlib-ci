@@ -13,7 +13,8 @@ CHECK.jsonl and the selected modules MODULES.txt, and prints:
 * **Noise.** Each reported name whose `k`, `t`, `te` and `v` are all equal in the recording.
   The recordings are pruned to rows that differ (`pruneDumps.py`), so a name absent from them
   in a module the dump covered is equal in every field but its line. Rows in modules the dump
-  did not cover (downstream of the PR) are counted apart.
+  did not cover (downstream of the PR) are counted apart, and so are unsafe constants, which the
+  dumper skips.
 * **Grades against tiers.** For each name with a recorded tier, the tier and the checker's
   type grade, with its flags.
 """
@@ -58,14 +59,26 @@ def flags(g):
     if g.get("bi"):
         out.append("bi")
     if g.get("key"):
-        out.append("key " + " → ".join(g["key"]))
+        a, b = g["key"]
+        if a.split("/")[0] != b.split("/")[0]:
+            out.append("key " + " → ".join(g["key"]))
+        else:
+            out.append(f"arity {a} → {b}")
     if g.get("uord"):
         out.append("uord")
     if g.get("lp"):
         out.append("lp %d → %d" % tuple(g["lp"]))
+    if g.get("inst"):
+        out.append("inst")
+    if g.get("c"):
+        out.append("c -%s +%s" % (",".join(g["c"][0]), ",".join(g["c"][1])))
+    if g.get("dc"):
+        out.append("dc " + ",".join(g["dc"]))
+    if g.get("bn"):
+        out.append("bn %s → %s" % tuple(g["bn"]))
     if g.get("msg"):
-        out.append(g["msg"][:120])
-    return ", ".join(out)
+        out.append(g["msg"][:80].replace("\n", " "))
+    return "; ".join(out)
 
 
 def main(label, check, modules):
@@ -126,8 +139,11 @@ def main(label, check, modules):
     # Noise
     noise = defaultdict(list)
     outside = Counter()
+    unsafe = []
     for n, r in rep.items():
-        if n in base and n in head:
+        if r.get("unsafe") and n not in base and n not in head:
+            unsafe.append(f"{n} (type {grade(r)}, value {grade(r, 'v')})")
+        elif n in base and n in head:
             b, h = base[n], head[n]
             if all(b.get(f) == h.get(f) for f in ("k", "t", "te", "v")):
                 noise[(grade(r), grade(r, "v"))].append(n)
@@ -139,8 +155,14 @@ def main(label, check, modules):
     print(f"noise: {total} reported names whose `k`, `t`, `te` and `v` are equal in the recording")
     for (tg, vg), ns in sorted(noise.items(), key=lambda kv: -len(kv[1])):
         print(f"  {len(ns):4}  type {tg}, value {vg}: {', '.join(ns[:6])}{' …' if len(ns) > 6 else ''}")
+        for n in ns[:3]:
+            f = flags(rep[n]["t"])
+            if f:
+                print(f"          {n}: {f}")
     if outside:
         print(f"  outside the dumped modules: {dict(outside)}")
+    if unsafe:
+        print(f"  unsafe, which the dumper skips: {len(unsafe)}: {', '.join(unsafe)}")
 
     # Grades against tiers
     table = Counter()

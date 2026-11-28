@@ -1,0 +1,1038 @@
+{
+"Mathlib.Algebra.Azumaya.Basic": [
+".olean.private"
+],
+"Mathlib.Algebra.BigOperators.Expect": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.BigOperators.GroupWithZero.Action": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Category.CommAlgCat.Monoidal": [
+".olean.private"
+],
+"Mathlib.Algebra.Category.FGModuleCat.Abelian": [
+".olean.private"
+],
+"Mathlib.Algebra.Category.ModuleCat.Differentials.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Category.Ring.Constructions": [
+".olean.private"
+],
+"Mathlib.Algebra.Central.End": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Central.TensorProduct": [
+".olean.private"
+],
+"Mathlib.Algebra.CharP.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.ContinuedFractions.Computation.ApproximationCorollaries": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Group.Irreducible.Indecomposable": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.DerivabilityStructureInjectives": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.HomologySequence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyFiber": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Monoidal": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Pullback": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Pushout": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.ShortComplex.QuasiIso": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.SnakeLemma": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.SpectralObject.EpiMono": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Lie.BaseChange": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Lie.Weights.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Module.LinearMap.Index": [
+".olean.private"
+],
+"Mathlib.Algebra.MonoidAlgebra.Degree": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.MvPolynomial.Degrees": [
+".olean.private"
+],
+"Mathlib.Algebra.Order.Field.Basic": [
+".olean.private"
+],
+"Mathlib.Algebra.Order.Field.Canonical": [
+".olean.private"
+],
+"Mathlib.Algebra.Order.GroupWithZero.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Order.Ring.Canonical": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Order.Ring.Unbundled.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.QuadraticAlgebra.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.QuadraticAlgebra.Int": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Formula": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.AlgebraicGeometry.Morphisms.Constructors": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Morphisms.Immersion": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Morphisms.Separated": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Pullbacks": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.AlgebraicTopology.SimplicialSet.FiniteColimits": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.AlgebraicTopology.SimplicialSet.Presentable": [
+".olean.private"
+],
+"Mathlib.Analysis.AbsoluteValue.Equivalence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Analytic.Composition": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Analytic.Polynomial": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.BoundedVariation": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order": [
+".olean.private"
+],
+"Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Pi": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Calculus.Taylor": [
+".olean.private"
+],
+"Mathlib.Analysis.Calculus.TaylorIntegral": [
+".olean.private"
+],
+"Mathlib.Analysis.Complex.CanonicalDecomposition": [
+".olean.private"
+],
+"Mathlib.Analysis.Complex.Harmonic.Poisson": [
+".olean.private"
+],
+"Mathlib.Analysis.Convex.Combination": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Convex.Continuous": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Convex.Gauge": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Convex.Mul": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Distribution.SchwartzSpace.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Distribution.SchwartzSpace.Deriv": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Distribution.TemperedDistribution": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Fourier.FourierTransformDeriv": [
+".olean.private"
+],
+"Mathlib.Analysis.InnerProductSpace.Harmonic.Basic": [
+".olean.private"
+],
+"Mathlib.Analysis.InnerProductSpace.Laplacian": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.InnerProductSpace.NormDet": [
+".olean.private"
+],
+"Mathlib.Analysis.InnerProductSpace.Reproducing": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Meromorphic.Divisor": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Meromorphic.IsolatedZeros": [
+".olean.private"
+],
+"Mathlib.Analysis.Meromorphic.Order": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Normed.Module.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Normed.Operator.Extend": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.RCLike.Inner": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean": [
+".olean.private"
+],
+"Mathlib.Analysis.SpecialFunctions.Complex.LogBounds": [
+".olean.private"
+],
+"Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.IntegralRepresentation": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric": [
+".olean.private"
+],
+"Mathlib.Analysis.SpecialFunctions.Pow.Real": [
+".olean.private"
+],
+"Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Extremal": [
+".olean.private"
+],
+"Mathlib.Basic.ENNReal.Operations": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Abelian.CommSq": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.LeftDerived": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.Monomorphisms": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.Preradical.Colon": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.Pseudoelements": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Abelian.Refinements": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.RightDerived": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.Subobject": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.ConcreteCategory.Forget": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Functor.FullyFaithful": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Functor.KanExtension.Adjunction": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Functor.ReflectsIso.Exact": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Fubini": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Preserves.Shapes.AbelianImages": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Shapes.Diagonal": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Shapes.Images": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.MorphismProperty.Limits": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.MorphismProperty.Representable": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.Coherent.SequentialLimit": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Sites.Point.Conservative": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Subobject.Lattice": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Subobject.Limits": [
+".olean.private"
+],
+"Mathlib.Combinatorics.Additive.AP.Three.Defs": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Combinatorics.Additive.ErdosGinzburgZiv": [
+".olean.private"
+],
+"Mathlib.Combinatorics.Additive.PluenneckeRuzsa": [
+".olean.private"
+],
+"Mathlib.Combinatorics.SetFamily.HarrisKleitman": [
+".olean.private"
+],
+"Mathlib.Combinatorics.SimpleGraph.Extremal.Turan": [
+".olean.private"
+],
+"Mathlib.Combinatorics.SimpleGraph.Operations": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Combinatorics.SimpleGraph.Regularity.Equitabilise": [
+".olean.private"
+],
+"Mathlib.Combinatorics.SimpleGraph.Regularity.Increment": [
+".olean.private"
+],
+"Mathlib.Combinatorics.SimpleGraph.Triangle.Counting": [
+".olean.private"
+],
+"Mathlib.Condensed.Light.Epi": [
+".olean.private"
+],
+"Mathlib.Data.Finset.MulAntidiagonal": [
+".olean.private"
+],
+"Mathlib.Data.List.Sort": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Data.Nat.Dist": [
+".olean.private"
+],
+"Mathlib.Data.Nat.Totient": [
+".olean.private"
+],
+"Mathlib.Data.Option.Basic": [
+".olean.private"
+],
+"Mathlib.Data.QPF.Multivariate.Constructions.Cofix": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Data.Set.MulAntidiagonal": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Data.Sum.Basic": [
+".olean.private"
+],
+"Mathlib.Data.Sym.Sym2": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Data.ULift": [
+".olean.private"
+],
+"Mathlib.FieldTheory.PurelyInseparable.Basic": [
+".olean.private"
+],
+"Mathlib.Geometry.Convex.ConvexSpace.Barycenter": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Geometry.RingedSpace.OpenImmersion": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.GroupTheory.Nilpotent": [
+".olean.private"
+],
+"Mathlib.GroupTheory.Perm.Cycle.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.GroupTheory.QuotientGroup.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.GroupTheory.Sylow": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.Basis.Defs": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.BilinearForm.TensorProduct": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.CliffordAlgebra.BaseChange": [
+".olean.private"
+],
+"Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition": [
+".olean.private"
+],
+"Mathlib.LinearAlgebra.Dimension.Localization": [
+".olean.private"
+],
+"Mathlib.LinearAlgebra.Dimension.StrongRankCondition": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.Dual.BaseChange": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.Finsupp.LSum": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.FreeModule.PID": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.Matrix.Determinant.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.Matrix.Determinant.TotallyNonneg": [
+".olean.private"
+],
+"Mathlib.LinearAlgebra.Matrix.Kronecker": [
+".olean.private"
+],
+"Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup": [
+".olean.private"
+],
+"Mathlib.LinearAlgebra.QuadraticForm.Basic": [
+".olean.private"
+],
+"Mathlib.LinearAlgebra.QuadraticForm.Dual": [
+".olean.private"
+],
+"Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat.Monoidal": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat.Symmetric": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.QuadraticForm.TensorProduct": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.QuadraticForm.TensorProduct.Isometries": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basis": [
+".olean.private"
+],
+"Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Lemmas": [
+".olean.private"
+],
+"Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Relations": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.TensorProduct.Quotient": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.LinearAlgebra.TensorProduct.Tower": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Logic.Function.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.MeasureTheory.Constructions.HaarToSphere": [
+".olean.private"
+],
+"Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.MeasureTheory.Function.EssSup": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.MeasureTheory.Function.LpSeminorm.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.MeasureTheory.Function.LpSpace.Basic": [
+".olean.private"
+],
+"Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.MeasureTheory.Integral.LebesgueNormedSpace": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace": [
+".olean.private"
+],
+"Mathlib.MeasureTheory.Measure.Lebesgue.Complex": [
+".olean.private"
+],
+"Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.NumberTheory.ArithmeticFunction.Zeta": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.NumberTheory.Bernoulli": [
+".olean.private"
+],
+"Mathlib.NumberTheory.FLT.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.NumberTheory.FLT.Three": [
+".olean.private"
+],
+"Mathlib.NumberTheory.FermatPsp": [
+".olean.private"
+],
+"Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic": [
+".olean.private"
+],
+"Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.NumberTheory.NumberField.ClassNumber": [
+".olean.private"
+],
+"Mathlib.NumberTheory.NumberField.Cyclotomic.Galois": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.NumberTheory.NumberField.Discriminant.Different": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.NumberTheory.NumberField.FractionalIdeal": [
+".olean.private"
+],
+"Mathlib.Probability.Kernel.IonescuTulcea.Maps": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Probability.Kernel.IonescuTulcea.PartialTraj": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Probability.Kernel.IonescuTulcea.Traj": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Probability.Kernel.RadonNikodym": [
+".olean.private"
+],
+"Mathlib.Probability.Martingale.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Probability.Martingale.OptionalSampling": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Probability.Martingale.Upcrossing": [
+".olean.private"
+],
+"Mathlib.Probability.Process.HittingTime": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Probability.ProductMeasure": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RepresentationTheory.Character": [
+".olean.private"
+],
+"Mathlib.RingTheory.Bialgebra.TensorProduct": [
+".olean.private"
+],
+"Mathlib.RingTheory.Coalgebra.CoassocSimps": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Coalgebra.Convolution": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Coalgebra.TensorProduct": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Coprime.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Etale.Kaehler": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Etale.Locus": [
+".olean.private"
+],
+"Mathlib.RingTheory.Etale.QuasiFinite": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Extension.Cotangent.BaseChange": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Extension.Cotangent.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Extension.Generators": [
+".olean.private"
+],
+"Mathlib.RingTheory.Flat.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Flat.Domain": [
+".olean.private"
+],
+"Mathlib.RingTheory.Flat.Equalizer": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Flat.FaithfullyFlat.Basic": [
+".olean.private"
+],
+"Mathlib.RingTheory.Flat.Stability": [
+".olean.private"
+],
+"Mathlib.RingTheory.FractionalIdeal.Norm": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.FractionalIdeal.Operations": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization": [
+".olean.private"
+],
+"Mathlib.RingTheory.Grassmannian": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.HopfAlgebra.Convolution": [
+".olean.private"
+],
+"Mathlib.RingTheory.HopfAlgebra.TensorProduct": [
+".olean.private"
+],
+"Mathlib.RingTheory.Ideal.GoingDown": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Ideal.GoingUp": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Ideal.Operations": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.IsTensorProduct": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Kaehler.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Kaehler.JacobiZariski": [
+".olean.private"
+],
+"Mathlib.RingTheory.Kaehler.TensorProduct": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.LinearDisjoint": [
+".olean.private"
+],
+"Mathlib.RingTheory.LocalRing.Module": [
+".olean.private"
+],
+"Mathlib.RingTheory.Localization.BaseChange": [
+".olean.private"
+],
+"Mathlib.RingTheory.MvPolynomial.Symmetric.Defs": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.MvPolynomial.Symmetric.Eval": [
+".olean.private"
+],
+"Mathlib.RingTheory.Norm.Transitivity": [
+".olean.private"
+],
+"Mathlib.RingTheory.OrderOfVanishing.Basic": [
+".olean.private"
+],
+"Mathlib.RingTheory.PicardGroup": [
+".olean.private"
+],
+"Mathlib.RingTheory.Polynomial.UniversalFactorizationRing": [
+".olean.private"
+],
+"Mathlib.RingTheory.RingHom.Flat": [
+".olean.private"
+],
+"Mathlib.RingTheory.Smooth.Fiber": [
+".olean.private"
+],
+"Mathlib.RingTheory.Smooth.Kaehler": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Smooth.Local": [
+".olean.private"
+],
+"Mathlib.RingTheory.Smooth.Locus": [
+".olean.private"
+],
+"Mathlib.RingTheory.Smooth.Quotient": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.Smooth.StandardSmoothOfFree": [
+".olean.private"
+],
+"Mathlib.RingTheory.Spectrum.Prime.FreeLocus": [
+".olean.private"
+],
+"Mathlib.RingTheory.Spectrum.Prime.Homeomorph": [
+".olean.private"
+],
+"Mathlib.RingTheory.TensorProduct.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.TensorProduct.Maps": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.UniqueFactorizationDomain.ClassGroup": [
+".olean.private"
+],
+"Mathlib.RingTheory.Unramified.LocalRing": [
+".olean.private"
+],
+"Mathlib.RingTheory.Unramified.LocalStructure": [
+".olean.private"
+],
+"Mathlib.RingTheory.Unramified.Locus": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RingTheory.ZariskisMainTheorem": [
+".olean.private"
+],
+"Mathlib.SetTheory.Ordinal.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Tactic.LinearCombination.Lemmas": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Topology.Algebra.SeparationQuotient.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Topology.Category.Profinite.Nobeling.Basic": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.Topology.ContinuousMap.CompactlySupported": [
+".olean.private"
+],
+"Mathlib.Topology.MetricSpace.HausdorffDimension": [
+".olean",
+".olean.private",
+".olean.server"
+]
+}

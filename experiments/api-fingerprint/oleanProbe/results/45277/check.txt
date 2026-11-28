@@ -1,0 +1,145 @@
+imported Mathlib in 16264 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 551 constants with changed types, 1485 ms
+Mathlib.Algebra.Homology.Additive: 106 base, 104 head, 4 ms: internal 43, same 62, t:same 1, v:proofs 1
+Mathlib.Algebra.Homology.AlternatingConst: 57 base, 54 head, 11 ms: internal 31, same 20, t:not-defeq 6
+Mathlib.Algebra.Homology.Augment: 97 base, 97 head, 3 ms: internal 57, same 40
+Mathlib.Algebra.Homology.Bifunctor: 74 base, 74 head, 6 ms: internal 22, same 46, t:proofs 4, t:same 2, v:proofs 2
+Mathlib.Algebra.Homology.BifunctorHomotopy: 26 base, 26 head, 2 ms: internal 15, new 1, same 11
+Mathlib.Algebra.Homology.BifunctorShift: 56 base, 55 head, 12 ms: internal 22, same 33, t:same 1, v:proofs 1
+Mathlib.Algebra.Homology.CochainComplexOpposite: 50 base, 50 head, 2 ms: internal 35, same 15
+Mathlib.Algebra.Homology.CommSq: 58 base, 58 head, 1 ms: internal 32, same 26
+Mathlib.Algebra.Homology.ComplexShape: 72 base, 72 head, 0 ms: internal 21, same 51
+Mathlib.Algebra.Homology.ComplexShapeSigns: 141 base, 142 head, 12 ms: internal 37, same 92, t:defeq-default 6, t:same 6, v:differs 6, v:proofs 1, v:unknown 2
+Mathlib.Algebra.Homology.DerivedCategory.Basic: 65 base, 65 head, 2 ms: internal 15, same 50
+Mathlib.Algebra.Homology.DerivedCategory.DerivabilityStructureInjectives: 43 base, 43 head, 2 ms: internal 14, same 29
+Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor: 61 base, 61 head, 7 ms: internal 15, same 46
+Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic: 114 base, 114 head, 3 ms: internal 34, same 79, t:same 1, v:proofs 1
+Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences: 43 base, 43 head, 1 ms: internal 13, same 29, t:proofs 1
+Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear: 64 base, 64 head, 2 ms: internal 31, same 33
+Mathlib.Algebra.Homology.DerivedCategory.Ext.Map: 37 base, 37 head, 1 ms: internal 10, same 27
+Mathlib.Algebra.Homology.DerivedCategory.Ext.MapAdjunction: 27 base, 27 head, 1 ms: internal 10, same 17
+Mathlib.Algebra.Homology.DerivedCategory.Fractions: 10 base, 10 head, 1 ms: same 10
+Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful: 4 base, 4 head, 0 ms: internal 1, same 3
+Mathlib.Algebra.Homology.DerivedCategory.HomologySequence: 69 base, 69 head, 10 ms: internal 24, same 44, t:not-defeq 1
+Mathlib.Algebra.Homology.DerivedCategory.Linear: 6 base, 6 head, 0 ms: internal 1, same 5
+Mathlib.Algebra.Homology.DerivedCategory.Plus: 68 base, 68 head, 4 ms: internal 19, same 49
+Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus: 35 base, 35 head, 5 ms: internal 3, same 32
+Mathlib.Algebra.Homology.DerivedCategory.ShortExact: 32 base, 32 head, 2 ms: internal 13, same 19
+Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle: 33 base, 33 head, 3 ms: internal 10, same 23
+Mathlib.Algebra.Homology.DerivedCategory.TStructure: 35 base, 35 head, 1 ms: internal 11, same 24
+Mathlib.Algebra.Homology.DifferentialObject: 55 base, 55 head, 1 ms: internal 24, same 31
+Mathlib.Algebra.Homology.Embedding.AreComplementary: 68 base, 68 head, 1 ms: internal 19, same 49
+Mathlib.Algebra.Homology.Embedding.Basic: 97 base, 97 head, 0 ms: gone 1, internal 20, new 1, same 76
+Mathlib.Algebra.Homology.Embedding.CochainComplex: 96 base, 96 head, 1 ms: internal 24, same 72
+Mathlib.Algebra.Homology.Embedding.Connect: 97 base, 97 head, 2 ms: internal 47, same 50
+Mathlib.Algebra.Homology.Embedding.Extend: 82 base, 82 head, 1 ms: internal 28, same 53, t:same 1, v:proofs 1
+Mathlib.Algebra.Homology.Embedding.ExtendHomology: 98 base, 101 head, 3 ms: internal 23, new 4, same 75
+Mathlib.Algebra.Homology.Embedding.ExtendHomotopy: 33 base, 37 head, 1 ms: internal 13, same 20
+Mathlib.Algebra.Homology.Embedding.Restriction: 28 base, 28 head, 0 ms: internal 8, same 20
+Mathlib.Algebra.Homology.Embedding.RestrictionHomology: 44 base, 47 head, 0 ms: internal 14, new 1, same 30
+Mathlib.Algebra.Homology.Embedding.TruncGE: 86 base, 86 head, 1 ms: internal 22, same 64
+Mathlib.Algebra.Homology.Embedding.TruncGEHomology: 39 base, 39 head, 1 ms: internal 20, same 19
+Mathlib.Algebra.Homology.Embedding.TruncLE: 68 base, 68 head, 1 ms: internal 21, same 47
+Mathlib.Algebra.Homology.Embedding.TruncLEHomology: 26 base, 26 head, 0 ms: internal 3, same 23
+Mathlib.Algebra.Homology.ExactSequence: 128 base, 128 head, 2 ms: internal 60, same 68
+Mathlib.Algebra.Homology.Factorizations.CM5a: 11 base, 11 head, 0 ms: internal 7, same 4
+Mathlib.Algebra.Homology.Factorizations.CM5b: 36 base, 36 head, 7 ms: internal 14, same 22
+Mathlib.Algebra.Homology.FullSubcategory: 11 base, 11 head, 0 ms: internal 5, same 6
+Mathlib.Algebra.Homology.HomologicalBicomplex: 67 base, 67 head, 1 ms: internal 24, same 43
+Mathlib.Algebra.Homology.HomologicalComplex: 316 base, 316 head, 11 ms: internal 89, same 221, t:same 2, t:unknown 4, v:proofs 2
+Mathlib.Algebra.Homology.HomologySequence: 106 base, 106 head, 16 ms: internal 57, same 49
+Mathlib.Algebra.Homology.HomologySequenceLemmas: 53 base, 53 head, 1 ms: internal 28, same 25
+Mathlib.Algebra.Homology.Homotopy: 256 base, 260 head, 43 ms: internal 94, new 2, same 158, t:same 4, v:proofs 4
+Mathlib.Algebra.Homology.HomotopyCategory: 80 base, 87 head, 3 ms: internal 25, same 50, t:defeq-reducible 2, t:same 3, v:differs 1, v:unknown 2
+Mathlib.Algebra.Homology.HomotopyCategory.Acyclic: 12 base, 12 head, 0 ms: internal 1, same 11
+Mathlib.Algebra.Homology.HomotopyCategory.DegreewiseSplit: 69 base, 69 head, 8 ms: internal 31, same 37, t:same 1, v:proofs 1
+Mathlib.Algebra.Homology.HomotopyCategory.HomComplex: 289 base, 289 head, 9 ms: internal 112, same 176, t:same 1, v:proofs 1
+Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology: 113 base, 113 head, 19 ms: internal 58, same 55
+Mathlib.Algebra.Homology.HomotopyCategory.HomComplexShift: 150 base, 150 head, 16 ms: internal 42, same 108
+Mathlib.Algebra.Homology.HomotopyCategory.HomologicalFunctor: 1 base, 1 head, 0 ms: same 1
+Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone: 97 base, 97 head, 2 ms: internal 35, same 62
+Mathlib.Algebra.Homology.HomotopyCategory.MappingCone: 154 base, 154 head, 9 ms: internal 48, same 106
+Mathlib.Algebra.Homology.HomotopyCategory.Plus: 84 base, 84 head, 9 ms: internal 25, same 59
+Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated: 112 base, 112 head, 17 ms: internal 49, same 63
+Mathlib.Algebra.Homology.HomotopyCategory.Shift: 95 base, 94 head, 5 ms: internal 41, same 53, t:same 1, v:unknown 1
+Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence: 53 base, 54 head, 9 ms: internal 18, new 1, same 34, t:not-defeq 1
+Mathlib.Algebra.Homology.HomotopyCategory.ShortExact: 26 base, 27 head, 10 ms: internal 7, new 1, same 19
+Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors: 23 base, 23 head, 0 ms: internal 8, same 15
+Mathlib.Algebra.Homology.HomotopyCategory.SpectralObject: 28 base, 28 head, 1 ms: internal 22, same 6
+Mathlib.Algebra.Homology.HomotopyCategory.Triangulated: 52 base, 53 head, 13 ms: internal 26, new 1, same 25, t:not-defeq 1
+Mathlib.Algebra.Homology.HomotopyCofiber: 187 base, 189 head, 10 ms: internal 51, new 2, same 132, t:unknown 4, v:unknown 1
+Mathlib.Algebra.Homology.LeftResolution.Reduced: 40 base, 40 head, 1 ms: internal 16, same 24
+Mathlib.Algebra.Homology.Localization: 59 base, 59 head, 2 ms: internal 9, same 50
+Mathlib.Algebra.Homology.Opposite: 151 base, 151 head, 2 ms: internal 58, same 93
+Mathlib.Algebra.Homology.Precylinder: 16 base, 16 head, 0 ms: internal 4, same 12
+Mathlib.Algebra.Homology.ShortComplex.Abelian: 128 base, 128 head, 13 ms: internal 67, same 61
+Mathlib.Algebra.Homology.ShortComplex.Basic: 223 base, 223 head, 3 ms: internal 59, same 162, t:unknown 2
+Mathlib.Algebra.Homology.ShortComplex.Homology: 396 base, 397 head, 4 ms: internal 57, new 1, same 339
+Mathlib.Algebra.Homology.Single: 82 base, 84 head, 2 ms: internal 31, same 51
+Mathlib.Algebra.Homology.SpectralObject.Basic: 115 base, 115 head, 12 ms: internal 30, same 85
+Mathlib.Algebra.Homology.SpectralObject.Cycles: 181 base, 181 head, 5 ms: internal 70, same 111
+Mathlib.Algebra.Homology.SpectralObject.Differentials: 65 base, 65 head, 1 ms: internal 39, same 26
+Mathlib.Algebra.Homology.SpectralObject.FirstPage: 40 base, 40 head, 0 ms: internal 21, same 19
+Mathlib.Algebra.Homology.SpectralObject.HasSpectralSequence: 192 base, 192 head, 2 ms: internal 98, same 94
+Mathlib.Algebra.Homology.SpectralObject.Homology: 104 base, 104 head, 8 ms: internal 64, same 38, t:defeq-default 2
+Mathlib.Algebra.Homology.SpectralObject.Page: 442 base, 442 head, 13 ms: internal 237, same 204, t:binder-names 1
+Mathlib.Algebra.Homology.SpectralObject.SpectralSequence: 232 base, 231 head, 5 ms: gone 1, internal 158, same 70, t:unknown 3
+Mathlib.Algebra.Homology.SpectralSequence.Basic: 95 base, 95 head, 2 ms: internal 41, same 54
+Mathlib.Algebra.Homology.TotalComplexShift: 62 base, 69 head, 35 ms: internal 19, same 43
+Mathlib.AlgebraicTopology.CechNerve: 132 base, 132 head, 17 ms: internal 57, same 51, t:unknown 24, v:unknown 8
+Mathlib.AlgebraicTopology.ModelCategory.CategoryWithCofibrations: 105 base, 105 head, 1 ms: internal 6, same 99
+Mathlib.AlgebraicTopology.ModelCategory.Cylinder: 137 base, 137 head, 2 ms: internal 31, same 104, t:not-defeq 2
+Mathlib.AlgebraicTopology.ModelCategory.PathObject: 173 base, 173 head, 2 ms: internal 47, same 124, t:not-defeq 2
+Mathlib.AlgebraicTopology.RelativeCellComplex.AttachCells: 66 base, 66 head, 1 ms: internal 15, same 51
+Mathlib.CategoryTheory.Abelian.Basic: 216 base, 216 head, 7 ms: internal 86, same 130
+Mathlib.CategoryTheory.Abelian.Images: 34 base, 34 head, 1 ms: internal 16, same 17, t:unknown 1
+Mathlib.CategoryTheory.Abelian.Injective.Resolution: 105 base, 105 head, 9 ms: internal 52, same 52, t:not-defeq 1
+Mathlib.CategoryTheory.Abelian.Projective.Resolution: 96 base, 96 head, 10 ms: internal 46, same 49, t:not-defeq 1
+Mathlib.CategoryTheory.Bicategory.RetractArrow: 58 base, 58 head, 5 ms: internal 11, same 47
+Mathlib.CategoryTheory.Category.Factorisation: 89 base, 89 head, 1 ms: internal 26, same 63
+Mathlib.CategoryTheory.CommSq: 91 base, 91 head, 1 ms: internal 26, same 64, t:unknown 1
+Mathlib.CategoryTheory.Comma.Arrow: 193 base, 190 head, 6 ms: gone 1, internal 78, same 69, t:same 1, t:unknown 44, v:unknown 4
+Mathlib.CategoryTheory.Comma.CardinalArrow: 29 base, 29 head, 0 ms: internal 15, same 14
+Mathlib.CategoryTheory.Comma.CatCommSq: 2 base, 2 head, 0 ms: same 2
+Mathlib.CategoryTheory.ComposableArrows.Basic: 530 base, 530 head, 24 ms: internal 297, same 233
+Mathlib.CategoryTheory.Functor.OfSequence: 46 base, 46 head, 1 ms: internal 28, same 18
+Mathlib.CategoryTheory.GradedObject.Bifunctor: 38 base, 38 head, 1 ms: internal 15, same 23
+Mathlib.CategoryTheory.GradedObject.Monoidal: 119 base, 119 head, 1 ms: internal 40, same 79
+Mathlib.CategoryTheory.Idempotents.FunctorExtension: 78 base, 78 head, 2 ms: internal 34, same 44
+Mathlib.CategoryTheory.LiftingProperties.Basic: 30 base, 30 head, 1 ms: internal 4, same 24, t:unknown 2, v:unknown 1
+Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction: 27 base, 27 head, 33 ms: internal 14, same 1, t:unknown 12, v:unknown 2
+Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts: 112 base, 112 head, 1 ms: internal 10, same 102
+Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts: 474 base, 474 head, 4 ms: internal 138, same 336
+Mathlib.CategoryTheory.Limits.Shapes.Images: 369 base, 369 head, 19 ms: internal 90, same 221, t:unknown 58, v:unknown 16
+Mathlib.CategoryTheory.Limits.Shapes.Kernels: 426 base, 426 head, 9 ms: internal 179, same 241, t:unknown 6, v:unknown 2
+Mathlib.CategoryTheory.Limits.Shapes.Preorder.TransfiniteCompositionOfShape: 77 base, 77 head, 3 ms: internal 33, same 44
+Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackObjObj: 226 base, 226 head, 41 ms: internal 88, same 102, t:unknown 36, v:unknown 4
+Mathlib.CategoryTheory.Localization.HasLocalization: 19 base, 19 head, 0 ms: internal 1, same 18
+Mathlib.CategoryTheory.Localization.SmallShiftedHom: 67 base, 67 head, 2 ms: internal 16, same 51
+Mathlib.CategoryTheory.Monoidal.Arrow: 39 base, 39 head, 2 ms: internal 11, same 24, t:unknown 4
+Mathlib.CategoryTheory.MorphismProperty.Basic: 204 base, 204 head, 1 ms: internal 39, same 165
+Mathlib.CategoryTheory.MorphismProperty.Comma: 400 base, 400 head, 15 ms: internal 112, same 284, t:same 1, t:unknown 3, v:unknown 2
+Mathlib.CategoryTheory.MorphismProperty.Concrete: 24 base, 24 head, 1 ms: internal 9, same 15
+Mathlib.CategoryTheory.MorphismProperty.Factorization: 129 base, 129 head, 4 ms: internal 41, same 81, t:unknown 7, v:unknown 1
+Mathlib.CategoryTheory.MorphismProperty.RetractArgument: 16 base, 16 head, 0 ms: internal 12, same 4
+Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition: 102 base, 102 head, 1 ms: internal 25, same 77
+Mathlib.CategoryTheory.Preadditive.Comma: 49 base, 49 head, 3 ms: internal 22, same 19, t:unknown 8
+Mathlib.CategoryTheory.Preadditive.FreydCategory.Homotopy: 111 base, 111 head, 30 ms: internal 31, same 2, t:unknown 78, v:unknown 38
+Mathlib.CategoryTheory.Preadditive.FreydCategory.RightFreyd: 54 base, 54 head, 6 ms: internal 22, same 16, t:unknown 16, v:unknown 7
+Mathlib.CategoryTheory.Retract: 107 base, 107 head, 2 ms: internal 31, same 70, t:unknown 6
+Mathlib.CategoryTheory.Shift.InducedShiftSequence: 14 base, 14 head, 4 ms: internal 2, same 10, t:not-defeq 2
+Mathlib.CategoryTheory.Shift.ShiftSequence: 67 base, 67 head, 2 ms: internal 12, same 55
+Mathlib.CategoryTheory.Sites.SheafCohomology.Basic: 28 base, 28 head, 3 ms: internal 5, same 23
+Mathlib.CategoryTheory.SmallObject.Construction: 102 base, 102 head, 8 ms: internal 30, same 56, t:unknown 16, v:unknown 3
+Mathlib.CategoryTheory.SmallObject.IsCardinalForSmallObjectArgument: 113 base, 113 head, 11 ms: internal 40, same 66, t:unknown 7, v:unknown 1
+Mathlib.CategoryTheory.SmallRepresentatives: 76 base, 76 head, 1 ms: internal 20, same 56
+Mathlib.CategoryTheory.Square: 320 base, 320 head, 2 ms: internal 106, same 214
+Mathlib.CategoryTheory.Subobject.Limits: 120 base, 120 head, 10 ms: internal 21, same 84, t:unknown 15, v:unknown 2
+Mathlib.CategoryTheory.Triangulated.Basic: 335 base, 335 head, 4 ms: internal 114, same 221
+Mathlib.CategoryTheory.Triangulated.Rotate: 67 base, 67 head, 1 ms: internal 19, same 48
+Mathlib.CategoryTheory.Triangulated.TriangleShift: 54 base, 54 head, 2 ms: internal 26, same 28
+Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree: 287 base, 295 head, 41 ms: internal 69, same 213, t:same 5, v:differs 4, v:proofs 1
+Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree: 305 base, 309 head, 75 ms: internal 84, same 217, t:same 4, v:differs 3, v:unknown 1
+all 140 modules, 2361 ms (between modules 0 ms): gone 3, internal 5282, new 15, same 9209, t:binder-names 1, t:defeq-default 8, t:defeq-reducible 2, t:not-defeq 17, t:proofs 5, t:same 35, t:unknown 357, v:differs 14, v:proofs 16, v:unknown 98
+       19.70 real         2.84 user         2.25 sys
+          2886074368  maximum resident set size

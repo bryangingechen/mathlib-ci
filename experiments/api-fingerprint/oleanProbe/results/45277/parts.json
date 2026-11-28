@@ -1,0 +1,1206 @@
+{
+"Mathlib.Algebra.Category.ModuleCat.Sheaf": [
+".olean.private"
+],
+"Mathlib.Algebra.Category.ModuleCat.Sheaf.Submodule": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.Additive": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.AlternatingConst": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Augment": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Bifunctor": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.BifunctorAssociator": [
+".olean.server"
+],
+"Mathlib.Algebra.Homology.BifunctorHomotopy": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.BifunctorShift": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.CochainComplexOpposite": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.CommSq": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ComplexShape": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ComplexShapeSigns": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.DerivabilityStructureInjectives": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear": [
+".olean"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Ext.Map": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Ext.MapAdjunction": [
+".olean"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Fractions": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful": [
+".olean"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.HomologySequence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Linear": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.Plus": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.ShortExact": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.TStructure": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.DifferentialObject": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.AreComplementary": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.Boundary": [
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.CochainComplex": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.Connect": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.Extend": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.ExtendHomology": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.ExtendHomotopy": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.HomEquiv": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.Embedding.Restriction": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.RestrictionHomology": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.StupidTrunc": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.Embedding.TruncGE": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.TruncGEHomology": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.TruncLE": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Embedding.TruncLEHomology": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ExactSequence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Factorizations.CM5a": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Factorizations.CM5b": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.FullSubcategory": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomologicalBicomplex": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomologicalComplex": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomologicalComplexBiprod": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomologySequence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomologySequenceLemmas": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Homotopy": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.Acyclic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.ChainComplex": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.DegreewiseSplit": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.HomComplex": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.HomComplexShift": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.HomComplexSingle": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.HomologicalFunctor": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.KInjective": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.KProjective": [
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.MappingCone": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.Plus": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.Shift": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.ShortExact": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.SpectralObject": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.Triangulated": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.HomotopyCofiber": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.LeftResolution.Basic": [
+".olean.server"
+],
+"Mathlib.Algebra.Homology.LeftResolution.Reduced": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Localization": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ModelCategory.Injective": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.ModelCategory.Lifting": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.Monoidal": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Opposite": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Precylinder": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Abelian": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Homology": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.QuasiIso": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.Single": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.SingleHomology": [
+".olean.server"
+],
+"Mathlib.Algebra.Homology.SpectralObject.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.SpectralObject.Cycles": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.SpectralObject.Differentials": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.SpectralObject.EpiMono": [
+".olean.server"
+],
+"Mathlib.Algebra.Homology.SpectralObject.FirstPage": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.SpectralObject.HasSpectralSequence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.SpectralObject.Homology": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.SpectralObject.Page": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.SpectralObject.SpectralSequence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.SpectralSequence.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.TotalComplex": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.TotalComplexShift": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.TotalComplexSymmetry": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.AlgebraicGeometry.AffineScheme": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Artinian": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Birational.RationalMap": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Cover.Directed": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Cover.MorphismProperty": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Cover.Over": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Geometrically.Irreducible": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Gluing": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Group.Affine": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.IdealSheaf.Basic": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Modules.Presheaf": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Modules.Sheaf": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Morphisms.Etale": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Morphisms.Separated": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Normalization": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.OpenImmersion": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.QuasiAffine": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Restrict": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Scheme": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Sites.MorphismProperty": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Sites.Proetale": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Sites.QuasiCompact": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.Spec": [
+".olean.private"
+],
+"Mathlib.AlgebraicGeometry.StructureSheaf": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.AlternatingFaceMapComplex": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.CechNerve": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.AlgebraicTopology.DoldKan.HomotopyEquivalence": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.ModelCategory.BifibrantObjectHomotopy": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.ModelCategory.CategoryWithCofibrations": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.ModelCategory.Cylinder": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.ModelCategory.Homotopy": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.ModelCategory.LeftHomotopy": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.ModelCategory.PathObject": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.RelativeCellComplex.AttachCells": [
+".olean"
+],
+"Mathlib.AlgebraicTopology.SimplicialNerve": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.SimplicialObject.ChainHomotopy": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.SimplicialSet.FundamentalGroupoid.Basic": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.SimplicialSet.HoFunctorMonoidal": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomologyZero": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.SimplicialSet.HomotopyCat": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.SimplicialSet.NerveAdjunction": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.SimplicialSet.SSetPair": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.Basic": [
+".olean",
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.DiagramLemmas.Four": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.Images": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Abelian.Injective.Ext": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.Injective.Extend": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.Injective.Resolution": [
+".olean",
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.LeftDerived": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.Projective.Extend": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.Projective.Resolution": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Abelian.RightDerived": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.SerreClass.Localization": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Bicategory.CatEnriched": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Bicategory.Coherence": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Bicategory.Free": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Bicategory.LocallyDiscrete": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Bicategory.RetractArrow": [
+".olean",
+".olean.private"
+],
+"Mathlib.CategoryTheory.Category.Factorisation": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Category.Quiv": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Category.ReflQuiv": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.CommSq": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Comma.Arrow": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Comma.CardinalArrow": [
+".olean"
+],
+"Mathlib.CategoryTheory.Comma.CatCommSq": [
+".olean"
+],
+"Mathlib.CategoryTheory.ComposableArrows.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.ComposableArrows.Four": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.ComposableArrows.Three": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.ComposableArrows.Two": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Enriched.Basic": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Enriched.EnrichedCat": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Enriched.Opposite": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Enriched.Ordinary.Basic": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.FiberedCategory.BasedCategory": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.FiberedCategory.Fiber": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.FiberedCategory.HomLift": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Functor.Derived.Adjunction": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Functor.Derived.LeftDerived": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Functor.Derived.LeftDerivedTwo": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Functor.Derived.PointwiseLeftDerived": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Functor.Derived.RightDerived": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Functor.Derived.RightDerivedCommShift": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Functor.Derived.RightDerivedComposition": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Functor.FunctorHom": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Functor.OfSequence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.GradedObject.Bifunctor": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.GradedObject.Monoidal": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.GradedObject.Unitor": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Groupoid": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Groupoid.FreeGroupoid": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Groupoid.FreeGroupoidOfCategory": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Idempotents.FunctorExtension": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.LiftingProperties.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Shapes.Images": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Shapes.Kernels": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Shapes.Preorder.TransfiniteCompositionOfShape": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackObjObj": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Limits.Types.Images": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Localization.Construction": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Localization.HasLocalization": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Localization.Monoidal.Basic": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Localization.OfQuotient": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Localization.Predicate": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Localization.Resolution": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Localization.SmallShiftedHom": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Localization.Triangulated": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Monoidal.Arrow": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Monoidal.Center": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.MorphismProperty.Basic": [
+".olean",
+".olean.private"
+],
+"Mathlib.CategoryTheory.MorphismProperty.Comma": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.MorphismProperty.Concrete": [
+".olean",
+".olean.private"
+],
+"Mathlib.CategoryTheory.MorphismProperty.Factorization": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.MorphismProperty.Limits": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.MorphismProperty.RetractArgument": [
+".olean"
+],
+"Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.PathCategory.Basic": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Preadditive.Comma": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Preadditive.FreydCategory.Homotopy": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Preadditive.FreydCategory.RightFreyd": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Preadditive.Projective.Resolution": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Presentable.CardinalPure": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Presentable.OrthogonalReflection": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Quotient": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Retract": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Shift.InducedShiftSequence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Shift.ShiftSequence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Sites.Coherent.SheafComparison": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.Continuous": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.DenseSubsite.Basic": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.DenseSubsite.OneHypercoverDense": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.Descent.DescentData": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.Descent.IsPrestack": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.Descent.Precoverage": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.Equivalence": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.InducedTopology": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.Over": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.Point.Basic": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.Point.Category": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.PreservesSheafification": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.SheafCohomology.Basic": [
+".olean"
+],
+"Mathlib.CategoryTheory.Sites.SheafCohomology.ExactSequences": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.SheafHom": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Sites.Subcanonical": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.SmallObject.Construction": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.SmallObject.IsCardinalForSmallObjectArgument": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.SmallRepresentatives": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Square": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Subobject.Limits": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Topos.Sheaf": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Triangulated.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Triangulated.Functor": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Triangulated.LocalizingSubcategory": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Triangulated.Opposite.OpOp": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Triangulated.Pretriangulated": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Triangulated.Rotate": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Triangulated.SpectralObject": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Triangulated.Subcategory": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Triangulated.TStructure.AbelianSubcategory": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Triangulated.TStructure.TruncLTGE": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Triangulated.TriangleShift": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Triangulated.Triangulated": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Widesubcategory": [
+".olean.private"
+],
+"Mathlib.Condensed.Discrete.Colimit": [
+".olean.private"
+],
+"Mathlib.Condensed.Discrete.LocallyConstant": [
+".olean.private"
+],
+"Mathlib.Condensed.Discrete.Module": [
+".olean.private"
+],
+"Mathlib.Condensed.Light.Sequence": [
+".olean.private"
+],
+"Mathlib.Condensed.Light.TopCatAdjunction": [
+".olean.private"
+],
+"Mathlib.Condensed.TopCatAdjunction": [
+".olean.private"
+],
+"Mathlib.Condensed.TopComparison": [
+".olean.private"
+],
+"Mathlib.Geometry.RingedSpace.Basic": [
+".olean.private"
+],
+"Mathlib.Geometry.RingedSpace.LocallyRingedSpace": [
+".olean.private"
+],
+"Mathlib.Geometry.RingedSpace.OpenImmersion": [
+".olean.private"
+],
+"Mathlib.Geometry.RingedSpace.PresheafedSpace.Gluing": [
+".olean.private"
+],
+"Mathlib.Geometry.RingedSpace.SheafedSpace": [
+".olean.private"
+],
+"Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic": [
+".olean.private"
+],
+"Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RepresentationTheory.Homological.GroupHomology.FiniteCyclic": [
+".olean.private"
+],
+"Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RepresentationTheory.Homological.Resolution": [
+".olean.private"
+],
+"Mathlib.RepresentationTheory.Homological.TateCohomology.Basic": [
+".olean.private"
+],
+"Mathlib.RingTheory.Depth.Basic": [
+".olean.private"
+],
+"Mathlib.Topology.Category.TopCat.GrothendieckTopology": [
+".olean.private"
+],
+"Mathlib.Topology.Sheaves.Alexandrov": [
+".olean.private"
+],
+"Mathlib.Topology.Sheaves.CommRingCat": [
+".olean.private"
+],
+"Mathlib.Topology.Sheaves.Functors": [
+".olean.private"
+],
+"Mathlib.Topology.Sheaves.LocalPredicate": [
+".olean.private"
+],
+"Mathlib.Topology.Sheaves.Points": [
+".olean.private"
+],
+"Mathlib.Topology.Sheaves.SheafCondition.OpensLeCover": [
+".olean.private"
+],
+"Mathlib.Topology.Sheaves.SheafCondition.Sites": [
+".olean.private"
+]
+}

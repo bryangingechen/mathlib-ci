@@ -1,0 +1,8 @@
+imported Mathlib in 20305 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 4 constants with changed types, 52 ms
+Mathlib.Algebra.Order.Quantale: 84 base, 84 head, 10 ms: internal 20, same 60, t:not-defeq 4
+Mathlib.Analysis.Distribution.ContDiffMapSupportedIn: 322 base, 322 head, 20 ms: internal 153, same 169
+Mathlib.Analysis.Distribution.SchwartzSpace.Basic: 323 base, 323 head, 13 ms: internal 151, same 172
+all 3 modules, 95 ms (between modules 0 ms): internal 324, same 401, t:not-defeq 4
+       22.31 real         0.75 user         2.84 sys
+          2644656128  maximum resident set size

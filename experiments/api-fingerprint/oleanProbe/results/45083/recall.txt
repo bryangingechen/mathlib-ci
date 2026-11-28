@@ -1,0 +1,11 @@
+== 45083: 3 modules selected, 1 dumped; checker rows: 4 graded, 0 gone, 0 new
+recall: 4 surviving names with `t` or `te` changed; missed 0
+  `v` changed alone: 0; of them without a value grade: 0
+  names on one side of the recording: base 0, head 0; gone in the checker: 0, new in the checker: 0
+noise: 0 reported names whose `k`, `t`, `te` and `v` are equal in the recording
+tiers against type grades (all names with a recorded tier, copies included):
+  T3r  not-defeq          4
+  T3r  AddQuantale.add_bot: not-defeq bi
+  T3r  AddQuantale.bot_add: not-defeq bi
+  T3r  Quantale.bot_mul: not-defeq bi
+  T3r  Quantale.mul_bot: not-defeq bi

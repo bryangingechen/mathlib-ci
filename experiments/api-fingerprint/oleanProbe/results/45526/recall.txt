@@ -1,0 +1,33 @@
+== 45526: 136 modules selected, 126 dumped; checker rows: 483 graded, 7 gone, 3 new
+recall: 388 surviving names with `t` or `te` changed; missed 0
+  `v` changed alone: 8; of them without a value grade: 0
+  names on one side of the recording: base 6, head 3; gone in the checker: 6, new in the checker: 3
+noise: 3 reported names whose `k`, `t`, `te` and `v` are equal in the recording
+     2  type same, value proofs: KaehlerDifferential.kerToTensor, KaehlerDifferential.kerCotangentToTensor
+     1  type proofs, value None: KaehlerDifferential.kerToTensor_apply
+  outside the dumped modules: {('same', 'deps'): 20, ('not-defeq', None): 2, ('deps', None): 57, ('deps', 'deps'): 5}
+tiers against type grades (all names with a recorded tier, copies included):
+  T2   deps               21
+  T4   not-defeq          363
+  T4   unknown            4
+  T2   CategoryTheory.Abelian.PreservesCoimage.hom_coimageImageComparison: deps dc CategoryTheory.Abelian.PreservesCoimage.iso,CategoryTheory.Abelian.PreservesImage.iso
+  T2   CategoryTheory.Abelian.PreservesCoimageImageComparison.iso_hom_left: deps dc CategoryTheory.Abelian.PreservesCoimage.iso
+  T2   CategoryTheory.Abelian.PreservesCoimageImageComparison.iso_hom_right: deps dc CategoryTheory.Abelian.PreservesImage.iso
+  T2   CategoryTheory.Abelian.PreservesCoimageImageComparison.iso_inv_left: deps dc CategoryTheory.Abelian.PreservesCoimage.iso
+  T2   CategoryTheory.Abelian.PreservesCoimageImageComparison.iso_inv_right: deps dc CategoryTheory.Abelian.PreservesImage.iso
+  T2   CategoryTheory.Limits.pullback.diagonal_comp: deps dc CategoryTheory.Limits.pullbackDiagonalMapIdIso
+  T2   HomologicalComplex.Monoidal.inducingFunctorData: deps inst; dc HomologicalComplex.monoidalCategoryStruct
+  T2   KaehlerDifferential.exact_mapBaseChange_map: deps c - +instSMulCommClass; dc KaehlerDifferential.map
+  T2   KaehlerDifferential.ker_map_of_surjective: deps c -IsScalarTower.to_smulCommClass +instSMulCommClass; dc KaehlerDifferential.map
+  T2   KaehlerDifferential.mapBaseChange_tmul: deps c -IsScalarTower.to_smulCommClass +instSMulCommClass; dc KaehlerDifferential.map
+  T2   KaehlerDifferential.map_surjective: deps c - +instSMulCommClass; dc KaehlerDifferential.map
+  T2   KaehlerDifferential.range_mapBaseChange: deps c - +instSMulCommClass; dc KaehlerDifferential.map
+  T2   LinearMap.BilinForm.tensorDistribEquiv_apply: deps c -smulCommClass_self,CommMonoid.toMonoid,CommRing.toCommMonoid +IsScalarTower.to_smulCommClass; dc LinearMap.BilinForm.tensorDistrib
+  T2   LinearMap.BilinForm.tensorDistribEquiv_toLinearMap: deps c -TensorProduct.instSMul._proof_1 +; dc LinearMap.BilinForm.tensorDistrib
+  T2   LinearMap.baseChange_baseChange: deps dc TensorProduct.AlgebraTensorModule.cancelBaseChange
+  T2   TensorProduct.AlgebraTensorModule.assoc_eq: deps arity TensorProduct.AlgebraTensorModule.assoc/26 → TensorProduct.AlgebraTensorModule.assoc/25; c -smulCommClass_self,CommMonoid.toMonoid,CommSemiring.toCommMonoid +; dc TensorProduct.AlgebraTensorModule.assoc
+  T2   TensorProduct.AlgebraTensorModule.baseChange_comp_cancelBaseChange_symm_self: deps dc TensorProduct.AlgebraTensorModule.cancelBaseChange
+  T2   TensorProduct.AlgebraTensorModule.cancelBaseChange_self_eq_lid: deps arity TensorProduct.AlgebraTensorModule.cancelBaseChange/21 → TensorProduct.AlgebraTensorModule.cancelBaseChange/20; dc TensorProduct.AlgebraTensorModule.cancelBaseChange
+  T2   TensorProduct.AlgebraTensorModule.ker_baseChange_comp_cancelBaseChange_symm: deps dc TensorProduct.AlgebraTensorModule.cancelBaseChange
+  T2   TensorProduct.AlgebraTensorModule.rTensor_tensor: deps c -smulCommClass_self,CommMonoid.toMonoid,CommSemiring.toCommMonoid +; dc TensorProduct.AlgebraTensorModule.assoc
+  T2   TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_eq: deps arity TensorProduct.AlgebraTensorModule.tensorTensorTensorComm/40 → TensorProduct.AlgebraTensorModule.tensorTensorTensorComm/39; dc TensorProduct.AlgebraTensorModule.tensorTensorTensorComm

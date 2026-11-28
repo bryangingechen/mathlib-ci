@@ -1,7 +1,8 @@
 # Statements from the base's oleans: the plan
 
-**Status, 2026-11-27: probe under way.** P1's checker is built, and #46072 is checked
-(*Results*). Written from a discussion with the user on
+**Status, 2026-11-27: P1 to P3 done on the laptop** (*Results*). Recall holds on all six
+recordings, the noise is proofs, and the base's archives come by name in under a second. P4
+waits on the user's yes to push its branch. Written from a discussion with the user on
 2026-11-27, after someone outside this work described a "constant checker" of their own. The
 plan is to test that design on our recordings and on hosted runners first, and to build only
 once the user has read the results (*The decision*). Nothing in `ARCHITECTURE.md` changes
@@ -256,28 +257,153 @@ For the session that runs the probe:
 mathlib checkout (`lake --dir oleanProbe build`). `OleanCheck.lean` compares and grades;
 `Main.lean` is the executable, `oleancheck`. The scripts around it: `sides.sh` (both sides'
 oleans in one worktree, with their hashes), `select.py` (the modules whose public `.olean`
-differs, and which olean files differ, for P2), `unpack.sh` (the base's archives of those
-modules, by name, for P3), `recall.py` (the rows against a recording), `fields.py` (P2) and
-`probe.sh` (all of it, for one recording). Each recording's small outputs are in
-`oleanProbe/results/LABEL/`.
+differs, and which olean files differ, for P2), `hashlist.py` (master's list, and selection from
+it alone, as CI would do it), `unpack.sh` (the base's archives of those modules, by name, for
+P3), `recall.py` (the rows against a recording), `fields.py` (P2) and `probe.sh` (all of it, for
+one recording). Each recording's small outputs are in `oleanProbe/results/LABEL/`.
+
+**What it does.** It imports the head's `Mathlib` and reads each selected module's base public
+`.olean`. A first pass runs the structural steps below over every base constant, internal ones
+included, and collects those whose types changed. Then each base constant that is not internal
+is paired by name with the head's, wherever it now lives, and its type graded, and a
+definition's value too:
+
+| grade | meaning |
+|---|---|
+| `same` | structurally equal; binder names and infos count, `mdata` and hygienic binder names (`inst._@…_hyg.49`) do not |
+| `binder-names`, `binder-info` | only binder names differ; binder infos differ (`{a}` → `(a)`) |
+| `universe-names`, `universes` | equal once the base's universe parameters are renamed to the head's, in canonical order; `universes` if their number differs |
+| `proofs` | equal once proofs are erased, as the dumper erases them |
+| `deps` | equal but for the implicit arguments of constants whose types changed (the first pass's), each compared by its explicit arguments, by each side's own signature |
+| `defeq-reducible`, `defeq-instances`, `defeq-default` | `isDefEq` in the head's environment, at the first transparency that succeeds |
+| `not-defeq`, `timeout`, `error` | `isDefEq` fails, runs out of heartbeats, or throws |
+| `unknown` | the base's term names a constant the head lacks |
+
+A row also carries flags: `bi` (the leading binders' infos differ, which `isDefEq` ignores),
+`key` (the head symbol `rw` keys on: the left-hand side's for `=`, `↔` and `HEq`), `inst` (equal
+once instance-implicit arguments are erased as well: an instance path), `c` (the constants only
+one side mentions), `dc` (the constants the base's term applies whose types changed), `bn` (the
+first binder names that differ), `uord` (the declared universe order changed), `lp` (their
+number), `unsafe`. Base names the head lacks are `gone`; names in a selected module's head
+`.olean` that its base `.olean` lacks are `new`.
 
 What building it found:
 * **A public `.olean` exports a theorem, and a definition that is not exposed, as an axiom.**
   The kind as declared is in `privateConstKindsExt`'s entries, which the public `.olean`
   carries (`Lean/AddDecl.lean`, v4.36.0-rc2). The checker reads them for the base, and
   `getOriginalConstKind?` for the head. Erasing proofs needs this: with the exported kinds, no
-  `_proof_n` counted as a theorem, and 23 of #46072's `_proof_n` read as "not defeq".
+  `_proof_n` counted as a theorem, and 23 of #46072's `_proof_n` read as "not defeq". A
+  private `_proof_n` is exported by neither side, so it counts as a proof by its name.
 * **The head is imported at `OLeanLevel.exported`**, and read with `setExporting true`, so that
   both sides are the public view that a downstream `module` sees. `loadExts := false`;
   reducibility and projections are read from the imported entries without it. Matchers are not
   (`Match.Extension`'s state), which could matter for a statement with a `match` in it.
 * **Internal names are skipped, as the dumper skips them** (`Name.isInternalDetail`, and
-  private names): `_proof_n`, `eq_n`, `_unary`, `match_n`. They were 827 of the 1,875 base
-  constants in #46072's 9 modules. A theorem's value is not compared, and a definition's is.
+  private names): `_proof_n`, `eq_n`, `_unary`, `match_n`, `_auto_n`. They were 827 of the
+  1,875 base constants in #46072's 9 modules. A theorem's value is not compared, and a
+  definition's is. **Unsafe constants are kept**, though the dumper skips them, at the user's
+  request (2026-11-27): their rows say `unsafe`, and nothing in the recordings can check them.
+* **The environment must not be freed.** Freeing it at exit touches every imported constant,
+  which after a cold import cost seconds of page faults: 20 s of #45526's first 26 s, and 6 s of
+  9 modules' 6.6 s. With `importModules (leakEnv := true)` the 9 modules take 0.23 s whether the
+  import was cold or warm.
 * **`leantar` now comes with the toolchain**, at `$(lean --print-prefix)/bin/leantar`. The one
   in `~/.cache/mathlib` (0.1.17) cannot read the archives (`LTR3`).
 * **One archive by name:** master's are at `https://cache.mathlib.org/mathlib4-master/f/HASH.ltar`
   (`Cache/Infra.lean`, `Container.master`), and a module's `HASH` is in `cache lookup`'s output.
+* **Selection from master's list alone works** (`hashlist.py select`): on #46072's head, the
+  base's list and the head's `.olean.hash` files give the same 9 modules, in 0.6 s. The head's
+  modules must be read from its source files, since a reused build directory keeps oleans of
+  modules that no longer exist (74 of them in the probe's worktree). With archive names, the
+  list is 648 KB, 249 KB gzipped, for 8,685 modules.
+
+### Across the six recordings (P1)
+
+Each run is `probe.sh` with the checker as described above (`oleanProbe/results/LABEL/`).
+"Noise" counts reported names whose `k`, `t`, `te` and `v` are all equal in the recording.
+
+| PR | modules selected | recall (`t` or `te` changed) | noise | tiers against grades |
+|---|---|---|---|---|
+| #46072 | 9 | 0 of 0 | 8, all `proofs` | — |
+| #44011 | 17 | 0 of 0 | 8, all `proofs` | — |
+| #45277 | 140 | 78 of 78 | 21: 20 `proofs`, 1 `binder-names` | T2: 54 with `inst`, 52 `unknown`, 2 `defeq-reducible`; T4: 13 `not-defeq`, 3 `defeq-default`, 3 `unknown` |
+| #45083 | 3 | 4 of 4 | 0 | T3r: 4 `not-defeq` with `bi` |
+| #45526 | 136 | 388 of 388 | 3, all `proofs` | T2: 21 `deps`; T4: 363 `not-defeq`, 4 `unknown` |
+| #46196 | 16 | 5 of 5 | 0 (1 unsafe, outside the dump) | T2: 5 `defeq-default`, none with `inst`, 1 with `key` |
+
+* **Recall holds on all six.** Every surviving name whose `t` or `te` differs is in a selected
+  module and reported, none as `same`. So is every name whose `v` alone differs (26), and every
+  name on one side of a recording (`gone` or `new`).
+* **Noise is proofs, and one binder name.** Read `proofs` as "same", as the dumper's hashes do,
+  and one row is left: #45277's `instEpiπE`, whose hygienic binder `C._@…` is now `C`. That is a
+  real change the dumper cannot see (callers can now write `(C := …)`).
+* **The checker must erase proofs** (#46072, below), and must compare hygienic binder names as
+  equal (#45526, below).
+* **T2 is three things, and the flags tell them apart.** #45277's 54 are instance paths: every
+  one has `inst` (equal once instance-implicit arguments are erased). 52 of them cannot reach
+  `isDefEq`, because the base mentions `instQuiverArrow`, which the PR removed; the other 2 are
+  defeq at `reducible`. #46196's 5 coercion swaps have no `inst`, and are defeq only at
+  `default`, so `simp` and `rw` do not see through them; `coe_toInteger` also has `key`
+  `Subtype.val` → `RingOfIntegers.val`, the `rw` effect its case study describes. #45526's 21
+  are `deps`: each applies a constant that lost an argument in the PR.
+* **T3r is not defeq**, as expected for reordered binders: `isDefEq` cannot see a permutation.
+  `bi` flags all 4. A grade for it would need a structural step that permutes the telescope.
+* **3 of #45277's T4s are defeq at `default`**: `dHomologyData_iso_hom` and `_inv`, which now
+  name `SpectralObject.d` for what they unfolded, and `ε'_succ`. The comparator calls them real
+  changes; they are restatements that `simp` and `rw` would see.
+* **`unknown`** comes from constants the head lacks: a removed instance (`instQuiverArrow`, 354
+  rows in #45277, most downstream), renumbered `_auto_n` autoparam tactics (#45526's 4) and
+  private `_proof_n` (#45277's 3).
+* **Cost on the laptop** (the import is 15–20 s cold here; hosted runners took 0.9–1.7 s): the
+  check took 0.05 s (16 modules) to 6.6 s (#45526's 136, of which 3.7 s is the first pass and
+  reading both sides), with a peak RSS of 2.6–3.0 GB, most of it the import.
+
+### Which olean files to hash (P2)
+
+`select.py` records, for each module whose cache name differs, which of its three olean files
+differ; `fields.py` counts each field that differs in a recording by its module's files.
+
+| field | changes | in a module whose public `.olean` differs |
+|---|---|---|
+| `t`, `te` | 475 | all |
+| `v` | 69 | all |
+| `a` | 1,031 | all |
+| `d` | 1 | all |
+| `dep`, `al` | 3, 3 | all |
+| added, removed | 23, 9 | all |
+| `l` | 1,682 | 1,609; 73 in modules where only `.olean.server` or `.olean.private` differs |
+| `src` (module) | 1,770 | 245 |
+
+The source says why (`Lean/DocString/Extension.lean`, `DeclarationRange.lean`,
+`Compiler/MetaAttr.lean`, v4.36.0-rc2). Docstrings, Verso docstrings, inherited docstrings,
+module docstrings and declaration ranges are exported at the `server` level only, and `meta`
+markers at the `private` level only. So:
+* **The public `.olean`'s hash selects every change to statements, values, attributes,
+  deprecations and names** in these six.
+* **A docstring-only change leaves the public `.olean` the same**, and so would one to `md` or
+  `mt`. The one `d` change here was in a module with other changes. To select those from
+  oleans, master's list needs `.olean.server.hash` (docstrings, `md`) and `.olean.private.hash`
+  (`mt`) as well; or those fields stay in the dump (question 4 of *The decision*).
+* **Many more modules differ only in `.olean.private` or `.olean.server`** (proofs, ranges):
+  #46196 has 16 public against 857 server or private, #45526 136 against 118.
+
+### Fetching only what is needed (P3)
+
+`unpack.sh` downloads the base's archive of each selected module by name, 32 at a time, from
+master's container, into an empty directory, with no checkout of the base, and unpacks it with
+the toolchain's `leantar`. The archive names come from the list (`hashlist.py`).
+
+| PR | archives | bytes | fetch | unpack |
+|---|---|---|---|---|
+| #45083 | 3 | 0.6 MB | 0.30 s | 0.16 s |
+| #46072 | 9 | 1.1 MB | 0.29 s | 0.15 s |
+| #46196 | 16 | 1.4 MB | 0.33 s | 0.57 s |
+| #44011 | 17 | 1.7 MB | 0.31 s | 0.18 s |
+| #45526 | 136 | 12.5 MB | 0.66 s | 0.34 s |
+| #45277 | 140 | 8.4 MB | 0.56 s | 0.47 s |
+
+On the laptop, over its home connection. One at a time, #45526's took 11.5–13.9 s. On #46072
+the downloaded files were the same bytes as `cache get`'s.
 
 ### #46072, the noise control
 
@@ -296,7 +422,38 @@ What building it found:
   and needs only theorem-ness.
 * **`LaurentSeries` has no row**, as predicted: its one change is an extension entry. The
   dump's `a` catches it (P5).
-* **Cost on the laptop:** the import 17.6 s (laptop imports have been slow before, 39 s in
-  `FINDINGS.md`; hosted runners took 0.9–1.7 s), the 9 modules 0.37 s, peak RSS 2.9 GB.
-* **P3:** the 9 archives downloaded by name into an empty cache directory, 1.1 MB in 1.1 s, and
-  unpacked in 0.14 s, the same bytes as `cache get`'s.
+* **Cost on the laptop:** the import 17.4 s (laptop imports have been slow before, 39 s in
+  `FINDINGS.md`; hosted runners took 0.9–1.7 s), the 9 modules 0.23 s, peak RSS 2.7 GB.
+
+### #45526, many real changes
+
+Base `c1cc962aa0e`, head `1cd672edbe2` (from the fork), v4.36.0-rc2. Two of the checker's
+steps come from this recording.
+
+* **Selection:** 136 modules, whose public `.olean`, `.olean.private` and `.olean.server` all
+  differ. 116 more differ only in `.olean.private`. The dump covers 126 of the 136.
+* **Recall: all 388** surviving names whose `t` or `te` differs are reported, none as `same`.
+  All 8 whose `v` alone differs have a value grade. The 6 base-only names are `gone` and the 3
+  head-only names `new`.
+* **Noise: 3 rows**, all `proofs`, in `KaehlerDifferential`. A first run had 42 more, graded
+  `binder-names`: every one was a hygienic instance binder renumbered (`inst._@…_hyg.49` →
+  `_hyg.46`), which no caller can name. The checker now counts two hygienic names as equal.
+* **The 21 T2s are not instance paths.** A first run graded all 21 `error`: `isDefEq` threw
+  "function expected", because the base's term applies a constant that lost an argument in
+  this PR, such as `PreservesCoimage.iso`, `KaehlerDifferential.map` or `cancelBaseChange`, so it
+  does not typecheck in the head's environment. The checker now finds such constants first
+  (`dc`: a first pass of the structural steps over all 136 modules found 661 constants whose
+  types changed). It then compares each application of one by its explicit arguments only, by
+  each side's own signature. All 21 are equal so (grade `deps`): each statement changed only
+  because something it applies did, and that is reported on its own. 4 of the 21 also swap an
+  instance (`c`: `IsScalarTower.to_smulCommClass` → `instSMulCommClass`).
+* **The 367 T4s:** 363 `not-defeq`, as removing a hypothesis should be, and 4 `unknown`. Those
+  4 mention an `_auto_n` constant, the tactic of a `(h : p := by tac)` argument, which the head
+  renumbered or dropped. Like `_proof_n`, these could be compared up to their numbering.
+* **Outside the dump**, in the 10 modules downstream of a touched one: 62 `deps`, 20 values
+  `deps`, 2 `not-defeq`. 11 names are `gone` or `new` and not in the recording: `congr_simp`
+  lemmas realized on demand in one module and not the other.
+* **Cost on the laptop:** the import 14.9 s, then 6.6 s for the 136 modules, of which 3.7 s is
+  the first pass and reading both sides' oleans. The grading itself took 83 ms. Peak RSS 3.0 GB.
+  The first run took 26 s for the same work, 20 s of it freeing the environment at exit (*The
+  checker, as built*).

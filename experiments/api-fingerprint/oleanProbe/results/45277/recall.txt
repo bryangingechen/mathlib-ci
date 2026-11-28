@@ -1,0 +1,70 @@
+== 45277: 140 modules selected, 109 dumped; checker rows: 425 graded, 3 gone, 15 new
+recall: 78 surviving names with `t` or `te` changed; missed 0
+  `v` changed alone: 17; of them without a value grade: 0
+  names on one side of the recording: base 3, head 13; gone in the checker: 3, new in the checker: 13
+noise: 21 reported names whose `k`, `t`, `te` and `v` are equal in the recording
+    15  type same, value proofs: CategoryTheory.Functor.mapBifunctorHomologicalComplex, CategoryTheory.Functor.mapBifunctorHomologicalComplexObj, CochainComplex.mapBifunctorHomologicalComplexShift₂Iso, ComplexShape.instTotalComplexShapeSymmetryIntUp, CategoryTheory.Abelian.extFunctorObj, ComplexShape.Embedding.extendFunctorCompEvalIso …
+     5  type proofs, value None: CategoryTheory.Functor.mapBifunctorHomologicalComplexObj_map_f_f, CategoryTheory.Functor.mapBifunctorHomologicalComplex_obj_map_f_f, CategoryTheory.Functor.mapBifunctorHomologicalComplexObj_obj_d_f, CategoryTheory.Functor.mapBifunctorHomologicalComplex_obj_obj_d_f, CategoryTheory.Abelian.Ext.contravariant_sequence_exact₂'
+     1  type binder-names, value None: CategoryTheory.Abelian.SpectralObject.instEpiπE
+          CategoryTheory.Abelian.SpectralObject.instEpiπE: bn C._@.Mathlib.Algebra.Homology.SpectralObject.Page.2390229891._hygCtx._hyg.77 → C
+  outside the dumped modules: {('same', 'proofs'): 1, ('same', 'unknown'): 2, ('unknown', None): 212, ('unknown', 'unknown'): 86, ('unknown', 'same'): 4, ('not-defeq', None): 4}
+tiers against type grades (all names with a recorded tier, copies included):
+  T2   defeq-reducible    2
+  T2   unknown            52
+  T4   defeq-default      3
+  T4   not-defeq          13
+  T4   unknown            3
+  T2   CategoryTheory.Arrow.Hom.left: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.Hom.right: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.Hom.w: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.Hom.w_assoc: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.comp_left: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.Hom.left; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.comp_left_assoc: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.Hom.left; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.comp_right: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.comp_right_assoc: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.epi_right: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.Category.toCategoryStruct,CategoryTheory.CategoryStruct.toQuiver; dc CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.hom.congr_left: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.hom.congr_right: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.homMk: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.homMk': unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.homMk.congr_simp: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.homMk; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.hom_ext: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.hom_ext_iff: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.inv_left: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.Hom.left; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.inv_left_hom_right: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.inv_right: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.isIso_hom_iff_isIso_hom_of_isIso: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.Category.toCategoryStruct,CategoryTheory.CategoryStruct.toQuiver; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.isIso_hom_iff_isIso_of_isIso: unknown inst; c -CategoryTheory.instQuiverArrow +; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.isIso_iff_isIso_of_isIso: unknown inst; c -CategoryTheory.instQuiverArrow +; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.isIso_left: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.Category.toCategoryStruct,CategoryTheory.CategoryStruct.toQuiver; dc CategoryTheory.Arrow.Hom.left; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.isIso_of_isIso_left_of_isIso_right: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.Category.toCategoryStruct,CategoryTheory.CategoryStruct.toQuiver; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.isIso_right: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.Category.toCategoryStruct,CategoryTheory.CategoryStruct.toQuiver; dc CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.leftFunc_map: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.Hom.left; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.left_hom_inv_right: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.mono_left: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.Category.toCategoryStruct,CategoryTheory.CategoryStruct.toQuiver; dc CategoryTheory.Arrow.Hom.left; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.rightFunc_map: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.squareToSnd: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.squareToSnd_left: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.squareToSnd,CategoryTheory.Arrow.Hom.left; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.squareToSnd_right: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.squareToSnd,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.square_from_iso_invert: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.square_to_iso_invert: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.w: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.w_assoc: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.w_mk: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.w_mk_assoc: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.w_mk_left: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.w_mk_left_assoc: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.w_mk_right: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Arrow.w_mk_right_assoc: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Functor.mapArrowFunctor_map_app: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.homMk; [CategoryTheory.instQuiverArrow]
+  T2   CategoryTheory.Functor.mapArrow_map: unknown inst; c -CategoryTheory.instQuiverArrow +; dc CategoryTheory.Arrow.homMk,CategoryTheory.Arrow.Hom.left,CategoryTheory.Arrow.Hom.right; [CategoryTheory.instQuiverArrow]
+  T2   HomologicalComplex.Hom.sqFrom: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow,CategoryTheory.Category.toCategoryStruct,CategoryTheory.CategoryStruct.toQuiver; [CategoryTheory.instQuiverArrow]
+  T2   HomologicalComplex.Hom.sqFrom_comp: unknown inst; c -CategoryTheory.instQuiverArrow +; dc HomologicalComplex.Hom.sqFrom; [CategoryTheory.instQuiverArrow]
+  T2   HomologicalComplex.Hom.sqFrom_id: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.CategoryStruct.toQuiver; dc HomologicalComplex.Hom.sqFrom; [CategoryTheory.instQuiverArrow]
+  T2   HomologicalComplex.Hom.sqTo: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow,CategoryTheory.Category.toCategoryStruct,CategoryTheory.CategoryStruct.toQuiver; [CategoryTheory.instQuiverArrow]
+  T2   HomologicalComplex.homotopyCofiber.mapArrowHom: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; [CategoryTheory.instQuiverArrow]
+  T2   HomologicalComplex.homotopyCofiber.mapArrowHom.congr_simp: unknown inst; c -CategoryTheory.instQuiverArrow +CategoryTheory.instCategoryArrow; dc HomologicalComplex.homotopyCofiber.mapArrowHom; [CategoryTheory.instQuiverArrow]
+  T2   HomologicalComplex.homotopyCofiber.mapArrowHom_comp: unknown inst; c -CategoryTheory.instQuiverArrow +; dc HomologicalComplex.homotopyCofiber.mapArrowHom; [CategoryTheory.instQuiverArrow]
+  T2   HomologicalComplex.homotopyCofiber.mapArrowHom_comp_assoc: unknown inst; c -CategoryTheory.instQuiverArrow +; dc HomologicalComplex.homotopyCofiber.mapArrowHom; [CategoryTheory.instQuiverArrow]
+  T2   HomotopyCategory.instAdditiveHomologicalComplexQuotientHomotopicFunctor: defeq-reducible inst; c -HomotopyCategory.instPreadditiveQuotientHomologicalComplexHomotopic +HomotopyCategory.instPreadditive; dc HomotopyCategory.instPreadditiveQuotientHomologicalComplexHomotopic
+  T2   HomotopyCategory.instPreadditiveQuotientHomologicalComplexHomotopic: defeq-reducible inst; c -CategoryTheory.Quotient.category +instCategoryHomotopyCategory

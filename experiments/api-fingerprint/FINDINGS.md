@@ -1054,6 +1054,41 @@ times each. The pairs were `aad247f928b` against itself, against 10 commits back
 * **The outputs were the same** in all nine pairs of runs on each runner: the four files, what
   was printed, and the exit code.
 
+### Statements from the base's oleans
+
+Measured 2026-11-27 on the laptop, for `OLEAN_PLAN.md` (P1 to P3; its *Results* has each
+recording in detail). `oleanProbe/oleancheck` imports the head's `Mathlib`, reads the base's
+public `.olean` of each module whose public `.olean` hash differs, and grades each constant
+against the head's: structurally (as they are, with universes renamed, with proofs erased,
+and up to the implicit arguments of constants whose types changed), then by `isDefEq`.
+
+| PR | modules | recall | noise beyond `proofs` | the check | base archives by name |
+|---|---|---|---|---|---|
+| #46072 | 9 | 0 of 0 | 0 | 0.23 s | 1.1 MB, 0.29 s |
+| #44011 | 17 | 0 of 0 | 0 | 0.52 s | 1.7 MB, 0.31 s |
+| #45277 | 140 | 78 of 78 | 1 (a binder now named) | 2.4 s | 8.4 MB, 0.56 s |
+| #45083 | 3 | 4 of 4 | 0 | 0.10 s | 0.6 MB, 0.30 s |
+| #45526 | 136 | 388 of 388 | 0 | 6.6 s | 12.5 MB, 0.66 s |
+| #46196 | 16 | 5 of 5 | 0 | 0.05 s | 1.4 MB, 0.33 s |
+
+The check excludes the import (15–20 s cold on this laptop; 0.9–1.7 s on hosted runners in
+*Why the hasher is slow*), and its peak RSS was 2.6–3.0 GB.
+
+* **Recall is complete** against the dumps' `t` and `te`, and `v` and names too.
+* **Proofs must be erased**, as the dumper's hasher erases them. `isDefEq` alone absorbed
+  #46072's 8 proofs inside definitions, but only because the base's `_proof_n` names resolved
+  to the head's constants of the same name.
+* **A public `.olean` exports theorems and unexposed definitions as axioms**; the declared kind
+  is in `privateConstKindsExt`'s entries.
+* **T2 splits by a structural flag.** #45277's 54 instance paths all compare equal with
+  instance-implicit arguments erased; #46196's 5 coercion swaps do not, and are defeq only at
+  `default`. #45526's 21 differ only in a constant that lost an argument in the PR.
+* **The public `.olean`'s hash selects every change to statements, values, attributes,
+  deprecations and names** in the six. Docstrings, module docstrings and declaration ranges are
+  exported to `.olean.server` only, and `meta` markers to `.olean.private` only.
+* **Freeing the environment at exit cost 20 s** after a cold import (#45526); the checker now
+  leaks it.
+
 ## Reference
 
 * **Test commits.** #42362 = `7bd8067d23d8` (base `df0e56f998c`); #40040 = `d390e9b73ccc`

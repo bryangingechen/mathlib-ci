@@ -1,0 +1,21 @@
+imported Mathlib in 19552 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 8 constants with changed types, 25 ms
+Mathlib.Combinatorics.Enumerative.IncidenceAlgebra: 193 base, 193 head, 2 ms: internal 102, same 91
+Mathlib.Data.FP.Basic: 111 base, 111 head, 1 ms: internal 34, same 76, t:same 1, v:differs 1
+Mathlib.Data.PNat.Defs: 76 base, 76 head, 1 ms: internal 32, same 44
+Mathlib.Data.PNat.Notation: 9 base, 9 head, 0 ms: internal 3, same 5, t:same 1, v:differs 1
+Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic: 181 base, 181 head, 1 ms: internal 7, same 174
+Mathlib.ModelTheory.Definability: 134 base, 134 head, 1 ms: internal 38, same 96
+Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol: 98 base, 98 head, 0 ms: internal 47, same 51
+Mathlib.NumberTheory.NumberField.Cyclotomic.Basic: 95 base, 95 head, 10 ms: internal 19, same 75, t:defeq-default 1
+Mathlib.NumberTheory.NumberField.House: 39 base, 39 head, 2 ms: internal 21, same 17, t:defeq-default 1
+Mathlib.NumberTheory.NumberField.InfinitePlace.Basic: 115 base, 115 head, 1 ms: internal 21, same 94
+Mathlib.NumberTheory.TsumDivisorsAntidiagonal: 20 base, 20 head, 2 ms: internal 9, same 8, t:defeq-default 3
+Mathlib.RingTheory.Localization.Defs: 186 base, 186 head, 3 ms: internal 31, same 155
+Mathlib.RingTheory.NoetherNormalization: 9 base, 9 head, 0 ms: internal 3, same 6
+Mathlib.SetTheory.Ordinal.Veblen: 185 base, 185 head, 1 ms: internal 36, same 149
+Mathlib.Tactic.Linter.NumericProjection: 3 base, 3 head, 0 ms: same 3
+Mathlib.Tactic.Translate.Reorder: 101 base, 101 head, 0 ms: internal 27, same 74
+all 16 modules, 51 ms (between modules 0 ms): internal 430, same 1118, t:defeq-default 5, t:same 2, v:differs 2
+       21.12 real         0.68 user         2.57 sys
+          2678947840  maximum resident set size

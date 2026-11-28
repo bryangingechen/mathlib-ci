@@ -12,11 +12,14 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
 * **Statements graded from the base's oleans** (2026-11-27, proposed): `OLEAN_PLAN.md`. An
   outside "constant checker" reads the merge base's oleans for only the changed modules, and
   grades each constant against the head's in the head's environment. That could replace 2b's
-  hashes, `--pp` and `semhash` as the statement comparison. **The probe is under way**
-  (2026-11-27): the checker is built (`oleanProbe/`), and on #46072 it finds the 8 proofs
-  inside definitions and nothing else, each graded `proofs`. **Next:** the other five
-  recordings, P2 and P3, then P4 with the user's yes, then the user's decision. PR 0 and 1a to
-  1c are not blocked (proposed).
+  hashes, `--pp` and `semhash` as the statement comparison. **P1 to P3 are done** on the
+  laptop (2026-11-27, `OLEAN_PLAN.md`, *Results*): recall is complete on all six recordings,
+  the noise is proofs (and one binder now named), T2 splits into instance paths, coercion swaps
+  and changed dependencies by the checker's flags, and the base's archives come by name in
+  under a second. Docstrings live in `.olean.server`, so the public hash does not select a
+  docstring-only change. **Next:** P4 on hosted runners, whose branch
+  `ci-dev/api-olean-timing` is ready locally and waits on the user's yes to push; then the
+  user's decision. PR 0 and 1a to 1c are not blocked (proposed).
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -1198,11 +1201,13 @@ What was made, briefly; the commits and the write-ups have the rest.
   recordings it runs on, and the decision and build that follow. Measured for it on
   `.worktrees/arch-master`: master's per-module `.olean.hash` list is 156 KB gzipped for 8,729
   modules.
-* **2026-11-27: the olean probe begun** (`oleanProbe/`, `OLEAN_PLAN.md`, *Results*). The
-  checker reads the base's public `.olean`s and grades each constant in the head's
-  environment. On #46072 it reports the 8 proofs inside definitions, graded `proofs`, and
-  nothing else. A public `.olean` exports theorems as axioms, so theorem-ness comes from
-  `privateConstKindsExt`.
+* **2026-11-27: the olean probe, P1 to P3** (`oleanProbe/`, `OLEAN_PLAN.md`, *Results*,
+  `FINDINGS.md`, *Statements from the base's oleans*). The checker reads the base's public
+  `.olean`s and grades each constant in the head's environment. On #46072 it reports the 8
+  proofs inside definitions, graded `proofs`, and nothing else (`bb27f78`); on all six
+  recordings recall is complete. From them: hygienic binder names compared as equal, the
+  `deps` grade, the `inst` flag, unsafe constants kept (the user), the environment leaked at
+  exit, parallel fetching, and selection from master's list alone (`hashlist.py`).
 
 ## Environment
 
@@ -1228,8 +1233,8 @@ What was made, briefly; the commits and the write-ups have the rest.
     v4.36.0), with a 2.6 GB `.lake/build` after it. Its `cache get` too used a scratchpad
     `MATHLIB_CACHE_DIR`, 232 MB.
     **Moved 2026-11-27 by the olean probe** (`oleanProbe/probe.sh`) through each probe PR's
-    base and head, with all of `Mathlib`'s oleans: a 6.7 GB `.lake/build`. Its `cache get`s
-    used a scratchpad `MATHLIB_CACHE_DIR`.
+    base and head, and left at `a055f0b5e13` (#46196's head, v4.36.0), with all of `Mathlib`'s
+    oleans in a 6.7 GB `.lake/build`. Its `cache get`s used a scratchpad `MATHLIB_CACHE_DIR`.
   * `.worktrees/arch-probe`, at this repository's root: a **mathlib4** worktree for the
     architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
     has the oleans of the probe's 14 roots' cones only, all of them already in
@@ -1254,6 +1259,9 @@ What was made, briefly; the commits and the write-ups have the rest.
     denied (publickey)": the key could not be read). The push went over HTTPS with `gh`'s
     credentials: `git -c credential.helper='!gh auth git-credential' push
     https://github.com/leanprover-community/mathlib-ci.git BRANCH`.
+  * `.worktrees/olean-timing-ci`: this repository's `ci-dev/api-olean-timing`, made
+    2026-11-27 from master `b712eb8`: the olean checker, the base's hash list and P4's timing
+    workflow. Local only, not pushed; not for merging.
   * `.worktrees/refactor-testdump`, at this repository's root: a **mathlib4** worktree made
     2026-11-21 at `079459b1486` (the test dump's commit, v4.36.0-rc2), with
     `Mathlib.Order.Bounds.Basic`'s cone of oleans, a 1.1 GB `.lake`. Its `cache get` ran with
@@ -1276,7 +1284,7 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1, v4.36.0-rc2 and v4.36.0 (built by the user's #46196 run). Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 13 GB free on 2026-11-27, during the olean probe, from 21 GB before it.
+* **Disk:** 19 GB free on 2026-11-27 after the olean probe (13 GB at its lowest), from 21 GB before it.
   Before that: 29 GB free on 2026-11-21, after PR 0's checks and `refactor-testdump`'s 1.1 GB.
   Before that: 31 GB free on 2026-11-20, after #45788's run; 37 GB before it.
   Before that: 40 GB free on 2026-11-20, after #45667's run.

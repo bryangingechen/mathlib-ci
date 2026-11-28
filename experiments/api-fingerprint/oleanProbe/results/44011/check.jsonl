@@ -1,0 +1,16 @@
+{"bm":"Mathlib.Algebra.Homology.ShortComplex.Exact","k":"def","n":"CategoryTheory.ShortComplex.Exact.leftHomologyDataOfIsLimitKernelFork","t":{"g":"same"},"v":{"g":"proofs"}}
+{"bm":"Mathlib.Algebra.Homology.ShortComplex.LeftHomology","k":"def","n":"CategoryTheory.ShortComplex.LeftHomologyData.copy","t":{"g":"same"},"v":{"g":"proofs"}}
+{"bm":"Mathlib.Algebra.Homology.ShortComplex.LeftHomology","k":"def","n":"CategoryTheory.ShortComplex.LeftHomologyData.ofIsLimitKernelFork","t":{"g":"same"},"v":{"g":"proofs"}}
+{"k":"thm","m":"Mathlib.Algebra.Homology.ShortComplex.LeftHomology","n":"CategoryTheory.Limits.Fork.ext.congr_simp","s":"new"}
+{"bm":"Mathlib.Algebra.Homology.ShortComplex.RightHomology","k":"def","n":"CategoryTheory.ShortComplex.RightHomologyMapData.op","t":{"g":"same"},"v":{"g":"proofs"}}
+{"bm":"Mathlib.Algebra.Homology.ShortComplex.RightHomology","k":"def","n":"CategoryTheory.ShortComplex.LeftHomologyMapData.op","t":{"g":"same"},"v":{"g":"proofs"}}
+{"bm":"Mathlib.Algebra.Homology.ShortComplex.RightHomology","k":"def","n":"CategoryTheory.ShortComplex.RightHomologyData.ofIsLimitKernelFork","t":{"g":"same"},"v":{"g":"proofs"}}
+{"k":"thm","m":"Mathlib.Algebra.Homology.ShortComplex.RightHomology","n":"CategoryTheory.ShortComplex.leftHomologyMap_op_assoc","s":"new"}
+{"k":"thm","m":"Mathlib.Algebra.Homology.ShortComplex.RightHomology","n":"CategoryTheory.ShortComplex.rightHomologyMap_op_assoc","s":"new"}
+{"bm":"Mathlib.Algebra.Homology.ShortComplex.SnakeLemma","k":"thm","n":"CategoryTheory.ShortComplex.SnakeInput.functorP_map","t":{"g":"proofs"}}
+{"bm":"Mathlib.Algebra.Homology.ShortComplex.SnakeLemma","k":"def","n":"CategoryTheory.ShortComplex.SnakeInput.functorP","t":{"g":"same"},"v":{"g":"proofs"}}
+{"k":"thm","m":"Mathlib.Algebra.Homology.ShortComplex.SnakeLemma","n":"CategoryTheory.ShortComplex.SnakeInput.L₀'_X₂","s":"new"}
+{"k":"thm","m":"Mathlib.Algebra.Homology.ShortComplex.SnakeLemma","n":"CategoryTheory.ShortComplex.SnakeInput.L₀'_X₃","s":"new"}
+{"k":"thm","m":"Mathlib.Algebra.Homology.ShortComplex.SnakeLemma","n":"CategoryTheory.ShortComplex.SnakeInput.L₀'_X₁","s":"new"}
+{"k":"thm","m":"Mathlib.Algebra.Homology.ShortComplex.SnakeLemma","n":"CategoryTheory.ShortComplex.SnakeInput.L₀'_g","s":"new"}
+{"k":"thm","m":"Mathlib.Algebra.Homology.ShortComplex.SnakeLemma","n":"CategoryTheory.ShortComplex.SnakeInput.L₀'_f","s":"new"}

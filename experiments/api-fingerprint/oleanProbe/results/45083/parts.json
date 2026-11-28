@@ -1,0 +1,146 @@
+{
+"Mathlib.Algebra.Order.Quantale": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Analytic.ChangeOrigin": [
+".olean.private"
+],
+"Mathlib.Analysis.BoxIntegral.UnitPartition": [
+".olean.private"
+],
+"Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unique": [
+".olean.private"
+],
+"Mathlib.Analysis.Calculus.BumpFunction.Basic": [
+".olean.private"
+],
+"Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno": [
+".olean.private"
+],
+"Mathlib.Analysis.Distribution.ContDiffMapSupportedIn": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.Distribution.SchwartzSpace.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Analysis.InnerProductSpace.Defs": [
+".olean.private"
+],
+"Mathlib.Analysis.InnerProductSpace.PiL2": [
+".olean.private"
+],
+"Mathlib.Analysis.InnerProductSpace.Positive": [
+".olean.private"
+],
+"Mathlib.Analysis.InnerProductSpace.Reproducing": [
+".olean.private"
+],
+"Mathlib.Analysis.Matrix.Order": [
+".olean.private"
+],
+"Mathlib.Analysis.Normed.Group.Hom": [
+".olean.private"
+],
+"Mathlib.Analysis.Normed.Group.Quotient": [
+".olean.private"
+],
+"Mathlib.Analysis.Normed.Lp.PiLp": [
+".olean.private"
+],
+"Mathlib.Analysis.Normed.Lp.ProdLp": [
+".olean.private"
+],
+"Mathlib.Analysis.Normed.Lp.lpSpace": [
+".olean.private"
+],
+"Mathlib.Analysis.Normed.Module.Basic": [
+".olean.private"
+],
+"Mathlib.Analysis.Normed.Module.FiniteDimension": [
+".olean.private"
+],
+"Mathlib.Analysis.Real.Sqrt": [
+".olean.private"
+],
+"Mathlib.Analysis.SpecialFunctions.Bernstein": [
+".olean.private"
+],
+"Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass": [
+".olean.private"
+],
+"Mathlib.Analysis.SpecialFunctions.Log.Basic": [
+".olean.private"
+],
+"Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber": [
+".olean.private"
+],
+"Mathlib.FieldTheory.IsRealClosed.Real": [
+".olean.private"
+],
+"Mathlib.Geometry.Manifold.Algebra.Monoid": [
+".olean.private"
+],
+"Mathlib.Geometry.Manifold.IsManifold.Basic": [
+".olean.private"
+],
+"Mathlib.MeasureTheory.Constructions.BorelSpace.Real": [
+".olean.private"
+],
+"Mathlib.MeasureTheory.Constructions.HaarToSphere": [
+".olean.private"
+],
+"Mathlib.MeasureTheory.Covering.Besicovitch": [
+".olean.private"
+],
+"Mathlib.MeasureTheory.Function.SimpleFunc": [
+".olean.private"
+],
+"Mathlib.MeasureTheory.Measure.Stieltjes": [
+".olean.private"
+],
+"Mathlib.MeasureTheory.OuterMeasure.Operations": [
+".olean.private"
+],
+"Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol": [
+".olean.private"
+],
+"Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic": [
+".olean.private"
+],
+"Mathlib.NumberTheory.Ostrowski": [
+".olean.private"
+],
+"Mathlib.NumberTheory.Padics.PadicNumbers": [
+".olean.private"
+],
+"Mathlib.Probability.ProbabilityMassFunction.Constructions": [
+".olean.private"
+],
+"Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic": [
+".olean.private"
+],
+"Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion": [
+".olean.private"
+],
+"Mathlib.Topology.ContinuousMap.Bounded.Basic": [
+".olean.private"
+],
+"Mathlib.Topology.ContinuousMap.Bounded.Normed": [
+".olean.private"
+],
+"Mathlib.Topology.ContinuousMap.CompactlySupported": [
+".olean.private"
+],
+"Mathlib.Topology.MetricSpace.GromovHausdorff": [
+".olean.private"
+],
+"Mathlib.Topology.MetricSpace.PiNat": [
+".olean.private"
+]
+}

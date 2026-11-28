@@ -1,0 +1,121 @@
+{
+"Mathlib.Algebra.Homology.DerivedCategory.HomologySequence": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.DerivedCategory.TStructure": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.HomologySequence": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.Localization": [
+".olean.private"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Ab": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Abelian": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Basic": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.ConcreteCategory": [
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Exact": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.FunctorEquivalence": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Homology": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.LeftHomology": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Limits": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.Preadditive": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.PreservesHomology": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.QuasiIso": [
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.RightHomology": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.ShortExact": [
+".olean.server"
+],
+"Mathlib.Algebra.Homology.ShortComplex.SnakeLemma": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.AlgebraicTopology.SimplicialObject.ChainHomotopy": [
+".olean.private"
+],
+"Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomologyZero": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.CategoryTheory.Abelian.LeftDerived": [
+".olean.private"
+],
+"Mathlib.CategoryTheory.Abelian.RightDerived": [
+".olean.private"
+],
+"Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree": [
+".olean",
+".olean.private",
+".olean.server"
+],
+"Mathlib.RepresentationTheory.Homological.TateCohomology.Basic": [
+".olean.private"
+]
+}

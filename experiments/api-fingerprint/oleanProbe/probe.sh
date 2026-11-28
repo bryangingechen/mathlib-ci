@@ -16,9 +16,11 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 read -r HEAD BASE < <(awk -F'\t' -v l="$LABEL" '$1 == l { print $3, $4; exit }' "$HERE/../data/case-studies/index.tsv")
 P=$SCRATCH/$LABEL R=$HERE/results/$LABEL
 mkdir -p "$P" "$R"
-# Both sides' snapshots are kept; a rerun skips `sides.sh` if they are there and WT is at HEAD.
-if [ -f "$P/head.json" ] && [ "$(git -C "$WT" rev-parse HEAD)" = "$HEAD" ]; then
+# Both sides' snapshots are kept; a rerun reuses them, and only puts the head's oleans in WT.
+if [ -f "$P/head.json" ]; then
   echo "probe: reusing $P's snapshots" >&2
+  git -C "$WT" checkout --detach -q "$HEAD"
+  ( cd "$WT" && lake exe cache ${CACHE_REPO:+"--repo=$CACHE_REPO"} get ) >"$P/head.recache.log" 2>&1
 else
   "$HERE/sides.sh" "$WT" "$BASE" "$HEAD" "$CACHE_REPO" "$P"
 fi

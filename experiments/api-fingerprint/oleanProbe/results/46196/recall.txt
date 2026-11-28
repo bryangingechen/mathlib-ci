@@ -1,0 +1,13 @@
+== 46196: 16 modules selected, 1370 dumped; checker rows: 7 graded, 0 gone, 0 new
+recall: 5 surviving names with `t` or `te` changed; missed 0
+  `v` changed alone: 1; of them without a value grade: 0
+  names on one side of the recording: base 0, head 0; gone in the checker: 0, new in the checker: 0
+noise: 0 reported names whose `k`, `t`, `te` and `v` are equal in the recording
+  unsafe, which the dumper skips: 1: FP.ofPosRatDn (type same, value differs)
+tiers against type grades (all names with a recorded tier, copies included):
+  T2   defeq-default      5
+  T2   IsPrimitiveRoot.coe_toInteger: defeq-default key Subtype.val/3 → NumberField.RingOfIntegers.val/3; c -Int,Subalgebra,integralClosure,CommRing.toCommSemiring,CommSemiring.toSemiring,DivisionRing.toRing,Field.toDivisionRing,Int.instCommRing +NumberField.RingOfIntegers.val
+  T2   NumberField.house.exists_ne_zero_int_vec_house_le: defeq-default c -Int,Subalgebra,integralClosure,DivisionRing.toRing,Field.toCommRing,Field.toDivisionRing,Int.instCommRing,Membership.mem +NumberField.RingOfIntegers.val
+  T2   divisorsAntidiagonalFactors_eq: defeq-default c -instLTNat,instOfNatNat,LT.lt,OfNat.ofNat,Subtype.val +
+  T2   sigmaAntidiagonalEquivProd_symm_apply_fst: defeq-default c -instLTNat,instOfNatNat,LT.lt,OfNat.ofNat,Subtype.val +
+  T2   sigmaAntidiagonalEquivProd_symm_apply_snd: defeq-default c -instLTNat,instOfNatNat,LT.lt,OfNat.ofNat +
