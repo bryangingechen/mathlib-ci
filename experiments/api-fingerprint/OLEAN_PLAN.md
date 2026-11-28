@@ -1,6 +1,7 @@
 # Statements from the base's oleans: the plan
 
-**Status, 2026-11-27: proposed, not started.** Written from a discussion with the user on
+**Status, 2026-11-27: probe under way.** P1's checker is built, and #46072 is checked
+(*Results*). Written from a discussion with the user on
 2026-11-27, after someone outside this work described a "constant checker" of their own. The
 plan is to test that design on our recordings and on hosted runners first, and to build only
 once the user has read the results (*The decision*). Nothing in `ARCHITECTURE.md` changes
@@ -249,4 +250,53 @@ For the session that runs the probe:
 
 ## Results
 
-None yet.
+### The checker, as built (P1)
+
+`oleanProbe/`, a Lake package that requires nothing, built with the head's toolchain from the
+mathlib checkout (`lake --dir oleanProbe build`). `OleanCheck.lean` compares and grades;
+`Main.lean` is the executable, `oleancheck`. The scripts around it: `sides.sh` (both sides'
+oleans in one worktree, with their hashes), `select.py` (the modules whose public `.olean`
+differs, and which olean files differ, for P2), `unpack.sh` (the base's archives of those
+modules, by name, for P3), `recall.py` (the rows against a recording), `fields.py` (P2) and
+`probe.sh` (all of it, for one recording). Each recording's small outputs are in
+`oleanProbe/results/LABEL/`.
+
+What building it found:
+* **A public `.olean` exports a theorem, and a definition that is not exposed, as an axiom.**
+  The kind as declared is in `privateConstKindsExt`'s entries, which the public `.olean`
+  carries (`Lean/AddDecl.lean`, v4.36.0-rc2). The checker reads them for the base, and
+  `getOriginalConstKind?` for the head. Erasing proofs needs this: with the exported kinds, no
+  `_proof_n` counted as a theorem, and 23 of #46072's `_proof_n` read as "not defeq".
+* **The head is imported at `OLeanLevel.exported`**, and read with `setExporting true`, so that
+  both sides are the public view that a downstream `module` sees. `loadExts := false`;
+  reducibility and projections are read from the imported entries without it. Matchers are not
+  (`Match.Extension`'s state), which could matter for a statement with a `match` in it.
+* **Internal names are skipped, as the dumper skips them** (`Name.isInternalDetail`, and
+  private names): `_proof_n`, `eq_n`, `_unary`, `match_n`. They were 827 of the 1,875 base
+  constants in #46072's 9 modules. A theorem's value is not compared, and a definition's is.
+* **`leantar` now comes with the toolchain**, at `$(lean --print-prefix)/bin/leantar`. The one
+  in `~/.cache/mathlib` (0.1.17) cannot read the archives (`LTR3`).
+* **One archive by name:** master's are at `https://cache.mathlib.org/mathlib4-master/f/HASH.ltar`
+  (`Cache/Infra.lean`, `Container.master`), and a module's `HASH` is in `cache lookup`'s output.
+
+### #46072, the noise control
+
+* **Selection:** the 9 modules whose public `.olean`'s Lake hash differs, the case study's 9.
+* **Recall:** no surviving name's `t` or `te` differs, so there is nothing to miss.
+* **Noise: 8 rows, all graded `proofs`**, equal once proofs are erased. They are the case
+  study's 8: the values of `DirectSum.congrLinearEquiv`, `modelWithCornersEuclideanHalfSpace`,
+  `MeasurableEquiv.arrowCongr'`, `PerfectionMap.lift`, `ProfiniteGrp.limitCone` and its
+  `to_additive` copy, and `AddCircle.openPartialHomeomorphCoe` (the control, only renumbered);
+  and the statement of `Nat.minSqFacAux.eq_def`. Read `proofs` as "same", as the dumper's
+  hashes do, and there is no noise.
+* **Must the checker erase proofs?** Yes. Without erasing (`--no-erase --values`), `isDefEq`
+  at `reducible` accepts all 8 too, by proof irrelevance and by name. But it reads the base's
+  `foo._proof_3` as the head's constant of that name, which after a renumbering states
+  something else, so it is right here only because the names line up. Erasing is structural
+  and needs only theorem-ness.
+* **`LaurentSeries` has no row**, as predicted: its one change is an extension entry. The
+  dump's `a` catches it (P5).
+* **Cost on the laptop:** the import 17.6 s (laptop imports have been slow before, 39 s in
+  `FINDINGS.md`; hosted runners took 0.9–1.7 s), the 9 modules 0.37 s, peak RSS 2.9 GB.
+* **P3:** the 9 archives downloaded by name into an empty cache directory, 1.1 MB in 1.1 s, and
+  unpacked in 0.14 s, the same bytes as `cache get`'s.

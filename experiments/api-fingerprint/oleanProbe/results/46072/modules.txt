@@ -1,0 +1,9 @@
+Mathlib.Algebra.DirectSum.Module
+Mathlib.Data.Nat.Squarefree
+Mathlib.Geometry.Manifold.Instances.Real
+Mathlib.MeasureTheory.Constructions.Pi
+Mathlib.MeasureTheory.MeasurableSpace.Embedding
+Mathlib.RingTheory.LaurentSeries
+Mathlib.RingTheory.Perfection
+Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
+Mathlib.Topology.Instances.AddCircle.Defs

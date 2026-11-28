@@ -1,0 +1,8 @@
+== 46072: 9 modules selected, 146 dumped; checker rows: 8 graded, 0 gone, 0 new
+recall: 0 surviving names with `t` or `te` changed; missed 0
+  `v` changed alone: 0; of them without a value grade: 0
+  names on one side of the recording: base 0, head 0; gone in the checker: 0, new in the checker: 0
+noise: 8 reported names whose `k`, `t`, `te` and `v` are equal in the recording
+     7  type same, value proofs: DirectSum.congrLinearEquiv, modelWithCornersEuclideanHalfSpace, MeasurableEquiv.arrowCongr', PerfectionMap.lift, ProfiniteAddGrp.limitCone, ProfiniteGrp.limitCone …
+     1  type proofs, value None: Nat.minSqFacAux.eq_def
+tiers against type grades (all names with a recorded tier, copies included):

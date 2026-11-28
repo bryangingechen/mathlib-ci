@@ -1,0 +1,8 @@
+{"bm":"Mathlib.Algebra.DirectSum.Module","k":"def","n":"DirectSum.congrLinearEquiv","t":{"g":"same"},"v":{"g":"proofs"}}
+{"bm":"Mathlib.Data.Nat.Squarefree","k":"thm","n":"Nat.minSqFacAux.eq_def","t":{"g":"proofs"}}
+{"bm":"Mathlib.Geometry.Manifold.Instances.Real","k":"def","n":"modelWithCornersEuclideanHalfSpace","t":{"g":"same"},"v":{"g":"proofs"}}
+{"bm":"Mathlib.MeasureTheory.MeasurableSpace.Embedding","k":"def","n":"MeasurableEquiv.arrowCongr'","t":{"g":"same"},"v":{"g":"proofs"}}
+{"bm":"Mathlib.RingTheory.Perfection","k":"def","n":"PerfectionMap.lift","t":{"g":"same"},"v":{"g":"proofs"}}
+{"bm":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","k":"def","n":"ProfiniteAddGrp.limitCone","t":{"g":"same"},"v":{"g":"proofs"}}
+{"bm":"Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic","k":"def","n":"ProfiniteGrp.limitCone","t":{"g":"same"},"v":{"g":"proofs"}}
+{"bm":"Mathlib.Topology.Instances.AddCircle.Defs","k":"def","n":"AddCircle.openPartialHomeomorphCoe","t":{"g":"same"},"v":{"g":"proofs"}}

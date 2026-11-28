@@ -12,8 +12,11 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
 * **Statements graded from the base's oleans** (2026-11-27, proposed): `OLEAN_PLAN.md`. An
   outside "constant checker" reads the merge base's oleans for only the changed modules, and
   grades each constant against the head's in the head's environment. That could replace 2b's
-  hashes, `--pp` and `semhash` as the statement comparison. **Next:** the probe, P1 to P4, in
-  a fresh session. Then the user's decision. PR 0 and 1a to 1c are not blocked (proposed).
+  hashes, `--pp` and `semhash` as the statement comparison. **The probe is under way**
+  (2026-11-27): the checker is built (`oleanProbe/`), and on #46072 it finds the 8 proofs
+  inside definitions and nothing else, each graded `proofs`. **Next:** the other five
+  recordings, P2 and P3, then P4 with the user's yes, then the user's decision. PR 0 and 1a to
+  1c are not blocked (proposed).
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -1195,6 +1198,11 @@ What was made, briefly; the commits and the write-ups have the rest.
   recordings it runs on, and the decision and build that follow. Measured for it on
   `.worktrees/arch-master`: master's per-module `.olean.hash` list is 156 KB gzipped for 8,729
   modules.
+* **2026-11-27: the olean probe begun** (`oleanProbe/`, `OLEAN_PLAN.md`, *Results*). The
+  checker reads the base's public `.olean`s and grades each constant in the head's
+  environment. On #46072 it reports the 8 proofs inside definitions, graded `proofs`, and
+  nothing else. A public `.olean` exports theorems as axioms, so theorem-ness comes from
+  `privateConstKindsExt`.
 
 ## Environment
 
@@ -1219,6 +1227,9 @@ What was made, briefly; the commits and the write-ups have the rest.
     **Moved 2026-11-20 by #45788's run** to `8c0fc72502a` (#45788's head, from the fork,
     v4.36.0), with a 2.6 GB `.lake/build` after it. Its `cache get` too used a scratchpad
     `MATHLIB_CACHE_DIR`, 232 MB.
+    **Moved 2026-11-27 by the olean probe** (`oleanProbe/probe.sh`) through each probe PR's
+    base and head, with all of `Mathlib`'s oleans: a 6.7 GB `.lake/build`. Its `cache get`s
+    used a scratchpad `MATHLIB_CACHE_DIR`.
   * `.worktrees/arch-probe`, at this repository's root: a **mathlib4** worktree for the
     architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
     has the oleans of the probe's 14 roots' cones only, all of them already in
@@ -1265,7 +1276,8 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1, v4.36.0-rc2 and v4.36.0 (built by the user's #46196 run). Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 29 GB free on 2026-11-21, after PR 0's checks and `refactor-testdump`'s 1.1 GB.
+* **Disk:** 13 GB free on 2026-11-27, during the olean probe, from 21 GB before it.
+  Before that: 29 GB free on 2026-11-21, after PR 0's checks and `refactor-testdump`'s 1.1 GB.
   Before that: 31 GB free on 2026-11-20, after #45788's run; 37 GB before it.
   Before that: 40 GB free on 2026-11-20, after #45667's run.
   Before that: 42 GB free on 2026-11-20, after `.worktrees/arch-master`'s 6.9 GB; 51 GB before

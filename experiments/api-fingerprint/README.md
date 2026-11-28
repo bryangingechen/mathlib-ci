@@ -42,6 +42,7 @@ shipped. Steps 2 to 5 are to be rebuilt on the architecture plan of 2026-11-19
 | `compareApi.py` | the comparator: puts every difference between two dumps into a change class, names the shape, flags what needs a reviewer | `scripts/pr_summary/` (step 2a) |
 | `renderDelta.py` | renders the classified delta as the Markdown of the `#### Declarations diff (Lean)` section | `scripts/pr_summary/` (step 2a) |
 | `semhash/` | a small Lake package around [`semantic_hash`](https://github.com/mathlib-initiative/semantic_hash): rename-invariant statement and proof hashes. `build.sh TOOLCHAIN DEST` builds one copy per toolchain | upstreamed into `semantic_hash` (step 4) |
+| `oleanProbe/` | `OLEAN_PLAN.md`'s probe: `oleancheck` reads the base's public `.olean`s and grades each constant against the head's in the head's environment; `probe.sh WT LABEL CACHE_REPO SCRATCH` runs it on a recording, with the scripts around it. Results in `oleanProbe/results/` | probe only |
 | `entriesCheck/` | `check.sh WORKTREE [ROOT …]`: dumps two edge-case modules with and without `--entries`, and fails on any difference | this repository's smoke check |
 | `runPR.sh` | one commit end to end, against its parent or a given base: touched modules, `cache get`, build, dump both sides, compare, render | stays: records fixtures |
 | `caseStudy.sh` | any PR, open or merged, as CI would see it: its newest commit that built, against its merge base. Builds `semhash` per toolchain, reads a fork's olean cache, then runs `runPR.sh` | stays: runs case studies |

@@ -1,0 +1,13 @@
+imported Mathlib in 17621 ms (loadExts false, level Lean.OLeanLevel.exported)
+Mathlib.Algebra.DirectSum.Module: 137 base, 137 head, 7 ms: internal 37, same 99, t:same 1, v:proofs 1
+Mathlib.Data.Nat.Squarefree: 61 base, 60 head, 1 ms: internal 18, same 42, t:proofs 1
+Mathlib.Geometry.Manifold.Instances.Real: 147 base, 147 head, 2 ms: internal 70, same 76, t:same 1, v:proofs 1
+Mathlib.MeasureTheory.Constructions.Pi: 144 base, 144 head, 3 ms: internal 12, same 132
+Mathlib.MeasureTheory.MeasurableSpace.Embedding: 274 base, 274 head, 4 ms: internal 97, same 176, t:same 1, v:proofs 1
+Mathlib.RingTheory.LaurentSeries: 229 base, 229 head, 11 ms: internal 107, same 122
+Mathlib.RingTheory.Perfection: 364 base, 365 head, 5 ms: internal 236, same 127, t:same 1, v:proofs 1
+Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic: 366 base, 366 head, 32 ms: internal 214, same 150, t:same 2, v:proofs 2
+Mathlib.Topology.Instances.AddCircle.Defs: 153 base, 153 head, 4 ms: internal 36, same 116, t:same 1, v:proofs 1
+all 9 modules, 367 ms: internal 827, same 1040, t:proofs 1, t:same 7, v:proofs 7
+       19.24 real         0.80 user         2.24 sys
+          2860810240  maximum resident set size
