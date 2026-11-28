@@ -37,11 +37,17 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   links only glibc and builds reproducibly. A release asset of that size downloads in 0.25 s;
   a toolchain takes 14–19 s, cached or not. **Proposed:** the renderer is a release asset, its
   sha256 pinned beside mathlib-ci's commit, built from source only as a fallback. **Step 2,
-  the tool with names only, is detailed** (2026-11-28, *Step 2 in detail*, proposed): one Lake
+  the tool with names only, is detailed** (2026-11-28, *Step 2 in detail*): one Lake
   package on a new branch from master. It imports both environments in one process and its
   features query them directly, with no rows, comparing only the selected modules'
   declarations. It is built in three commits: the renderer, reading both sides, then the
-  engine with names. **Next:** the user's read of step 2's detail, then step 2. The
+  engine with names. **Step 2 began** the same day, on the user's "Let's continue work on the
+  plan", on `api-fingerprint/tool` (`.worktrees/api-tool`). **Its first commit is done**
+  (`f006b93`; *The renderer, in the package*): `scripts/pr_summary/apidiff/`, whose
+  `apidiff-render` writes the Python's bytes on 323 renderings (the 35 recordings, five made
+  deltas and three of all of `Mathlib`), reads the delta as untrusted, and passes `lake test`
+  at every recording's toolchain. **Next:** its second commit, reading both sides: `index`,
+  selection, fetching and the two imports. The
   renderer's release is left for later (the user, 2026-11-28); it matters only at step 3.
   Also open: the index of master's olean hashes, proposed for Cache, about 380–430 KB a commit
   compressed.
@@ -1307,6 +1313,13 @@ What was made, briefly; the commits and the write-ups have the rest.
   runners: the Python's bytes on 35 deltas and the synthetic one's hash; 1.21–1.50 s and 704 MB
   on 114 MB; a 7.1 MB binary, reproducible; a 5.3 MB release asset in 0.24–0.27 s; a toolchain in
   14–19 s from GitHub or the Actions cache alike, and the build in 2.3–3.3 s.
+* **2026-11-28: step 2 begun; the renderer in the tool's package** (`OLEAN_PLAN.md`, *The
+  renderer, in the package*). `api-fingerprint/tool` from mathlib-ci master `b712eb8`, in
+  `.worktrees/api-tool`; `f006b93` adds `scripts/pr_summary/apidiff/` with the probe's renderer
+  made whole (text, commit links, layout options) and hardened for an untrusted delta. 323 of
+  323 renderings the Python's bytes (`leanRenderCheck.py`, new), 13 hostile deltas as meant,
+  1.1–1.3 s on deltas of all of `Mathlib`, and `lake test` (72 renderings) passing at six
+  toolchains, v4.35.0-rc3 to v4.37.0-rc1.
 
 ## Environment
 
@@ -1370,6 +1383,11 @@ What was made, briefly; the commits and the write-ups have the rest.
     and `render_timing.yml` at the root, `baca404` (copies in `renderProbe/p0/`). Not for
     merging. Its run left a 7-day artifact and two Actions cache entries, the binary and an
     822 MB toolchain, which expire unused after 7 days.
+  * `.worktrees/api-tool`: this repository's `api-fingerprint/tool`, step 2 of
+    `OLEAN_PLAN.md`'s *Building, for (d)*, from master `b712eb8` (fetched 2026-11-28 over HTTPS
+    with `gh`'s credentials; the local `master` branch is behind, at `b4e1aba`). Local only.
+    Its `scripts/pr_summary/apidiff/` has an untracked `lean-toolchain` (v4.37.0-rc1), ignored,
+    for building it there; `.lake` holds that build.
   * `.worktrees/refactor-testdump`, at this repository's root: a **mathlib4** worktree made
     2026-11-21 at `079459b1486` (the test dump's commit, v4.36.0-rc2), with
     `Mathlib.Order.Bounds.Basic`'s cone of oleans, a 1.1 GB `.lake`. Its `cache get` ran with

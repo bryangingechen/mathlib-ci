@@ -70,6 +70,11 @@ tests in `tests/decls_diff/`.
 * **After changing PR 0's `declsDiff.py` or `apidiff`** (`.worktrees/api-refactor`), run
   `refactorCheck.py`: on every recording, its `declsDiff.py` must write what master's does,
   byte for byte.
+* **After changing the tool's renderer** (`.worktrees/api-tool`, `scripts/pr_summary/apidiff/`),
+  run `lake test` there and `leanRenderCheck.py` here, which builds nothing: build
+  `apidiff-render` first. It must write the core's Python's bytes on every recording and on
+  `edges`; `--large FILE` adds a delta of all of `Mathlib` (`renderProbe/p0/synth.py` writes
+  one), and `--write-tests DIR` writes `lake test`'s cases again.
 * **After changing the dumper's fields, record the test dump again.** Run the dumper with
   `--out-dir` on `Mathlib.Order.Bounds.Basic Mathlib.Order.Defs.PartialOrder` (the second for
   a structure) and copy `api.jsonl` into `tests/decls_diff/data/order-bounds-basic/`.

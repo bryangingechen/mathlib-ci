@@ -459,7 +459,8 @@ question 3 was answered. Each step's detail is written in the session that build
 2. **The tool, names only:** selection, fetching and the base view, then Explain for names, the
    delta, and its rendering as Markdown and text. This is 1a to 1c's content, ported. It is
    not wired up. It is checked against `api-fingerprint/core`'s Python on every recording
-   whose two sides' oleans are still in the cache. *Step 2 in detail* is the proposal.
+   whose two sides' oleans are still in the cache. *Step 2 in detail* is the plan. **Begun**
+   (2026-11-28): its first commit, the renderer, is done (*The renderer, in the package*).
 3. **The wiring,** the first visible step. mathlib4's `post_steps` runs the tool after the
    head's `cache get`. The posting workflow renders the new comment when the label is set,
    and always exits 0.
@@ -481,7 +482,10 @@ question 3 was answered. Each step's detail is written in the session that build
 
 ### Step 2 in detail
 
-**Proposed** (2026-11-28), for the user to confirm before it is built.
+**Proposed** (2026-11-28), for the user to confirm before it is built. The user said "Let's
+continue work on the plan" the same day, which was taken as the go-ahead, and the building
+began on `api-fingerprint/tool`, from mathlib-ci's master at `b712eb8`. The local `master` was
+behind, at `b4e1aba`.
 
 Step 2 gives one command, run in a mathlib checkout that has the head's oleans. It reads the
 base from Cache's archives or from a build directory, and finds which names are gone, new,
@@ -581,7 +585,8 @@ own. Only so is the check against the Python exact.
 **Built and checked in three commits**
 1. **The package, with the renderer moved in** from `renderProbe/`, and text added. Its
    Markdown and text equal the Python's on the 35 recordings' deltas and on the synthetic one
-   of 114 MB, with links, without, and with a low link limit.
+   of 114 MB, with links, without, and with a low link limit. **Done** (2026-11-28, `f006b93`;
+   *The renderer, in the package*).
 2. **Reading both sides:** `index`, selection, fetching and the two imports. On the six
    recordings it selects the modules `baseview.py` listed, and fetches the same archives. The
    two imports' time and memory at the private level are measured on the laptop.
@@ -638,6 +643,10 @@ archives (its scratchpad), and moved `.worktrees/api-probe` through the recordin
 **The user answered question 3 on 2026-11-28:** (d), with rendering in Lean once its cost is
 measured, and PR 0 held (*The decision*, *The answer*). *Building, for (d)* is the proposed
 order, starting with step 0, the renderer's cost.
+
+**The fourth session (2026-11-28)** began step 2 on the user's "Let's continue work on the
+plan": `.worktrees/api-tool` on `api-fingerprint/tool`, and its first commit, the renderer
+(*The renderer, in the package*), checked by `leanRenderCheck.py`.
 
 One question is open: **question 4.** The proposal is that Cache publish each master commit's
 index of olean hashes, which needs Cache's maintainers.
@@ -1146,3 +1155,62 @@ EPYC 9V74 and a Xeon 6975P-C on AWS. What each printed is in `renderProbe/p0/run
   rebuild that commit and compare the hash, so the binary is as trusted as the pinned source.
 * If the download fails, the posting workflow builds from the pinned source: 17–23 s.
 * Either way it adds under a second to the posting workflow, and keeps it free of a toolchain.
+
+### The renderer, in the package (step 2, commit 1)
+
+`f006b93` on `api-fingerprint/tool` (2026-11-28): `scripts/pr_summary/apidiff/`, a Lake package
+with no `lean-toolchain`, whose library `ApiDiffRender` imports only `Init` and `Std`.
+`apidiff-render` is 3.3 MB on macOS arm64, as the probe's 3.2 MB.
+
+* **What it adds to the probe**, to be the whole of the Python's `apidiff render`:
+  * the text format, with `--all`, and links into a commit's page (`--commit-diff`);
+  * the layout's limits as options, with Mathlib's profile's values as defaults: the
+    renderer reads nothing but the delta;
+  * every child relation (text lists `made` and the rest; Markdown, as the Python, only `sub`),
+    the files left out of a side, and all four counts;
+  * standard input (`-`), and exit codes: 1 for a delta it cannot read or render, 2 for a bad
+    command line.
+* **The delta read as untrusted**, since (d) writes it in the PR's own CI job:
+  * **JSON exactly as RFC 8259 has it.** Where JSON leaves a choice the reader makes
+    `json.loads`'s: a key given twice keeps its first place and its last value. It refuses
+    what `json.loads` takes beyond the standard (`NaN`), a lone surrogate, raw control
+    characters in strings and nesting past 512. Every byte is read through a bounds check, so
+    no input makes it panic. The probe's reader took `--1` as a number and `\x` as an escape,
+    and panicked on a truncated input.
+  * **The delta read strictly.** A missing key that the Python requires, or a value of another
+    type than it is used as, stops rendering with the key's name. A line number must be a
+    natural number, so nothing but digits reaches a URL from it.
+  * **Everything escaped.** Class titles, the shape and its count words are escaped in the
+    Markdown; the Python took them from its own code. No real delta's output changes by it.
+  * **Text made inert.** Control characters other than tab and newline print as U+FFFD, so a
+    name cannot send a terminal escape sequence.
+  * **A reference that escapes to nothing** is left out of a note. The Python's pattern would
+    match it empty between characters; the probe's loop would not have ended.
+* **The same bytes as the Python** (`leanRenderCheck.py`, new): 323 of 323 renderings. Each delta
+  was rendered seven or eight ways: text, with `--all`, Markdown without links, without a
+  commit, with links into a PR, into a commit, with `max-linked-section` at 2,000, and with
+  three items a class. The deltas:
+  * the 35 recordings', at names' fields, by the core's engine, each linked to its own PR or
+    commit;
+  * five made for it: `edges`, which reaches every path the renderers have (warnings, a folded
+    item flagged, every kind of child, renamed modules and files outside the diff, lines on the
+    base's side, names with backticks, spaces and Greek, notes to escape and cut, every cap),
+    one with keys given twice, and the three headlines no recording reaches;
+  * three of all of `Mathlib`: `synth.py`'s 114 MB one (sha256 `f122a55b…`, as before), and,
+    from #44270's head dump, an empty base (113 MB, 366,199 items) and every name in every
+    other module renamed (99 MB, 362,518 items).
+
+  13 hostile deltas rendered or were refused as meant: HTML in titles, shape and count words;
+  control characters in names and notes; twelve malformed ones, each with its message.
+* **Time and memory** on an Apple M4, three runs each, Markdown linked into a PR: 1.14–1.26 s
+  and 566–648 MB on the three large deltas; the probe took 1.05–1.57 s and 664–674 MB on the
+  synthetic one. Its stricter reader, with an index of each object's keys, made it no slower.
+* **Toolchains.** It builds, and `lake test` passes, at v4.35.0-rc3, v4.35.0-rc4,
+  v4.36.0-rc1, v4.36.0-rc2, v4.36.0 and v4.37.0-rc1: every toolchain of the recordings.
+* **`lake test`** renders the 22 cases in `test/render/`, about 190 KB, in 72 renderings: four
+  recordings (#44239, #45277, #45302, #46196), the five made deltas, `hostile-titles` and
+  12 malformed deltas. The first nine's expected output is the Python's; the rest's is the Lean
+  renderer's own, written by `leanRenderCheck.py --write-tests` and read by eye.
+* **Lake** needs the test driver named `«render-test»` in `testDriver`: a bare `render-test` is
+  "unknown".
+
