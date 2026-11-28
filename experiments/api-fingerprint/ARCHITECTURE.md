@@ -1016,14 +1016,19 @@ follows in small PRs (*The rework, in order*). The plan is written in detail now
 building is left to later sessions. PR 0 replaces the code master runs, rather than sitting
 unwired beside it; that was the recommendation the user said yes to.
 
+**Answered** by the user on 2026-11-27 (`OLEAN_PLAN.md`, *The decision*): statements are graded
+from the merge base's oleans, in the head's environment, in place of 2b's hashes, `--pp` and
+`semhash`. This plan's statements feature, and perhaps the line between Lean and Python, change
+once that plan's question 3 is decided. Until then the rest of this plan stands.
+
 **For the user:**
 
 1. *Answered: `dump.sh`.*
 2. **The core as a Lake package,** which keeps the reason behind *Why the Lean files have no
    Lake project* (*What stays compatible*).
 3. *Answered: `d` at version 2, with `dg`.*
-4. **What happens to #99 and #101** (*The rework, in order*). The order of PRs up to the
-   wiring is answered by question 8's split.
+4. *Answered on 2026-11-27: #99 and #101 can be closed at any time; 2b's hasher branch is
+   kept, for the bump path and related tooling.*
 5. **Comparers on `renamed` links.** Today nothing is compared across a rename, so a rename
    that also drops `@[simp]` or changes module says nothing about it. They are off in the
    first version, so that the output matches today's. Turning them on is a separate decision,

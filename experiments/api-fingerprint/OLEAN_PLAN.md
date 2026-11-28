@@ -3,12 +3,14 @@
 **Status, 2026-11-27: P1 to P4 done** (*Results*). Recall holds on all six recordings, the
 noise is proofs, and the base's archives come by name in under a second. On hosted runners a
 narrow or a wide PR's check takes 6–20 s and fits inside `post_steps`'s slack; checking every
-module takes 2 to 3.3 minutes, in 7.4 GB at most. **Next: the user's decision** (*The decision*).
-Written from a discussion with the user on
-2026-11-27, after someone outside this work described a "constant checker" of their own. The
-plan is to test that design on our recordings and on hosted runners first, and to build only
-once the user has read the results (*The decision*). Nothing in `ARCHITECTURE.md` changes
-until then.
+module takes 2 to 3.3 minutes, in 7.4 GB at most. **The user decided on 2026-11-27** to grade
+statements this way (*The decision*). **Open:** the line between Lean and Python (question 3,
+with its options), and an index of master's olean hashes from Cache (question 4).
+`ARCHITECTURE.md`'s statements feature changes once question 3 is decided.
+
+Written from a discussion with the user on 2026-11-27, after someone outside this work described
+a "constant checker" of their own. The plan was to test that design on our recordings and on
+hosted runners first, and to build only once the user had read the results.
 
 ## In short
 
@@ -203,34 +205,125 @@ toolchain). Until this exists, a bump PR gets today's names diff, from the dump.
 
 ## The decision
 
-For the user, after the probe:
-1. Whether statements are graded this way, in place of 2b's hashes as the statement
+Asked after the probe. **Answered by the user on 2026-11-27**, except for question 3, which is
+open, and question 4, which waits on Cache.
+
+1. **Statements are graded this way** (the user: yes), in place of 2b's hashes as the statement
    comparison, of `--pp` (step 3) and of `semhash` (step 4).
-2. The grades, and which of them the comment calls cosmetic.
-3. The line between Lean and Python. **Proposed:** Lean writes facts per declaration
-   (removed, added, unchanged, or changed with a grade) as a file in `post_steps`'s artifact.
-   The Python Explain stage and the rendering read it in the trusted workflow, as they read
-   the dump. The file is still untrusted data, as the dump is.
-4. Whether attributes and docstrings stay in the dump (P5).
-5. Whether the bump path is built now, or bump PRs keep the names diff for a while.
-6. What happens to 2b's hasher branch; and to #99 and #101, but only if attributes move (4).
+2. **No grade is called cosmetic.** The user asked to drop that framing, and to go back to how
+   the declaration diff was looked at before: by the parts of a declaration. Read so, which the
+   user has not yet confirmed: the checker reports facts about each part of a declaration, not
+   one grade with a verdict. The parts are its kind, its universe parameters, its statement and
+   its value. The statements feature (`ARCHITECTURE.md`, *The features*) turns those facts into
+   its classes, as the tiers did. The comment keeps its sections by part. The facts the checker
+   has now:
+   * **kind:** as declared (`privateConstKindsExt`);
+   * **universe parameters:** their number (`lp`), their names, and their declared order
+     (`uord`);
+   * **statement:**
+     * whether it is structurally equal;
+     * if not, whether the difference is confined to binder names (`bn`), binder infos
+       (`bi`), instance-implicit arguments (`inst`: T2's instance paths), the arguments of
+       constants whose own types changed (`deps`, `dc`), or proofs inside it;
+     * otherwise, the first transparency at which it is defeq, or none;
+     * the constants only one side mentions (`c`), and the head symbol `rw` keys on (`key`);
+   * **value** of a definition: the same steps.
+
+   Not yet: a telescope in another order (T3r and T3 come out not defeq, with `bi`).
+3. **The line between Lean and Python: open.** The user asked for every option before
+   deciding, and named one: Explain and rendering in Lean too, in the separate posting workflow.
+   The constraint is where things run:
+   * **`post_steps`** runs PR code. It has the head's environment, and can fetch the base's
+     oleans. Both sides' terms meet only here.
+   * **The posting workflow** is trusted, and edits the comment. It has the two dumps, but no
+     toolchain and no oleans.
+
+   The options:
+   * **(a) Facts in Lean, the rest in Python.** This was the proposal. The checker writes facts
+     per declaration into `post_steps`'s artifact. Explain, Compare and rendering stay in Python
+     in the posting workflow, as PR 0 and 1a to 1c build them. Each feature stays a Lean module
+     and a Python module. Explain pairs renames and moved meanings by the dump's hashes, unless
+     the checker also grades the candidate pairs (each removed name against the added ones).
+   * **(b) Everything after the dump in Lean, in the posting workflow** (the user's). A compiled
+     Lean tool that needs no Mathlib reads the dumps and the facts, explains, compares and
+     renders. Each feature is one Lean module, and a project runs it locally with `lake exe`.
+     The posting workflow would install a toolchain, or download a binary that this repository
+     builds. The Python of PR 0 and 1a to 1c would be ported, and its pytest tests with it.
+     It can compare nothing more than (a): there is no environment there either.
+   * **(c) Explain and Compare in Lean in `post_steps`; rendering in the posting workflow.** The
+     analysis runs in the checker's process, beside both sides' terms, so Explain can pair
+     names by grading their terms rather than by matching hashes. `post_steps` also fetches the
+     base's dump, by the same lookup as master's list. What it writes, the delta, is untrusted,
+     as the dump is: a PR can already forge its dump. The renderer escapes it as today, in
+     whichever language it is written. The analysis's time lands in `post_steps`; `declsDiff.py`
+     takes 2.1–2.5 s on all of `Mathlib`.
+   * **(d) (c), with everything from the oleans.** Names, attributes and deprecations are read
+     from the base's oleans and their extension entries too, with no base dump. Master then
+     publishes only its list. This depends on P5.
+   * **Not an option: rendering in `post_steps`.** The trusted workflow would get PR-controlled
+     Markdown to sanitise (`CI_INTEGRATION.md`, *Why Lean and Python stay separate*).
+
+   What would decide it:
+   * whether Explain should pair names by their terms, which (c) and (d) allow;
+   * what a toolchain or a binary costs in the posting workflow, for (b), which can be measured;
+   * which language the maintainers would rather keep this in.
+4. **Attributes and docstrings: from the oleans, if Cache publishes an index.** The user asked
+   whether they are in what Cache uploads for master, and if not, whether Cache could be changed
+   to upload them. They are there. Each module's archive holds three olean files and their
+   three `.hash` files (`Cache/IO.lean`, mathlib4 `5f78f9ce46f`):
+   * `.olean`: attributes, in extension entries;
+   * `.olean.server`: docstrings, module docstrings, ranges;
+   * `.olean.private`: proofs, `meta`.
+
+   What Cache does not upload is an index: each module's hashes, readable without fetching its
+   archive. Selection needs that index first. Without it, a job would fetch all 8,685 archives
+   (426 MB, 34–48 s on the runners). So, **proposed**:
+   * **The list carries all three hashes.** Then a docstring-only change selects its module
+     too, and the checker reads docstrings from `.olean.server` (P5).
+   * **Cache publishes the list,** for each master commit, beside the archives, in place of
+     `dump.sh`. It would be written by the job that uploads the archives, and served at a
+     public URL, so `post_steps` would need no `actions: read` for it. This is a change to
+     mathlib4, for Cache's maintainers.
+
+   Two things to know:
+   * **Lake's own artifact cache already uploads such mappings.** mathlib4 tries Lake's cache
+     daily in `lake_cache_shadow.yml`, and it uploads each revision's mappings, with every
+     module's three olean hashes (`ModuleOutputDescrs`, v4.37.0-rc1). But the mappings are keyed
+     by the module's input hash, not its name, so a job would need the base's source to use
+     them.
+   * **Selecting by `.olean.server` selects many more modules.** Declaration ranges are stored
+     there, so a shifted line changes it: #46196 has 16 public `.olean`s that differ, and up to
+     857 server or private (P2). Their archives are small, and for those modules the checker
+     would read only the docstrings.
+5. **The bump path is planned, and not built now** (the user). Until it is, a bump PR gets
+   today's names diff.
+6. **2b's hasher branch is kept,** for the bump path and related tooling (the user). #99 and
+   #101 can be closed at any time.
+
+Also answered by the user on 2026-11-27:
+* **No cap on the modules checked.** A wide PR is checked in full. How the comment shows a huge
+  diff needs thought, in the rendering.
+* **The remote branches stay:** `ci-dev/api-olean-timing` and `ci-dev/api-refactor-timing`.
 
 **Not blocked, proposed:** PR 0 and 1a to 1c. Names come from the dump either way. PR 0's
-analysis and rendering would read the facts file as one more input, and its `dump.sh` is
-where master's hash list would be written.
+analysis and rendering would read the facts file as one more input. Whether that holds under
+(b), (c) or (d) of question 3 is part of that decision.
 
 ## Building, after the decision
 
 A sketch. Each step is a PR of its own, in this order, with details written once the probe is
 in:
-1. **Master publishes the hash list,** with archive names, from `dump.sh`. It comes first
-   because a PR can use it only once its merge base has it, as with step 1's `api.jsonl`.
+1. **Master publishes the hash list,** with archive names and all three olean hashes: from
+   Cache if its maintainers agree, or else from `dump.sh` (question 4). It comes first because
+   a PR can use it only once its merge base has it, as with step 1's `api.jsonl`.
 2. **The checker:** a Lake package here beside `apidump/`, run in `post_steps` after the
-   dump. It writes the facts file. `post_steps` then needs `actions: read`, to fetch the
-   merge base's list (the lookup `CI_INTEGRATION.md`, *Cost*, proposed for `--pp`).
-3. **The statements feature** in `apidiff/`, reading the facts file.
-4. **Its rendering.**
-5. **The bump path** (P6).
+   dump. It writes the facts file. If the list is `dump.sh`'s, `post_steps` then needs
+   `actions: read`, to fetch the merge base's list (the lookup `CI_INTEGRATION.md`, *Cost*,
+   proposed for `--pp`).
+3. **The statements feature,** reading the facts file; where it runs, and in which language,
+   is question 3.
+4. **Its rendering,** including how a huge diff is shown: no cap limits what is checked.
+5. **The bump path** (P6): planned, and built after the rest.
 
 **Tests:**
 * Unit tests build small base and head modules from source at the current toolchain, as
@@ -252,15 +345,20 @@ user asked. With the user's yes it committed the timing branch's files as `f7d93
 change from `p4/olean_timing.yml` as first kept: steps are timed with `awk`, not `bc`, which the
 runner image may lack. The branch is still on the remote.
 
-**Next: the user's decision** (*The decision*), before anything is built. Suggested answers so
-far:
-* Questions 2 and 4, from P1 to P3: cosmetic are `same`, `universe-names`, `proofs` and instance
-  paths (`inst`); `binder-names`, `defeq-default` and `deps` are shown with what they mean;
-  docstrings stay in the dump unless master's list carries `.olean.server`'s hash too.
-* Cost, from P4: run the checker after the dump in `post_steps`'s background chain. A narrow or a
-  wide PR then adds nothing to the job's time. A PR that selects thousands of modules adds up to
-  about 2.7 minutes. A cap on the modules selected, past which the comment keeps today's names
-  diff, would bound that. The user would choose the cap.
+**The user answered *The decision* the same day:**
+* statements are graded this way;
+* no grade is called cosmetic;
+* the bump path is planned, and not built now;
+* no cap on the modules checked;
+* the branches are kept.
+
+Two questions are open:
+* **Question 3, the line between Lean and Python.** The user wants every option laid out before
+  deciding; they are (a) to (d) there.
+* **Question 4.** The proposal is that Cache publish each master commit's index of olean hashes,
+  which needs Cache's maintainers.
+
+Nothing is built until question 3 is decided.
 
 ## Results
 

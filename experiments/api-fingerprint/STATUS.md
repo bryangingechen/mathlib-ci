@@ -20,8 +20,10 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   docstring-only change. **P4 is done** on hosted runners (2026-11-27, *Cost on hosted
   runners*). A narrow or a wide PR's check took 6–20 s, building included, and would end inside
   `post_steps`'s slack. Every module selected took 2 to 3.3 minutes, in 7.4 GB at most.
-  **Next:** the user's decision (`OLEAN_PLAN.md`, *The decision*, and *Starting* for the
-  suggested answers). PR 0 and 1a to 1c are not blocked (proposed).
+  **The user decided** the same day to grade statements this way (*Answered by the user on
+  2026-11-27*). **Next:** the line between Lean and Python, options (a) to (d) in *The
+  decision*'s question 3, which may change PR 0 and 1a to 1c; and an index of master's olean
+  hashes, proposed for Cache.
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -84,6 +86,26 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
+
+## Answered by the user on 2026-11-27
+
+After the olean probe (`OLEAN_PLAN.md`, *The decision*, which has each answer in full):
+* **Statements are graded from the base's oleans,** in place of 2b's hashes, `--pp` and
+  `semhash`.
+* **No grade is called cosmetic.** The checker's results are read as facts about each part of
+  a declaration, as the declaration diff was looked at before (that reading is not yet
+  confirmed by the user).
+* **The line between Lean and Python is open.** The user asked for every option first, and
+  named one: Explain and rendering in Lean, in the posting workflow. Four are written up, (a)
+  to (d).
+* **Attributes and docstrings:** the user asked whether Cache's uploads hold them, or could.
+  They do: each archive holds all three olean files and their hashes. What is missing is an
+  index of those hashes per master commit. **Proposed:** Cache publishes it.
+* **The bump path** is planned, and not built now.
+* **2b's hasher branch is kept,** for the bump path and related tooling. #99 and #101 can be
+  closed at any time.
+* **No cap** on the modules checked; the rendering must handle a huge diff.
+* **The remote branches stay:** `ci-dev/api-olean-timing`, `ci-dev/api-refactor-timing`.
 
 ## Answered by the user on 2026-11-21
 
@@ -1264,14 +1286,14 @@ What was made, briefly; the commits and the write-ups have the rest.
     Local only. Its `apidump/.lake` holds the package built on v4.37.0-rc1.
   * `.worktrees/refactor-timing-ci`: this repository's `ci-dev/api-refactor-timing`, pushed
     2026-11-24 with the user's yes: PR 0's tip with its timing workflow, `432da53`. Not for
-    merging; delete it once the user agrees. On 2026-11-24 SSH to GitHub failed ("Permission
+    merging; kept, as the user asked on 2026-11-27. On 2026-11-24 SSH to GitHub failed ("Permission
     denied (publickey)": the key could not be read). The push went over HTTPS with `gh`'s
     credentials: `git -c credential.helper='!gh auth git-credential' push
     https://github.com/leanprover-community/mathlib-ci.git BRANCH`.
   * `.worktrees/olean-timing-ci`: this repository's `ci-dev/api-olean-timing`, made
     2026-11-27 from master `b712eb8`, pushed 2026-11-27 with the user's yes: the olean checker,
     the base's hash list and P4's timing workflow, `f7d9363` (copies in `oleanProbe/` and
-    `oleanProbe/p4/`). Not for merging; delete it once the user agrees.
+    `oleanProbe/p4/`). Not for merging; kept, as the user asked on 2026-11-27.
   * `.worktrees/refactor-testdump`, at this repository's root: a **mathlib4** worktree made
     2026-11-21 at `079459b1486` (the test dump's commit, v4.36.0-rc2), with
     `Mathlib.Order.Bounds.Basic`'s cone of oleans, a 1.1 GB `.lake`. Its `cache get` ran with
