@@ -625,6 +625,13 @@ Not in the rollout yet. Several are maintainer calls rather than tool decisions.
 
 ### Why Lean and Python stay separate
 
+**Superseded in part on 2026-11-28** (`OLEAN_PLAN.md`, question 3). *Where the data is* no
+longer holds. The dump job can import the base's environment too, as the base view, from the
+head's build and the base's archives of the modules whose olean files differ, with no second
+build. So the comparison moves into `post_steps`, in Lean. *Trust* still holds, and is kept: what
+`post_steps` writes is untrusted data, and the posting workflow renders it with mathlib-ci's own
+code, now a Lean binary. The reasoning below is kept as it was written.
+
 **Where the data is.** Only Lean can read a Lean environment, and only the dump job has one:
 the PR's oleans, at the PR's toolchain. The comparison needs both sides, and they first meet in
 the comparison workflow, which has the two artifacts but no toolchain and no oleans. Comparing

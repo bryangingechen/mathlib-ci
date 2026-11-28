@@ -8,10 +8,11 @@ statements this way (*The decision*). **P5 found (d) possible.** The base's whol
 imports from the head's build and the base's archives of the modules whose olean files differ
 (*The base view*). The dumper run on it gave the six recordings' base dumps, and on #44270 the
 real base's dump of all of `Mathlib`, every field but `src`. A guard by type says when an
-extension's entries cannot be decoded with the head's types (*The guard*). **Open:** the line
-between Lean and Python (question 3), for the user, now that (d) is possible; and an index of
-master's olean hashes from Cache (question 4), about 380–430 KB a commit compressed.
-`ARCHITECTURE.md`'s statements feature changes once question 3 is decided.
+extension's entries cannot be decoded with the head's types (*The guard*). **The user decided
+on 2026-11-28** (question 3): **(d)**, one Lean tool that reads both sides from the oleans; its
+rendering in Lean too, once a binary's cost in the posting workflow is measured; and PR 0 held.
+*Building, for (d)* is the proposed order. **Open:** an index of master's olean hashes from
+Cache (question 4), about 380–430 KB a commit compressed.
 
 Written from a discussion with the user on 2026-11-27, after someone outside this work described
 a "constant checker" of their own. The plan was to test that design on our recordings and on
@@ -220,8 +221,8 @@ toolchain). Until this exists, a bump PR gets today's names diff, from the dump.
 
 ## The decision
 
-Asked after the probe. **Answered by the user on 2026-11-27**, except for question 3, which is
-open, and question 4, which waits on Cache.
+Asked after the probe. **Answered by the user on 2026-11-27**, except for question 3, answered
+on 2026-11-28, and question 4, which waits on Cache.
 
 1. **Statements are graded this way** (the user: yes), in place of 2b's hashes as the statement
    comparison, of `--pp` (step 3) and of `semhash` (step 4).
@@ -245,7 +246,8 @@ open, and question 4, which waits on Cache.
    * **value** of a definition: the same steps.
 
    Not yet: a telescope in another order (T3r and T3 come out not defeq, with `bi`).
-3. **The line between Lean and Python: open.** The user asked for every option before
+3. **The line between Lean and Python: (d)** (the user, 2026-11-28; *The answer*, at the end
+   of this question). The user asked for every option before
    deciding, and named one: Explain and rendering in Lean too, in the separate posting workflow.
    The constraint is where things run:
    * **`post_steps`** runs PR code. It has the head's environment, and can fetch the base's
@@ -319,6 +321,16 @@ open, and question 4, which waits on Cache.
      Python, once it lands. PR 0 could still ship first, as the interim.
    * **Rendering is a smaller question of its own.** A Lean renderer keeps one tool, but then
      the posting workflow needs a toolchain or a binary to run it; that cost is to be measured.
+
+   **The answer** (the user, 2026-11-28), asked as three questions:
+   * **(d).** One Lean tool explains and compares both environments in `post_steps`, from the
+     head's build and the base view, and the same tool runs locally with only what Cache
+     serves.
+   * **Rendering in Lean, measured first.** The posting workflow runs the renderer as a binary
+     that mathlib-ci builds. Its size and setup time on hosted runners are measured before it is
+     built on (*Building, for (d)*, step 0).
+   * **PR 0 is held.** Maintainers are not asked to review Python that (d) replaces. Its branch
+     is kept, and it opens only if (d) stalls, for example on Cache's index.
 4. **Attributes and docstrings: from the oleans, if Cache publishes an index.** The user asked
    whether they are in what Cache uploads for master, and if not, whether Cache could be changed
    to upload them. They are there. Each module's archive holds three olean files and their
@@ -376,31 +388,85 @@ Also answered by the user on 2026-11-27:
   diff needs thought, in the rendering.
 * **The remote branches stay:** `ci-dev/api-olean-timing` and `ci-dev/api-refactor-timing`.
 
-**Not blocked, proposed:** PR 0 and 1a to 1c. Names come from the dump either way. PR 0's
-analysis and rendering would read the facts file as one more input. Whether that holds under
-(b), (c) or (d) of question 3 is part of that decision.
+**PR 0 and 1a to 1c, after the answer:** PR 0 is held (above). 1a to 1c are not opened as
+Python. Their content, names at every field and the new comment, is ported into the Lean tool
+(*Building, for (d)*). Their Python on `api-fingerprint/core` is what the port is checked
+against.
 
-## Building, after the decision
+## Building, for (d)
 
-A sketch. Each step is a PR of its own, in this order, with details written once the probe is
-in:
-1. **Master publishes the hash list,** with archive names and all three olean hashes: from
-   Cache if its maintainers agree, or else from `dump.sh` (question 4). It comes first because
-   a PR can use it only once its merge base has it, as with step 1's `api.jsonl`.
-2. **The checker:** a Lake package here beside `apidump/`, run in `post_steps` after the
-   dump. It writes the facts file. If the list is `dump.sh`'s, `post_steps` then needs
-   `actions: read`, to fetch the merge base's list (the lookup `CI_INTEGRATION.md`, *Cost*,
-   proposed for `--pp`).
-3. **The statements feature,** reading the facts file; where it runs, and in which language,
-   is question 3.
-4. **Its rendering,** including how a huge diff is shown: no cap limits what is checked.
-5. **The bump path** (P6): planned, and built after the rest.
+**Proposed** (2026-11-28), for the user to confirm. It replaces the sketch written before
+question 3 was answered. Each step's detail is written in the session that builds it.
+
+**The shape.**
+* **One Lake package in mathlib-ci,** in place of `apidump/` and the Python `apidiff/`.
+  * **In `post_steps`** it selects the modules by the merge base's index, fetches the base's
+    archives, and imports the head's environment and the base view. Then it explains,
+    compares, and writes the delta. The delta is untrusted data, as the dump is today.
+  * **In the posting workflow** its renderer, a binary that mathlib-ci builds, reads the delta
+    alone and writes the Markdown, escaping as `renderDelta.py` does. The trust boundary stays
+    where `CI_INTEGRATION.md`, *Why Lean and Python stay separate*, puts it: rendering is
+    trusted code, run on untrusted data.
+  * **Locally,** one command in a project checkout reads Cache's index and archives (or a
+    base's build directory, as `--base-dir` does) and prints text.
+* **From `ARCHITECTURE.md`, kept:**
+  * the three stages, with the delta, versioned, between analysis and rendering;
+  * Explain then Compare, joined by links;
+  * the feature as the unit of code, now one Lean module each;
+  * the phrasebook and the profile.
+* **Changed:**
+  * the dump files stop being the interface between stages, since the dumper's readers run on
+    each environment in the analysis's own process;
+  * a feature compares from the day it lands. One tool reads both sides, so no header gate
+    waits for a merge base dumped with the feature's fields;
+  * no Python tree beside the Lean one;
+  * master publishes its index, not a dump.
+* **Mathlib's own extensions** (`x`, `al`) need Mathlib's and Batteries' types. Today a
+  `lean --run` project script reads them beside the compiled core. How that script joins the
+  tool's process is a design question for step 2. The guard by type (*The guard*) decides
+  whether their base entries are decoded.
+
+**The steps, in order:**
+
+0. **The renderer's cost in the posting workflow** (the user's "measured first"). A small Lean
+   executable that reads a large delta and writes Markdown. Measure its binary's size and what
+   it links, and on hosted runners three ways to get it: a binary downloaded from mathlib-ci,
+   a toolchain installed and the package built, and either one restored from the Actions
+   cache. No PR: a timing run on a `ci-dev/…` branch, pushed with the user's yes.
+1. **Master's index** (question 4), with archive names and all three olean hashes. It comes
+   first, because a PR can use it only once its merge base has it, as with step 1's
+   `api.jsonl`. It should come from Cache if its maintainers agree. Until then there are two
+   stand-ins:
+   * master's `post_steps` writes it as an artifact. Then a PR's `post_steps` needs
+     `actions: read` to fetch the merge base's (the lookup `CI_INTEGRATION.md`, *Cost*,
+     proposed for `--pp`);
+   * there is no index. The base's archive names are computed with `cache lookup` from the
+     base's source. Every archive whose name differs from the head's is fetched, and the hashes
+     inside it are compared. On a PR that rebuilds everything that is up to 426 MB, which took
+     34–48 s to fetch and unpack in P4. Not measured as a whole.
+2. **The tool, names only:** selection, fetching, the base view and the guard, then Explain for
+   names, the delta, and its rendering as Markdown and text. This is 1a to 1c's content, ported.
+   It is not wired up. It is checked against `api-fingerprint/core`'s Python
+   (`enginePortCheck.py`, `renderPortCheck.py`): the same items, notes and Markdown on every
+   recording whose two sides' oleans are still in the cache.
+3. **The wiring,** the first visible step. mathlib4's `post_steps` runs the tool after the
+   head's `cache get`. The posting workflow renders the new comment when the label is set,
+   and always exits 0.
+4. **One PR per feature,** as `ARCHITECTURE.md`, *The rework, in order*, step 5, has them:
+   deprecations, attributes, docs, modifiers with generated, translations, and statements.
+   Statements is where the checker's code lands, reporting its facts about each part of a
+   declaration (question 2).
+5. **The cleanup.** Master's dumper, `declsDiff.py`'s old section and master's dump artifact go
+   once the new comment replaces the old.
+6. **The bump path** (P6): planned, and built after the rest.
 
 **Tests:**
 * Unit tests build small base and head modules from source at the current toolchain, as
   `entriesCheck/` does, so no olean is committed.
 * The real-PR corpus is a list of master commits, each with its parent and its expected
-  facts. A scheduled job runs it again from the cache, at each commit's toolchain.
+  delta. A scheduled job runs it again from the cache, at each commit's toolchain.
+* Until the port is complete, the Python on `api-fingerprint/core`, and the prototype behind
+  it, are the reference for each feature.
 
 ## Starting
 
@@ -437,13 +503,12 @@ the guard and both environments in one process. It used the first session's snap
 archives (its scratchpad), and moved `.worktrees/api-probe` through the recordings' heads and
 #44270's two sides, then back to #46196's head.
 
-Two questions are open:
-* **Question 3, the line between Lean and Python,** for the user to decide. P5 found (d)
-  possible.
-* **Question 4.** The proposal is that Cache publish each master commit's index of olean hashes,
-  which needs Cache's maintainers.
+**The user answered question 3 on 2026-11-28:** (d), with rendering in Lean once its cost is
+measured, and PR 0 held (*The decision*, *The answer*). *Building, for (d)* is the proposed
+order, starting with step 0, the renderer's cost.
 
-Nothing is built until question 3 is decided.
+One question is open: **question 4.** The proposal is that Cache publish each master commit's
+index of olean hashes, which needs Cache's maintainers.
 
 ## Results
 

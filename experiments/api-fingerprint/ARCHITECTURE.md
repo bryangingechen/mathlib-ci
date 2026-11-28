@@ -13,6 +13,21 @@ of code, and analysis as Explain then Compare. What is marked **proposed** is st
 user to confirm. The user is happy to have mathlib-ci #99 and #101 closed or reworked
 completely, if that makes the final architecture easier to understand (2026-11-19).
 
+**Changed on 2026-11-28** (the user; `OLEAN_PLAN.md`, *The decision*, question 3). The
+analysis and the rendering move to Lean, and read both sides from the oleans: the head's
+environment and the base view, in `post_steps`, with the renderer run as a binary in the posting
+workflow. So the following no longer hold:
+* *In short*'s Python analysis and rendering, and a Lean module and a Python module per feature;
+* *Code layout*'s mirrored trees;
+* the dump files as the interface between stages, and the header gate that waits on them;
+* PR 0 and 1a to 1c as Python PRs. PR 0 is held, and 1a to 1c's content is ported into the
+  Lean tool.
+
+The stages, Explain then Compare, the feature as the unit of code, the delta, the phrasebook and
+the profile all carry over. `OLEAN_PLAN.md`, *Building, for (d)*, has the order that replaces
+*The rework, in order*. The rest of this file is the design the port follows, and the Python on
+`api-fingerprint/core` is what each step is checked against.
+
 Where the work stands is in `STATUS.md`. *Starting the implementation*, at the end, is the
 handoff to the session that builds this.
 
@@ -1020,6 +1035,11 @@ unwired beside it; that was the recommendation the user said yes to.
 from the merge base's oleans, in the head's environment, in place of 2b's hashes, `--pp` and
 `semhash`. This plan's statements feature, and perhaps the line between Lean and Python, change
 once that plan's question 3 is decided. Until then the rest of this plan stands.
+
+**Answered** by the user on 2026-11-28 (`OLEAN_PLAN.md`, question 3): (d). One Lean tool
+explains and compares both sides from the oleans, rendering is in Lean once a binary's cost in
+the posting workflow is measured, and PR 0 is held. What that changes here is at the top of this
+file.
 
 **For the user:**
 

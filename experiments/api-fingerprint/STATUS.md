@@ -7,7 +7,7 @@ in `DESIGN.md`, the evidence in `FINDINGS.md`,
 how to work on it in `DEVELOPING.md`, and each case study's story in its write-up,
 `data/case-studies/PR/README.md`.
 
-## Where it stands (2026-11-24)
+## Where it stands (2026-11-28)
 
 * **Statements graded from the base's oleans** (2026-11-27, proposed): `OLEAN_PLAN.md`. An
   outside "constant checker" reads the merge base's oleans for only the changed modules, and
@@ -28,9 +28,11 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   archives of the modules whose olean files differ. The dumper run on it gave all six
   recordings' base dumps, and on #44270 the real base's dump of all of `Mathlib`, every field
   but `src`. A guard by type (`oleancheck --guard`) withholds an extension whose entry type the
-  PR changed, as #44270 changed the translations'. **Next:** the user's decision on question 3,
-  with (d) shown possible. Also next: an index of master's olean hashes, proposed for Cache,
-  about 380–430 KB a commit compressed.
+  PR changed, as #44270 changed the translations'. **The user chose (d)** on 2026-11-28
+  (*Answered by the user on 2026-11-28*): rendering in Lean once its cost is measured, and PR 0
+  held. **Next:** `OLEAN_PLAN.md`, *Building, for (d)*, proposed: step 0, the renderer's cost
+  in the posting workflow, then master's index, then the tool with names only. Also open: the
+  index of master's olean hashes, proposed for Cache, about 380–430 KB a commit compressed.
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -53,8 +55,9 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   bytes on all 35 recordings (`refactorCheck.py`). On hosted runners (2026-11-24) `dump.sh`
   is 1.1–2.7 s faster than master's dumper, with the same bytes, and `declsDiff.py` 0.6–0.8 s
   slower and 16 MB larger, with the same outputs. A draft description is in
-  `PR0_DESCRIPTION.md`, for the user to rewrite. Next is the user's read before it opens
-  (item 0). Items 1, 1b and 2 below describe the code the rework ports and the PRs
+  `PR0_DESCRIPTION.md`, for the user to rewrite. **PR 0 is held** (the user, 2026-11-28),
+  since (d) replaces its Python; it opens only if (d) stalls. 1a to 1c are ported into the Lean
+  tool rather than opened (`OLEAN_PLAN.md`, *Building, for (d)*). Items 1, 1b and 2 below describe the code the rework ports and the PRs
   it replaces. Their own next steps (#99's review, 2b's PR, #101 marked ready, the renderer's
   PR) wait on the plan.
 * **Rollout step 1** is done: merged in mathlib-ci as `42b31a4` (#98), and its mathlib4 half,
@@ -93,6 +96,16 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
+
+## Answered by the user on 2026-11-28
+
+Question 3 of `OLEAN_PLAN.md`, *The decision*, asked as three questions (*The answer* there):
+* **(d): one Lean tool, from the oleans.** It explains and compares the head's environment and
+  the base view in `post_steps`, and runs locally with only what Cache serves. Master publishes
+  an index, not a dump.
+* **Rendering in Lean, measured first.** The posting workflow runs a binary that mathlib-ci
+  builds, once its size and setup time on hosted runners are known.
+* **PR 0 is held.** Its branch is kept, and it opens only if (d) stalls.
 
 ## Answered by the user on 2026-11-27
 
@@ -318,8 +331,9 @@ before making it. Commit each item when it is done, with this file updated in th
     rewrite before it opens. It follows #99's style, and says in a line each what the
     unused phases and slots are for. One placeholder is left: what to say about #99 and #101
     (`ARCHITECTURE.md`, question 4).
-  * **Next:** the user's read, then their yes to open it. Then the switch, 1a, 1b and 1c,
-    each with its own check.
+  * **Held** (the user, 2026-11-28): not opened, since (d) replaces its Python. The branch
+    is kept, and opens only if (d) stalls. The switch is not made, and 1a to 1c's content goes
+    into the Lean tool (`OLEAN_PLAN.md`, *Building, for (d)*).
 
 The probe, PR 1 and PR 0 are built; the switch, 1a to 1c, the wiring and the features are
 not. Until the plan is agreed,
@@ -1265,6 +1279,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   translation entries came out right by luck of layout (`p5/translationGuard.lean`). As bytes
   (`entrydiff`, new), every module with translations differed. One process held both
   environments (`p5/twoEnvs.lean`).
+* **2026-11-28: question 3 answered** (*Answered by the user on 2026-11-28*): (d), rendering in
+  Lean once measured, PR 0 held. `OLEAN_PLAN.md`'s build sketch rewritten for (d) as *Building,
+  for (d)*, proposed. `ARCHITECTURE.md` and `CI_INTEGRATION.md` say what the answer changes.
 
 ## Environment
 
