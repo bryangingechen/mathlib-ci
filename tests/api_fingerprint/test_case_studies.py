@@ -2233,6 +2233,93 @@ class Test46196:
                                "definition bodies and theorem proofs are not compared).")
 
 
+# `@[simps!]` lemmas of `Equiv.finsuppUnique` and `AddEquiv.finsuppUnique`, both deprecated.
+SIMPS_UNDEPRECATED_46828 = {
+    f"{t}.finsuppUnique_{s}" for t in ("Equiv", "AddEquiv")
+    for s in ("apply", "symm_apply_apply", "symm_apply_support_val")}
+
+
+class Test46828:
+    """`chore: delete deprecated declarations to May 2026`, at `362a38243d37`, open: 518
+    declarations deleted from 156 modules. 510 were deprecated, all in May 2026. The 8 flagged
+    were not: two `@[simp]` lemmas of a deprecated definition, which the PR's description
+    names, and 6 lemmas that `@[simps!]` made for two deprecated equivalences, which never
+    carried `deprecated`. The two definition bodies changed are noise: `unreachable!` writes
+    its source line into the body, and the PR deleted 4 lines above them
+    (`46828/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("46828")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == ("mixed: removals + statement changes + deprecation removal + "
+                             "docstring changes")
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "removed": 8, "value": 2, "dep-removed": 510, "mod-doc": 4, "aux": 1}
+        assert headline(d) == ("8 removals without deprecation; 2 definition bodies changed; "
+                               "510 deprecated declarations removed; 4 module docstring "
+                               "changes.")
+        assert names_diff(d) == (0, 519)
+
+    def test_the_eight_never_deprecated(self, d: Delta) -> None:
+        """Each is flagged. The simps lemmas' sources were deprecated, and so was the
+        definition the two `@[simp]` lemmas are about; the lemmas were not."""
+        affine = {"AffineEquiv.coe_toHomeomorphOfFiniteDimensional",
+                  "AffineEquiv.coe_toHomeomorphOfFiniteDimensional_symm"}
+        assert names_in(d, "removed") == SIMPS_UNDEPRECATED_46828 | affine
+        assert {it.name for _, it in d.warnings()} == SIMPS_UNDEPRECATED_46828 | affine
+        for n in names_in(d, "removed"):
+            assert "dep" not in d.base[n] and n not in d.head, n
+        for src in ("Equiv.finsuppUnique", "AddEquiv.finsuppUnique",
+                    "AffineEquiv.toHomeomorphOfFiniteDimensional"):
+            assert d.base[src]["dep"]["since"].startswith("2026-05") and src not in d.head
+
+    def test_every_other_removal_deprecated_in_may(self, d: Delta) -> None:
+        assert {it.since[:7] for it in d.items["dep-removed"]} == {"2026-05"}
+
+    def test_two_bodies_moved_only_their_line(self, d: Delta) -> None:
+        """`proveLE` and `proveLT` are untouched, 4 lines lower. `unreachable!`'s panic message
+        holds its line, so `v` and `pi` move while `t` and `st` hold. With the line numbers
+        zeroed, both bodies are the same term (`46828/README.md`)."""
+        assert names_in(d, "value") == {"Mathlib.Tactic.Ring.proveLE",
+                                        "Mathlib.Tactic.Ring.proveLT"}
+        sb, sh = sem_rows("46828", "base"), sem_rows("46828", "head")
+        for n in names_in(d, "value"):
+            b, h = d.base[n], d.head[n]
+            assert b["l"] - h["l"] == 4, n
+            assert b["t"] == h["t"] and b["v"] != h["v"], n
+            assert sb[n]["st"] == sh[n]["st"] and sb[n]["pi"] != sh[n]["pi"], n
+
+    def test_docstrings_and_aux(self, d: Delta) -> None:
+        """The PR deletes the section headers of 4 modules' deleted blocks, and
+        `PMF.bernoulli`, so `simp`'s congruence lemma for it is gone too."""
+        assert names_in(d, "mod-doc") == {
+            "Mathlib.Algebra.Group.Action.End", "Mathlib.Algebra.Group.End",
+            "Mathlib.Computability.Encoding", "Mathlib.LinearAlgebra.Projection"}
+        assert names_in(d, "aux") == {"PMF.bernoulli.congr_simp"}
+
+    def test_the_lean_tool_removes_the_same(self, d: Delta) -> None:
+        """`apidiff run`'s delta, names only, removes the same 518, 11 of them folded, with
+        the same `congr_simp`."""
+        tool = json.loads((CASES / "46828" / "tool.delta.json").read_text())
+        by = collections.defaultdict(set)
+        for it in tool["items"]:
+            by[it["cls"]].add(it["name"])
+        assert by["removed"] == names_in(d, "removed") | names_in(d, "dep-removed")
+        assert by["aux"] == names_in(d, "aux")
+        assert sum(1 for it in tool["items"] if it.get("under")) == 11
+        assert tool["counts"] == {"base": 368057, "head": 367538, "removed": 519, "added": 0}
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        """Both flag the 8, and neither compares `v`, so the line noise does not arise."""
+        s = step_run(CASES / "46828" / "46828", "2026-12-01", step)
+        assert {c: len(its) for c, its in s.items.items() if its} == {
+            "removed": 8, "dep-removed": 510, "mod-doc": 4, "aux": 1}
+        assert names_in(s, "removed") == names_in(delta("46828"), "removed")
+
+
 BODIES_45667 = {
     "Mathlib.Tactic.applyFunTarget", "Mathlib.Tactic.Basify.elimEntryFor?",
     "Mathlib.Tactic.Basify.opsFor", "Mathlib.Tactic.Basify.isAtom", "Lean.MVarId.casesType",

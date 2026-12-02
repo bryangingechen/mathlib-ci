@@ -1,0 +1,4043 @@
+{
+ "sha": "362a38243d379637f2889805688eb13ace5d3a72",
+ "shape": "mixed: removals + statement changes + deprecation removal + docstring changes",
+ "shape_key": "mixed",
+ "headline": "8 removals without deprecation; 2 definition bodies changed; 510 deprecated declarations removed; 4 module docstring changes.",
+ "declarations": {
+  "base": 918,
+  "head": 399
+ },
+ "classes": {
+  "dep-removed": [
+   {
+    "name": "AddAction.stabilizer_vadd_eq_stabilizer_map_conj",
+    "note": "deprecated 2026-05-26 → AddAction.stabilizer_vadd_eq_stabilizer_map_addConj",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAction.stabilizer_vadd_eq_stabilizer_map_addConj"
+    ]
+   },
+   {
+    "name": "AddAut.apply_faithfulSMul",
+    "note": "deprecated 2026-05-26 → AddAut.apply_faithfulVAdd",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.apply_faithfulVAdd"
+    ]
+   },
+   {
+    "name": "AddAut.apply_inv_self",
+    "note": "deprecated 2026-05-26 → AddAut.apply_neg_self",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.apply_neg_self"
+    ]
+   },
+   {
+    "name": "AddAut.coe_inv",
+    "note": "deprecated 2026-05-26 → AddAut.coe_neg",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.coe_neg"
+    ]
+   },
+   {
+    "name": "AddAut.coe_mul",
+    "note": "deprecated 2026-05-26 → AddAut.coe_add",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.coe_add"
+    ]
+   },
+   {
+    "name": "AddAut.coe_one",
+    "note": "deprecated 2026-05-26 → AddAut.coe_zero",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.coe_zero"
+    ]
+   },
+   {
+    "name": "AddAut.conj",
+    "note": "deprecated 2026-05-26 → AddAut.addConj",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.addConj"
+    ]
+   },
+   {
+    "name": "AddAut.conj_apply",
+    "note": "deprecated 2026-05-26 → AddAut.addConj_apply",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.addConj_apply"
+    ]
+   },
+   {
+    "name": "AddAut.conj_inv_apply",
+    "note": "deprecated 2026-05-26 → AddAut.addConj_neg_apply",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.addConj_neg_apply"
+    ]
+   },
+   {
+    "name": "AddAut.conj_symm_apply",
+    "note": "deprecated 2026-05-26 → AddAut.addConj_symm_apply",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.addConj_symm_apply"
+    ]
+   },
+   {
+    "name": "AddAut.inv_apply",
+    "note": "deprecated 2026-05-26 → AddAut.neg_apply",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.neg_apply"
+    ]
+   },
+   {
+    "name": "AddAut.inv_apply_self",
+    "note": "deprecated 2026-05-26 → AddAut.neg_apply_self",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.neg_apply_self"
+    ]
+   },
+   {
+    "name": "AddAut.inv_def",
+    "note": "deprecated 2026-05-26 → AddAut.neg_def",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.neg_def"
+    ]
+   },
+   {
+    "name": "AddAut.inv_symm",
+    "note": "deprecated 2026-05-26 → AddAut.neg_symm",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.neg_symm"
+    ]
+   },
+   {
+    "name": "AddAut.mul_apply",
+    "note": "deprecated 2026-05-26 → AddAut.add_apply",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.add_apply"
+    ]
+   },
+   {
+    "name": "AddAut.mul_def",
+    "note": "deprecated 2026-05-26 → AddAut.add_def",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.add_def"
+    ]
+   },
+   {
+    "name": "AddAut.neg_conj_apply",
+    "note": "deprecated 2026-05-26",
+    "since": "2026-05-26"
+   },
+   {
+    "name": "AddAut.one_apply",
+    "note": "deprecated 2026-05-26 → AddAut.zero_apply",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.zero_apply"
+    ]
+   },
+   {
+    "name": "AddAut.one_def",
+    "note": "deprecated 2026-05-26 → AddAut.zero_def",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.zero_def"
+    ]
+   },
+   {
+    "name": "AddAut.smul_def",
+    "note": "deprecated 2026-05-26 → AddAut.vadd_def",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.vadd_def"
+    ]
+   },
+   {
+    "name": "AddAut.symm_inv",
+    "note": "deprecated 2026-05-26 → AddAut.symm_neg",
+    "since": "2026-05-26",
+    "refs": [
+     "AddAut.symm_neg"
+    ]
+   },
+   {
+    "name": "AddEquiv.finsuppUnique",
+    "note": "deprecated 2026-05-06 → Finsupp.uniqueAddEquiv",
+    "since": "2026-05-06",
+    "refs": [
+     "Finsupp.uniqueAddEquiv"
+    ]
+   },
+   {
+    "name": "AddEquiv.finsuppUnique_symm",
+    "note": "deprecated 2026-05-06 → Finsupp.uniqueAddEquiv_symm_apply",
+    "since": "2026-05-06",
+    "refs": [
+     "Finsupp.uniqueAddEquiv_symm_apply"
+    ]
+   },
+   {
+    "name": "AddHom.injective_pi",
+    "note": "deprecated 2026-05-29 → AddHom.pi_injective",
+    "since": "2026-05-29",
+    "refs": [
+     "AddHom.pi_injective"
+    ]
+   },
+   {
+    "name": "AddMonoidHom.injective_pi",
+    "note": "deprecated 2026-05-29 → AddMonoidHom.pi_injective",
+    "since": "2026-05-29",
+    "refs": [
+     "AddMonoidHom.pi_injective"
+    ]
+   },
+   {
+    "name": "AddSubgroup.inf_eq_bot_of_coprime",
+    "note": "deprecated 2026-05-28 → AddSubgroup.disjoint_of_coprime_natCard",
+    "since": "2026-05-28",
+    "refs": [
+     "AddSubgroup.disjoint_of_coprime_natCard"
+    ]
+   },
+   {
+    "name": "AddSubgroup.isFiniteRelIndex_of_le",
+    "note": "deprecated 2026-05-09 → AddSubgroup.isFiniteRelIndex_of_le_left",
+    "since": "2026-05-09",
+    "refs": [
+     "AddSubgroup.isFiniteRelIndex_of_le_left"
+    ]
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries.map",
+    "note": "deprecated 2026-05-28",
+    "since": "2026-05-28"
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_map_subtype_le",
+    "note": "deprecated 2026-05-27",
+    "since": "2026-05-27"
+   },
+   {
+    "name": "AddSubgroup.lowerCentralSeries_one",
+    "note": "deprecated 2026-05-25 → AddSubgroup.top_lowerCentralSeries_one",
+    "since": "2026-05-25",
+    "refs": [
+     "AddSubgroup.top_lowerCentralSeries_one"
+    ]
+   },
+   {
+    "name": "AddSubgroup.mem_normalizer_iff_conj_image_eq",
+    "note": "deprecated 2026-05-12 → AddSubgroup.mem_normalizer_iff_addConj_image_eq",
+    "since": "2026-05-12",
+    "refs": [
+     "AddSubgroup.mem_normalizer_iff_addConj_image_eq"
+    ]
+   },
+   {
+    "name": "AddSubmonoid.IsUnit.Submonoid.coe_neg",
+    "note": "deprecated 2026-05-24 → IsAddUnit.addSubmonoid.coe_neg",
+    "since": "2026-05-24",
+    "refs": [
+     "IsAddUnit.addSubmonoid.coe_neg"
+    ]
+   },
+   {
+    "name": "AddTorsor.convexCombination_eq_affineCombination",
+    "note": "deprecated 2026-05-15 → AddTorsor.sConvexComb_eq_affineCombination",
+    "since": "2026-05-15",
+    "refs": [
+     "AddTorsor.sConvexComb_eq_affineCombination"
+    ]
+   },
+   {
+    "name": "AffineEquiv.toHomeomorphOfFiniteDimensional",
+    "note": "deprecated 2026-05-11 → AffineEquiv.toContinuousAffineEquiv",
+    "since": "2026-05-11",
+    "refs": [
+     "AffineEquiv.toContinuousAffineEquiv"
+    ]
+   },
+   {
+    "name": "AffineIsometry.image_intrinsicClosure",
+    "note": "deprecated 2026-05-08 → AffineIsometry.intrinsicClosure_image",
+    "since": "2026-05-08",
+    "refs": [
+     "AffineIsometry.intrinsicClosure_image"
+    ]
+   },
+   {
+    "name": "AffineIsometry.image_intrinsicFrontier",
+    "note": "deprecated 2026-05-08 → AffineIsometry.intrinsicFrontier_image",
+    "since": "2026-05-08",
+    "refs": [
+     "AffineIsometry.intrinsicFrontier_image"
+    ]
+   },
+   {
+    "name": "AffineIsometry.image_intrinsicInterior",
+    "note": "deprecated 2026-05-08 → AffineIsometry.intrinsicInterior_image",
+    "since": "2026-05-08",
+    "refs": [
+     "AffineIsometry.intrinsicInterior_image"
+    ]
+   },
+   {
+    "name": "AlgEquiv.coe_algHom",
+    "note": "deprecated 2026-05-05 → AlgEquiv.coe_toAlgHom",
+    "since": "2026-05-05",
+    "refs": [
+     "AlgEquiv.coe_toAlgHom"
+    ]
+   },
+   {
+    "name": "AlgEquiv.coe_algHom_injective",
+    "note": "deprecated 2026-05-05 → AlgEquiv.coe_toAlgHom_injective",
+    "since": "2026-05-05",
+    "refs": [
+     "AlgEquiv.coe_toAlgHom_injective"
+    ]
+   },
+   {
+    "name": "AlgEquiv.coe_algHom_ofAlgHom",
+    "note": "deprecated 2026-05-05 → AlgEquiv.toAlgHom_ofAlgHom",
+    "since": "2026-05-05",
+    "refs": [
+     "AlgEquiv.toAlgHom_ofAlgHom"
+    ]
+   },
+   {
+    "name": "AlgEquiv.coe_ringEquiv",
+    "note": "deprecated 2026-05-05 → AlgEquiv.coe_toRingEquiv",
+    "since": "2026-05-05",
+    "refs": [
+     "AlgEquiv.coe_toRingEquiv"
+    ]
+   },
+   {
+    "name": "AlgEquiv.coe_ringEquiv'",
+    "note": "deprecated 2026-05-05 → AlgEquiv.coe_toRingEquiv",
+    "since": "2026-05-05",
+    "refs": [
+     "AlgEquiv.coe_toRingEquiv"
+    ]
+   },
+   {
+    "name": "AlgEquiv.coe_ringEquiv_injective",
+    "note": "deprecated 2026-05-05 → AlgEquiv.toRingEquiv_injective",
+    "since": "2026-05-05",
+    "refs": [
+     "AlgEquiv.toRingEquiv_injective"
+    ]
+   },
+   {
+    "name": "AlgEquiv.coe_ringHom_commutes",
+    "note": "deprecated 2026-05-05 → AlgEquiv.toRingHom_toAlgHom",
+    "since": "2026-05-05",
+    "refs": [
+     "AlgEquiv.toRingHom_toAlgHom"
+    ]
+   },
+   {
+    "name": "AlgEquiv.ofAlgHom_coe_algHom",
+    "note": "deprecated 2026-05-05 → AlgEquiv.ofAlgHom_toAlgHom",
+    "since": "2026-05-05",
+    "refs": [
+     "AlgEquiv.ofAlgHom_toAlgHom"
+    ]
+   },
+   {
+    "name": "AlgHom.coe_ringHom_injective",
+    "note": "deprecated 2026-05-05 → AlgHom.toRingHom_injective",
+    "since": "2026-05-05",
+    "refs": [
+     "AlgHom.toRingHom_injective"
+    ]
+   },
+   {
+    "name": "AlgHom.coe_ringHom_mk",
+    "note": "deprecated 2026-05-05 → AlgHom.toRingHom_mk",
+    "since": "2026-05-05",
+    "refs": [
+     "AlgHom.toRingHom_mk"
+    ]
+   },
+   {
+    "name": "Algebra.IsStandardSmoothOfRelationDimension.subsingleton_kaehlerDifferential",
+    "note": "deprecated 2026-05-22 → Algebra.IsStandardSmoothOfRelativeDimension.subsingleton_kaehlerDifferential",
+    "since": "2026-05-22",
+    "refs": [
+     "Algebra.IsStandardSmoothOfRelativeDimension.subsingleton_kaehlerDifferential"
+    ]
+   },
+   {
+    "name": "Algebra.TensorProduct.Algebra.TensorProduct.commRight_symm_tmul",
+    "note": "deprecated 2026-05-24 → Algebra.TensorProduct.commRight_symm_tmul",
+    "since": "2026-05-24",
+    "refs": [
+     "Algebra.TensorProduct.commRight_symm_tmul"
+    ]
+   },
+   {
+    "name": "Algebra.mvPolynomial",
+    "note": "deprecated 2026-05-22 → Algebra.instFormallySmoothMvPolynomial",
+    "since": "2026-05-22",
+    "refs": [
+     "Algebra.instFormallySmoothMvPolynomial"
+    ]
+   },
+   {
+    "name": "AlgebraicGeometry.Scheme.smallGrothendieckTopologyOfLE",
+    "note": "deprecated 2026-05-28 → AlgebraicGeometry.Scheme.smallGrothendieckTopology",
+    "since": "2026-05-28",
+    "refs": [
+     "AlgebraicGeometry.Scheme.smallGrothendieckTopology"
+    ]
+   },
+   {
+    "name": "AlgebraicGeometry.Scheme.smallGrothendieckTopologyOfLE_eq_toGrothendieck_smallPretopology",
+    "note": "deprecated 2026-05-28 → AlgebraicGeometry.Scheme.smallGrothendieckTopology_eq_toGrothendieck_smallPretopology",
+    "since": "2026-05-28",
+    "refs": [
+     "AlgebraicGeometry.Scheme.smallGrothendieckTopology_eq_toGrothendieck_smallPretopology"
+    ]
+   },
+   {
+    "name": "AlgebraicGeometry.tilde.isUnit_algebraMap_end_basicOpen",
+    "note": "deprecated 2026-05-30 → AlgebraicGeometry.Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen",
+    "since": "2026-05-30",
+    "refs": [
+     "AlgebraicGeometry.Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen"
+    ]
+   },
+   {
+    "name": "AnalyticAt.comp_of_eq'",
+    "note": "deprecated 2026-05-18 → AnalyticAt.fun_comp_of_eq",
+    "since": "2026-05-18",
+    "refs": [
+     "AnalyticAt.fun_comp_of_eq"
+    ]
+   },
+   {
+    "name": "ArithmeticFunction.Carmichael",
+    "note": "deprecated 2026-05-06 → ArithmeticFunction.carmichael",
+    "since": "2026-05-06",
+    "refs": [
+     "ArithmeticFunction.carmichael"
+    ]
+   },
+   {
+    "name": "Associates.one_le",
+    "note": "deprecated 2026-05-07 → one_le",
+    "since": "2026-05-07",
+    "refs": [
+     "one_le"
+    ]
+   },
+   {
+    "name": "BialgHom.coe_algHom_injective",
+    "note": "deprecated 2026-05-05 → BialgHom.coe_toAlgHom_injective",
+    "since": "2026-05-05",
+    "refs": [
+     "BialgHom.coe_toAlgHom_injective"
+    ]
+   },
+   {
+    "name": "Bundle.Trivialization.Bundle.Trivialization.mdifferentiable",
+    "note": "deprecated 2026-05-24 → Bundle.Trivialization.mdifferentiable",
+    "since": "2026-05-24",
+    "refs": [
+     "Bundle.Trivialization.mdifferentiable"
+    ]
+   },
+   {
+    "name": "Cardinal.preAleph_nat",
+    "note": "deprecated 2026-05-22 → Cardinal.preAleph_natCast",
+    "since": "2026-05-22",
+    "refs": [
+     "Cardinal.preAleph_natCast"
+    ]
+   },
+   {
+    "name": "Cardinal.preBeth_succ",
+    "note": "deprecated 2026-05-26 → Cardinal.preBeth_add_one",
+    "since": "2026-05-26",
+    "refs": [
+     "Cardinal.preBeth_add_one"
+    ]
+   },
+   {
+    "name": "Cardinal.toENat_lt_one",
+    "note": "deprecated 2026-05-25 → Cardinal.toENat_eq_zero",
+    "since": "2026-05-25",
+    "refs": [
+     "Cardinal.toENat_eq_zero"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Functor.inducedTopology_coverPreserving",
+    "note": "deprecated 2026-05-28 → CategoryTheory.Functor.coverPreserving_restrictedTopology",
+    "since": "2026-05-28",
+    "refs": [
+     "CategoryTheory.Functor.coverPreserving_restrictedTopology"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Functor.mem_inducedTopology_sieves_iff",
+    "note": "deprecated 2026-05-28 → CategoryTheory.Functor.mem_restrictedTopology_iff",
+    "since": "2026-05-28",
+    "refs": [
+     "CategoryTheory.Functor.mem_restrictedTopology_iff"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Groupoid.CategoryTheory.Functor.mapVertexGroup",
+    "note": "deprecated 2026-05-24 → CategoryTheory.Functor.mapVertexGroup",
+    "since": "2026-05-24",
+    "refs": [
+     "CategoryTheory.Functor.mapVertexGroup"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Groupoid.CategoryTheory.Functor.mapVertexGroup_apply",
+    "note": "deprecated 2026-05-24 → CategoryTheory.Functor.mapVertexGroup_apply",
+    "since": "2026-05-24",
+    "refs": [
+     "CategoryTheory.Functor.mapVertexGroup_apply"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Limits.HasColimit.isoOfEquivalence_hom_π",
+    "note": "deprecated 2026-05-25 → CategoryTheory.Limits.HasColimit.ι_isoOfEquivalence_hom",
+    "since": "2026-05-25",
+    "refs": [
+     "CategoryTheory.Limits.HasColimit.ι_isoOfEquivalence_hom"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Limits.HasColimit.isoOfEquivalence_inv_π",
+    "note": "deprecated 2026-05-25 → CategoryTheory.Limits.HasColimit.ι_isoOfEquivalence_inv",
+    "since": "2026-05-25",
+    "refs": [
+     "CategoryTheory.Limits.HasColimit.ι_isoOfEquivalence_inv"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Limits.mkCofanColimit",
+    "note": "deprecated 2026-05-19 → CategoryTheory.Limits.Cofan.IsColimit.mk",
+    "since": "2026-05-19",
+    "refs": [
+     "CategoryTheory.Limits.Cofan.IsColimit.mk"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Limits.mkFanLimit",
+    "note": "deprecated 2026-05-19 → CategoryTheory.Limits.Fan.IsLimit.mk",
+    "since": "2026-05-19",
+    "refs": [
+     "CategoryTheory.Limits.Fan.IsLimit.mk"
+    ]
+   },
+   {
+    "name": "CategoryTheory.MorphismProperty.inf",
+    "note": "deprecated 2026-05-04 → CategoryTheory.MorphismProperty.RespectsIso.inf",
+    "since": "2026-05-04",
+    "refs": [
+     "CategoryTheory.MorphismProperty.RespectsIso.inf"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Precoverage.toGrothendieck_comap_eq_inducedTopology",
+    "note": "deprecated 2026-05-28 → CategoryTheory.Precoverage.toGrothendieck_comap_eq_restrictedTopology",
+    "since": "2026-05-28",
+    "refs": [
+     "CategoryTheory.Precoverage.toGrothendieck_comap_eq_restrictedTopology"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Precoverage.toGrothendieck_comap_le_inducedTopology",
+    "note": "deprecated 2026-05-28 → CategoryTheory.Precoverage.toGrothendieck_comap_le_restrictedTopology",
+    "since": "2026-05-28",
+    "refs": [
+     "CategoryTheory.Precoverage.toGrothendieck_comap_le_restrictedTopology"
+    ]
+   },
+   {
+    "name": "CategoryTheory.Sheaf.cohomologyFunctor",
+    "note": "deprecated 2026-05-05 → CategoryTheory.Sheaf.functorH",
+    "since": "2026-05-05",
+    "refs": [
+     "CategoryTheory.Sheaf.functorH"
+    ]
+   },
+   {
+    "name": "Coalgebra.Repr.ι",
+    "note": "deprecated 2026-05-31",
+    "since": "2026-05-31"
+   },
+   {
+    "name": "Computability.Encoding.Γ",
+    "note": "deprecated 2026-05-07",
+    "since": "2026-05-07"
+   },
+   {
+    "name": "Computability.FinEncoding",
+    "note": "deprecated 2026-05-07",
+    "since": "2026-05-07"
+   },
+   {
+    "name": "Computability.FinEncoding.card_le_aleph0",
+    "note": "deprecated 2026-05-07 → Computability.Encoding.card_le_aleph0",
+    "since": "2026-05-07",
+    "refs": [
+     "Computability.Encoding.card_le_aleph0"
+    ]
+   },
+   {
+    "name": "Computability.FinEncoding.toEncoding",
+    "note": "deprecated 2026-05-07",
+    "since": "2026-05-07"
+   },
+   {
+    "name": "Computability.FinEncoding.ΓFin",
+    "note": "deprecated 2026-05-07",
+    "since": "2026-05-07"
+   },
+   {
+    "name": "Computability.finEncodingBoolBool",
+    "note": "deprecated 2026-05-07 → Computability.encodingBoolBool",
+    "since": "2026-05-07",
+    "refs": [
+     "Computability.encodingBoolBool"
+    ]
+   },
+   {
+    "name": "Computability.finEncodingList",
+    "note": "deprecated 2026-05-07 → Computability.encodingList",
+    "since": "2026-05-07",
+    "refs": [
+     "Computability.encodingList"
+    ]
+   },
+   {
+    "name": "Computability.finEncodingNatBool",
+    "note": "deprecated 2026-05-07 → Computability.encodingNatBool",
+    "since": "2026-05-07",
+    "refs": [
+     "Computability.encodingNatBool"
+    ]
+   },
+   {
+    "name": "Computability.finEncodingNatΓ'",
+    "note": "deprecated 2026-05-07 → Computability.encodingNatΓ'",
+    "since": "2026-05-07",
+    "refs": [
+     "Computability.encodingNatΓ'"
+    ]
+   },
+   {
+    "name": "Computability.finEncodingPair",
+    "note": "deprecated 2026-05-07 → Computability.encodingProd",
+    "since": "2026-05-07",
+    "refs": [
+     "Computability.encodingProd"
+    ]
+   },
+   {
+    "name": "Computability.unaryFinEncodingNat",
+    "note": "deprecated 2026-05-07 → Computability.unaryEncodingNat",
+    "since": "2026-05-07",
+    "refs": [
+     "Computability.unaryEncodingNat"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.IsPositive.orthogonalProjection_comp",
+    "note": "deprecated 2026-05-05 → ContinuousLinearMap.IsPositive.orthogonalProjectionOnto_comp",
+    "since": "2026-05-05",
+    "refs": [
+     "ContinuousLinearMap.IsPositive.orthogonalProjectionOnto_comp"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.add_apply",
+    "note": "deprecated 2026-05-20 → add_apply",
+    "since": "2026-05-20",
+    "refs": [
+     "add_apply"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_add",
+    "note": "deprecated 2026-05-20 → ContinuousLinearMap.toLinearMap_add",
+    "since": "2026-05-20",
+    "refs": [
+     "ContinuousLinearMap.toLinearMap_add"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_add'",
+    "note": "deprecated 2026-05-20 → FunLike.coe_add",
+    "since": "2026-05-20",
+    "refs": [
+     "FunLike.coe_add"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_comp'",
+    "note": "deprecated 2026-05-20 → ContinuousLinearMap.coe_comp",
+    "since": "2026-05-20",
+    "refs": [
+     "ContinuousLinearMap.coe_comp"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_mul",
+    "note": "deprecated 2026-05-20 → ContinuousLinearMap.toLinearMap_mul",
+    "since": "2026-05-20",
+    "refs": [
+     "ContinuousLinearMap.toLinearMap_mul"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_mul'",
+    "note": "deprecated 2026-05-20 → FunLike.coe_mul",
+    "since": "2026-05-20",
+    "refs": [
+     "FunLike.coe_mul"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_neg",
+    "note": "deprecated 2026-05-20 → ContinuousLinearMap.toLinearMap_neg",
+    "since": "2026-05-20",
+    "refs": [
+     "ContinuousLinearMap.toLinearMap_neg"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_neg'",
+    "note": "deprecated 2026-05-20 → FunLike.coe_neg",
+    "since": "2026-05-20",
+    "refs": [
+     "FunLike.coe_neg"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_one",
+    "note": "deprecated 2026-05-20 → ContinuousLinearMap.toLinearMap_one",
+    "since": "2026-05-20",
+    "refs": [
+     "ContinuousLinearMap.toLinearMap_one"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_smul",
+    "note": "deprecated 2026-05-20 → ContinuousLinearMap.toLinearMap_smul",
+    "since": "2026-05-20",
+    "refs": [
+     "ContinuousLinearMap.toLinearMap_smul"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_smul'",
+    "note": "deprecated 2026-05-20 → FunLike.coe_smul",
+    "since": "2026-05-20",
+    "refs": [
+     "FunLike.coe_smul"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_sub",
+    "note": "deprecated 2026-05-20 → ContinuousLinearMap.toLinearMap_sub",
+    "since": "2026-05-20",
+    "refs": [
+     "ContinuousLinearMap.toLinearMap_sub"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_sub'",
+    "note": "deprecated 2026-05-20 → FunLike.coe_sub",
+    "since": "2026-05-20",
+    "refs": [
+     "FunLike.coe_sub"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_sum",
+    "note": "deprecated 2026-05-20 → ContinuousLinearMap.toLinearMap_sum",
+    "since": "2026-05-20",
+    "refs": [
+     "ContinuousLinearMap.toLinearMap_sum"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_sum'",
+    "note": "deprecated 2026-05-20 → FunLike.coe_sum",
+    "since": "2026-05-20",
+    "refs": [
+     "FunLike.coe_sum"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_zero",
+    "note": "deprecated 2026-05-20 → ContinuousLinearMap.toLinearMap_zero",
+    "since": "2026-05-20",
+    "refs": [
+     "ContinuousLinearMap.toLinearMap_zero"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.coe_zero'",
+    "note": "deprecated 2026-05-20 → FunLike.coe_zero",
+    "since": "2026-05-20",
+    "refs": [
+     "FunLike.coe_zero"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.intCast_apply",
+    "note": "deprecated 2026-05-20 → intCast_apply_eq_smul",
+    "since": "2026-05-20",
+    "refs": [
+     "intCast_apply_eq_smul"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.mul_apply",
+    "note": "deprecated 2026-05-20 → mul_apply_eq_comp",
+    "since": "2026-05-20",
+    "refs": [
+     "mul_apply_eq_comp"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.neg_apply",
+    "note": "deprecated 2026-05-20 → neg_apply",
+    "since": "2026-05-20",
+    "refs": [
+     "neg_apply"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.one_apply",
+    "note": "deprecated 2026-05-20 → one_apply_eq_self",
+    "since": "2026-05-20",
+    "refs": [
+     "one_apply_eq_self"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.ring_lmap_equiv_self",
+    "note": "deprecated 2026-05-21 → ContinuousLinearMap.toSpanSingletonLIE",
+    "since": "2026-05-21",
+    "refs": [
+     "ContinuousLinearMap.toSpanSingletonLIE"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.ring_lmap_equiv_selfₗ",
+    "note": "deprecated 2026-05-21 → ContinuousLinearMap.toSpanSingletonLE",
+    "since": "2026-05-21",
+    "refs": [
+     "ContinuousLinearMap.toSpanSingletonLE"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.smul_apply",
+    "note": "deprecated 2026-05-20 → smul_apply",
+    "since": "2026-05-20",
+    "refs": [
+     "smul_apply"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.sub_apply",
+    "note": "deprecated 2026-05-20 → sub_apply",
+    "since": "2026-05-20",
+    "refs": [
+     "sub_apply"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.sum_apply",
+    "note": "deprecated 2026-05-20 → sum_apply",
+    "since": "2026-05-20",
+    "refs": [
+     "sum_apply"
+    ]
+   },
+   {
+    "name": "ContinuousLinearMap.zero_apply",
+    "note": "deprecated 2026-05-20 → zero_apply",
+    "since": "2026-05-20",
+    "refs": [
+     "zero_apply"
+    ]
+   },
+   {
+    "name": "Convexity.ConvexSpace.convexCombination",
+    "note": "deprecated 2026-05-04 → Convexity.ConvexSpace.sConvexComb",
+    "since": "2026-05-04",
+    "refs": [
+     "Convexity.ConvexSpace.sConvexComb"
+    ]
+   },
+   {
+    "name": "Convexity.ConvexSpace.convexCombination_single",
+    "note": "deprecated 2026-05-04 → Convexity.ConvexSpace.sConvexComb_single",
+    "since": "2026-05-04",
+    "refs": [
+     "Convexity.ConvexSpace.sConvexComb_single"
+    ]
+   },
+   {
+    "name": "Convexity.IsConvexMetricSpace",
+    "note": "deprecated 2026-05-15 → Convexity.IsConvexDist",
+    "since": "2026-05-15",
+    "refs": [
+     "Convexity.IsConvexDist"
+    ]
+   },
+   {
+    "name": "Convexity.continuous_convexComboPair",
+    "note": "deprecated 2026-05-15 → Convexity.continuous_convexCombPair",
+    "since": "2026-05-15",
+    "refs": [
+     "Convexity.continuous_convexCombPair"
+    ]
+   },
+   {
+    "name": "Convexity.continuous_convexComboPair'",
+    "note": "deprecated 2026-05-15 → Convexity.continuous_convexCombPair'",
+    "since": "2026-05-15",
+    "refs": [
+     "Convexity.continuous_convexCombPair'"
+    ]
+   },
+   {
+    "name": "Convexity.convexComboPair",
+    "note": "deprecated 2026-05-15 → Convexity.convexCombPair",
+    "since": "2026-05-15",
+    "refs": [
+     "Convexity.convexCombPair"
+    ]
+   },
+   {
+    "name": "Convexity.convexComboPair_one",
+    "note": "deprecated 2026-05-15 → Convexity.convexCombPair_one",
+    "since": "2026-05-15",
+    "refs": [
+     "Convexity.convexCombPair_one"
+    ]
+   },
+   {
+    "name": "Convexity.convexComboPair_symm",
+    "note": "deprecated 2026-05-15 → Convexity.convexCombPair_same",
+    "since": "2026-05-15",
+    "refs": [
+     "Convexity.convexCombPair_same"
+    ]
+   },
+   {
+    "name": "Convexity.convexComboPair_zero",
+    "note": "deprecated 2026-05-15 → Convexity.convexCombPair_zero",
+    "since": "2026-05-15",
+    "refs": [
+     "Convexity.convexCombPair_zero"
+    ]
+   },
+   {
+    "name": "Convexity.dist_convexCombination_right_le",
+    "note": "deprecated 2026-05-15 → Convexity.dist_iConvexComb_le",
+    "since": "2026-05-15",
+    "refs": [
+     "Convexity.dist_iConvexComb_le"
+    ]
+   },
+   {
+    "name": "CuspForm.divDiscriminant",
+    "note": "deprecated 2026-05-18 → CuspForm.discriminantEquiv",
+    "since": "2026-05-18",
+    "refs": [
+     "CuspForm.discriminantEquiv"
+    ]
+   },
+   {
+    "name": "CuspForm.divDiscriminant_apply",
+    "note": "deprecated 2026-05-18 → CuspForm.discriminantEquiv_apply",
+    "since": "2026-05-18",
+    "refs": [
+     "CuspForm.discriminantEquiv_apply"
+    ]
+   },
+   {
+    "name": "DFinsupp.bot_eq_zero",
+    "note": "deprecated 2026-05-07 → bot_eq_zero",
+    "since": "2026-05-07",
+    "refs": [
+     "bot_eq_zero"
+    ]
+   },
+   {
+    "name": "DFinsupp.filter_pos_add_filter_neg",
+    "note": "deprecated 2026-05-04 → DFinsupp.filter_add_filter_not",
+    "since": "2026-05-04",
+    "refs": [
+     "DFinsupp.filter_add_filter_not"
+    ]
+   },
+   {
+    "name": "DFinsupp.support_single_ne_zero",
+    "note": "deprecated 2026-05-05 → DFinsupp.support_single",
+    "since": "2026-05-05",
+    "refs": [
+     "DFinsupp.support_single"
+    ]
+   },
+   {
+    "name": "ENNReal.max_eq_zero_iff",
+    "note": "deprecated 2026-05-07 → max_eq_zero",
+    "since": "2026-05-07",
+    "refs": [
+     "max_eq_zero"
+    ]
+   },
+   {
+    "name": "ENNReal.max_zero_left",
+    "note": "deprecated 2026-05-07 → zero_max",
+    "since": "2026-05-07",
+    "refs": [
+     "zero_max"
+    ]
+   },
+   {
+    "name": "ENNReal.max_zero_right",
+    "note": "deprecated 2026-05-07 → max_zero",
+    "since": "2026-05-07",
+    "refs": [
+     "max_zero"
+    ]
+   },
+   {
+    "name": "ENNReal.min_eq_zero_iff",
+    "note": "deprecated 2026-05-07 → min_eq_zero",
+    "since": "2026-05-07",
+    "refs": [
+     "min_eq_zero"
+    ]
+   },
+   {
+    "name": "ENat.add_one_pos",
+    "note": "deprecated 2026-05-25 → add_pos_of_right",
+    "since": "2026-05-25",
+    "refs": [
+     "add_pos_of_right"
+    ]
+   },
+   {
+    "name": "ENat.le_one_iff_eq_zero_or_eq_one",
+    "note": "deprecated 2026-05-25 → Order.le_one_iff",
+    "since": "2026-05-25",
+    "refs": [
+     "Order.le_one_iff"
+    ]
+   },
+   {
+    "name": "ENat.lt_one_iff_eq_zero",
+    "note": "deprecated 2026-05-25 → Order.lt_one_iff",
+    "since": "2026-05-25",
+    "refs": [
+     "Order.lt_one_iff"
+    ]
+   },
+   {
+    "name": "ENat.one_le_iff_ne_zero",
+    "note": "deprecated 2026-05-25 → Order.one_le_iff_ne_zero",
+    "since": "2026-05-25",
+    "refs": [
+     "Order.one_le_iff_ne_zero"
+    ]
+   },
+   {
+    "name": "ENat.succ_def",
+    "note": "deprecated 2026-05-25 → Order.succ_eq_add_one",
+    "since": "2026-05-25",
+    "refs": [
+     "Order.succ_eq_add_one"
+    ]
+   },
+   {
+    "name": "Equiv.Perm.inv_trans_self",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Equiv.Perm.mul_refl",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Equiv.Perm.mul_symm",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Equiv.Perm.one_symm",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Equiv.Perm.one_trans",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Equiv.Perm.refl_inv",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Equiv.Perm.refl_mul",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Equiv.Perm.self_trans_inv",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Equiv.Perm.symm_mul",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Equiv.Perm.trans_one",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Equiv.Set.Equiv.strictMono_setCongr",
+    "note": "deprecated 2026-05-24 → Set.strictMono_equivOfEq",
+    "since": "2026-05-24",
+    "refs": [
+     "Set.strictMono_equivOfEq"
+    ]
+   },
+   {
+    "name": "Equiv.finsuppUnique",
+    "note": "deprecated 2026-05-06 → Finsupp.uniqueEquiv",
+    "since": "2026-05-06",
+    "refs": [
+     "Finsupp.uniqueEquiv"
+    ]
+   },
+   {
+    "name": "Fiber.algEquivQuotient",
+    "note": "deprecated 2026-05-11 → Ideal.Fiber.algEquivQuotient",
+    "since": "2026-05-11",
+    "refs": [
+     "Ideal.Fiber.algEquivQuotient"
+    ]
+   },
+   {
+    "name": "Filter.Germ.Filter.Tendsto.congr_germ",
+    "note": "deprecated 2026-05-24 → Filter.Tendsto.congr_germ",
+    "since": "2026-05-24",
+    "refs": [
+     "Filter.Tendsto.congr_germ"
+    ]
+   },
+   {
+    "name": "Filter.codiscreteWithin.mono",
+    "note": "deprecated 2026-05-13 → Filter.codiscreteWithin_mono",
+    "since": "2026-05-13",
+    "refs": [
+     "Filter.codiscreteWithin_mono"
+    ]
+   },
+   {
+    "name": "Fin.bot_eq_zero",
+    "note": "deprecated 2026-05-07 → bot_eq_zero",
+    "since": "2026-05-07",
+    "refs": [
+     "bot_eq_zero"
+    ]
+   },
+   {
+    "name": "Fin.le_zero_iff'",
+    "note": "deprecated 2026-05-11",
+    "since": "2026-05-11"
+   },
+   {
+    "name": "FiniteField.expand_card",
+    "note": "deprecated 2026-05-11 → FiniteField.Polynomial.expand_card",
+    "since": "2026-05-11",
+    "refs": [
+     "FiniteField.Polynomial.expand_card"
+    ]
+   },
+   {
+    "name": "Finset.comp_inf'_eq_inf'_comp",
+    "note": "deprecated 2026-05-29 → Finset.apply_inf'_eq_inf'_comp",
+    "since": "2026-05-29",
+    "refs": [
+     "Finset.apply_inf'_eq_inf'_comp"
+    ]
+   },
+   {
+    "name": "Finset.comp_inf_eq_inf_comp",
+    "note": "deprecated 2026-05-29 → Finset.apply_inf_eq_inf_comp",
+    "since": "2026-05-29",
+    "refs": [
+     "Finset.apply_inf_eq_inf_comp"
+    ]
+   },
+   {
+    "name": "Finset.comp_inf_eq_inf_comp_of_is_total",
+    "note": "deprecated 2026-05-29 → Finset.apply_inf_eq_inf_comp_of_linearOrder",
+    "since": "2026-05-29",
+    "refs": [
+     "Finset.apply_inf_eq_inf_comp_of_linearOrder"
+    ]
+   },
+   {
+    "name": "Finset.comp_sup'_eq_sup'_comp",
+    "note": "deprecated 2026-05-29 → Finset.apply_sup'_eq_sup'_comp",
+    "since": "2026-05-29",
+    "refs": [
+     "Finset.apply_sup'_eq_sup'_comp"
+    ]
+   },
+   {
+    "name": "Finset.comp_sup_eq_sup_comp",
+    "note": "deprecated 2026-05-29 → Finset.apply_sup_eq_sup_comp",
+    "since": "2026-05-29",
+    "refs": [
+     "Finset.apply_sup_eq_sup_comp"
+    ]
+   },
+   {
+    "name": "Finset.comp_sup_eq_sup_comp_of_is_total",
+    "note": "deprecated 2026-05-29 → Finset.apply_sup_eq_sup_comp_of_linearOrder",
+    "since": "2026-05-29",
+    "refs": [
+     "Finset.apply_sup_eq_sup_comp_of_linearOrder"
+    ]
+   },
+   {
+    "name": "Finset.le_eq_subset",
+    "note": "deprecated 2026-05-24",
+    "since": "2026-05-24"
+   },
+   {
+    "name": "Finset.le_iff_subset",
+    "note": "deprecated 2026-05-24",
+    "since": "2026-05-24"
+   },
+   {
+    "name": "Finset.lt_eq_subset",
+    "note": "deprecated 2026-05-24",
+    "since": "2026-05-24"
+   },
+   {
+    "name": "Finset.lt_iff_ssubset",
+    "note": "deprecated 2026-05-24",
+    "since": "2026-05-24"
+   },
+   {
+    "name": "Finset.subset_of_le",
+    "note": "deprecated 2026-05-24",
+    "since": "2026-05-24"
+   },
+   {
+    "name": "Finset.sum_sq_le_sum_mul_sum_of_sq_eq_mul",
+    "note": "deprecated 2026-05-12 → Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul",
+    "since": "2026-05-12",
+    "refs": [
+     "Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul"
+    ]
+   },
+   {
+    "name": "Finset.toFinset_bitIndices_twoPowSum",
+    "note": "deprecated 2026-05-15 → Finset.toFinset_bitIndices_sum_two_pow",
+    "since": "2026-05-15",
+    "refs": [
+     "Finset.toFinset_bitIndices_sum_two_pow"
+    ]
+   },
+   {
+    "name": "Finset.twoPowSum_toFinset_bitIndices",
+    "note": "deprecated 2026-05-15 → Finset.sum_toFinset_bitIndices_two_pow",
+    "since": "2026-05-15",
+    "refs": [
+     "Finset.sum_toFinset_bitIndices_two_pow"
+    ]
+   },
+   {
+    "name": "Finsupp.LinearEquiv.finsuppUnique",
+    "note": "deprecated 2026-05-06 → Finsupp.uniqueLinearEquiv",
+    "since": "2026-05-06",
+    "refs": [
+     "Finsupp.uniqueLinearEquiv"
+    ]
+   },
+   {
+    "name": "Finsupp.LinearEquiv.finsuppUnique_apply",
+    "note": "deprecated 2026-05-06 → Finsupp.uniqueLinearEquiv_apply",
+    "since": "2026-05-06",
+    "refs": [
+     "Finsupp.uniqueLinearEquiv_apply"
+    ]
+   },
+   {
+    "name": "Finsupp.LinearEquiv.finsuppUnique_symm_apply",
+    "note": "deprecated 2026-05-06 → Finsupp.uniqueLinearEquiv_symm_apply",
+    "since": "2026-05-06",
+    "refs": [
+     "Finsupp.uniqueLinearEquiv_symm_apply"
+    ]
+   },
+   {
+    "name": "Finsupp.bot_eq_zero",
+    "note": "deprecated 2026-05-07 → bot_eq_zero",
+    "since": "2026-05-07",
+    "refs": [
+     "bot_eq_zero"
+    ]
+   },
+   {
+    "name": "Finsupp.filter_pos_add_filter_neg",
+    "note": "deprecated 2026-05-04 → Finsupp.filter_add_filter_not",
+    "since": "2026-05-04",
+    "refs": [
+     "Finsupp.filter_add_filter_not"
+    ]
+   },
+   {
+    "name": "Finsupp.support_single_ne_zero",
+    "note": "deprecated 2026-05-05 → Finsupp.support_single",
+    "since": "2026-05-05",
+    "refs": [
+     "Finsupp.support_single"
+    ]
+   },
+   {
+    "name": "GradedAlgHom.coe_algHom_injective",
+    "note": "deprecated 2026-05-05 → GradedAlgHom.coe_toAlgHom_injective",
+    "since": "2026-05-05",
+    "refs": [
+     "GradedAlgHom.coe_toAlgHom_injective"
+    ]
+   },
+   {
+    "name": "GradedAlgHom.coe_algHom_mk",
+    "note": "deprecated 2026-05-05 → GradedAlgHom.coe_toAlgHom_mk",
+    "since": "2026-05-05",
+    "refs": [
+     "GradedAlgHom.coe_toAlgHom_mk"
+    ]
+   },
+   {
+    "name": "GradedAlgHom.restrictScalars_coe_algHom",
+    "note": "deprecated 2026-05-05 → GradedAlgHom.restrictScalars_toAlgHom",
+    "since": "2026-05-05",
+    "refs": [
+     "GradedAlgHom.restrictScalars_toAlgHom"
+    ]
+   },
+   {
+    "name": "GradedRingHom.coe_ringHom_injective",
+    "note": "deprecated 2026-05-05 → GradedRingHom.toRingHom_injective",
+    "since": "2026-05-05",
+    "refs": [
+     "GradedRingHom.toRingHom_injective"
+    ]
+   },
+   {
+    "name": "HasSSubset.SSubset.asymm",
+    "note": "deprecated 2026-05-24 → LT.lt.asymm",
+    "since": "2026-05-24",
+    "refs": [
+     "LT.lt.asymm"
+    ]
+   },
+   {
+    "name": "HasSSubset.SSubset.false",
+    "note": "deprecated 2026-05-24 → LT.lt.false",
+    "since": "2026-05-24",
+    "refs": [
+     "LT.lt.false"
+    ]
+   },
+   {
+    "name": "HasSSubset.SSubset.lt",
+    "note": "deprecated 2026-05-24 → Set.lt_iff_ssubset",
+    "since": "2026-05-24",
+    "refs": [
+     "Set.lt_iff_ssubset"
+    ]
+   },
+   {
+    "name": "HasSSubset.SSubset.ne",
+    "note": "deprecated 2026-05-24 → LT.lt.ne",
+    "since": "2026-05-24",
+    "refs": [
+     "LT.lt.ne"
+    ]
+   },
+   {
+    "name": "HasSSubset.SSubset.ne'",
+    "note": "deprecated 2026-05-24 → LT.lt.ne'",
+    "since": "2026-05-24",
+    "refs": [
+     "LT.lt.ne'"
+    ]
+   },
+   {
+    "name": "HasSSubset.SSubset.not_subset",
+    "note": "deprecated 2026-05-24 → LT.lt.not_superset",
+    "since": "2026-05-24",
+    "refs": [
+     "LT.lt.not_superset"
+    ]
+   },
+   {
+    "name": "HasSSubset.SSubset.subset",
+    "note": "deprecated 2026-05-24 → LT.lt.subset",
+    "since": "2026-05-24",
+    "refs": [
+     "LT.lt.subset"
+    ]
+   },
+   {
+    "name": "HasSSubset.SSubset.trans",
+    "note": "deprecated 2026-05-24 → LT.lt.trans",
+    "since": "2026-05-24",
+    "refs": [
+     "LT.lt.trans"
+    ]
+   },
+   {
+    "name": "HasSSubset.SSubset.trans_eq",
+    "note": "deprecated 2026-05-24 → LT.lt.trans_eq",
+    "since": "2026-05-24",
+    "refs": [
+     "LT.lt.trans_eq"
+    ]
+   },
+   {
+    "name": "HasSSubset.SSubset.trans_subset",
+    "note": "deprecated 2026-05-24 → LT.lt.trans_subset",
+    "since": "2026-05-24",
+    "refs": [
+     "LT.lt.trans_subset"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.antisymm",
+    "note": "deprecated 2026-05-24 → LE.le.antisymm",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.antisymm"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.antisymm'",
+    "note": "deprecated 2026-05-24 → LE.le.antisymm'",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.antisymm'"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.eq_of_not_ssubset",
+    "note": "deprecated 2026-05-24 → LE.le.eq_of_not_ssubset",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.eq_of_not_ssubset"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.eq_of_not_ssuperset",
+    "note": "deprecated 2026-05-24 → LE.le.eq_of_not_ssuperset",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.eq_of_not_ssuperset"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.eq_or_ssubset",
+    "note": "deprecated 2026-05-24 → LE.le.eq_or_ssubset",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.eq_or_ssubset"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.le",
+    "note": "deprecated 2026-05-24 → Set.le_iff_subset",
+    "since": "2026-05-24",
+    "refs": [
+     "Set.le_iff_subset"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.not_ssubset",
+    "note": "deprecated 2026-05-24 → LE.le.not_ssuperset",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.not_ssuperset"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.ssubset_of_ne",
+    "note": "deprecated 2026-05-24 → LE.le.ssubset_of_ne",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.ssubset_of_ne"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.ssubset_of_not_subset",
+    "note": "deprecated 2026-05-24 → LE.le.ssubset_of_not_superset",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.ssubset_of_not_superset"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.ssubset_or_eq",
+    "note": "deprecated 2026-05-24 → LE.le.ssubset_or_eq",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.ssubset_or_eq"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.trans",
+    "note": "deprecated 2026-05-24 → LE.le.trans",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.trans"
+    ]
+   },
+   {
+    "name": "HasSubset.Subset.trans_ssubset",
+    "note": "deprecated 2026-05-24 → LE.le.trans_ssubset",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.trans_ssubset"
+    ]
+   },
+   {
+    "name": "HasSubset.subset.trans_eq",
+    "note": "deprecated 2026-05-24 → LE.le.trans_eq",
+    "since": "2026-05-24",
+    "refs": [
+     "LE.le.trans_eq"
+    ]
+   },
+   {
+    "name": "HilbertBasis.hasSum_orthogonalProjection",
+    "note": "deprecated 2026-05-05 → HilbertBasis.hasSum_orthogonalProjectionOnto",
+    "since": "2026-05-05",
+    "refs": [
+     "HilbertBasis.hasSum_orthogonalProjectionOnto"
+    ]
+   },
+   {
+    "name": "HomotopyCategory.quasiIso_eq_subcategoryAcyclic_W",
+    "note": "deprecated 2026-05-06 → HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic",
+    "since": "2026-05-06",
+    "refs": [
+     "HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic"
+    ]
+   },
+   {
+    "name": "Ideal.IntegralClosure.comap_lt_comap",
+    "note": "deprecated 2026-05-08 → Ideal.IsIntegral.under_lt_under",
+    "since": "2026-05-08",
+    "refs": [
+     "Ideal.IsIntegral.under_lt_under"
+    ]
+   },
+   {
+    "name": "Ideal.IntegralClosure.comap_ne_bot",
+    "note": "deprecated 2026-05-08 → Ideal.IsIntegral.under_ne_bot",
+    "since": "2026-05-08",
+    "refs": [
+     "Ideal.IsIntegral.under_ne_bot"
+    ]
+   },
+   {
+    "name": "Ideal.IntegralClosure.eq_bot_of_comap_eq_bot",
+    "note": "deprecated 2026-05-08 → Ideal.IsIntegral.eq_bot_of_under_eq_bot",
+    "since": "2026-05-08",
+    "refs": [
+     "Ideal.IsIntegral.eq_bot_of_under_eq_bot"
+    ]
+   },
+   {
+    "name": "Ideal.IntegralClosure.isMaximal_of_isMaximal_comap",
+    "note": "deprecated 2026-05-08 → Ideal.IsIntegral.isMaximal_of_isMaximal_under",
+    "since": "2026-05-08",
+    "refs": [
+     "Ideal.IsIntegral.isMaximal_of_isMaximal_under"
+    ]
+   },
+   {
+    "name": "Ideal.IsIntegralClosure.comap_le_comap",
+    "note": "deprecated 2026-05-08 → Ideal.IsIntegral.under_lt_under",
+    "since": "2026-05-08",
+    "refs": [
+     "Ideal.IsIntegral.under_lt_under"
+    ]
+   },
+   {
+    "name": "Ideal.IsIntegralClosure.comap_ne_bot",
+    "note": "deprecated 2026-05-08 → Ideal.IsIntegral.under_ne_bot",
+    "since": "2026-05-08",
+    "refs": [
+     "Ideal.IsIntegral.under_ne_bot"
+    ]
+   },
+   {
+    "name": "Ideal.IsIntegralClosure.eq_bot_of_comap_eq_bot",
+    "note": "deprecated 2026-05-08 → Ideal.IsIntegral.eq_bot_of_under_eq_bot",
+    "since": "2026-05-08",
+    "refs": [
+     "Ideal.IsIntegral.eq_bot_of_under_eq_bot"
+    ]
+   },
+   {
+    "name": "Ideal.IsIntegralClosure.isMaximal_of_isMaximal_comap",
+    "note": "deprecated 2026-05-08 → Ideal.IsIntegral.isMaximal_of_isMaximal_under",
+    "since": "2026-05-08",
+    "refs": [
+     "Ideal.IsIntegral.isMaximal_of_isMaximal_under"
+    ]
+   },
+   {
+    "name": "Ideal.minimalPrimes_isPrime",
+    "note": "deprecated 2026-05-08",
+    "since": "2026-05-08"
+   },
+   {
+    "name": "IsLocalRing.maximalIdeal_sq_lt",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "IsPGroup.commutative_of_card_eq_prime_sq",
+    "note": "deprecated 2026-05-26 → IsPGroup.isMulCommutative_of_card_eq_prime_sq",
+    "since": "2026-05-26",
+    "refs": [
+     "IsPGroup.isMulCommutative_of_card_eq_prime_sq"
+    ]
+   },
+   {
+    "name": "LE.le.subset",
+    "note": "deprecated 2026-05-24 → Set.le_iff_subset",
+    "since": "2026-05-24",
+    "refs": [
+     "Set.le_iff_subset"
+    ]
+   },
+   {
+    "name": "LT.lt.ssubset",
+    "note": "deprecated 2026-05-24 → Set.lt_iff_ssubset",
+    "since": "2026-05-24",
+    "refs": [
+     "Set.lt_iff_ssubset"
+    ]
+   },
+   {
+    "name": "LindelofSpace.CompactSpace",
+    "note": "deprecated 2026-05-19 → LindelofSpace.compactSpace",
+    "since": "2026-05-19",
+    "refs": [
+     "LindelofSpace.compactSpace"
+    ]
+   },
+   {
+    "name": "LinearMap.IsIdempotentElem.eq_isCompl_projection",
+    "note": "deprecated 2026-05-04 → LinearMap.IsIdempotentElem.eq_projection",
+    "since": "2026-05-04",
+    "refs": [
+     "LinearMap.IsIdempotentElem.eq_projection"
+    ]
+   },
+   {
+    "name": "LinearMap.IsSymmetric.LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute",
+    "note": "deprecated 2026-05-24 → LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute",
+    "since": "2026-05-24",
+    "refs": [
+     "LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute"
+    ]
+   },
+   {
+    "name": "LinearMap.isIdempotentElem_iff_eq_isCompl_projection_range_ker",
+    "note": "deprecated 2026-05-04 → LinearMap.isIdempotentElem_iff_eq_projection_range_ker",
+    "since": "2026-05-04",
+    "refs": [
+     "LinearMap.isIdempotentElem_iff_eq_projection_range_ker"
+    ]
+   },
+   {
+    "name": "LinearMap.linearProjOfIsCompl_of_proj",
+    "note": "deprecated 2026-05-04 → LinearMap.projectionOnto_of_proj",
+    "since": "2026-05-04",
+    "refs": [
+     "LinearMap.projectionOnto_of_proj"
+    ]
+   },
+   {
+    "name": "LinearMap.ofIsCompl_left_apply",
+    "note": "deprecated 2026-05-16 → LinearMap.ofIsCompl_apply_left",
+    "since": "2026-05-16",
+    "refs": [
+     "LinearMap.ofIsCompl_apply_left"
+    ]
+   },
+   {
+    "name": "LinearMap.ofIsCompl_right_apply",
+    "note": "deprecated 2026-05-16 → LinearMap.ofIsCompl_apply_right",
+    "since": "2026-05-16",
+    "refs": [
+     "LinearMap.ofIsCompl_apply_right"
+    ]
+   },
+   {
+    "name": "LinearMap.restrict_coe_apply",
+    "note": "deprecated 2026-05-13 → LinearMap.coe_restrict_apply",
+    "since": "2026-05-13",
+    "refs": [
+     "LinearMap.coe_restrict_apply"
+    ]
+   },
+   {
+    "name": "LinearMap.smulRight_eq_comp",
+    "note": "deprecated 2026-05-14 → AlternatingMap.smulRight_eq_comp",
+    "since": "2026-05-14",
+    "refs": [
+     "AlternatingMap.smulRight_eq_comp"
+    ]
+   },
+   {
+    "name": "LinearMap.surjective_comp_linearProjOfIsCompl",
+    "note": "deprecated 2026-05-04 → LinearMap.surjective_comp_projectionOnto",
+    "since": "2026-05-04",
+    "refs": [
+     "LinearMap.surjective_comp_projectionOnto"
+    ]
+   },
+   {
+    "name": "List.cons_bagInteger",
+    "note": "deprecated 2026-05-13 → List.cons_bagInter",
+    "since": "2026-05-13",
+    "refs": [
+     "List.cons_bagInter"
+    ]
+   },
+   {
+    "name": "List.cons_bagInter_of_neg",
+    "note": "deprecated 2026-05-13 → List.cons_bagInter_of_notMem",
+    "since": "2026-05-13",
+    "refs": [
+     "List.cons_bagInter_of_notMem"
+    ]
+   },
+   {
+    "name": "List.cons_bagInter_of_pos",
+    "note": "deprecated 2026-05-13 → List.cons_bagInter_of_mem",
+    "since": "2026-05-13",
+    "refs": [
+     "List.cons_bagInter_of_mem"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.BicategoryCoherence.bicategory_coherence",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.BicategoryCoherence.bicategoryCoherence",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.BicategoryCoherence.bicategoryCoherence"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.Choose.mk_sometimes",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.Choose.mkSometimes",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.Choose.mkSometimes"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.Coherence.coherence_loop",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.Coherence.coherenceLoop",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.Coherence.coherenceLoop"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.Coherence.monoidal_coherence",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.Coherence.monoidalCoherence",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.Coherence.monoidalCoherence"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.ComputeDegree.try_rfl",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.ComputeDegree.tryRfl",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.ComputeDegree.tryRfl"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.Linarith.isNNRealtoReal",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.Linarith.getNNRealToRealArg?",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.Linarith.getNNRealToRealArg?"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.Linarith.mkNonstrictIntProof",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.Linarith.mkNonstrictIntProof?",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.Linarith.mkNonstrictIntProof?"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.Linarith.mk_natCast_nonneg_prf",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.Linarith.mkNatCastNonnegProof?",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.Linarith.mkNatCastNonnegProof?"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.Linarith.mk_toReal_nonneg_prf",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.Linarith.mkToRealNonnegProof?",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.Linarith.mkToRealNonnegProof?"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.Linarith.rearrangeComparison",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.Linarith.rearrangeComparison?",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.Linarith.rearrangeComparison?"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.Ring.amwo_of_cs",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.Ring.addMonoidWithOneOfCommSemiring",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.Ring.addMonoidWithOneOfCommSemiring"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.Ring.le_of_po",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.Ring.leOfPartialOrder",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.Ring.leOfPartialOrder"
+    ]
+   },
+   {
+    "name": "Mathlib.Tactic.Ring.lt_of_po",
+    "note": "deprecated 2026-05-27 → Mathlib.Tactic.Ring.ltOfPartialOrder",
+    "since": "2026-05-27",
+    "refs": [
+     "Mathlib.Tactic.Ring.ltOfPartialOrder"
+    ]
+   },
+   {
+    "name": "Matrix.toQuadraticMap'",
+    "note": "deprecated 2026-05-15 → Matrix.toQuadraticForm'",
+    "since": "2026-05-15",
+    "refs": [
+     "Matrix.toQuadraticForm'"
+    ]
+   },
+   {
+    "name": "MeasureTheory.ae_bdd_condExp_of_ae_bdd",
+    "note": "deprecated 2026-05-05 → MeasureTheory.ae_bdd_abs_condExp_of_ae_bdd_abs",
+    "since": "2026-05-05",
+    "refs": [
+     "MeasureTheory.ae_bdd_abs_condExp_of_ae_bdd_abs"
+    ]
+   },
+   {
+    "name": "MeasureTheory.hausdorffMeasure_orthogonalProjection_le",
+    "note": "deprecated 2026-05-05 → MeasureTheory.hausdorffMeasure_orthogonalProjectionOnto_le",
+    "since": "2026-05-05",
+    "refs": [
+     "MeasureTheory.hausdorffMeasure_orthogonalProjectionOnto_le"
+    ]
+   },
+   {
+    "name": "ModularFormClass.cuspFunction_add",
+    "note": "deprecated 2026-05-05 → ModularForm.cuspFunction_add",
+    "since": "2026-05-05",
+    "refs": [
+     "ModularForm.cuspFunction_add"
+    ]
+   },
+   {
+    "name": "ModularFormClass.cuspFunction_neg",
+    "note": "deprecated 2026-05-05 → ModularForm.cuspFunction_neg",
+    "since": "2026-05-05",
+    "refs": [
+     "ModularForm.cuspFunction_neg"
+    ]
+   },
+   {
+    "name": "ModularFormClass.cuspFunction_smul",
+    "note": "deprecated 2026-05-05 → ModularForm.cuspFunction_smul",
+    "since": "2026-05-05",
+    "refs": [
+     "ModularForm.cuspFunction_smul"
+    ]
+   },
+   {
+    "name": "ModularFormClass.cuspFunction_sub",
+    "note": "deprecated 2026-05-05 → ModularForm.cuspFunction_sub",
+    "since": "2026-05-05",
+    "refs": [
+     "ModularForm.cuspFunction_sub"
+    ]
+   },
+   {
+    "name": "ModularFormClass.qExpansion_add",
+    "note": "deprecated 2026-05-05 → ModularForm.qExpansion_add",
+    "since": "2026-05-05",
+    "refs": [
+     "ModularForm.qExpansion_add"
+    ]
+   },
+   {
+    "name": "ModularFormClass.qExpansion_neg",
+    "note": "deprecated 2026-05-05 → ModularForm.qExpansion_neg",
+    "since": "2026-05-05",
+    "refs": [
+     "ModularForm.qExpansion_neg"
+    ]
+   },
+   {
+    "name": "ModularFormClass.qExpansion_smul",
+    "note": "deprecated 2026-05-05 → ModularForm.qExpansion_smul",
+    "since": "2026-05-05",
+    "refs": [
+     "ModularForm.qExpansion_smul"
+    ]
+   },
+   {
+    "name": "ModularFormClass.qExpansion_sub",
+    "note": "deprecated 2026-05-05 → ModularForm.qExpansion_sub",
+    "since": "2026-05-05",
+    "refs": [
+     "ModularForm.qExpansion_sub"
+    ]
+   },
+   {
+    "name": "Module.Flat.exists_factorization_of_isFinitelyPresented",
+    "note": "deprecated 2026-05-23 → Module.Flat.exists_factorization_of_finitePresentation",
+    "since": "2026-05-23",
+    "refs": [
+     "Module.Flat.exists_factorization_of_finitePresentation"
+    ]
+   },
+   {
+    "name": "MonoidHom.injective_pi",
+    "note": "deprecated 2026-05-29 → MonoidHom.pi_injective",
+    "since": "2026-05-29",
+    "refs": [
+     "MonoidHom.pi_injective"
+    ]
+   },
+   {
+    "name": "MulHom.injective_pi",
+    "note": "deprecated 2026-05-29 → MulHom.pi_injective",
+    "since": "2026-05-29",
+    "refs": [
+     "MulHom.pi_injective"
+    ]
+   },
+   {
+    "name": "Multipliable.tprod_union_disjoint",
+    "note": "deprecated 2026-05-10 → Multipliable.tprod_union_of_disjoint",
+    "since": "2026-05-10",
+    "refs": [
+     "Multipliable.tprod_union_of_disjoint"
+    ]
+   },
+   {
+    "name": "MvPolynomial.coeff_X'",
+    "note": "deprecated 2026-05-25 → MvPolynomial.coeff_X",
+    "since": "2026-05-25",
+    "refs": [
+     "MvPolynomial.coeff_X"
+    ]
+   },
+   {
+    "name": "MvPolynomial.mapAlgHom_coe_ringHom",
+    "note": "deprecated 2026-05-05 → MvPolynomial.toRingHom_mapAlgHom",
+    "since": "2026-05-05",
+    "refs": [
+     "MvPolynomial.toRingHom_mapAlgHom"
+    ]
+   },
+   {
+    "name": "Nat.bitIndices_twoPowsum",
+    "note": "deprecated 2026-05-15 → Nat.bitIndices_sum_map_two_pow",
+    "since": "2026-05-15",
+    "refs": [
+     "Nat.bitIndices_sum_map_two_pow"
+    ]
+   },
+   {
+    "name": "Nat.twoPowSum_bitIndices",
+    "note": "deprecated 2026-05-15 → Nat.sum_map_two_pow_bitIndices",
+    "since": "2026-05-15",
+    "refs": [
+     "Nat.sum_map_two_pow_bitIndices"
+    ]
+   },
+   {
+    "name": "NumberField.InfinitePlace.NumberField.InfinitePlace.fintype",
+    "note": "deprecated 2026-05-24 → NumberField.InfinitePlace.fintype",
+    "since": "2026-05-24",
+    "refs": [
+     "NumberField.InfinitePlace.fintype"
+    ]
+   },
+   {
+    "name": "OpenPartialHomeomorph.coe_coe",
+    "note": "deprecated 2026-05-18 → OpenPartialHomeomorph.coe_toPartialEquiv",
+    "since": "2026-05-18",
+    "refs": [
+     "OpenPartialHomeomorph.coe_toPartialEquiv"
+    ]
+   },
+   {
+    "name": "OpenPartialHomeomorph.coe_coe_symm",
+    "note": "deprecated 2026-05-18 → OpenPartialHomeomorph.coe_toPartialEquiv_symm",
+    "since": "2026-05-18",
+    "refs": [
+     "OpenPartialHomeomorph.coe_toPartialEquiv_symm"
+    ]
+   },
+   {
+    "name": "OpenPartialHomeomorph.mk_coe",
+    "note": "deprecated 2026-05-20 → OpenPartialHomeomorph.coe_mk",
+    "since": "2026-05-20",
+    "refs": [
+     "OpenPartialHomeomorph.coe_mk"
+    ]
+   },
+   {
+    "name": "OpenPartialHomeomorph.mk_coe_symm",
+    "note": "deprecated 2026-05-20 → OpenPartialHomeomorph.coe_mk_symm",
+    "since": "2026-05-20",
+    "refs": [
+     "OpenPartialHomeomorph.coe_mk_symm"
+    ]
+   },
+   {
+    "name": "OpenPartialHomeomorph.replaceEquiv",
+    "note": "deprecated 2026-05-19 → OpenPartialHomeomorph.replacePartialEquiv",
+    "since": "2026-05-19",
+    "refs": [
+     "OpenPartialHomeomorph.replacePartialEquiv"
+    ]
+   },
+   {
+    "name": "OpenPartialHomeomorph.replaceEquiv_eq_self",
+    "note": "deprecated 2026-05-20 → OpenPartialHomeomorph.replacePartialEquiv_eq_self",
+    "since": "2026-05-20",
+    "refs": [
+     "OpenPartialHomeomorph.replacePartialEquiv_eq_self"
+    ]
+   },
+   {
+    "name": "OpenPartialHomeomorph.symm_mapsTo",
+    "note": "deprecated 2026-05-28 → OpenPartialHomeomorph.mapsTo_symm",
+    "since": "2026-05-28",
+    "refs": [
+     "OpenPartialHomeomorph.mapsTo_symm"
+    ]
+   },
+   {
+    "name": "Order.cof_eq",
+    "note": "deprecated 2026-05-25 → Order.exists_cof_eq",
+    "since": "2026-05-25",
+    "refs": [
+     "Order.exists_cof_eq"
+    ]
+   },
+   {
+    "name": "OrderRingHom.coe_coe_ringHom",
+    "note": "deprecated 2026-05-05 → OrderRingHom.coe_toRingHom",
+    "since": "2026-05-05",
+    "refs": [
+     "OrderRingHom.coe_toRingHom"
+    ]
+   },
+   {
+    "name": "OrderRingHom.coe_ringHom_apply",
+    "note": "deprecated 2026-05-05 → OrderRingHom.toRingHom_apply",
+    "since": "2026-05-05",
+    "refs": [
+     "OrderRingHom.toRingHom_apply"
+    ]
+   },
+   {
+    "name": "OrderRingHom.coe_ringHom_id",
+    "note": "deprecated 2026-05-05 → OrderRingHom.toRingHom_id",
+    "since": "2026-05-05",
+    "refs": [
+     "OrderRingHom.toRingHom_id"
+    ]
+   },
+   {
+    "name": "OrderRingIso.coe_ringEquiv_refl",
+    "note": "deprecated 2026-05-05 → OrderRingIso.toRingEquiv_refl",
+    "since": "2026-05-05",
+    "refs": [
+     "OrderRingIso.toRingEquiv_refl"
+    ]
+   },
+   {
+    "name": "Ordinal.IsAcc",
+    "note": "deprecated 2026-05-24 → AccPt",
+    "since": "2026-05-24",
+    "refs": [
+     "AccPt"
+    ]
+   },
+   {
+    "name": "Ordinal.IsAcc.forall_lt",
+    "note": "deprecated 2026-05-24 → SuccOrder.accPt_principal",
+    "since": "2026-05-24",
+    "refs": [
+     "SuccOrder.accPt_principal"
+    ]
+   },
+   {
+    "name": "Ordinal.IsAcc.inter_Ioo_nonempty",
+    "note": "deprecated 2026-05-24 → SuccOrder.accPt_principal",
+    "since": "2026-05-24",
+    "refs": [
+     "SuccOrder.accPt_principal"
+    ]
+   },
+   {
+    "name": "Ordinal.IsAcc.isSuccLimit",
+    "note": "deprecated 2026-05-24 → AccPt.isSuccLimit",
+    "since": "2026-05-24",
+    "refs": [
+     "AccPt.isSuccLimit"
+    ]
+   },
+   {
+    "name": "Ordinal.IsAcc.mono",
+    "note": "deprecated 2026-05-24 → AccPt.mono",
+    "since": "2026-05-24",
+    "refs": [
+     "AccPt.mono"
+    ]
+   },
+   {
+    "name": "Ordinal.IsAcc.pos",
+    "note": "deprecated 2026-05-24 → AccPt.not_isMin",
+    "since": "2026-05-24",
+    "refs": [
+     "AccPt.not_isMin"
+    ]
+   },
+   {
+    "name": "Ordinal.IsClosedBelow",
+    "note": "deprecated 2026-05-24 → IsClosed",
+    "since": "2026-05-24",
+    "refs": [
+     "IsClosed"
+    ]
+   },
+   {
+    "name": "Ordinal.IsClosedBelow.forall_lt",
+    "note": "deprecated 2026-05-24 → isClosed_iff_accPt",
+    "since": "2026-05-24",
+    "refs": [
+     "isClosed_iff_accPt"
+    ]
+   },
+   {
+    "name": "Ordinal.IsClosedBelow.iInter",
+    "note": "deprecated 2026-05-24 → isClosed_iInter",
+    "since": "2026-05-24",
+    "refs": [
+     "isClosed_iInter"
+    ]
+   },
+   {
+    "name": "Ordinal.IsClosedBelow.sInter",
+    "note": "deprecated 2026-05-24 → isClosed_sInter",
+    "since": "2026-05-24",
+    "refs": [
+     "isClosed_sInter"
+    ]
+   },
+   {
+    "name": "Ordinal.cof_succ",
+    "note": "deprecated 2026-05-25 → Ordinal.cof_add_one",
+    "since": "2026-05-25",
+    "refs": [
+     "Ordinal.cof_add_one"
+    ]
+   },
+   {
+    "name": "Ordinal.deriv_eq_id_of_nfp_eq_id",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Ordinal.deriv_zero",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Ordinal.deriv_zero_left",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Ordinal.enumOrd_isNormal_iff_isClosed",
+    "note": "deprecated 2026-05-25 → Order.isNormal_enum_iff_dirSupClosed",
+    "since": "2026-05-25",
+    "refs": [
+     "Order.isNormal_enum_iff_dirSupClosed"
+    ]
+   },
+   {
+    "name": "Ordinal.isAcc_iff",
+    "note": "deprecated 2026-05-24 → SuccOrder.accPt_principal",
+    "since": "2026-05-24",
+    "refs": [
+     "SuccOrder.accPt_principal"
+    ]
+   },
+   {
+    "name": "Ordinal.isClosedBelow_iff",
+    "note": "deprecated 2026-05-24 → isClosed_iff_accPt",
+    "since": "2026-05-24",
+    "refs": [
+     "isClosed_iff_accPt"
+    ]
+   },
+   {
+    "name": "Ordinal.limitRecOn_succ",
+    "note": "deprecated 2026-05-21 → Ordinal.limitRecOn_add_one",
+    "since": "2026-05-21",
+    "refs": [
+     "Ordinal.limitRecOn_add_one"
+    ]
+   },
+   {
+    "name": "Ordinal.max_eq_zero",
+    "note": "deprecated 2026-05-07 → max_eq_zero",
+    "since": "2026-05-07",
+    "refs": [
+     "max_eq_zero"
+    ]
+   },
+   {
+    "name": "Ordinal.max_zero_left",
+    "note": "deprecated 2026-05-07 → zero_max",
+    "since": "2026-05-07",
+    "refs": [
+     "zero_max"
+    ]
+   },
+   {
+    "name": "Ordinal.max_zero_right",
+    "note": "deprecated 2026-05-07 → max_zero",
+    "since": "2026-05-07",
+    "refs": [
+     "max_zero"
+    ]
+   },
+   {
+    "name": "Ordinal.natCast_succ",
+    "note": "deprecated 2026-05-21 → Nat.cast_add_one",
+    "since": "2026-05-21",
+    "refs": [
+     "Nat.cast_add_one"
+    ]
+   },
+   {
+    "name": "Ordinal.nfp_zero",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Ordinal.nfp_zero_left",
+    "note": "deprecated 2026-05-13",
+    "since": "2026-05-13"
+   },
+   {
+    "name": "Ordinal.not_bddAbove_isInitial",
+    "note": "deprecated 2026-05-25 → Ordinal.isCofinal_setOfPred_isInitial",
+    "since": "2026-05-25",
+    "refs": [
+     "Ordinal.isCofinal_setOfPred_isInitial"
+    ]
+   },
+   {
+    "name": "Ordinal.one_add_natCast",
+    "note": "deprecated 2026-05-10 → Nat.cast_add_one_comm",
+    "since": "2026-05-10",
+    "refs": [
+     "Nat.cast_add_one_comm"
+    ]
+   },
+   {
+    "name": "Ordinal.one_add_ofNat",
+    "note": "deprecated 2026-05-10 → Nat.cast_add_one_comm",
+    "since": "2026-05-10",
+    "refs": [
+     "Nat.cast_add_one_comm"
+    ]
+   },
+   {
+    "name": "Ordinal.one_ne_zero",
+    "note": "deprecated 2026-05-12 → one_ne_zero",
+    "since": "2026-05-12",
+    "refs": [
+     "one_ne_zero"
+    ]
+   },
+   {
+    "name": "Ordinal.ord_cof_eq",
+    "note": "deprecated 2026-05-25 → Ordinal.exists_ord_cof_eq",
+    "since": "2026-05-25",
+    "refs": [
+     "Ordinal.exists_ord_cof_eq"
+    ]
+   },
+   {
+    "name": "Ordinal.pred_succ",
+    "note": "deprecated 2026-05-25 → Ordinal.pred_add_one",
+    "since": "2026-05-25",
+    "refs": [
+     "Ordinal.pred_add_one"
+    ]
+   },
+   {
+    "name": "OrthonormalBasis.orthogonalProjection_apply_eq_sum",
+    "note": "deprecated 2026-05-05 → OrthonormalBasis.orthogonalProjectionOnto_apply_eq_sum",
+    "since": "2026-05-05",
+    "refs": [
+     "OrthonormalBasis.orthogonalProjectionOnto_apply_eq_sum"
+    ]
+   },
+   {
+    "name": "OrthonormalBasis.orthogonalProjection_eq_sum_rankOne",
+    "note": "deprecated 2026-05-05 → OrthonormalBasis.orthogonalProjectionOnto_eq_sum_rankOne",
+    "since": "2026-05-05",
+    "refs": [
+     "OrthonormalBasis.orthogonalProjectionOnto_eq_sum_rankOne"
+    ]
+   },
+   {
+    "name": "PMF.bernoulli",
+    "note": "deprecated 2026-05-31 → ProbabilityTheory.bernoulliMeasure",
+    "since": "2026-05-31",
+    "refs": [
+     "ProbabilityTheory.bernoulliMeasure"
+    ]
+   },
+   {
+    "name": "PMF.bernoulli_apply",
+    "note": "deprecated 2026-05-31 → ProbabilityTheory.bernoulliMeasure_apply",
+    "since": "2026-05-31",
+    "refs": [
+     "ProbabilityTheory.bernoulliMeasure_apply"
+    ]
+   },
+   {
+    "name": "PMF.mem_support_bernoulli_iff",
+    "note": "deprecated 2026-05-31 → ProbabilityTheory.bernoulliMeasure_apply_of_notMem_of_notMem",
+    "since": "2026-05-31",
+    "refs": [
+     "ProbabilityTheory.bernoulliMeasure_apply_of_notMem_of_notMem"
+    ]
+   },
+   {
+    "name": "PMF.support_bernoulli",
+    "note": "deprecated 2026-05-31 → ProbabilityTheory.bernoulliMeasure_apply_of_notMem_of_notMem",
+    "since": "2026-05-31",
+    "refs": [
+     "ProbabilityTheory.bernoulliMeasure_apply_of_notMem_of_notMem"
+    ]
+   },
+   {
+    "name": "PNat.le_one_iff",
+    "note": "deprecated 2026-05-07 → le_one_iff_eq_one",
+    "since": "2026-05-07",
+    "refs": [
+     "le_one_iff_eq_one"
+    ]
+   },
+   {
+    "name": "PNat.not_lt_one",
+    "note": "deprecated 2026-05-07",
+    "since": "2026-05-07"
+   },
+   {
+    "name": "PNat.one_le",
+    "note": "deprecated 2026-05-07",
+    "since": "2026-05-07"
+   },
+   {
+    "name": "PNat.one_lt_of_lt",
+    "note": "deprecated 2026-05-07 → one_lt_of_gt",
+    "since": "2026-05-07",
+    "refs": [
+     "one_lt_of_gt"
+    ]
+   },
+   {
+    "name": "PartialEquiv.symm_mapsTo",
+    "note": "deprecated 2026-05-18 → PartialEquiv.mapsTo_symm",
+    "since": "2026-05-18",
+    "refs": [
+     "PartialEquiv.mapsTo_symm"
+    ]
+   },
+   {
+    "name": "Pi.addHom",
+    "note": "deprecated 2026-05-29 → AddHom.pi",
+    "since": "2026-05-29",
+    "refs": [
+     "AddHom.pi"
+    ]
+   },
+   {
+    "name": "Pi.addHom_apply",
+    "note": "deprecated 2026-05-29 → AddHom.pi_apply",
+    "since": "2026-05-29",
+    "refs": [
+     "AddHom.pi_apply"
+    ]
+   },
+   {
+    "name": "Pi.addHom_injective",
+    "note": "deprecated 2026-05-29 → AddHom.pi_injective",
+    "since": "2026-05-29",
+    "refs": [
+     "AddHom.pi_injective"
+    ]
+   },
+   {
+    "name": "Pi.addMonoidHom",
+    "note": "deprecated 2026-05-29 → AddMonoidHom.pi",
+    "since": "2026-05-29",
+    "refs": [
+     "AddMonoidHom.pi"
+    ]
+   },
+   {
+    "name": "Pi.addMonoidHom_apply",
+    "note": "deprecated 2026-05-29 → AddMonoidHom.pi_apply",
+    "since": "2026-05-29",
+    "refs": [
+     "AddMonoidHom.pi_apply"
+    ]
+   },
+   {
+    "name": "Pi.addMonoidHom_injective",
+    "note": "deprecated 2026-05-29 → AddMonoidHom.pi_injective",
+    "since": "2026-05-29",
+    "refs": [
+     "AddMonoidHom.pi_injective"
+    ]
+   },
+   {
+    "name": "Pi.algHom",
+    "note": "deprecated 2026-05-30 → AlgHom.pi",
+    "since": "2026-05-30",
+    "refs": [
+     "AlgHom.pi"
+    ]
+   },
+   {
+    "name": "Pi.algHom_apply",
+    "note": "deprecated 2026-05-30 → AlgHom.pi_apply",
+    "since": "2026-05-30",
+    "refs": [
+     "AlgHom.pi_apply"
+    ]
+   },
+   {
+    "name": "Pi.algHom_comp",
+    "note": "deprecated 2026-05-30 → AlgHom.pi_comp",
+    "since": "2026-05-30",
+    "refs": [
+     "AlgHom.pi_comp"
+    ]
+   },
+   {
+    "name": "Pi.monoidHom",
+    "note": "deprecated 2026-05-29 → MonoidHom.pi",
+    "since": "2026-05-29",
+    "refs": [
+     "MonoidHom.pi"
+    ]
+   },
+   {
+    "name": "Pi.monoidHom_apply",
+    "note": "deprecated 2026-05-29 → MonoidHom.pi_apply",
+    "since": "2026-05-29",
+    "refs": [
+     "MonoidHom.pi_apply"
+    ]
+   },
+   {
+    "name": "Pi.monoidHom_injective",
+    "note": "deprecated 2026-05-29 → MonoidHom.pi_injective",
+    "since": "2026-05-29",
+    "refs": [
+     "MonoidHom.pi_injective"
+    ]
+   },
+   {
+    "name": "Pi.mulHom",
+    "note": "deprecated 2026-05-29 → MulHom.pi",
+    "since": "2026-05-29",
+    "refs": [
+     "MulHom.pi"
+    ]
+   },
+   {
+    "name": "Pi.mulHom_apply",
+    "note": "deprecated 2026-05-29 → MulHom.pi_apply",
+    "since": "2026-05-29",
+    "refs": [
+     "MulHom.pi_apply"
+    ]
+   },
+   {
+    "name": "Pi.mulHom_injective",
+    "note": "deprecated 2026-05-29 → MulHom.pi_injective",
+    "since": "2026-05-29",
+    "refs": [
+     "MulHom.pi_injective"
+    ]
+   },
+   {
+    "name": "Pi.nonUnitalRingHom",
+    "note": "deprecated 2026-05-30 → NonUnitalRingHom.pi",
+    "since": "2026-05-30",
+    "refs": [
+     "NonUnitalRingHom.pi"
+    ]
+   },
+   {
+    "name": "Pi.nonUnitalRingHom_apply",
+    "note": "deprecated 2026-05-30 → NonUnitalRingHom.pi_apply",
+    "since": "2026-05-30",
+    "refs": [
+     "NonUnitalRingHom.pi_apply"
+    ]
+   },
+   {
+    "name": "Pi.nonUnitalRingHom_injective",
+    "note": "deprecated 2026-05-30 → NonUnitalRingHom.pi_injective",
+    "since": "2026-05-30",
+    "refs": [
+     "NonUnitalRingHom.pi_injective"
+    ]
+   },
+   {
+    "name": "Pi.ringHom",
+    "note": "deprecated 2026-05-30 → RingHom.pi",
+    "since": "2026-05-30",
+    "refs": [
+     "RingHom.pi"
+    ]
+   },
+   {
+    "name": "Pi.ringHom_apply",
+    "note": "deprecated 2026-05-30 → RingHom.pi_apply",
+    "since": "2026-05-30",
+    "refs": [
+     "RingHom.pi_apply"
+    ]
+   },
+   {
+    "name": "Pi.ringHom_injective",
+    "note": "deprecated 2026-05-30 → RingHom.pi_injective",
+    "since": "2026-05-30",
+    "refs": [
+     "RingHom.pi_injective"
+    ]
+   },
+   {
+    "name": "Polynomial.coeff_C_ne_zero",
+    "note": "deprecated 2026-05-20 → Polynomial.coeff_C_of_ne_zero",
+    "since": "2026-05-20",
+    "refs": [
+     "Polynomial.coeff_C_of_ne_zero"
+    ]
+   },
+   {
+    "name": "Polynomial.mapAlgEquiv_coe_ringHom",
+    "note": "deprecated 2026-05-05 → Polynomial.toRingHom_mapAlgEquiv",
+    "since": "2026-05-05",
+    "refs": [
+     "Polynomial.toRingHom_mapAlgEquiv"
+    ]
+   },
+   {
+    "name": "Polynomial.mapAlgHom_coe_ringHom",
+    "note": "deprecated 2026-05-05 → Polynomial.toRingHom_mapAlgHom",
+    "since": "2026-05-05",
+    "refs": [
+     "Polynomial.toRingHom_mapAlgHom"
+    ]
+   },
+   {
+    "name": "PowerSeries.HasGaussNorm.HasMvGaussNorm",
+    "note": "deprecated 2026-05-06 → PowerSeries.HasGaussNorm.hasMvGaussNorm",
+    "since": "2026-05-06",
+    "refs": [
+     "PowerSeries.HasGaussNorm.hasMvGaussNorm"
+    ]
+   },
+   {
+    "name": "PowerSeries.coeff_ne_zero_C",
+    "note": "deprecated 2026-05-20 → PowerSeries.coeff_C_of_ne_zero",
+    "since": "2026-05-20",
+    "refs": [
+     "PowerSeries.coeff_C_of_ne_zero"
+    ]
+   },
+   {
+    "name": "QuadraticForm.QuadraticMap.discr",
+    "note": "deprecated 2026-05-15 → QuadraticForm.discr'",
+    "since": "2026-05-15",
+    "refs": [
+     "QuadraticForm.discr'"
+    ]
+   },
+   {
+    "name": "QuadraticForm.QuadraticMap.discr_comp",
+    "note": "deprecated 2026-05-15 → QuadraticForm.discr'_comp",
+    "since": "2026-05-15",
+    "refs": [
+     "QuadraticForm.discr'_comp"
+    ]
+   },
+   {
+    "name": "QuadraticForm.QuadraticMap.discr_smul",
+    "note": "deprecated 2026-05-15 → QuadraticForm.discr'_smul",
+    "since": "2026-05-15",
+    "refs": [
+     "QuadraticForm.discr'_smul"
+    ]
+   },
+   {
+    "name": "QuadraticForm.QuadraticMap.isSymm_toMatrix'",
+    "note": "deprecated 2026-05-15 → QuadraticForm.isSymm_toMatrix'",
+    "since": "2026-05-15",
+    "refs": [
+     "QuadraticForm.isSymm_toMatrix'"
+    ]
+   },
+   {
+    "name": "QuadraticForm.QuadraticMap.toMatrix'",
+    "note": "deprecated 2026-05-15 → QuadraticForm.toMatrix'",
+    "since": "2026-05-15",
+    "refs": [
+     "QuadraticForm.toMatrix'"
+    ]
+   },
+   {
+    "name": "QuadraticForm.QuadraticMap.toMatrix'_comp",
+    "note": "deprecated 2026-05-15 → QuadraticForm.toMatrix'_comp",
+    "since": "2026-05-15",
+    "refs": [
+     "QuadraticForm.toMatrix'_comp"
+    ]
+   },
+   {
+    "name": "QuadraticForm.QuadraticMap.toMatrix'_smul",
+    "note": "deprecated 2026-05-15 → QuadraticForm.toMatrix'_smul",
+    "since": "2026-05-15",
+    "refs": [
+     "QuadraticForm.toMatrix'_smul"
+    ]
+   },
+   {
+    "name": "Real.toNNReal_coe_nat",
+    "note": "deprecated 2026-05-19 → Real.toNNReal_natCast",
+    "since": "2026-05-19",
+    "refs": [
+     "Real.toNNReal_natCast"
+    ]
+   },
+   {
+    "name": "RelIso.ordinal_type_eq",
+    "note": "deprecated 2026-05-25 → RelIso.ordinalType_congr",
+    "since": "2026-05-25",
+    "refs": [
+     "RelIso.ordinalType_congr"
+    ]
+   },
+   {
+    "name": "Ring.DimensionLEOne.isIntegralClosure",
+    "note": "deprecated 2026-05-08 → Ring.DimensionLEOne.of_isIntegral",
+    "since": "2026-05-08",
+    "refs": [
+     "Ring.DimensionLEOne.of_isIntegral"
+    ]
+   },
+   {
+    "name": "RingEquiv.coe_ringHom_inj_iff",
+    "note": "deprecated 2026-05-05 → RingEquiv.toRingHom_inj_iff",
+    "since": "2026-05-05",
+    "refs": [
+     "RingEquiv.toRingHom_inj_iff"
+    ]
+   },
+   {
+    "name": "RingEquiv.coe_ringHom_ofRingHom",
+    "note": "deprecated 2026-05-05 → RingEquiv.toRingHom_ofRingHom",
+    "since": "2026-05-05",
+    "refs": [
+     "RingEquiv.toRingHom_ofRingHom"
+    ]
+   },
+   {
+    "name": "RingEquiv.coe_ringHom_refl",
+    "note": "deprecated 2026-05-05 → RingEquiv.toRingHom_refl",
+    "since": "2026-05-05",
+    "refs": [
+     "RingEquiv.toRingHom_refl"
+    ]
+   },
+   {
+    "name": "RingEquiv.coe_ringHom_trans",
+    "note": "deprecated 2026-05-05 → RingEquiv.toRingHom_trans",
+    "since": "2026-05-05",
+    "refs": [
+     "RingEquiv.toRingHom_trans"
+    ]
+   },
+   {
+    "name": "RingEquiv.ofRingHom_coe_ringHom",
+    "note": "deprecated 2026-05-05 → RingEquiv.ofRingHom_toRingHom",
+    "since": "2026-05-05",
+    "refs": [
+     "RingEquiv.ofRingHom_toRingHom"
+    ]
+   },
+   {
+    "name": "RingInvo.coe_ringEquiv",
+    "note": "deprecated 2026-05-05 → RingInvo.toRingEquiv_apply",
+    "since": "2026-05-05",
+    "refs": [
+     "RingInvo.toRingEquiv_apply"
+    ]
+   },
+   {
+    "name": "Set.FiniteExhaustion.Set.nonempty_finiteExhaustion_iff",
+    "note": "deprecated 2026-05-24 → Set.nonempty_finiteExhaustion_iff",
+    "since": "2026-05-24",
+    "refs": [
+     "Set.nonempty_finiteExhaustion_iff"
+    ]
+   },
+   {
+    "name": "Set.le_eq_subset",
+    "note": "deprecated 2026-05-24",
+    "since": "2026-05-24"
+   },
+   {
+    "name": "Set.le_iff_subset",
+    "note": "deprecated 2026-05-24",
+    "since": "2026-05-24"
+   },
+   {
+    "name": "Set.lt_eq_ssubset",
+    "note": "deprecated 2026-05-24",
+    "since": "2026-05-24"
+   },
+   {
+    "name": "Set.lt_iff_ssubset",
+    "note": "deprecated 2026-05-24",
+    "since": "2026-05-24"
+   },
+   {
+    "name": "SimpleGraph.Copy.max_degree_le",
+    "note": "deprecated 2026-05-20 → SimpleGraph.Copy.maxDegree_mono",
+    "since": "2026-05-20",
+    "refs": [
+     "SimpleGraph.Copy.maxDegree_mono"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Copy.minDegree_le",
+    "note": "deprecated 2026-05-20 → SimpleGraph.Copy.minDegree_mono",
+    "since": "2026-05-20",
+    "refs": [
+     "SimpleGraph.Copy.minDegree_mono"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Hom.minDegree_le",
+    "note": "deprecated 2026-05-20 → SimpleGraph.Hom.minDegree_mono",
+    "since": "2026-05-20",
+    "refs": [
+     "SimpleGraph.Hom.minDegree_mono"
+    ]
+   },
+   {
+    "name": "SimpleGraph.IsBridge.anti_of_mem_edgeSet",
+    "note": "deprecated 2026-05-16 → SimpleGraph.IsBridge.anti",
+    "since": "2026-05-16",
+    "refs": [
+     "SimpleGraph.IsBridge.anti"
+    ]
+   },
+   {
+    "name": "SimpleGraph.IsContained.max_degree_le",
+    "note": "deprecated 2026-05-20 → SimpleGraph.IsContained.maxDegree_mono",
+    "since": "2026-05-20",
+    "refs": [
+     "SimpleGraph.IsContained.maxDegree_mono"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.bypass_eq_self_of_length_le",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.length_le_bypass_length_iff",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.length_le_bypass_length_iff"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.darts_bypass_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.darts_bypass_subset_darts",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.darts_bypass_subset_darts"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.darts_dropUntil_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.darts_dropUntil_subset_darts",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.darts_dropUntil_subset_darts"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.darts_takeUntil_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.darts_takeUntil_subset_darts",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.darts_takeUntil_subset_darts"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.darts_toPath_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.darts_toPath_subset_darts",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.darts_toPath_subset_darts"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.edges_bypass_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.edges_bypass_subset_edges",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.edges_bypass_subset_edges"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.edges_cycleBypass_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.edges_cycleBypass_subset_edges",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.edges_cycleBypass_subset_edges"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.edges_dropUntil_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.edges_dropUntil_subset_edges",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.edges_dropUntil_subset_edges"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.edges_takeUntil_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.edges_takeUntil_subset_edges",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.edges_takeUntil_subset_edges"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.edges_toPath_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.edges_toPath_subset_edges",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.edges_toPath_subset_edges"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.length_bypass_le",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.length_bypass_le_length",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.length_bypass_le_length"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.length_dropUntil_le",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.length_dropUntil_le_length",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.length_dropUntil_le_length"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.length_takeUntil_le",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.length_takeUntil_le_length",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.length_takeUntil_le_length"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.length_takeUntil_lt",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.length_takeUntil_lt_length",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.length_takeUntil_lt_length"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.map_eq_nil_iff",
+    "note": "deprecated 2026-05-12 → SimpleGraph.Walk.nil_map_iff",
+    "since": "2026-05-12",
+    "refs": [
+     "SimpleGraph.Walk.nil_map_iff"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.nil_iff_eq_nil",
+    "note": "deprecated 2026-05-11 → SimpleGraph.Walk.eq_nil_iff_nil",
+    "since": "2026-05-11",
+    "refs": [
+     "SimpleGraph.Walk.eq_nil_iff_nil"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.nil_iff_length_eq",
+    "note": "deprecated 2026-05-11 → SimpleGraph.Walk.length_eq_zero_iff",
+    "since": "2026-05-11",
+    "refs": [
+     "SimpleGraph.Walk.length_eq_zero_iff"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.rotate_eq_nil",
+    "note": "deprecated 2026-05-11 → SimpleGraph.Walk.nil_rotate",
+    "since": "2026-05-11",
+    "refs": [
+     "SimpleGraph.Walk.nil_rotate"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.subset_support_append_left",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.support_subset_support_append_left",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.support_subset_support_append_left"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.subset_support_append_right",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.support_subset_support_append_right",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.support_subset_support_append_right"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.support_bypass_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.support_bypass_subset_support",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.support_bypass_subset_support"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.support_dropUntil_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.support_dropUntil_subset_support",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.support_dropUntil_subset_support"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.support_takeUntil_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.support_takeUntil_subset_support",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.support_takeUntil_subset_support"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.support_toPath_subset",
+    "note": "deprecated 2026-05-25 → SimpleGraph.Walk.support_toPath_subset_support",
+    "since": "2026-05-25",
+    "refs": [
+     "SimpleGraph.Walk.support_toPath_subset_support"
+    ]
+   },
+   {
+    "name": "SimpleGraph.Walk.take_support_eq_support_take_succ",
+    "note": "deprecated 2026-05-20 → SimpleGraph.Walk.support_take",
+    "since": "2026-05-20",
+    "refs": [
+     "SimpleGraph.Walk.support_take"
+    ]
+   },
+   {
+    "name": "SimpleGraph.chromaticNumber_pos",
+    "note": "deprecated 2026-05-20 → SimpleGraph.Colorable.chromaticNumber_pos",
+    "since": "2026-05-20",
+    "refs": [
+     "SimpleGraph.Colorable.chromaticNumber_pos"
+    ]
+   },
+   {
+    "name": "SimpleGraph.isBridge_iff_adj_and_not_isEdgeConnected_two",
+    "note": "deprecated 2026-05-16 → SimpleGraph.isBridge_iff_not_isEdgeReachable_two",
+    "since": "2026-05-16",
+    "refs": [
+     "SimpleGraph.isBridge_iff_not_isEdgeReachable_two"
+    ]
+   },
+   {
+    "name": "SimpleGraph.set_walk_length_succ_eq",
+    "note": "deprecated 2026-05-12 → SimpleGraph.Walk.setOfPred_length_eq_add_one",
+    "since": "2026-05-12",
+    "refs": [
+     "SimpleGraph.Walk.setOfPred_length_eq_add_one"
+    ]
+   },
+   {
+    "name": "SimpleGraph.set_walk_length_zero_eq_of_ne",
+    "note": "deprecated 2026-05-12 → SimpleGraph.Walk.setOfPred_length_eq_zero_of_ne",
+    "since": "2026-05-12",
+    "refs": [
+     "SimpleGraph.Walk.setOfPred_length_eq_zero_of_ne"
+    ]
+   },
+   {
+    "name": "SimpleGraph.set_walk_self_length_zero_eq",
+    "note": "deprecated 2026-05-12 → SimpleGraph.Walk.setOfPred_length_eq_zero",
+    "since": "2026-05-12",
+    "refs": [
+     "SimpleGraph.Walk.setOfPred_length_eq_zero"
+    ]
+   },
+   {
+    "name": "SkewMonoidAlgebra.support_single_ne_zero",
+    "note": "deprecated 2026-05-05 → SkewMonoidAlgebra.support_single",
+    "since": "2026-05-05",
+    "refs": [
+     "SkewMonoidAlgebra.support_single"
+    ]
+   },
+   {
+    "name": "Subgroup.inf_eq_bot_of_coprime",
+    "note": "deprecated 2026-05-28 → Subgroup.disjoint_of_coprime_natCard",
+    "since": "2026-05-28",
+    "refs": [
+     "Subgroup.disjoint_of_coprime_natCard"
+    ]
+   },
+   {
+    "name": "Subgroup.isFiniteRelIndex_of_le",
+    "note": "deprecated 2026-05-09 → Subgroup.isFiniteRelIndex_of_le_left",
+    "since": "2026-05-09",
+    "refs": [
+     "Subgroup.isFiniteRelIndex_of_le_left"
+    ]
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries.map",
+    "note": "deprecated 2026-05-28",
+    "since": "2026-05-28"
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_map_subtype_le",
+    "note": "deprecated 2026-05-27",
+    "since": "2026-05-27"
+   },
+   {
+    "name": "Subgroup.lowerCentralSeries_one",
+    "note": "deprecated 2026-05-25 → Subgroup.top_lowerCentralSeries_one",
+    "since": "2026-05-25",
+    "refs": [
+     "Subgroup.top_lowerCentralSeries_one"
+    ]
+   },
+   {
+    "name": "Submodule.ClosedComplemented.of_quotient_finiteDimensional",
+    "note": "deprecated 2026-05-09 → Submodule.ClosedComplemented.of_finiteDimensional_quotient",
+    "since": "2026-05-09",
+    "refs": [
+     "Submodule.ClosedComplemented.of_finiteDimensional_quotient"
+    ]
+   },
+   {
+    "name": "Submodule.CoFG.cofg_of_le",
+    "note": "deprecated 2026-05-13 → Submodule.CoFG.of_le",
+    "since": "2026-05-13",
+    "refs": [
+     "Submodule.CoFG.of_le"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.isTopCompl_iff_linearProjOfIsCompl",
+    "note": "deprecated 2026-05-05 → Submodule.IsCompl.isTopCompl_iff_projectionOnto",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.IsCompl.isTopCompl_iff_projectionOnto"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection",
+    "note": "deprecated 2026-05-04 → Submodule.projection",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projection"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_add_projection_eq_id",
+    "note": "deprecated 2026-05-04 → Submodule.projection_add_projection_eq_id",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projection_add_projection_eq_id"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_add_projection_eq_self",
+    "note": "deprecated 2026-05-04 → Submodule.projection_add_projection_eq_self",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projection_add_projection_eq_self"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_apply",
+    "note": "deprecated 2026-05-04 → Submodule.projection_apply",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projection_apply"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_apply_eq_zero_iff",
+    "note": "deprecated 2026-05-04 → Submodule.projection_apply_eq_zero_iff",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projection_apply_eq_zero_iff"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_apply_left",
+    "note": "deprecated 2026-05-04 → Submodule.projection_apply_left",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projection_apply_left"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_apply_mem",
+    "note": "deprecated 2026-05-04 → Submodule.projection_apply_mem",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projection_apply_mem"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_apply_of_mem_right",
+    "note": "deprecated 2026-05-05 → Submodule.projection_apply_of_mem_right",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.projection_apply_of_mem_right"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_apply_right",
+    "note": "deprecated 2026-05-05 → Submodule.projection_apply_right",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.projection_apply_right"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_eq_id_sub_projection",
+    "note": "deprecated 2026-05-05 → Submodule.projection_eq_id_sub_projection",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.projection_eq_id_sub_projection"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_eq_self_iff",
+    "note": "deprecated 2026-05-04 → Submodule.projection_eq_self_iff",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projection_eq_self_iff"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_eq_self_sub_projection",
+    "note": "deprecated 2026-05-05 → Submodule.projection_eq_self_sub_projection",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.projection_eq_self_sub_projection"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_isIdempotentElem",
+    "note": "deprecated 2026-05-04 → Submodule.isIdempotentElem_projection",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.isIdempotentElem_projection"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_isSymmetricProjection_iff",
+    "note": "deprecated 2026-05-05 → Submodule.isSymmetricProjection_projection_iff",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.isSymmetricProjection_projection_iff"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_isSymmetricProjection_of_isOrtho",
+    "note": "deprecated 2026-05-05 → Submodule.isSymmetricProjection_projection_of_isOrtho",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.isSymmetricProjection_projection_of_isOrtho"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_isSymmetric_iff",
+    "note": "deprecated 2026-05-05 → Submodule.isSymmetric_projection_iff",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.isSymmetric_projection_iff"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_ker",
+    "note": "deprecated 2026-05-04 → Submodule.ker_projection",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.ker_projection"
+    ]
+   },
+   {
+    "name": "Submodule.IsCompl.projection_range",
+    "note": "deprecated 2026-05-04 → Submodule.range_projection",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.range_projection"
+    ]
+   },
+   {
+    "name": "Submodule.IsOrtho.orthogonalProjection_comp_subtypeL",
+    "note": "deprecated 2026-05-05 → Submodule.IsOrtho.orthogonalProjectionOnto_comp_subtypeL",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.IsOrtho.orthogonalProjectionOnto_comp_subtypeL"
+    ]
+   },
+   {
+    "name": "Submodule.IsTopCompl.continuous_linearProjOfIsCompl",
+    "note": "deprecated 2026-05-05 → Submodule.IsTopCompl.continuous_projectionOnto",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.IsTopCompl.continuous_projectionOnto"
+    ]
+   },
+   {
+    "name": "Submodule.adjoint_orthogonalProjection",
+    "note": "deprecated 2026-05-05 → Submodule.adjoint_orthogonalProjectionOnto",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.adjoint_orthogonalProjectionOnto"
+    ]
+   },
+   {
+    "name": "Submodule.coe_linearProjOfIsCompl_apply",
+    "note": "deprecated 2026-05-04 → Submodule.coe_projectionOnto_apply",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.coe_projectionOnto_apply"
+    ]
+   },
+   {
+    "name": "Submodule.coe_orthogonalProjection_apply",
+    "note": "deprecated 2026-05-05 → Submodule.coe_orthogonalProjectionOnto_apply",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.coe_orthogonalProjectionOnto_apply"
+    ]
+   },
+   {
+    "name": "Submodule.coe_subtypeL'",
+    "note": "deprecated 2026-05-06 → Submodule.coe_subtypeL",
+    "since": "2026-05-06",
+    "refs": [
+     "Submodule.coe_subtypeL"
+    ]
+   },
+   {
+    "name": "Submodule.inner_orthogonalProjection_eq_of_mem_left",
+    "note": "deprecated 2026-05-05 → Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left"
+    ]
+   },
+   {
+    "name": "Submodule.inner_orthogonalProjection_eq_of_mem_right",
+    "note": "deprecated 2026-05-05 → Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right"
+    ]
+   },
+   {
+    "name": "Submodule.isCompl_orthogonal_of_hasOrthogonalProjection",
+    "note": "deprecated 2026-05-07 → Submodule.isCompl_orthogonal",
+    "since": "2026-05-07",
+    "refs": [
+     "Submodule.isCompl_orthogonal"
+    ]
+   },
+   {
+    "name": "Submodule.ker_orthogonalProjection",
+    "note": "deprecated 2026-05-05 → Submodule.ker_orthogonalProjectionOnto",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.ker_orthogonalProjectionOnto"
+    ]
+   },
+   {
+    "name": "Submodule.ker_subtypeL",
+    "note": "deprecated 2026-05-06 → Submodule.ker_subtype",
+    "since": "2026-05-06",
+    "refs": [
+     "Submodule.ker_subtype"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl",
+    "note": "deprecated 2026-05-04 → Submodule.projectionOnto",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projectionOnto"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl_apply_eq_zero_iff",
+    "note": "deprecated 2026-05-04 → Submodule.projectionOnto_apply_eq_zero_iff",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projectionOnto_apply_eq_zero_iff"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl_apply_left",
+    "note": "deprecated 2026-05-04 → Submodule.projectionOnto_apply_left",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projectionOnto_apply_left"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl_apply_of_mem_right",
+    "note": "deprecated 2026-05-05 → Submodule.projectionOnto_apply_of_mem_right",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.projectionOnto_apply_of_mem_right"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl_apply_right",
+    "note": "deprecated 2026-05-04 → Submodule.projectionOnto_apply_right",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projectionOnto_apply_right"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl_comp_bijective_of_exact",
+    "note": "deprecated 2026-05-05 → Submodule.projectionOnto_comp_bijective_of_exact",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.projectionOnto_comp_bijective_of_exact"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl_comp_subtype",
+    "note": "deprecated 2026-05-04 → Submodule.projectionOnto_comp_subtype",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projectionOnto_comp_subtype"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl_comp_surjective_of_exact",
+    "note": "deprecated 2026-05-05 → Submodule.projectionOnto_comp_surjective_of_exact",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.projectionOnto_comp_surjective_of_exact"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl_isCompl_projection",
+    "note": "deprecated 2026-05-04 → Submodule.projectionOnto_projection",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projectionOnto_projection"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl_ker",
+    "note": "deprecated 2026-05-04 → Submodule.ker_projectionOnto",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.ker_projectionOnto"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl_range",
+    "note": "deprecated 2026-05-04 → Submodule.range_projectionOnto",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.range_projectionOnto"
+    ]
+   },
+   {
+    "name": "Submodule.linearProjOfIsCompl_surjective",
+    "note": "deprecated 2026-05-04 → Submodule.projectionOnto_surjective",
+    "since": "2026-05-04",
+    "refs": [
+     "Submodule.projectionOnto_surjective"
+    ]
+   },
+   {
+    "name": "Submodule.lipschitzWith_orthogonalProjection",
+    "note": "deprecated 2026-05-05 → Submodule.lipschitzWith_orthogonalProjectionOnto",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.lipschitzWith_orthogonalProjectionOnto"
+    ]
+   },
+   {
+    "name": "Submodule.norm_orthogonalProjection",
+    "note": "deprecated 2026-05-05 → Submodule.norm_orthogonalProjectionOnto",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.norm_orthogonalProjectionOnto"
+    ]
+   },
+   {
+    "name": "Submodule.norm_orthogonalProjection_apply",
+    "note": "deprecated 2026-05-05 → Submodule.norm_orthogonalProjectionOnto_apply",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.norm_orthogonalProjectionOnto_apply"
+    ]
+   },
+   {
+    "name": "Submodule.norm_orthogonalProjection_apply_le",
+    "note": "deprecated 2026-05-05 → Submodule.norm_orthogonalProjectionOnto_apply_le",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.norm_orthogonalProjectionOnto_apply_le"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection",
+    "note": "deprecated 2026-05-05 → Submodule.orthogonalProjectionOnto",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection_apply_eq_linearProjOfIsCompl",
+    "note": "deprecated 2026-05-05 → Submodule.orthogonalProjectionOnto_apply_eq_projectionOnto",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto_apply_eq_projectionOnto"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection_bot",
+    "note": "deprecated 2026-05-05 → Submodule.orthogonalProjectionOnto_bot",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto_bot"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection_comp_subtypeL_eq_zero_iff",
+    "note": "deprecated 2026-05-05 → Submodule.orthogonalProjectionOnto_comp_subtypeL_eq_zero_iff",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto_comp_subtypeL_eq_zero_iff"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection_eq_zero_iff",
+    "note": "deprecated 2026-05-05 → Submodule.orthogonalProjectionOnto_eq_zero_iff",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto_eq_zero_iff"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection_mem_subspace_eq_self",
+    "note": "deprecated 2026-05-05 → Submodule.orthogonalProjectionOnto_mem_subspace_eq_self",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto_mem_subspace_eq_self"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection_mem_subspace_orthogonalComplement_eq_zero",
+    "note": "deprecated 2026-05-06 → Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal",
+    "since": "2026-05-06",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection_norm_le",
+    "note": "deprecated 2026-05-05 → Submodule.orthogonalProjectionOnto_norm_le",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto_norm_le"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection_orthogonal",
+    "note": "deprecated 2026-05-05 → Submodule.orthogonalProjectionOnto_orthogonal",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto_orthogonal"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection_orthogonalComplement_singleton_eq_zero",
+    "note": "deprecated 2026-05-05 → Submodule.orthogonalProjectionOnto_orthogonalComplement_singleton_eq_zero",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto_orthogonalComplement_singleton_eq_zero"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection_orthogonal_apply_eq_zero",
+    "note": "deprecated 2026-05-06 → Submodule.orthogonalProjectionOnto_orthogonal_apply_eq_zero",
+    "since": "2026-05-06",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto_orthogonal_apply_eq_zero"
+    ]
+   },
+   {
+    "name": "Submodule.orthogonalProjection_starProjection_of_le",
+    "note": "deprecated 2026-05-05 → Submodule.orthogonalProjectionOnto_starProjection_of_le",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.orthogonalProjectionOnto_starProjection_of_le"
+    ]
+   },
+   {
+    "name": "Submodule.quotientEquivOfIsCompl_apply_mk_coe",
+    "note": "deprecated 2026-05-06 → Submodule.quotientEquivOfIsCompl_apply_mk_right",
+    "since": "2026-05-06",
+    "refs": [
+     "Submodule.quotientEquivOfIsCompl_apply_mk_right"
+    ]
+   },
+   {
+    "name": "Submodule.range_subtypeL",
+    "note": "deprecated 2026-05-06 → Submodule.range_subtype",
+    "since": "2026-05-06",
+    "refs": [
+     "Submodule.range_subtype"
+    ]
+   },
+   {
+    "name": "Submodule.toLinearMap_orthogonalProjection_eq_linearProjOfIsCompl",
+    "note": "deprecated 2026-05-05 → Submodule.toLinearMap_orthogonalProjectionOnto_eq_projectionOnto",
+    "since": "2026-05-05",
+    "refs": [
+     "Submodule.toLinearMap_orthogonalProjectionOnto_eq_projectionOnto"
+    ]
+   },
+   {
+    "name": "Submonoid.IsUnit.Submonoid.coe_inv",
+    "note": "deprecated 2026-05-24 → IsUnit.submonoid.coe_inv",
+    "since": "2026-05-24",
+    "refs": [
+     "IsUnit.submonoid.coe_inv"
+    ]
+   },
+   {
+    "name": "Summable.tsum_union_disjoint",
+    "note": "deprecated 2026-05-10 → Summable.tsum_union_of_disjoint",
+    "since": "2026-05-10",
+    "refs": [
+     "Summable.tsum_union_of_disjoint"
+    ]
+   },
+   {
+    "name": "TopCat.Presheaf.germ_exist",
+    "note": "deprecated 2026-05-16 → TopCat.Presheaf.exists_germ_eq",
+    "since": "2026-05-16",
+    "refs": [
+     "TopCat.Presheaf.exists_germ_eq"
+    ]
+   },
+   {
+    "name": "WithBot.ciSup_empty",
+    "note": "deprecated 2026-05-04 → WithBot.iSup_empty",
+    "since": "2026-05-04",
+    "refs": [
+     "WithBot.iSup_empty"
+    ]
+   },
+   {
+    "name": "WithZero.zero_le",
+    "note": "deprecated 2026-05-06 → zero_le",
+    "since": "2026-05-06",
+    "refs": [
+     "zero_le"
+    ]
+   },
+   {
+    "name": "ZFSet.vonNeumann_succ",
+    "note": "deprecated 2026-05-25 → ZFSet.vonNeumann_add_one",
+    "since": "2026-05-25",
+    "refs": [
+     "ZFSet.vonNeumann_add_one"
+    ]
+   },
+   {
+    "name": "ZetaAsymptotics.continuousOn_term_tsum",
+    "note": "deprecated 2026-05-27 → ZetaAsymptotics.continuousOn_termTSum",
+    "since": "2026-05-27",
+    "refs": [
+     "ZetaAsymptotics.continuousOn_termTSum"
+    ]
+   },
+   {
+    "name": "ZetaAsymptotics.term_sum",
+    "note": "deprecated 2026-05-27 → ZetaAsymptotics.termSum",
+    "since": "2026-05-27",
+    "refs": [
+     "ZetaAsymptotics.termSum"
+    ]
+   },
+   {
+    "name": "ZetaAsymptotics.term_sum_of_lt",
+    "note": "deprecated 2026-05-27 → ZetaAsymptotics.termSum_of_lt",
+    "since": "2026-05-27",
+    "refs": [
+     "ZetaAsymptotics.termSum_of_lt"
+    ]
+   },
+   {
+    "name": "ZetaAsymptotics.term_sum_one",
+    "note": "deprecated 2026-05-27 → ZetaAsymptotics.termSum_one",
+    "since": "2026-05-27",
+    "refs": [
+     "ZetaAsymptotics.termSum_one"
+    ]
+   },
+   {
+    "name": "ZetaAsymptotics.term_tsum",
+    "note": "deprecated 2026-05-27 → ZetaAsymptotics.termTSum",
+    "since": "2026-05-27",
+    "refs": [
+     "ZetaAsymptotics.termTSum"
+    ]
+   },
+   {
+    "name": "ZetaAsymptotics.term_tsum_of_lt",
+    "note": "deprecated 2026-05-27 → ZetaAsymptotics.termTSum_of_lt",
+    "since": "2026-05-27",
+    "refs": [
+     "ZetaAsymptotics.termTSum_of_lt"
+    ]
+   },
+   {
+    "name": "addGroupIsAddTorsor",
+    "note": "deprecated 2026-05-04 → AddGroup.instAddTorsor",
+    "since": "2026-05-04",
+    "refs": [
+     "AddGroup.instAddTorsor"
+    ]
+   },
+   {
+    "name": "balancedHull_convexHull_subseteq_absConvexHull",
+    "note": "deprecated 2026-05-23 → balancedHull_convexHull_subset_absConvexHull",
+    "since": "2026-05-23",
+    "refs": [
+     "balancedHull_convexHull_subset_absConvexHull"
+    ]
+   },
+   {
+    "name": "bot_eq_zero''",
+    "note": "deprecated 2026-05-07 → bot_eq_zero",
+    "since": "2026-05-07",
+    "refs": [
+     "bot_eq_zero"
+    ]
+   },
+   {
+    "name": "ciSup_mono'",
+    "note": "deprecated 2026-05-03 → ciSup_mono_of_forall_exists'",
+    "since": "2026-05-03",
+    "refs": [
+     "ciSup_mono_of_forall_exists'"
+    ]
+   },
+   {
+    "name": "commutative_of_addCyclic_center_quotient",
+    "note": "deprecated 2026-05-26 → AddMonoidHom.isAddCommutative_of_isAddCyclic_of_ker_le_center",
+    "since": "2026-05-26",
+    "refs": [
+     "AddMonoidHom.isAddCommutative_of_isAddCyclic_of_ker_le_center"
+    ]
+   },
+   {
+    "name": "commutative_of_cyclic_center_quotient",
+    "note": "deprecated 2026-05-26 → MonoidHom.isMulCommutative_of_isCyclic_of_ker_le_center",
+    "since": "2026-05-26",
+    "refs": [
+     "MonoidHom.isMulCommutative_of_isCyclic_of_ker_le_center"
+    ]
+   },
+   {
+    "name": "differentiableWithinAt_id'",
+    "note": "deprecated 2026-05-17 → differentiableWithinAt_fun_id",
+    "since": "2026-05-17",
+    "refs": [
+     "differentiableWithinAt_fun_id"
+    ]
+   },
+   {
+    "name": "dimH_orthogonalProjection_le",
+    "note": "deprecated 2026-05-05 → dimH_orthogonalProjectionOnto_le",
+    "since": "2026-05-05",
+    "refs": [
+     "dimH_orthogonalProjectionOnto_le"
+    ]
+   },
+   {
+    "name": "discreteTopology_biUnion_finset",
+    "note": "deprecated 2026-05-13 → IsDiscrete.biUnion_finset",
+    "since": "2026-05-13",
+    "refs": [
+     "IsDiscrete.biUnion_finset"
+    ]
+   },
+   {
+    "name": "discreteTopology_iUnion_finite",
+    "note": "deprecated 2026-05-13 → IsDiscrete.iUnion",
+    "since": "2026-05-13",
+    "refs": [
+     "IsDiscrete.iUnion"
+    ]
+   },
+   {
+    "name": "discreteTopology_union",
+    "note": "deprecated 2026-05-13 → IsDiscrete.union",
+    "since": "2026-05-13",
+    "refs": [
+     "IsDiscrete.union"
+    ]
+   },
+   {
+    "name": "extDerivFun",
+    "note": "deprecated 2026-05-17 → mvfderiv",
+    "since": "2026-05-17",
+    "refs": [
+     "mvfderiv"
+    ]
+   },
+   {
+    "name": "extDerivFun_add",
+    "note": "deprecated 2026-05-17 → mvfderiv_add",
+    "since": "2026-05-17",
+    "refs": [
+     "mvfderiv_add"
+    ]
+   },
+   {
+    "name": "extDerivFun_zero",
+    "note": "deprecated 2026-05-17 → mvfderiv_zero",
+    "since": "2026-05-17",
+    "refs": [
+     "mvfderiv_zero"
+    ]
+   },
+   {
+    "name": "fderivWithin_comp'",
+    "note": "deprecated 2026-05-18 → fderivWithin_fun_comp",
+    "since": "2026-05-18",
+    "refs": [
+     "fderivWithin_fun_comp"
+    ]
+   },
+   {
+    "name": "fderivWithin_comp_of_eq'",
+    "note": "deprecated 2026-05-18 → fderivWithin_fun_comp_of_eq",
+    "since": "2026-05-18",
+    "refs": [
+     "fderivWithin_fun_comp_of_eq"
+    ]
+   },
+   {
+    "name": "fderivWithin_id'",
+    "note": "deprecated 2026-05-17 → fderivWithin_fun_id",
+    "since": "2026-05-17",
+    "refs": [
+     "fderivWithin_fun_id"
+    ]
+   },
+   {
+    "name": "fderiv_comp'",
+    "note": "deprecated 2026-05-18 → fderiv_fun_comp",
+    "since": "2026-05-18",
+    "refs": [
+     "fderiv_fun_comp"
+    ]
+   },
+   {
+    "name": "fderiv_id'",
+    "note": "deprecated 2026-05-17 → fderiv_fun_id",
+    "since": "2026-05-17",
+    "refs": [
+     "fderiv_fun_id"
+    ]
+   },
+   {
+    "name": "isGδ_induced",
+    "note": "deprecated 2026-05-19 → IsGδ.preimage",
+    "since": "2026-05-19",
+    "refs": [
+     "IsGδ.preimage"
+    ]
+   },
+   {
+    "name": "le_of_toZ_le",
+    "note": "deprecated 2026-05-06 → toZ_le_toZ",
+    "since": "2026-05-06",
+    "refs": [
+     "toZ_le_toZ"
+    ]
+   },
+   {
+    "name": "not_lt_zero'",
+    "note": "deprecated 2026-05-07 → not_lt_zero",
+    "since": "2026-05-07",
+    "refs": [
+     "not_lt_zero"
+    ]
+   },
+   {
+    "name": "ofReal_norm_eq_enorm",
+    "note": "deprecated 2026-05-25 → ofReal_norm",
+    "since": "2026-05-25",
+    "refs": [
+     "ofReal_norm"
+    ]
+   },
+   {
+    "name": "ofReal_norm_eq_enorm'",
+    "note": "deprecated 2026-05-25 → ofReal_norm'",
+    "since": "2026-05-25",
+    "refs": [
+     "ofReal_norm'"
+    ]
+   },
+   {
+    "name": "smul_eq_self",
+    "note": "deprecated 2026-05-28 → Subgroup.smul_algebraMap",
+    "since": "2026-05-28",
+    "refs": [
+     "Subgroup.smul_algebraMap"
+    ]
+   },
+   {
+    "name": "smul_mem_of_normal",
+    "note": "deprecated 2026-05-28 → IsGaloisGroup.smul_mem_of_normal",
+    "since": "2026-05-28",
+    "refs": [
+     "IsGaloisGroup.smul_mem_of_normal"
+    ]
+   },
+   {
+    "name": "toZ_le_iff",
+    "note": "deprecated 2026-05-07 → toZ_le_toZ",
+    "since": "2026-05-07",
+    "refs": [
+     "toZ_le_toZ"
+    ]
+   },
+   {
+    "name": "toZ_lt_iff",
+    "note": "deprecated 2026-05-07 → toZ_lt_toZ",
+    "since": "2026-05-07",
+    "refs": [
+     "toZ_lt_toZ"
+    ]
+   },
+   {
+    "name": "toZ_mono",
+    "note": "deprecated 2026-05-06 → toZ_le_toZ",
+    "since": "2026-05-06",
+    "refs": [
+     "toZ_le_toZ"
+    ]
+   },
+   {
+    "name": "uniformContinuous_iff",
+    "note": "deprecated 2026-05-23 → uniformContinuous_iff_le_comap",
+    "since": "2026-05-23",
+    "refs": [
+     "uniformContinuous_iff_le_comap"
+    ]
+   },
+   {
+    "name": "zero_le'",
+    "note": "deprecated 2026-05-27 → zero_le",
+    "since": "2026-05-27",
+    "refs": [
+     "zero_le"
+    ]
+   }
+  ],
+  "aux": [
+   {
+    "name": "PMF.bernoulli.congr_simp",
+    "note": "removed"
+   }
+  ],
+  "removed": [
+   {
+    "name": "AddEquiv.finsuppUnique_apply",
+    "warn": "removed without a deprecation"
+   },
+   {
+    "name": "AddEquiv.finsuppUnique_symm_apply_apply",
+    "warn": "removed without a deprecation"
+   },
+   {
+    "name": "AddEquiv.finsuppUnique_symm_apply_support_val",
+    "warn": "removed without a deprecation"
+   },
+   {
+    "name": "AffineEquiv.coe_toHomeomorphOfFiniteDimensional",
+    "warn": "removed without a deprecation"
+   },
+   {
+    "name": "AffineEquiv.coe_toHomeomorphOfFiniteDimensional_symm",
+    "warn": "removed without a deprecation"
+   },
+   {
+    "name": "Equiv.finsuppUnique_apply",
+    "warn": "removed without a deprecation"
+   },
+   {
+    "name": "Equiv.finsuppUnique_symm_apply_apply",
+    "warn": "removed without a deprecation"
+   },
+   {
+    "name": "Equiv.finsuppUnique_symm_apply_support_val",
+    "warn": "removed without a deprecation"
+   }
+  ],
+  "value": [
+   {
+    "name": "Mathlib.Tactic.Ring.proveLE"
+   },
+   {
+    "name": "Mathlib.Tactic.Ring.proveLT"
+   }
+  ],
+  "mod-doc": [
+   {
+    "name": "Mathlib.Algebra.Group.Action.End",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Algebra.Group.End",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.Computability.Encoding",
+    "note": "changed"
+   },
+   {
+    "name": "Mathlib.LinearAlgebra.Projection",
+    "note": "changed"
+   }
+  ]
+ }
+}

@@ -70,8 +70,12 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   modules and on every module, are the core's Python's bytes on full dumps of both sides. By
   hand, 510 of the 518 were deprecated; the other 8 are the 2 lemmas the description names and
   6 that `@[simps!]` made for two deprecated equivalences, which never carried `deprecated`. The
-  base's index came from a full `cache get` of the base, since master publishes none. Not posted
-  on the PR, where a reviewer asked for the prototype's report.
+  base's index came from a full `cache get` of the base, since master publishes none. **The
+  prototype, run on the user's request the same day, flags exactly those 8**, and lists the 510
+  with their dates and targets. Its 2 definition bodies changed, `Ring.proveLE` and `proveLT`,
+  are noise new to the recordings: `unreachable!`'s message holds its source line, which the
+  PR moved. Recorded, and pinned by `Test46828`. Neither report is posted on the PR, where a
+  reviewer asked for the prototype's.
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -131,7 +135,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  21 case-study recordings of 14 PRs, 478 tests. `demo/demo.html` is current; the published
+  22 case-study recordings of 15 PRs, 487 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
@@ -1362,7 +1366,12 @@ What was made, briefly; the commits and the write-ups have the rest.
   deprecated (`deprecated.lean`, new); 6 of the 8 others are `@[simps!]` lemmas of deprecated
   definitions, which the PR's description does not mention. On the laptop, while paging, `run`
   took 68 s and 5.5 GB, of which the head's read 48.5 s, and needed 14.4 MB of the base's
-  archives.
+  archives. The prototype (`caseStudy.sh`, 223 s with `semhash` built for v4.37.0-rc1): "mixed:
+  removals + statement changes + deprecation removal + docstring changes", the 8 flagged, 510
+  deprecated removals, 4 module docstrings, and 2 bodies that differ only in `unreachable!`'s
+  line number. Recorded with the tool's files beside it (`tool.*`); `Test46828` pins both.
+  `shippedCheck.py`, `enginePortCheck.py`, `renderPortCheck.py`, `refactorCheck.py` and
+  `leanRenderCheck.py` find it the same.
 
 ## Environment
 

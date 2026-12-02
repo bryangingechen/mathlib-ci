@@ -1,4 +1,4 @@
-# Case study: #46828, `chore: delete deprecated declarations to May 2026`, with the Lean tool
+# Case study: #46828, `chore: delete deprecated declarations to May 2026`
 
 | | |
 |---|---|
@@ -7,33 +7,25 @@
 | base | `53925dda8137` (2026-12-01), its merge base with master (#46825) |
 | toolchain | v4.37.0-rc1 on both sides |
 | size | 156 modules modified, none added or deleted; +1 −1,553 lines |
-| run | `apidiff run` of `api-fingerprint/tool` at `af04b6e`, in `.worktrees/arch-master`, on 2026-12-01; 368,057 declarations on the base, 367,538 at the head |
+| prototype | 223 s with `caseStudy.sh 46828 .worktrees/arch-master OUTDIR 362a38243d37`, on 2026-12-01, `semhash` built for v4.37.0-rc1 on first use; 16,322 declarations on the base, 15,803 at the head, in the 156 modules |
+| Lean tool | `apidiff run` of `api-fingerprint/tool` at `af04b6e`, in the same worktree, the same day; 368,057 declarations on the base, 367,538 at the head |
 
-The first case study of the Lean tool (`OLEAN_PLAN.md`, *Building, for (d)*, step 2) rather than
-the prototype, so names only: what is gone, new, moved or of another kind. There is no
-prototype recording, so no row in `index.tsv`. A reviewer had asked on the PR for the
+Run twice: by the prototype, recorded as every case study is, and by the Lean tool
+(`OLEAN_PLAN.md`, *Building, for (d)*, step 2), its first case study. The tool so far has names
+only: what is gone, new, moved or of another kind. A reviewer had asked on the PR for the
 prototype's report.
 
 The PR deletes declarations deprecated up to May 2026. Its last commit, "exceptional case",
 deletes `AffineEquiv.toHomeomorphOfFiniteDimensional`, deprecated by an `attribute [deprecated
 …]` line, with its two `@[simp]` lemmas, which were not deprecated. The description says so.
 
-## Result
+## The prototype's result
 
-**Shape: removals.** 507 removals or renames, nothing new, and 1 auxiliary declaration that is
-not counted. The 507 are 518 declarations: 11 are folded under the removed name they belong to
-(`Computability.FinEncoding` +3, `Ordinal.IsAcc` +5, `Ordinal.IsClosedBelow` +3). The headline,
-+0 −519, is the count in CI's own Lean diff on the same commits.
+**Shape: mixed (removals + statement changes + deprecation removal + docstring changes).** 8
+removals without deprecation, all 8 flagged; 2 definition bodies changed; 510 deprecated
+declarations removed; 4 module docstring changes. The 8 are real, and the 2 bodies are noise.
 
-* **The one auxiliary declaration** is `PMF.bernoulli.congr_simp`, the congruence lemma `simp`
-  realised on demand for `PMF.bernoulli`. The PR deletes `PMF.bernoulli`.
-* **Every removal is in a modified module,** and each of the 156 modified modules has one. The
-  links point at the deleted lines (checked on four, in two files).
-
-**Whether each removal was deprecated is what the PR is about, and names cannot say it.**
-Deprecations are a later feature (step 4). Checked by hand instead: `deprecated.lean` here
-listed the base's 7,774 deprecated constants. **510 of the 518 were deprecated, every one dated
-May 2026.** The other 8:
+**510 of the 518 removals were deprecated, every one dated May 2026.** The 8 that were not:
 
 * `AffineEquiv.coe_toHomeomorphOfFiniteDimensional` and `…_symm`: the two `@[simp]` lemmas the
   description names.
@@ -45,15 +37,57 @@ May 2026.** The other 8:
   `deprecated`, so they were never deprecated themselves. `AddEquiv.finsuppUnique_symm`, a
   deprecated alias written by hand, was.
 
-## Checked
+`deprecated.lean`, here, found the same independently. It listed the base's 7,774 deprecated
+constants from its environment, and the tool's 518 removals were checked against that list,
+before the prototype was run.
 
+**The 2 definition bodies changed are noise: a line number.** `Mathlib.Tactic.Ring.proveLE` and
+`proveLT`, in `Mathlib/Tactic/Ring/Compare.lean`, are untouched. The PR deletes 4 lines above them,
+three deprecated aliases and a blank line. Each body has `unreachable!`, which is `panic!`, and
+its message holds the source line. The literals in the two bodies, read from each side's
+environment, differ only there: 215 → 211 in `proveLE`, 243 → 239 in `proveLT`. With those
+numbers zeroed, each body hashes the same on both sides. So `v`, and `semhash`'s `pi`, moved
+while `t` and `st` held. A body with a `panic!` below a line added or deleted in its file would
+be listed the same way. The recordings had not met this before.
+
+**The 4 module docstrings changed are real:** the PR deletes the `/-! … -/` headers of the blocks
+it deletes, in `Algebra.Group.Action.End`, `Algebra.Group.End`, `Computability.Encoding` and
+`LinearAlgebra.Projection`.
+
+**The one auxiliary declaration** is `PMF.bernoulli.congr_simp`, the congruence lemma `simp`
+realised on demand for `PMF.bernoulli`. The PR deletes `PMF.bernoulli`.
+
+**Steps 2a and 2b** flag the same 8 and list the 510, the 4 docstrings and the auxiliary
+declaration, without the 2 bodies, since neither compares `v`.
+
+The comment, `46828.md`, 15.5 KB, has the 8 in its warning box, and lists 43 of the 510 by
+module before "…and 467 more in 151 other modules".
+
+## The Lean tool's result
+
+**Shape: removals.** 507 removals or renames, nothing new, and the same auxiliary declaration,
+not counted. The 507 are 518 declarations: 11 are folded under the removed name they belong to
+(`Computability.FinEncoding` +3, `Ordinal.IsAcc` +5, `Ordinal.IsClosedBelow` +3). They are the
+prototype's 518 exactly. The headline, +0 −519, is the count in CI's own Lean diff on the same
+commits.
+
+* **Whether each was deprecated, it cannot say:** deprecations are a later feature (step 4),
+  so it neither flags the 8 nor tells the 510 apart. Its heading is "removed or renamed", not
+  "… without deprecation", for that reason.
+* **The 2 bodies do not show,** since names reads no bodies. Statements, the feature that will,
+  compares the two sides' terms, so it will see the same line numbers unless it allows for them.
+* **Every removal is in a modified module,** and each of the 156 modified modules has one. The
+  links point at the deleted lines (checked on four, in two files).
 * **Against the Python:** the core's Python (`python3 -m apidiff compare` on
   `api-fingerprint/core`), reading full dumps of both sides by the core dumper, writes the same
   delta, byte for byte, as `apidiff run` does on the 161 selected modules and with
   `--all-modules`. This is `leanEngineCheck.py`'s check, done by hand on a new pair.
 * **Against CI's comment:** the same counts, +0 −519. The 200 names it shows are all in the delta.
 
-## The selection
+`tool.md` is `apidiff-render`'s Markdown, 8.2 KB. It links the first 43 removals, by module,
+then says "…and 464 more in 151 other modules". `tool.txt` is the text, with every name.
+
+### The selection
 
 161 of the base's 8,737 modules, all three olean files differing in each: the 156 modified, and 5
 that no line of the PR touches. Their declarations are the same on both sides at names' fields:
@@ -61,7 +95,7 @@ that no line of the PR touches. Their declarations are the same on both sides at
 `Mathlib.GroupTheory.ArchimedeanDensely`, `Mathlib.Order.Filter.FilterProduct` and
 `Mathlib.RingTheory.HahnSeries.Addition`. Why their olean files differ was not looked into.
 
-## Cost, on the laptop
+### Cost, on the laptop
 
 On an Apple M4 with 16 GB, with 3.9 GB of a 5 GB swap file in use before the run and 6.7 GB of
 8 GB after it. The laptop was paging, so these are not CI's times.
@@ -80,24 +114,21 @@ On an Apple M4 with 16 GB, with 3.9 GB of a 5 GB swap file in use before the run
   paging. The lower peak RSS of the second run is its pages swapped out.
 * **The tool needed 14.4 MB of the base,** against the 9,159 archives fetched for its index.
 
-## The comment
-
-`46828.md` is `apidiff-render`'s Markdown, 8.2 KB. It links the first 43 removals, by module,
-then says "…and 464 more in 151 other modules". `46828.txt` is the text, with every name.
-
 ## Files
 
-* `46828.delta.json`: the delta `apidiff run` wrote; `--all-modules` wrote the same bytes.
-* `46828.md` and `46828.txt`: the renderings.
-* `46828.selection.tsv`: `WORK/selection.tsv`.
-* `46828.changed.txt`: the diff's files, `git diff --no-renames --name-only BASE HEAD`, given as
+* `46828.{base,head}.jsonl` and `.sem.jsonl`: the prototype's dumps, pruned; `46828.report.txt`,
+  `46828.md` and `46828.json`: the comparison, derived from them by `regenFixtures.sh`.
+* `tool.delta.json`: the delta `apidiff run` wrote; `--all-modules` wrote the same bytes.
+* `tool.md` and `tool.txt`: its renderings.
+* `tool.selection.tsv`: `WORK/selection.tsv`.
+* `tool.changed.txt`: the diff's files, `git diff --no-renames --name-only BASE HEAD`, given as
   `--changed`.
 * `deprecated.lean`: lists an environment's deprecated constants, with module, target and date.
 
-Not kept: the base's index (928 KB) and deprecated list, and the two core dumps (38 MB each).
-The commands below make them again.
+Not kept: the base's index (928 KB) and deprecated list, the two core dumps (38 MB each), and
+the script that read the bodies' literals. The commands below make the first three again.
 
-## Running it again
+## Running the tool again
 
 In a mathlib4 worktree on the toolchain, with `MATHLIB_CACHE_DIR` set to a scratch directory and
 `TOOL` the package's directory (`scripts/pr_summary/apidiff` on `api-fingerprint/tool`):
