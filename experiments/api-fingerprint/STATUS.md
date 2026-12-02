@@ -7,7 +7,7 @@ in `DESIGN.md`, the evidence in `FINDINGS.md`,
 how to work on it in `DEVELOPING.md`, and each case study's story in its write-up,
 `data/case-studies/PR/README.md`.
 
-## Where it stands (2026-11-28)
+## Where it stands (2026-12-01)
 
 * **Statements graded from the base's oleans** (2026-11-27, proposed): `OLEAN_PLAN.md`. An
   outside "constant checker" reads the merge base's oleans for only the changed modules, and
@@ -63,6 +63,15 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   for Cache (about 380–430 KB a commit compressed; question 4) or one of its stand-ins; or step
   3, the wiring, the first visible step, which also times the tool on hosted runners and needs
   the renderer's release, left for later (the user, 2026-11-28).
+* **The tool's first case study** (2026-12-01, the user's "Let's try running a case study with
+  the new code"): #46828, which deletes deprecated declarations, open, from a fork
+  (`data/case-studies/46828/README.md`). `apidiff run` selects 161 modules and finds 518
+  removals, 11 of them folded, and 1 `congr_simp`: CI's +0 −519. Its deltas, on the selected
+  modules and on every module, are the core's Python's bytes on full dumps of both sides. By
+  hand, 510 of the 518 were deprecated; the other 8 are the 2 lemmas the description names and
+  6 that `@[simps!]` made for two deprecated equivalences, which never carried `deprecated`. The
+  base's index came from a full `cache get` of the base, since master publishes none. Not posted
+  on the PR, where a reviewer asked for the prototype's report.
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -1347,6 +1356,13 @@ What was made, briefly; the commits and the write-ups have the rest.
   all eight names classes, on the six recordings on all of `Mathlib` (full dumps of both sides
   by the core dumper), and on #44270 at v4.35.0-rc3, each on the selected modules and on every
   module. Reading each side straight after its own import cut its read from 37 s to under 1 s.
+* **2026-12-01: the tool's first case study, #46828** (`data/case-studies/46828/README.md`).
+  Deleted deprecations, 156 modules, at v4.37.0-rc1. 507 removals or renames (518 declarations)
+  and 1 `congr_simp`, CI's +0 −519; both deltas the core's Python's bytes. 510 of the 518 were
+  deprecated (`deprecated.lean`, new); 6 of the 8 others are `@[simps!]` lemmas of deprecated
+  definitions, which the PR's description does not mention. On the laptop, while paging, `run`
+  took 68 s and 5.5 GB, of which the head's read 48.5 s, and needed 14.4 MB of the base's
+  archives.
 
 ## Environment
 
@@ -1395,6 +1411,9 @@ What was made, briefly; the commits and the write-ups have the rest.
     ran with `MATHLIB_CACHE_DIR` in the session's scratchpad, so `~/.cache/mathlib` was not
     touched. **Its `.lake/build` was removed on 2026-11-28** to free space, with the user's
     leave; `lake exe cache get` there restores it.
+    **Moved 2026-12-01 by #46828's case study** through its base, `53925dda813`, to its head,
+    `362a38243d3` (from the fork, v4.37.0-rc1), with all of `Mathlib`'s oleans, a 6.9 GB
+    `.lake/build`. Its `cache get`s used a scratchpad `MATHLIB_CACHE_DIR`.
   * `.worktrees/arch-probe-ci`: this repository's `ci-dev/api-arch-probe`, pushed: #99's tip
     with the probe and its timing workflow. Not for merging; delete it once the user agrees.
   * `.worktrees/api-core`: this repository's `api-fingerprint/core`, PR 1 of the rework, from
@@ -1448,7 +1467,10 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1, v4.36.0-rc2 and v4.36.0 (built by the user's #46196 run). Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 28 GB free on 2026-11-28 after step 2's third commit (24 GB at its lowest). Its
+* **Disk:** 15 GB free on 2026-12-01 after #46828's case study, from 26 GB: `arch-master`'s
+  6.9 GB `.lake/build`, 1.2 GB in the session's scratchpad (the base's index, two core dumps and
+  the archives), and swap grown from 5 to 8 GB.
+  Before that: 28 GB free on 2026-11-28 after step 2's third commit (24 GB at its lowest). Its
   scratchpad (`34e6587e…`) keeps the full core dumps of the six recordings' sides and #44270's reduced ones,
   531 MB, which `leanEngineCheck.py recordings --reuse` reads again.
   Before that: 30 GB free on 2026-11-28 after step 2's second commit and a cleanup the user
