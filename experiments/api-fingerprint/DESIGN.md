@@ -110,8 +110,9 @@ universes, and moved the hashes of 128 declarations that mention them with nothi
 changed (`data/case-studies/40964/README.md`). Binder explicitness is kept: `{a}` → `(a)`
 breaks callers.
 
-**Not erased: the source line in `panic!`'s message.** `panic!`, and `unreachable!`, which is one,
-write the module, the declaration, the line and the column into the body as literals. So a body
+**Not erased: the source line in `panic!`'s message.** `panic!`, and `unreachable!` and
+`assert!`, which expand to it, write the module, the declaration, the line and the column into
+the body as literals; `assert!` adds the condition's source text. So a body
 with one, below a line added or deleted in its file, reads as "definition body changed", and
 `semhash`'s `pi` moves too. #46828 deleted 4 lines above `Ring.proveLE` and `proveLT`, whose
 bodies differ only in that number (`data/case-studies/46828/README.md`).

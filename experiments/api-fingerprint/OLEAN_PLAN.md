@@ -469,7 +469,9 @@ question 3 was answered. Each step's detail is written in the session that build
 4. **One PR per feature,** as `ARCHITECTURE.md`, *The rework, in order*, step 5, has them:
    deprecations, attributes, docs, modifiers with generated, translations, and statements.
    Statements is where the checker's code lands, reporting its facts about each part of a
-   declaration (question 2).
+   declaration (question 2). **Its PR waits** until the hasher's choices, such as `panic!`'s
+   source line (#46828), have been gone over with the user (`STATUS.md`, item 6; the user,
+   2026-12-02).
 5. **The cleanup.** Master's dumper, `declsDiff.py`'s old section and master's dump artifact go
    once the new comment replaces the old.
 6. **The bump path** (P6): planned, and built after the rest.

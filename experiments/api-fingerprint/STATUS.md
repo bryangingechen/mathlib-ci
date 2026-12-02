@@ -75,7 +75,8 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   with their dates and targets. Its 2 definition bodies changed, `Ring.proveLE` and `proveLT`,
   are noise new to the recordings: `unreachable!`'s message holds its source line, which the
   PR moved. Recorded, and pinned by `Test46828`. Neither report is posted on the PR, where a
-  reviewer asked for the prototype's.
+  reviewer asked for the prototype's. **Before the tool's statements PR** (item 6, the user,
+  2026-12-02), this and the hasher's other choices are gone over with the user.
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -870,6 +871,44 @@ a mathlib-ci PR and a version bump of its field.
   change goes, **which the user asked about and has not decided**; a `ve` for definition
   bodies; pairing a T4u with a new name.
 
+**6. Before the Lean tool's statements PR: the hasher's choices, gone over with the user**
+(the user, 2026-12-02, after #46828: "let's make sure we have an item to go over this (and
+other subtleties of the hasher) before we open PRs for that part of the code in the new
+tool"). Statements (`OLEAN_PLAN.md`, *Building, for (d)*, step 4) compares types, and a
+definition's value, inside the tool. Its PR does not open until this is done. The dumper's
+hasher decided what counts as a change (`DESIGN.md`, *Hashing*), and the P1 checker
+(`oleanProbe/OleanCheck.lean`) took over only some of those decisions. For each point below, decide
+whether the tool erases it, grades it or reports it, and how the item reads:
+
+* **Source positions in a body** (#46828; `data/case-studies/46828/README.md`). `panic!`
+  elaborates to `panicWithPosWithDecl`, or `panicWithPos` outside a declaration, with the
+  module, the declaration, the line and the column as literals (`elabPanic`,
+  `Lean/Elab/BuiltinNotation.lean`, v4.37.0-rc1). `unreachable!` and `assert!` expand to it,
+  and `assert!`'s message also holds the condition's source text. So a line added or deleted
+  above one in its file, or an edit before it on its line, reads as "definition body changed",
+  and moves `semhash`'s `pi`. The hasher keeps them, and the checker compares a value
+  structurally, so it would see them too (not run). One option: erase those applications' line
+  and column. Not surveyed: other elaborators that write a position or source text into a
+  term.
+* **The hasher's erasures, against the checker's.** Both ignore `mdata`. The hasher erases
+  binder names; the checker grades them (`binder-names`). Both number universes in canonical
+  order (`universe-names`) and erase proofs (`proofs`). The checker compares levels by
+  `Level.isEquiv`, which normalises them: whether that matches the hasher's `max` taken as a
+  multiset, once renamed, is not checked. It compares a cited constant's universe arguments
+  by position, where the hasher puts them in that constant's canonical order
+  (`canonicalArgOrders`, from #40964). Not run on #40964.
+* **`te`, universe levels erased altogether,** which told a de-generalisation from other
+  changes (#40964). The checker has no grade for "only the universe levels"; `universes` says
+  only that their number differs.
+* **What neither sees:** a `partial def`'s code, in its `_unsafe_rec` (item 4), and a
+  `match`'s patterns, in `foo.match_k` (item 5). The checker skips internal names, so it most
+  likely has both gaps too. Not checked.
+* **Docstrings,** for the docs feature in the same step: hashed trimmed, since a Verso
+  docstring keeps its trailing whitespace, and an alias's generated docstring left out.
+* **`semhash`:** whether any of it stays in the tool, for renames paired by content or for
+  proofs changed. If it does: its `max` (item 4), its proofs not erased (item 5), and the
+  source positions above.
+
 ## Log
 
 What was made, briefly; the commits and the write-ups have the rest.
@@ -1372,6 +1411,11 @@ What was made, briefly; the commits and the write-ups have the rest.
   line number. Recorded with the tool's files beside it (`tool.*`); `Test46828` pins both.
   `shippedCheck.py`, `enginePortCheck.py`, `renderPortCheck.py`, `refactorCheck.py` and
   `leanRenderCheck.py` find it the same.
+* **2026-12-02: item 6, the hasher's choices before the tool's statements PR** (the user's
+  "let's make sure we have an item to go over this"). Its agenda: `panic!`'s source position,
+  read in `elabPanic` at v4.37.0-rc1, which `unreachable!` and `assert!` share; the hasher's
+  erasures against the P1 checker's, read in `OleanCheck.lean`; `te`; `_unsafe_rec` and
+  matchers; docstrings; `semhash`. `OLEAN_PLAN.md`'s step 4 waits on it.
 
 ## Environment
 
