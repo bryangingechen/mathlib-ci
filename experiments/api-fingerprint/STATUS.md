@@ -7,17 +7,17 @@ log.
 
 ## Now (2026-12-03)
 
-* **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built, with the content of
-  its PR to mathlib-ci for local runs (2026-12-03), on `api-fingerprint/tool`, not pushed
-  (`PLAN.md`, step 2).
+* **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built. Its PR to mathlib-ci
+  for local runs is open as a draft, #107 (2026-12-03; `PLAN.md`, step 2).
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01) and
   #46853 (2026-12-02), both open PRs from forks (`data/case-studies/`).
 
 ## Waiting on the user
 
 Besides the open questions in `PLAN.md`:
-* **Pushing `api-fingerprint/tool` and opening its PR to mathlib-ci** (`PLAN.md`, step 2): the
-  tool's commits from `f006b93`. Its workflow, `test_apidiff.yml`, first runs once pushed.
+* **mathlib-ci #107**, the tool's PR (`PLAN.md`, step 2): pushing `0b046cb`, the fix for its
+  workflow's first run, and then when to mark it ready for review. Its description does not
+  mention #99 or #101.
 * **Posting #46828's and #46853's reports** on their PRs. On each a reviewer asked for one
   (the prototype's on #46828, the new diff on #46853); neither is posted.
 * **Reads of four write-ups**, not yet confirmed: #45667, #45788, #46167 and #46196
@@ -52,7 +52,7 @@ In this repository, with worktrees under `.worktrees/` (`/.worktrees/` is in
 | branch | where | what | state |
 |---|---|---|---|
 | `prototype/api-fingerprint` | the main checkout | the prototype, the probes, the recordings, these docs | local, no upstream |
-| `api-fingerprint/tool` | `.worktrees/api-tool` | the tool (`PLAN.md`, step 2), from master `b712eb8` | local. Its `scripts/pr_summary/apidiff/` has an untracked, ignored `lean-toolchain` (v4.37.0-rc1) for building there |
+| `api-fingerprint/tool` | `.worktrees/api-tool` | the tool (`PLAN.md`, step 2), from master `b712eb8` | pushed; mathlib-ci #107, draft. Its `scripts/pr_summary/apidiff/` has an untracked, ignored `lean-toolchain` (v4.37.0-rc1) for building there |
 | `api-fingerprint/core` | `.worktrees/api-core` | PR 1, the Python core: the reference for the tool's ports | local; not to be opened |
 | `api-fingerprint/refactor` | `.worktrees/api-refactor` | PR 0 | local; held (`PLAN.md`, *Decisions*) |
 | `api-fingerprint/dumper` | `.worktrees/api-dumper` | step 2a's dumper | pushed; mathlib-ci #99, open |
@@ -66,7 +66,7 @@ In this repository, with worktrees under `.worktrees/` (`/.worktrees/` is in
 | `ci-dev/api-comparator-timing` | none | #101's timing workflow, the model for timing a comparison | local |
 
 `.worktrees/fix-related-prs-empty-graphql` is not this work's. The local `master` is behind,
-at `b4e1aba`; `origin/master` was last fetched at `b712eb8`.
+at `b4e1aba`; `origin/master` was last fetched at `d843feb` (2026-12-03).
 
 In mathlib4 (`../mathlib4`): `fix-add-deprecations` (above), in
 `../mathlib4/.worktrees/fix-add-deprecations`; the dry-run branches `ci-api-dump-2a-dry-run`,
@@ -75,6 +75,11 @@ In mathlib4 (`../mathlib4`): `fix-add-deprecations` (above), in
 
 ## Environment
 
+* **Git over SSH fails from Claude Code's process** (2026-12-03): the key file that
+  `~/.ssh/config` names for github.com cannot be read from it, even outside the sandbox. Fetch
+  and push over HTTPS with `gh`'s token: `git -c credential.helper= -c
+  credential.helper='!gh auth git-credential' push
+  https://github.com/leanprover-community/mathlib-ci.git BRANCH`.
 * **Toolchains** in `~/.elan`: v4.21.0-rc3, v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.0-rc2,
   v4.34.1, v4.35.0-rc3, v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2, v4.36.0, v4.37.0-rc1,
   v4.37.0-rc2.

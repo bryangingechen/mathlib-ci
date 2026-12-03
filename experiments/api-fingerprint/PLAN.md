@@ -145,9 +145,9 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
    which come with step 3. Two case studies have run it since, #46828 and #46853
    (`data/case-studies/`).
 
-   **Next: its PR to mathlib-ci, for local runs**, before any wiring (*Decisions*,
-   2026-12-03). **Its content is built** (2026-12-03) on `api-fingerprint/tool`, which is not
-   pushed. It carries the tool with:
+   **Its PR to mathlib-ci, for local runs**, before any wiring (*Decisions*, 2026-12-03):
+   **open as a draft, mathlib-ci #107** (2026-12-03), from `api-fingerprint/tool`. It carries
+   the tool with:
    * **the base without an index:** `apidiff run --base-commit REV` gets the base itself, by
      step 1's stand-in, from the base's source in git, without switching the checkout. On
      #46853 the index it makes, its selection and its delta are those of the base's own build;
@@ -156,8 +156,10 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
      its PR)*). The wiring can use the same code until master has an index;
    * **a scheduled build** in mathlib-ci's own CI, `test_apidiff.yml`: weekly and on each
      change to the package, `lean-action` builds it at mathlib4 master's toolchain and runs
-     `lake test`. It needs no change to mathlib4. Done so on the laptop at v4.37.0-rc2,
-     master's since 2026-12-03, the package's first build there; not run on GitHub;
+     `lake test`. It needs no change to mathlib4. Its first run on GitHub, on #107, stopped
+     at lean-action's check for a `lake-manifest.json`, which the package ignored.
+     `0b046cb` commits it, the same bytes as Lake writes at v4.35.0-rc3 to v4.37.0-rc2,
+     where the package builds and passes `lake test`; not yet pushed;
    * **a section of its `README.md`** on running it on one's own branch.
 
    Left as they are: a toolchain or dependency bump stops a run (step 6), and `apidiff run`
