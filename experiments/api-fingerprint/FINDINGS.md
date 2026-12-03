@@ -494,6 +494,15 @@ case of two others, from 6 records at its head:
   by last component, a question in the removal's warning at `4293ee9` and a note on the alias
   at the head (`data/case-studies/46064/README.md`, *A stray alias*).
 
+**Older deprecations re-pointed all follow a rename** (2026-12-03, read from the comparisons'
+JSON, after feedback on #46082's posted comment that the section was unclear). The 14 fixtures
+have none, and the 24 case-study recordings 11 in 3 PRs: #45536's 6 (at both commits), #45735's
+3 and #46082's 2. In each, the old target is a name the same PR renames, and the new target is
+that rename's new name. At #45735's head and in the other two PRs every one of those renames
+kept its alias, "alias → `new` (new name)". At #45735's `9b01678` one did not: the older alias
+`…_of_not_aestronglyMeasurable_ennreal` followed `…_of_enorm_of_not_aestronglyMeasurable`, which
+was *renamed without a deprecated alias* there.
+
 ## Phase 3: from the base's oleans (from 2026-11-27)
 
 After someone outside this work described a "constant checker" that reads the merge base's

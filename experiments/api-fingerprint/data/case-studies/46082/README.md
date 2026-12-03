@@ -11,7 +11,10 @@
 | Lean tool | `apidiff run --base-commit` of `api-fingerprint/tool` at `0b046cb`, mathlib-ci #107's head, built for v4.37.0-rc2 in a copy of the package; in the same worktree, the same day |
 
 Run as #46853 was, by the prototype and by the Lean tool, which so far compares names only, at
-Bryan's request (2026-12-03). No reviewer has asked for a report, and neither is posted.
+Bryan's request (2026-12-03). No reviewer had asked for a report when it ran. Later that day
+a reviewer asked, and Bryan posted the prototype's comment, `46082.md`, on the PR. The feedback
+Bryan relayed: *older deprecations re-pointed* was unclear (`PLAN.md`, step 4, *Deprecations,
+then renames*).
 
 The description: "Rename `Equiv.Perm.support` to `Equiv.Perm.supportFinset`, along with 113
 related declarations. Each rename keeps a deprecated alias. Lemmas about the `Set`

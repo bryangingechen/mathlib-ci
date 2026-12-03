@@ -82,6 +82,12 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   after asking whether users could run the tool on their own PRs once it is in mathlib-ci:
   "Let's add this to the plan"). A local run must build the base first today, so the tool
   first learns to get the base without an index: step 2.
+* **Renames, and a comment phrased by them, are planned in the tool, not the prototype**
+  (2026-12-03, after feedback on #46082's posted comment that *older deprecations re-pointed*
+  was unclear: "detect obvious renames (new name with the same body as an older name +
+  deprecation of the older name) and perhaps phrase things in terms of those … Let's not build
+  all this at once … I think we might end up adding this to the new tool, not the old
+  prototype?"): step 4, *Deprecations, then renames*.
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -185,6 +191,34 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
    against it, against #101's branch for the classes it has, and against the Python core where
    that has them (names only). `ARCHITECTURE.md`, *Where the earlier code goes*, maps each
    function to its feature.
+   * **Deprecations, then renames** (*Decisions*, 2026-12-03). The port first, checked against
+     the prototype as the others are. Then, in a PR of its own, since it changes the output, a
+     deprecation that is a plain rename reads as one: *renamed*, "`old` → `new`", in place of
+     *newly deprecated*, "alias → `new` (new name)". **Proposed:**
+     * **The test:** the target is new in the PR, and the old name's statement at the base, and
+       its value if it is a definition, with the PR's renames put in, is the same term as the
+       target's at the head (`Expr.equal`, which counts binder names and binder infos). The
+       renames put in are the candidates themselves, each with its sub-declarations
+       (`old.match_1` → `new.match_1`); any that fails is dropped and the rest tested again, so
+       a renamed definition whose value changed vouches for nothing that mentions it. Proofs
+       are left out: a rename that also tidies its proof is still a rename, and a proof's
+       `_auxLemma` constants are numbered by module.
+     * **Its cost and its place:** both sides are in one process, so it is a substitution and
+       an equality for each deprecation, with no `isDefEq`. It erases nothing but the renames,
+       so it can only miss a rename, which then reads as the port does. It makes none of the
+       choices on the hasher's agenda (*Open questions*), so it need not wait for statements'
+       PR: it fills the hook that deprecations has for the old statement (`ARCHITECTURE.md`,
+       *The phases*) with its strictest grade, and statements later grades what fails it. Its
+       substitution is the one statements needs anyway (below).
+     * **How it reads:** a shape component *renames*, and a headline such as "114 renames, each
+       with a deprecated alias". A rename whose other checks fail (attributes, `protected`,
+       `since`) is still one, flagged and listed first. An older alias re-pointed along one of
+       the PR's renames goes under that rename, "the older alias `X` now points here too", and
+       *older deprecations re-pointed* keeps only those that point elsewhere: all 11 recorded
+       follow a rename (FINDINGS.md, *Rename chains*). The grouping by substitution (*Open
+       questions*) would then make #46082's 100 one line.
+     * **To measure first:** how many of the recordings' clean renames pass it. The
+       prototype's hashes, which erase binder names, put all of #46082's 114 at T1 or T1s.
    * **Translations** read Mathlib's and Batteries' own extensions (`x`, and `al` for
      deprecations), which need their types. How that code joins the tool's process is designed
      with this PR. The guard by type (FINDINGS.md, *The guard (P5)*) decides whether the base's
@@ -237,6 +271,9 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
 For Bryan:
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
+* **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
+  would take them in; and whether it lands before the hasher's choices are gone over, since it
+  makes none of them.
 * **The hasher's choices, before statements' PR** (the decision above). For each point,
   whether the tool erases it, grades it or reports it, and how the item reads:
   * **Source positions in a body** (#46828). `panic!` elaborates to `panicWithPosWithDecl`, or
