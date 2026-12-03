@@ -5,10 +5,10 @@ local environment. The plan and the state of each of its steps are in `PLAN.md`,
 This file holds the present only: when something changes, edit its line. The commits are the
 log.
 
-## Now (2026-12-02)
+## Now (2026-12-03)
 
-* **The plan:** steps 0 and 2 of `PLAN.md` are done; what comes next is the user's choice
-  (`PLAN.md`, *Open questions*).
+* **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built. Next, not started: its
+  PR to mathlib-ci, for local runs (`PLAN.md`, step 2).
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01) and
   #46853 (2026-12-02), both open PRs from forks (`data/case-studies/`).
 

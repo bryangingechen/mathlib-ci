@@ -78,6 +78,10 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   The agenda is under *Open questions*.
 * **Grading statements by implication is a future item** (2026-12-02, after #46853: "Let's
   just add this to the list of future items for now"): step 7.
+* **The tool's PR to mathlib-ci comes next, for local runs, before the wiring** (2026-12-03,
+  after asking whether users could run the tool on their own PRs once it is in mathlib-ci:
+  "Let's add this to the plan"). A local run must build the base first today, so the tool
+  first learns to get the base without an index: step 2.
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -102,7 +106,7 @@ port. Where a choice there is still for the user to confirm, it is under *Open q
 
 ## The steps
 
-As of 2026-12-02. Each step's evidence is in FINDINGS.md, *Phase 3*.
+As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
 0. **The renderer's cost in the posting workflow. Done** (2026-11-28; FINDINGS.md, *The
    renderer's cost on hosted runners (step 0)*). The Lean renderer writes the Python's bytes. On
@@ -125,13 +129,14 @@ As of 2026-12-02. Each step's evidence is in FINDINGS.md, *Phase 3*.
    * no index: the base's archive names come from `cache lookup` on the base's source, and
      every archive whose name differs from the head's is fetched and its hashes compared. On a
      PR that rebuilds everything that is up to 426 MB, which took 34–48 s to fetch and unpack
-     on hosted runners (P4). Not measured as a whole.
+     on hosted runners (P4). Not measured as a whole. It is built first, in the tool, for
+     local runs (step 2).
 
    Two things to know. Lake's own artifact cache already uploads such mappings for each
    revision (mathlib4's `lake_cache_shadow.yml`), but keyed by each module's input hash, which
    needs the base's source. And CI builds only the last commit of a bors batch, so a merge base
    inside a batch has no archives and no index, as it has no dump today (#45354).
-2. **The tool with names only. Done** (2026-11-28) on `api-fingerprint/tool`, in three
+2. **The tool with names only. Built** (2026-11-28) on `api-fingerprint/tool`, in three
    commits: the renderer (`f006b93`), reading both sides (`73ed210`), and the engine with names
    (`af04b6e`). Its deltas are the Python core's bytes on two small projects that reach every
    names class, on the six probed recordings, and on #44270 on all of `Mathlib`, comparing the
@@ -139,11 +144,38 @@ As of 2026-12-02. Each step's evidence is in FINDINGS.md, *Phase 3*.
    recordings still have both sides' archives in the cache; time and memory on hosted runners,
    which come with step 3. Two case studies have run it since, #46828 and #46853
    (`data/case-studies/`).
+
+   **Next: its PR to mathlib-ci, for local runs**, before any wiring (*Decisions*,
+   2026-12-03). Not started. Today a local run must build the base first: check out the merge
+   base, `cache get` it and write its index, then go back and rebuild the PR's modules, whose
+   oleans the base's replaced; or keep a second build of `Mathlib` at the base for
+   `--base-dir`, which has run only on the small projects. The PR carries the tool with:
+   * **the base without an index:** `apidiff run --base-commit REV` gets the base itself, by
+     step 1's stand-in without an index, from the base's source in git, without switching the
+     checkout. The wiring can use the same code until master has an index;
+   * **a scheduled build** in mathlib-ci's own CI, of the package at mathlib4 master's
+     toolchain. The package has none of its own and has been built only at its recordings',
+     up to v4.37.0-rc1, so nothing else would notice a new toolchain breaking it. It needs no
+     change to mathlib4;
+   * **a section of its `README.md`** on running it on one's own PR.
+
+   Left as they are: a toolchain or dependency bump stops a run (step 6), and `apidiff` has
+   run only on macOS, never on Linux or Windows.
 3. **The wiring**, the first visible step. Not started. mathlib4's `post_steps` runs the tool
    after the head's `cache get`, and the posting workflow renders the new comment when the
    label is set, and always exits 0. It needs the index or a stand-in (step 1) and the
    renderer's release (step 0). It times the tool on hosted runners, and adds a weekly build of
    the package on mathlib4's master, since the package is built with the checkout's toolchain.
+
+   **Proposed** (2026-12-03, from the user's question whether the tool could replace the
+   Lean-aware diff's backend with nothing visible changed): a first wiring PR that changes
+   nothing in the comment. `post_steps` runs the tool beside the dumper, with the stand-in
+   without an index. The posting workflow renders today's `+NAME`/`-NAME` list from the tool's
+   names, through `declsDiff.py`'s own `render_override`, so that the bytes are the same by
+   construction and step 0's release can wait. It falls back to the dumps where the tool stops
+   (step 6) or fails to build, and writes any difference between the two to the step summary.
+   It would bring the timings on hosted runners from live PRs, and would retire nothing while
+   bumps fall back.
 4. **One PR per feature:** deprecations; attributes; docs; modifiers with generated;
    translations; statements. Each ports the prototype's behaviour (`DESIGN.md`) and is checked
    against it, against #101's branch for the classes it has, and against the Python core where
@@ -175,6 +207,8 @@ As of 2026-12-02. Each step's evidence is in FINDINGS.md, *Phase 3*.
    try it on: #46167, on mathlib4's `bump/v4.37.0`, whose 31 touched modules had one body
    moved by the new Lean and 53 auxiliary declarations realised; what a bump changes across all
    of `Mathlib` is not measured. Until then a bump PR gets today's names diff.
+   A dependency bump (Batteries, Aesop, …) stops a run too, since the index lists only the
+   project's own modules (`ARCHITECTURE.md`, *Reading both sides*). No step covers it yet.
 7. **Later: statements graded by implication.** Not planned; after the statements feature.
    `isDefEq` never passes a generalisation: #45526's 363 statements with hypotheses removed are
    not defeq. With both sides in one process, take the old statement's binders as local
@@ -198,7 +232,7 @@ As of 2026-12-02. Each step's evidence is in FINDINGS.md, *Phase 3*.
 ## Open questions
 
 For the user:
-* **What comes next: step 1, or one of its stand-ins, or step 3.**
+* **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
 * **The hasher's choices, before statements' PR** (the decision above). For each point,
   whether the tool erases it, grades it or reports it, and how the item reads:
   * **Source positions in a body** (#46828). `panic!` elaborates to `panicWithPosWithDecl`, or
