@@ -7,7 +7,7 @@ in `DESIGN.md`, the evidence in `FINDINGS.md`,
 how to work on it in `DEVELOPING.md`, and each case study's story in its write-up,
 `data/case-studies/PR/README.md`.
 
-## Where it stands (2026-12-01)
+## Where it stands (2026-12-02)
 
 * **Statements graded from the base's oleans** (2026-11-27, proposed): `OLEAN_PLAN.md`. An
   outside "constant checker" reads the merge base's oleans for only the changed modules, and
@@ -77,6 +77,17 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   PR moved. Recorded, and pinned by `Test46828`. Neither report is posted on the PR, where a
   reviewer asked for the prototype's. **Before the tool's statements PR** (item 6, the user,
   2026-12-02), this and the hasher's other choices are gone over with the user.
+* **The tool's second case study** (2026-12-02, the user's "Can we run a case study on
+  #46853?", after a reviewer asked on the PR for the new diff): #46853, which generalises
+  derivatives to topological vector spaces, open, from a fork
+  (`data/case-studies/46853/README.md`). CI's diff, the tool (names only) and steps 2a and 2b
+  all say nothing changed, truly: no name did. The prototype lists **67 statements changed, 48
+  of them with no line of the diff on them**, since the PR moves `end TVS` and its `variable`
+  lines 218 lines down. Each replaces `[NormedAddCommGroup F] [NormedSpace 𝕜 F]` with weaker
+  classes, conclusion and explicit arguments unchanged: checked by hand, as the report does
+  not say it, and the class for hypotheses removed would take none of them. Also 1 instance
+  reorder and 10 proofs that use the 67. The comment's cap leaves `Linear`'s 12 unnamed.
+  Recorded, and pinned by `Test46853`. Neither report is posted on the PR.
 * **The architecture plan** is `ARCHITECTURE.md`, written 2026-11-19 from the discussion of
   #99 with its reviewer and with the user. Steps 2 to 5 are to be rebuilt on it:
   * three stages, dump, analysis and rendering, meeting in versioned files;
@@ -136,7 +147,7 @@ how to work on it in `DEVELOPING.md`, and each case study's story in its write-u
   The `dsimp` bug #45277 showed is fixed in the prototype and on #101's branch, as
   `c4bb0b8`, pushed 2026-11-16 (`690bfbe` since the rebase onto `mt`).
 * **The prototype** is on `prototype/api-fingerprint`, local, with no upstream: 14 fixtures,
-  22 case-study recordings of 15 PRs, 487 tests. `demo/demo.html` is current; the published
+  23 case-study recordings of 16 PRs, 498 tests. `demo/demo.html` is current; the published
   copy, <https://claude.ai/artifact/CLUfszpbfj4DXUTxaHkwAi>, predates most comparator changes.
 * **`add_deprecations.sh`:** fixes for the bugs #45735 showed are on a local mathlib4 branch,
   not pushed (tier 3), rebased onto master 2026-11-18 (item 3).
@@ -745,6 +756,13 @@ branches are what each port is checked against.
   hypothesis went; read from `statement_parts` at step 3, or from the `Expr` with a dumper
   field. Also from #45526, **proposed**: a deprecated alias whose new name drops a
   hypothesis says so, "alias → `edgeSet_replaceVertex` (new name), which drops `G.Adj s t`".
+  **#46853** (2026-12-02) is the other kind of generalisation: 67 statements, none the old
+  less some binders, each with `[NormedAddCommGroup F] [NormedSpace 𝕜 F]` replaced by weaker
+  classes (`AddCommGroup`, `Module`, `TopologicalSpace`, and some of `ContinuousSMul`,
+  `ContinuousAdd`, `T2Space`). The class above would take none. Calling them weaker needs the
+  instances' implications, which the printed type lacks and the head's environment has: the
+  new statement's instances synthesised from the old one's binders. For the user; not
+  proposed.
 * **`semantic_hash`'s `max`.** Its hashes move when universe parameters are renamed, because
   Lean orders a `max`'s arguments by name (#45302). **Proposed:** a PR there rather than the
   report `CI_INTEGRATION.md`'s step 4 lists. Its `HashOptions` taking this repository's
@@ -1416,6 +1434,17 @@ What was made, briefly; the commits and the write-ups have the rest.
   read in `elabPanic` at v4.37.0-rc1, which `unreachable!` and `assert!` share; the hasher's
   erasures against the P1 checker's, read in `OleanCheck.lean`; `te`; `_unsafe_rec` and
   matchers; docstrings; `semhash`. `OLEAN_PLAN.md`'s step 4 waits on it.
+* **2026-12-02: the tool's second case study, #46853** (`data/case-studies/46853/README.md`).
+  Derivatives generalised to topological vector spaces, 2 modules, at v4.37.0-rc1. The
+  prototype (`caseStudy.sh`, 131 s): "mixed: statement changes + binder permutations", 67
+  statements changed, each the normed instances replaced by weaker ones (checked here), 48 of
+  them on no line of the diff; `UniqueDiffWithinAt.eq_deriv`'s instances reordered; 10 proofs
+  that use the 67. The tool, on 130 selected modules and on every module alike: nothing, as
+  CI's +0 −0 and steps 2a and 2b. Two untouched modules among the 130 have new public oleans
+  with every constant the same, internal ones included. On the laptop, while paging, `run` took
+  134 s, the head's read 43.6 s. `Test46853` pins both; `shippedCheck.py`,
+  `enginePortCheck.py`, `renderPortCheck.py`, `refactorCheck.py` and `leanRenderCheck.py` find
+  it the same.
 
 ## Environment
 
@@ -1454,6 +1483,9 @@ What was made, briefly; the commits and the write-ups have the rest.
     recordings' bases and heads, then #44270's head (`6066db18d42`, v4.35.0-rc3, from P5's
     `mcache44270`), and put back at `a055f0b5e13` (#46196's head, v4.36.0) with all of
     `Mathlib`'s oleans, 6.7 GB.
+    **Its `.lake/build` was removed on 2026-12-02**, idle at `a055f0b5e13` since 2026-11-28,
+    with the user's leave to clean up oleans ("Feel free to clean up unnecessary oleans");
+    `lake exe cache get` there restores it, as `leanEngineCheck.py` does.
   * `.worktrees/arch-probe`, at this repository's root: a **mathlib4** worktree for the
     architecture probe, made 2026-11-19 at `724f52a7e07` (the test dump's commit), 1.0 GB. It
     has the oleans of the probe's 14 roots' cones only, all of them already in
@@ -1467,6 +1499,9 @@ What was made, briefly; the commits and the write-ups have the rest.
     **Moved 2026-12-01 by #46828's case study** through its base, `53925dda813`, to its head,
     `362a38243d3` (from the fork, v4.37.0-rc1), with all of `Mathlib`'s oleans, a 6.9 GB
     `.lake/build`. Its `cache get`s used a scratchpad `MATHLIB_CACHE_DIR`.
+    **Moved 2026-12-02 by #46853's case study** through its base, `22acaf0314a`, and left at
+    its head, `769b99907da` (from the fork, v4.37.0-rc1), with all of `Mathlib`'s oleans. Its
+    `cache get`s used a scratchpad `MATHLIB_CACHE_DIR`.
   * `.worktrees/arch-probe-ci`: this repository's `ci-dev/api-arch-probe`, pushed: #99's tip
     with the probe and its timing workflow. Not for merging; delete it once the user agrees.
   * `.worktrees/api-core`: this repository's `api-fingerprint/core`, PR 1 of the rework, from
@@ -1520,7 +1555,13 @@ What was made, briefly; the commits and the write-ups have the rest.
 * **`semantic_hash`** is checked out at `../semantic_hash`. `semhash` builds live in
   `~/.cache/mathlib-api-fingerprint/`, one per toolchain and hasher version: v4.35.0-rc4,
   v4.36.0-rc1, v4.36.0-rc2 and v4.36.0 (built by the user's #46196 run). Rebuild with `semhash/build.sh TOOLCHAIN DEST`.
-* **Disk:** 15 GB free on 2026-12-01 after #46828's case study, from 26 GB: `arch-master`'s
+* **Disk:** 26 GB free on 2026-12-02 after #46853's case study, from 15 GB. With the user's
+  leave to clean up oleans, `api-probe`'s 6.7 GB `.lake/build` and, from #46828's scratchpad
+  (`97956e39…`), its archives (868 MB) and unpacked base view (224 MB) were removed; its base
+  index, deprecated list, core dumps and scripts are kept. This session's scratchpad holds
+  0.7 GB, the archives and the tool's work directories. Swap at 12 of 13 GB after, 16 of 17
+  GB during the runs.
+  Before that: 15 GB free on 2026-12-01 after #46828's case study, from 26 GB: `arch-master`'s
   6.9 GB `.lake/build`, 1.2 GB in the session's scratchpad (the base's index, two core dumps and
   the archives), and swap grown from 5 to 8 GB.
   Before that: 28 GB free on 2026-11-28 after step 2's third commit (24 GB at its lowest). Its

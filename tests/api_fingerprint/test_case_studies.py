@@ -2320,6 +2320,154 @@ class Test46828:
         assert names_in(s, "removed") == names_in(delta("46828"), "removed")
 
 
+# The head's lines that #46853 adds, by file (`git diff -U0 22acaf0314ab 769b99907daf`).
+ADDED_46853 = {
+    "Mathlib.Analysis.Calculus.Deriv.Basic": [
+        (247, 248), (250, 250), (252, 255), (259, 260), (262, 263), (265, 269), (271, 273),
+        (275, 276), (278, 281), (283, 288), (290, 291), (293, 293), (336, 336), (404, 405),
+        (407, 408), (410, 411), (413, 416), (418, 419), (421, 422), (424, 425), (427, 428),
+        (430, 432), (434, 436), (438, 447), (467, 469), (471, 471), (473, 474), (476, 480),
+        (482, 485), (487, 490), (492, 495), (497, 497), (499, 502), (504, 506), (508, 547)],
+    "Mathlib.Analysis.Calculus.Deriv.Linear": [(43, 43), (58, 59), (74, 74), (89, 90)],
+}
+NORMED_46853 = {"[NormedAddCommGroup F]", "[NormedSpace 𝕜 F]"}
+TVS_46853 = {"[AddCommGroup F]", "[Module 𝕜 F]", "[TopologicalSpace F]"}
+
+
+def in_diff_46853(row: dict) -> bool:
+    """Whether #46853's diff adds the declaration's own line, where the comment links."""
+    return any(a <= row["l"] <= b for a, b in ADDED_46853.get(row["m"], []))
+
+
+class Test46853:
+    """`chore(Analysis/Calculus): generalize derivatives of linear maps to TVS`, at
+    `769b99907daf`, open, from a fork: no name added or removed, which is all CI's diff says.
+    67 statements changed, each the old one with `[NormedAddCommGroup F] [NormedSpace 𝕜 F]`
+    replaced by weaker classes, the conclusion and explicit arguments as they were. The PR
+    moves `end TVS` 218 lines down, so 48 of the 67 changed with no line of the diff on them
+    (`46853/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("46853")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "mixed: statement changes + binder permutations"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "statement": 67, "reordered": 1, "proof": 10}
+        assert headline(d) == ("67 statements changed; 1 statement with arguments reordered; "
+                               "10 proofs changed.")
+        assert d.warnings() == []
+        assert names_diff(d) == (0, 0)
+
+    def test_every_statement_is_generalised(self, d: Delta) -> None:
+        """Same conclusion, same binders but instances, explicit ones in the same order; the
+        normed instances go and only weaker ones come. By tier: none beyond a TVS, then
+        `ContinuousSMul`, then `ContinuousAdd` and `T2Space`; in `Linear`, the
+        `ContinuousLinearMap` lemmas on a TVS, the `LinearMap` ones on a seminormed group."""
+        tiers = collections.Counter()
+        for n in names_in(d, "statement"):
+            (old, oc), (new, nc) = binders_read(d.base[n]["s"]), binders_read(d.head[n]["s"])
+            assert oc == nc, n
+            ox, nx = [b for b in old if b[0] != "["], [b for b in new if b[0] != "["]
+            assert sorted(ox) == sorted(nx), n
+            assert [b for b in ox if b[0] not in "{⦃"] == [b for b in nx if b[0] not in "{⦃"], n
+            gone = {b for b in old if b[0] == "["} - set(new)
+            came = {b for b in new if b[0] == "["} - set(old)
+            assert gone == NORMED_46853, n
+            tiers[d.head[n]["m"].rsplit(".", 1)[1], " ".join(sorted(came - TVS_46853))] += 1
+        assert tiers == {
+            ("Basic", ""): 11,
+            ("Basic", "[ContinuousSMul 𝕜 F]"): 35,
+            ("Basic", "[ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F]"): 9,
+            ("Linear", "[ContinuousSMul 𝕜 F]"): 4,
+            ("Linear", "[ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F]"): 2,
+            ("Linear", "[IsBoundedSMul 𝕜 F] [SeminormedAddCommGroup F]"): 4,
+            ("Linear", "[IsBoundedSMul 𝕜 F] [SeminormedAddCommGroup F] [T2Space F]"): 2}
+
+    def test_none_is_the_old_less_some_binders(self, d: Delta) -> None:
+        """A class for hypotheses removed (`STATUS.md`, from #45526) would take none of them:
+        each replaces instances rather than dropping them."""
+        assert all(removed_binders(d.base[n]["s"], d.head[n]["s"]) is None
+                   for n in names_in(d, "statement"))
+
+    def test_the_moved_section_end(self, d: Delta) -> None:
+        """`end TVS` moved from line 253 to 471: every changed statement in `Basic` is inside
+        the section on the head, and 48 of the 67 have no line of the diff on them."""
+        stmts = names_in(d, "statement")
+        basic = [d.head[n] for n in stmts if d.head[n]["m"].endswith(".Basic")]
+        assert len(basic) == 55 and all(104 < r["l"] < 471 for r in basic)
+        assert sum(not in_diff_46853(d.head[n]) for n in stmts) == 48
+        assert sum(not in_diff_46853(d.head[n]) for n in stmts
+                   if d.head[n]["m"].endswith(".Linear")) == 12
+
+    def test_implicit_arguments_reordered(self, d: Delta) -> None:
+        """13 of the 67 also take their implicit arguments in another order, which only a
+        caller using `@` sees: in `Linear`, `{F}` now after `{x}`, `{s}` or `{L}`, since its
+        `variable` moved into each section; and `HasDerivAt.unique`'s `{f₀'}` after `{x}`."""
+        moved = {n for n in names_in(d, "statement")
+                 if [b for b in binders_read(d.base[n]["s"])[0] if b[0] != "["]
+                 != [b for b in binders_read(d.head[n]["s"])[0] if b[0] != "["]}
+        lin = {f"{c}.{x}" for c in ("ContinuousLinearMap", "LinearMap")
+               for x in ("deriv", "derivWithin", "hasDerivAt", "hasDerivAtFilter",
+                         "hasDerivWithinAt", "hasStrictDerivAt")}
+        assert moved == lin | {"HasDerivAt.unique"}
+        for n in lin:
+            imp = [b for b in binders_read(d.head[n]["s"])[0] if b[0] == "{"]
+            assert imp[-1] == "{F : Type v}" and imp[0] == "{𝕜 : Type u}", n
+
+    def test_the_reorder_and_the_proofs(self, d: Delta) -> None:
+        """`UniqueDiffWithinAt.eq_deriv` was in the section already, and its instances now
+        come in the order of the head's two `variable` lines. The 10 proofs each call a lemma
+        whose statement changed: 4 moved with their text unchanged, 6 no line touched."""
+        [it] = d.items["reordered"]
+        assert it.name == "UniqueDiffWithinAt.eq_deriv"
+        assert it.note == ("`[ContinuousSMul 𝕜 F]` now before `[ContinuousAdd F]`; explicit "
+                           "arguments keep their order")
+        proofs = names_in(d, "proof")
+        assert {n for n in proofs if in_diff_46853(d.head[n])} == {
+            "derivWithin_Ioi_eq_Ici", "fderiv_eq_deriv_mul",
+            "norm_derivWithin_eq_norm_fderivWithin", "norm_deriv_eq_norm_fderiv"}
+        assert {n for n in proofs if not in_diff_46853(d.head[n])} == {
+            "DifferentiableAt.comp_ringHom", "DifferentiableAt.comp_semilinear₁",
+            "Set.EqOn.deriv", "derivWithin_id", "deriv_const", "deriv_id"}
+
+    def test_the_comment(self, d: Delta) -> None:
+        """The first 10 statements with a diff, 30 more by name, and `Linear`'s 12 past the
+        cap; every item linked into the PR."""
+        md = (CASES / "46853" / "46853.md").read_text()
+        assert md.count("```diff") == 10
+        assert "  * _…and 15 more_\n* _…and 12 more in 1 other module_" in md
+        assert "ContinuousLinearMap" not in md
+
+    def test_the_lean_tool_finds_nothing(self) -> None:
+        """Names only: no item, CI's +0 −0, and its text says what it did not compare. It
+        selects the 2 modified modules, 2 untouched ones whose public oleans differ, and 126
+        whose private oleans alone do."""
+        tool = json.loads((CASES / "46853" / "tool.delta.json").read_text())
+        assert tool["items"] == [] and tool["classes"] == {}
+        assert tool["counts"] == {"base": 367356, "head": 367356, "removed": 0, "added": 0}
+        assert (CASES / "46853" / "tool.txt").read_text().splitlines()[1] == (
+            "Shape: no API change. No declaration changed (only names, modules and kinds are "
+            "compared).")
+        sel = [ln.split("\t") for ln in
+               (CASES / "46853" / "tool.selection.tsv").read_text().splitlines()]
+        assert collections.Counter(files for _, _, files in sel) == {
+            ".olean.private": 126, ".olean, .olean.server, .olean.private": 4}
+        assert {m for m, _, files in sel if files.startswith(".olean,")} == {
+            "Mathlib.Analysis.Calculus.Deriv.Basic", "Mathlib.Analysis.Calculus.Deriv.Linear",
+            "Mathlib.Analysis.Distribution.ContDiffMapSupportedIn",
+            "Mathlib.Analysis.Distribution.TestFunction"}
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        """Statements held back, so nothing at all."""
+        s = step_run(CASES / "46853" / "46853", "2026-12-02", step)
+        assert {c: len(its) for c, its in s.items.items() if its} == {}
+        assert headline(s) == ("No declaration, attribute or docstring changed (statements, "
+                               "definition bodies and theorem proofs are not compared).")
+
+
 BODIES_45667 = {
     "Mathlib.Tactic.applyFunTarget", "Mathlib.Tactic.Basify.elimEntryFor?",
     "Mathlib.Tactic.Basify.opsFor", "Mathlib.Tactic.Basify.isAtom", "Lean.MVarId.casesType",
