@@ -22,9 +22,8 @@ Besides the open questions in `PLAN.md`:
 * **Reads of four write-ups**, not yet confirmed: #45667, #45788, #46167 and #46196
   (`data/case-studies/PR/README.md`). Their proposals are in `PLAN.md`.
 * **mathlib-ci #99 and #101**: whether to close them now, and with what note. They can be
-  closed at any time (2026-11-27); closing and any note need the user's yes. The user and #99's
-  reviewer are in contact by Zulip DM. As far as these docs record, #83's author has not been told
-  that `mt` on #99 would replace #83.
+  closed at any time (2026-11-27); closing and any note need the user's yes. Closing #99 bears
+  on #83, which `mt` on #99 would replace.
 * **Branches that can go**, each on the user's yes: `ci-dev/api-arch-probe` ("delete it once the
   user agrees"); `ci-dev/api-render-timing`, which no decision keeps; the local
   `api-fingerprint/dumper-full` and `ci-dev/api-comparator-timing`; mathlib4's four dry-run
@@ -35,6 +34,8 @@ Besides the open questions in `PLAN.md`:
   (2026-11-12) for it to be run there; not answered.
 * **Questions for the outside checker's author** (`FINDINGS.md`, *The outside checker, as
   described*), if the user wants to ask them.
+* **The docs' rules for the collaborator.** They are in `.claude/CLAUDE.md`, which the user's
+  global gitignore excludes, so the fork does not carry them: whether to share or commit them.
 
 ## Waiting on others
 
@@ -50,10 +51,10 @@ In this repository, with worktrees under `.worktrees/` (`/.worktrees/` is in
 
 | branch | where | what | state |
 |---|---|---|---|
-| `prototype/api-fingerprint` | the main checkout | the prototype, the probes, the recordings, these docs | local, no upstream |
+| `prototype/api-fingerprint` | the main checkout | the prototype, the probes, the recordings, these docs | on the fork |
 | `api-fingerprint/tool` | `.worktrees/api-tool` | the tool (`PLAN.md`, step 2), from master `b712eb8` | pushed; mathlib-ci #107, draft. Its `scripts/pr_summary/apidiff/` has an untracked, ignored `lean-toolchain` (v4.37.0-rc1) for building there |
-| `api-fingerprint/core` | `.worktrees/api-core` | PR 1, the Python core: the reference for the tool's ports | local; not to be opened |
-| `api-fingerprint/refactor` | `.worktrees/api-refactor` | PR 0 | local; held (`PLAN.md`, *Decisions*) |
+| `api-fingerprint/core` | `.worktrees/api-core` | PR 1, the Python core: the reference for the tool's ports | on the fork; not to be opened |
+| `api-fingerprint/refactor` | `.worktrees/api-refactor` | PR 0 | on the fork; held (`PLAN.md`, *Decisions*) |
 | `api-fingerprint/dumper` | `.worktrees/api-dumper` | step 2a's dumper | pushed; mathlib-ci #99, open |
 | `api-fingerprint/comparator` | `.worktrees/api-comparator` | step 2a's comparator | pushed; mathlib-ci #101, draft |
 | `api-fingerprint/hasher` | `.worktrees/api-hasher` | step 2b's compiled hasher | pushed, no PR; kept for the bump path |
@@ -64,8 +65,11 @@ In this repository, with worktrees under `.worktrees/` (`/.worktrees/` is in
 | `ci-dev/api-arch-probe` | `.worktrees/arch-probe-ci` | the architecture probe's timing | pushed |
 | `ci-dev/api-comparator-timing` | none | #101's timing workflow, the model for timing a comparison | local |
 
-`.worktrees/fix-related-prs-empty-graphql` is not this work's. The local `master` is behind,
-at `b4e1aba`; `origin/master` was last fetched at `d843feb` (2026-12-03).
+*Pushed* is to mathlib-ci. *On the fork* is to the user's public fork,
+`bryangingechen/mathlib-ci` (remote `fork`), made 2026-12-03 to share the branches with a
+collaborator; it holds those three and `master`. `.worktrees/fix-related-prs-empty-graphql` is
+not this work's. The local `master` is behind, at `b4e1aba`; `origin/master` was last fetched
+at `d843feb` (2026-12-03).
 
 In mathlib4 (`../mathlib4`): `fix-add-deprecations` (above), in
 `../mathlib4/.worktrees/fix-add-deprecations`; the dry-run branches `ci-api-dump-2a-dry-run`,
