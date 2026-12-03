@@ -21,12 +21,13 @@ Each kind of information has one home. Start with `PLAN.md`, then `STATUS.md`.
 
 | doc | holds |
 |---|---|
-| `PLAN.md` | **the plan**, the only one: the goal, the user's decisions, the steps with their state, open questions, the backlog |
-| `STATUS.md` | **the working state**: what waits on whom, the branches and PRs, the local environment |
+| `PLAN.md` | **the plan**, the only one: the goal, the decisions and who made them, the steps with their state, open questions, the backlog |
+| `STATUS.md` | **the working state**: what waits on whom, the branches and PRs, each person's environment |
 | `ARCHITECTURE.md` | **how the tool works**: where it runs, how it reads both sides, the analysis the features fill in, the delta, the rendering. Its commands and build are in its own `README.md`, on `api-fingerprint/tool` |
 | `DESIGN.md` | **how the prototype works**: every dump field, the hashes, the statement tiers, the change classes, the rendering. The reference for each feature's port |
 | `FINDINGS.md` | **the evidence**, dated: phase 1, phase 2 and its measurements, and phase 3, the olean probe and the tool's steps |
 | `DEVELOPING.md` | **how to work on it**: the tool's checks, the prototype's tests, recording a fixture, running a case study, gotchas |
+| `.claude/CLAUDE.md`, at the repository root | **the rules** for working here: who works on it, commits, and what goes in which of these docs |
 | `HISTORY.md` | **the plans before this one**: the rollout, #99, #101, the Python architecture and PR 0, and why they gave way |
 | `data/case-studies/PR/README.md` | each case study's write-up |
 

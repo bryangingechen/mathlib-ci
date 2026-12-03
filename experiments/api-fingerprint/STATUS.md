@@ -1,7 +1,7 @@
 # Status
 
-The working state, as of the date below: what waits on whom, the branches and PRs, and the
-local environment. The plan and the state of each of its steps are in `PLAN.md`, not here.
+The working state, as of the date below: what waits on whom, the branches and PRs, and each
+person's environment. The plan and the state of each of its steps are in `PLAN.md`, not here.
 This file holds the present only: when something changes, edit its line. The commits are the
 log.
 
@@ -12,7 +12,7 @@ log.
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01) and
   #46853 (2026-12-02), both open PRs from forks (`data/case-studies/`).
 
-## Waiting on the user
+## Waiting on Bryan
 
 Besides the open questions in `PLAN.md`:
 * **mathlib-ci #107**, the tool's PR (`PLAN.md`, step 2): when to mark it ready for review.
@@ -22,10 +22,10 @@ Besides the open questions in `PLAN.md`:
 * **Reads of four write-ups**, not yet confirmed: #45667, #45788, #46167 and #46196
   (`data/case-studies/PR/README.md`). Their proposals are in `PLAN.md`.
 * **mathlib-ci #99 and #101**: whether to close them now, and with what note. They can be
-  closed at any time (2026-11-27); closing and any note need the user's yes. Closing #99 bears
+  closed at any time (2026-11-27); closing and any note need Bryan's yes. Closing #99 bears
   on #83, which `mt` on #99 would replace.
-* **Branches that can go**, each on the user's yes: `ci-dev/api-arch-probe` ("delete it once the
-  user agrees"); `ci-dev/api-render-timing`, which no decision keeps; the local
+* **Branches that can go**, each on Bryan's yes: `ci-dev/api-arch-probe`, to be deleted once
+  Bryan agrees; `ci-dev/api-render-timing`, which no decision keeps; the local
   `api-fingerprint/dumper-full` and `ci-dev/api-comparator-timing`; mathlib4's four dry-run
   branches, kept while #99 is reviewed.
 * **`fix-add-deprecations`** (mathlib4, local, `7dee693956d`, rebased 2026-11-18): fixes to
@@ -33,9 +33,11 @@ Besides the open questions in `PLAN.md`:
   and body are in `../mathlib4/HANDOFF-add-deprecations.md`. A reviewer asked on #45788
   (2026-11-12) for it to be run there; not answered.
 * **Questions for the outside checker's author** (`FINDINGS.md`, *The outside checker, as
-  described*), if the user wants to ask them.
-* **The docs' rules for the collaborator.** They are in `.claude/CLAUDE.md`, which the user's
-  global gitignore excludes, so the fork does not carry them: whether to share or commit them.
+  described*), if Bryan wants to ask them.
+
+## Waiting on adomani
+
+Nothing yet.
 
 ## Waiting on others
 
@@ -46,8 +48,8 @@ Besides the open questions in `PLAN.md`:
 
 ## Branches and PRs
 
-In this repository, with worktrees under `.worktrees/` (`/.worktrees/` is in
-`.git/info/exclude`):
+In this repository. *Where* and *local* are Bryan's checkout, with worktrees under
+`.worktrees/` (`/.worktrees/` is in `.git/info/exclude`):
 
 | branch | where | what | state |
 |---|---|---|---|
@@ -65,18 +67,22 @@ In this repository, with worktrees under `.worktrees/` (`/.worktrees/` is in
 | `ci-dev/api-arch-probe` | `.worktrees/arch-probe-ci` | the architecture probe's timing | pushed |
 | `ci-dev/api-comparator-timing` | none | #101's timing workflow, the model for timing a comparison | local |
 
-*Pushed* is to mathlib-ci. *On the fork* is to the user's public fork,
-`bryangingechen/mathlib-ci` (remote `fork`), made 2026-12-03 to share the branches with a
-collaborator; it holds those three and `master`. `.worktrees/fix-related-prs-empty-graphql` is
-not this work's. The local `master` is behind, at `b4e1aba`; `origin/master` was last fetched
-at `d843feb` (2026-12-03).
+*Pushed* is to mathlib-ci. *On the fork* is to Bryan's public fork, `bryangingechen/mathlib-ci`
+(remote `fork` in Bryan's checkout), made 2026-12-03 to share the branches with adomani; it
+holds those three and `master`. `.worktrees/fix-related-prs-empty-graphql` is not this work's.
+Bryan's local `master` is behind, at `b4e1aba`; `origin/master` was last fetched at `d843feb`
+(2026-12-03).
 
-In mathlib4 (`../mathlib4`): `fix-add-deprecations` (above), in
+In mathlib4 (Bryan's `../mathlib4`): `fix-add-deprecations` (above), in
 `../mathlib4/.worktrees/fix-add-deprecations`; the dry-run branches `ci-api-dump-2a-dry-run`,
 `ci-api-dump-2b-nov-dry-run`, `ci-api-dump-2b-dry-run` and `ci-api-jsonl-dry-run`, pushed, which
 #99's and #45710's descriptions link.
 
 ## Environment
+
+One subsection per person, and each edits only their own.
+
+### Bryan's laptop
 
 * **Git over SSH fails from Claude Code's process** (2026-12-03): the key file that
   `~/.ssh/config` names for github.com cannot be read from it, even outside the sandbox. Fetch
@@ -114,3 +120,7 @@ In mathlib4 (`../mathlib4`): `fix-add-deprecations` (above), in
 * **Disk:** 16 GB free on 2026-12-03. The laptop has 16 GB of memory, and the tool's two imports
   of `Mathlib` reach about 6 GB, so it pages when other programs hold swap; check both before a
   batch of runs. `~/.cache/mathlib` (0.7 GB) is shared with other mathlib work.
+
+### adomani's machine
+
+Not recorded yet.

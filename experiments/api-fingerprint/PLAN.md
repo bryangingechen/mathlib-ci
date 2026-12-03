@@ -13,7 +13,7 @@ deprecation, its attributes, its docstring, `protected` and `meta`, whether it i
 its translations, its statement and its value. It names the PR's overall shape, and flags what
 a reviewer should look at, such as a name removed without a deprecation.
 
-What the user asked of it:
+What Bryan asked of it:
 * configurable and extensible, usable by projects other than Mathlib, and runnable locally as
   a tool (2026-11-18);
 * diffs that anyone can run locally with only what Cache serves publicly (2026-11-27);
@@ -34,14 +34,14 @@ What the user asked of it:
 
 ## Decisions
 
-The user's, with their dates. A decision that changed is written as it now stands.
-**Proposed** marks an answer shown to the user and not yet agreed: confirm it before acting
-on it.
+Bryan's so far, with their dates; one of adomani's will say so. A decision that changed is
+written as it now stands. **Proposed** marks an answer shown to Bryan or adomani and not yet
+agreed: confirm it before acting on it.
 
 Since the olean probe (FINDINGS.md, *Phase 3*):
 * **Statements are graded from the base's oleans**, in the head's environment, in place of the
   dumper's structural hashes, `--pp` and `semhash` (2026-11-27).
-* **No grade is called cosmetic** (2026-11-27; the user confirmed this reading). The tool
+* **No grade is called cosmetic** (2026-11-27; Bryan confirmed this reading). The tool
   reports facts about each part of a declaration, and the statements feature turns them into
   classes, as the prototype's tiers did. The comment keeps its sections by part. The facts the
   P1 checker has:
@@ -72,7 +72,7 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
 * **2b's hasher branch is kept**, for the bump path and related tooling, and mathlib-ci #99 and
   #101 can be closed at any time (2026-11-27).
 * **Unsafe constants are kept** by the checker, though the dumper skipped them (2026-11-27).
-* **Statements' PR waits** until the hasher's choices have been gone over with the user
+* **Statements' PR waits** until the hasher's choices have been gone over with Bryan
   (2026-12-02, after #46828: "let's make sure we have an item to go over this (and other
   subtleties of the hasher) before we open PRs for that part of the code in the new tool").
   The agenda is under *Open questions*.
@@ -99,10 +99,10 @@ Carried over from the earlier plans (`HISTORY.md`), and still in force:
   module. Not built; check the span on an unpruned recording when it is (FINDINGS.md, *Proofs
   changed, and the PR's diff*).
 * **Timing is measured on hosted runners, not the laptop** (2026-11-15), from a branch named
-  `ci-dev/…`, pushed only with the user's yes.
+  `ci-dev/…`, pushed only with Bryan's yes.
 
 What the prototype reports, class by class, is its behaviour (`DESIGN.md`), which the features
-port. Where a choice there is still for the user to confirm, it is under *Open questions*.
+port. Where a choice there is still for Bryan to confirm, it is under *Open questions*.
 
 ## The steps
 
@@ -113,7 +113,7 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
    hosted runners it renders a 114 MB delta in 1.2–1.5 s, from a 7.1 MB binary (2.0 MB
    gzipped) that links only glibc and builds reproducibly. A release asset of that size
    downloads in a quarter of a second; a toolchain takes 14–19 s, cached or not.
-   **Proposed, and left by the user for later:** mathlib-ci publishes the renderer as a release
+   **Proposed, and left by Bryan for later:** mathlib-ci publishes the renderer as a release
    asset, built by its own workflow from a tagged commit. The posting workflow downloads it and
    checks its sha256, recorded beside the mathlib-ci commit that `get-mathlib-ci` pins. If the
    download fails, it builds from the pinned source, in 17–23 s.
@@ -170,7 +170,7 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
    renderer's release (step 0). It times the tool on hosted runners, and adds a weekly build of
    the package on mathlib4's master, since the package is built with the checkout's toolchain.
 
-   **Proposed** (2026-12-03, from the user's question whether the tool could replace the
+   **Proposed** (2026-12-03, from Bryan's question whether the tool could replace the
    Lean-aware diff's backend with nothing visible changed): a first wiring PR that changes
    nothing in the comment. `post_steps` runs the tool beside the dumper, with the stand-in
    without an index. The posting workflow renders today's `+NAME`/`-NAME` list from the tool's
@@ -234,7 +234,7 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
 ## Open questions
 
-For the user:
+For Bryan:
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
 * **The hasher's choices, before statements' PR** (the decision above). For each point,
   whether the tool erases it, grades it or reports it, and how the item reads:
@@ -289,7 +289,7 @@ For the user:
     `protected` goes, as the other `protected` warning now does (#45788);
   * whether the comment's +/− counts leave out auxiliary declarations (#46167: "+54" for 2 new
     declarations);
-  * which way a universe change goes (#40964; the user asked, and has not decided).
+  * which way a universe change goes (#40964; Bryan asked, and has not decided).
 
 For the maintainers: the label's name, and whether to show the demo to contributors first.
 

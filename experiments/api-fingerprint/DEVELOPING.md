@@ -122,10 +122,9 @@ Its `README.md` says how to build and run it. The checks compare it with the Pyt
 
 ## Committing
 
-The rules for commits are the user's standing instructions in `.claude/CLAUDE.md` at the
-repository root (a local file): commit each finished piece as soon as it is done and checked,
-on the current branch, staged by path, with the tests that cover it run first, and never push
-unasked. The prototype and the docs are on `prototype/api-fingerprint`; the tool is on
+The rules for commits are in `.claude/CLAUDE.md` at the repository root, committed on this
+branch: commit each finished piece as soon as it is done and checked, on the current branch,
+staged by path, with the tests that cover it run first, and never push unasked. The prototype and the docs are on `prototype/api-fingerprint`; the tool is on
 `api-fingerprint/tool`. What that means here:
 
 * **Done means everything that quotes it is current.** For a comparator change: the code,

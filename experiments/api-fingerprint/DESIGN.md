@@ -472,7 +472,7 @@ How differences are assigned:
   (`Foo.rec`, `Foo.casesOn`, `Foo.noConfusion`, …, and `Foo.mk.inj`, `Foo.mk.injEq`, … for a
   constructor `Foo.mk`) are neither removals nor additions: they are in the change of kind's
   `made_by_lean`, in the JSON and counted in the text report, and the comment leaves them
-  out, since no one writes them (the user, 2026-11-15). The suffixes are every one that hangs
+  out, since no one writes them (Bryan, 2026-11-15). The suffixes are every one that hangs
   off an inductive type or a constructor in all of Mathlib and is never written by hand
   (`INDUCTIVE_MADE`, `CONSTRUCTOR_MADE`). A constructor or field that is gone is still a
   removal, since people write it, and a constructor whose type changed kind is not listed
@@ -581,7 +581,7 @@ How differences are assigned:
   "…; `N`, deprecated here too, differs from it only in namespace", and no flag. Removals
   come first, and each name pairs once. A name a rename's warning already names is skipped,
   and so is a generated one, since a translation that keeps the last component would pair
-  with its own source (the user, 2026-11-18). With every field it fires only on #46064, at
+  with its own source (Bryan, 2026-11-18). With every field it fires only on #46064, at
   both commits, and on `46064-translated`; at 2a, which pairs no renames, also on #45865 at
   `dd66210`. `46064-translated`, a commit made for the purpose, has a `to_additive` alias in
   each of the two places: without the skip, a removal's warning would name the copy of the
@@ -684,7 +684,7 @@ In CI, the comment always exits 0 (`PLAN.md`, *Decisions*).
   line of both statements, marked every line after a change: #45277's dropped hypothesis was
   8 red lines and 6 green, and is now one red line. GitHub's Markdown colours whole lines in a
   `diff` block and shows HTML there as text; a `<pre>` keeps `<del>` and `<mark>` but no
-  colour, so marks within a line were tried and not chosen (the user, 2026-11-17). The
+  colour, so marks within a line were tried and not chosen (Bryan, 2026-11-17). The
   layout reads the pretty-printed type (`statement_parts`), so it is step 3's, with `s`.
 * within a class, flagged items first, then those with something to say, then the routine
   ones, before the cap of 40 (`lead`). Routine means a deprecation that is a plain rename,
