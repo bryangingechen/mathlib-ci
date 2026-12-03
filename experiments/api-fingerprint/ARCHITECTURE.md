@@ -70,7 +70,9 @@ it is versioned.
   revision, then a line per module with its archive's name and the Lake hashes of its
   `.olean`, `.olean.server` and `.olean.private`. `apidiff index` writes it from a built
   checkout and `cache lookup`'s output; for Mathlib that is 8,726 modules and 949 KB. Master's
-  is `PLAN.md`'s step 1.
+  is `PLAN.md`'s step 1. It must list the roots' own modules, `Mathlib` from `Mathlib.lean`:
+  without them the base view imports the head's `Mathlib.olean`, and with it the head's list of
+  modules (FINDINGS.md, *The base without an index (step 2, its PR)*).
 * **Selection.** A base module is selected when any of its three files has another hash at the
   head, or the head lacks it. All three, because docstrings, module docstrings and declaration
   ranges are in `.olean.server` only, and `meta` markers in `.olean.private` only (FINDINGS.md,
@@ -88,6 +90,21 @@ it is versioned.
   copy.
 * **A base from a build directory** (`--base-dir`) serves a base that Cache does not have, such
   as a local branch, and the tests.
+* **A base from a commit** (`ApiDiff/Commit.lean`), with no index: `run --base-commit REV`
+  alone. It computes Cache's archive name for each module on both sides, as
+  `Cache/Hashing.lean` does: the base's own sources read from REV's tree with `git cat-file
+  --batch`, the head's from the checkout, and the dependencies' from `LEAN_SRC_PATH`. Where a
+  module's archive has the same name on both sides and the head has its build, the head's
+  hashes stand in for the base's. Every other archive is fetched, unpacked 512 at a time and
+  hashed, and only the modules whose files differ from the head's stay unpacked. The index that
+  results is what `apidiff index` writes, roots included, and `run` goes on from it.
+  * `cache lookup` cannot name the base's archives: it reads each one's comment with
+    `leantar`, so they must already be in Cache's directory.
+  * The copy of Cache's hashing holds two of Cache's constants, its generation and the packages
+    it hashes. Cache has hashed this way since mathlib4 #25639 (2025-06). If it changes, the
+    base's archives are not found and the run stops.
+  * Its cost is the fetching: a change low in the import graph renames every archive
+    downstream, and each is fetched to learn whether its files changed.
 * **The two imports.** The head is imported from its build, then the base view, with the base's
   files of the selected modules passed to `importModules` as `arts`. Both at the private level,
   which gives each constant's kind as declared (the public `.olean` exports a theorem as an

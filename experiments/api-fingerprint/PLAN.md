@@ -126,11 +126,11 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
    is a change to mathlib4, for Cache's maintainers. Until then, one of two stand-ins:
    * master's `post_steps` writes the index as an artifact, and a PR's `post_steps` fetches the
      merge base's with `actions: read`;
-   * no index: the base's archive names come from `cache lookup` on the base's source, and
-     every archive whose name differs from the head's is fetched and its hashes compared. On a
-     PR that rebuilds everything that is up to 426 MB, which took 34–48 s to fetch and unpack
-     on hosted runners (P4). Not measured as a whole. It is built first, in the tool, for
-     local runs (step 2).
+   * no index: the base's archive names are computed from the base's source as Cache computes
+     them, and every archive whose name differs from the head's is fetched and its hashes
+     compared. On a PR that rebuilds everything that is up to 426 MB, which took 34–48 s to
+     fetch and unpack on hosted runners (P4). Built in the tool for local runs (step 2), and
+     measured on the laptop only (FINDINGS.md, *The base without an index (step 2, its PR)*).
 
    Two things to know. Lake's own artifact cache already uploads such mappings for each
    revision (mathlib4's `lake_cache_shadow.yml`), but keyed by each module's input hash, which
@@ -146,21 +146,22 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
    (`data/case-studies/`).
 
    **Next: its PR to mathlib-ci, for local runs**, before any wiring (*Decisions*,
-   2026-12-03). Not started. Today a local run must build the base first: check out the merge
-   base, `cache get` it and write its index, then go back and rebuild the PR's modules, whose
-   oleans the base's replaced; or keep a second build of `Mathlib` at the base for
-   `--base-dir`, which has run only on the small projects. The PR carries the tool with:
+   2026-12-03). **Its content is built** (2026-12-03) on `api-fingerprint/tool`, which is not
+   pushed. It carries the tool with:
    * **the base without an index:** `apidiff run --base-commit REV` gets the base itself, by
-     step 1's stand-in without an index, from the base's source in git, without switching the
-     checkout. The wiring can use the same code until master has an index;
-   * **a scheduled build** in mathlib-ci's own CI, of the package at mathlib4 master's
-     toolchain. The package has none of its own and has been built only at its recordings',
-     up to v4.37.0-rc1, so nothing else would notice a new toolchain breaking it. It needs no
-     change to mathlib4;
-   * **a section of its `README.md`** on running it on one's own PR.
+     step 1's stand-in, from the base's source in git, without switching the checkout. On
+     #46853 the index it makes, its selection and its delta are those of the base's own build;
+     on #46277, a module split, it reads both sides where an index from `cache lookup
+     'Mathlib.+'` could not import the base (FINDINGS.md, *The base without an index (step 2,
+     its PR)*). The wiring can use the same code until master has an index;
+   * **a scheduled build** in mathlib-ci's own CI, `test_apidiff.yml`: weekly and on each
+     change to the package, `lean-action` builds it at mathlib4 master's toolchain and runs
+     `lake test`. It needs no change to mathlib4. Done so on the laptop at v4.37.0-rc2,
+     master's since 2026-12-03, the package's first build there; not run on GitHub;
+   * **a section of its `README.md`** on running it on one's own branch.
 
-   Left as they are: a toolchain or dependency bump stops a run (step 6), and `apidiff` has
-   run only on macOS, never on Linux or Windows.
+   Left as they are: a toolchain or dependency bump stops a run (step 6), and `apidiff run`
+   has run only on macOS; the scheduled build builds it on Linux without running it.
 3. **The wiring**, the first visible step. Not started. mathlib4's `post_steps` runs the tool
    after the head's `cache get`, and the posting workflow renders the new comment when the
    label is set, and always exits 0. It needs the index or a stand-in (step 1) and the

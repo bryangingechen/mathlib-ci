@@ -77,6 +77,13 @@ Its `README.md` says how to build and run it. The checks compare it with the Pyt
   package's `lean-toolchain` and needs no network. On the recordings, `leanSidesCheck.py
   recordings` moves a mathlib4 worktree through each head and needs the olean probe's snapshots,
   which are gone and must be made again (`STATUS.md`, *Environment*; `FINDINGS.md`, *Reading both sides (step 2, commit 2)*, has the command).
+* **After changing the base from a commit** (`ApiDiff/Commit.lean`), run `apidiff run
+  --base-commit 22acaf0314ab --work DIR --out DELTA` in `.worktrees/arch-master` at #46853's
+  head, `769b99907da`. `DIR/base.idx` must be `46853.base.idx` in
+  `~/.cache/mathlib-api-fingerprint/base-commit/`, and `DIR/selection.tsv` and DELTA the case
+  study's `tool.selection.tsv` and `tool.delta.json`. #46277's head, `5bed28c0aca`, against the
+  same base, is the wide case, with its files in the same directory (`FINDINGS.md`, *The base
+  without an index (step 2, its PR)*).
 * **After changing the tool's analysis** (the engine, a feature, the delta, `run` or `explain`),
   run `leanEngineCheck.py small`: two small projects built from source, which reach every names
   class, whose deltas must be the core's Python's bytes, on the selected modules and on every
@@ -393,6 +400,8 @@ what moved.
   `lean -R DIR -o DIR/M.olean DIR/M.lean`, with `DIR` prepended to `lake env`'s `LEAN_PATH`.
   This is what `entriesCheck/check.sh` does.
 * **`nice` is refused in the Claude Code sandbox.**
+* **curl `--parallel` with `--fail` hangs at the first 404** (macOS's curl 8.7.1): it fetched
+  2 of 2,259 archives in 10 minutes. `apidiff` reads each transfer's status instead.
 * **A worktree's oleans can disagree with its checkout while `lake build --no-build` says
   everything is up to date.** On 2026-11-10 `.worktrees/api-probe` was checked out at
   #40964's base, but some of the six modules' oleans were the head's, so a dump by hand read

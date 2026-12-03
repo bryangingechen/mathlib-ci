@@ -7,14 +7,17 @@ log.
 
 ## Now (2026-12-03)
 
-* **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built. Next, not started: its
-  PR to mathlib-ci, for local runs (`PLAN.md`, step 2).
+* **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built, with the content of
+  its PR to mathlib-ci for local runs (2026-12-03), on `api-fingerprint/tool`, not pushed
+  (`PLAN.md`, step 2).
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01) and
   #46853 (2026-12-02), both open PRs from forks (`data/case-studies/`).
 
 ## Waiting on the user
 
 Besides the open questions in `PLAN.md`:
+* **Pushing `api-fingerprint/tool` and opening its PR to mathlib-ci** (`PLAN.md`, step 2): the
+  tool's commits from `f006b93`. Its workflow, `test_apidiff.yml`, first runs once pushed.
 * **Posting #46828's and #46853's reports** on their PRs. On each a reviewer asked for one
   (the prototype's on #46828, the new diff on #46853); neither is posted.
 * **Reads of four write-ups**, not yet confirmed: #45667, #45788, #46167 and #46196
@@ -73,7 +76,8 @@ In mathlib4 (`../mathlib4`): `fix-add-deprecations` (above), in
 ## Environment
 
 * **Toolchains** in `~/.elan`: v4.21.0-rc3, v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.0-rc2,
-  v4.34.1, v4.35.0-rc3, v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2, v4.36.0, v4.37.0-rc1.
+  v4.34.1, v4.35.0-rc3, v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2, v4.36.0, v4.37.0-rc1,
+  v4.37.0-rc2.
 * **mathlib4 worktrees** under this repository's `.worktrees/`. Check `git log -1` in one before
   using it, and remove one with `git -C ../mathlib4 worktree remove --force PATH`.
 
@@ -86,17 +90,19 @@ In mathlib4 (`../mathlib4`): `fix-add-deprecations` (above), in
 
   `../mathlib4/ci-tools` is a detached worktree of this repository at `b286c7e`, for editing the
   Lean files (`DEVELOPING.md`).
-* **Data kept for the checks.** `~/.cache/mathlib-api-fingerprint/` (889 MB) holds `semhash`
-  builds for v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2, v4.36.0 and v4.37.0-rc1, and the 2b dry
-  runs' dumps of all of `Mathlib` (`full-dumps/`). Two sessions' scratchpads remain, under
+* **Data kept for the checks.** `~/.cache/mathlib-api-fingerprint/` (890 MB) holds `semhash`
+  builds for v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2, v4.36.0 and v4.37.0-rc1, the 2b dry runs'
+  dumps of all of `Mathlib` (`full-dumps/`), and `base-commit/`, the references for the base
+  from a commit (`DEVELOPING.md`, *Checks*). Two sessions' scratchpads remain, under
   `/private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/`: `97956e39…` (#46828:
   the base's index, the deprecated list, scripts; 98 MB) and `4ba67805…` (#46853: its archives
-  in `mcache`, diffs and scripts; 743 MB).
+  in `mcache`, with #46277's head's since, diffs and scripts; 1.0 GB). The archives can be
+  downloaded again.
 * **Gone by 2026-12-02**, with their scratchpads: the first olean session's snapshots and
   `mcache` (the six probed recordings' archives), P5's `mcache44270` and `pair44270`, and step
   2's full core dumps. So `leanSidesCheck.py recordings` and `leanEngineCheck.py recordings`
   and `pair44270` need their snapshots made again (`oleanProbe/sides.sh`, `oleanProbe/p5pair.sh`)
   before they can run; the `small` checks need nothing.
-* **Disk:** 23 GB free on 2026-12-02. The laptop has 16 GB of memory, and the tool's two imports
+* **Disk:** 16 GB free on 2026-12-03. The laptop has 16 GB of memory, and the tool's two imports
   of `Mathlib` reach about 6 GB, so it pages when other programs hold swap; check both before a
   batch of runs. `~/.cache/mathlib` (0.7 GB) is shared with other mathlib work.

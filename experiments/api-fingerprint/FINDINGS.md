@@ -1426,6 +1426,64 @@ dumps of both sides, about 8 minutes, and the classes the six do not reach, `mov
 not checked again against `baseview.py` (`leanSidesCheck.py recordings`): its code did not
 change. Time and memory on hosted runners come with step 3.
 
+### The base without an index (step 2, its PR)
+
+2026-12-03, on `api-fingerprint/tool`: `apidiff run --base-commit REV` with neither an index nor
+a build of the base (`ARCHITECTURE.md`, *Reading both sides*), in `.worktrees/arch-master`. On
+the Apple M4, with 17–18 GB of a 19 GB swap file in use, so the imports paged as before (22–69 s
+each); the steps before them are what is new.
+
+* **`cache lookup` cannot name a base's archives.** It runs `leantar -k` on each archive in
+  Cache's directory to print its comment, and fails on one that is not there (`lookup`,
+  `Cache/IO.lean`). The tool computes the names as `Cache/Hashing.lean` does, which has hashed
+  the same way since mathlib4 #25639 (2025-06-10).
+* **#46853**, head `769b99907da` against base `22acaf0314ab`. The names of the base's 8,744
+  modules, `Mathlib` among them, and the head's took 3.0 s; 660 differ from the head's. Each of
+  the 660 was in Cache's directory under the name computed, as was `Mathlib`'s, uploaded for the
+  base. **The index it made is the one `apidiff index` wrote from the base's own build, byte for
+  byte**, but for a line for `Mathlib`, which that one lacks. The selection, 130 modules, and the
+  delta are the case study's bytes. Into an empty Cache directory, the 660 archives (33.6 MB)
+  downloaded from cache.mathlib.org in 1.0 s. Before the imports: names 3.0 s, the head's hashes
+  of the other 8,084 modules 0.5 s, the fetch 1.0 s, unpacking and hashing 1.3–2.4 s. At the
+  head itself, `--base-commit HEAD` made the index that `apidiff index` writes from `cache
+  lookup Mathlib 'Mathlib.+'`, byte for byte: Cache's names for all 8,744 modules, the root's
+  too.
+* **#46277**, head `5bed28c0aca` against the same base: nine commits, among them #46277's split
+  of `Mathlib.GroupTheory.Perm.Support` into five modules and #46736's `to_dual`, low in the
+  import graph. 5,621 of the base's archives differ (277 MB; the head's own `cache get` fetched
+  5,626), 61 modules are selected, and the delta has 152 items in 6 classes: the module deleted
+  and 5 split off with 87 moves, #46765's `DomAct` instances renamed, #42283's new file, and the
+  `to_dual` instances renamed. Before the imports: names 3.0 s, the head's hashes 0.3 s,
+  unpacking 11.8 s and hashing 9.7 s.
+* **Unpacked, an archive is about 0.8 MB**: of 395 archives' 329 MB, `.olean.private` 190 MB,
+  `.olean` 88 MB, `.c` 18 MB, `.ilean` 13 MB, `.ir` 11 MB and `.olean.server` 5 MB. Unpacked at
+  once, #46277's 5,621 took 4.4 GB. Unpacked 512 at a time and hashed, with only the modules
+  whose files differ from the head's unpacked again into `WORK/base`, they leave 62 MB, and
+  #46853's 116 MB, with the same index, selection and delta.
+* **An index must list the roots' own modules.** With the index made for #46277 less its line for
+  `Mathlib`, as `apidiff index` writes it from `cache lookup 'Mathlib.+'`, the base view could
+  not be imported: `environment already contains 'Equiv.Perm.support' from
+  Mathlib.GroupTheory.Perm.Support`. Without its own `Mathlib.olean`, the base view imported
+  the head's, which imports the five new modules, beside the base's
+  `Mathlib.GroupTheory.Perm.Support`. On a PR that adds a module and moves nothing into it, the
+  new module would instead be read on both sides, and its declarations would not read as new.
+  No recording added or removed a module of `Mathlib`, and the small projects' indexes, from a
+  build directory, list their roots.
+* **A base inside a bors batch**, `fa4bd1d872c`, #46277's parent: 2,234 of the 2,259 archives
+  asked for do not exist (25 have names uploaded for an earlier commit). The run stops in 16 s,
+  and says that CI builds only a batch's last commit. At first it hung: with `--parallel`,
+  macOS's curl 8.7.1 hangs at the first 404 under `--fail`, and had written 2 archives in 10
+  minutes. 64 of those requests take 0.5 s without `--fail`; `fetch` reads each transfer's
+  status instead.
+* **Refused before anything is fetched:** a revision not in the repository ("fetch it first"),
+  and a base on v4.37.0-rc2 (`0c200c9b54f`, #46897) against a head on rc1.
+* **The package at v4.37.0-rc2**, mathlib4 master's toolchain from 2026-12-03, as
+  `test_apidiff.yml` builds it: from nothing in 35 s, and `lake test`'s 72 renderings as
+  expected. It had been built only up to rc1.
+
+The indexes made for both bases, and #46277's selection and delta, are kept in
+`~/.cache/mathlib-api-fingerprint/base-commit/` for the check (`DEVELOPING.md`, *Checks*).
+
 ## Measurements
 
 ### Cost at library scale
