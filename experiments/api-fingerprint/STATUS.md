@@ -15,9 +15,8 @@ log.
 ## Waiting on the user
 
 Besides the open questions in `PLAN.md`:
-* **mathlib-ci #107**, the tool's PR (`PLAN.md`, step 2): pushing `0b046cb`, the fix for its
-  workflow's first run, and then when to mark it ready for review. Its description does not
-  mention #99 or #101.
+* **mathlib-ci #107**, the tool's PR (`PLAN.md`, step 2): when to mark it ready for review.
+  Its description does not mention #99 or #101.
 * **Posting #46828's and #46853's reports** on their PRs. On each a reviewer asked for one
   (the prototype's on #46828, the new diff on #46853); neither is posted.
 * **Reads of four write-ups**, not yet confirmed: #45667, #45788, #46167 and #46196

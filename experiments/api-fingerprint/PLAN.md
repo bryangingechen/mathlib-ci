@@ -156,10 +156,10 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
      its PR)*). The wiring can use the same code until master has an index;
    * **a scheduled build** in mathlib-ci's own CI, `test_apidiff.yml`: weekly and on each
      change to the package, `lean-action` builds it at mathlib4 master's toolchain and runs
-     `lake test`. It needs no change to mathlib4. Its first run on GitHub, on #107, stopped
-     at lean-action's check for a `lake-manifest.json`, which the package ignored.
-     `0b046cb` commits it, the same bytes as Lake writes at v4.35.0-rc3 to v4.37.0-rc2,
-     where the package builds and passes `lake test`; not yet pushed;
+     `lake test`. It needs no change to mathlib4. It passes on #107 at v4.37.0-rc2, in 38 s
+     (run 47120643074), once `0b046cb` committed the package's `lake-manifest.json`, which
+     lean-action requires: the same bytes as Lake writes at v4.35.0-rc3 to v4.37.0-rc2,
+     where the package builds and passes `lake test` on the laptop;
    * **a section of its `README.md`** on running it on one's own branch.
 
    Left as they are: a toolchain or dependency bump stops a run (step 6), and `apidiff run`
