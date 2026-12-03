@@ -52,10 +52,11 @@ mathlib it will read, then run `lake update`.
 .venv/bin/python -m pytest tests/api_fingerprint
 ```
 
-Run this from the repository root, with its venv: Homebrew's `python3` has no pytest. The
-tests cover the tiers, the classes, the shapes and the rendering. `test_fixtures.py` pins the
-shape and counts of the recorded PRs, so a classifier change that re-shapes a real PR shows up
-there first. CI runs them through `.github/workflows/test_api_fingerprint.yml`.
+Run this from the repository root, with its venv: Homebrew's `python3` has no pytest. Make the
+venv once with `python3 -m venv .venv && .venv/bin/pip install pytest`, which is all this suite
+and `tests/decls_diff` need. The tests cover the tiers, the classes, the shapes and the
+rendering. `test_fixtures.py` pins the shape and counts of the recorded PRs, so a classifier
+change that re-shapes a real PR shows up there first. CI runs them through `.github/workflows/test_api_fingerprint.yml`.
 
 ## Checks
 
