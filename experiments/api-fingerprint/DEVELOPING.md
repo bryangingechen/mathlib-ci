@@ -79,14 +79,14 @@ tests in `tests/decls_diff/`.
   imports), run `leanSidesCheck.py small`, which builds two small projects from source at the
   package's `lean-toolchain` and needs no network. On the recordings, `leanSidesCheck.py
   recordings` moves a mathlib4 worktree through each head and needs the olean probe's snapshots
-  (`OLEAN_PLAN.md`, *Reading both sides*, has the command).
+  (`FINDINGS.md`, *Reading both sides (step 2, commit 2)*, has the command).
 * **After changing the tool's analysis** (the engine, a feature, the delta, `run` or `explain`),
   run `leanEngineCheck.py small`: two small projects built from source, which reach every names
   class, whose deltas must be the core's Python's bytes, on the selected modules and on every
   module. It needs `.worktrees/api-core`'s `apidump/`, which it builds, and no network. On all
   of `Mathlib`, `leanEngineCheck.py recordings` and `pair44270` move a mathlib4 worktree through
-  both sides of each pair (`OLEAN_PLAN.md`, *The engine, names and the delta*, has the
-  commands).
+  both sides of each pair (`FINDINGS.md`, *The engine, names and the delta (step 2, commit 3)*,
+  has the commands).
 * **After changing the dumper's fields, record the test dump again.** Run the dumper with
   `--out-dir` on `Mathlib.Order.Bounds.Basic Mathlib.Order.Defs.PartialOrder` (the second for
   a structure) and copy `api.jsonl` into `tests/decls_diff/data/order-bounds-basic/`.

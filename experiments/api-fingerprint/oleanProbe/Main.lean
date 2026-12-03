@@ -1,7 +1,7 @@
 import OleanCheck
 
 /-!
-# PROBE: the checker's executable (`OLEAN_PLAN.md`, P1)
+# PROBE: the checker's executable (`FINDINGS.md`, *Phase 3*, P1)
 
 ```
 lake --dir path/to/oleanProbe build            # from the head's mathlib checkout

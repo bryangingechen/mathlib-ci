@@ -1,7 +1,7 @@
 import Mathlib.Tactic.Translate.Expr
 
 /-!
-# PROBE: a base entry read with a changed head type (`OLEAN_PLAN.md`, P5, the guard)
+# PROBE: a base entry read with a changed head type (`FINDINGS.md`, *Phase 3*, P5, the guard)
 
 ```
 lake env lean --run translationGuard.lean BASE_DIR MODULES

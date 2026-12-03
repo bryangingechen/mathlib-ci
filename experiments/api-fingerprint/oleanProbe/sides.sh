@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PROBE: both sides of a PR's oleans in one mathlib4 worktree, with nothing built
-# (OLEAN_PLAN.md, *Setting up*).
+# (FINDINGS.md, *Setting up*).
 #
 #   sides.sh WT BASE HEAD CACHE_REPO OUT
 #

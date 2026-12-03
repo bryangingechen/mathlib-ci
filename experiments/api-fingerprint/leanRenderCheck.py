@@ -3,7 +3,7 @@
 
     leanRenderCheck.py [--bin BIN] [--large FILE …] [--write-tests DIR] [--diff] [LABEL …]
 
-`OLEAN_PLAN.md`, *Step 2 in detail*, commit 1: `apidiff-render`, in `.worktrees/api-tool`'s
+`FINDINGS.md`, *The renderer, in the package (step 2, commit 1)*: `apidiff-render`, in `.worktrees/api-tool`'s
 `scripts/pr_summary/apidiff/`, must write the bytes that the Python of `.worktrees/api-core`
 writes from the same delta.
 

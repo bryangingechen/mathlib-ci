@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PROBE: the checker's rows against a recording (`OLEAN_PLAN.md`, P1).
+"""PROBE: the checker's rows against a recording (`FINDINGS.md`, *Phase 3*, P1).
 
     recall.py LABEL CHECK.jsonl MODULES.txt
 

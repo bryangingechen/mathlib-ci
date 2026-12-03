@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PROBE: P5 on a pair of commits, against a real base, on all of `Mathlib` (OLEAN_PLAN.md, P5).
+# PROBE: P5 on a pair of commits, against a real base, on all of `Mathlib` (FINDINGS.md, Phase 3, P5).
 #
 #   p5pair.sh WT BASE HEAD OUT
 #

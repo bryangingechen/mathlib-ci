@@ -1,7 +1,7 @@
 import Lean
 
 /-!
-# PROBE: statements graded from the base's oleans (`OLEAN_PLAN.md`, P1)
+# PROBE: statements graded from the base's oleans (`FINDINGS.md`, *Phase 3*, P1)
 
 The head's `Mathlib` is imported. For each selected module, the base's public `.olean` is read
 with `readModuleData`, without importing it, and each base constant is paired by name with the

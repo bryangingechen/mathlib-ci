@@ -73,7 +73,7 @@ need the full import.
 the search path as usual. `FILE` is a JSON array of pairs, a module name and Lean's
 `ImportArtifacts`, `[[olean, olean.server, olean.private], [ir.sig, ir]]`. Given the merge
 base's files for every module whose olean files differ from the head's, it imports the base's
-environment from the head's build (`oleanProbe/baseview.sh`; `OLEAN_PLAN.md`, P5). `src` still hashes the source
+environment from the head's build (`oleanProbe/baseview.sh`; `FINDINGS.md`, *Phase 3*, P5). `src` still hashes the source
 files on the search path, which are the head's.
 
 ## Known gaps

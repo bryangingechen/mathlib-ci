@@ -1,7 +1,7 @@
 import Lean
 
 /-!
-# PROBE: the head's environment and the base view's, in one process (`OLEAN_PLAN.md`, P5)
+# PROBE: the head's environment and the base view's, in one process (`FINDINGS.md`, *Phase 3*, P5)
 
 ```
 lake env lean --run twoEnvs.lean MODE ARTS.json

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PROBE: a dump of the base view against a dump of the real base (`OLEAN_PLAN.md`, P5).
+"""PROBE: a dump of the base view against a dump of the real base (`FINDINGS.md`, *Phase 3*, P5).
 
     p5compare.py REAL.jsonl VIEW.jsonl [HEAD.jsonl]
 

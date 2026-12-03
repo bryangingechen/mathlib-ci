@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PROBE: which olean file carries each dumped field (`OLEAN_PLAN.md`, P2).
+"""PROBE: which olean file carries each dumped field (`FINDINGS.md`, *Phase 3*, P2).
 
     fields.py LABEL PARTS.json [LABEL PARTS.json ...]
 

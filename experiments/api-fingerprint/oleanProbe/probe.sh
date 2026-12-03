@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PROBE: P1 to P3 on one recorded PR, end to end (OLEAN_PLAN.md, *The probe*).
+# PROBE: P1 to P3 on one recorded PR, end to end (FINDINGS.md, *The probe, as planned*).
 #
 #   probe.sh WT LABEL CACHE_REPO SCRATCH
 #

@@ -5,7 +5,7 @@ small projects built from source.
     leanSidesCheck.py small [--work DIR]
     leanSidesCheck.py recordings --wt WT --snap SNAP --work DIR [--download LABEL] [LABEL …]
 
-`OLEAN_PLAN.md`, *Step 2 in detail*, commit 2: `apidiff index` and `apidiff run`'s selection,
+`FINDINGS.md`, *Reading both sides (step 2, commit 2)*: `apidiff index` and `apidiff run`'s selection,
 fetching, checking and the two imports, in `.worktrees/api-tool`'s `scripts/pr_summary/apidiff/`.
 
 * **`small`** builds two small Lake projects from source with the current toolchain, a base and a
@@ -13,7 +13,7 @@ fetching, checking and the two imports, in `.worktrees/api-tool`'s `scripts/pr_s
   in the head. The selection must be the three modules whose files differ or which the head
   lacks, and the base view must have the base's modules. Then the refusals: a stale `.hash`
   file, another toolchain, and another dependency.
-* **`recordings`** runs the six probed recordings (`OLEAN_PLAN.md`, *The base view*) in the
+* **`recordings`** runs the six probed recordings (`FINDINGS.md`, *The base view (P5)*) in the
   mathlib4 worktree WT. SNAP holds each one's `sides.sh` snapshots (SNAP/LABEL/base.json,
   head.json, head.lookup); `oleanProbe/results/LABEL/p5.ltars.txt` is what `baseview.sh`
   selected. For

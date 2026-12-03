@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PROBE: P5 on one recorded PR: the base's dump from the base view (OLEAN_PLAN.md, P5).
+# PROBE: P5 on one recorded PR: the base's dump from the base view (FINDINGS.md, Phase 3, P5).
 #
 #   p5.sh WT LABEL SNAP OUT [DUMP_ARGS…]
 #

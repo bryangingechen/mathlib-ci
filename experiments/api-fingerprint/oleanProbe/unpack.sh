@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PROBE: the base's oleans of the selected modules, from the cache's archives alone, with no
-# checkout of the base (OLEAN_PLAN.md, P3).
+# checkout of the base (FINDINGS.md, Phase 3, P3).
 #
 #   unpack.sh LTARS DEST
 #

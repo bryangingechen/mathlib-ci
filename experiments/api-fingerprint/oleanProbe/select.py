@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """PROBE: which modules the checker reads, and which of each module's olean files changed
-(`OLEAN_PLAN.md`, P1 and P2).
+(`FINDINGS.md`, *Phase 3*, P1 and P2).
 
     select.py BASE.json HEAD.json OUT_DIR
 

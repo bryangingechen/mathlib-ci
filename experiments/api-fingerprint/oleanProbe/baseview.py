@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PROBE: the merge base's environment from the head's build (`OLEAN_PLAN.md`, P5).
+"""PROBE: the merge base's environment from the head's build (`FINDINGS.md`, *Phase 3*, P5).
 
     baseview.py list BASE.json HEAD.json LTARS
     baseview.py arts LTARS DEST ARTS.json

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PROBE: the merge base's environment from the head's build (OLEAN_PLAN.md, P5).
+# PROBE: the merge base's environment from the head's build (FINDINGS.md, Phase 3, P5).
 #
 #   baseview.sh BASE.json HEAD.json DEST
 #

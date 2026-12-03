@@ -1,7 +1,7 @@
 import Lean
 
 /-!
-# PROBE: which extensions' entries differ, as bytes (`OLEAN_PLAN.md`, P5)
+# PROBE: which extensions' entries differ, as bytes (`FINDINGS.md`, *Phase 3*, P5)
 
 ```
 lake env path/to/oleanProbe/.lake/build/bin/entrydiff --base-dir DIR --modules FILE --out FILE \

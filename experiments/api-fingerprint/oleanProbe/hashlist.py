@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PROBE: master's hash list, and selection from it as CI would do it (`OLEAN_PLAN.md`, P3, P4).
+"""PROBE: master's hash list, and selection from it as CI would do it (`FINDINGS.md`, *Phase 3*, P3, P4).
 
     hashlist.py make BASE.json OUT.tsv
     hashlist.py select LIST.tsv WT OUT_DIR
