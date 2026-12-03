@@ -3,7 +3,7 @@
 
     enginePortCheck.py [FIELDS]
 
-`ARCHITECTURE.md`, *How a port is checked*: each recording is compared by #101's
+`ARCHITECTURE.md` at `f2f152d`, *How a port is checked*: each recording is compared by #101's
 `compareApi.py` (`.worktrees/api-comparator`, as `shippedCheck.py` loads it) and by the new
 engine (`.worktrees/api-core`'s `apidiff`), both on the same fields: by default names', the
 fields of the rework's first PR. FIELDS is a comma-separated list to use instead, as later

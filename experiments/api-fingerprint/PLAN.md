@@ -1,0 +1,329 @@
+# The plan: one Lean tool that reads both sides from the oleans
+
+This is the only plan. Each step below carries its state. How the tool works is in
+`ARCHITECTURE.md`, the evidence in `FINDINGS.md`, and the working state (branches, worktrees,
+what waits on whom) in `STATUS.md`. The plans before this one, and why they gave way, are in
+`HISTORY.md`.
+
+## The goal
+
+The declarations diff in mathlib's PR-summary comment lists the names a PR adds and removes,
+and nothing else. The tool says what changed about each declaration: its kind, its
+deprecation, its attributes, its docstring, `protected` and `meta`, whether it is generated,
+its translations, its statement and its value. It names the PR's overall shape, and flags what
+a reviewer should look at, such as a name removed without a deprecation.
+
+What the user asked of it:
+* configurable and extensible, usable by projects other than Mathlib, and runnable locally as
+  a tool (2026-11-18);
+* diffs that anyone can run locally with only what Cache serves publicly (2026-11-27);
+* a comment that is easy to understand without a guide; a link to fuller documentation is a
+  last resort (2026-11-15).
+
+## The shape
+
+* **In mathlib4's `post_steps`**, which runs PR code and already has the head's oleans, the
+  tool reads the merge base's index, selects the modules whose olean files differ, and fetches
+  the base's archives of those. It imports the head's environment and the **base view**, the
+  base's environment made from the head's build and those archives, in one process. It
+  explains and compares, and writes the delta: untrusted data, as the dump is today.
+* **In the posting workflow**, which is trusted and edits the comment, `apidiff-render`, a
+  binary that mathlib-ci builds, renders the delta as Markdown.
+* **Locally**, the same command in a project checkout reads Cache's index and archives, or a
+  base's build directory, and prints text.
+
+## Decisions
+
+The user's, with their dates. A decision that changed is written as it now stands.
+**Proposed** marks an answer shown to the user and not yet agreed: confirm it before acting
+on it.
+
+Since the olean probe (FINDINGS.md, *Phase 3*):
+* **Statements are graded from the base's oleans**, in the head's environment, in place of the
+  dumper's structural hashes, `--pp` and `semhash` (2026-11-27).
+* **No grade is called cosmetic** (2026-11-27; the user confirmed this reading). The tool
+  reports facts about each part of a declaration, and the statements feature turns them into
+  classes, as the prototype's tiers did. The comment keeps its sections by part. The facts the
+  P1 checker has:
+  * **kind**, as declared (`privateConstKindsExt`);
+  * **universe parameters:** their number (`lp`), their names, and their declared order
+    (`uord`);
+  * **statement:** whether it is structurally equal; if not, whether the difference is
+    confined to binder names (`bn`), binder infos (`bi`), instance-implicit arguments (`inst`,
+    an instance path), the arguments of constants whose own types changed (`deps`, `dc`), or
+    proofs inside it; otherwise the first transparency at which it is defeq, or none; the
+    constants only one side mentions (`c`); and the head symbol `rw` keys on (`key`);
+  * **value** of a definition: the same steps.
+
+  Not yet: a telescope in another order (reordered binders come out not defeq, with `bi`).
+* **(d): one Lean tool that reads both sides from the oleans** (2026-11-28). It was chosen over
+  (a) facts in Lean with the rest in Python, (b) everything after the dump in Lean in the
+  posting workflow, and (c) the analysis in Lean in `post_steps` beside a dump of the base.
+  What decided it: with (d) a local run needs only what Cache serves, by the same steps as in
+  CI, so one tool serves both. Master publishes an index, not a dump.
+* **Rendering in Lean, as a binary the posting workflow runs**, once its cost was measured
+  (2026-11-28). Measured: step 0.
+* **PR 0 is held** (2026-11-28). Maintainers are not asked to review Python that (d) replaces.
+  Its branch is kept, and it opens only if (d) stalls, for example on Cache's index. PRs 1a to
+  1c are not opened; their content is ported into the tool.
+* **No cap on the modules checked** (2026-11-27). A wide PR is checked in full; how the comment
+  shows a huge diff is for the rendering to solve.
+* **The bump path is planned, and not built now** (2026-11-27): step 6.
+* **2b's hasher branch is kept**, for the bump path and related tooling, and mathlib-ci #99 and
+  #101 can be closed at any time (2026-11-27).
+* **Unsafe constants are kept** by the checker, though the dumper skipped them (2026-11-27).
+* **Statements' PR waits** until the hasher's choices have been gone over with the user
+  (2026-12-02, after #46828: "let's make sure we have an item to go over this (and other
+  subtleties of the hasher) before we open PRs for that part of the code in the new tool").
+  The agenda is under *Open questions*.
+* **Grading statements by implication is a future item** (2026-12-02, after #46853: "Let's
+  just add this to the list of future items for now"): step 7.
+
+Carried over from the earlier plans (`HISTORY.md`), and still in force:
+* **The comment ships behind a label and always exits 0.** Which findings are trustworthy
+  enough to gate on is decided once it has run on live PRs for a few weeks; a gate is then a
+  finding set to `error` in the profile.
+* **The design's parts** (2026-11-19): three stages, with the delta, versioned, between the
+  analysis and the rendering; analysis as Explain, which links base names to head names, then
+  Compare on the links; the feature as the unit of code; every sentence from a phrasebook; a
+  profile per project.
+* **The headline says what it cannot vouch for** (2026-11-19). Where fewer of the profile's
+  `[coverage]` entries were compared than not, it says which were ("only names, modules and
+  kinds are compared"); otherwise, which were not.
+* **A proof is listed as changed only where the PR's diff touches its declaration**
+  (2026-11-18). The span runs from the declaration's line to the next declaration's line in its
+  module. Not built; check the span on an unpruned recording when it is (FINDINGS.md, *Proofs
+  changed, and the PR's diff*).
+* **Timing is measured on hosted runners, not the laptop** (2026-11-15), from a branch named
+  `ci-dev/…`, pushed only with the user's yes.
+
+What the prototype reports, class by class, is its behaviour (`DESIGN.md`), which the features
+port. Where a choice there is still for the user to confirm, it is under *Open questions*.
+
+## The steps
+
+As of 2026-12-02. Each step's evidence is in FINDINGS.md, *Phase 3*.
+
+0. **The renderer's cost in the posting workflow. Done** (2026-11-28; FINDINGS.md, *The
+   renderer's cost on hosted runners (step 0)*). The Lean renderer writes the Python's bytes. On
+   hosted runners it renders a 114 MB delta in 1.2–1.5 s, from a 7.1 MB binary (2.0 MB
+   gzipped) that links only glibc and builds reproducibly. A release asset of that size
+   downloads in a quarter of a second; a toolchain takes 14–19 s, cached or not.
+   **Proposed, and left by the user for later:** mathlib-ci publishes the renderer as a release
+   asset, built by its own workflow from a tagged commit. The posting workflow downloads it and
+   checks its sha256, recorded beside the mathlib-ci commit that `get-mathlib-ci` pins. If the
+   download fails, it builds from the pinned source, in 17–23 s.
+1. **Master's index. Open.** A PR can use it only once its merge base has it, so it comes
+   before the wiring. It has a line per module: its archive's name, and the Lake hashes of its
+   `.olean`, `.olean.server` and `.olean.private` (`apidiff index` writes it). It is 377–454 KB
+   a commit compressed; at master's 25 commits a day, at most about 4 GB a year.
+   **Proposed:** Cache publishes it for each master commit, beside the archives, written by the
+   job that uploads them, at a public URL, so that `post_steps` needs no `actions: read`. That
+   is a change to mathlib4, for Cache's maintainers. Until then, one of two stand-ins:
+   * master's `post_steps` writes the index as an artifact, and a PR's `post_steps` fetches the
+     merge base's with `actions: read`;
+   * no index: the base's archive names come from `cache lookup` on the base's source, and
+     every archive whose name differs from the head's is fetched and its hashes compared. On a
+     PR that rebuilds everything that is up to 426 MB, which took 34–48 s to fetch and unpack
+     on hosted runners (P4). Not measured as a whole.
+
+   Two things to know. Lake's own artifact cache already uploads such mappings for each
+   revision (mathlib4's `lake_cache_shadow.yml`), but keyed by each module's input hash, which
+   needs the base's source. And CI builds only the last commit of a bors batch, so a merge base
+   inside a batch has no archives and no index, as it has no dump today (#45354).
+2. **The tool with names only. Done** (2026-11-28) on `api-fingerprint/tool`, in three
+   commits: the renderer (`f006b93`), reading both sides (`73ed210`), and the engine with names
+   (`af04b6e`). Its deltas are the Python core's bytes on two small projects that reach every
+   names class, on the six probed recordings, and on #44270 on all of `Mathlib`, comparing the
+   selected modules and every module alike. Not done: counting which of the other 29
+   recordings still have both sides' archives in the cache; time and memory on hosted runners,
+   which come with step 3. Two case studies have run it since, #46828 and #46853
+   (`data/case-studies/`).
+3. **The wiring**, the first visible step. Not started. mathlib4's `post_steps` runs the tool
+   after the head's `cache get`, and the posting workflow renders the new comment when the
+   label is set, and always exits 0. It needs the index or a stand-in (step 1) and the
+   renderer's release (step 0). It times the tool on hosted runners, and adds a weekly build of
+   the package on mathlib4's master, since the package is built with the checkout's toolchain.
+4. **One PR per feature:** deprecations; attributes; docs; modifiers with generated;
+   translations; statements. Each ports the prototype's behaviour (`DESIGN.md`) and is checked
+   against it, against #101's branch for the classes it has, and against the Python core where
+   that has them (names only). `ARCHITECTURE.md`, *Where the earlier code goes*, maps each
+   function to its feature.
+   * **Translations** read Mathlib's and Batteries' own extensions (`x`, and `al` for
+     deprecations), which need their types. How that code joins the tool's process is designed
+     with this PR. The guard by type (FINDINGS.md, *The guard (P5)*) decides whether the base's
+     entries are decoded or compared as bytes.
+   * **Statements** is where the P1 checker's code lands (`oleanProbe/OleanCheck.lean`),
+     reporting its facts about each part. **Its PR waits** on going over the hasher's choices
+     (*Open questions*). A statement or body that mentions a constant the PR renamed names, on
+     the base's side, a constant the head lacks (`unknown`), so the renames that Explain finds
+     must be substituted before grading. The dump had the same problem by hash: on #45536, 564
+     of 570 deprecated aliases' statements differed only so.
+5. **The cleanup**, once the new comment replaces the old. What goes: master's dumper
+   (`dumpReasonableDecls.lean`), `declsDiff.py`'s name-only section, master's dump artifact,
+   and the label. Reading `decls.txt` goes once no open PR's merge base predates mathlib4
+   #45710 (2026-11-11); master's artifacts are kept 90 days, so around 2027-02-09.
+   **Proposed, not decided:** retire mathlib4's olean report as well (`olean_report.yaml`,
+   `olean_report_wf_run.yaml`, and this repository's `scripts/pr_summary/olean_diff.py`). By
+   2026-11-17 it had been used on two PRs since it landed on 2026-04-28, and compared neither;
+   its known bug is not being fixed. mathlib4's PR first, then this repository's, so that no pin move
+   breaks the command in between.
+6. **The bump path**, built after the rest. On a toolchain bump the head's Lean cannot read the
+   base's oleans, and `apidiff run` refuses such a base. The plan: a worker at the base's
+   toolchain imports the base, and sends a hash for each declaration, then the terms whose hash
+   differs, in an encoding both versions read; the head grades those as for any PR. A case to
+   try it on: #46167, on mathlib4's `bump/v4.37.0`, whose 31 touched modules had one body
+   moved by the new Lean and 53 auxiliary declarations realised; what a bump changes across all
+   of `Mathlib` is not measured. Until then a bump PR gets today's names diff.
+7. **Later: statements graded by implication.** Not planned; after the statements feature.
+   `isDefEq` never passes a generalisation: #45526's 363 statements with hypotheses removed are
+   not defeq. With both sides in one process, take the old statement's binders as local
+   hypotheses and its instances as local instances, apply the new lemma with its binders as
+   metavariables, unify the conclusions, synthesise its instances and close its other
+   hypotheses from the old ones. If that succeeds, the new statement generalises the old one;
+   the other way round, it weakens it; both ways, it restates it, which also covers reordered
+   binders; neither, or out of heartbeats, other.
+   * **Known answers to test on:** #46853's 67 and #45526's 363, generalisations; #45526's
+     `instHasTensorXTensorUnit_1`, a weakening, if instance synthesis finds `PreservesColimit
+     (Functor.empty C)` from `Additive`; #45083's 4 reorders, restatements.
+   * **Its limits:** it sees only what applying the lemma shows (`0 < x` → `0 ≤ x` needs a
+     proof step), unless a small closing tactic is allowed, at a cost. An old statement naming
+     a constant the head lacks needs the renames substituted first (#45277's 354 rows from
+     `instQuiverArrow`). A generalisation can still break a call with `@`, or a `rw` whose key
+     changed (`key`).
+   * **Cost:** not measured. The same kind of work as the `isDefEq` grading, once per changed
+     statement, with instance synthesis under a heartbeat limit; the P1 checker graded #45526's
+     388 statements in 7.9–13.6 s on hosted runners.
+
+## Open questions
+
+For the user:
+* **What comes next: step 1, or one of its stand-ins, or step 3.**
+* **The hasher's choices, before statements' PR** (the decision above). For each point,
+  whether the tool erases it, grades it or reports it, and how the item reads:
+  * **Source positions in a body** (#46828). `panic!` elaborates to `panicWithPosWithDecl`, or
+    `panicWithPos` outside a declaration, with the module, the declaration, the line and the
+    column as literals (`elabPanic`, `Lean/Elab/BuiltinNotation.lean`, v4.37.0-rc1).
+    `unreachable!` and `assert!` expand to it, and `assert!`'s message also holds the
+    condition's source text. So a line added above one in its file reads as "definition body
+    changed". The hasher keeps them, and the checker compares a value structurally, so it would
+    see them too (not run). One option: erase those applications' line and column. Not
+    surveyed: other elaborators that write a position or source text into a term.
+  * **The hasher's erasures against the checker's.** Both ignore `mdata`. The hasher erases
+    binder names; the checker grades them (`binder-names`). Both number universes in canonical
+    order and erase proofs. The checker compares levels by `Level.isEquiv`; whether that matches
+    the hasher's `max` taken as a multiset, once renamed, is not checked. It compares a cited
+    constant's universe arguments by position, where the hasher puts them in that constant's
+    canonical order (`canonicalArgOrders`, from #40964). Not run on #40964.
+  * **`te`, universe levels erased altogether**, which told a de-generalisation from other
+    changes (#40964). The checker has no grade for "only the universe levels"; `universes`
+    says only that their number differs.
+  * **What neither sees:** a `partial def`'s code, in its `_unsafe_rec`, and a `match`'s
+    patterns, in `foo.match_k` (`data/case-studies/45667/README.md`). The checker skips
+    internal names, so it most likely has both gaps too. Not checked.
+  * **Docstrings**, for the docs feature: hashed trimmed, since a Verso docstring keeps its
+    trailing whitespace, and an alias's generated docstring left out.
+  * **`semhash`:** whether any of it stays, for renames paired by content or for proofs
+    changed. If it does: its hashes move with the order of a `max`'s arguments (#45302), its
+    proofs are not erased (#46072), and the source positions above.
+* **How the renderer is published** (step 0's proposal).
+* **As each feature is ported:**
+  * **comparers on `renamed` links.** Nothing is compared across a rename today, so a rename
+    that also drops `@[simp]` says nothing of it. They start off, so that the output matches
+    the prototype's; turning them on is decided on the recordings;
+  * **what a port changes.** Independent comparers report more than the prototype in places:
+    a new deprecation reports lost attributes or a lost docstring, never both, because of an
+    `elif`. Each case is decided as the port meets it, and listed in its PR.
+* **Wordings and layouts made in the prototype, not yet confirmed** (`DESIGN.md` has each):
+  * the generated classes, "now generated" and "now hand-written";
+  * the headline that names what was not compared, "nothing else changed (statements and
+    definition bodies are not compared)";
+  * the attribute class grouped by note, and its last line's wording;
+  * "new names already deprecated", and #45070's headline "1 new name already deprecated;
+    nothing else changed.";
+  * the stray alias's question, "…; `M`, new and already deprecated, differs from it only in
+    namespace: was that meant to be this name?";
+  * a rename whose alias went to a neighbour;
+  * what Lean made for a structure, listed under its restated field.
+* **Proposals from the case studies, not decided:**
+  * a class "tactic code changed" for `meta` bodies, with its own shape component, or `meta`
+    bodies left out (#45667);
+  * for an alias past a `protected` target, naming the target in full and saying where
+    `protected` goes, as the other `protected` warning now does (#45788);
+  * whether the comment's +/− counts leave out auxiliary declarations (#46167: "+54" for 2 new
+    declarations);
+  * which way a universe change goes (#40964; the user asked, and has not decided).
+
+For the maintainers: the label's name, and whether to show the demo to contributors first.
+
+## Backlog, by feature
+
+Ideas from the recordings and the earlier plans, for when a PR calls for them. None is
+planned.
+
+* **Names:**
+  * names moved to a dependency (#46167: `Ordering.dthen` and `dthen_eq_then`, now in core,
+    read as removed). Options: list the dependencies' names on each side, or note removals in a
+    PR that changes `lean-toolchain` or `lake-manifest.json`;
+  * what Lean makes for an inductive type is listed one by one, so a toolchain that adds a
+    construction would list one new name per type. No recording has it;
+  * a renamed module's file taken from git, rather than from where its declarations went: a
+    change of output, held back so that step 2's port could be checked exactly.
+* **Deprecations:**
+  * `export` aliases (#45788): `export NNDist (nndist)` makes an alias in `aliasExtension`, not
+    a declaration, so no comparison sees it; `Mathlib` at `5f78f9ce46f` has 384, 3 to a
+    deprecated constant;
+  * a deprecation dated before its target existed, which is always wrong. It needs the PR's
+    creation date as an input;
+  * a deprecated alias whose new name drops a hypothesis says so: "alias →
+    `edgeSet_replaceVertex` (new name), which drops `G.Adj s t`" (#45526).
+* **Attributes:**
+  * more of each attribute. Counted in `Mathlib` at `63b3dea6c55`: `fun_prop` about 2,600;
+    `grind` about 1,000, whose modifiers matter; `gcongr` about 1,000; `aesop` 386, with its
+    rule sets; `mono`, `coe`, `push`, `positivity` and `bound` 150 to 290 each;
+    `induction_eliminator` 83 and `cases_eliminator` 62. With them, whether a lost attribute is
+    flagged (#45865 at `e9b576f`);
+  * `scoped` entries (73 `scoped simp`, 193 scoped instances): only global entries are read, so
+    making one scoped reads as losing it;
+  * parameters: `simp` priority (291), `@[simp ←]` (11, which reads as losing `simp`), `ext`
+    priority (85);
+  * `data/unchecked-attrs.txt`, the 352 registered attributes not probed, sorted into those
+    that matter for the API and those that do not, then a warning for any new one in neither.
+* **Docs:** what to do about docstrings lost by a `to_dual` or `to_additive` de-duplication:
+  fail on any; require the deleted docstring carried into the attribute's doc slot verbatim,
+  for which the tool could write the patch; or warn and list. Only the first two stop the
+  #41638 series recurring.
+* **Generated:**
+  * `simps` lemmas from a projection list read as hand-written, since `simps` gives them the
+    projection's identifier as selection range (705 of 3,036 in #46196's modules). Proposed:
+    also generated when a one-line selection range is shorter than the name's last component;
+    check on all of `Mathlib` first;
+  * first-class provenance in Mathlib, a `generatedBy` extension, in place of the heuristic by
+    declaration range (a change to Mathlib);
+  * generated copies folded in the docstring and proof classes too.
+* **Translations:**
+  * `@[to_fun]` copies tied to their source (#45735);
+  * a check that each `to_additive` pair mirrors its source;
+  * whether a definition body rebuilt through the dual should block (#41558);
+  * whether `x` is left out when only one of the two translation maps reads as empty (from
+    #99's review);
+  * not for the tool to judge: an addition to `ToDual`'s name-guessing dictionaries is global
+    and changes how future names are made, which an unchanged API says nothing about.
+* **Statements:**
+  * a structure whose field is added or removed, or with two fields restated: what Lean made
+    for it is listed one by one. No recording has it;
+  * statement diffs printing universe names as they are (#45083);
+  * `≥` and `>` folded onto `≤` and `<`: 4 of 104 statement changes in phase 1's sweep;
+  * `_auto_n` and `_proof_n` constants compared up to their numbering (#45526's 4 `unknown`, #45277's 3);
+  * hypotheses removed (#45526) and instances weakened (#46853), which step 7 covers.
+* **Rendering:** "receives 1 moved declarations", the prototype's and #101's slip, kept by the
+  port so that its output could be checked byte for byte; the phrasebook can fix it in one
+  line.
+* **New:** the axioms each declaration depends on, `sorryAx` among them. The public `.olean`
+  holds them for each exported declaration (`exportedAxiomsExt`), so it is a lookup, and it
+  sees what no comparison of the API can.
+* **Evidence:**
+  * show the demo (`demo/demo.html`) to contributors, and ask which classes they want flagged
+    and which hidden;
+  * more recordings: the v4.36.0-rc2 renames (#44887, #43856, #45098, #44956, #44840), a
+    monthly deletion (#44240, #44903), generalisations (#45244, #44829).

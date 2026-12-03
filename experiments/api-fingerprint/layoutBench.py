@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """layoutBench.py — what reading an API dump costs when its fields are spread over several
-files and joined by name: the measurement behind `ARCHITECTURE.md`'s one file per process.
+files and joined by name: the measurement behind the one file per process of `ARCHITECTURE.md` at `f2f152d`.
 
 Usage:
   layoutBench.py DUMP WORKDIR [--runs N]
@@ -34,7 +34,7 @@ from pathlib import Path
 
 HASHES = {"t", "te", "v", "nu", "uo"}
 
-# The groups `ARCHITECTURE.md` names, by the fields each dumps. A declaration field in none of
+# The groups `ARCHITECTURE.md` at `f2f152d` names, by the fields each dumps. A declaration field in none of
 # them goes to `names`.
 FEATURES = {
     "names": {"k", "m", "l", "rs"},

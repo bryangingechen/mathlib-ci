@@ -1,11 +1,11 @@
 # API fingerprints: how the prototype works
 
-What `apiFingerprint.lean`, `semhash/`, `compareApi.py` and `renderDelta.py` compute, as of
-2026-11-02. This is the behaviour the *Rollout* in `CI_INTEGRATION.md` ports into mathlib's
-CI. Each field and class below says which rollout step brings it there. For the evidence
-behind each choice, see `FINDINGS.md`. The architecture the shipped code is to have is in
-`ARCHITECTURE.md` (2026-11-19). The production format of step 1, merged in
-mathlib-ci as `42b31a4`, is specified in `scripts/pr_summary/dumpReasonableDecls.lean`,
+What `apiFingerprint.lean`, `semhash/`, `compareApi.py` and `renderDelta.py` compute. This is
+the behaviour the Lean tool's features port (`PLAN.md`, step 4), each checked against it; how
+the tool itself works is in `ARCHITECTURE.md`. The *rollout step* columns name the steps of the
+earlier rollout (`HISTORY.md`): 2a and 2b are still the field sets that `compareApi.py`'s gates
+and `stepSplit.py` model. For the evidence behind each choice, see `FINDINGS.md`. The format of
+master's `api.jsonl`, rollout step 1, is specified in `scripts/pr_summary/dumpReasonableDecls.lean`,
 section *The API dump*.
 
 In one paragraph: each side of a PR (its merge base and its head) is dumped to JSONL, one row
@@ -71,7 +71,7 @@ when deciding whether a row changed.
 
 The production format adds a header line, holding a line-format `schema` and a version for
 each field. A field is compared only when both headers list it at the same version.
-The prototype's dumps and fixtures have no header yet (`STATUS.md`, *To do*).
+The prototype's dumps and fixtures have no header.
 
 ### Hashing
 
@@ -235,7 +235,7 @@ direction, so its map alone does not say which side was generated. Both dumpers,
 prototype's and the shipped one (2a, mathlib-ci #99), read `to_dual`'s entries in the order
 they were stored instead: `insertTranslation` stores the side that carries the attribute first,
 so only the side the attribute made or names gets an `x`. They check that order against `g`
-and leave `x` out if they ever disagree (`REVIEW_99.md`). The phase-1 dumps `data/42362-*` and
+and leave `x` out if they ever disagree (from #99's review, `HISTORY.md`). The phase-1 dumps `data/42362-*` and
 `data/40040-*`, on v4.33, are older than this and still give both sides an `x`.
 
 `g` is a heuristic based on declaration ranges (`generatedHeuristic`). `Translate/Core.lean`
@@ -245,8 +245,8 @@ declaration's `selectionRange` (its `declId`) sits strictly inside its `range`. 
 hand-written declaration get one syntax for both too: a structure's constructor and fields
 (`Lean.Elab.Structure`), and what `infixl`, `notation` or `macro` define. Both dumpers give a
 constructor or field its structure's `g`. A first-class
-`generatedBy` extension in mathlib would replace the heuristic (`CI_INTEGRATION.md`, *Open
-questions*).
+`generatedBy` extension in mathlib would replace the heuristic (`PLAN.md`, *Backlog, by
+feature*).
 
 `@[to_dual none]` and `@[to_dual self (reorder := …)]` add no declaration that the dump lists:
 `none` gives its translation an internal name (`…._to_dual_1`). They are pure metadata, and the
@@ -413,8 +413,8 @@ Weaknesses, both found by the sweep (`FINDINGS.md`):
   names an instance binder (`inst_1`) is not compared, since that name follows its position.
 * Neither tier folds `≥`/`>` onto `≤`/`<` with swapped arguments (4 of 104 T4s in the sweep).
 
-The sound replacement is definitional equality. `CI_INTEGRATION.md`, *Open questions*, has the
-three routes.
+The sound replacement is definitional equality, in the head's environment: the tool grades
+statements so, from the base's oleans (`PLAN.md`, *Decisions*).
 
 **Universe order.** A statement that passes T1 or T1s can still declare its universes in
 another order. That changes what explicit universe arguments, `foo.{a, b}`, bind, so it is
@@ -548,7 +548,7 @@ How differences are assigned:
   name `nnNorm_map` skips it; write `protected alias nnnorm_map := LinearIsometry.nnNorm_map`",
   with `protected` if the old name had it, or "write it in full" if the alias is in another
   namespace. The line is right only inside the namespace, where all 9 recorded are written
-  (checked 2026-11-20; `STATUS.md`, item 4). #45536's author took the warning without this
+  (checked 2026-11-20). #45536's author took the warning without this
   for a false positive. A shuffle
   reads the same way from both ends: "now states what `foo'` did; its old statement moved to
   `foo_univ`".
@@ -659,7 +659,7 @@ headline is as before.
 
 Exit status: by default `compareApi.py` still exits 0 only for a pure de-duplication, which was
 phase 1's contract. `--expect SHAPE[,SHAPE…]` makes it 0 when the shape is one of those listed.
-In CI, the step will always exit 0 (`CI_INTEGRATION.md`, *What ships*).
+In CI, the comment always exits 0 (`PLAN.md`, *Decisions*).
 
 ## Rendering
 
@@ -773,7 +773,7 @@ Beyond the tier weaknesses above:
   docstring is *correct* is not.
 * "Definition bodies changed" cannot tell a defeq rebuild through the dual from a real change.
   Without `--sem` it also fires for a body that mentions a renamed constant outside a proof
-  (#45301), which is why rollout step 2b holds it back (`CI_INTEGRATION.md`).
+  (#45301), which is why the rollout's step 2b held it back (`HISTORY.md`).
 * There is no axiom or `sorryAx` check.
 * Names inside a note (an alias's target, "now states what `foo` did") are not linked.
 * Deprecated aliases of names that were `to_additive` or `to_dual` translations of each other

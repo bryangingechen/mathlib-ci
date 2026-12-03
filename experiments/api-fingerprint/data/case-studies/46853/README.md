@@ -93,14 +93,14 @@ the lemmas the title names, are not listed.
 * **This is what the comment is for:** a PR that changes statements and no name, where CI says
   nothing changed and the diff shows 19 of the 67.
 * **It does not say the one thing a reviewer wants: that all 67 are generalisations.** That
-  took a check here, by hand. The class for hypotheses removed (`STATUS.md`, from #45526) would
+  took a check here, by hand. The class for hypotheses removed (from #45526) would
   take none of them, since each statement replaces instances rather than dropping them. Saying
   "`[NormedAddCommGroup F] [NormedSpace 𝕜 F]` → `[AddCommGroup F] [Module 𝕜 F]
   [TopologicalSpace F] [ContinuousSMul 𝕜 F]`, weaker" needs to know that the old instances
   give the new ones. The printed type cannot say that; the head's environment can, by
   synthesising the new statement's instances from the old one's binders. Statements graded
-  from the base's oleans (`OLEAN_PLAN.md`) hold both statements in one environment. A grade by
-  implication is a future item (`STATUS.md`, item 7).
+  from the base's oleans (`PLAN.md`) hold both statements in one environment. A grade by
+  implication is a future item (`PLAN.md`, step 7).
 * **The cap hides a module.** The list stops at 40 names, and `Linear`, the title's module, is
   the "12 more in 1 other module". Grouped by what changed, 67 items would be seven lines.
 
@@ -108,7 +108,7 @@ the lemmas the title names, are not listed.
 
 **Shape: no API change.** 0 items: "No declaration changed (only names, modules and kinds are
 compared)", +0 −0, which is CI's comment. True, and it says what it did not compare; the 67
-statements wait for its statements feature (`OLEAN_PLAN.md`, *Building, for (d)*, step 4).
+statements wait for its statements feature (`PLAN.md`, step 4).
 With `--all-modules`, comparing all 367,356 declarations of each side, it writes the same bytes.
 The core's Python was not run on this pair, since there is no item to check.
 

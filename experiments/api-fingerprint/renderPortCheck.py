@@ -3,7 +3,7 @@
 
     renderPortCheck.py [--diff] [--max-linked N] [LABEL …]
 
-`ARCHITECTURE.md`, *How a port is checked*: the Markdown equals the prototype's for the same
+`ARCHITECTURE.md` at `f2f152d`, *How a port is checked*: the Markdown equals the prototype's for the same
 fields. Each recording is compared at names' fields, those of the rework's first PR, by this
 directory's `compareApi.py` and rendered by `renderDelta.py`; and by the new engine
 (`.worktrees/api-core`'s `apidiff`), through its delta's JSON, and rendered by

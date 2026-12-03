@@ -8,7 +8,7 @@ import Lean
 /-!
 # PROBE: the API dump's Lean-core fields, compiled
 
-`ARCHITECTURE.md`, *The probe that decides the Lean layout*. This is #99's dumper
+`ARCHITECTURE.md` at `f2f152d`, *The probe that decides the Lean layout*. This is #99's dumper
 (`scripts/pr_summary/dumpReasonableDecls.lean` at `6d4d41a`) with everything that needs more
 than `import Lean` taken out, so that it builds into an executable, as `apiHasher` does. The
 definitions are copied unchanged, except:

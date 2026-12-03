@@ -16,7 +16,7 @@ import CoreProbe
 /-!
 # PROBE: the project script, for Mathlib
 
-`ARCHITECTURE.md`, *Processes and files*. The fields that need Mathlib's and Batteries' own
+`ARCHITECTURE.md` at `f2f152d`, *Processes and files*. The fields that need Mathlib's and Batteries' own
 extensions, from #99's dumper (`6d4d41a`) unchanged, written through the core package's
 framework: the same `reasonableDecls`, `gate` and `writeDumpFile`.
 

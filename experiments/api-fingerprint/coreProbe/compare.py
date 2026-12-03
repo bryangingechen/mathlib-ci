@@ -5,7 +5,7 @@
 
 OLD_DIR holds #99's `api.jsonl` and `imports.json`; NEW_DIR holds the core's `api.jsonl`, the
 project script's `api.mathlib.jsonl` and its `imports.json`. The new files are merged by key, as
-`ARCHITECTURE.md`'s reader would: `api.jsonl` has a row for every declaration and module, and the
+the reader of `ARCHITECTURE.md` at `f2f152d` would: `api.jsonl` has a row for every declaration and module, and the
 project file only rows with something in them. `d` reads as empty where `dg` is true, which is
 what #99's `d` means. Then every row must equal #99's, field for field, and the headers must list
 the same fields at the same versions. Exits 1 on any difference.

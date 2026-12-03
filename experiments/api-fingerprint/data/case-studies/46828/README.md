@@ -11,7 +11,7 @@
 | Lean tool | `apidiff run` of `api-fingerprint/tool` at `af04b6e`, in the same worktree, the same day; 368,057 declarations on the base, 367,538 at the head |
 
 Run twice: by the prototype, recorded as every case study is, and by the Lean tool
-(`OLEAN_PLAN.md`, *Building, for (d)*, step 2), its first case study. The tool so far has names
+(`PLAN.md`, step 2), its first case study. The tool so far has names
 only: what is gone, new, moved or of another kind. A reviewer had asked on the PR for the
 prototype's report.
 

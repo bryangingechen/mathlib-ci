@@ -1,7 +1,7 @@
 # API fingerprints: findings
 
 The experiment's record: what was measured, on which commits, and what it showed. How the
-prototype works now is in `DESIGN.md`; the plan is in `OLEAN_PLAN.md`. The experiment ran
+prototype works now is in `DESIGN.md`; the plan is in `PLAN.md`. The experiment ran
 in three phases:
 
 1. **The `to_dual` question** (2026-08-13 to 08-31). Could a CI check mechanically confirm
@@ -15,6 +15,10 @@ in three phases:
    the first steps of the Lean tool that does so.
 
 Measurements of phases 1 and 2, of cost and of `--entries`, are collected at the end.
+
+Each section is dated, and cites the other documents as they were when it was written. Before
+2026-12-02, `ARCHITECTURE.md`, `CI_INTEGRATION.md`, `OLEAN_PLAN.md` and `STATUS.md`'s numbered
+items mean those files at commit `f2f152d` (`HISTORY.md`).
 
 ## Phase 1: can CI confirm a `to_dual` de-duplication?
 
@@ -496,7 +500,7 @@ After someone outside this work described a "constant checker" that reads the me
 before anything was built (2026-11-27). The probe, P1 to P5, found that a statement can be
 graded in the head's environment, and that the base's whole environment, the *base view*,
 imports from the head's build and the base's archives of the modules whose olean files differ.
-The user then chose one Lean tool that reads both sides from the oleans (`OLEAN_PLAN.md`). Its
+The user then chose one Lean tool that reads both sides from the oleans (`PLAN.md`). Its
 step 0, the renderer's cost, and step 2, the tool with names only, are recorded here too. The
 probe's code is in `oleanProbe/`, the renderer's probe in `renderProbe/`, and the tool on
 `api-fingerprint/tool`.
@@ -553,7 +557,7 @@ oleans means the base is not imported, since an import needs every dependency's 
   runners (`FINDINGS.md`, *Why the hasher is slow*). The dump's largest process peaks at
   8.2–9.5 GB, mostly mapped oleans.
 * **A compiled executable** reads Lean core's extensions as `lean --run` does
-  (`coreProbe/`, `ARCHITECTURE.md`, *The probe that decides the Lean layout*).
+  (`coreProbe/`; *The core compiled, and a project script that imports it*, below).
 
 ### The probe, as planned
 
@@ -633,7 +637,7 @@ the user's yes. Three cases:
 * every module selected, the worst case, like the author's 8,742.
 
 For each, on three runners: the fetch's time and bytes, and the checker's time and peak RSS.
-Compare them with `post_steps`'s slack (`CI_INTEGRATION.md`, *Cost*) and with the runner's
+Compare them with `post_steps`'s slack (*Where the dump's time lands in CI*, below) and with the runner's
 16 GB.
 
 #### P5 (only if P1 to P4 hold). Extension entries
@@ -641,9 +645,9 @@ Compare them with `post_steps`'s slack (`CI_INTEGRATION.md`, *Cost*) and with th
 Decode a few extensions' raw base entries in the head's process: reducibility, `simp`,
 `deprecated` and docstrings. Compare them with the dump's `a`, `dep` and `d`. This measures
 the work per extension, and tests a guard: an extension whose registering module changed in
-the PR is compared as bytes only, since its entry type may have changed. It decides question 4
-of `OLEAN_PLAN.md`'s *The decision*. Since the user's answers of 2026-11-27 it also decides question 3's (d), so
-it covers what (d) reads in place of the dump:
+the PR is compared as bytes only, since its entry type may have changed. It decides whether
+attributes and docstrings can come from the oleans. Since the user's answers of 2026-11-27 it
+also decides whether (d), one tool reading both sides from the oleans, is possible, so it covers what (d) reads in place of the dump:
 * aliases (`al`) and translations (`x`), which are Batteries' and Mathlib's own extensions;
 * docstrings from `.olean.server`, the module docstrings among them;
 * `meta` markers from `.olean.private`.
@@ -803,7 +807,7 @@ markers at the `private` level only. So:
 * **A docstring-only change leaves the public `.olean` the same**, and so would one to `md` or
   `mt`. The one `d` change here was in a module with other changes. To select those from
   oleans, master's list needs `.olean.server.hash` (docstrings, `md`) and `.olean.private.hash`
-  (`mt`) as well; or those fields stay in the dump (question 4 of `OLEAN_PLAN.md`'s *The decision*).
+  (`mt`) as well; or those fields stay in the dump. The index carries all three (`PLAN.md`, step 1).
 * **Many more modules differ only in `.olean.private` or `.olean.server`** (proofs, ranges):
   #46196 has 16 public against 857 server or private, #45526 136 against 118.
 
@@ -874,7 +878,7 @@ ran the checker. What each runner printed is in `oleanProbe/p4/run-46100459286.t
   transparencies.
 * **The slowest runner throughout was the Xeon Platinum 8573C**, as in *PR 0 on hosted runners*.
 
-**Against `post_steps`'s slack** (`CI_INTEGRATION.md`, *Cost*). `post_steps` runs the dump
+**Against `post_steps`'s slack** (*Where the dump's time lands in CI*, below). `post_steps` runs the dump
 (22–31 s) in the background, beside its other checks (67–95 s). In 12 master runs it ended
 between 112 s before and 30 s after "Test and lint". Suppose the checker ran after the dump, in
 the same background chain, built from nothing. On each runner, the new work (build, selection,
@@ -952,7 +956,7 @@ and from the base view. `p5compare.py` compared the two base dumps (`results/442
   layout changed. Their archives were 46.1 MB.
 * **The three dumps took 682, 668 and 736 s** (base, head, base view), in 3.2–3.4 GB. This is
   the prototype, which hashes every type and value; `dump.sh`'s core took 11–14 s on hosted
-  runners (`ARCHITECTURE.md`, *The probe that decides the Lean layout*).
+  runners (*The core compiled, and a project script that imports it*, below).
 
 ### The guard (P5)
 
@@ -1062,7 +1066,7 @@ steps come from this recording.
 
 ### The renderer's cost (step 0, on the laptop)
 
-`OLEAN_PLAN.md`, *Building, for (d)*, step 0, on 2026-11-28: what a renderer in Lean costs, before the posting
+`PLAN.md`, step 0, on 2026-11-28: what a renderer in Lean costs, before the posting
 workflow is asked to run one. `renderProbe/` is a Lake package with its own `lean-toolchain`
 (v4.37.0-rc1), which needs no Mathlib.
 
@@ -1244,7 +1248,7 @@ with no `lean-toolchain`, whose library `ApiDiffRender` imports only `Init` and 
   empty line, then a line per module that LOOKUP (`cache lookup 'Mathlib.+'`) lists: the
   module, its archive, and the Lake hashes of its `.olean`, `.olean.server` and
   `.olean.private`, tab-separated, sorted by name as strings. On #46196's head: 8,726 modules,
-  949 KB, as estimated in `OLEAN_PLAN.md`'s question 4.
+  949 KB, as estimated for master's index (`PLAN.md`, step 1).
 * **`apidiff run (--base-index FILE | --base-dir DIR)`**, in the head's checkout:
   * **selects** each base module any of whose three files has another Lake hash at the head, or
     which the head lacks. The head's files are found once per root, under the first search-path
@@ -1292,7 +1296,7 @@ with no `lean-toolchain`, whose library `ApiDiffRender` imports only `Init` and 
     --wt ../../.worktrees/api-probe --snap SNAP --work DIR --download 46196
   ```
 
-  SNAP is the first olean session's scratchpad (`STATUS.md`, *Environment*, *Disk*).
+  SNAP was the first olean session's scratchpad, gone by 2026-12-02 (`STATUS.md`, *Environment*).
 
 On an Apple M4, the second run, with 7.9 GB of swap in use:
 
@@ -1346,7 +1350,7 @@ are ported step for step.
   package builds at all six toolchains of the recordings, v4.35.0-rc3 to v4.37.0-rc1, and `lake
   test` passes at v4.35.0-rc3, v4.36.0 and v4.37.0-rc1.
 * **Whether a module's file is in the diff** comes from `--changed FILE` or `--base-commit REV`
-  (`git diff --no-renames --name-only REV HEAD`), as `OLEAN_PLAN.md`'s *Step 2 in detail* planned; without either,
+  (`git diff --no-renames --name-only REV HEAD`), as planned; without either,
   it is null, which the renderer links as a file in the diff.
 * **`--all-modules`** compares every declaration; the checks use it to show that comparing only
   the selected modules loses nothing.
@@ -1384,8 +1388,8 @@ MATHLIB_CACHE_DIR=P5/mcache44270 python3 leanEngineCheck.py pair44270 \
   --wt ../../.worktrees/api-probe --pair P5/pair44270 --work DIR
 ```
 
-SNAP is the first olean session's scratchpad and P5 the third's (`STATUS.md`, *Environment*,
-*Disk*).
+SNAP was the first olean session's scratchpad and P5 the third's, both gone by 2026-12-02
+(`STATUS.md`, *Environment*).
 
 **Each side is read straight after its own import.** At first `run` imported both and then read
 both. The side read second, the head, took 37 s for the pass over its 809,000 constants, against

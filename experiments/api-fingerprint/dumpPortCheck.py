@@ -3,7 +3,7 @@
 
     dumpPortCheck.py OLD_DIR NEW_DIR
 
-ARCHITECTURE.md, *How a port is checked*: on the same mathlib4 commit and roots, OLD_DIR holds
+ARCHITECTURE.md at f2f152d, *How a port is checked*: on the same mathlib4 commit and roots, OLD_DIR holds
 #99's dumper's `api.jsonl` and `imports.json` (`6d4d41a`), and NEW_DIR what `dump.sh` wrote:
 `api.jsonl`, any other `api.*.jsonl`, and `imports.json`.
 

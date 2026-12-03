@@ -32,7 +32,7 @@ in real `to_dual` work and neither is an API change worth failing on:
 T4u is asked before T2 because the pretty-printed type has no universes: `{X Y : ModuleCat R}`
 → `{X Y : ModuleCat.{v} R}` prints the same and ties two universes together. It needs no
 pretty-printed type, so it splits T4 too where there is none (rollout step 2). T2 is a screen,
-not a proof; see CI_INTEGRATION.md, *Open questions*, for the exact (defeq) alternatives.
+not a proof; the Lean tool grades statements by definitional equality instead (PLAN.md).
 
 T3 is detected textually here -- the pretty-printed types agree after swapping two
 single-letter variable names and re-sorting each binder group -- which is adequate for a

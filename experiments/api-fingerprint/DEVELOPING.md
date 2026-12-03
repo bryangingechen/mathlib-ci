@@ -1,12 +1,12 @@
-# Working on the API-fingerprint prototype
+# Working on the tool and the prototype
 
-How to edit, run, test and extend what is in this directory. The work in progress and the
-local environment it lives in are in `STATUS.md`.
+How to build, check, run and extend the Lean tool and the prototype in this directory. The
+plan is in `PLAN.md`; the branches, worktrees and the local environment are in `STATUS.md`.
 
 ## Editing the Lean files
 
-The Lean files here have no Lake project, like `dumpReasonableDecls.lean`
-(`CI_INTEGRATION.md`, *Decisions*). So VS Code cannot resolve `import Mathlib.Tactic.ToDual`
+The prototype's Lean files have no Lake project, like `dumpReasonableDecls.lean`: they compile
+against whichever mathlib checkout runs them. So VS Code cannot resolve `import Mathlib.Tactic.ToDual`
 and the rest when they are opened from this repository. Instead, do what CI does and put them
 inside a mathlib checkout:
 
@@ -57,19 +57,16 @@ tests cover the tiers, the classes, the shapes and the rendering. `test_fixtures
 shape and counts of the recorded PRs, so a classifier change that re-shapes a real PR shows up
 there first. CI runs them through `.github/workflows/test_api_fingerprint.yml`.
 
-## The shipped scripts
+## Checks
 
-What has shipped lives outside this directory: `dumpReasonableDecls.lean`, `apiDump.py` and
-`declsDiff.py` in `scripts/pr_summary/`, the action in `.github/actions/decls-diff/`, and their
-tests in `tests/decls_diff/`.
+Which to run after which change. Python tests run from the repository root with its venv,
+`.venv/bin/python`, or `../../.venv/bin/python` from a worktree: Homebrew's `python3` has no
+pytest.
 
-* **Tests:** `.venv/bin/python -m pytest tests/decls_diff` from the repository root, or with
-  `../../.venv/bin/python` from a worktree.
-* **After changing the shipped comparator, or the prototype's at step 2a,** run
-  `shippedCheck.py`: the two must classify every recording alike on 2a's fields.
-* **After changing PR 0's `declsDiff.py` or `apidiff`** (`.worktrees/api-refactor`), run
-  `refactorCheck.py`: on every recording, its `declsDiff.py` must write what master's does,
-  byte for byte.
+**The tool**, on `api-fingerprint/tool` in `.worktrees/api-tool`, `scripts/pr_summary/apidiff/`.
+Its `README.md` says how to build and run it. The checks compare it with the Python core of
+`.worktrees/api-core`, byte for byte:
+
 * **After changing the tool's renderer** (`.worktrees/api-tool`, `scripts/pr_summary/apidiff/`),
   run `lake test` there and `leanRenderCheck.py` here, which builds nothing: build
   `apidiff-render` first. It must write the core's Python's bytes on every recording and on
@@ -78,8 +75,8 @@ tests in `tests/decls_diff/`.
 * **After changing how the tool reads both sides** (`apidiff index`, selection, fetching, the
   imports), run `leanSidesCheck.py small`, which builds two small projects from source at the
   package's `lean-toolchain` and needs no network. On the recordings, `leanSidesCheck.py
-  recordings` moves a mathlib4 worktree through each head and needs the olean probe's snapshots
-  (`FINDINGS.md`, *Reading both sides (step 2, commit 2)*, has the command).
+  recordings` moves a mathlib4 worktree through each head and needs the olean probe's snapshots,
+  which are gone and must be made again (`STATUS.md`, *Environment*; `FINDINGS.md`, *Reading both sides (step 2, commit 2)*, has the command).
 * **After changing the tool's analysis** (the engine, a feature, the delta, `run` or `explain`),
   run `leanEngineCheck.py small`: two small projects built from source, which reach every names
   class, whose deltas must be the core's Python's bytes, on the selected modules and on every
@@ -87,6 +84,11 @@ tests in `tests/decls_diff/`.
   of `Mathlib`, `leanEngineCheck.py recordings` and `pair44270` move a mathlib4 worktree through
   both sides of each pair (`FINDINGS.md`, *The engine, names and the delta (step 2, commit 3)*,
   has the commands).
+
+**Master's scripts**: `dumpReasonableDecls.lean`, `apiDump.py` and `declsDiff.py` in
+`scripts/pr_summary/`, the action in `.github/actions/decls-diff/`, and their tests in
+`tests/decls_diff/` (`.venv/bin/python -m pytest tests/decls_diff`).
+
 * **After changing the dumper's fields, record the test dump again.** Run the dumper with
   `--out-dir` on `Mathlib.Order.Bounds.Basic Mathlib.Order.Defs.PartialOrder` (the second for
   a structure) and copy `api.jsonl` into `tests/decls_diff/data/order-bounds-basic/`.
@@ -99,23 +101,34 @@ tests in `tests/decls_diff/`.
   change. Push a branch to leanprover-community/mathlib4 with the change and the pin at the
   mathlib-ci branch instead, as `ci-api-jsonl-dry-run` did for #45710.
 
+**The earlier branches**, while they are references for the tool's features (`HISTORY.md`):
+
+* **After changing #101's comparator, or the prototype's at step 2a,** run
+  `shippedCheck.py`: the two must classify every recording alike on 2a's fields.
+* **After changing PR 0's `declsDiff.py` or `apidiff`** (`.worktrees/api-refactor`), run
+  `refactorCheck.py`: on every recording, its `declsDiff.py` must write what master's does,
+  byte for byte.
+* **After recording a PR**, run `shippedCheck.py`, `enginePortCheck.py`, `renderPortCheck.py`,
+  `refactorCheck.py` and `leanRenderCheck.py` on it, as for #46828 and #46853, so that every
+  reference still agrees with the prototype on every recording.
+
 ## Committing
 
-Commit as you go, on `prototype/api-fingerprint`: one commit per change, made as soon as the
-change is done and checked, not at the end of a session.
+The rules for commits are the user's standing instructions in `.claude/CLAUDE.md` at the
+repository root (a local file): commit each finished piece as soon as it is done and checked,
+on the current branch, staged by path, with the tests that cover it run first, and never push
+unasked. The prototype and the docs are on `prototype/api-fingerprint`; the tool is on
+`api-fingerprint/tool`. What that means here:
 
 * **Done means everything that quotes it is current.** For a comparator change: the code,
   its tests, `regenFixtures.sh` run, the write-ups' quoted lines, `FINDINGS.md`'s rows,
-  `DESIGN.md`, the demo page if a fixture's report moved, and `STATUS.md`. All of it goes in
-  the one commit, so that on any commit `regenFixtures.sh` and the tests change nothing.
-* **Update `STATUS.md` in the same commit.** It then never needs "not committed when this
-  was written". It cannot name its own commit's hash; a later update can.
-* **Stage by path**, never `git add -A`: the repository root can hold untracked files that
-  are not this work's.
-* **The message** is a `feat:`, `fix:` or `docs:` subject, and a body saying what changed in
-  the reports and the test count, as the log does.
-* **Commit only; do not push.** The branch is local, with no upstream. Pushing, and anything
-  on step 1's PR branches, is still asked for each time.
+  `DESIGN.md`, and the demo page if a fixture's report moved. All of it goes in the one commit,
+  so that on any commit `regenFixtures.sh` and the tests change nothing.
+* **The docs a change makes stale go in the same commit:** a step's state in `PLAN.md`, a line
+  of `STATUS.md`, a result in `FINDINGS.md`. `README.md`, *The docs*, says which doc holds
+  what.
+* **The message** is a `feat:`, `fix:` or `docs:` subject saying what is now true, and a body
+  with the evidence: commits, PRs, numbers, what changed in the reports, and the test count.
 
 ## Recording a fixture
 
@@ -362,7 +375,8 @@ what moved.
   `git -c credential.helper= -c credential.helper='!gh auth git-credential' push
   https://github.com/leanprover-community/mathlib-ci.git BRANCH:BRANCH`, then
   `git update-ref refs/remotes/origin/BRANCH BRANCH` and `git branch --set-upstream-to`.
-  Delete a remote branch with `gh api -X DELETE repos/OWNER/REPO/git/refs/heads/BRANCH`.
+  Fetch the same way, since remote refs fetched over SSH may be stale. Delete a remote branch
+  with `gh api -X DELETE repos/OWNER/REPO/git/refs/heads/BRANCH`.
 * **The dump writes nothing until it finishes.** `collect` logs progress every 25k
   declarations to stderr. Do not pipe that through `grep` when watching a run: grep
   block-buffers to a non-terminal and the progress disappears, which makes a working run look
@@ -399,7 +413,7 @@ what moved.
   end: `/-- foo\n-/` is `"foo\n"`. Since v4.36 a Markdown docstring is trimmed, but a Verso
   one, under `set_option doc.verso true`, still is not. The dumper trims before hashing, so `d`
   and `md` do not depend on either.
-* **Git over SSH fails from Claude Code here**: the key cannot be read, sandboxed or not. So
-  remote refs fetched over SSH may be stale. Fetch and push over HTTPS with `gh`'s
-  credentials: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push
-  https://github.com/OWNER/REPO.git BRANCH`.
+* **A session's scratchpad does not last.** The first olean session's snapshots and archives,
+  which `leanSidesCheck.py recordings` and `leanEngineCheck.py recordings` read, were gone a
+  few days later. Keep what a later check needs under `~/.cache/mathlib-api-fingerprint/`, and
+  say where in `STATUS.md`, *Environment*.

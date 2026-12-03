@@ -2072,7 +2072,7 @@ class Test46167:
     def test_moved_into_core(self, d: Delta) -> None:
         """Not removals: v4.37.0-rc1 has both names, and core's `dthen_eq_then` takes `{o₁ o₂}`
         where Mathlib's took them explicitly. Core is not dumped, so the report says "removed"
-        and nothing about the binders (`STATUS.md`, item 5)."""
+        and nothing about the binders (`PLAN.md`, *Backlog, by feature*)."""
         assert {n: d.base[n]["m"] for n in MOVED_TO_CORE_46167} == {
             "Ordering.dthen": "Mathlib.Data.Ordering.Basic",
             "Ordering.dthen_eq_then": "Mathlib.Data.Ordering.Lemmas"}
@@ -2178,8 +2178,8 @@ class Test46196:
 
     def test_coercions_swapped_read_as_instance_paths(self, d: Delta) -> None:
         """Each prints the same, `↑`, with another type hash: T2. The note names an instance
-        path, which these are not (`STATUS.md`, item 4, *T2's wording*); `ti` is proposed to
-        tell the two apart (item 5)."""
+        path, which these are not; the olean checker's `inst` flag tells the two apart
+        (`HISTORY.md`, *Dropped with the dump*)."""
         its = {it.name: it for it in d.items["noise-stmt"]}
         assert its.keys() == COERCIONS_SWAPPED_46196
         assert {n for n, _ in d.tiers["T2"]} == COERCIONS_SWAPPED_46196
@@ -2386,7 +2386,7 @@ class Test46853:
             ("Linear", "[IsBoundedSMul 𝕜 F] [SeminormedAddCommGroup F] [T2Space F]"): 2}
 
     def test_none_is_the_old_less_some_binders(self, d: Delta) -> None:
-        """A class for hypotheses removed (`STATUS.md`, from #45526) would take none of them:
+        """A class for hypotheses removed (from #45526; `PLAN.md`, step 7) would take none of them:
         each replaces instances rather than dropping them."""
         assert all(removed_binders(d.base[n]["s"], d.head[n]["s"]) is None
                    for n in names_in(d, "statement"))
@@ -2508,7 +2508,7 @@ class Test45667:
     def test_eleven_bodies_all_meta(self, d: Delta) -> None:
         """Each a `def` with the same type and another body, and `pi` moved with it. The
         "statement changes" of the shape is the `value` class's component; no statement
-        changed (`STATUS.md`, item 4, *`meta` bodies*)."""
+        changed (`PLAN.md`, *Open questions*, a class for `meta` bodies)."""
         assert names_in(d, "value") == BODIES_45667
         sb, sh = sem_rows("45667", "base"), sem_rows("45667", "head")
         for n in BODIES_45667:

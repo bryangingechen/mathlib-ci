@@ -8,8 +8,8 @@ resolves each constant a proof cites by its content, so it also moves for a proo
 the PR touched. That proof might go through a definition whose value changed (#46064's
 `MemLp`) or a lemma restated (#45097, #45526). Or it might elaborate differently after
 attributes changed elsewhere (#44011, #45277). For each recording with proof changes, this
-counts how many of them the PR's diff touches. That is the rule decided for step 4
-(`STATUS.md`, item 4).
+counts how many of them the PR's diff touches. That is the rule decided for the proof class
+(`PLAN.md`, *Decisions*).
 
 The diff is `git diff -U0 BASE HEAD -- Mathlib` in a mathlib4 clone that has both commits.
 A fixture's base is its commit's parent. Hunks are read on the head side, and a pure

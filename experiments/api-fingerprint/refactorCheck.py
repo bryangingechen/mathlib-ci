@@ -3,7 +3,7 @@
 
     refactorCheck.py [MASTER_REF]
 
-`ARCHITECTURE.md`, *How a port is checked*: PR 0 (`.worktrees/api-refactor`) rebuilds
+`ARCHITECTURE.md` at `f2f152d`, *How a port is checked*: PR 0 (`.worktrees/api-refactor`) rebuilds
 `declsDiff.py` on `apidiff`, and must leave everything it writes as it was. Each recording's
 two sides are written out as dump directories, as the dumper writes them (`api.jsonl` with
 `n`, `k` and `m`, and a row per module), or as `decls.txt` from before the API dump. Then
