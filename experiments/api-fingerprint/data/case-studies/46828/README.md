@@ -136,7 +136,7 @@ In a mathlib4 worktree on the toolchain, with `MATHLIB_CACHE_DIR` set to a scrat
 ```bash
 git checkout --detach 53925dda8137516c458cbd1b2020fafa18f12e50
 lake exe cache get
-lake exe cache lookup 'Mathlib.+' >base.lookup 2>/dev/null
+lake exe cache lookup Mathlib 'Mathlib.+' >base.lookup 2>/dev/null
 lake --dir "$TOOL" build apidiff apidiff-render
 lake env "$TOOL/.lake/build/bin/apidiff" index base.lookup --out base.idx
 lake env lean --run deprecated.lean base.deprecated.tsv        # the deprecations, by hand

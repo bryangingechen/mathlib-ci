@@ -32,7 +32,7 @@ side () {  # side sha repo
   ( cd "$WT" && lake exe cache ${repo:+"--repo=$repo"} get ) >"$OUT/$side.cache.log" 2>&1
   echo "cache get: $(( $(date +%s) - t0 )) s" >>"$OUT/$side.cache.log"
   tail -3 "$OUT/$side.cache.log" >&2
-  ( cd "$WT" && lake exe cache lookup 'Mathlib.+' ) >"$OUT/$side.lookup" 2>/dev/null
+  ( cd "$WT" && lake exe cache lookup Mathlib 'Mathlib.+' ) >"$OUT/$side.lookup" 2>/dev/null
   python3 "$HERE/../data/case-studies/46072/oleanHashes.py" snapshot "$WT" "$OUT/$side.lookup" \
     "$OUT/$side.json"
 }

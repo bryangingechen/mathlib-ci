@@ -32,7 +32,7 @@ side () {  # side sha
   echo "$side at $(git -C "$WT" log -1 --format='%h %cs' HEAD), $tc" | tee -a "$OUT/times.txt"
   ( cd "$WT" && lake exe cache get ) >"$OUT/$side.cache.log" 2>&1
   tail -1 "$OUT/$side.cache.log"
-  ( cd "$WT" && lake exe cache lookup 'Mathlib.+' ) >"$OUT/$side.lookup" 2>/dev/null
+  ( cd "$WT" && lake exe cache lookup Mathlib 'Mathlib.+' ) >"$OUT/$side.lookup" 2>/dev/null
   python3 "$FP/data/case-studies/46072/oleanHashes.py" snapshot "$WT" "$OUT/$side.lookup" \
     "$OUT/$side.json"
   DUMPER=$FP/apiFingerprint.lean
