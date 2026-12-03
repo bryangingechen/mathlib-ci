@@ -761,8 +761,8 @@ branches are what each port is checked against.
   classes (`AddCommGroup`, `Module`, `TopologicalSpace`, and some of `ContinuousSMul`,
   `ContinuousAdd`, `T2Space`). The class above would take none. Calling them weaker needs the
   instances' implications, which the printed type lacks and the head's environment has: the
-  new statement's instances synthesised from the old one's binders. For the user; not
-  proposed.
+  new statement's instances synthesised from the old one's binders. A grade by implication,
+  in the tool, is item 7.
 * **`semantic_hash`'s `max`.** Its hashes move when universe parameters are renamed, because
   Lean orders a `max`'s arguments by name (#45302). **Proposed:** a PR there rather than the
   report `CI_INTEGRATION.md`'s step 4 lists. Its `HashOptions` taking this repository's
@@ -926,6 +926,33 @@ whether the tool erases it, grades it or reports it, and how the item reads:
 * **`semhash`:** whether any of it stays in the tool, for renames paired by content or for
   proofs changed. If it does: its `max` (item 4), its proofs not erased (item 5), and the
   source positions above.
+
+**7. Later, in the Lean tool: statements graded by implication** (the user, 2026-12-02, after
+#46853: "Let's just add this to the list of future items for now"). Not planned; it would
+come after the statements feature (`OLEAN_PLAN.md`, *Building, for (d)*, step 4).
+
+* **Generalisation, weakening, restatement or other.** The P1 checker grades a changed
+  statement by `isDefEq`, which a generalisation never passes: #45526's 363 statements with
+  hypotheses removed are `not-defeq`. With both sides in one process, the base's statement can
+  be checked in the head's environment both ways. Take the old statement's binders as local
+  hypotheses, its instances as local instances. Apply the new lemma, its binders as
+  metavariables, unifying the conclusions; synthesise its instances, and close its other
+  hypotheses from the old ones. If that succeeds, the new statement generalises the old one;
+  the other way round, it weakens it; both ways, it restates it, which also covers reordered
+  binders (T3r), which `isDefEq` cannot see; neither, or out of heartbeats, other.
+* **Known answers to test it on:** #46853's 67 and #45526's 363, generalisations; #45526's
+  `instHasTensorXTensorUnit_1`, a weakening, if instance synthesis finds `PreservesColimit
+  (Functor.empty C)` from `Additive`; #45083's 4 reorders, restatements.
+* **Its limits.** It sees only implications that applying the lemma shows: `0 < x` → `0 ≤ x`
+  needs a proof step, so it is other, unless a small closing tactic is allowed, at a cost. An
+  old statement naming a constant the head lacks needs the names feature's renames substituted
+  first (#45277's 354 `unknown` rows, from `instQuiverArrow`). A generalisation can still break
+  a call with `@`, or a `rw` whose key changed (the checker's `key` flag).
+* **Cost: not measured.** The same kind of work as the `isDefEq` grading, once per changed
+  statement, with instance synthesis under a heartbeat limit. The P1 checker took 7.9–13.6 s
+  on #45526 on hosted runners, grading 388 statements (P4).
+* It covers what the class for hypotheses removed (item 4) would, and #46853's kind too, for
+  statements the head's environment can read.
 
 ## Log
 
@@ -1434,6 +1461,9 @@ What was made, briefly; the commits and the write-ups have the rest.
   read in `elabPanic` at v4.37.0-rc1, which `unreachable!` and `assert!` share; the hasher's
   erasures against the P1 checker's, read in `OleanCheck.lean`; `te`; `_unsafe_rec` and
   matchers; docstrings; `semhash`. `OLEAN_PLAN.md`'s step 4 waits on it.
+* **2026-12-02: item 7, statements graded by implication, for later** (the user's "Let's just
+  add this to the list of future items for now", after #46853): generalisation, weakening,
+  restatement or other, by applying each side's lemma to the other's statement.
 * **2026-12-02: the tool's second case study, #46853** (`data/case-studies/46853/README.md`).
   Derivatives generalised to topological vector spaces, 2 modules, at v4.37.0-rc1. The
   prototype (`caseStudy.sh`, 131 s): "mixed: statement changes + binder permutations", 67

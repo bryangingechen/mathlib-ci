@@ -99,7 +99,8 @@ the lemmas the title names, are not listed.
   [TopologicalSpace F] [ContinuousSMul 𝕜 F]`, weaker" needs to know that the old instances
   give the new ones. The printed type cannot say that; the head's environment can, by
   synthesising the new statement's instances from the old one's binders. Statements graded
-  from the base's oleans (`OLEAN_PLAN.md`) hold both statements in one environment.
+  from the base's oleans (`OLEAN_PLAN.md`) hold both statements in one environment. A grade by
+  implication is a future item (`STATUS.md`, item 7).
 * **The cap hides a module.** The list stops at 40 names, and `Linear`, the title's module, is
   the "12 more in 1 other module". Grouped by what changed, 67 items would be seven lines.
 
