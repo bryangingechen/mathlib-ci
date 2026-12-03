@@ -1,0 +1,1301 @@
+{
+ "schema": 1,
+ "fields": [
+  "k",
+  "m",
+  "rs"
+ ],
+ "coverage": [
+  {
+   "what": "names",
+   "compared": true
+  },
+  {
+   "what": "modules",
+   "compared": true
+  },
+  {
+   "what": "kinds",
+   "compared": true
+  },
+  {
+   "what": "deprecations",
+   "compared": false
+  },
+  {
+   "what": "statements",
+   "compared": false
+  },
+  {
+   "what": "definition bodies",
+   "compared": false
+  },
+  {
+   "what": "theorem proofs",
+   "compared": false,
+   "api": false
+  },
+  {
+   "what": "attributes",
+   "compared": false
+  },
+  {
+   "what": "docstrings",
+   "compared": false
+  },
+  {
+   "what": "`protected` and `meta`",
+   "compared": false
+  }
+ ],
+ "shape": [
+  "additions"
+ ],
+ "counts": {
+  "base": 368134,
+  "head": 368248,
+  "removed": 1,
+  "added": 115
+ },
+ "dropped": {},
+ "classes": {
+  "added": {
+   "title": "new declarations",
+   "component": "additions",
+   "style": "list",
+   "count": [
+    "new declaration",
+    "new declarations"
+   ]
+  },
+  "aux": {
+   "title": "auxiliary declarations realised on demand",
+   "component": null,
+   "style": "noise"
+  }
+ },
+ "links": [],
+ "items": [
+  {
+   "cls": "added",
+   "name": "Cycle.supportFinset_formPerm",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.Basis.card_ofPermHom_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.Basis.mem_supportFinset_self",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.Basis.mem_supportFinset_self'",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.Basis.ofPermHomFun_apply_mem_supportFinset_cycle_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.Basis.ofPermHom_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.Disjoint.card_supportFinset_mul",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.Disjoint.disjoint_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.Disjoint.mono_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.Disjoint.supportFinset_mul",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsCycle.eq_on_supportFinset_inter_nonempty_congr",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsCycle.nonempty_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsCycle.supportFinset_congr",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsCycle.supportFinset_pow_eq_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsCycle.supportFinset_pow_of_pos_of_lt_orderOf",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsCycle.two_le_card_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsCycle.zpowersEquivSupportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsCycle.zpowersEquivSupportFinset_apply",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsCycle.zpowersEquivSupportFinset_symm_apply",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsThreeCycle.card_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsThreeCycle.eq_swap_mul_swap_iff_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsThreeCycle.nodup_iff_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.IsThreeCycle.supportFinset_eq_iff_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.SameCycle.exists_pow_eq_of_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.SameCycle.mem_supportFinset_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.apply_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.card_compl_supportFinset_modEq",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.card_supportFinset_conj",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.card_supportFinset_eq_two",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.card_supportFinset_eq_zero",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.card_supportFinset_extend_domain",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.card_supportFinset_le_one",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.card_supportFinset_ne_one",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.card_supportFinset_prod_list_of_pairwise_disjoint",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.card_supportFinset_swap",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.card_supportFinset_swap_mul",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.coe_supportFinset_eq_support",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.cycle_zpow_mem_supportFinset_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.disjoint_closure_of_disjoint_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.disjoint_iff_disjoint_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.disjoint_of_disjoint_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.disjoint_supportFinset_closure_of_disjoint_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.eq_on_supportFinset_mem_disjoint",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.exists_mem_supportFinset_of_mem_supportFinset_prod",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.isConj_of_supportFinset_equiv",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.isCycleOn_supportFinset_cycleOf",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.isCycleOn_supportFinset_of_mem_cycleFactorsFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.isInvariant_of_supportFinset_subset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.le_card_supportFinset_of_mem_cycleType",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.length_toList_pos_of_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_conj_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_cycleFactorsFinset_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_cycleFactorsFinset_supportFinset_le",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_supportFinset_cycleOf_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_supportFinset_cycleOf_iff'",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_supportFinset_cycle_of_cycle",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_supportFinset_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_supportFinset_iff_mem_supportFinset_of_mem_cycleFactorsFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_supportFinset_iff_of_commute",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_supportFinset_ofSubtype",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_supportFinset_of_mem_noncommProd_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.mem_supportFinset_swap_mul_imp_mem_supportFinset_ne",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.notMem_supportFinset_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.ofSubtype_subtypePerm_eq_iff_supportFinset_subset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.ofSubtype_supportFinset_disjoint",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.one_lt_card_supportFinset_of_ne_one",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.pow_apply_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.pow_apply_mem_toList_iff_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.pow_eq_on_of_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.pow_mod_card_supportFinset_cycleOf_self_apply",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.subtypePermOfSupportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.subtypePermOfSupportFinsetLE",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_closure_subset_union",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_congr",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_conj",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_conj_eq_smul_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_cycleOf_eq_nil_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_cycleOf_le",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_cycleOf_nonempty",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_eq_empty_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_extend_domain",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_inv",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_mul_subset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_noncommProd",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_ofSubtype",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_one",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_pow_coprime",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_pow_subset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_prod_of_pairwise_disjoint",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_prod_subset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_refl",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_sdiff_subset_supportFinset_swap_mul",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_subset_prod_of_mem",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_subtypePerm",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_swap",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_swap_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_swap_mul_eq",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_swap_mul_swap",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_zpow_subset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.supportFinset_zpowers_of_mem_cycleFactorsFinset_le",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.two_dvd_card_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.two_le_card_supportFinset_cycleOf_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.two_le_card_supportFinset_of_ne_one",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.two_le_length_toList_iff_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.zpow_apply_mem_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "Equiv.Perm.zpow_apply_mem_supportFinset_of_mem_cycleFactorsFinset_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "List.supportFinset_formPerm_of_nodup",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "List.supportFinset_formPerm_subset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "List.zipWith_swap_prod_supportFinset",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "card_supportFinset_eq_three_iff",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "supportFinset_finRotate",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "added",
+   "name": "supportFinset_finRotate_of_le",
+   "by": "names.leftovers"
+  },
+  {
+   "cls": "aux",
+   "name": "Equiv.Perm.IsCycle.zpowersEquivSupport.congr_simp",
+   "data": {
+    "change": "removed"
+   },
+   "by": "names.removed_aux"
+  },
+  {
+   "cls": "aux",
+   "name": "Equiv.Perm.IsCycle.zpowersEquivSupportFinset.congr_simp",
+   "data": {
+    "change": "added"
+   },
+   "by": "names.leftovers"
+  }
+ ],
+ "context": {
+  "locations": {
+   "Cycle.supportFinset_formPerm": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Concrete",
+    "l": 151,
+    "side": "head"
+   },
+   "Equiv.Perm.Basis.card_ofPermHom_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Centralizer",
+    "l": 400,
+    "side": "head"
+   },
+   "Equiv.Perm.Basis.mem_supportFinset_self": {
+    "m": "Mathlib.GroupTheory.Perm.Centralizer",
+    "l": 232,
+    "side": "head"
+   },
+   "Equiv.Perm.Basis.mem_supportFinset_self'": {
+    "m": "Mathlib.GroupTheory.Perm.Centralizer",
+    "l": 214,
+    "side": "head"
+   },
+   "Equiv.Perm.Basis.ofPermHomFun_apply_mem_supportFinset_cycle_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Centralizer",
+    "l": 303,
+    "side": "head"
+   },
+   "Equiv.Perm.Basis.ofPermHom_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Centralizer",
+    "l": 374,
+    "side": "head"
+   },
+   "Equiv.Perm.Disjoint.card_supportFinset_mul": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 120,
+    "side": "head"
+   },
+   "Equiv.Perm.Disjoint.disjoint_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 221,
+    "side": "head"
+   },
+   "Equiv.Perm.Disjoint.mono_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 363,
+    "side": "head"
+   },
+   "Equiv.Perm.Disjoint.supportFinset_mul": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 228,
+    "side": "head"
+   },
+   "Equiv.Perm.IsCycle.eq_on_supportFinset_inter_nonempty_congr": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 515,
+    "side": "head"
+   },
+   "Equiv.Perm.IsCycle.nonempty_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 1019,
+    "side": "head"
+   },
+   "Equiv.Perm.IsCycle.supportFinset_congr": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 492,
+    "side": "head"
+   },
+   "Equiv.Perm.IsCycle.supportFinset_pow_eq_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 532,
+    "side": "head"
+   },
+   "Equiv.Perm.IsCycle.supportFinset_pow_of_pos_of_lt_orderOf": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 554,
+    "side": "head"
+   },
+   "Equiv.Perm.IsCycle.two_le_card_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 319,
+    "side": "head"
+   },
+   "Equiv.Perm.IsCycle.zpowersEquivSupportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 327,
+    "side": "head"
+   },
+   "Equiv.Perm.IsCycle.zpowersEquivSupportFinset_apply": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 353,
+    "side": "head"
+   },
+   "Equiv.Perm.IsCycle.zpowersEquivSupportFinset_symm_apply": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 363,
+    "side": "head"
+   },
+   "Equiv.Perm.IsThreeCycle.card_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Type",
+    "l": 643,
+    "side": "head"
+   },
+   "Equiv.Perm.IsThreeCycle.eq_swap_mul_swap_iff_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Type",
+    "l": 748,
+    "side": "head"
+   },
+   "Equiv.Perm.IsThreeCycle.nodup_iff_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Type",
+    "l": 734,
+    "side": "head"
+   },
+   "Equiv.Perm.IsThreeCycle.supportFinset_eq_iff_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Type",
+    "l": 706,
+    "side": "head"
+   },
+   "Equiv.Perm.SameCycle.exists_pow_eq_of_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 317,
+    "side": "head"
+   },
+   "Equiv.Perm.SameCycle.mem_supportFinset_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 335,
+    "side": "head"
+   },
+   "Equiv.Perm.apply_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 127,
+    "side": "head"
+   },
+   "Equiv.Perm.card_compl_supportFinset_modEq": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Type",
+    "l": 364,
+    "side": "head"
+   },
+   "Equiv.Perm.card_supportFinset_conj": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 165,
+    "side": "head"
+   },
+   "Equiv.Perm.card_supportFinset_eq_two": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 99,
+    "side": "head"
+   },
+   "Equiv.Perm.card_supportFinset_eq_zero": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 49,
+    "side": "head"
+   },
+   "Equiv.Perm.card_supportFinset_extend_domain": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 39,
+    "side": "head"
+   },
+   "Equiv.Perm.card_supportFinset_le_one": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 72,
+    "side": "head"
+   },
+   "Equiv.Perm.card_supportFinset_ne_one": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 64,
+    "side": "head"
+   },
+   "Equiv.Perm.card_supportFinset_prod_list_of_pairwise_disjoint": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 131,
+    "side": "head"
+   },
+   "Equiv.Perm.card_supportFinset_swap": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 92,
+    "side": "head"
+   },
+   "Equiv.Perm.card_supportFinset_swap_mul": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 84,
+    "side": "head"
+   },
+   "Equiv.Perm.coe_supportFinset_eq_support": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 49,
+    "side": "head"
+   },
+   "Equiv.Perm.cycle_zpow_mem_supportFinset_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 1100,
+    "side": "head"
+   },
+   "Equiv.Perm.disjoint_closure_of_disjoint_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Finite",
+    "l": 293,
+    "side": "head"
+   },
+   "Equiv.Perm.disjoint_iff_disjoint_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 213,
+    "side": "head"
+   },
+   "Equiv.Perm.disjoint_of_disjoint_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Finite",
+    "l": 255,
+    "side": "head"
+   },
+   "Equiv.Perm.disjoint_supportFinset_closure_of_disjoint_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Finite",
+    "l": 280,
+    "side": "head"
+   },
+   "Equiv.Perm.eq_on_supportFinset_mem_disjoint": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 344,
+    "side": "head"
+   },
+   "Equiv.Perm.exists_mem_supportFinset_of_mem_supportFinset_prod": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 99,
+    "side": "head"
+   },
+   "Equiv.Perm.isConj_of_supportFinset_equiv": {
+    "m": "Mathlib.GroupTheory.Perm.Finite",
+    "l": 43,
+    "side": "head"
+   },
+   "Equiv.Perm.isCycleOn_supportFinset_cycleOf": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 310,
+    "side": "head"
+   },
+   "Equiv.Perm.isCycleOn_supportFinset_of_mem_cycleFactorsFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 758,
+    "side": "head"
+   },
+   "Equiv.Perm.isInvariant_of_supportFinset_subset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 133,
+    "side": "head"
+   },
+   "Equiv.Perm.le_card_supportFinset_of_mem_cycleType": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Type",
+    "l": 329,
+    "side": "head"
+   },
+   "Equiv.Perm.length_toList_pos_of_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Concrete",
+    "l": 219,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_conj_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.ConjAct",
+    "l": 38,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_cycleFactorsFinset_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 838,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_cycleFactorsFinset_supportFinset_le": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 608,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_supportFinset_cycleOf_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 281,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_supportFinset_cycleOf_iff'": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 287,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_supportFinset_cycle_of_cycle": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 823,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_supportFinset_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 40,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_supportFinset_iff_mem_supportFinset_of_mem_cycleFactorsFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 661,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_supportFinset_iff_of_commute": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 82,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_supportFinset_ofSubtype": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 181,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_supportFinset_of_mem_noncommProd_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.NoncommProd",
+    "l": 36,
+    "side": "head"
+   },
+   "Equiv.Perm.mem_supportFinset_swap_mul_imp_mem_supportFinset_ne": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 331,
+    "side": "head"
+   },
+   "Equiv.Perm.notMem_supportFinset_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 45,
+    "side": "head"
+   },
+   "Equiv.Perm.ofSubtype_subtypePerm_eq_iff_supportFinset_subset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 145,
+    "side": "head"
+   },
+   "Equiv.Perm.ofSubtype_supportFinset_disjoint": {
+    "m": "Mathlib.GroupTheory.Perm.Finite",
+    "l": 243,
+    "side": "head"
+   },
+   "Equiv.Perm.one_lt_card_supportFinset_of_ne_one": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 54,
+    "side": "head"
+   },
+   "Equiv.Perm.pow_apply_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 188,
+    "side": "head"
+   },
+   "Equiv.Perm.pow_apply_mem_toList_iff_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Concrete",
+    "l": 310,
+    "side": "head"
+   },
+   "Equiv.Perm.pow_eq_on_of_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 200,
+    "side": "head"
+   },
+   "Equiv.Perm.pow_mod_card_supportFinset_cycleOf_self_apply": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 343,
+    "side": "head"
+   },
+   "Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 294,
+    "side": "head"
+   },
+   "Equiv.Perm.subtypePermOfSupportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 1005,
+    "side": "head"
+   },
+   "Equiv.Perm.subtypePermOfSupportFinsetLE": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": 1011,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 35,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_closure_subset_union": {
+    "m": "Mathlib.GroupTheory.Perm.Finite",
+    "l": 266,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_congr": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 75,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_conj": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 417,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_conj_eq_smul_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.ConjAct",
+    "l": 44,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_cycleOf_eq_nil_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 304,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_cycleOf_le": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 325,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_cycleOf_nonempty": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 272,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_eq_empty_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 58,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_extend_domain": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 386,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_inv": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 121,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_mul_subset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 90,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_noncommProd": {
+    "m": "Mathlib.GroupTheory.Perm.Support.NoncommProd",
+    "l": 55,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_ofSubtype": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 170,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_one": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 65,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_pow_coprime": {
+    "m": "Mathlib.GroupTheory.Perm.Finite",
+    "l": 234,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_pow_subset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 113,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_prod_of_pairwise_disjoint": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 239,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_prod_subset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 251,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_refl": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 70,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_sdiff_subset_supportFinset_swap_mul": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 299,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_subset_prod_of_mem": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 371,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_subtypePerm": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 406,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_swap": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 270,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_swap_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 275,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_swap_mul_eq": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 315,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_swap_mul_swap": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 282,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_zpow_subset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 262,
+    "side": "head"
+   },
+   "Equiv.Perm.supportFinset_zpowers_of_mem_cycleFactorsFinset_le": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 617,
+    "side": "head"
+   },
+   "Equiv.Perm.two_dvd_card_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Type",
+    "l": 197,
+    "side": "head"
+   },
+   "Equiv.Perm.two_le_card_supportFinset_cycleOf_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 262,
+    "side": "head"
+   },
+   "Equiv.Perm.two_le_card_supportFinset_of_ne_one": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Card",
+    "l": 78,
+    "side": "head"
+   },
+   "Equiv.Perm.two_le_length_toList_iff_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Concrete",
+    "l": 213,
+    "side": "head"
+   },
+   "Equiv.Perm.zpow_apply_mem_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.Support.Finset.Basic",
+    "l": 194,
+    "side": "head"
+   },
+   "Equiv.Perm.zpow_apply_mem_supportFinset_of_mem_cycleFactorsFinset_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+    "l": 776,
+    "side": "head"
+   },
+   "List.supportFinset_formPerm_of_nodup": {
+    "m": "Mathlib.GroupTheory.Perm.List",
+    "l": 220,
+    "side": "head"
+   },
+   "List.supportFinset_formPerm_subset": {
+    "m": "Mathlib.GroupTheory.Perm.List",
+    "l": 100,
+    "side": "head"
+   },
+   "List.zipWith_swap_prod_supportFinset": {
+    "m": "Mathlib.GroupTheory.Perm.List",
+    "l": 87,
+    "side": "head"
+   },
+   "card_supportFinset_eq_three_iff": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Type",
+    "l": 648,
+    "side": "head"
+   },
+   "supportFinset_finRotate": {
+    "m": "Mathlib.GroupTheory.Perm.Fin",
+    "l": 107,
+    "side": "head"
+   },
+   "supportFinset_finRotate_of_le": {
+    "m": "Mathlib.GroupTheory.Perm.Fin",
+    "l": 113,
+    "side": "head"
+   },
+   "Equiv.Perm.IsCycle.zpowersEquivSupport.congr_simp": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": null,
+    "side": "base"
+   },
+   "Equiv.Perm.IsCycle.zpowersEquivSupportFinset.congr_simp": {
+    "m": "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "l": null,
+    "side": "head"
+   }
+  },
+  "modules": {
+   "Mathlib.GroupTheory.Perm.Centralizer": {
+    "side": "both",
+    "changed": true
+   },
+   "Mathlib.GroupTheory.Perm.ConjAct": {
+    "side": "both",
+    "changed": true
+   },
+   "Mathlib.GroupTheory.Perm.Cycle.Basic": {
+    "side": "both",
+    "changed": true
+   },
+   "Mathlib.GroupTheory.Perm.Cycle.Concrete": {
+    "side": "both",
+    "changed": true
+   },
+   "Mathlib.GroupTheory.Perm.Cycle.Factors": {
+    "side": "both",
+    "changed": true
+   },
+   "Mathlib.GroupTheory.Perm.Cycle.Type": {
+    "side": "both",
+    "changed": true
+   },
+   "Mathlib.GroupTheory.Perm.Fin": {
+    "side": "both",
+    "changed": true
+   },
+   "Mathlib.GroupTheory.Perm.Finite": {
+    "side": "both",
+    "changed": true
+   },
+   "Mathlib.GroupTheory.Perm.List": {
+    "side": "both",
+    "changed": true
+   },
+   "Mathlib.GroupTheory.Perm.Support.Finset.Basic": {
+    "side": "both",
+    "changed": true
+   },
+   "Mathlib.GroupTheory.Perm.Support.Finset.Card": {
+    "side": "both",
+    "changed": true
+   },
+   "Mathlib.GroupTheory.Perm.Support.NoncommProd": {
+    "side": "both",
+    "changed": true
+   }
+  },
+  "renamed": {}
+ }
+}

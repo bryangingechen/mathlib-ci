@@ -142,8 +142,9 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
    names class, on the six probed recordings, and on #44270 on all of `Mathlib`, comparing the
    selected modules and every module alike. Not done: counting which of the other 29
    recordings still have both sides' archives in the cache; time and memory on hosted runners,
-   which come with step 3. Two case studies have run it since, #46828 and #46853
-   (`data/case-studies/`).
+   which come with step 3. Three case studies have run it since, #46828, #46853 and #46082
+   (`data/case-studies/`). On #46082, a rename, it lists the 114 new names as new
+   declarations, since deprecations are not ported yet (step 4).
 
    **Its PR to mathlib-ci, for local runs**, before any wiring (*Decisions*, 2026-12-03):
    **open as a draft, mathlib-ci #107** (2026-12-03), from `api-fingerprint/tool`. It carries
@@ -289,7 +290,10 @@ For Bryan:
     `protected` goes, as the other `protected` warning now does (#45788);
   * whether the comment's +/− counts leave out auxiliary declarations (#46167: "+54" for 2 new
     declarations);
-  * which way a universe change goes (#40964; Bryan asked, and has not decided).
+  * which way a universe change goes (#40964; Bryan asked, and has not decided);
+  * renames that make one substitution in the name listed as one line, so that the cap does
+    not hide the rest: on #46082, 100 of 114 put `supportFinset` for `support`, and the cap
+    hid the title's own rename, as it hid #46853's title's module.
 
 For the maintainers: the label's name, and whether to show the demo to contributors first.
 
@@ -326,10 +330,13 @@ planned.
     priority (85);
   * `data/unchecked-attrs.txt`, the 352 registered attributes not probed, sorted into those
     that matter for the API and those that do not, then a warning for any new one in neither.
-* **Docs:** what to do about docstrings lost by a `to_dual` or `to_additive` de-duplication:
-  fail on any; require the deleted docstring carried into the attribute's doc slot verbatim,
-  for which the tool could write the patch; or warn and list. Only the first two stop the
-  #41638 series recurring.
+* **Docs:**
+  * what to do about docstrings lost by a `to_dual` or `to_additive` de-duplication: fail on
+    any; require the deleted docstring carried into the attribute's doc slot verbatim, for
+    which the tool could write the patch; or warn and list. Only the first two stop the
+    #41638 series recurring;
+  * a docstring that names, in backticks, a declaration the PR deprecates (#46082:
+    `IsCycle.commute_iff`'s, which the PR rewords, still cites `support_congr`).
 * **Generated:**
   * `simps` lemmas from a projection list read as hand-written, since `simps` gives them the
     projection's identifier as selection range (705 of 3,036 in #46196's modules). Proposed:

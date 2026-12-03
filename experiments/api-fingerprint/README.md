@@ -60,7 +60,7 @@ Each kind of information has one home. Start with `PLAN.md`, then `STATUS.md`.
 | `sweep.sh`, `summarize.py` | run a list of commits through one worktree; fold the reports into one table | record |
 | `classifyDiffs.py` | a **negative result**: line-level classification of `git diff` output (`FINDINGS.md`) | record |
 | `data/fixtures/` | 14 merged PRs: both dumps (and `semhash` files), report, Markdown and JSON delta; `index.tsv` lists them | the prototype's tests |
-| `data/case-studies/` | 23 recordings of 16 PRs, run on demand with `caseStudy.sh`, each with its write-up (`README.md`), pruned dumps and comparison; `index.tsv` lists them | the prototype's tests; the evidence |
+| `data/case-studies/` | 24 recordings of 17 PRs, run on demand with `caseStudy.sh`, each with its write-up (`README.md`), pruned dumps and comparison; `index.tsv` lists them | the prototype's tests; the evidence |
 | `demo/` | `buildDemo.py demo/demo.html` builds `demo.html` from the fixtures and `template.html` | stays |
 | `data/*.jsonl`, `data/sweep-433/`, `data/candidate-commits.txt` | phase 1's two test commits, its sweep of 8 commits, and the 60 candidate commits | record |
 | `data/unchecked-attrs.txt` | the 352 registered attributes the dumper does not probe, over all of `Mathlib` | input to the attributes backlog (`PLAN.md`) |

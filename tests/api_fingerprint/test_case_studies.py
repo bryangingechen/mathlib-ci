@@ -2468,6 +2468,115 @@ class Test46853:
                                "definition bodies and theorem proofs are not compared).")
 
 
+# #46082's renames whose source wrote `≤` at the base and writes `⊆` at the head.
+LE_TO_SUBSET_46082 = {
+    "List.support_formPerm_le", *(f"Equiv.Perm.{n}" for n in (
+        "Disjoint.mono", "isInvariant_of_support_le", "ofSubtype_eq_iff",
+        "support_le_prod_of_mem", "support_mul_le", "support_pow_le", "support_prod_le",
+        "support_swap_mul_ge_support_sdiff", "support_zpow_le")),
+}
+
+
+class Test46082:
+    """`refactor(GroupTheory/Perm/Support): rename Perm.support to supportFinset`, at
+    `a62133e14f93`, open, from a fork: 114 renames, each with a deprecated alias that states
+    what the old name stated, up to the renamed `support` itself, with its attributes and
+    docstring carried to the new name. Nothing needs attention. CI's diff says +115 −1, and the
+    Lean tool, names only, "114 new declarations" (`46082/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("46082")
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "mixed: deprecations + docstring changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "deprecated": 114, "dep-retargeted": 2, "doc": 3, "mod-doc": 4, "aux": 1}
+        assert headline(d) == ("114 deprecations; 2 older deprecations re-pointed; 3 docstring "
+                               "changes; 4 module docstring changes.")
+        assert d.warnings() == []
+        assert names_diff(d) == (115, 1)
+
+    def test_every_rename_is_a_plain_alias(self, d: Delta) -> None:
+        """Each old name is an alias of a name new here, and states what it stated up to the
+        rename (T1s); `support` itself mentions nothing renamed (T1). None was `protected`, and
+        the 16 `simp`, the `defeq` and the 14 docstrings went to the new names."""
+        items = d.items["deprecated"]
+        assert all(it.note == f"alias → {it.refs[0]} (new name)" for it in items)
+        assert {it.name for it in items if it.tier != "T1s"} == {"Equiv.Perm.support"}
+        assert d.items["deprecated"] and {it.tier for it in items} == {"T1", "T1s"}
+        assert collections.Counter(a for it in items for a in d.base[it.name]["a"]) == {
+            "simp": 16, "defeq": 1}
+        assert sum(d.base[it.name]["d"] is not None for it in items) == 14
+        for it in items:
+            old, new = d.base[it.name], d.head[it.refs[0]]
+            assert sorted(new["a"]) == sorted(old["a"]) and not d.head[it.name]["a"], it.name
+            assert (new["d"] is None) == (old["d"] is None), it.name
+            assert not old["p"], it.name
+
+    def test_le_to_subset_is_the_same_term(self, d: Delta) -> None:
+        """Ten renames went from `≤` to `⊆` in the source, `_le` to `_subset` in most names. On
+        `Finset` both elaborate to `LE.le`, so `semhash`'s statement hash holds, and both sides
+        print `⊆`."""
+        sb, sh = sem_rows("46082", "base"), sem_rows("46082", "head")
+        tiers = {it.name: it.tier for it in d.items["deprecated"]}
+        for n in LE_TO_SUBSET_46082:
+            assert tiers[n] == "T1s" and sb[n]["st"] == sh[n]["st"], n
+            assert "⊆" in d.base[n]["s"] and "≤" not in d.base[n]["s"], n
+
+    def test_the_rest(self, d: Delta) -> None:
+        """Two older aliases re-pointed past the names this PR deprecates, so no chain; the
+        docstrings that mention `support`; and `simp`'s congruence lemma for the renamed
+        `zpowersEquivSupport`, whose new one is counted with its new name."""
+        assert {it.name: it.refs for it in d.items["dep-retargeted"]} == {
+            "Equiv.Perm.support_swap_mul_ge_support_diff": [
+                "Equiv.Perm.supportFinset_sdiff_subset_supportFinset_swap_mul",
+                "Equiv.Perm.support_swap_mul_ge_support_sdiff"],
+            "Equiv.Perm.support_toConjAct_eq_smul_support": [
+                "Equiv.Perm.supportFinset_conj_eq_smul_supportFinset",
+                "Equiv.Perm.support_conj_eq_smul_support"]}
+        assert names_in(d, "doc") == {"Equiv.Perm.IsCycle.commute_iff",
+                                      "Equiv.Perm.cycle_is_cycleOf", "List.formPerm"}
+        assert names_in(d, "mod-doc") == {
+            f"Mathlib.GroupTheory.Perm.{m}" for m in (
+                "Cycle.Type", "Support.Basic", "Support.Finset.Basic", "Support.Finset.Card")}
+        assert names_in(d, "aux") == {"Equiv.Perm.IsCycle.zpowersEquivSupport.congr_simp"}
+
+    def test_the_lean_tool_lists_new_names(self, d: Delta) -> None:
+        """Names only: the 114 new names, as new declarations, under "nothing existing
+        changed", and both `congr_simp` lemmas as noise. It selects the 23 modified modules,
+        and nothing downstream."""
+        tool = json.loads((CASES / "46082" / "tool.delta.json").read_text())
+        by = collections.defaultdict(set)
+        for it in tool["items"]:
+            by[it["cls"]].add(it["name"])
+        assert by.keys() == {"added", "aux"}
+        assert by["added"] == {it.refs[0] for it in d.items["deprecated"]}
+        assert by["aux"] == {"Equiv.Perm.IsCycle.zpowersEquivSupport.congr_simp",
+                             "Equiv.Perm.IsCycle.zpowersEquivSupportFinset.congr_simp"}
+        assert tool["counts"] == {"base": 368134, "head": 368248, "removed": 1, "added": 115}
+        assert (CASES / "46082" / "tool.txt").read_text().splitlines()[1] == (
+            "Shape: additions. 114 new declarations; nothing existing changed (only names, "
+            "modules and kinds are compared).")
+        sel = [ln.split("\t") for ln in
+               (CASES / "46082" / "tool.selection.tsv").read_text().splitlines()]
+        assert collections.Counter(files for _, _, files in sel) == {
+            ".olean, .olean.server, .olean.private": 17, ".olean.private": 4,
+            ".olean.server, .olean.private": 2}
+        modified = {f[:-len(".lean")].replace("/", ".") for f in
+                    (CASES / "46082" / "tool.changed.txt").read_text().split()
+                    if f.startswith("Mathlib/")}
+        assert {m for m, _, _ in sel} == modified
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, d: Delta, step: str) -> None:
+        """Every item is one that steps 2a and 2b report too."""
+        s = step_run(CASES / "46082" / "46082", "2026-12-03", step)
+        assert {c: len(its) for c, its in s.items.items() if its} == {
+            c: len(its) for c, its in d.items.items() if its}
+        assert s.warnings() == []
+
+
 BODIES_45667 = {
     "Mathlib.Tactic.applyFunTarget", "Mathlib.Tactic.Basify.elimEntryFor?",
     "Mathlib.Tactic.Basify.opsFor", "Mathlib.Tactic.Basify.isAtom", "Lean.MVarId.casesType",

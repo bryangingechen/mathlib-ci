@@ -11,6 +11,7 @@ label	pr	sha	base	date	toolchain	title
 45865	45865	63b3dea6c552e429e2792129a15022b03a9293de	a6d0337367044acc66858551f5da2899a5d774b4	2026-11-11	v4.36.0-rc2	chore: rename lemmas about Subtype.val using subtypeVal
 46064	46064	b1a7aaf280d4a8c31ce6e1f9efb1dba267e48df0	bb3798b8ca9bdd3c81ccdbcf5273fea6cef76a6f	2026-11-18	v4.36.0-rc2	chore: change the definition of MemLp to use the inhomogeneous norm
 46072	46072	51dc6ac6b4cfbb13bd878ef189b2808522c980e9	c1cc962aa0ead632c537be6c1f5b24ebc5540bc1	2026-11-16	v4.36.0-rc2	chore: remove redundant 'by exact'
+46082	46082	a62133e14f93603bdd4df45538dfc06541468739	8b31bd71d0bb7ae0a543b99698089f6df0023f8e	2026-12-03	v4.37.0-rc2	refactor(GroupTheory/Perm/Support): rename `Perm.support` to `supportFinset`
 46167	46167	093debd93f2ed88e0d064b8853f25cd1fe55fe54	9a4f164603e49a733b11970e56a41d9e9e68f280	2026-11-19	v4.37.0-rc1	chore: bump toolchain to v4.37.0-rc1
 46196	46196	a055f0b5e13fb4db57a47f0048d930834397f39b	d33c49ca43873d3746194325da62640cc893c9d9	2026-11-19	v4.36.0	chore: do not exempt `Subtype` or `Fin` from the numeric projections linter
 46828	46828	362a38243d379637f2889805688eb13ace5d3a72	53925dda8137516c458cbd1b2020fafa18f12e50	2026-12-01	v4.37.0-rc1	chore: delete deprecated declarations to May 2026
