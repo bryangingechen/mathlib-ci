@@ -1494,6 +1494,44 @@ each); the steps before them are what is new.
 The indexes made for both bases, and #46277's selection and delta, are kept in
 `~/.cache/mathlib-api-fingerprint/base-commit/` for the check (`DEVELOPING.md`, *Checks*).
 
+### Each statement's whole renaming (step 4, binder names, 1)
+
+2026-12-05: `oleanProbe/`'s checker, changed to record every renamed binder, on #46981
+(`data/case-studies/46981/`). The head is `.worktrees/arch-master` at `89bfe4d0767`, and the base
+view is the one the tool's run made, with the same 306 modules. On the Apple M4, with 9.7 of
+11 GB of swap in use, it took 22 s, 18 s of that the import, with a 1.59 GB peak RSS. The rows,
+the summary by module, `recall.py`'s output and `binders.py`'s are in
+`oleanProbe/results/46981/`.
+
+The checker now writes two things for a term that a structural step finds equal. **`ba`** lists
+each binder of a type's leading `∀` telescope whose name differs, as its position, its base
+name and its head name. Named arguments, `(α := …)`, address these. **`bx`** counts the other
+binders whose names differ: those bound inside the statement, and those in a definition's
+value. No caller names them. Together they replace `bn`, the first pair that differed anywhere.
+
+* **No grade changed.** Each of the 9,663 rows is the case study's, but for `bn`, `ba`, `bx`
+  and `ms`, and `recall.py` again finds 3 of 3. Of the 9,599 statements that had a `bn`, 9,598
+  have that pair in `ba`. The other, `Continuous.homeoOfEquivCompactToT2.t1_counterexample`,
+  renames only the `∃ (α β : Type)` inside its statement (`bx` 2), and no caller names those.
+  The 1,274 values have `bx` only.
+* **9,598 statements rename binders that a caller can name.** They make 32 distinct renamings:
+  6,844 statements make one, 2,407 two, 304 three, 42 four and 1 five. `binders.py` writes the
+  line decided on (`PLAN.md`, *Decisions*, 2026-12-05): "9,598 declarations rename their binders,
+  so named arguments to them change: `α` → `X` in 8,589, `β` → `Y` in 2,587, `β` → `X` in 441,
+  `γ` → `Z` in 364, and 28 other renamings." The first pairs alone had given `β` → `Y` in only
+  155, since it is mostly a statement's second renaming. Not every renaming is of a type:
+  `preimage_nhds_within_coinduced` renames `{X : α → β}` to `{g : X → β}`, so `X` → `g`.
+* **The 5 types whose binder names do not print**, such as `MetricSpace : Type u → Type u`,
+  carry `[[0, "α", "X"]]` like any other statement.
+* **The renaming shows the clash of the two `Y`s.** `HasOpenLowerSections.comp` has `[[0, "α",
+  "X"], [1, "β", "Y"], [4, "γ", "Y"]]`, and `HasOpenLowerSectionsOn.comp` the same with 5 for 4:
+  two binders renamed to one name. No other statement has that. A clash with a binder whose
+  name did not change is not in `ba`; the check of the head alone (`PLAN.md`, *Backlog*,
+  statements) would see both kinds.
+* **Not tried on other recordings.** Their base views are gone (`STATUS.md`, *Environment*).
+  A term graded past the structural steps records neither field, since its binders need not
+  line up by position: #46981's 3 reorders have none.
+
 ## Measurements
 
 ### Cost at library scale

@@ -31,7 +31,16 @@ on differs: the left-hand side's for an `=`, `↔` or `HEq` conclusion, else the
 arguments are erased as well as proofs: an instance path, the comparator's T2), `c` (the
 constants only one side mentions, up to 8 each), `dc` (the constants the base's term mentions
 whose own types changed in the PR, found by a first pass of the structural steps over every
-selected module) and `bn` (the first pair of binder names that differ).
+selected module), and, where a structural step finds the terms equal, `ba` and `bx`:
+
+* `ba`: each binder of a type's leading `∀` telescope whose name differs, as its position, its
+  base name and its head name. These are the names that named arguments, `(α := …)`, address,
+  so a caller that passes one by name breaks. A definition's value has no such telescope.
+* `bx`: how many other binders differ in name: bound inside the statement, or in a value. No
+  caller names them.
+
+A term graded past the structural steps records neither, since its binders need not line up
+by position.
 -/
 
 open Lean Meta
@@ -60,14 +69,22 @@ unsafe def originalKinds (d : ModuleData) : NameMap ConstantKind :=
 structure Flags where
   names : Bool := false
   infos : Bool := false
-  /-- The first pair of binder names that differ. -/
-  namePair : Option (Name × Name) := none
+  /-- The binders of the leading `∀` telescope whose names differ: position, base name, head
+  name. Named arguments address these. -/
+  args : Array (Nat × Name × Name) := #[]
+  /-- How many other binders differ in name. -/
+  inner : Nat := 0
 
 /-- Two binder names differ unless they are equal or both hygienic (`inst._@…_hyg.49`): no
-caller can write a hygienic name, so renumbering one changes nothing. -/
-def Flags.name (f : Flags) (n n' : Name) : Flags :=
+caller can write a hygienic name, so renumbering one changes nothing. `pos` is the binder's
+position in the leading `∀` telescope, if it is in it. -/
+def Flags.name (f : Flags) (pos : Option Nat) (n n' : Name) : Flags :=
   if n == n' || (n.hasMacroScopes && n'.hasMacroScopes) then f
-  else { f with names := true, namePair := f.namePair <|> some (n, n') }
+  else
+    let f := { f with names := true }
+    match pos with
+    | some i => { f with args := f.args.push (i, n, n') }
+    | none => { f with inner := f.inner + 1 }
 
 /-- Is `e` a proof the dumper erases: an application headed by a theorem, or a `fun` whose body
 is one? `isThm` says which constants are theorems on this side. -/
@@ -94,9 +111,10 @@ def keep (mask : Array Bool) (args : Array Expr) : Array Expr := Id.run do
 Levels are compared up to `Level.isEquiv`. With `erase`, two erased proofs are equal. With
 `spine`, two applications of the same constant are compared on the arguments the rule keeps:
 dropping instance-implicit arguments makes an instance path compare equal, and a coercion
-swapped for another not. -/
+swapped for another not. `lead` is the position in the leading `∀` telescope that `a` and `b`
+stand at, if they do: `some 0` for a type, `none` for a value. -/
 partial def cmp (isThmB isThmH : Name → Bool) (erase : Bool) (a b : Expr)
-    (spine : Option SpineRule := none) : StateM Flags Bool := do
+    (spine : Option SpineRule := none) (lead : Option Nat := none) : StateM Flags Bool := do
   let a := a.consumeMData
   let b := b.consumeMData
   if erase && isErasedProof isThmB a && isErasedProof isThmH b then return true
@@ -118,20 +136,20 @@ partial def cmp (isThmB isThmH : Name → Bool) (erase : Bool) (a b : Expr)
               unless ← go x y do return false
             return true
     return (← go f g) && (← go x y)
-  | .lam n d e bi, .lam n' d' e' bi' => binder n d e bi n' d' e' bi'
-  | .forallE n d e bi, .forallE n' d' e' bi' => binder n d e bi n' d' e' bi'
+  | .lam n d e bi, .lam n' d' e' bi' => binder n d e bi n' d' e' bi' none
+  | .forallE n d e bi, .forallE n' d' e' bi' => binder n d e bi n' d' e' bi' lead
   | .letE n t v e _, .letE n' t' v' e' _ =>
-    modify (·.name n n')
+    modify (·.name none n n')
     return (← go t t') && (← go v v') && (← go e e')
   | .lit l, .lit l' => return l == l'
   | .proj s i e, .proj s' i' e' => return s == s' && i == i' && (← go e e')
   | _, _ => return false
 where
   go a b := cmp isThmB isThmH erase a b spine
-  binder n d e bi n' d' e' bi' := do
-    modify (·.name n n')
+  binder n d e bi n' d' e' bi' (pos : Option Nat) := do
+    modify (·.name pos n n')
     if bi != bi' then modify ({ · with infos := true })
-    return (← go d d') && (← go e e')
+    return (← go d d') && (← cmp isThmB isThmH erase e e' spine (pos.map (· + 1)))
 
 /-- For each leading binder of a type, whether `p` holds of its binder info. -/
 def binderMask (p : BinderInfo → Bool) (type : Expr) : Array Bool := Id.run do
@@ -211,8 +229,9 @@ structure Grade where
   inst : Bool := false
   /-- The constants only the base's term mentions, and those only the head's does. -/
   consts : Option (Array Name × Array Name) := none
-  /-- The first pair of binder names that differ. -/
-  names : Option (Name × Name) := none
+  /-- The leading telescope's binders whose names differ, and how many others do. -/
+  args : Array (Nat × Name × Name) := #[]
+  inner : Nat := 0
   /-- The constants the base's term mentions whose own types changed in the PR. -/
   deps : Array Name := #[]
 
@@ -226,7 +245,9 @@ def Grade.fields (g : Grade) : List (String × Json) :=
   (if g.ms > 0 then [("ms", toJson g.ms)] else []) ++
   (if g.inst then [("inst", toJson true)] else []) ++
   (match g.consts with | some (a, b) => [("c", toJson #[a, b])] | none => []) ++
-  (match g.names with | some (a, b) => [("bn", toJson #[a, b])] | none => []) ++
+  (if g.args.isEmpty then [] else
+    [("ba", toJson (g.args.map fun (i, a, b) => Json.arr #[toJson i, toJson a, toJson b]))]) ++
+  (if g.inner == 0 then [] else [("bx", toJson g.inner)]) ++
   (if g.deps.isEmpty then [] else [("dc", toJson g.deps)])
 
 structure CheckConfig where
@@ -253,16 +274,19 @@ structure Structural where
   rest : List Name
   uord : Bool
   lp : Option (Nat × Nat)
-  names : Option (Name × Name)
+  /-- The binders whose names differ, from the step that found the terms equal. -/
+  flags : Flags := {}
 
+/-- `isType`: the terms are types, whose leading `∀` telescope named arguments address. -/
 def structural (cfg : CheckConfig) (isThmB isThmH : Name → Bool) (lpb lph : List Name)
-    (eb eh : Expr) : Structural :=
+    (eb eh : Expr) (isType : Bool := false) : Structural :=
   let gradeOf (fl : Flags) (g : String) := if fl.infos then "binder-info" else g
+  let lead := if isType then some 0 else none
   -- 1. as they are
-  let (ok, fl) := (cmp isThmB isThmH false eb eh).run {}
+  let (ok, fl) := (cmp isThmB isThmH false eb eh none lead).run {}
   if ok then
     { grade := gradeOf fl (if fl.names then "binder-names" else "same"), ren := eb, rest := [],
-      uord := false, lp := none, names := fl.namePair }
+      uord := false, lp := none, flags := fl }
   else
   -- 2. universes renamed, in canonical order
   let cb := canonical lpb eb
@@ -272,15 +296,15 @@ def structural (cfg : CheckConfig) (isThmB isThmH : Name → Bool) (lpb lph : Li
   let uord := cb.length == ch.length && lpb.map (fun u => (σ.lookup u).getD u) != lph
   let lp := if lpb.length != lph.length then some (lpb.length, lph.length) else none
   let ren := eb.instantiateLevelParams (σ.map (·.1)) (σ.map (mkLevelParam ·.2))
-  let base := { grade := none, ren, rest := cb.drop n, uord, lp, names := none : Structural }
-  let (ok, fl) := (cmp isThmB isThmH false ren eh).run {}
+  let base := { grade := none, ren, rest := cb.drop n, uord, lp : Structural }
+  let (ok, fl) := (cmp isThmB isThmH false ren eh none lead).run {}
   if ok then
     { base with grade := gradeOf fl (if lp.isSome then "universes" else "universe-names"),
-                names := fl.namePair }
+                flags := fl }
   else
   -- 3. proofs erased
-  let (ok, fl) := (cmp isThmB isThmH true ren eh).run {}
-  if ok && cfg.erase then { base with grade := gradeOf fl "proofs", names := fl.namePair }
+  let (ok, fl) := (cmp isThmB isThmH true ren eh none lead).run {}
+  if ok && cfg.erase then { base with grade := gradeOf fl "proofs", flags := fl }
   else base
 
 /-- Grade the base term `eb` (with universe parameters `lpb`) against the head term `eh`
@@ -294,10 +318,10 @@ def gradeTerms (cfg : CheckConfig) (isThmB isThmH : Name → Bool) (changed : Na
     let (sb, sh) := (binderShape eb, binderShape eh)
     let (kb, kh) := (rwKey eb, rwKey eh)
     { g with bi := sb != sh, key := if kb != kh then some (kb, kh) else none }
-  let st := structural cfg isThmB isThmH lpb lph eb eh
+  let st := structural cfg isThmB isThmH lpb lph eb eh isType
   let (ren, uord, lp) := (st.ren, st.uord, st.lp)
   if let some g := st.grade then
-    return extra { grade := g, uord, lp, names := st.names }
+    return extra { grade := g, uord, lp, args := st.flags.args, inner := st.flags.inner }
   -- what differs: instance arguments only, which constants, and which of them changed
   let (inst, _) := (cmp isThmB isThmH true ren eh (some (instRule env))).run {}
   let (cb', ch') := (ren.getUsedConstants, eh.getUsedConstants)

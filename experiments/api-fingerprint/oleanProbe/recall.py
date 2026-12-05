@@ -74,8 +74,13 @@ def flags(g):
         out.append("c -%s +%s" % (",".join(g["c"][0]), ",".join(g["c"][1])))
     if g.get("dc"):
         out.append("dc " + ",".join(g["dc"]))
-    if g.get("bn"):
+    if g.get("bn"):  # the checker before 2026-12-05: the first pair only
         out.append("bn %s → %s" % tuple(g["bn"]))
+    if g.get("ba"):
+        pairs = [f"{a} → {b}" for _, a, b in g["ba"]]
+        out.append("ba " + ", ".join(pairs[:4]) + (" …" if len(pairs) > 4 else ""))
+    if g.get("bx"):
+        out.append(f"bx {g['bx']}")
     if g.get("msg"):
         out.append(g["msg"][:80].replace("\n", " "))
     return "; ".join(out)

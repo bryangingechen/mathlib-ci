@@ -49,7 +49,7 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   * **universe parameters:** their number (`lp`), their names, and their declared order
     (`uord`);
   * **statement:** whether it is structurally equal; if not, whether the difference is
-    confined to binder names (`bn`), binder infos (`bi`), instance-implicit arguments (`inst`,
+    confined to binder names (`ba`, `bx`), binder infos (`bi`), instance-implicit arguments (`inst`,
     an instance path), the arguments of constants whose own types changed (`deps`, `dc`), or
     proofs inside it; otherwise the first transparency at which it is defeq, or none; the
     constants only one side mentions (`c`); and the head symbol `rw` keys on (`key`);
@@ -249,11 +249,13 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
      of 570 deprecated aliases' statements differed only so.
 
      **Binder names and reorders** (*Decisions*, 2026-12-05), in this order:
-     1. **The checker records each statement's whole renaming. Open.** Today `bn` keeps the
-        first pair of names that differ, anywhere in the term. It is to record each renamed
-        binder of the leading telescope, which named arguments address, and count the others,
-        bound inside the statement or in a definition's value, which no caller names. Checked
-        on #46981, whose grades must not change.
+     1. **The checker records each statement's whole renaming. Done** (2026-12-05;
+        FINDINGS.md, *Each statement's whole renaming*). `ba` lists each renamed binder of the
+        leading telescope, which named arguments address; `bx` counts the others, bound inside
+        the statement or in a definition's value, which no caller names. On #46981 no grade
+        changed, and `oleanProbe/binders.py` writes the line decided on from them. A term
+        graded past the structural steps records neither; 2's pairing would give it a
+        renaming.
      2. **The checker reads a reorder under renames as a reorder. Open.** It has no reorder test
         yet ("Not yet" under *Decisions*). The binders are paired by name first and the rest by
         position, and the base's statement, renamed and permuted, is compared with the head's.

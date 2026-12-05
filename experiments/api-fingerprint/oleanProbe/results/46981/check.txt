@@ -1,0 +1,311 @@
+imported Mathlib in 18086 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 3 constants with changed types, 1744 ms
+Mathlib.AlgebraicGeometry.IdealSheaf.Functorial: 45 base, 45 head, 6 ms: internal 5, same 39, t:binder-names 1
+Mathlib.Analysis.AperiodicOrder.Delone.Basic: 83 base, 83 head, 1 ms: internal 30, same 52, t:binder-names 1
+Mathlib.Analysis.Asymptotics.AsymptoticEquivalent: 73 base, 73 head, 1 ms: internal 4, same 45, t:binder-names 24, v:binder-names 1
+Mathlib.Analysis.Asymptotics.Lemmas: 142 base, 142 head, 20 ms: internal 13, same 115, t:binder-names 13, t:not-defeq 1
+Mathlib.Analysis.Asymptotics.SpecificAsymptotics: 20 base, 20 head, 0 ms: same 18, t:binder-names 2
+Mathlib.Analysis.Asymptotics.Theta: 87 base, 87 head, 1 ms: internal 10, same 76, t:binder-names 1
+Mathlib.Analysis.BoundedVariation: 30 base, 30 head, 1 ms: same 25, t:binder-names 5
+Mathlib.Analysis.CStarAlgebra.ContinuousMap: 100 base, 100 head, 0 ms: internal 90, t:binder-names 10, v:binder-names 10
+Mathlib.Analysis.Calculus.FDeriv.Measurable: 61 base, 61 head, 2 ms: internal 6, same 45, t:binder-names 10
+Mathlib.Analysis.Distribution.Support: 37 base, 37 head, 2 ms: internal 3, same 16, t:binder-names 18, v:binder-names 2
+Mathlib.Analysis.Fourier.AddCircle: 168 base, 168 head, 21 ms: internal 30, same 137, t:binder-names 1
+Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar: 35 base, 35 head, 2 ms: internal 16, same 18, t:binder-names 1
+Mathlib.Analysis.InnerProductSpace.Completion: 30 base, 30 head, 0 ms: internal 21, same 8, t:binder-names 1
+Mathlib.Analysis.InnerProductSpace.Rayleigh: 31 base, 31 head, 3 ms: internal 3, same 28
+Mathlib.Analysis.InnerProductSpace.WeakOperatorTopology: 21 base, 21 head, 4 ms: internal 1, same 8, t:binder-names 12
+Mathlib.Analysis.LocallyConvex.WeakOperatorTopology: 162 base, 162 head, 12 ms: internal 33, same 128, t:binder-names 1
+Mathlib.Analysis.Normed.Affine.Isometry: 280 base, 280 head, 8 ms: internal 60, same 217, t:binder-names 3
+Mathlib.Analysis.Normed.Group.AddTorsor: 85 base, 85 head, 2 ms: internal 22, same 61, t:binder-names 2
+Mathlib.Analysis.Normed.Group.Basic: 622 base, 622 head, 6 ms: internal 92, same 467, t:not-defeq 2, t:universe-names 61
+Mathlib.Analysis.Normed.Group.Completeness: 4 base, 4 head, 0 ms: same 3, t:binder-names 1
+Mathlib.Analysis.Normed.Group.Continuity: 150 base, 150 head, 2 ms: internal 22, same 72, t:binder-names 56
+Mathlib.Analysis.Normed.Group.Uniform: 226 base, 226 head, 4 ms: internal 18, same 158, t:binder-names 50
+Mathlib.Analysis.Normed.Lp.LpEquiv: 71 base, 71 head, 3 ms: internal 47, same 11, t:binder-names 13, v:binder-names 4
+Mathlib.Analysis.Normed.Module.Convex: 29 base, 29 head, 1 ms: internal 2, same 27
+Mathlib.Analysis.Normed.Module.FiniteDimension: 92 base, 92 head, 3 ms: internal 23, same 68, t:binder-names 1
+Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn: 13 base, 13 head, 0 ms: t:binder-names 13
+Mathlib.Analysis.Normed.Module.PiTensorProduct.ProjectiveSeminorm: 101 base, 101 head, 15 ms: internal 48, same 52, t:binder-names 1
+Mathlib.Analysis.Normed.Module.WeakDual: 65 base, 65 head, 20 ms: internal 24, same 39, t:binder-names 2
+Mathlib.Analysis.Normed.Operator.LinearIsometry: 385 base, 385 head, 11 ms: internal 83, same 299, t:binder-names 3
+Mathlib.Analysis.Normed.Order.Lattice: 34 base, 34 head, 0 ms: internal 1, same 27, t:binder-names 6, v:binder-names 1
+Mathlib.Analysis.Normed.Ring.Basic: 821 base, 821 head, 5 ms: internal 507, same 312, t:binder-names 2
+Mathlib.Analysis.RCLike.Basic: 480 base, 480 head, 14 ms: internal 111, same 332, t:binder-names 37
+Mathlib.Analysis.RCLike.BoundedContinuous: 5 base, 5 head, 1 ms: same 2, t:binder-names 3
+Mathlib.Analysis.SpecialFunctions.Complex.Log: 65 base, 65 head, 1 ms: internal 10, same 50, t:binder-names 5
+Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic: 30 base, 30 head, 1 ms: internal 12, same 17, t:binder-names 1
+Mathlib.Analysis.SpecialFunctions.Log.NegMulLog: 40 base, 40 head, 0 ms: internal 1, same 38, t:binder-names 1
+Mathlib.Analysis.SpecialFunctions.MulExpNegMulSq: 23 base, 23 head, 0 ms: internal 1, same 21, t:binder-names 1
+Mathlib.Analysis.SpecialFunctions.Pow.Real: 223 base, 223 head, 1 ms: internal 6, same 216, t:binder-names 1
+Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle: 248 base, 248 head, 2 ms: internal 61, same 185, t:binder-names 2
+Mathlib.Analysis.SpecificLimits.Basic: 95 base, 95 head, 1 ms: internal 7, same 87, t:binder-names 1
+Mathlib.Analysis.SpecificLimits.Normed: 126 base, 126 head, 1 ms: internal 2, same 120, t:binder-names 4
+Mathlib.Condensed.TopComparison: 23 base, 23 head, 1 ms: internal 12, same 11
+Mathlib.Data.Analysis.Topology: 121 base, 121 head, 1 ms: internal 43, same 18, t:binder-names 60, v:binder-names 27
+Mathlib.Dynamics.FixedPoints.Topology: 2 base, 2 head, 0 ms: t:binder-names 2
+Mathlib.Dynamics.Flow: 113 base, 113 head, 1 ms: internal 30, t:binder-names 83, v:binder-names 24
+Mathlib.Dynamics.OmegaLimit: 43 base, 43 head, 1 ms: internal 7, same 4, t:binder-names 32, v:binder-names 1
+Mathlib.Geometry.Manifold.HasGroupoid: 80 base, 80 head, 3 ms: internal 19, same 53, t:binder-names 8, v:binder-names 2
+Mathlib.Geometry.Manifold.IsManifold.Basic: 249 base, 249 head, 6 ms: internal 83, same 164, t:binder-names 2
+Mathlib.MeasureTheory.Constructions.BorelSpace.Basic: 148 base, 148 head, 2 ms: internal 11, same 94, t:binder-names 43, v:binder-names 4
+Mathlib.MeasureTheory.Constructions.BorelSpace.Metric: 43 base, 43 head, 1 ms: same 8, t:binder-names 35
+Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable: 9 base, 9 head, 0 ms: same 2, t:binder-names 7
+Mathlib.MeasureTheory.Constructions.BorelSpace.Order: 129 base, 129 head, 2 ms: internal 8, same 1, t:binder-names 120
+Mathlib.MeasureTheory.Constructions.Pi: 145 base, 145 head, 4 ms: internal 12, same 132, t:binder-names 1
+Mathlib.MeasureTheory.Constructions.Polish.Basic: 105 base, 105 head, 3 ms: internal 13, same 35, t:binder-names 57, v:binder-names 10
+Mathlib.MeasureTheory.Covering.Besicovitch: 119 base, 119 head, 5 ms: internal 29, same 39, t:binder-names 51, v:binder-names 16
+Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace: 29 base, 29 head, 0 ms: internal 7, same 21, t:binder-names 1
+Mathlib.MeasureTheory.Covering.DensityTheorem: 9 base, 9 head, 0 ms: internal 2, t:binder-names 7
+Mathlib.MeasureTheory.Covering.Differentiation: 36 base, 36 head, 1 ms: t:binder-names 36, v:binder-names 2
+Mathlib.MeasureTheory.Covering.LiminfLimsup: 6 base, 6 head, 0 ms: t:binder-names 6
+Mathlib.MeasureTheory.Covering.Vitali: 11 base, 11 head, 0 ms: internal 5, t:binder-names 6, v:binder-names 1
+Mathlib.MeasureTheory.Function.AEEqFun: 281 base, 281 head, 4 ms: internal 92, same 169, t:binder-names 20, v:binder-names 3
+Mathlib.MeasureTheory.Function.AEEqOfIntegral: 24 base, 24 head, 1 ms: same 21, t:binder-names 3
+Mathlib.MeasureTheory.Function.AEMeasurableOrder: 2 base, 2 head, 0 ms: same 1, t:binder-names 1
+Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable: 60 base, 60 head, 32 ms: internal 20, same 38, t:binder-names 2
+Mathlib.MeasureTheory.Function.ContinuousMapDense: 15 base, 15 head, 3 ms: t:binder-names 15
+Mathlib.MeasureTheory.Function.Egorov: 29 base, 29 head, 1 ms: internal 4, t:binder-names 25, v:binder-names 3
+Mathlib.MeasureTheory.Function.L1Space.HasFiniteIntegral: 106 base, 106 head, 3 ms: internal 10, same 93, t:binder-names 3
+Mathlib.MeasureTheory.Function.L1Space.Integrable: 218 base, 218 head, 7 ms: internal 23, same 190, t:binder-names 5
+Mathlib.MeasureTheory.Function.L2Space: 39 base, 39 head, 10 ms: internal 13, same 24, t:binder-names 2
+Mathlib.MeasureTheory.Function.LpSeminorm.Indicator: 24 base, 24 head, 1 ms: internal 2, same 19, t:binder-names 3
+Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions: 41 base, 41 head, 8 ms: internal 14, t:binder-names 27, v:binder-names 4
+Mathlib.MeasureTheory.Function.SimpleFuncDense: 38 base, 38 head, 1 ms: internal 13, same 24, t:binder-names 1
+Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable: 193 base, 193 head, 3 ms: internal 16, same 164, t:binder-names 13
+Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic: 185 base, 185 head, 2 ms: internal 10, same 154, t:binder-names 21
+Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas: 8 base, 8 head, 1 ms: same 5, t:binder-names 3
+Mathlib.MeasureTheory.Function.UnifTight: 18 base, 18 head, 1 ms: t:binder-names 18, v:binder-names 1
+Mathlib.MeasureTheory.Function.UniformIntegrable: 74 base, 74 head, 1 ms: internal 3, same 2, t:binder-names 69, v:binder-names 2
+Mathlib.MeasureTheory.Group.FundamentalDomain: 218 base, 218 head, 4 ms: internal 25, same 191, t:binder-names 2
+Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory: 10 base, 10 head, 0 ms: t:binder-names 10
+Mathlib.MeasureTheory.Integral.FinMeasAdditive: 62 base, 62 head, 1 ms: internal 1, same 59, t:binder-names 2
+Mathlib.MeasureTheory.Integral.IntegrableOn: 211 base, 211 head, 2 ms: internal 53, same 130, t:binder-names 28, v:binder-names 1
+Mathlib.MeasureTheory.Integral.IntegralEqImproper: 144 base, 144 head, 6 ms: internal 1, same 94, t:binder-names 49, v:binder-names 1
+Mathlib.MeasureTheory.Integral.MeanValue: 2 base, 2 head, 0 ms: t:binder-names 2
+Mathlib.MeasureTheory.Integral.PeakFunction: 9 base, 9 head, 1 ms: same 2, t:binder-names 7
+Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Basic: 24 base, 24 head, 1 ms: internal 5, same 18, t:binder-names 1
+Mathlib.MeasureTheory.Measure.Content: 76 base, 76 head, 2 ms: internal 11, same 65
+Mathlib.MeasureTheory.Measure.DiracProba: 29 base, 29 head, 0 ms: internal 8, same 20, t:binder-names 1
+Mathlib.MeasureTheory.Measure.Doubling: 23 base, 23 head, 1 ms: internal 4, t:binder-names 19, v:binder-names 4
+Mathlib.MeasureTheory.Measure.EverywherePos: 23 base, 23 head, 0 ms: internal 1, same 4, t:binder-names 18, v:binder-names 2
+Mathlib.MeasureTheory.Measure.FiniteMeasure: 175 base, 175 head, 3 ms: internal 44, same 130, t:binder-names 1
+Mathlib.MeasureTheory.Measure.Haar.Basic: 148 base, 148 head, 2 ms: internal 31, same 116, t:binder-names 1
+Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar: 73 base, 73 head, 3 ms: internal 7, same 65, t:binder-names 1
+Mathlib.MeasureTheory.Measure.LevyProkhorovMetric: 82 base, 82 head, 1 ms: internal 22, same 58, t:binder-names 2
+Mathlib.MeasureTheory.Measure.Prod: 167 base, 167 head, 2 ms: internal 7, same 159, t:binder-names 1
+Mathlib.MeasureTheory.Measure.Regular: 142 base, 142 head, 2 ms: internal 5, same 16, t:binder-names 121, v:binder-names 5
+Mathlib.MeasureTheory.Measure.RegularityCompacts: 15 base, 15 head, 1 ms: internal 1, t:binder-names 14
+Mathlib.MeasureTheory.Measure.Tight: 12 base, 12 head, 0 ms: internal 1, same 10, t:binder-names 1
+Mathlib.MeasureTheory.Measure.Typeclasses.Finite: 147 base, 147 head, 4 ms: internal 13, same 133, t:binder-names 1
+Mathlib.MeasureTheory.Topology: 1 base, 1 head, 0 ms: t:binder-names 1
+Mathlib.MeasureTheory.VectorMeasure.BoundedVariation: 37 base, 37 head, 1 ms: internal 5, t:binder-names 32, v:binder-names 1
+Mathlib.MeasureTheory.VectorMeasure.IntegrationByParts: 24 base, 24 head, 9 ms: t:binder-names 24
+Mathlib.MeasureTheory.VectorMeasure.SetIntegral: 68 base, 68 head, 18 ms: internal 3, same 64, t:binder-names 1
+Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable: 39 base, 39 head, 1 ms: internal 2, same 36, t:binder-names 1
+Mathlib.NumberTheory.Padics.MahlerBasis: 51 base, 51 head, 3 ms: internal 22, same 28, t:binder-names 1
+Mathlib.NumberTheory.Padics.Measure.Monoid: 72 base, 72 head, 7 ms: internal 45, same 27
+Mathlib.NumberTheory.Padics.PadicIntegers: 206 base, 206 head, 3 ms: internal 92, same 114
+Mathlib.NumberTheory.Padics.WithVal: 31 base, 31 head, 2 ms: internal 19, same 12
+Mathlib.Probability.BorelCantelli: 5 base, 5 head, 0 ms: same 3, t:binder-names 2
+Mathlib.Probability.Kernel.Composition.IntegralCompProd: 48 base, 48 head, 2 ms: same 46, t:binder-names 2
+Mathlib.Probability.Process.Adapted: 65 base, 65 head, 2 ms: same 62, t:binder-names 3
+Mathlib.Tactic.ComputeAsymptotics.Lemmas: 8 base, 8 head, 0 ms: same 4, t:binder-names 4
+Mathlib.Topology.AlexandrovDiscrete: 57 base, 57 head, 1 ms: internal 4, same 2, t:binder-names 51, v:binder-names 1
+Mathlib.Topology.Algebra.Algebra.Equiv: 118 base, 118 head, 4 ms: internal 20, same 96, t:binder-names 2
+Mathlib.Topology.Algebra.ContinuousAffineMap.Topology: 70 base, 70 head, 7 ms: internal 27, same 40, t:binder-names 3
+Mathlib.Topology.Algebra.Field: 49 base, 49 head, 1 ms: internal 17, same 28, t:binder-names 4
+Mathlib.Topology.Algebra.Group.GroupTopology: 140 base, 140 head, 1 ms: internal 66, same 70, t:binder-names 4, v:binder-names 2
+Mathlib.Topology.Algebra.Group.Matrix: 31 base, 31 head, 2 ms: internal 4, same 25, t:binder-names 2
+Mathlib.Topology.Algebra.Group.Torsor: 64 base, 64 head, 0 ms: internal 14, same 40, t:binder-names 10
+Mathlib.Topology.Algebra.Group.ZPow: 26 base, 26 head, 0 ms: same 8, t:binder-names 18
+Mathlib.Topology.Algebra.GroupWithZero: 71 base, 71 head, 1 ms: internal 10, same 59, t:binder-names 2
+Mathlib.Topology.Algebra.Indicator: 8 base, 8 head, 0 ms: t:binder-names 8
+Mathlib.Topology.Algebra.InfiniteSum.Real: 19 base, 19 head, 0 ms: same 11, t:binder-names 8
+Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn: 6 base, 6 head, 0 ms: same 2, t:binder-names 4
+Mathlib.Topology.Algebra.InfiniteSum.UniformOn: 154 base, 154 head, 2 ms: internal 16, t:binder-names 138, v:binder-names 16
+Mathlib.Topology.Algebra.IsUniformGroup.Basic: 165 base, 165 head, 1 ms: internal 24, same 141
+Mathlib.Topology.Algebra.IsUniformGroup.Defs: 198 base, 198 head, 2 ms: internal 32, same 164, t:binder-names 2
+Mathlib.Topology.Algebra.MetricSpace.Lipschitz: 4 base, 4 head, 0 ms: t:binder-names 4
+Mathlib.Topology.Algebra.Module.Equiv.Basic: 290 base, 290 head, 9 ms: internal 103, same 185, t:binder-names 2
+Mathlib.Topology.Algebra.Module.IsWeak: 27 base, 27 head, 2 ms: internal 6, same 19, t:binder-names 2
+Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM: 64 base, 64 head, 4 ms: internal 35, same 28, t:binder-names 1
+Mathlib.Topology.Algebra.Module.Spaces.WeakBilin: 50 base, 50 head, 1 ms: internal 27, same 21, t:binder-names 2
+Mathlib.Topology.Algebra.Module.Spaces.WeakDual: 139 base, 139 head, 3 ms: internal 73, same 61, t:binder-names 5
+Mathlib.Topology.Algebra.Monoid: 318 base, 318 head, 3 ms: internal 52, same 262, t:binder-names 4
+Mathlib.Topology.Algebra.Order.Floor: 33 base, 33 head, 1 ms: same 30, t:binder-names 3
+Mathlib.Topology.Algebra.Order.UpperLower: 20 base, 20 head, 0 ms: internal 1, same 10, t:binder-names 9, v:binder-names 1
+Mathlib.Topology.Algebra.Projectivization: 12 base, 12 head, 0 ms: internal 4, same 6, t:binder-names 2
+Mathlib.Topology.Algebra.Support: 146 base, 146 head, 1 ms: internal 13, same 125, t:binder-names 8
+Mathlib.Topology.Algebra.UniformMulAction: 72 base, 72 head, 1 ms: internal 16, same 53, t:binder-names 3
+Mathlib.Topology.Baire.BaireMeasurable: 36 base, 36 head, 0 ms: internal 5, same 5, t:binder-names 26, v:binder-names 1
+Mathlib.Topology.Bases: 188 base, 188 head, 1 ms: internal 11, same 16, t:binder-names 161, v:binder-names 8
+Mathlib.Topology.Category.Profinite.Nobeling.ZeroLimit: 31 base, 31 head, 1 ms: internal 7, same 22, t:binder-names 2
+Mathlib.Topology.ClopenBox: 7 base, 7 head, 0 ms: same 6, t:binder-names 1
+Mathlib.Topology.Compactification.OnePoint.Basic: 148 base, 148 head, 0 ms: internal 42, same 105, t:binder-names 1
+Mathlib.Topology.Compactification.StoneCech: 65 base, 65 head, 1 ms: internal 17, same 15, t:binder-names 33, v:binder-names 11
+Mathlib.Topology.Compactness.CompactSystem: 24 base, 24 head, 0 ms: internal 1, same 20, t:binder-names 3
+Mathlib.Topology.Connected.Basic: 126 base, 126 head, 1 ms: internal 5, t:binder-names 121, v:binder-names 6
+Mathlib.Topology.Connected.Clopen: 86 base, 86 head, 1 ms: internal 19, same 1, t:binder-names 66, v:binder-names 8
+Mathlib.Topology.Connected.HausdorffMeasure: 11 base, 11 head, 0 ms: internal 1, same 10
+Mathlib.Topology.Connected.LocallyConnected: 30 base, 30 head, 0 ms: internal 1, t:binder-names 29, v:binder-names 1
+Mathlib.Topology.Connected.TotallyDisconnected: 80 base, 80 head, 1 ms: internal 9, t:binder-names 71, v:binder-names 7
+Mathlib.Topology.Constructions: 326 base, 326 head, 3 ms: internal 30, same 294, t:binder-names 2
+Mathlib.Topology.Constructions.SumProd: 237 base, 237 head, 2 ms: internal 33, same 203, t:binder-names 1
+Mathlib.Topology.ContinuousMap.Algebra: 447 base, 447 head, 4 ms: internal 234, same 52, t:binder-names 161, v:binder-names 80
+Mathlib.Topology.ContinuousMap.Basic: 163 base, 163 head, 2 ms: internal 49, same 37, t:binder-names 77, v:binder-names 19
+Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli: 3 base, 3 head, 0 ms: t:binder-names 3
+Mathlib.Topology.ContinuousMap.Bounded.Basic: 288 base, 288 head, 4 ms: internal 106, same 30, t:binder-names 152, v:binder-names 50
+Mathlib.Topology.ContinuousMap.Bounded.Normed: 276 base, 276 head, 6 ms: internal 138, same 7, t:binder-names 131, v:binder-names 42
+Mathlib.Topology.ContinuousMap.Bounded.Star: 30 base, 30 head, 1 ms: internal 19, t:binder-names 11, v:binder-names 3
+Mathlib.Topology.ContinuousMap.BoundedCompactlySupported: 24 base, 24 head, 0 ms: internal 12, same 1, t:binder-names 11, v:binder-names 3
+Mathlib.Topology.ContinuousMap.CocompactMap: 57 base, 57 head, 1 ms: internal 10, same 7, t:binder-names 40, v:binder-names 14
+Mathlib.Topology.ContinuousMap.Compact: 180 base, 180 head, 2 ms: internal 88, same 3, t:binder-names 89, v:binder-names 20
+Mathlib.Topology.ContinuousMap.CompactlySupported: 304 base, 304 head, 4 ms: internal 142, same 147, t:binder-names 15, v:binder-names 7
+Mathlib.Topology.ContinuousMap.Interval: 31 base, 31 head, 2 ms: internal 15, t:binder-names 16, v:binder-names 6
+Mathlib.Topology.ContinuousMap.Lattice: 8 base, 8 head, 0 ms: internal 2, t:binder-names 6
+Mathlib.Topology.ContinuousMap.Ordered: 39 base, 39 head, 0 ms: internal 21, t:binder-names 18, v:binder-names 7
+Mathlib.Topology.ContinuousMap.Polynomial: 37 base, 37 head, 3 ms: internal 15, same 21, t:binder-names 1
+Mathlib.Topology.ContinuousMap.Star: 52 base, 52 head, 1 ms: internal 30, same 13, t:binder-names 9, v:binder-names 5
+Mathlib.Topology.ContinuousMap.StarOrdered: 17 base, 17 head, 1 ms: internal 1, same 15, t:binder-names 1
+Mathlib.Topology.ContinuousMap.StoneWeierstrass: 42 base, 42 head, 34 ms: internal 3, same 37, t:binder-names 2
+Mathlib.Topology.ContinuousMap.ZeroAtInfty: 239 base, 239 head, 2 ms: internal 113, same 18, t:binder-names 108, v:binder-names 47
+Mathlib.Topology.ContinuousOn: 186 base, 186 head, 1 ms: internal 10, t:binder-names 176
+Mathlib.Topology.DenseEmbedding: 76 base, 76 head, 1 ms: internal 6, t:binder-names 70, v:binder-names 5
+Mathlib.Topology.DerivedSet: 23 base, 23 head, 0 ms: internal 4, same 17, t:binder-names 2
+Mathlib.Topology.DiscreteQuotient: 118 base, 118 head, 1 ms: internal 29, same 89
+Mathlib.Topology.EMetricSpace.Basic: 51 base, 51 head, 0 ms: internal 10, same 3, t:binder-names 38, v:binder-names 4
+Mathlib.Topology.EMetricSpace.Defs: 263 base, 263 head, 4 ms: internal 50, same 41, t:binder-names 172, v:binder-names 56
+Mathlib.Topology.EMetricSpace.Lipschitz: 100 base, 100 head, 1 ms: internal 17, t:binder-names 83, v:binder-names 4
+Mathlib.Topology.EMetricSpace.MulOpposite: 14 base, 14 head, 0 ms: internal 6, t:binder-names 8, v:binder-names 4
+Mathlib.Topology.EMetricSpace.Paracompact: 2 base, 2 head, 0 ms: t:binder-names 2
+Mathlib.Topology.EMetricSpace.Pi: 14 base, 14 head, 0 ms: internal 6, same 6, t:binder-names 2
+Mathlib.Topology.EMetricSpace.Weak: 115 base, 115 head, 1 ms: internal 66, same 19, t:binder-names 30, v:binder-names 11
+Mathlib.Topology.Gluing: 98 base, 98 head, 92 ms: internal 31, same 53, t:binder-names 14, v:binder-names 3
+Mathlib.Topology.Hom.Open: 56 base, 56 head, 1 ms: internal 11, same 8, t:binder-names 37, v:binder-names 13
+Mathlib.Topology.Homeomorph.Defs: 238 base, 238 head, 2 ms: internal 63, same 165, t:binder-names 10, v:binder-names 2
+Mathlib.Topology.Homeomorph.TransferInstance: 4 base, 4 head, 0 ms: internal 2, t:binder-names 2, v:binder-names 2
+Mathlib.Topology.Homotopy.LocallyContractible: 16 base, 16 head, 0 ms: internal 1, same 14, t:binder-names 1
+Mathlib.Topology.Homotopy.Product: 36 base, 36 head, 1 ms: internal 13, same 10, t:binder-names 13, v:binder-names 6
+Mathlib.Topology.Instances.Discrete: 6 base, 6 head, 0 ms: t:binder-names 6
+Mathlib.Topology.Instances.ENNReal.Lemmas: 153 base, 153 head, 1 ms: internal 11, same 123, t:binder-names 19, v:binder-names 1
+Mathlib.Topology.Instances.EReal.Lemmas: 78 base, 78 head, 1 ms: internal 6, same 64, t:binder-names 8
+Mathlib.Topology.Instances.Real.Lemmas: 20 base, 20 head, 0 ms: same 18, t:binder-names 2
+Mathlib.Topology.KrullDimension: 16 base, 16 head, 0 ms: internal 5, same 10, t:binder-names 1
+Mathlib.Topology.List: 38 base, 38 head, 2 ms: internal 11, same 24, t:binder-names 3
+Mathlib.Topology.LocalAtTarget: 30 base, 30 head, 0 ms: internal 1, same 1, t:binder-names 28
+Mathlib.Topology.LocallyConstant.Basic: 167 base, 167 head, 1 ms: internal 40, same 126, t:binder-names 1
+Mathlib.Topology.MetricSpace.Antilipschitz: 50 base, 50 head, 0 ms: internal 2, t:binder-names 48, v:binder-names 2
+Mathlib.Topology.MetricSpace.Basic: 85 base, 85 head, 0 ms: internal 41, same 13, t:binder-names 31, v:binder-names 15
+Mathlib.Topology.MetricSpace.Bilipschitz: 3 base, 3 head, 0 ms: t:binder-names 3
+Mathlib.Topology.MetricSpace.Bounded: 115 base, 115 head, 1 ms: internal 4, same 107, t:binder-names 4
+Mathlib.Topology.MetricSpace.CantorScheme: 14 base, 14 head, 0 ms: internal 2, t:binder-names 12, v:binder-names 5
+Mathlib.Topology.MetricSpace.Cauchy: 10 base, 10 head, 0 ms: t:binder-names 10
+Mathlib.Topology.MetricSpace.Closeds: 40 base, 40 head, 1 ms: internal 9, t:binder-names 31, v:binder-names 5
+Mathlib.Topology.MetricSpace.Contracting: 42 base, 42 head, 0 ms: internal 1, same 1, t:binder-names 40, v:binder-names 4
+Mathlib.Topology.MetricSpace.Defs: 75 base, 75 head, 1 ms: internal 24, same 2, t:binder-names 49, v:binder-names 17
+Mathlib.Topology.MetricSpace.Dilation: 130 base, 130 head, 2 ms: internal 22, same 7, t:binder-names 101, v:binder-names 18
+Mathlib.Topology.MetricSpace.Equicontinuity: 8 base, 8 head, 0 ms: t:binder-names 8
+Mathlib.Topology.MetricSpace.GromovHausdorff: 95 base, 95 head, 3 ms: internal 47, same 46, t:binder-names 2
+Mathlib.Topology.MetricSpace.HausdorffDistance: 124 base, 124 head, 1 ms: internal 6, same 110, t:binder-names 8
+Mathlib.Topology.MetricSpace.Infsep: 86 base, 86 head, 1 ms: internal 4, same 1, t:binder-names 81, v:binder-names 2
+Mathlib.Topology.MetricSpace.Isometry: 235 base, 235 head, 3 ms: internal 37, same 15, t:binder-names 183, v:binder-names 25
+Mathlib.Topology.MetricSpace.Kuratowski: 14 base, 14 head, 0 ms: internal 5, t:binder-names 9, v:binder-names 3
+Mathlib.Topology.MetricSpace.Lipschitz: 58 base, 58 head, 1 ms: internal 2, same 6, t:binder-names 50, v:binder-names 1
+Mathlib.Topology.MetricSpace.Perfect: 3 base, 3 head, 0 ms: t:binder-names 3
+Mathlib.Topology.MetricSpace.PiNat: 153 base, 153 head, 1 ms: internal 35, same 115, t:binder-names 3
+Mathlib.Topology.MetricSpace.Polish: 50 base, 50 head, 0 ms: internal 11, same 1, t:binder-names 38, v:binder-names 7
+Mathlib.Topology.MetricSpace.ProperSpace: 24 base, 24 head, 0 ms: internal 1, same 4, t:binder-names 19, v:binder-names 1
+Mathlib.Topology.MetricSpace.ProperSpace.Lemmas: 10 base, 10 head, 0 ms: t:binder-names 10
+Mathlib.Topology.MetricSpace.Pseudo.Basic: 33 base, 33 head, 1 ms: same 3, t:binder-names 30
+Mathlib.Topology.MetricSpace.Pseudo.Constructions: 111 base, 111 head, 0 ms: internal 42, same 14, t:binder-names 55, v:binder-names 8
+Mathlib.Topology.MetricSpace.Pseudo.Defs: 356 base, 356 head, 3 ms: internal 57, same 64, t:binder-names 235, v:binder-names 14
+Mathlib.Topology.MetricSpace.Pseudo.Lemmas: 24 base, 24 head, 0 ms: internal 1, same 2, t:binder-names 21
+Mathlib.Topology.MetricSpace.Pseudo.Pi: 40 base, 40 head, 0 ms: internal 6, same 28, t:binder-names 6
+Mathlib.Topology.MetricSpace.ShrinkingLemma: 6 base, 6 head, 0 ms: t:binder-names 6
+Mathlib.Topology.MetricSpace.ThickenedIndicator: 40 base, 40 head, 0 ms: internal 3, same 2, t:binder-names 35, v:binder-names 2
+Mathlib.Topology.MetricSpace.Thickening: 107 base, 107 head, 2 ms: internal 9, same 6, t:binder-names 92, v:binder-names 2
+Mathlib.Topology.MetricSpace.TransferInstance: 3 base, 3 head, 0 ms: t:binder-names 3, v:binder-names 3
+Mathlib.Topology.MetricSpace.UniformConvergence: 55 base, 55 head, 1 ms: internal 14, t:binder-names 41, v:binder-names 8
+Mathlib.Topology.Metrizable.Basic: 39 base, 39 head, 0 ms: internal 3, same 35, t:binder-names 1
+Mathlib.Topology.Metrizable.Uniformity: 23 base, 23 head, 0 ms: internal 11, same 10, t:binder-names 2
+Mathlib.Topology.NhdsSet: 51 base, 51 head, 0 ms: internal 3, same 45, t:binder-names 3
+Mathlib.Topology.NhdsWithin: 148 base, 148 head, 1 ms: internal 6, same 10, t:binder-names 132
+Mathlib.Topology.NoetherianSpace: 31 base, 31 head, 1 ms: internal 2, t:binder-names 29, v:binder-names 1
+Mathlib.Topology.OmegaCompletePartialOrder: 13 base, 13 head, 0 ms: internal 4, same 8, t:binder-names 1
+Mathlib.Topology.Order: 278 base, 278 head, 1 ms: internal 32, same 58, t:binder-names 188, v:binder-names 9
+Mathlib.Topology.Order.Basic: 141 base, 141 head, 3 ms: internal 16, same 5, t:binder-names 120, v:binder-names 1
+Mathlib.Topology.Order.Category.AlexDisc: 60 base, 60 head, 1 ms: internal 25, same 33, t:binder-names 2
+Mathlib.Topology.Order.Compact: 85 base, 85 head, 2 ms: internal 4, same 15, t:binder-names 66, v:binder-names 1
+Mathlib.Topology.Order.Completion: 12 base, 12 head, 1 ms: internal 4, same 7, t:binder-names 1
+Mathlib.Topology.Order.DenselyOrdered: 65 base, 65 head, 0 ms: internal 8, t:binder-names 57
+Mathlib.Topology.Order.ExtendFrom: 8 base, 8 head, 1 ms: t:binder-names 8
+Mathlib.Topology.Order.Hom.Basic: 63 base, 63 head, 0 ms: internal 13, same 22, t:binder-names 28, v:binder-names 9
+Mathlib.Topology.Order.Hom.Esakia: 127 base, 127 head, 2 ms: internal 21, same 29, t:binder-names 77, v:binder-names 20
+Mathlib.Topology.Order.IntermediateValue: 127 base, 127 head, 3 ms: internal 1, t:binder-names 126
+Mathlib.Topology.Order.IsLUB: 62 base, 62 head, 1 ms: t:binder-names 62
+Mathlib.Topology.Order.IsNormal: 2 base, 2 head, 0 ms: t:binder-names 2
+Mathlib.Topology.Order.LawsonTopology: 46 base, 46 head, 1 ms: internal 6, same 2, t:binder-names 38, v:binder-names 9
+Mathlib.Topology.Order.LeftRight: 44 base, 44 head, 0 ms: internal 4, t:binder-names 40
+Mathlib.Topology.Order.LeftRightLim: 64 base, 64 head, 1 ms: internal 4, t:binder-names 60, v:binder-names 2
+Mathlib.Topology.Order.LeftRightNhds: 78 base, 78 head, 1 ms: same 76, t:binder-names 2
+Mathlib.Topology.Order.LiminfLimsup: 139 base, 139 head, 2 ms: internal 56, same 11, t:binder-names 72, v:binder-names 2
+Mathlib.Topology.Order.LocalExtr: 128 base, 128 head, 1 ms: internal 8, t:binder-names 120, v:binder-names 6
+Mathlib.Topology.Order.LowerUpperTopology: 126 base, 126 head, 2 ms: internal 19, same 89, t:binder-names 18, v:binder-names 2
+Mathlib.Topology.Order.Monotone: 77 base, 77 head, 1 ms: internal 12, t:binder-names 65
+Mathlib.Topology.Order.MonotoneContinuity: 27 base, 27 head, 1 ms: t:binder-names 27, v:binder-names 1
+Mathlib.Topology.Order.MonotoneConvergence: 68 base, 68 head, 0 ms: internal 2, same 4, t:binder-names 62, v:binder-names 2
+Mathlib.Topology.Order.NhdsSet: 47 base, 47 head, 0 ms: internal 3, t:binder-names 44
+Mathlib.Topology.Order.OrderClosed: 228 base, 228 head, 2 ms: internal 16, t:binder-names 212, v:binder-names 3
+Mathlib.Topology.Order.OrderClosedExtr: 2 base, 2 head, 0 ms: t:binder-names 2
+Mathlib.Topology.Order.Priestley: 11 base, 11 head, 0 ms: internal 1, t:binder-names 10, v:binder-names 1
+Mathlib.Topology.Order.ProjIcc: 8 base, 8 head, 1 ms: internal 1, t:binder-names 7
+Mathlib.Topology.Order.ScottTopology: 94 base, 94 head, 0 ms: internal 14, same 5, t:binder-names 75, v:binder-names 9
+Mathlib.Topology.Order.Separable: 6 base, 6 head, 0 ms: t:binder-names 6
+Mathlib.Topology.Order.SuccPred: 32 base, 32 head, 0 ms: internal 2, t:binder-names 30
+Mathlib.Topology.Order.UpperLowerSetTopology: 135 base, 135 head, 1 ms: internal 29, same 5, t:binder-names 101, v:binder-names 23
+Mathlib.Topology.Perfect: 37 base, 37 head, 0 ms: internal 3, same 2, t:binder-names 32, v:binder-names 3
+Mathlib.Topology.Piecewise: 21 base, 21 head, 1 ms: internal 2, t:binder-names 19
+Mathlib.Topology.QuasiSeparated: 26 base, 26 head, 0 ms: internal 2, t:binder-names 24, v:binder-names 2
+Mathlib.Topology.Semicontinuity.Basic: 210 base, 210 head, 2 ms: internal 16, t:binder-names 194
+Mathlib.Topology.Semicontinuity.Defs: 235 base, 235 head, 1 ms: internal 20, t:binder-names 215, v:binder-names 23
+Mathlib.Topology.Semicontinuity.Hemicontinuity: 75 base, 75 head, 1 ms: internal 8, same 1, t:binder-names 66
+Mathlib.Topology.Semicontinuity.Michael: 3 base, 3 head, 0 ms: t:binder-names 3
+Mathlib.Topology.Separation.Basic: 251 base, 251 head, 1 ms: internal 17, same 232, t:binder-names 2
+Mathlib.Topology.Separation.DisjointCover: 9 base, 9 head, 0 ms: same 8, t:binder-names 1
+Mathlib.Topology.Separation.LinearUpperLowerSetTopology: 3 base, 3 head, 0 ms: same 1, t:binder-names 2
+Mathlib.Topology.Sets.BaseChangeNhds: 27 base, 27 head, 0 ms: internal 9, t:binder-names 18, v:binder-names 5
+Mathlib.Topology.Sets.Closeds: 291 base, 291 head, 2 ms: internal 117, t:binder-names 174, v:binder-names 61
+Mathlib.Topology.Sets.Compacts: 396 base, 396 head, 2 ms: internal 125, t:binder-names 271, v:binder-names 104
+Mathlib.Topology.Sets.Opens: 219 base, 219 head, 2 ms: internal 89, same 2, t:binder-names 128, v:binder-names 37
+Mathlib.Topology.Sets.Order: 49 base, 49 head, 0 ms: internal 14, same 14, t:binder-names 21, v:binder-names 11
+Mathlib.Topology.Sets.VietorisTopology: 190 base, 190 head, 1 ms: internal 29, t:binder-names 161, v:binder-names 3
+Mathlib.Topology.Sheaves.KPresheaf: 24 base, 24 head, 3 ms: internal 5, same 18, t:binder-names 1
+Mathlib.Topology.Sion: 12 base, 12 head, 0 ms: internal 3, same 8, t:binder-names 1
+Mathlib.Topology.Sober: 75 base, 75 head, 1 ms: internal 13, t:binder-names 62, v:binder-names 9
+Mathlib.Topology.Specialization: 39 base, 39 head, 0 ms: internal 15, same 5, t:binder-names 19, v:binder-names 7
+Mathlib.Topology.Spectral.Hom: 72 base, 72 head, 1 ms: internal 12, t:binder-names 60, v:binder-names 16
+Mathlib.Topology.UniformSpace.AbstractCompletion: 81 base, 81 head, 0 ms: internal 19, t:binder-names 62, v:binder-names 18
+Mathlib.Topology.UniformSpace.Ascoli: 21 base, 21 head, 1 ms: internal 3, t:binder-names 18
+Mathlib.Topology.UniformSpace.Basic: 255 base, 255 head, 1 ms: internal 50, same 9, t:binder-names 196, v:binder-names 24
+Mathlib.Topology.UniformSpace.Cauchy: 172 base, 172 head, 1 ms: internal 17, same 105, t:binder-names 50, v:binder-names 2
+Mathlib.Topology.UniformSpace.Closeds: 135 base, 135 head, 1 ms: internal 16, t:binder-names 119, v:binder-names 5
+Mathlib.Topology.UniformSpace.Compact: 20 base, 20 head, 0 ms: t:binder-names 20
+Mathlib.Topology.UniformSpace.CompactConvergence: 41 base, 41 head, 1 ms: internal 6, same 34, t:binder-names 1
+Mathlib.Topology.UniformSpace.CompleteSeparated: 3 base, 3 head, 0 ms: t:binder-names 3
+Mathlib.Topology.UniformSpace.Completion: 105 base, 105 head, 1 ms: internal 20, t:binder-names 85, v:binder-names 20
+Mathlib.Topology.UniformSpace.Defs: 179 base, 179 head, 1 ms: internal 24, same 3, t:binder-names 152, v:binder-names 28
+Mathlib.Topology.UniformSpace.Dini: 10 base, 10 head, 0 ms: t:binder-names 10
+Mathlib.Topology.UniformSpace.Equiv: 172 base, 172 head, 2 ms: internal 57, same 5, t:binder-names 110, v:binder-names 34
+Mathlib.Topology.UniformSpace.HeineCantor: 10 base, 10 head, 0 ms: t:binder-names 10
+Mathlib.Topology.UniformSpace.LocallyUniformConvergence: 47 base, 47 head, 1 ms: internal 2, t:binder-names 45, v:binder-names 2
+Mathlib.Topology.UniformSpace.Matrix: 9 base, 9 head, 0 ms: internal 4, same 4, t:binder-names 1
+Mathlib.Topology.UniformSpace.OfCompactT2: 4 base, 4 head, 0 ms: internal 3, t:binder-names 1, v:binder-names 1
+Mathlib.Topology.UniformSpace.Pi: 21 base, 21 head, 0 ms: internal 1, same 15, t:binder-names 5
+Mathlib.Topology.UniformSpace.Separation: 49 base, 49 head, 1 ms: internal 9, t:binder-names 40, v:binder-names 3
+Mathlib.Topology.UniformSpace.UniformApproximation: 20 base, 20 head, 0 ms: t:binder-names 20
+Mathlib.Topology.UniformSpace.UniformConvergence: 88 base, 88 head, 0 ms: internal 5, t:binder-names 83, v:binder-names 5
+Mathlib.Topology.UniformSpace.UniformEmbedding: 89 base, 89 head, 1 ms: internal 4, same 2, t:binder-names 83
+all 306 modules, 2438 ms (between modules 2 ms): internal 5950, same 11637, t:binder-names 9599, t:not-defeq 3, t:universe-names 61, v:binder-names 1274
+       22.13 real         1.43 user         2.89 sys
+          1594179584  maximum resident set size
