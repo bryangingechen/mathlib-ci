@@ -1532,6 +1532,63 @@ value. No caller names them. Together they replace `bn`, the first pair that dif
   A term graded past the structural steps records neither field, since its binders need not
   line up by position: #46981's 3 reorders have none.
 
+### Reorders, renamed or not (step 4, binder names, 2)
+
+2026-12-05: `oleanProbe/`'s checker, with a reorder test, on a fixture and on every recording
+with a reorder: #46981's 3, #45083's 4, #46853's 1 and #46064's 2. All 10 now read as
+`reorder`. #46981's and #45083's were `not-defeq` before, and none of their other rows changed;
+the checker had not run on the other two.
+
+**The test**, step 3a, runs on a type that the structural steps find changed, before `isDefEq`.
+It pairs the binders of the two leading telescopes, when they are of one length: by name first,
+leaving out hygienic names; then each head binder left, in order, takes the first base binder
+left whose type is its own up to universe levels; then the first left. It puts the base's
+binders in the head's order, with the head's names, and runs the structural steps on that.
+These rename its universes in its new canonical order, since a binder's auto-bound universe
+moves with it. If they find the two equal, the grade is `reorder`. `ro` gives each head
+binder's position at the base, `rg` the structural step, and `ba` the binders renamed. Pairing
+the rest in order, as planned (`PLAN.md`, step 4), would have missed #46853's: two instance
+binders swap places, and Lean names both `inst✝`, so only their classes can pair them.
+
+**The fixture**, `oleanProbe/fixture/`, is one module in a base and a head version, with each
+shape seen and the cases the test must leave alone, built with no Mathlib. Its 12 rows are
+`expected.jsonl`, and they come out the same at v4.36.0-rc1, v4.36.0-rc2, v4.37.0-rc1 and
+v4.37.0-rc2. Three of its cases are worth knowing:
+
+* `(a b : Nat) : a = a` → `(b a : Nat) : b = b` is `binder-names`, not `reorder`: position by
+  position it is the same statement, so positional calls mean what they did.
+* A reorder whose renames swap roles is missed: `{X : Nat → Type} {α : Type}` → `{X : Type}
+  {π : Nat → Type}`, where `X` is now another binder. Pairing by name puts `X` with `X`.
+* A definition whose type is a reorder has its value graded as it is: `differs` without
+  `--values`, since its `fun` binders are not reordered.
+
+**The recordings.** A recording's base view need hold only the selected modules' public
+`.olean`s, and the head's import only their closure (`--root`). So each but #46981 was run from
+`cache get` of one module's closure at the base and at the head, in `.worktrees/api-probe`, not
+from a build of all of `Mathlib`. The bases' `.olean`s are in
+`~/.cache/mathlib-api-fingerprint/reorder/`. The rows, the summaries and `recall.py`'s output are
+in `oleanProbe/results/`: `46981/reorder/`, `45083/reorder/`, `46853/` and `46064/`.
+
+| PR | toolchain | modules run | rows | reorders | `ro`, what moved | `rg` | renamed | time, peak RSS |
+|---|---|---|---|---|---|---|---|---|
+| #46981 | v4.37.0-rc2 | 306, the case study's | 9,656 | 3 of 3 T4 | `E` and `F` swap; `α` after `E` | `universe-names`, `uord` | `α` → `X` in each | 30 s, 1.32 GB |
+| #45083 | v4.36.0-rc1 | `Algebra.Order.Quantale`, 1 of 3 | 4 | 4 of 4 T3r | `{x}` before 3 instances | `universe-names` | none | 1.6 s, 0.51 GB |
+| #46853 | v4.37.0-rc1 | `Deriv.Basic`, `Deriv.Linear`: both | 68 | 1 of 1 T3r | 2 instances swap | `same` | none | 4.2 s, 0.69 GB |
+| #46064 | v4.36.0-rc2 | `LpSeminorm.Defs`, 1 of 48 | 4, and 8 `new` | 2 of 2 T3r | `[TopologicalSpace ε]` before `{μ}` | `same` | none | 4.3 s, 1.05 GB |
+
+* **Recall.** `recall.py` finds every name of the recording whose statement changed in the
+  modules run. It counts no noise but #46981's 9,633, the renamed binders and universes, which
+  are real changes there. Each T3r and each of #46981's T4 is
+  now `reorder`. #46853's 67 generalisations are `not-defeq` (`PLAN.md`, step 7, is for them).
+* **#46981's line** from `binders.py` counts the 3 reorders, which rename `α`, with the renames:
+  "9,601 declarations rename their binders, so named arguments to them change: `α` → `X` in
+  8,592, …". `bi` stays off on all 3, since only implicit binders moved.
+* **Its cost** is nothing measurable. On #46981 the grading after the first pass took 0.7 s
+  before, and 0.7 s and 0.4 s in two runs after, on the laptop with 10 to 12 GB of swap in use.
+  Three `isDefEq` calls, one of them 17 ms, gave way to structural comparisons.
+* **Not run:** #46064's other 47 modules, and #45083's 2 others, whose rows at P1 were all
+  `same` (`oleanProbe/results/45083/check.txt`).
+
 ## Measurements
 
 ### Cost at library scale

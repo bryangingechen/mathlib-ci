@@ -93,6 +93,14 @@ Its `README.md` says how to build and run it. The checks compare it with the Pyt
   both sides of each pair (`FINDINGS.md`, *The engine, names and the delta (step 2, commit 3)*,
   has the commands).
 
+**The olean checker**, `oleanProbe/`, the statements feature's starting point. After changing
+`OleanCheck.lean` or `Main.lean`, build it from a mathlib4 checkout (`lake --dir
+path/to/oleanProbe build`), then run `oleanProbe/fixture/check.sh` from the same checkout. It
+compiles one module, `Fix`, in a base and a head version, with no Mathlib, and its rows must be
+`fixture/expected.jsonl`: each kind of reorder and rename, and the reorders the test misses. On
+a recording, run the checker on a base view, as `data/case-studies/46981/README.md`, *Running
+it again*, says, then `oleanProbe/recall.py`.
+
 **Master's scripts**: `dumpReasonableDecls.lean`, `apiDump.py` and `declsDiff.py` in
 `scripts/pr_summary/`, the action in `.github/actions/decls-diff/`, and their tests in
 `tests/decls_diff/` (`.venv/bin/python -m pytest tests/decls_diff`).

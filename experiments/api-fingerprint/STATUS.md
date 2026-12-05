@@ -25,6 +25,9 @@ Besides the open questions in `PLAN.md`:
 * **A note to #46981's author**, on the two theorems that now bind `Y` twice and the three
   statements that reorder their binders (its write-up, *What the PR does*): whether to post it.
   Bryan agreed to a draft (2026-12-05); posting needs a yes of its own.
+* **#46981's scratchpad** (`/private/tmp/claude-501/s/690330082179/scratchpad/`, 1.5 GB):
+  whether it can go, now that the checker's steps on #46981 are done (*Environment*).
+  `apidiff run --base-commit` makes its base view again; `arch-master`'s build stays.
 * **mathlib-ci #99 and #101**: whether to close them now, and with what note. They can be
   closed at any time (2026-11-27); closing and any note need Bryan's yes. Closing #99 bears
   on #83, which `mt` on #99 would replace.
@@ -101,7 +104,7 @@ One subsection per person, and each edits only their own.
 
   | worktree | at | `.lake/build` |
   |---|---|---|
-  | `api-probe` | `a055f0b5e13`, #46196's head, v4.36.0 | removed; `lake exe cache get` restores it |
+  | `api-probe` | `b1a7aaf280d`, #46064's head, v4.36.0-rc2 | removed; `lake exe cache get` restores it |
   | `arch-master` | `89bfe4d0767`, #46981's head, v4.37.0-rc2 | all of `Mathlib`, 6.9 GB |
   | `arch-probe` | `724f52a7e07`, the test dump's commit | removed |
   | `refactor-testdump` | `079459b1486`, v4.36.0-rc2 | removed |
@@ -111,11 +114,14 @@ One subsection per person, and each edits only their own.
 * **Data kept for the checks.** `~/.cache/mathlib-api-fingerprint/` (1.0 GB) holds `semhash`
   builds for v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2, v4.36.0, v4.37.0-rc1 and v4.37.0-rc2, the
   2b dry runs' dumps of all of `Mathlib` (`full-dumps/`), and `base-commit/`, the references
-  for the base from a commit (`DEVELOPING.md`, *Checks*). One session's scratchpad remains,
+  for the base from a commit (`DEVELOPING.md`, *Checks*), and `reorder/`, the bases' `.olean`s
+  of the modules with #45083's, #46853's and #46064's reorders (`FINDINGS.md`, *Reorders, renamed
+  or not*). One session's scratchpad remains,
   `/private/tmp/claude-501/s/690330082179/scratchpad/` (#46981: archives in `mcache`, the base
   view and index in `work89`, the prototype's full dumps in `out89`, scripts; 1.5 GB). The
   checker's runs on #46981 read `work89` with `arch-master` (`PLAN.md`, step 4, *Binder names
-  and reorders*); keep both until those steps are done. The archives can be downloaded again.
+  and reorders*, 1 and 2, both done); whether it can go waits on Bryan. The archives can be
+  downloaded again.
 * **Gone**, with their scratchpads: the first olean session's snapshots and `mcache` (the six
   probed recordings' archives), P5's `mcache44270` and `pair44270`, and step 2's full core
   dumps; and #46828's, #46853's and #46082's archives, with the copy of the tool and the core
@@ -123,7 +129,7 @@ One subsection per person, and each edits only their own.
   recordings` and `pair44270` need their snapshots made again (`oleanProbe/sides.sh`,
   `oleanProbe/p5pair.sh`) before they can run; the `small` checks need nothing. The tool is
   built in `.worktrees/api-tool` at `0b046cb`.
-* **Disk:** 18 GB free on 2026-12-05. The laptop has 16 GB of
+* **Disk:** 16 GB free on 2026-12-05. The laptop has 16 GB of
   memory, and the tool's two imports of `Mathlib` reach about 6 GB, so it pages when other
   programs hold swap; check both before a batch of runs. `~/.cache/mathlib` (0.7 GB) is shared
   with other mathlib work.

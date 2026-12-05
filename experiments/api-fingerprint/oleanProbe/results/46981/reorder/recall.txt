@@ -1,0 +1,21 @@
+== 46981: 306 modules selected, 306 dumped; checker rows: 9656 graded, 0 gone, 0 new
+recall: 3 surviving names with `t` or `te` changed; missed 0
+  `v` changed alone: 0; of them without a value grade: 0
+  names on one side of the recording: base 0, head 0; gone in the checker: 0, new in the checker: 0
+noise: 9633 reported names whose `k`, `t`, `te` and `v` are equal in the recording
+  8234  type binder-names, value None: Asymptotics.IsEquivalent.add_const_of_norm_tendsto_atTop, Asymptotics.IsEquivalent.congr_right, Asymptotics.IsEquivalent.tendsto_const, Asymptotics.IsEquivalent.tendsto_nhds, Asymptotics.IsEquivalent.isBigO_symm, Asymptotics.IsEquivalent.add_isLittleO …
+          Asymptotics.IsEquivalent.add_const_of_norm_tendsto_atTop: ba β → E
+          Asymptotics.IsEquivalent.congr_right: ba β → E
+          Asymptotics.IsEquivalent.tendsto_const: ba β → E
+  1274  type binder-names, value binder-names: Asymptotics.IsEquivalent, ContinuousMap.instNonUnitalCStarAlgebra, BoundedContinuousFunction.instNonUnitalCStarAlgebra, ContinuousMap.instCStarAlgebra, ZeroAtInftyContinuousMap.instNonUnitalCommCStarAlgebra, ContinuousMap.instNonUnitalCommCStarAlgebra …
+          Asymptotics.IsEquivalent: ba β → E
+          ContinuousMap.instNonUnitalCStarAlgebra: ba α → X
+          BoundedContinuousFunction.instNonUnitalCStarAlgebra: ba α → X
+    64  type binder-names, value same: HasSolidNorm.recOn, Flow.IsSemiconjugacy.recOn, OpensMeasurableSpace.recOn, BorelSpace.recOn, SecondCountableTopologyEither.recOn, StandardBorelSpace.recOn …
+          HasSolidNorm.recOn: ba α → E
+          Flow.IsSemiconjugacy.recOn: ba α → X, β → Y
+          OpensMeasurableSpace.recOn: ba α → X
+    61  type universe-names, value None: eNorm_sum_le_of_le, eNorm_mul₃_le', eNorm_multisetProd_le, exists_enorm_lt', enorm_mul_le_of_le', exists_enorm_lt …
+  outside the dumped modules: {('binder-names', None): 20}
+tiers against type grades (all names with a recorded tier, copies included):
+  T4   reorder            3

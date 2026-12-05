@@ -1,0 +1,6 @@
+imported Mathlib.MeasureTheory.Function.LpSeminorm.Defs in 4133 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 3 constants with changed types, 1 ms
+Mathlib.MeasureTheory.Function.LpSeminorm.Defs: 46 base, 54 head, 0 ms: internal 7, new 8, same 35, t:not-defeq 1, t:reorder 2, t:same 1, v:differs 1
+all 1 modules, 1 ms (between modules 0 ms): internal 7, new 8, same 35, t:not-defeq 1, t:reorder 2, t:same 1, v:differs 1
+        4.25 real         0.27 user         0.66 sys
+          1045299200  maximum resident set size

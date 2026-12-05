@@ -1,0 +1,4 @@
+{"bm":"Mathlib.Algebra.Order.Quantale","k":"thm","n":"Quantale.mul_bot","t":{"bi":true,"g":"reorder","rg":"universe-names","ro":[0,4,1,2,3]},"u":[["u_3"],["u_1"]]}
+{"bm":"Mathlib.Algebra.Order.Quantale","k":"thm","n":"AddQuantale.add_bot","t":{"bi":true,"g":"reorder","rg":"universe-names","ro":[0,4,1,2,3]},"u":[["u_3"],["u_1"]]}
+{"bm":"Mathlib.Algebra.Order.Quantale","k":"thm","n":"AddQuantale.bot_add","t":{"bi":true,"g":"reorder","rg":"universe-names","ro":[0,4,1,2,3]},"u":[["u_3"],["u_1"]]}
+{"bm":"Mathlib.Algebra.Order.Quantale","k":"thm","n":"Quantale.bot_mul","t":{"bi":true,"g":"reorder","rg":"universe-names","ro":[0,4,1,2,3]},"u":[["u_3"],["u_1"]]}

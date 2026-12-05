@@ -17,6 +17,11 @@ head's constant, wherever that now lives. A pair is compared structurally first,
   numbers them; `uord` says that the declared order changed too;
 * `proofs`: equal once every proof is erased as the dumper erases them (an application headed
   by a theorem, or a `fun` whose body is one);
+* `reorder`, for a type: equal by one of those steps once the base's leading binders are put
+  in the head's order. The binders are paired by name, then the rest by type, so a binder that
+  moves can be renamed too, and instance binders, whose names Lean numbers, are paired by their
+  classes. `ro` gives each head binder's position in the base's telescope, and `rg` the step,
+  often `universe-names`, since a binder's auto-bound universe moves with it;
 * `deps`: equal but for the implicit arguments of constants whose own types changed in the PR,
   each compared by its explicit arguments only: the statement differs only because something
   it applies does, which is reported on its own;
@@ -31,16 +36,19 @@ on differs: the left-hand side's for an `=`, `↔` or `HEq` conclusion, else the
 arguments are erased as well as proofs: an instance path, the comparator's T2), `c` (the
 constants only one side mentions, up to 8 each), `dc` (the constants the base's term mentions
 whose own types changed in the PR, found by a first pass of the structural steps over every
-selected module), and, where a structural step finds the terms equal, `ba` and `bx`:
+selected module), and, where a structural step finds the terms equal or a reorder does, `ba` and
+`bx`:
 
-* `ba`: each binder of a type's leading `∀` telescope whose name differs, as its position, its
-  base name and its head name. These are the names that named arguments, `(α := …)`, address,
-  so a caller that passes one by name breaks. A definition's value has no such telescope.
+* `ba`: each binder of a type's leading `∀` telescope whose name differs, as its position (in
+  the head's telescope, for a reorder), its base name and its head name. These are the names
+  that named arguments, `(α := …)`, address, so a caller that passes one by name breaks. A
+  definition's value has no such telescope.
 * `bx`: how many other binders differ in name: bound inside the statement, or in a value. No
   caller names them.
 
-A term graded past the structural steps records neither, since its binders need not line up
-by position.
+A term graded past those steps records neither, since its binders need not line up. A
+definition whose type is reordered has its value graded as it is, past the structural steps:
+its `fun` binders are not reordered.
 -/
 
 open Lean Meta
@@ -234,6 +242,10 @@ structure Grade where
   inner : Nat := 0
   /-- The constants the base's term mentions whose own types changed in the PR. -/
   deps : Array Name := #[]
+  /-- A reorder: each head binder's position in the base's telescope, and the structural step
+  at which the reordered type equals the head's. -/
+  perm : Array Nat := #[]
+  reorderGrade : Option String := none
 
 def Grade.fields (g : Grade) : List (String × Json) :=
   [("g", toJson g.grade)] ++
@@ -248,7 +260,9 @@ def Grade.fields (g : Grade) : List (String × Json) :=
   (if g.args.isEmpty then [] else
     [("ba", toJson (g.args.map fun (i, a, b) => Json.arr #[toJson i, toJson a, toJson b]))]) ++
   (if g.inner == 0 then [] else [("bx", toJson g.inner)]) ++
-  (if g.deps.isEmpty then [] else [("dc", toJson g.deps)])
+  (if g.deps.isEmpty then [] else [("dc", toJson g.deps)]) ++
+  (if g.perm.isEmpty then [] else [("ro", toJson g.perm)]) ++
+  (match g.reorderGrade with | some r => [("rg", toJson r)] | none => [])
 
 structure CheckConfig where
   heartbeats : Nat := 200000
@@ -307,6 +321,119 @@ def structural (cfg : CheckConfig) (isThmB isThmH : Name → Bool) (lpb lph : Li
   if ok && cfg.erase then { base with grade := gradeOf fl "proofs", flags := fl }
   else base
 
+/-! ### Reorders -/
+
+/-- The leading `∀` telescope of `e`: each binder's name, type and info, each type still under
+the binders before it, and the body. `mdata` between the binders is dropped. -/
+def leading (e : Expr) : Array (Name × Expr × BinderInfo) × Expr := Id.run do
+  let mut out := #[]
+  let mut e := e
+  while true do
+    match e with
+    | .forallE n d b bi => out := out.push (n, d, bi); e := b
+    | .mdata _ b => e := b
+    | _ => break
+  return (out, e)
+
+/-- The free variables that stand for a telescope's binders while it is reordered. -/
+def binderVars (n : Nat) : Array Expr :=
+  (Array.range n).map fun i => .fvar ⟨.num `_oleancheck i⟩
+
+/-- Each binder's type in a telescope, its bound variables replaced by `fvs`. -/
+def openTypes (t : Array (Name × Expr × BinderInfo)) (fvs : Array Expr) : Array Expr :=
+  (Array.range t.size).map fun i => t[i]!.2.1.instantiateRev (fvs.extract 0 i)
+
+/-- A term with every universe level erased, to compare two binders' types before their
+universes are paired. -/
+def dropLevels (e : Expr) : Expr := e.replace fun
+  | .sort _ => some (.sort .zero)
+  | .const n _ => some (.const n [])
+  | _ => none
+
+/-- Pair the binders of two telescopes of one length: for each head binder, the position of its
+base binder. By name first: the first base binder of that name not yet paired, leaving out
+hygienic names (`inst✝`), which Lean numbers by position. Then each head binder left, in order,
+takes the first base binder left whose type is its type up to universe levels, its earlier
+binders read as their pairs; else the first base binder left. So two instance binders that swap
+places are paired by their classes, and a binder that moves and is renamed by its type. -/
+def pairBinders (tb th : Array (Name × Expr × BinderInfo)) : Array Nat := Id.run do
+  let n := tb.size
+  let fvs := binderVars n
+  let typesB := (openTypes tb fvs).map dropLevels
+  let mut byName : Array (Option Nat) := Array.replicate n none
+  let mut used := Array.replicate n false
+  for j in [0:n] do
+    let nm := th[j]!.1
+    if nm.hasMacroScopes then continue
+    if let some i := (List.range n).find? fun i => !used[i]! && tb[i]!.1 == nm then
+      byName := byName.set! j (some i)
+      used := used.set! i true
+  let mut perm : Array Nat := #[]
+  for j in [0:n] do
+    match byName[j]! with
+    | some i => perm := perm.push i
+    | none =>
+      let ty := dropLevels (th[j]!.2.1.instantiateRev (perm.map (fvs[·]!)))
+      let left := (List.range n).filter (!used[·]!)
+      let same (i : Nat) := ((cmp (fun _ => false) (fun _ => false) false typesB[i]! ty).run' {} : Bool)
+      let i := (left.find? same).getD (left.headD 0)
+      perm := perm.push i
+      used := used.set! i true
+  return perm
+
+/-- The base's telescope `tb` with body `body`, its binders put in the head's order (`perm`
+gives each head binder's base position) and given the head's names; `none` if a binder's type
+would then mention a binder after it. The binder infos stay the base's. -/
+def permute (tb : Array (Name × Expr × BinderInfo)) (body : Expr) (names : Array Name)
+    (perm : Array Nat) : Option Expr := Id.run do
+  let n := tb.size
+  let fvs := binderVars n
+  let types := openTypes tb fvs
+  let body := body.instantiateRev fvs
+  -- `at_[i]`: where base binder `i` stands in the head's order
+  let at_ := perm.zipIdx.foldl (init := Array.replicate n 0) fun a (i, j) => a.set! i j
+  let later (j : Nat) (f : FVarId) : Bool := match f.name with
+    | .num _ i => at_[i]! >= j
+    | _ => false
+  let hf := perm.map (fvs[·]!)
+  let mut r := body.abstract hf
+  for j in (List.range n).reverse do
+    let ty := types[perm[j]!]!
+    if ty.hasAnyFVar (later j) then return none
+    r := .forallE names[j]! (ty.abstract (hf.extract 0 j)) r tb[perm[j]!]!.2.2
+  return some r
+
+/-- A type whose leading binders are the base's in another order. -/
+structure Reorder where
+  /-- For each binder of the head's telescope, the position of its base binder. -/
+  perm : Array Nat
+  /-- The structural step at which the reordered base type equals the head's. -/
+  grade : String
+  st : Structural
+  /-- The binders whose names differ: their position in the head's telescope, the base name and
+  the head name. -/
+  args : Array (Nat × Name × Name)
+
+/-- Step 3a: are the types `eb` and `eh` equal once the base's leading binders are put in the
+head's order? The binders are paired by name, then by type (`pairBinders`). The reordered type
+takes the head's binder names, and then goes through the structural steps, which rename its
+universes in its new canonical order. -/
+def reorder (cfg : CheckConfig) (isThmB isThmH : Name → Bool) (lpb lph : List Name)
+    (eb eh : Expr) : Option Reorder := do
+  let (tb, body) := leading eb
+  let (th, _) := leading eh
+  guard (tb.size == th.size && tb.size > 1)
+  let nh := th.map (·.1)
+  let perm := pairBinders tb th
+  guard (perm != Array.range tb.size)
+  let e ← permute tb body nh perm
+  let st := structural cfg isThmB isThmH lpb lph e eh (isType := true)
+  let grade ← st.grade
+  let args := (Array.range th.size).filterMap fun j =>
+    let (n, n') := (tb[perm[j]!]!.1, nh[j]!)
+    if n == n' || (n.hasMacroScopes && n'.hasMacroScopes) then none else some (j, n, n')
+  return { perm, grade, st, args }
+
 /-- Grade the base term `eb` (with universe parameters `lpb`) against the head term `eh`
 (`lph`). `isThmB` and `isThmH` say which constants were declared as theorems on each side.
 `changed` maps each constant whose type the structural steps find changed to its base type. -/
@@ -322,6 +449,11 @@ def gradeTerms (cfg : CheckConfig) (isThmB isThmH : Name → Bool) (changed : Na
   let (ren, uord, lp) := (st.ren, st.uord, st.lp)
   if let some g := st.grade then
     return extra { grade := g, uord, lp, args := st.flags.args, inner := st.flags.inner }
+  -- 3a. the leading binders in another order, and maybe renamed
+  if isType then
+    if let some r := reorder cfg isThmB isThmH lpb lph eb eh then
+      return extra { grade := "reorder", uord := r.st.uord, lp := r.st.lp, args := r.args,
+                     inner := r.st.flags.inner, perm := r.perm, reorderGrade := r.grade }
   -- what differs: instance arguments only, which constants, and which of them changed
   let (inst, _) := (cmp isThmB isThmH true ren eh (some (instRule env))).run {}
   let (cb', ch') := (ren.getUsedConstants, eh.getUsedConstants)

@@ -1,0 +1,7 @@
+imported Mathlib.Analysis.Calculus.Deriv.Linear in 3874 ms (loadExts false, level Lean.OLeanLevel.exported)
+first pass: 74 constants with changed types, 88 ms
+Mathlib.Analysis.Calculus.Deriv.Basic: 207 base, 207 head, 15 ms: internal 10, same 141, t:not-defeq 55, t:reorder 1
+Mathlib.Analysis.Calculus.Deriv.Linear: 12 base, 12 head, 3 ms: t:not-defeq 12
+all 2 modules, 106 ms (between modules 0 ms): internal 10, same 141, t:not-defeq 67, t:reorder 1
+        4.15 real         0.23 user         0.84 sys
+           689815552  maximum resident set size

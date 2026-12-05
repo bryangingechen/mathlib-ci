@@ -1,0 +1,41 @@
+statements renaming binders that named arguments address: 9601
+  by grade: binder-names 9598, reorder 3
+  by kind: thm 7989, def 1342, rec 90, ctor 90, ind 90
+  renamings per statement: 1: 6847, 2: 2407, 3: 304, 4: 42, 5: 1
+statements renaming only binders no caller names: 1
+definition values renaming binders (none is named by a caller): 1274
+renamings: 32 distinct
+    8592  α → X
+    2587  β → Y
+     441  β → X
+     364  γ → Z
+     122  γ → Y
+     115  β → E
+      80  δ → Y
+      65  α' → X'
+      49  α → E
+      49  α → Y
+      36  γ → X
+      36  X → π
+      27  β' → Y'
+      27  X → Z
+      21  δ → X
+      21  δ → W
+      20  X → W
+      18  β → G
+      16  δ → Z
+      14  β₁ → Y₁
+      14  β₂ → Y₂
+      10  x → y
+       8  γ → E
+       2  β' → X'
+       2  α₁ → X₁
+       2  α₂ → X₂
+       2  x → z
+       2  X → g
+       1  x₀ → y₀
+       1  β → Z
+       1  γ → W
+       1  δ' → W'
+
+9,601 declarations rename their binders, so named arguments to them change: `α` → `X` in 8,592, `β` → `Y` in 2,587, `β` → `X` in 441, `γ` → `Z` in 364, and 28 other renamings.

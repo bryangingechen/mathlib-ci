@@ -53,9 +53,9 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
     an instance path), the arguments of constants whose own types changed (`deps`, `dc`), or
     proofs inside it; otherwise the first transparency at which it is defeq, or none; the
     constants only one side mentions (`c`); and the head symbol `rw` keys on (`key`);
-  * **value** of a definition: the same steps.
-
-  Not yet: a telescope in another order (reordered binders come out not defeq, with `bi`).
+  * **reorder**, of a statement: whether it is equal by those steps once the base's leading
+    binders are put in the head's order, paired by name and then by type (`ro`, `rg`);
+  * **value** of a definition: the same steps, without the reorder.
 * **(d): one Lean tool that reads both sides from the oleans** (2026-11-28). It was chosen over
   (a) facts in Lean with the rest in Python, (b) everything after the dump in Lean in the
   posting workflow, and (c) the analysis in Lean in `post_steps` beside a dump of the base.
@@ -254,12 +254,14 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
         leading telescope, which named arguments address; `bx` counts the others, bound inside
         the statement or in a definition's value, which no caller names. On #46981 no grade
         changed, and `oleanProbe/binders.py` writes the line decided on from them. A term
-        graded past the structural steps records neither; 2's pairing would give it a
-        renaming.
-     2. **The checker reads a reorder under renames as a reorder. Open.** It has no reorder test
-        yet ("Not yet" under *Decisions*). The binders are paired by name first and the rest by
-        position, and the base's statement, renamed and permuted, is compared with the head's.
-        To test on: #46981's 3, and #45083's 4, which rename nothing.
+        graded past the structural steps and the reorder test records neither.
+     2. **The checker reads a reorder under renames as a reorder. Done** (2026-12-05;
+        FINDINGS.md, *Reorders, renamed or not*). The binders are paired by name, then by type
+        up to universe levels, where the plan had said by position: #46853's reorder swaps two
+        instance binders, whose names Lean numbers. The base's statement, permuted and renamed,
+        goes through the structural steps. Every recorded reorder reads as `reorder`: #46981's
+        3, with `α` → `X` in `ba`, and the 7 of #45083, #46853 and #46064, which rename nothing.
+        `oleanProbe/fixture/` checks it, and the cases it misses, with no Mathlib.
      3. **Statements' PR lists the renamings**, one line each, from 1, and reads reorders as in
         2. It waits with that PR on the rest of the hasher's choices.
 5. **The cleanup**, once the new comment replaces the old. What goes: master's dumper

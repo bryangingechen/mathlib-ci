@@ -1,0 +1,12 @@
+{"bm":"Fix","k":"def","n":"d1","t":{"g":"reorder","rg":"same","ro":[1,0]},"v":{"g":"differs"}}
+{"bm":"Fix","k":"thm","n":"r1","t":{"bi":true,"g":"reorder","rg":"same","ro":[0,3,1,2,4]}}
+{"bm":"Fix","k":"thm","n":"r10","t":{"g":"not-defeq"}}
+{"bm":"Fix","k":"thm","n":"r11","t":{"ba":[[0,"n","m"],[1,"α","X"]],"g":"reorder","rg":"same","ro":[1,0,2]}}
+{"bm":"Fix","k":"thm","n":"r2","t":{"ba":[[0,"α","X"]],"g":"reorder","rg":"universe-names","ro":[0,2,1,3,4],"uord":true}}
+{"bm":"Fix","k":"thm","n":"r3","t":{"ba":[[1,"α","X"]],"g":"reorder","rg":"universe-names","ro":[1,0,2],"uord":true}}
+{"bm":"Fix","k":"thm","n":"r4","t":{"g":"reorder","rg":"same","ro":[1,0]}}
+{"bm":"Fix","k":"thm","n":"r5","t":{"ba":[[0,"α","X"]],"g":"binder-names"}}
+{"bm":"Fix","k":"thm","n":"r6","t":{"ba":[[0,"a","b"],[1,"b","a"]],"g":"binder-names"}}
+{"bm":"Fix","k":"thm","n":"r7","t":{"g":"reorder","rg":"same","ro":[0,2,1,3]}}
+{"bm":"Fix","k":"thm","n":"r8","t":{"bi":true,"c":[[],["Nat"]],"g":"not-defeq","key":["#1/0","#0/0"]}}
+{"bm":"Fix","k":"thm","n":"r9","t":{"g":"not-defeq"}}

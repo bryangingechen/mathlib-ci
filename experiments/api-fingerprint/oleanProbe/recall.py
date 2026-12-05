@@ -81,6 +81,10 @@ def flags(g):
         out.append("ba " + ", ".join(pairs[:4]) + (" …" if len(pairs) > 4 else ""))
     if g.get("bx"):
         out.append(f"bx {g['bx']}")
+    if g.get("ro"):  # a reorder: each head binder's base position, and the step that matched
+        moved = [f"{j}←{i}" for j, i in enumerate(g["ro"]) if i != j]
+        out.append("ro " + ", ".join(moved[:4]) + (" …" if len(moved) > 4 else "") +
+                   f" ({g.get('rg')})")
     if g.get("msg"):
         out.append(g["msg"][:80].replace("\n", " "))
     return "; ".join(out)

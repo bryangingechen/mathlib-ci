@@ -1,0 +1,12 @@
+{"bm":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","k":"def","n":"MeasureTheory.MemLp","t":{"g":"same"},"v":{"c":[["MeasureTheory.eLpNorm"],["MeasureTheory.inhmgELpNorm"]],"g":"differs"}}
+{"bm":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","k":"thm","n":"MeasureTheory.MemLp.aemeasurable","t":{"bi":true,"g":"reorder","rg":"same","ro":[0,1,2,3,6,4,5,7,8,9,10,11]}}
+{"bm":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","k":"thm","n":"MeasureTheory.memLp_iff","t":{"bi":true,"c":[["MeasureTheory.eLpNorm"],["MeasureTheory.inhmgELpNorm"]],"g":"not-defeq"}}
+{"bm":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","k":"thm","n":"MeasureTheory.MemLp.aestronglyMeasurable","t":{"bi":true,"g":"reorder","rg":"same","ro":[0,1,2,3,5,4,6,7,8]}}
+{"k":"thm","m":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","n":"MeasureTheory.memLp_iff_eLpNorm_of_ne_zero","s":"new"}
+{"k":"thm","m":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","n":"MeasureTheory.memLp_iff_eLpNorm_of_isFiniteMeasure","s":"new"}
+{"k":"thm","m":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","n":"MeasureTheory.MemLp.measure_support_lt_top","s":"new"}
+{"k":"thm","m":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","n":"MeasureTheory.mem_Lp_iff_eLpNorm_lt_top","s":"new"}
+{"k":"thm","m":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","n":"MeasureTheory.inhmgELpNorm_eq_iff_eLpNorm_eq","s":"new"}
+{"k":"thm","m":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","n":"MeasureTheory.inhmgELpNorm_le_iff_eLpNorm_le","s":"new"}
+{"k":"thm","m":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","n":"MeasureTheory.aestronglyMeasurable_of_eLpNorm_lt_top","s":"new"}
+{"k":"thm","m":"Mathlib.MeasureTheory.Function.LpSeminorm.Defs","n":"MeasureTheory.memLp_iff_eLpNorm_of_pos","s":"new"}

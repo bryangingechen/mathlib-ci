@@ -1,0 +1,9 @@
+== 46853: 2 modules selected, 2 dumped; checker rows: 68 graded, 0 gone, 0 new
+recall: 68 surviving names with `t` or `te` changed; missed 0
+  `v` changed alone: 0; of them without a value grade: 0
+  names on one side of the recording: base 0, head 0; gone in the checker: 0, new in the checker: 0
+noise: 0 reported names whose `k`, `t`, `te` and `v` are equal in the recording
+tiers against type grades (all names with a recorded tier, copies included):
+  T3r  reorder            1
+  T4   not-defeq          67
+  T3r  UniqueDiffWithinAt.eq_deriv: reorder ro 10←11, 11←10 (same)

@@ -1,0 +1,53 @@
+== 46064: 1 modules selected, 48 dumped; checker rows: 4 graded, 0 gone, 8 new
+recall: 42 surviving names with `t` or `te` changed; missed 39
+  MISS MeasureTheory.Filtration.memLp_limitProcess_of_eLpNorm_bdd (Mathlib.Probability.Process.LimitProcess; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.Lp.ae_eq_of_forall_setIntegral_eq (Mathlib.MeasureTheory.Function.AEEqOfIntegral; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.Lp.ae_eq_of_forall_setIntegral_eq' (Mathlib.MeasureTheory.Function.ConditionalExpectation.Unique; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.Lp.ae_eq_zero_of_forall_setIntegral_eq_zero (Mathlib.MeasureTheory.Function.AEEqOfIntegral; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.Lp.ae_eq_zero_of_forall_setIntegral_eq_zero' (Mathlib.MeasureTheory.Function.ConditionalExpectation.Unique; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.Lp.coeFn_mk (Mathlib.MeasureTheory.Function.LpSpace.Basic; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.Lp.coe_mk (Mathlib.MeasureTheory.Function.LpSpace.Basic; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.Lp.finStronglyMeasurable (Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.Lp.mem_Lp_iff_eLpNorm_lt_top (Mathlib.MeasureTheory.Function.LpSpace.Basic; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.Lp.simpleFunc.induction (Mathlib.MeasureTheory.Function.SimpleFuncDenseLp; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.MemLp.aefinStronglyMeasurable (Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.MemLp.eNorm_rpow_div (Mathlib.MeasureTheory.Function.LpSpace.Basic; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.MemLp.enorm_rpow_div (Mathlib.MeasureTheory.Function.LpSpace.Basic; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.MemLp.finStronglyMeasurable_of_stronglyMeasurable (Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.MemLp.norm_rpow_div (Mathlib.MeasureTheory.Function.LpSpace.Basic; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.SimpleFunc.measure_lt_top_of_memLp_indicator (Mathlib.MeasureTheory.Function.SimpleFuncDenseLp; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.SimpleFunc.measure_preimage_lt_top_of_memLp (Mathlib.MeasureTheory.Function.SimpleFuncDenseLp; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.SimpleFunc.measure_support_lt_top_of_memLp (Mathlib.MeasureTheory.Function.SimpleFuncDenseLp; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.SimpleFunc.memLp_iff (Mathlib.MeasureTheory.Function.SimpleFuncDenseLp; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.SimpleFunc.memLp_iff_finMeasSupp (Mathlib.MeasureTheory.Function.SimpleFuncDenseLp; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.SimpleFunc.memLp_iff_integrable (Mathlib.MeasureTheory.Function.SimpleFuncDenseLp; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.SimpleFunc.memLp_zero (Mathlib.MeasureTheory.Function.SimpleFuncDenseLp; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.Submartingale.memLp_limitProcess (Mathlib.Probability.Martingale.Convergence; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.UniformIntegrable.memLp (Mathlib.MeasureTheory.Function.UniformIntegrable; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.UniformIntegrable.memLp_of_ae_tendsto (Mathlib.MeasureTheory.Function.UniformIntegrable; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.UniformIntegrable.memLp_of_tendstoInMeasure (Mathlib.MeasureTheory.Function.UniformIntegrable; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.eLpNorm_add_lt_top (Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.lpMeas.ae_eq_zero_of_forall_setIntegral_eq_zero (Mathlib.MeasureTheory.Function.ConditionalExpectation.Unique; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.lpMeas.ae_fin_strongly_measurable' (Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.memLp_const_iff (Mathlib.MeasureTheory.Function.LpSeminorm.Basic; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.memLp_const_iff_eNorm (Mathlib.MeasureTheory.Function.LpSeminorm.Basic; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.memLp_const_iff_enorm (Mathlib.MeasureTheory.Function.LpSeminorm.Basic; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.memLp_id_of_self_sub_integral (Mathlib.Probability.Moments.CovarianceBilinDual; NOT SELECTED; checker: no row)
+  MISS MeasureTheory.memLp_zero_iff_aestronglyMeasurable (Mathlib.MeasureTheory.Function.LpSeminorm.Basic; NOT SELECTED; checker: no row)
+  MISS ProbabilityTheory.Kernel.HasSubgaussianMGF.isFiniteMeasure (Mathlib.Probability.Moments.SubGaussian; NOT SELECTED; checker: no row)
+  MISS SchwartzMap.coeFn_toLp (Mathlib.Analysis.Distribution.SchwartzSpace.Basic; NOT SELECTED; checker: no row)
+  MISS SchwartzMap.injective_toLp (Mathlib.Analysis.Distribution.SchwartzSpace.Basic; NOT SELECTED; checker: no row)
+  MISS SchwartzMap.memLp (Mathlib.Analysis.Distribution.SchwartzSpace.Basic; NOT SELECTED; checker: no row)
+  MISS SchwartzMap.norm_toLp (Mathlib.Analysis.Distribution.SchwartzSpace.Basic; NOT SELECTED; checker: no row)
+  `v` changed alone: 3; of them without a value grade: 2
+    MeasureTheory.Lp: checker no row
+    SchwartzMap.toLp: checker no row
+  names on one side of the recording: base 0, head 62; gone in the checker: 0, new in the checker: 8
+noise: 0 reported names whose `k`, `t`, `te` and `v` are equal in the recording
+tiers against type grades (all names with a recorded tier, copies included):
+  T1   no row             1
+  T3r  reorder            2
+  T4   no row             39
+  T4   not-defeq          1
+  T3r  MeasureTheory.MemLp.aemeasurable: reorder bi; ro 4←6, 5←4, 6←5 (same)
+  T3r  MeasureTheory.MemLp.aestronglyMeasurable: reorder bi; ro 4←5, 5←4 (same)
