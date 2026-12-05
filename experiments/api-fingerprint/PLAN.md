@@ -285,11 +285,14 @@ For Bryan:
     see them too (not run). One option: erase those applications' line and column. Not
     surveyed: other elaborators that write a position or source text into a term.
   * **The hasher's erasures against the checker's.** Both ignore `mdata`. The hasher erases
-    binder names; the checker grades them (`binder-names`). Both number universes in canonical
-    order and erase proofs. The checker compares levels by `Level.isEquiv`; whether that matches
-    the hasher's `max` taken as a multiset, once renamed, is not checked. It compares a cited
-    constant's universe arguments by position, where the hasher puts them in that constant's
-    canonical order (`canonicalArgOrders`, from #40964). Not run on #40964.
+    binder names; the checker grades them (`binder-names`). They are API: #46981 renames the
+    binders of 9,599 statements, and its build broke on two named arguments it missed. The
+    prototype reports none of them and the checker all of them (`data/case-studies/46981/`).
+    Both number universes in canonical order and erase proofs. The checker compares levels by
+    `Level.isEquiv`; whether that matches the hasher's `max` taken as a multiset, once renamed,
+    is not checked. It compares a cited constant's universe arguments by position, where the
+    hasher puts them in that constant's canonical order (`canonicalArgOrders`, from #40964).
+    Not run on #40964.
   * **`te`, universe levels erased altogether**, which told a de-generalisation from other
     changes (#40964). The checker has no grade for "only the universe levels"; `universes`
     says only that their number differs.
@@ -331,6 +334,13 @@ For Bryan:
   * renames that make one substitution in the name listed as one line, so that the cap does
     not hide the rest: on #46082, 100 of 114 put `supportFinset` for `support`, and the cap
     hid the title's own rename, as it hid #46853's title's module.
+  * binders renamed, if graded, listed one line per renaming, saying that named arguments
+    change: "9,599 declarations rename their binders …: `α` → `X` in 8,553, …" (#46981). The
+    checker's `bn` keeps only the first pair, so this needs each declaration's whole map;
+  * a reorder whose binders are also renamed read as a reorder, renamed back before T3r's
+    test, not as T4 or `not-defeq` (#46981's 3);
+  * the tool's "Shape: no API change" when it compares names only: it says more than the
+    headline's "(only names, modules and kinds are compared)" (#46981).
 
 For the maintainers: the label's name, and whether to show the demo to contributors first.
 
@@ -396,7 +406,10 @@ planned.
   * statement diffs printing universe names as they are (#45083);
   * `≥` and `>` folded onto `≤` and `<`: 4 of 104 statement changes in phase 1's sweep;
   * `_auto_n` and `_proof_n` constants compared up to their numbering (#45526's 4 `unknown`, #45277's 3);
-  * hypotheses removed (#45526) and instances weakened (#46853), which step 7 covers.
+  * hypotheses removed (#45526) and instances weakened (#46853), which step 7 covers;
+  * two binders of a hand-written declaration that share a name, so that only the first can be
+    passed by name: #46981's two `Y`s. A check of the head alone; Lean's own constructions
+    (`mk.inj`, `noConfusion`) have them everywhere.
 * **Rendering:** "receives 1 moved declarations", the prototype's and #101's slip, kept by the
   port so that its output could be checked byte for byte; the phrasebook can fix it in one
   line.
