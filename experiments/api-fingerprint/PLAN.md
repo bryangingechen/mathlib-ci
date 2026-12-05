@@ -180,12 +180,11 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
      (run 47120643074), once `0b046cb` committed the package's `lake-manifest.json`, which
      lean-action requires: the same bytes as Lake writes at v4.35.0-rc3 to v4.37.0-rc2,
      where the package builds and passes `lake test` on the laptop;
-   * **a section of its `README.md`** on running it on one's own branch.
-
-   **Not on it yet: the shape line "no change found"** where the tool compares less than the
-   whole API (*Decisions*, 2026-12-05), in place of `shapeLabel`'s "no API change". The Python
-   core on `api-fingerprint/core` takes the same edit, so that `leanRenderCheck.py` still
-   compares byte for byte.
+   * **a section of its `README.md`** on running it on one's own branch;
+   * **the shape line "no change found"** where the tool compares less than the whole API
+     (*Decisions*, 2026-12-05), in place of "no API change": `319518b`, committed and not yet
+     pushed. The Python core took the same edit (`7266d60` on `api-fingerprint/core`), and
+     `leanRenderCheck.py` still finds the two byte for byte the same, 327 of 327.
 
    Left as they are: a toolchain or dependency bump stops a run (step 6), and `apidiff run`
    has run only on macOS; the scheduled build builds it on Linux without running it.

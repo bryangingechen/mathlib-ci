@@ -17,7 +17,8 @@ log.
 
 Besides the open questions in `PLAN.md`:
 * **mathlib-ci #107**, the tool's PR (`PLAN.md`, step 2): when to mark it ready for review.
-  Its description does not mention #99 or #101.
+  Its description does not mention #99 or #101. And whether to push `319518b`, the shape line
+  "no change found", to it, with `7266d60` to `api-fingerprint/core` on the fork.
 * **Posting #46828's and #46853's reports** on their PRs. On each a reviewer asked for one
   (the prototype's on #46828, the new diff on #46853); neither is posted.
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
@@ -61,8 +62,8 @@ In this repository. *Where* and *local* are Bryan's checkout, with worktrees und
 | branch | where | what | state |
 |---|---|---|---|
 | `prototype/api-fingerprint` | the main checkout | the prototype, the probes, the recordings, these docs | on the fork |
-| `api-fingerprint/tool` | `.worktrees/api-tool` | the tool (`PLAN.md`, step 2), from master `b712eb8` | pushed; mathlib-ci #107, draft. Its `scripts/pr_summary/apidiff/` has an untracked, ignored `lean-toolchain` (v4.37.0-rc1) for building there |
-| `api-fingerprint/core` | `.worktrees/api-core` | PR 1, the Python core: the reference for the tool's ports | on the fork; not to be opened |
+| `api-fingerprint/tool` | `.worktrees/api-tool` | the tool (`PLAN.md`, step 2), from master `b712eb8` | pushed but for `319518b`; mathlib-ci #107, draft. Its `scripts/pr_summary/apidiff/` has an untracked, ignored `lean-toolchain` (v4.37.0-rc1) for building there |
+| `api-fingerprint/core` | `.worktrees/api-core` | PR 1, the Python core: the reference for the tool's ports | on the fork but for `7266d60`; not to be opened |
 | `api-fingerprint/refactor` | `.worktrees/api-refactor` | PR 0 | on the fork; held (`PLAN.md`, *Decisions*) |
 | `api-fingerprint/dumper` | `.worktrees/api-dumper` | step 2a's dumper | pushed; mathlib-ci #99, open |
 | `api-fingerprint/comparator` | `.worktrees/api-comparator` | step 2a's comparator | pushed; mathlib-ci #101, draft |
@@ -128,7 +129,7 @@ One subsection per person, and each edits only their own.
   dumper built for #46082. So `leanSidesCheck.py recordings` and `leanEngineCheck.py
   recordings` and `pair44270` need their snapshots made again (`oleanProbe/sides.sh`,
   `oleanProbe/p5pair.sh`) before they can run; the `small` checks need nothing. The tool is
-  built in `.worktrees/api-tool` at `0b046cb`.
+  built in `.worktrees/api-tool` at `319518b`.
 * **Disk:** 16 GB free on 2026-12-05. The laptop has 16 GB of
   memory, and the tool's two imports of `Mathlib` reach about 6 GB, so it pages when other
   programs hold swap; check both before a batch of runs. `~/.cache/mathlib` (0.7 GB) is shared
