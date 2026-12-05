@@ -24,8 +24,9 @@ Besides the open questions in `PLAN.md`:
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
   (`data/case-studies/PR/README.md`). Their proposals are in `PLAN.md`.
 * **A note to #46981's author**, on the two theorems that now bind `Y` twice and the three
-  statements that reorder their binders (its write-up, *What the PR does*): whether to post it.
-  Bryan agreed to a draft (2026-12-05); posting needs a yes of its own.
+  statements that reorder their binders (its write-up, *What the PR does*): whether to post the
+  draft shown to Bryan on 2026-12-05. The PR's third commit, `49a3b6f6bf8c` ("fix"), fixes the
+  two named arguments in `Counterexamples` and neither of those.
 * **#46981's scratchpad** (`/private/tmp/claude-501/s/690330082179/scratchpad/`, 1.5 GB):
   whether it can go, now that the checker's steps on #46981 are done (*Environment*).
   `apidiff run --base-commit` makes its base view again; `arch-master`'s build stays.
