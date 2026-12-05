@@ -45,7 +45,7 @@ def _render(view: View, sha: str | None, layout, loc: Sources | None,
         "> ✅ **Lean-aware diff** — post-build, computed from the Lean environment"
         + (f" (commit `{short}`)." if short else "."),
         "",
-        f"**Shape: {P.shape_label(view.shape)}.** {esc(P.headline(view), limit=600)}",
+        f"**Shape: {P.shape_label(view.shape, view.whole_api())}.** {esc(P.headline(view), limit=600)}",
         "",
         f"* **+{view.counts['added']}** new declarations",
         f"* **−{view.counts['removed']}** removed declarations",

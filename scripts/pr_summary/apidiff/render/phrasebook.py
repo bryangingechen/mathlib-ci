@@ -89,10 +89,12 @@ def flags(it: Item) -> str:
 # ---------------------------------------------------------------------- headline
 
 
-def shape_label(shape: list[str]) -> str:
-    """The shape, after `Shape:`: "additions", or "mixed (removals + additions)"."""
+def shape_label(shape: list[str], whole_api: bool) -> str:
+    """The shape, after `Shape:`: "additions", or "mixed (removals + additions)". With no change,
+    "no API change" where every part of the API was compared (`whole_api`), and "no change
+    found" where not, since the headline then says what was compared."""
     if not shape:
-        return "no API change"
+        return "no API change" if whole_api else "no change found"
     return shape[0] if len(shape) == 1 else f"mixed ({' + '.join(shape)})"
 
 

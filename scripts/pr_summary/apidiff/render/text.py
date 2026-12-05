@@ -21,7 +21,7 @@ def render_text(view: View, everything: bool = False) -> str:
     c = view.counts
     out = [f"base: {c['base']} declarations; head: {c['head']} "
            f"(+{c['added']} new, −{c['removed']} removed)",
-           f"Shape: {P.shape_label(view.shape)}. {P.headline(view)}"]
+           f"Shape: {P.shape_label(view.shape, view.whole_api())}. {P.headline(view)}"]
     for side, files in view.dropped.items():
         for f in files:
             out.append(f"Left out of the {side}: {f['file']}, since {f['why']}.")

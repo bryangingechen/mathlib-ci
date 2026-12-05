@@ -17,7 +17,7 @@ from apidiff.core.reader import Dump
 from apidiff.features import load
 from apidiff.render.links import Links
 from apidiff.render.markdown import render_markdown
-from apidiff.render.phrasebook import headline
+from apidiff.render.phrasebook import headline, shape_label
 from apidiff.render.styles import Layout
 from apidiff.render.text import render_text
 from apidiff.render.view import DeltaError, View
@@ -77,6 +77,18 @@ def test_with_every_field_compared_the_headline_says_no_gap():
     v = bare(coverage=covering(*(c.what for c in PROFILE.coverage)))
     assert headline(v) == ("No declaration, statement, attribute or docstring changed, and no "
                            "proof term either.")
+
+
+def test_the_shape_says_no_api_change_only_where_the_whole_api_was_compared():
+    v = view(dump(decl("a")), dump(decl("a")))
+    assert shape_label(v.shape, v.whole_api()) == "no change found"
+    assert render_text(v).splitlines()[1] == (
+        "Shape: no change found. No declaration changed (only names, modules and kinds are "
+        "compared).")
+    # Proofs are not API: the whole API is compared without them.
+    v = bare(coverage=covering(*(c.what for c in PROFILE.coverage if c.api)))
+    assert shape_label(v.shape, v.whole_api()) == "no API change"
+    assert "**Shape: no API change.**" in render_markdown(v)
 
 
 def test_a_feature_can_report_what_it_could_not_vouch_for():

@@ -75,6 +75,10 @@ class View:
     def compared(self, what: str) -> bool:
         return any(c.what == what and c.compared for c in self.coverage)
 
+    def whole_api(self) -> bool:
+        """Whether every part of the API in the coverage was compared."""
+        return all(c.compared for c in self.coverage if c.api)
+
     def module_of(self, name: str) -> str:
         """Where a declaration is listed: where it is now, or where it was if it is gone."""
         return (self.locations.get(name) or {}).get("m") or ""
