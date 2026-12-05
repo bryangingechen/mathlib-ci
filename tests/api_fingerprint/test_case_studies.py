@@ -2577,6 +2577,136 @@ class Test46082:
         assert s.warnings() == []
 
 
+def renamed_parts(s: str, renames: dict[str, str]) -> tuple[list[tuple[str, str]], str]:
+    """`statement_parts`, with variables renamed and every universe masked."""
+    def norm(t: str) -> str:
+        for a, b in renames.items():
+            t = re.sub(rf"(?<![\w']){re.escape(a)}(?![\w'])", b, t)
+        return re.sub(r"\bu_\d+\b", "?", t)
+    parts, rest = statement_parts(s)
+    return [(k, norm(t)) for k, t in parts], norm(rest)
+
+
+# #46981's statements whose binders were renamed and reordered, with the renaming.
+REORDERED_46981 = {"ContinuousAt.isTheta": {"α": "X"}, "HasCompactSupport.norm": {"α": "X"},
+                   "hasCompactSupport_norm_iff": {"α": "X"}}
+
+
+class Test46981:
+    """`chore(*): use X, Y, Z for topological spaces`, at `89bfe4d0767b`, open, from a fork:
+    binders renamed in 306 modules and nothing else, but for 3 statements whose binders also
+    moved and two theorems that now bind `Y` twice. The hashes erase binder names, so the
+    prototype reports 3 statements and the docstrings; the Lean tool, names only, "no API
+    change"; the olean checker grades 9,599 statements `binder-names` (`46981/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("46981")
+
+    @pytest.fixture(scope="class")
+    def check(self) -> list[dict]:
+        return [json.loads(ln) for ln in
+                (CASES / "46981" / "check.jsonl").read_text().splitlines()]
+
+    def test_shape_and_counts(self, d: Delta) -> None:
+        assert d.shape() == "mixed: statement changes + docstring changes"
+        assert {c: len(its) for c, its in d.items.items() if its} == {
+            "statement": 3, "doc": 355, "mod-doc": 43}
+        assert headline(d) == ("3 statements changed; 355 docstring changes; 43 module "
+                               "docstring changes.")
+        assert d.warnings() == []
+        assert names_diff(d) == (0, 0)
+        assert {it.note for it in d.items["doc"]} == {"reworded"}
+
+    def test_reorders_under_new_names_read_as_t4(self, d: Delta) -> None:
+        """Each of the 3 moves implicit binders and renames them: renamed back, the two sides
+        have the same binders and body, in another order. T3r matches binders by name, so
+        they are T4."""
+        assert {it.name: it.tier for it in d.items["statement"]} == dict.fromkeys(
+            REORDERED_46981, "T4")
+        for n, renames in REORDERED_46981.items():
+            (pb, rb), (ph, rh) = renamed_parts(d.base[n]["s"], renames), renamed_parts(
+                d.head[n]["s"], {})
+            assert rb == rh and pb != ph and sorted(pb) == sorted(ph), n
+
+    def test_renamed_binders_are_silent(self, d: Delta) -> None:
+        """9,626 declarations print otherwise with the same type hash: 9,565 rename binders,
+        and 61 in `Normed/Group/Basic` rename only universes, in the same order."""
+        quiet = {n for n in d.base.keys() & d.head.keys()
+                 if d.base[n]["t"] == d.head[n]["t"] and d.base[n].get("s") != d.head[n].get("s")}
+        assert len(quiet) == 9626
+        univ = {n for n in quiet
+                if re.sub(r"\bu_\d+\b", "?", d.base[n]["s"]) == re.sub(r"\bu_\d+\b", "?",
+                                                                       d.head[n]["s"])}
+        assert len(univ) == 61
+        assert {d.head[n]["m"] for n in univ} == {"Mathlib.Analysis.Normed.Group.Basic"}
+
+    def test_two_binders_named_y(self, d: Delta) -> None:
+        """`variable {Y : Type*}` while `Y` is already a variable: the head prints the second
+        `Y` as `Y_1`, and no class sees it."""
+        for n in ("HasOpenLowerSections.comp", "HasOpenLowerSectionsOn.comp"):
+            assert "{Y_1 : Type u_4}" in d.head[n]["s"] and "{Y : Type u_2}" in d.head[n]["s"]
+            assert "{γ : Type u_4}" in d.base[n]["s"] and "Y_1" not in d.base[n]["s"]
+            assert d.base[n]["t"] == d.head[n]["t"]
+
+    def test_the_checker_grades_binder_names(self, d: Delta, check: list[dict]) -> None:
+        """The checker grades every name the dump prints otherwise, the 3 reorders as
+        `not-defeq`, 5 types whose binder names do not print, 2 `congr_simp` lemmas the dump
+        does not hold, and 27 rows in modules the PR does not touch."""
+        assert collections.Counter(r["t"]["g"] for r in check) == {
+            "binder-names": 9599, "universe-names": 61, "not-defeq": 3}
+        assert collections.Counter(r["v"]["g"] for r in check if "v" in r) == {
+            "binder-names": 1274, "same": 64}
+        grade = {r["n"]: r["t"]["g"] for r in check}
+        assert {n for n, g in grade.items() if g == "not-defeq"} == set(REORDERED_46981)
+        for n in d.base.keys() & d.head.keys():
+            if d.base[n]["t"] == d.head[n]["t"] and d.base[n].get("s") != d.head[n].get("s"):
+                assert grade[n] in ("binder-names", "universe-names"), n
+        modified = {f[:-len(".lean")].replace("/", ".") for f in
+                    (CASES / "46981" / "tool.changed.txt").read_text().split()
+                    if f.startswith("Mathlib/")}
+        # Not printed otherwise in the recording, which prunes rows that are the same.
+        assert {r["n"] for r in check if r["t"]["g"] == "binder-names" and r["bm"] in modified
+                and (r["n"] not in d.base or d.base[r["n"]]["s"] == d.head[r["n"]]["s"])} == {
+            "EMetricSpace", "MetricSpace", "UniformSpace", "UniformSpace.Core",
+            "UpgradedStandardBorel", "TopologicalSpace.Compacts.mk.congr_simp",
+            "TopologicalSpace.denseSeq.congr_simp"}
+        outside = [r for r in check if r["bm"] not in modified]
+        assert len(outside) == 27 and len({r["bm"] for r in outside}) == 23
+        assert {r["n"] for r in outside if not r["n"].endswith(("congr_simp", "hcongr_2"))} == {
+            "nhdsGE_basis_Ico", "nhdsLE_basis_Ioc"}
+
+    def test_the_lean_tool_sees_no_change(self) -> None:
+        """Names only: nothing. It selects 639 modules: 285 of the 306 modified, the other 21
+        changing named arguments only, and 354 more, 323 in `.olean.private` alone."""
+        tool = json.loads((CASES / "46981" / "tool.delta.json").read_text())
+        assert tool["items"] == []
+        assert tool["counts"] == {"base": 368352, "head": 368352, "removed": 0, "added": 0}
+        assert (CASES / "46981" / "tool.txt").read_text().splitlines()[1] == (
+            "Shape: no API change. No declaration changed (only names, modules and kinds are "
+            "compared).")
+        sel = [ln.split("\t") for ln in
+               (CASES / "46981" / "tool.selection.tsv").read_text().splitlines()]
+        modified = {f[:-len(".lean")].replace("/", ".") for f in
+                    (CASES / "46981" / "tool.changed.txt").read_text().split()
+                    if f.startswith("Mathlib/")}
+        assert len(modified) == 306
+        assert collections.Counter(files for m, _, files in sel if m in modified) == {
+            ".olean, .olean.server, .olean.private": 166, ".olean, .olean.private": 74,
+            ".olean": 30, ".olean, .olean.server": 5, ".olean.private": 10}
+        assert collections.Counter(files for m, _, files in sel if m not in modified) == {
+            ".olean.private": 323, ".olean, .olean.server, .olean.private": 15,
+            ".olean, .olean.private": 14, ".olean": 2}
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        """The docstrings only: 2a compares no statements, and 2b drops the 3, whose `te`
+        differs as well as their `t`."""
+        s = step_run(CASES / "46981" / "46981", "2026-12-05", step)
+        assert {c: len(its) for c, its in s.items.items() if its} == {"doc": 355, "mod-doc": 43}
+        assert s.warnings() == []
+
+
 BODIES_45667 = {
     "Mathlib.Tactic.applyFunTarget", "Mathlib.Tactic.Basify.elimEntryFor?",
     "Mathlib.Tactic.Basify.opsFor", "Mathlib.Tactic.Basify.isAtom", "Lean.MVarId.casesType",
