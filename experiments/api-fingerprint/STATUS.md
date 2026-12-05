@@ -20,8 +20,11 @@ Besides the open questions in `PLAN.md`:
   Its description does not mention #99 or #101.
 * **Posting #46828's and #46853's reports** on their PRs. On each a reviewer asked for one
   (the prototype's on #46828, the new diff on #46853); neither is posted.
-* **Reads of six write-ups**, not yet confirmed: #45667, #45788, #46167, #46196, #46082 and
-  #46981 (`data/case-studies/PR/README.md`). Their proposals are in `PLAN.md`.
+* **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
+  (`data/case-studies/PR/README.md`). Their proposals are in `PLAN.md`.
+* **A note to #46981's author**, on the two theorems that now bind `Y` twice and the three
+  statements that reorder their binders (its write-up, *What the PR does*): whether to post it.
+  Bryan agreed to a draft (2026-12-05); posting needs a yes of its own.
 * **mathlib-ci #99 and #101**: whether to close them now, and with what note. They can be
   closed at any time (2026-11-27); closing and any note need Bryan's yes. Closing #99 bears
   on #83, which `mt` on #99 would replace.
@@ -108,21 +111,19 @@ One subsection per person, and each edits only their own.
 * **Data kept for the checks.** `~/.cache/mathlib-api-fingerprint/` (1.0 GB) holds `semhash`
   builds for v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2, v4.36.0, v4.37.0-rc1 and v4.37.0-rc2, the
   2b dry runs' dumps of all of `Mathlib` (`full-dumps/`), and `base-commit/`, the references
-  for the base from a commit (`DEVELOPING.md`, *Checks*). Four sessions' scratchpads remain.
-  Under `/private/tmp/claude-501/-Users-bryanchen-Documents-lean-mathlib-ci/`: `97956e39…`
-  (#46828: the base's index, the deprecated list, scripts; 98 MB), `4ba67805…` (#46853: its
-  archives in `mcache`, with #46277's head's since, diffs and scripts; 1.0 GB) and
-  `843f1026…` (#46082: its archives in `mcache`, the tool at `0b046cb` and the core dumper
-  built for v4.37.0-rc2, the core dumps of both sides; 0.9 GB). And
+  for the base from a commit (`DEVELOPING.md`, *Checks*). One session's scratchpad remains,
   `/private/tmp/claude-501/s/690330082179/scratchpad/` (#46981: archives in `mcache`, the base
-  view and index in `work89`, which the checker reads, the prototype's full dumps in `out89`,
-  scripts; 1.5 GB). The archives can be downloaded again.
-* **Gone by 2026-12-02**, with their scratchpads: the first olean session's snapshots and
-  `mcache` (the six probed recordings' archives), P5's `mcache44270` and `pair44270`, and step
-  2's full core dumps. So `leanSidesCheck.py recordings` and `leanEngineCheck.py recordings`
-  and `pair44270` need their snapshots made again (`oleanProbe/sides.sh`, `oleanProbe/p5pair.sh`)
-  before they can run; the `small` checks need nothing.
-* **Disk:** 16 GB free on 2026-12-05, after #46981's case study. The laptop has 16 GB of
+  view and index in `work89`, the prototype's full dumps in `out89`, scripts; 1.5 GB). The
+  checker's runs on #46981 read `work89` with `arch-master` (`PLAN.md`, step 4, *Binder names
+  and reorders*); keep both until those steps are done. The archives can be downloaded again.
+* **Gone**, with their scratchpads: the first olean session's snapshots and `mcache` (the six
+  probed recordings' archives), P5's `mcache44270` and `pair44270`, and step 2's full core
+  dumps; and #46828's, #46853's and #46082's archives, with the copy of the tool and the core
+  dumper built for #46082. So `leanSidesCheck.py recordings` and `leanEngineCheck.py
+  recordings` and `pair44270` need their snapshots made again (`oleanProbe/sides.sh`,
+  `oleanProbe/p5pair.sh`) before they can run; the `small` checks need nothing. The tool is
+  built in `.worktrees/api-tool` at `0b046cb`.
+* **Disk:** 18 GB free on 2026-12-05. The laptop has 16 GB of
   memory, and the tool's two imports of `Mathlib` reach about 6 GB, so it pages when other
   programs hold swap; check both before a batch of runs. `~/.cache/mathlib` (0.7 GB) is shared
   with other mathlib work.
