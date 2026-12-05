@@ -88,6 +88,19 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   deprecation of the older name) and perhaps phrase things in terms of those … Let's not build
   all this at once … I think we might end up adding this to the new tool, not the old
   prototype?"): step 4, *Deprecations, then renames*.
+* **Binder names, after #46981** (2026-12-05: Bryan accepted four proposals, "accept 1-4").
+  #46981 renames the binders of 9,599 statements, and its build broke on two named arguments
+  it missed. The work is step 4, *Binder names and reorders*, and step 2's PR.
+  * **Binder names are graded, not erased.** The statements feature reports a renamed binder
+    as a fact, as the checker does. Of the hasher's choices (*Open questions*), this settles
+    binder names only.
+  * **Binder renames are listed one line per renaming**, saying that named arguments change:
+    "9,599 declarations rename their binders, so named arguments to them change: `α` → `X` in
+    8,553, …".
+  * **A reorder whose binders are also renamed reads as a reorder**: the renaming is undone
+    before the reorder test, so that #46981's 3 read as #45083's 4 do.
+  * **Where the tool compares less than the whole API, its shape line says "no change
+    found"**, not "no API change". The headline keeps its note of what was compared.
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -112,7 +125,7 @@ port. Where a choice there is still for Bryan to confirm, it is under *Open ques
 
 ## The steps
 
-As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
+As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
 0. **The renderer's cost in the posting workflow. Done** (2026-11-28; FINDINGS.md, *The
    renderer's cost on hosted runners (step 0)*). The Lean renderer writes the Python's bytes. On
@@ -168,6 +181,11 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
      lean-action requires: the same bytes as Lake writes at v4.35.0-rc3 to v4.37.0-rc2,
      where the package builds and passes `lake test` on the laptop;
    * **a section of its `README.md`** on running it on one's own branch.
+
+   **Not on it yet: the shape line "no change found"** where the tool compares less than the
+   whole API (*Decisions*, 2026-12-05), in place of `shapeLabel`'s "no API change". The Python
+   core on `api-fingerprint/core` takes the same edit, so that `leanRenderCheck.py` still
+   compares byte for byte.
 
    Left as they are: a toolchain or dependency bump stops a run (step 6), and `apidiff run`
    has run only on macOS; the scheduled build builds it on Linux without running it.
@@ -229,6 +247,19 @@ As of 2026-12-03. Each step's evidence is in FINDINGS.md, *Phase 3*.
      the base's side, a constant the head lacks (`unknown`), so the renames that Explain finds
      must be substituted before grading. The dump had the same problem by hash: on #45536, 564
      of 570 deprecated aliases' statements differed only so.
+
+     **Binder names and reorders** (*Decisions*, 2026-12-05), in this order:
+     1. **The checker records each statement's whole renaming. Open.** Today `bn` keeps the
+        first pair of names that differ, anywhere in the term. It is to record each renamed
+        binder of the leading telescope, which named arguments address, and count the others,
+        bound inside the statement or in a definition's value, which no caller names. Checked
+        on #46981, whose grades must not change.
+     2. **The checker reads a reorder under renames as a reorder. Open.** It has no reorder test
+        yet ("Not yet" under *Decisions*). The binders are paired by name first and the rest by
+        position, and the base's statement, renamed and permuted, is compared with the head's.
+        To test on: #46981's 3, and #45083's 4, which rename nothing.
+     3. **Statements' PR lists the renamings**, one line each, from 1, and reads reorders as in
+        2. It waits with that PR on the rest of the hasher's choices.
 5. **The cleanup**, once the new comment replaces the old. What goes: master's dumper
    (`dumpReasonableDecls.lean`), `declsDiff.py`'s name-only section, master's dump artifact,
    and the label. Reading `decls.txt` goes once no open PR's merge base predates mathlib4
@@ -284,11 +315,9 @@ For Bryan:
     changed". The hasher keeps them, and the checker compares a value structurally, so it would
     see them too (not run). One option: erase those applications' line and column. Not
     surveyed: other elaborators that write a position or source text into a term.
-  * **The hasher's erasures against the checker's.** Both ignore `mdata`. The hasher erases
-    binder names; the checker grades them (`binder-names`). They are API: #46981 renames the
-    binders of 9,599 statements, and its build broke on two named arguments it missed. The
-    prototype reports none of them and the checker all of them (`data/case-studies/46981/`).
-    Both number universes in canonical order and erase proofs. The checker compares levels by
+  * **The hasher's erasures against the checker's.** Both ignore `mdata`, number universes in
+    canonical order and erase proofs. Binder names, which the hasher erases, are graded
+    (*Decisions*, 2026-12-05). The checker compares levels by
     `Level.isEquiv`; whether that matches the hasher's `max` taken as a multiset, once renamed,
     is not checked. It compares a cited constant's universe arguments by position, where the
     hasher puts them in that constant's canonical order (`canonicalArgOrders`, from #40964).
@@ -334,13 +363,6 @@ For Bryan:
   * renames that make one substitution in the name listed as one line, so that the cap does
     not hide the rest: on #46082, 100 of 114 put `supportFinset` for `support`, and the cap
     hid the title's own rename, as it hid #46853's title's module.
-  * binders renamed, if graded, listed one line per renaming, saying that named arguments
-    change: "9,599 declarations rename their binders …: `α` → `X` in 8,553, …" (#46981). The
-    checker's `bn` keeps only the first pair, so this needs each declaration's whole map;
-  * a reorder whose binders are also renamed read as a reorder, renamed back before T3r's
-    test, not as T4 or `not-defeq` (#46981's 3);
-  * the tool's "Shape: no API change" when it compares names only: it says more than the
-    headline's "(only names, modules and kinds are compared)" (#46981).
 
 For the maintainers: the label's name, and whether to show the demo to contributors first.
 
