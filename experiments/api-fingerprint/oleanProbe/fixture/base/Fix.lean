@@ -45,8 +45,9 @@ theorem r8 {α : Type} (a : α) : a = a := rfl
 /-- A definition reordered: its type is a reorder, and its value is graded as it is. -/
 def d1 (a : Nat) (b : Int) : Nat := a + b.natAbs
 
-/-- Reordered, and renamed so that a name changes role: `X` → `π` and `α` → `X`. Paired by name,
-`X` goes with `X`: a reorder the test misses. -/
+/-- Reordered, and renamed so that a name moves to a binder of another type: `X` → `π` and
+`α` → `X`. Paired by name, the two `X`s' types differ, so that pair is dropped and the binders are
+paired by type. -/
 theorem r9 {X : Nat → Type} {α : Type} (x : X 0) (a : α) : x = x ∧ a = a := ⟨rfl, rfl⟩
 
 /-- Reordered, and the statement changed: not a reorder. -/
@@ -54,3 +55,13 @@ theorem r10 (a : Nat) (b : Int) : a = a := rfl
 
 /-- Two binders that move and are both renamed, paired by their types. -/
 theorem r11 {α : Type u} {n : Nat} (f : Fin n → α) : f = f := rfl
+
+/-- As `r9`, with a binder brought to the front, which its name pairs: the pair of the two `X`s
+holds the base's `X` back from `π` until it is dropped, so the binders are paired again. -/
+theorem r12 {X : Type} {α : Nat → Type} {b : Bool} (x : X) (y : α 0) :
+    x = x ∧ y = y ∧ b = b := ⟨rfl, rfl, rfl⟩
+
+/-- As `r9`, with the two binders of one type: `X` → `π` and `α` → `X`. The two `X`s' types agree,
+so they stay paired, and the binders that depend on them are left without a pairing that
+works: a reorder the test misses. -/
+theorem r13 {X : Type} {α : Type} (f : X → Nat) (g : α → Bool) : f = f ∧ g = g := ⟨rfl, rfl⟩

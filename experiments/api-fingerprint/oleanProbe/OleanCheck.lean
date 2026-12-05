@@ -18,10 +18,11 @@ head's constant, wherever that now lives. A pair is compared structurally first,
 * `proofs`: equal once every proof is erased as the dumper erases them (an application headed
   by a theorem, or a `fun` whose body is one);
 * `reorder`, for a type: equal by one of those steps once the base's leading binders are put
-  in the head's order. The binders are paired by name, then the rest by type, so a binder that
-  moves can be renamed too, and instance binders, whose names Lean numbers, are paired by their
-  classes. `ro` gives each head binder's position in the base's telescope, and `rg` the step,
-  often `universe-names`, since a binder's auto-bound universe moves with it;
+  in the head's order. The binders are paired by name where their types agree, then the rest by
+  type, so a binder that moves can be renamed too, a name can move to another binder, and
+  instance binders, whose names Lean numbers, are paired by their classes. `ro` gives each head
+  binder's position in the base's telescope, and `rg` the step, often `universe-names`, since a
+  binder's auto-bound universe moves with it;
 * `deps`: equal but for the implicit arguments of constants whose own types changed in the PR,
   each compared by its explicit arguments only: the statement differs only because something
   it applies does, which is reported on its own;
@@ -355,30 +356,54 @@ base binder. By name first: the first base binder of that name not yet paired, l
 hygienic names (`inst✝`), which Lean numbers by position. Then each head binder left, in order,
 takes the first base binder left whose type is its type up to universe levels, its earlier
 binders read as their pairs; else the first base binder left. So two instance binders that swap
-places are paired by their classes, and a binder that moves and is renamed by its type. -/
-def pairBinders (tb th : Array (Name × Expr × BinderInfo)) : Array Nat := Id.run do
+places are paired by their classes, and a binder that moves and is renamed by its type.
+
+Last, the pairs by name are checked by type, up to universe levels and erased proofs, in the
+head's order. The first whose types differ is dropped, and the binders are paired again, until
+none differs. So a name that moves to a binder of another type, as in `{X : Nat → Type}
+{α : Type}` → `{X : Type} {π : Nat → Type}`, does not pair the two `X`s. The check is no
+stricter than the structural steps, so a pairing they find equal loses no pair. -/
+def pairBinders (isThmB isThmH : Name → Bool) (tb th : Array (Name × Expr × BinderInfo)) :
+    Array Nat := Id.run do
   let n := tb.size
   let fvs := binderVars n
   let typesB := (openTypes tb fvs).map dropLevels
+  -- head binder `j`'s type, its earlier binders read as their pairs in `perm`
+  let typeH (perm : Array Nat) (j : Nat) : Expr :=
+    dropLevels (th[j]!.2.1.instantiateRev ((perm.extract 0 j).map (fvs[·]!)))
+  let same (erase : Bool) (i : Nat) (ty : Expr) : Bool :=
+    ((cmp isThmB isThmH erase typesB[i]! ty).run' {} : Bool)
+  -- the rest by type, each head binder in order, given the pairs by name
+  let byType (byName : Array (Option Nat)) : Array Nat := Id.run do
+    let mut used := byName.foldl (init := Array.replicate n false) fun u o =>
+      match o with | some i => u.set! i true | none => u
+    let mut perm : Array Nat := #[]
+    for j in [0:n] do
+      match byName[j]! with
+      | some i => perm := perm.push i
+      | none =>
+        let ty := typeH perm j
+        let left := (List.range n).filter (!used[·]!)
+        let i := (left.find? (same false · ty)).getD (left.headD 0)
+        perm := perm.push i
+        used := used.set! i true
+    return perm
   let mut byName : Array (Option Nat) := Array.replicate n none
-  let mut used := Array.replicate n false
+  let mut taken := Array.replicate n false
   for j in [0:n] do
     let nm := th[j]!.1
     if nm.hasMacroScopes then continue
-    if let some i := (List.range n).find? fun i => !used[i]! && tb[i]!.1 == nm then
+    if let some i := (List.range n).find? fun i => !taken[i]! && tb[i]!.1 == nm then
       byName := byName.set! j (some i)
-      used := used.set! i true
-  let mut perm : Array Nat := #[]
-  for j in [0:n] do
-    match byName[j]! with
-    | some i => perm := perm.push i
-    | none =>
-      let ty := dropLevels (th[j]!.2.1.instantiateRev (perm.map (fvs[·]!)))
-      let left := (List.range n).filter (!used[·]!)
-      let same (i : Nat) := ((cmp (fun _ => false) (fun _ => false) false typesB[i]! ty).run' {} : Bool)
-      let i := (left.find? same).getD (left.headD 0)
-      perm := perm.push i
-      used := used.set! i true
+      taken := taken.set! i true
+  let mut perm := byType byName
+  for _ in [0:n] do
+    let bad := (List.range n).find? fun j => match byName[j]! with
+      | some i => !same true i (typeH perm j)
+      | none => false
+    match bad with
+    | some j => byName := byName.set! j none; perm := byType byName
+    | none => break
   return perm
 
 /-- The base's telescope `tb` with body `body`, its binders put in the head's order (`perm`
@@ -415,16 +440,16 @@ structure Reorder where
   args : Array (Nat × Name × Name)
 
 /-- Step 3a: are the types `eb` and `eh` equal once the base's leading binders are put in the
-head's order? The binders are paired by name, then by type (`pairBinders`). The reordered type
-takes the head's binder names, and then goes through the structural steps, which rename its
-universes in its new canonical order. -/
+head's order? The binders are paired by name where their types agree, then by type
+(`pairBinders`). The reordered type takes the head's binder names, and then goes through the
+structural steps, which rename its universes in its new canonical order. -/
 def reorder (cfg : CheckConfig) (isThmB isThmH : Name → Bool) (lpb lph : List Name)
     (eb eh : Expr) : Option Reorder := do
   let (tb, body) := leading eb
   let (th, _) := leading eh
   guard (tb.size == th.size && tb.size > 1)
   let nh := th.map (·.1)
-  let perm := pairBinders tb th
+  let perm := pairBinders isThmB isThmH tb th
   guard (perm != Array.range tb.size)
   let e ← permute tb body nh perm
   let st := structural cfg isThmB isThmH lpb lph e eh (isType := true)

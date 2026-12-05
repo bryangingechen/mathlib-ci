@@ -37,3 +37,8 @@ theorem r9 {X : Type} {π : Nat → Type} (x : π 0) (a : X) : x = x ∧ a = a :
 theorem r10 (b : Int) (a : Nat) : b = b := rfl
 
 theorem r11 {m : Nat} {X : Type u} (f : Fin m → X) : f = f := rfl
+
+theorem r12 {b : Bool} {π : Type} {X : Nat → Type} (x : π) (y : X 0) :
+    x = x ∧ y = y ∧ b = b := ⟨rfl, rfl, rfl⟩
+
+theorem r13 {X : Type} {π : Type} (f : π → Nat) (g : X → Bool) : f = f ∧ g = g := ⟨rfl, rfl⟩

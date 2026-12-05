@@ -1589,6 +1589,42 @@ in `oleanProbe/results/`: `46981/reorder/`, `45083/reorder/`, `46853/` and `4606
 * **Not run:** #46064's other 47 modules, and #45083's 2 others, whose rows at P1 were all
   `same` (`oleanProbe/results/45083/check.txt`).
 
+### Name pairs checked by type (step 4, binder names, 2)
+
+2026-12-05: the reorder test's pairing, changed so that the fixture's `r9` (*Reorders, renamed or
+not*, above) reads as a reorder. Its base `{X : Nat → Type} {α : Type}` is the head's `{X : Type}
+{π : Nat → Type}`, and the name `X` moved to the binder of the other type. Pairing by name had
+put the two `X`s together, then `π` with `α`: the identity, so the test gave up.
+
+**The change.** Once the binders are paired, by name and then by type, each pair by name is
+checked by its types, up to universe levels and erased proofs, in the head's order. The first
+whose types differ is dropped, and the binders are paired again, until none differs. The
+pairing by type is unchanged. The check is no stricter than the structural steps, which compare
+each binder's type as they compare the rest. So a pairing they find equal loses no pair, and
+every reorder found before is found with the same `ro` and `ba`.
+
+**The fixture**, now 14 rows. `r9` reads as `reorder`, `ro` `[1,0,2,3]`, with `α` → `X` and `X` →
+`π` in `ba`. Two cases are new:
+* `r12` is `r9` with a third binder brought to the front. While the two `X`s are paired by name,
+  the base's `X` is held back from `π`, which takes the next binder left. The test finds it only
+  because the binders are paired again after the pair is dropped: `ro` `[2,0,1,3,4]`.
+* `r13` is `r9` with both binders of one type: `{X α : Type} (f : X → Nat) (g : α → Bool)` →
+  `{X π : Type} (f : π → Nat) (g : X → Bool)`. The two `X`s' types agree, so they stay paired, and
+  the binders whose types mention them cannot be paired. It is still missed: `not-defeq`. Neither
+  names nor types tell such binders apart; a search over the pairings of binders of one type
+  would, as would grading by implication (`PLAN.md`, step 7).
+
+The checker built before the change gives the 12 rows of the other cases as expected, and
+`not-defeq` for `r9` and `r12`. The changed one gives all 14 at v4.36.0-rc1, v4.36.0-rc2,
+v4.37.0-rc1 and v4.37.0-rc2.
+
+**#46981**, run again as in *Reorders, renamed or not*: all 9,663 rows the same as
+`oleanProbe/results/46981/reorder/check.jsonl`, but for the times. 41 s, with a 1.03 GB peak RSS,
+on the laptop with 10 GB of swap in use. #45083, #46853 and #46064 were not run again: their
+heads' `.olean`s would have to be fetched again. Their 7 reorders cannot change, since the
+structural steps find their pairings equal, and another of their rows could become a reorder
+only by being one.
+
 ## Measurements
 
 ### Cost at library scale
