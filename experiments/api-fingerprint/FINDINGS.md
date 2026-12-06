@@ -1673,6 +1673,29 @@ does not (*Each statement's whole renaming*).
   module's `.olean.private`: reading it after the public `.olean` crashed at v4.37.0-rc2 (exit
   139), so `files.lean` reads only what other modules can name. Only #46981 was run.
 
+### What a repository of its own rests on (step 8)
+
+2026-12-05, after Bryan asked whether the tool could move to a repository of its own, with
+GitHub actions for other projects. Read from Lean's and Lake's source: in the toolchains
+installed on the laptop, and at the release tags of those not installed, through GitHub's API.
+
+* **`importModules`'s `arts`**, the files to read a module from, which the base view rests on
+  (*The base view (P5)*), is in v4.22.0 (`ImportArtifacts`, `Lean/Environment.lean`) and not in
+  v4.21.0-rc3. Below v4.22.0, the two sides cannot be read in one process.
+* **Lake's own cache**, `lake cache get` and `put`, is in v4.25.0 and not in v4.24.0. A
+  package's outputs are found by a git revision, under a scope made from the package's name or
+  repository, its toolchain and the platform (`lake cache help get`, v4.37.0-rc2). Its
+  mappings file has one line per build: the input hash, and the content hashes of the outputs
+  (`CacheMap`, `Lake/Config/Cache.lean`). No line names its module, so the base's hashes can
+  be read from it only by computing each module's input hash at the base (IDEAS.md, *Master's
+  index*). Whether Lake does that in a checkout of the base, with nothing fetched, is step 8's
+  second probe.
+* **Only a file in the module system has `.olean.server` and `.olean.private`**: Lake caches
+  them only when the module's header has `module` (`cacheIf? isModule`,
+  `Lake/Build/Module.lean`, v4.37.0-rc2). A file outside it has its `.olean` alone, as the
+  small checks' plain project does (*Reading both sides (step 2, commit 2)*). The index writes
+  `-` for a file a module lacks.
+
 ## Measurements
 
 ### Cost at library scale

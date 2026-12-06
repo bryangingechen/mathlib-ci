@@ -114,6 +114,11 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   separate doc"): as a Mathlib linter, in `IDEAS.md`. On #46981 a check against the base would
   have found the two `Y`s and nothing else (FINDINGS.md, *Binders that share a name*), but
   only a linter sees declarations new in a PR.
+* **A repository of its own is probed before it is decided** (2026-12-05: "let's add this
+  first to PLAN.md, then let's start on the probes"). After talking it over, Bryan and adomani
+  lean towards moving the tool out of mathlib-ci into a repository of its own, with GitHub
+  actions for mathlib4, projects downstream of it and Lean projects in general (*Open
+  questions*). The probes are step 8.
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -302,10 +307,61 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
    * **Cost:** not measured. The same kind of work as the `isDefEq` grading, once per changed
      statement, with instance synthesis under a heartbeat limit; the P1 checker graded #45526's
      388 statements in 7.9–13.6 s on hosted runners.
+8. **A repository of its own, with GitHub actions.** Not decided (*Open questions*); its probes
+   come first (*Decisions*, 2026-12-05). The package would leave mathlib-ci with its tests and
+   the renderer's release (step 0). One action would build the tool at the project's toolchain
+   and write the delta in the project's CI job; another would render it, with a prebuilt binary
+   at a toolchain of its own, for a trusted workflow to post. mathlib4's glue would stay in
+   mathlib-ci: `updateDeclsDiffSection.py`, and the fallback to the dumps.
+   * **What is Mathlib's alone:** the base from Cache's archives (`ApiDiff/Commit.lean`, with
+     Cache's generation and its 22 package roots, and the profile's URL); translations, and
+     Batteries' aliases for `al`, which need those projects' types (step 4), and which a
+     repository that cannot depend on Mathlib must read some other way; and the comment's
+     section. The other features read only Lean's own data.
+   * **The base, from one of three sources**, each giving the base's files for the modules
+     that differ: Cache's archives, as now; Lake's own cache, by the base's revision; or a
+     build of the base (`--base-dir`), in a second worktree that shares the dependencies and
+     starts from the head's build. A project downstream of Mathlib takes Mathlib's modules
+     from Cache, the same on both sides, and its own from Lake's cache or a build.
+   * **Dependency bumps** are routine downstream. On one toolchain, the index could list the
+     dependencies' modules too, with the base's from their caches, since `arts` takes any
+     module, and compare only the roots' declarations. That would also catch the names a PR
+     moves to a dependency (*Backlog*, names). A toolchain bump is step 6's.
+   * **Toolchains:** the action builds the tool at the project's toolchain, cached by the
+     tool's version and the toolchain. Its main branch would follow Mathlib's toolchain, with a
+     release frozen for each older one, as Batteries does, rather than more workarounds in
+     `ApiDiff/Compat.lean`. Where it does not build, the action says so and exits 0. Nothing
+     below v4.22.0 can be served (FINDINGS.md, *What a repository of its own rests on*).
+   * **The probes:**
+     1. **A project outside the module system on a dependency in it**, as a project
+        downstream of Mathlib is, and one that mixes both. Not started. A plain project alone
+        is done: the small checks read both sides of one (FINDINGS.md, *Reading both sides
+        (step 2, commit 2)*).
+     2. **The base from Lake's cache**, and whether `lake cache get --mappings-only` in a
+        checkout of the base gives its hashes with nothing fetched where they match the
+        head's. Not started.
+     3. **A public project downstream of Mathlib on hosted runners:** time and memory, from a
+        `ci-dev/…` branch. Not started.
+     4. **The tool built at older toolchains**, v4.28.0 to v4.34.1: what breaks, and what it
+        would take to bridge. Not started.
 
 ## Open questions
 
 For Bryan:
+* **A repository of its own** (step 8), for Bryan and adomani: whether the tool moves, and
+  whether before #107 is ready, since #107 puts it in mathlib-ci. Also to settle:
+  * which organisation hosts it, who releases it, and how mathlib4's pin on it moves, since
+    `update_dependencies.yml` moves only mathlib-ci's;
+  * the trust split for every project: under `pull_request` a PR from a fork gets a read-only
+    token, so an action that also posts serves only PRs from the repository itself. The step
+    summary needs no permission;
+  * which two commits a PR compares: under `pull_request`, `actions/checkout` takes the merge
+    commit at depth 1, where mathlib4 takes the head and its merge base, which needs history;
+  * memory: two imports of `Mathlib` take about 6 GB. A public repository's runner has 16 GB,
+    and a private one's default runner is smaller (its size not checked);
+  * a default profile, from the root package's libraries, for a project that has none;
+  * the delta's schema, which becomes a contract between the tool's versions once other
+    projects use it.
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
 * **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
   would take them in; and whether it lands before the hasher's choices are gone over, since it
