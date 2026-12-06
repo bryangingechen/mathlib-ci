@@ -245,8 +245,8 @@ declaration's `selectionRange` (its `declId`) sits strictly inside its `range`. 
 hand-written declaration get one syntax for both too: a structure's constructor and fields
 (`Lean.Elab.Structure`), and what `infixl`, `notation` or `macro` define. Both dumpers give a
 constructor or field its structure's `g`. A first-class
-`generatedBy` extension in mathlib would replace the heuristic (`PLAN.md`, *Backlog, by
-feature*).
+`generatedBy` extension in mathlib would replace the heuristic (`IDEAS.md`, *Provenance for
+generated declarations, in Mathlib*).
 
 `@[to_dual none]` and `@[to_dual self (reorder := …)]` add no declaration that the dump lists:
 `none` gives its translation an internal name (`…._to_dual_1`). They are pure metadata, and the

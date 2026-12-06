@@ -102,6 +102,10 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
     before the reorder test, so that #46981's 3 read as #45083's 4 do.
   * **Where the tool compares less than the whole API, its shape line says "no change
     found"**, not "no API change". The headline keeps its note of what was compared.
+* **What the tool can work around goes in `IDEAS.md`, not in this plan** (2026-12-05, after
+  asking where the line was: "since we're aiming to get a minimal working version of the tool
+  done quickly, we should put things in IDEAS.md if they can be worked around reasonably").
+  This plan keeps what the tool needs from outside it.
 * **Binders that share a name are checked outside the tool** (2026-12-05, after the scan of
   `Mathlib` for them: "As this is something which will live outside the tool, let's put it in a
   separate doc"): as a Mathlib linter, in `IDEAS.md`. On #46981 a check against the base would
@@ -275,11 +279,6 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
    (`dumpReasonableDecls.lean`), `declsDiff.py`'s name-only section, master's dump artifact,
    and the label. Reading `decls.txt` goes once no open PR's merge base predates mathlib4
    #45710 (2026-11-11); master's artifacts are kept 90 days, so around 2027-02-09.
-   **Proposed, not decided:** retire mathlib4's olean report as well (`olean_report.yaml`,
-   `olean_report_wf_run.yaml`, and this repository's `scripts/pr_summary/olean_diff.py`). By
-   2026-11-17 it had been used on two PRs since it landed on 2026-04-28, and compared neither;
-   its known bug is not being fixed. mathlib4's PR first, then this repository's, so that no pin move
-   breaks the command in between.
 6. **The bump path**, built after the rest. On a toolchain bump the head's Lean cannot read the
    base's oleans, and `apidiff run` refuses such a base. The plan: a worker at the base's
    toolchain imports the base, and sends a hash for each declaration, then the terms whose hash
@@ -313,6 +312,8 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
 For Bryan:
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
+* **Whether Cache's index for master goes in `IDEAS.md`** (step 1), now that the plan keeps
+  only what the tool cannot reasonably work around (*Decisions*, 2026-12-05).
 * **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
   would take them in; and whether it lands before the hasher's choices are gone over, since it
   makes none of them.
@@ -422,8 +423,6 @@ planned.
     projection's identifier as selection range (705 of 3,036 in #46196's modules). Proposed:
     also generated when a one-line selection range is shorter than the name's last component;
     check on all of `Mathlib` first;
-  * first-class provenance in Mathlib, a `generatedBy` extension, in place of the heuristic by
-    declaration range (a change to Mathlib);
   * generated copies folded in the docstring and proof classes too.
 * **Translations:**
   * `@[to_fun]` copies tied to their source (#45735);

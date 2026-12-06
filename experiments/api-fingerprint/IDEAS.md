@@ -1,8 +1,9 @@
 # Ideas outside the tool
 
-Improvements to Mathlib, Lean or their tooling that this work turned up, and that the tool will
-not make. Each says what it is, why, where its evidence is, and where it would go. None is
-planned: the tool's plan is `PLAN.md`, and what waits on whom is in `STATUS.md`.
+Improvements to Mathlib, Lean or their tooling that this work turned up, and that the tool can
+do without or work around reasonably (`PLAN.md`, *Decisions*, 2026-12-05). What the tool needs
+from outside it stays in `PLAN.md`. Each idea says what it is, why, how the tool does without
+it, and where it would go. None is planned, and what waits on whom is in `STATUS.md`.
 
 ## A linter for binders that share a name
 
@@ -20,6 +21,8 @@ section's. Names with macro scopes, such as `inst✝`, are left out.
 **Evidence:** `FINDINGS.md`, *Binders that share a name*. 107 declarations written in `Mathlib`
 at #46981's head share a name, and the five read are slips, such as `Nat.ModEq.of_div`'s three
 `ha`s. They are the rows marked `decl` in `oleanProbe/results/46981/dupbinders/written.tsv`.
+
+**Without it:** the tool does not check this.
 
 **Where:** a Mathlib linter, beside those that `Mathlib/Tactic/Linter/DeclType.lean` bundles,
 which act on declaration types.
@@ -45,3 +48,32 @@ name each component `X`, as in `whiskeringLeft₃ObjObjObj_obj_map_app_app`.
 Each attribute could give the binders it adds names its source does not use. For `reassoc`,
 renaming them breaks no named argument, for the reason above, since they come last. For
 `simps`, which binder is the later one is not checked.
+
+**Without it:** the tool does not check this.
+
+## Provenance for generated declarations, in Mathlib
+
+**What:** a `generatedBy` extension in Mathlib that records, for each declaration an attribute
+makes, which attribute made it and from what.
+
+**Why:** the tool tells what an attribute made from what a person wrote by declaration ranges
+(`DESIGN.md`, *Provenance*). That is a heuristic. `@[simps]` lemmas from a projection list
+read as written (`PLAN.md`, *Backlog*, generated), and what `infixl`, `notation` or `macro`
+define reads as generated.
+
+**Without it:** the heuristic, with the fix for `@[simps]` proposed in `PLAN.md`, *Backlog*,
+generated.
+
+**Where:** in each Mathlib attribute that adds declarations: `to_additive` and `to_dual`
+through `Translate`, `simps`, `reassoc`.
+
+## Retiring mathlib4's olean report
+
+**What:** remove mathlib4's olean report (`olean_report.yaml`, `olean_report_wf_run.yaml`) and
+this repository's `scripts/pr_summary/olean_diff.py`. mathlib4's PR first, then this
+repository's, so that no pin move breaks the command in between.
+
+**Why:** by 2026-11-17 it had been used on two PRs since it landed on 2026-04-28, and compared
+neither, and its known bug is not being fixed.
+
+**Without it:** nothing to work around: the tool does not use it.
