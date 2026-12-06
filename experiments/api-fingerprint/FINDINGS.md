@@ -1526,8 +1526,8 @@ value. No caller names them. Together they replace `bn`, the first pair that dif
 * **The renaming shows the clash of the two `Y`s.** `HasOpenLowerSections.comp` has `[[0, "α",
   "X"], [1, "β", "Y"], [4, "γ", "Y"]]`, and `HasOpenLowerSectionsOn.comp` the same with 5 for 4:
   two binders renamed to one name. No other statement has that. A clash with a binder whose
-  name did not change is not in `ba`; the check of the head alone (`PLAN.md`, *Backlog*,
-  statements) would see both kinds.
+  name did not change is not in `ba`; the check of the head alone (`IDEAS.md`, *A linter for
+  binders that share a name*) would see both kinds.
 * **Not tried on other recordings.** Their base views are gone (`STATUS.md`, *Environment*).
   A term graded past the structural steps records neither field, since its binders need not
   line up by position: #46981's 3 reorders have none.

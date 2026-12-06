@@ -29,6 +29,7 @@ Each kind of information has one home. Start with `PLAN.md`, then `STATUS.md`.
 | `DEVELOPING.md` | **how to work on it**: the tool's checks, the prototype's tests, recording a fixture, running a case study, gotchas |
 | `.claude/CLAUDE.md`, at the repository root | **the rules** for working here: who works on it, commits, and what goes in which of these docs |
 | `HISTORY.md` | **the plans before this one**: the rollout, #99, #101, the Python architecture and PR 0, and why they gave way |
+| `IDEAS.md` | **improvements outside the tool** that this work turned up, for Mathlib, Lean or their tooling: what each is, why, its evidence and where it would go. Not a plan: none of it is scheduled |
 | `data/case-studies/PR/README.md` | each case study's write-up |
 
 ## Files

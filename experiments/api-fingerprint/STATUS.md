@@ -27,6 +27,8 @@ Besides the open questions in `PLAN.md`:
   statements that reorder their binders (its write-up, *What the PR does*): whether to post the
   draft shown to Bryan on 2026-12-05. The PR's third commit, `49a3b6f6bf8c` ("fix"), fixes the
   two named arguments in `Counterexamples` and neither of those.
+* **The linter for binders that share a name** (`IDEAS.md`): whether to draft it on a local
+  mathlib4 branch, with the 107 declarations it would flag fixed.
 * **#46981's scratchpad** (`/private/tmp/claude-501/s/690330082179/scratchpad/`, 1.5 GB):
   whether it can go, now that the checker's steps on #46981 are done (*Environment*).
   `apidiff run --base-commit` makes its base view again; `arch-master`'s build stays.
