@@ -122,6 +122,10 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   make a plan for putting the new tool in a new repo"), with GitHub actions for mathlib4,
   projects downstream of it and Lean projects in general. Bryan and adomani had leaned that
   way after talking it over, and asked for the probes first (2026-12-05). The plan is step 8.
+* **The tool's repository holds only the tool in Lean**, with the actions that run it
+  (2026-12-06: "I'd like the new repo just to contain work on the new tooling written in
+  Lean"). The Python stays in mathlib-ci: the prototype, the Python core of PR 1, #101's
+  comparator, and the checks that compare the tool with them (step 8, 9).
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -359,10 +363,11 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    2. **Its CI, and its first tag, for local runs** (*Decisions*, 2026-12-03).
       `test_apidiff.yml` comes along: it builds the tool at mathlib4 master's toolchain every
       week and on each change, and runs `lake test`. The small checks' projects become the
-      repository's own end-to-end tests, which need no Python core: `leanEngineCheck.py small`'s
-      two, which reach every class names has, with the deltas the Python core writes byte for
-      byte today committed as the expected output; and `leanSidesCheck.py small`'s three, with
-      their selections and refusals. The README's section on running the tool on one's own
+      repository's own end-to-end tests, with a test driver in Lean, as `render-test` is, and no
+      Python: `leanEngineCheck.py small`'s two, which reach every class names has, with the
+      deltas the tool writes, the Python core's bytes today, committed as the expected output;
+      and `leanSidesCheck.py small`'s three, with their selections and refusals. The checks
+      themselves stay here (9). The README's section on running the tool on one's own
       branch says where to clone it. The first tag, `v0.1.0`, holds #107's content, and #107
       then closes with a note that points to it.
    3. **Older toolchains:** probe 4's two rewrites and its bridge. The CI builds the tool at
