@@ -433,9 +433,15 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 For Bryan:
 * **The move** (step 8), for Bryan and adomani: its proposals, 1 to 9. They settle the trust
   split (6 and 7), which two commits a PR compares (6), a default profile (5), the delta's
-  schema (7) and probe 4's bridge (3). Still open: how mathlib4's pin on the actions moves, by
-  Dependabot's monthly update of mathlib4's actions, if the repository tags its releases (not
-  checked), or by `update_dependencies.yml`, which moves only mathlib-ci's today.
+  schema (7) and probe 4's bridge (3). Still open: **which release of apidiff mathlib4 runs,
+  and what moves it.** mathlib4's workflows name each outside action by a commit (`uses:
+  OWNER/REPO/PATH@SHA`), so a new release reaches mathlib4 only when that commit is moved: by
+  hand; by Dependabot's monthly update of mathlib4's actions, if the repository tags its
+  releases (not checked); or by `update_dependencies.yml`, which runs daily and moves only
+  mathlib-ci's commit today. It matters most on a toolchain bump. The action builds the pinned
+  release at mathlib4's new toolchain, and where it does not build, the comment is left out
+  until the commit moves. Which release a project runs is separate from the toolchain it is
+  built at (3).
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
 * **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
   would take them in; and whether it lands before the hasher's choices are gone over, since it
