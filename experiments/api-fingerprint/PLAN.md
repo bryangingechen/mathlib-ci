@@ -74,8 +74,11 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
 * **No cap on the modules checked** (2026-11-27). A wide PR is checked in full; how the comment
   shows a huge diff is for the rendering to solve.
 * **The bump path is planned, and not built now** (2026-11-27): step 6.
-* **2b's hasher branch is kept**, for the bump path and related tooling, and mathlib-ci #99 and
-  #101 can be closed at any time (2026-11-27).
+* **2b's hasher branch is kept**, for the bump path and related tooling (2026-11-27).
+* **mathlib-ci #99, #101 and #107 close** (2026-12-06: "We can close #107 and the other
+  mathlib-ci PRs I think. We'll open new PRs for the integration if necessary"). The tool
+  replaces #99's dump and #101's comparator, and #107's content goes to the tool's repository
+  (step 8, 2).
 * **Unsafe constants are kept** by the checker, though the dumper skipped them (2026-11-27).
 * **Statements' PR waits** until the hasher's choices have been gone over with Bryan
   (2026-12-02, after #46828: "let's make sure we have an item to go over this (and other
@@ -125,6 +128,10 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   apidiff for now", after other names were suggested). Bryan and adomani had leaned towards
   the move after talking it over, and asked for the probes first (2026-12-05). The plan is
   step 8.
+* **Bryan makes the repository and releases from it** (2026-12-06: "I'll create the repo and
+  I'll take care of releasing (possibly with some scripts that can be triggered by CI)").
+* **Runner resources are for outside users to judge** (2026-12-06: "We can leave worrying about
+  runner resources to any outside users themselves").
 * **The tool's repository holds only the tool in Lean**, with the actions that run it
   (2026-12-06: "I'd like the new repo just to contain work on the new tooling written in
   Lean"). The Python stays in mathlib-ci: the prototype, the Python core of PR 1, #101's
@@ -356,11 +363,11 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
      moves to a dependency (*Backlog*, names). A toolchain bump is step 6's.
 
    **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
-   once 6 and 7 are done. Every step is **Proposed** (2026-12-06), until Bryan or adomani
-   agrees, and none is started.
-   1. **The repository**, `leanprover-community/apidiff` (*Decisions*), made by whoever can
-      in the organisation, with Bryan and adomani as its maintainers and mathlib-ci's licence,
-      Apache 2.0. Its history is `api-fingerprint/tool`'s commits that touch the package,
+   once 6 and 7 are done. Each is **Proposed** (2026-12-06) until Bryan or adomani agrees,
+   except where it cites *Decisions*. None is started.
+   1. **The repository**, `leanprover-community/apidiff`, which Bryan makes and releases from
+      (*Decisions*), with Bryan and adomani as its maintainers and mathlib-ci's licence, Apache
+      2.0. Its history is `api-fingerprint/tool`'s commits that touch the package,
       `319518b` among them, with the package moved to the root (`git filter-repo
       --subdirectory-filter`).
    2. **Its CI, and its first tag, for local runs** (*Decisions*, 2026-12-03).
@@ -371,13 +378,22 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
       deltas the tool writes, the Python core's bytes today, committed as the expected output;
       and `leanSidesCheck.py small`'s three, with their selections and refusals. The checks
       themselves stay here (9). The README's section on running the tool on one's own
-      branch says where to clone it. The first tag, `v0.1.0`, holds #107's content, and #107
-      then closes with a note that points to it.
+      branch says where to clone it. The first tag, `v0.1.0`, holds #107's content; #107
+      closes (*Decisions*).
    3. **Older toolchains:** probe 4's two rewrites and its bridge. The CI builds the tool at
       v4.28.0 and v4.33.0 beside master's toolchain, and runs the end-to-end tests at each. The
       main branch follows Mathlib's toolchain, and keeps a bridge in `ApiDiff/Compat.lean`
       wherever one is cheap; below that, a frozen release for an older toolchain, if a project
-      asks for one.
+      asks for one. Each release lists the toolchains its CI built it at. At a newer one it may
+      not build, and the action then says so and exits 0 until a release that does.
+
+      **A project's Mathlib matters through its toolchain alone**, since the tool requires no
+      package and reads the project's oleans when it runs. By mathlib4's `lean-toolchain`,
+      v4.28.0 is master's from 2026-01-26, v4.33.0-rc2 from 2026-08-03, and v4.22.0, below
+      which nothing can be served, from 2025-07-01. Two things follow Mathlib's own version:
+      Cache's scheme, whose generation (5) and package roots `ApiDiff/Commit.lean` copies, and
+      which only mathlib4's own PRs use, against a recent base; and the entries of translations
+      (step 4), whose types change between versions (#44270).
    4. **The base from a build, in the tool:** `apidiff run --base-build REV` does what
       `repoProbe/downstream.py` does, so that a local run on any project has it too. It makes a
       worktree of the head's clone at REV, links its packages to the head's, copies the head's
@@ -417,16 +433,9 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 For Bryan:
 * **The move** (step 8), for Bryan and adomani: its proposals, 1 to 9. They settle the trust
   split (6 and 7), which two commits a PR compares (6), a default profile (5), the delta's
-  schema (7) and probe 4's bridge (3). Still open:
-  * who makes the repository and releases from it;
-  * #107: whether it closes once the new repository's first tag is out, as proposed, or is
-    merged into mathlib-ci first;
-  * how mathlib4's pin on the actions moves: by Dependabot's monthly update of mathlib4's
-    actions, if the repository tags its releases (not checked), or by `update_dependencies.yml`,
-    which moves only mathlib-ci's today;
-  * memory, with no proposal yet: two imports of `Mathlib` take about 6 GB, and Carleson's
-    peaked at 7.6 GB on hosted runners (probe 3). A public repository's runner has 16 GB, and a
-    private one's default runner is smaller (its size not checked).
+  schema (7) and probe 4's bridge (3). Still open: how mathlib4's pin on the actions moves, by
+  Dependabot's monthly update of mathlib4's actions, if the repository tags its releases (not
+  checked), or by `update_dependencies.yml`, which moves only mathlib-ci's today.
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
 * **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
   would take them in; and whether it lands before the hasher's choices are gone over, since it

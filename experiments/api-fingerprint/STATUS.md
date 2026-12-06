@@ -18,9 +18,10 @@ log.
 ## Waiting on Bryan
 
 Besides the open questions in `PLAN.md`:
-* **Two pushes:** `319518b`, the shape line "no change found", to #107's branch, and `7266d60`
-  to `api-fingerprint/core` on the fork. Whether #107 closes with the move is in `PLAN.md`
-  (*Open questions*); its description does not mention #99 or #101.
+* **The tool's repository**, `leanprover-community/apidiff`: Bryan makes it (`PLAN.md`, step
+  8, 1). `319518b`, the shape line "no change found", unpushed, goes there with the tool's
+  history.
+* **A push:** `7266d60` to `api-fingerprint/core` on the fork.
 * **Posting #46828's and #46853's reports** on their PRs. On each a reviewer asked for one
   (the prototype's on #46828, the new diff on #46853); neither is posted.
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
@@ -34,9 +35,9 @@ Besides the open questions in `PLAN.md`:
 * **#46981's scratchpad** (`/private/tmp/claude-501/s/690330082179/scratchpad/`, 1.5 GB):
   whether it can go, now that the checker's steps on #46981 are done (*Environment*).
   `apidiff run --base-commit` makes its base view again; `arch-master`'s build stays.
-* **mathlib-ci #99 and #101**: whether to close them now, and with what note. They can be
-  closed at any time (2026-11-27); closing and any note need Bryan's yes. Closing #99 bears
-  on #83, which `mt` on #99 would replace.
+* **Closing mathlib-ci #99, #101 and #107** (`PLAN.md`, *Decisions*, 2026-12-06): the note on
+  each waits on Bryan's yes. Closing #99 bears on kim-em's #83, which `mt` on #99 would have
+  replaced.
 * **Branches that can go**, each on Bryan's yes: `ci-dev/api-arch-probe`, to be deleted once
   Bryan agrees; `ci-dev/api-render-timing`, which no decision keeps; the local
   `api-fingerprint/dumper-full` and `ci-dev/api-comparator-timing`; mathlib4's four dry-run
