@@ -8,9 +8,9 @@ log.
 ## Now (2026-12-06)
 
 * **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built. Its PR to mathlib-ci
-  for local runs is open as a draft, #107 (2026-12-03; `PLAN.md`, step 2). Step 8, a
-  repository of its own, has its four probes done (2026-12-06); whether the tool moves is open
-  (`PLAN.md`, *Open questions*).
+  for local runs is open as a draft, #107 (2026-12-03; `PLAN.md`, step 2). Step 8's four
+  probes are done, and Bryan decided that the tool moves to a repository of its own
+  (2026-12-06); the move's steps are proposed (`PLAN.md`, step 8).
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01),
   #46853 (2026-12-02), #46082 (2026-12-03) and #46981 (2026-12-05), all open PRs from forks;
   #46981 with the olean checker too (`data/case-studies/`).
@@ -18,10 +18,9 @@ log.
 ## Waiting on Bryan
 
 Besides the open questions in `PLAN.md`:
-* **mathlib-ci #107**, the tool's PR (`PLAN.md`, step 2): when to mark it ready for review,
-  which step 8's question bears on (`PLAN.md`, *Open questions*).
-  Its description does not mention #99 or #101. And whether to push `319518b`, the shape line
-  "no change found", to it, with `7266d60` to `api-fingerprint/core` on the fork.
+* **Two pushes:** `319518b`, the shape line "no change found", to #107's branch, and `7266d60`
+  to `api-fingerprint/core` on the fork. Whether #107 closes with the move is in `PLAN.md`
+  (*Open questions*); its description does not mention #99 or #101.
 * **Posting #46828's and #46853's reports** on their PRs. On each a reviewer asked for one
   (the prototype's on #46828, the new diff on #46853); neither is posted.
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082

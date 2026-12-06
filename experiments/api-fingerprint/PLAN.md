@@ -29,9 +29,12 @@ What Bryan asked of it:
   and those archives, in one process. It explains and compares, and writes the delta:
   untrusted data, as the dump is today.
 * **In the posting workflow**, which is trusted and edits the comment, `apidiff-render`, a
-  binary that mathlib-ci builds, renders the delta as Markdown.
+  binary from the tool's repository, renders the delta as Markdown.
 * **Locally**, the same command in a project checkout gets the base from Cache's archives in
   the same way, or reads a base's build directory, and prints text.
+* **In other projects' CI**, the same two stages run from the tool's GitHub actions, with the
+  base built in a worktree from the head's build.
+* **Where it lives:** a repository of its own (step 8). mathlib4's glue stays in mathlib-ci.
 
 ## Decisions
 
@@ -80,10 +83,11 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   The agenda is under *Open questions*.
 * **Grading statements by implication is a future item** (2026-12-02, after #46853: "Let's
   just add this to the list of future items for now"): step 7.
-* **The tool's PR to mathlib-ci comes next, for local runs, before the wiring** (2026-12-03,
-  after asking whether users could run the tool on their own PRs once it is in mathlib-ci:
-  "Let's add this to the plan"). A local run must build the base first today, so the tool
-  first learns to get the base without an index: step 2.
+* **The tool serves local runs before the wiring** (2026-12-03, after asking whether users
+  could run the tool on their own PRs once it is in mathlib-ci: "Let's add this to the plan").
+  A local run had to build the base first, so the tool first learned to get the base without
+  an index: step 2, whose PR to mathlib-ci is #107. What becomes of #107 with the move is
+  under step 8.
 * **Renames, and a comment phrased by them, are planned in the tool, not the prototype**
   (2026-12-03, after feedback on #46082's posted comment that *older deprecations re-pointed*
   was unclear: "detect obvious renames (new name with the same body as an older name +
@@ -114,11 +118,10 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   separate doc"): as a Mathlib linter, in `IDEAS.md`. On #46981 a check against the base would
   have found the two `Y`s and nothing else (FINDINGS.md, *Binders that share a name*), but
   only a linter sees declarations new in a PR.
-* **A repository of its own is probed before it is decided** (2026-12-05: "let's add this
-  first to PLAN.md, then let's start on the probes"). After talking it over, Bryan and adomani
-  lean towards moving the tool out of mathlib-ci into a repository of its own, with GitHub
-  actions for mathlib4, projects downstream of it and Lean projects in general (*Open
-  questions*). The probes are step 8.
+* **The tool moves to a repository of its own** (2026-12-06, after step 8's probes: "let's
+  make a plan for putting the new tool in a new repo"), with GitHub actions for mathlib4,
+  projects downstream of it and Lean projects in general. Bryan and adomani had leaned that
+  way after talking it over, and asked for the probes first (2026-12-05). The plan is step 8.
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -150,10 +153,11 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    hosted runners it renders a 114 MB delta in 1.2–1.5 s, from a 7.1 MB binary (2.0 MB
    gzipped) that links only glibc and builds reproducibly. A release asset of that size
    downloads in a quarter of a second; a toolchain takes 14–19 s, cached or not.
-   **Proposed, and left by Bryan for later:** mathlib-ci publishes the renderer as a release
-   asset, built by its own workflow from a tagged commit. The posting workflow downloads it and
-   checks its sha256, recorded beside the mathlib-ci commit that `get-mathlib-ci` pins. If the
-   download fails, it builds from the pinned source, in 17–23 s.
+   **Proposed, and left by Bryan for later:** the tool's repository (step 8) publishes the
+   renderer as a release asset, built by its own workflow from a tagged commit. The `render`
+   action downloads it and checks its sha256, which the caller pins beside the action's commit.
+   If the download fails, it builds from source, in 17–23 s, which is all it does at first
+   (step 8, 7).
 1. **The base without an index. Built** for local runs in step 2's PR, as `apidiff run
    --base-commit`; the wiring uses it too (*Decisions*, 2026-12-05). The base's archive names
    are computed from the base's source as Cache computes them, and every archive whose name
@@ -176,8 +180,9 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    declarations, since deprecations are not ported yet (step 4).
 
    **Its PR to mathlib-ci, for local runs**, before any wiring (*Decisions*, 2026-12-03):
-   **open as a draft, mathlib-ci #107** (2026-12-03), from `api-fingerprint/tool`. It carries
-   the tool with:
+   **open as a draft, mathlib-ci #107** (2026-12-03), from `api-fingerprint/tool`. With the
+   move, its content becomes the tool's repository's first tag (step 8, 2). It carries the tool
+   with:
    * **the base without an index:** `apidiff run --base-commit REV` gets the base itself, by
      step 1's route, from the base's source in git, without switching the checkout. On
      #46853 the index it makes, its selection and its delta are those of the base's own build;
@@ -196,28 +201,28 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
      pushed. The Python core took the same edit (`7266d60` on `api-fingerprint/core`), and
      `leanRenderCheck.py` still finds the two byte for byte the same, 327 of 327.
 
-   Left as they are: a toolchain or dependency bump stops a run (step 6), and `apidiff run`
-   has run only on macOS; the scheduled build builds it on Linux without running it.
+   Left as they are: a toolchain or dependency bump stops a run (step 6). `apidiff run` has
+   run on macOS, and on Linux on hosted runners in step 8's probe 3.
 3. **The wiring**, the first visible step. Not started. mathlib4's `post_steps` runs the tool
-   after the head's `cache get`, and the posting workflow renders the new comment when the
-   label is set, and always exits 0. It gets the base as step 1 says, and needs the
-   renderer's release (step 0). It times the tool on hosted runners, and adds a weekly build of
-   the package on mathlib4's master, since the package is built with the checkout's toolchain.
+   through its `run` action (step 8, 6) after the head's `cache get`, and the posting workflow
+   renders the new comment through its `render` action (step 8, 7) when the label is set, and
+   always exits 0. It gets the base as step 1 says. It times the tool on hosted runners. The
+   weekly build at mathlib4 master's toolchain is the tool's repository's (step 8, 2).
 
    **Proposed** (2026-12-03, from Bryan's question whether the tool could replace the
    Lean-aware diff's backend with nothing visible changed): a first wiring PR that changes
    nothing in the comment. `post_steps` runs the tool beside the dumper, with the base
    without an index (step 1). The posting workflow renders today's `+NAME`/`-NAME` list from
    the tool's names, through `declsDiff.py`'s own `render_override`, so that the bytes are the
-   same by construction and step 0's release can wait. It falls back to the dumps where the
+   same by construction and the `render` action can wait. It falls back to the dumps where the
    tool stops (step 6) or fails to build, and writes any difference between the two to the step
    summary. It would bring the timings on hosted runners from live PRs, and would retire
    nothing while bumps fall back.
-4. **One PR per feature:** deprecations; attributes; docs; modifiers with generated;
-   translations; statements. Each ports the prototype's behaviour (`DESIGN.md`) and is checked
-   against it, against #101's branch for the classes it has, and against the Python core where
-   that has them (names only). `ARCHITECTURE.md`, *Where the earlier code goes*, maps each
-   function to its feature.
+4. **One PR per feature**, to the tool's repository once it exists (step 8): deprecations;
+   attributes; docs; modifiers with generated; translations; statements. Each ports the
+   prototype's behaviour (`DESIGN.md`) and is checked against it, against #101's branch for
+   the classes it has, and against the Python core where that has them (names only).
+   `ARCHITECTURE.md`, *Where the earlier code goes*, maps each function to its feature.
    * **Deprecations, then renames** (*Decisions*, 2026-12-03). The port first, checked against
      the prototype as the others are. Then, in a PR of its own, since it changes the output, a
      deprecation that is a plain rename reads as one: *renamed*, "`old` → `new`", in place of
@@ -307,85 +312,113 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    * **Cost:** not measured. The same kind of work as the `isDefEq` grading, once per changed
      statement, with instance synthesis under a heartbeat limit; the P1 checker graded #45526's
      388 statements in 7.9–13.6 s on hosted runners.
-8. **A repository of its own, with GitHub actions.** Not decided (*Open questions*). Its four
-   probes, which were to come first (*Decisions*, 2026-12-05), are done (2026-12-06). The
-   package would leave mathlib-ci with its tests and the renderer's release (step 0). One action
-   would build the tool at the project's toolchain and write the delta in the project's CI job;
-   another would render it, with a prebuilt binary at a toolchain of its own, for a trusted
-   workflow to post. mathlib4's glue would stay in mathlib-ci: `updateDeclsDiffSection.py`, and
-   the fallback to the dumps.
+8. **A repository of its own, with GitHub actions. Decided** (2026-12-06, *Decisions*); **not
+   started.** The package leaves mathlib-ci with its history, its tests and its scheduled build,
+   and the renderer's release (step 0) goes with it. Two actions serve any Lean project on
+   GitHub. **`run`**, in the project's CI job after its build, builds the tool at the project's
+   toolchain, writes the delta, and puts the text in the job's summary. **`render`**, in a
+   trusted workflow, renders the delta as Markdown for the caller to post. mathlib4's glue stays
+   in mathlib-ci: `updateDeclsDiffSection.py`, `declsDiff.py`'s `render_override`, and the
+   fallback to the dumps (step 3). The features' PRs (step 4) go to the new repository.
+
+   What the four probes found (2026-12-05 and 06; FINDINGS.md, *What a repository of its own
+   rests on*):
    * **What is Mathlib's alone:** the base from Cache's archives (`ApiDiff/Commit.lean`, with
      Cache's generation and its 22 package roots, and the profile's URL); translations, and
      Batteries' aliases for `al`, which need those projects' types (step 4), and which a
      repository that cannot depend on Mathlib must read some other way; and the comment's
      section. The other features read only Lean's own data.
-   * **The base, from one of three sources**, each giving the base's files for the modules
-     that differ: Cache's archives, as now; Lake's own cache, by the base's revision; or a
-     build of the base (`--base-dir`), in a second worktree that shares the dependencies and
-     starts from the head's build. A project downstream of Mathlib takes Mathlib's modules
-     from Cache, the same on both sides, and its own from Lake's cache or a build. Lake's
-     cache serves only a project whose master's CI uploads each commit to a service of its
-     own, with a key (probe 2); the PR's CI then builds the base in a worktree from it.
+   * **The base, from one of three sources**, each giving the base's files for the modules that
+     differ. Cache's archives, as now. A build of the base, read with `--base-dir`: it reads
+     right for a project outside the module system on a dependency in it (probe 1), and, built
+     in a worktree of the head's clone that shares the head's packages and starts from a copy of
+     its build, for Mathlib as a git dependency (probe 3). Or Lake's own cache, which serves
+     only a project whose master's CI uploads each commit to a service of its own, with a key,
+     and still needs the base built in a worktree; nobody serves one today (probe 2). Not
+     probed: the GitHub cache that `lean-action` saves on each push, under a key that ends with
+     the commit (its `action.yml`, v1.6.1), which a PR's run could restore for its base.
+   * **The cost downstream is the base's build.** On Carleson the tool built in 11–13 s and ran
+     in 6–7 s, at a peak of 7.6 GB; the base's build took 112 s for 30 modules, and 70–90% of
+     the head's whole build for 80 (probe 3).
+   * **Toolchains:** the tool builds unchanged from v4.33.0-rc2, and down to v4.28.0 with two
+     rewrites and one bridge, for `ImportArtifacts` (probe 4). Nothing below v4.22.0 can be
+     served.
    * **Dependency bumps** are routine downstream. On one toolchain, the index could list the
      dependencies' modules too, with the base's from their caches, since `arts` takes any
      module, and compare only the roots' declarations. That would also catch the names a PR
      moves to a dependency (*Backlog*, names). A toolchain bump is step 6's.
-   * **Toolchains:** the action builds the tool at the project's toolchain, cached by the
-     tool's version and the toolchain. Its main branch follows Mathlib's toolchain, and keeps
-     building at older ones where a bridge in `ApiDiff/Compat.lean` is cheap: down to v4.28.0
-     that is one bridge (probe 4), checked by a build at each in the tool's CI. Below where
-     bridges stop being cheap, a release is frozen for each older toolchain. Where it does not
-     build, the action says so and exits 0. Nothing below v4.22.0 can be served (FINDINGS.md,
-     *What a repository of its own rests on*).
-   * **The probes:**
-     1. **A project outside the module system on a dependency in it**, as a project
-        downstream of Mathlib is, and one that mixes both. **Done** (2026-12-05; FINDINGS.md,
-        *What a repository of its own rests on*): `leanSidesCheck.py small`'s `downstream`
-        case reads both sides of one, with `--base-dir`. Mathlib as the dependency is probe 3's.
-     2. **The base from Lake's cache. Done** (2026-12-06; FINDINGS.md, *What a repository of
-        its own rests on*), on probe 1's projects with a service on localhost
-        (`repoProbe/lakeCache.py`). The mappings alone give no hashes, since a module's input
-        hash mixes its imports' outputs: the base must be built from them, in a worktree.
-        That build fetches only the archives whose bytes the head's Lake cache lacks, where
-        the head was built with `lake build -o`, and the tool reads the worktree as it reads a
-        base built from source. Its `.trace` files name the hashes an index holds, so the tool
-        could take its index from them and its files from Lake's cache; not built. Neither
-        Mathlib nor Reservoir serves such a cache today. Not measured at scale.
-     3. **A public project downstream of Mathlib on hosted runners:** time and memory. **Done**
-        (2026-12-06; FINDINGS.md, *What a repository of its own rests on*), on Carleson's #700
-        and #695, with the base built in a worktree of the head's clone that shares its
-        packages and starts from a copy of its build (`repoProbe/downstream.py`). The tool
-        took 11–13 s to build and 6–7 s to run, at a peak of 7.6 GB. The base's build is the
-        cost: 112 s for 30 of 125 modules, and 237–276 s for 80 of 121, 70–90% of the head's
-        whole build. Mathlib as a git dependency passes the tool's check.
-     4. **The tool built at older toolchains**, v4.28.0 to v4.34.1: what breaks, and what it
-        would take to bridge. **Done** (2026-12-05; FINDINGS.md, *What a repository of its
-        own rests on*). It builds unchanged at v4.33.0-rc2 and later. At v4.28.0 and v4.29.0
-        it takes two rewrites that build everywhere and one bridge, for `ImportArtifacts`,
-        which became two arrays in v4.33.0 (`repoProbe/bridges.py`). Below v4.28.0 not
-        tried.
+
+   **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
+   once 6 and 7 are done. Every step is **Proposed** (2026-12-06), until Bryan or adomani
+   agrees, and none is started.
+   1. **The repository:** `leanprover-community/apidiff`, made by whoever can in the
+      organisation, with Bryan and adomani as its maintainers and mathlib-ci's licence, Apache
+      2.0. Its history is `api-fingerprint/tool`'s commits that touch the package, `319518b`
+      among them, with the package moved to the root (`git filter-repo
+      --subdirectory-filter`).
+   2. **Its CI, and its first tag, for local runs** (*Decisions*, 2026-12-03).
+      `test_apidiff.yml` comes along: it builds the tool at mathlib4 master's toolchain every
+      week and on each change, and runs `lake test`. The small checks' projects become the
+      repository's own end-to-end tests, which need no Python core: `leanEngineCheck.py small`'s
+      two, which reach every class names has, with the deltas the Python core writes byte for
+      byte today committed as the expected output; and `leanSidesCheck.py small`'s three, with
+      their selections and refusals. The README's section on running the tool on one's own
+      branch says where to clone it. The first tag, `v0.1.0`, holds #107's content, and #107
+      then closes with a note that points to it.
+   3. **Older toolchains:** probe 4's two rewrites and its bridge. The CI builds the tool at
+      v4.28.0 and v4.33.0 beside master's toolchain, and runs the end-to-end tests at each. The
+      main branch follows Mathlib's toolchain, and keeps a bridge in `ApiDiff/Compat.lean`
+      wherever one is cheap; below that, a frozen release for an older toolchain, if a project
+      asks for one.
+   4. **The base from a build, in the tool:** `apidiff run --base-build REV` does what
+      `repoProbe/downstream.py` does, so that a local run on any project has it too. It makes a
+      worktree of the head's clone at REV, links its packages to the head's, copies the head's
+      build without the modules REV lacks, which made probe 3 read both sides twice, builds the
+      roots, and reads the worktree as `--base-dir` does. Checked on the small projects, and on
+      Carleson's #700 and #695 against probe 3's deltas.
+   5. **A profile for every project:** `--profile FILE`, else `apidiff.toml` at the project's
+      root, else a default with the root package's libraries as its roots, no `[cache]`, and
+      Mathlib's `[coverage]`. Mathlib's profile moves to mathlib4 with step 3.
+   6. **The `run` action**, composite, in the project's CI job after its build. Its inputs: the
+      base, by default the first parent of the PR's merge commit, which `actions/checkout`
+      gives with `fetch-depth: 2`; where the base comes from, `build` by default (4) or `cache`
+      for Mathlib's Cache; the profile; and where the delta goes. It builds the tool at the
+      project's `lean-toolchain`, in 11–13 s with no cache, runs it under `lake env`, writes the
+      text to the job's summary, and uploads the delta, with the PR's number, as an artifact. It
+      needs only `contents: read`, so PRs from forks get it too. It always exits 0, and says why
+      where it does not run: a toolchain it does not build at, a toolchain or dependency bump
+      (step 6), a base it cannot get. Since the base's build is the cost (probe 3), the README
+      shows it run on a label. Tested in the repository's CI on the small projects, and on
+      Carleson as probe 3 was.
+   7. **The `render` action**, in a trusted workflow triggered by `workflow_run`. It downloads
+      the delta, builds `apidiff-render` at its own commit, in 17–23 s (step 0), and renders the
+      Markdown; the caller posts it, and the README gives a workflow that posts it as a comment.
+      The release asset comes later (step 0's proposal). The renderer reads deltas of its own
+      schema version and older, and on a newer one says so and exits 0; a delta that the
+      renderer of the day could not read takes a new major version of the tool.
+   8. **mathlib4 on it** is step 3: `run` with `cache` in `post_steps`, and `render` with
+      mathlib-ci's `updateDeclsDiffSection.py` in the posting workflow, both pinned by commit to
+      the same tag.
+   9. **This branch follows.** `leanRenderCheck.py`, `leanSidesCheck.py`, `leanEngineCheck.py`
+      and `repoProbe/` find the tool in a clone of the new repository, and `ARCHITECTURE.md`
+      cites its paths. The prototype, the evidence and these docs stay here. Once 2 is done,
+      `api-fingerprint/tool` and its worktree can go, on Bryan's yes.
 
 ## Open questions
 
 For Bryan:
-* **A repository of its own** (step 8), for Bryan and adomani: whether the tool moves, and
-  whether before #107 is ready, since #107 puts it in mathlib-ci. Also to settle:
-  * which organisation hosts it, who releases it, and how mathlib4's pin on it moves, since
-    `update_dependencies.yml` moves only mathlib-ci's;
-  * the trust split for every project: under `pull_request` a PR from a fork gets a read-only
-    token, so an action that also posts serves only PRs from the repository itself. The step
-    summary needs no permission;
-  * which two commits a PR compares: under `pull_request`, `actions/checkout` takes the merge
-    commit at depth 1, where mathlib4 takes the head and its merge base, which needs history;
-  * memory: two imports of `Mathlib` take about 6 GB, and Carleson's two imports peaked at 7.6 GB
-    on hosted runners (probe 3). A public repository's runner has 16 GB, and a private one's
-    default runner is smaller (its size not checked);
-  * a default profile, from the root package's libraries, for a project that has none;
-  * the delta's schema, which becomes a contract between the tool's versions once other
-    projects use it;
-  * whether the tool takes probe 4's two rewrites and its bridge now, on
-    `api-fingerprint/tool`, with builds at v4.28.0 and v4.33.0 beside master's toolchain in
-    `test_apidiff.yml`.
+* **The move** (step 8), for Bryan and adomani: its proposals, 1 to 9. They settle the trust
+  split (6 and 7), which two commits a PR compares (6), a default profile (5), the delta's
+  schema (7) and probe 4's bridge (3). Still open:
+  * the organisation and the name, and who makes the repository and releases from it;
+  * #107: whether it closes once the new repository's first tag is out, as proposed, or is
+    merged into mathlib-ci first;
+  * how mathlib4's pin on the actions moves: by Dependabot's monthly update of mathlib4's
+    actions, if the repository tags its releases (not checked), or by `update_dependencies.yml`,
+    which moves only mathlib-ci's today;
+  * memory, with no proposal yet: two imports of `Mathlib` take about 6 GB, and Carleson's
+    peaked at 7.6 GB on hosted runners (probe 3). A public repository's runner has 16 GB, and a
+    private one's default runner is smaller (its size not checked).
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
 * **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
   would take them in; and whether it lands before the hasher's choices are gone over, since it
