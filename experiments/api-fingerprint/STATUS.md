@@ -10,7 +10,8 @@ log.
 * **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built. Step 8's four probes
   are done, and the tool is now in a repository of its own, `leanprover-community/apidiff`,
   private for now: its first commit is pushed and passes its CI (`PLAN.md`, step 8, 1).
-  mathlib-ci #99, #101 and #107 are closed (2026-12-06). Next is step 8, 2, apidiff's first PR.
+  mathlib-ci #99, #101 and #107 are closed (2026-12-06). Step 8, 2, apidiff's first PR, its
+  end-to-end tests, is agreed and started (2026-12-06).
 * **The checks still read `.worktrees/api-tool`,** the same code as apidiff's first commit, and
   see no change made in `../apidiff` until step 8, 9 points them there (`DEVELOPING.md`,
   *Checks*).
@@ -80,7 +81,8 @@ holds those seven and `master`, and mathlib-ci only the three timing branches.
 at `b4e1aba`; `origin/master` was last fetched at `d843feb` (2026-12-03).
 
 In apidiff (`leanprover-community/apidiff`, private for now; Bryan's clone is `../apidiff`):
-`main`, its one commit `368289f`, pushed 2026-12-06. Git's identity is set in the clone's
+`main`, its one commit `368289f`, pushed 2026-12-06; `end-to-end-tests`, local, from it, for
+step 8, 2. Git's identity is set in the clone's
 `.git/config`, as here. An untracked, ignored `lean-toolchain` (v4.37.0-rc2) is for building
 there.
 

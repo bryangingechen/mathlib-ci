@@ -154,6 +154,10 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
 * **Features go to apidiff as PRs, each with its own test cases** (2026-12-06: "I like the idea
   of adding features to the tool as PRs. Perhaps we can add the relevant test cases as we go
   too?"). The first commit carries only the renderings `lake test` checks today.
+* **apidiff's first PR is its end-to-end tests, and then its first tag, `v0.1.0`** (2026-12-06:
+  "OK, please proceed", to step 8, 2 as shown: a test driver in Lean, the five small projects of
+  `leanEngineCheck.py small` and `leanSidesCheck.py small` committed as cases with their
+  outputs expected, and the tag holding #107's content).
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -385,7 +389,8 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
    **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
    once 6 and 7 are done. Each is **Proposed** (2026-12-06) until Bryan or adomani agrees,
-   except where it cites *Decisions*. 1 is done; the others are not started.
+   except where it cites *Decisions*. 1 is done; 2 is agreed (*Decisions*) and started; the
+   others are not started.
    1. **The repository**, `leanprover-community/apidiff`, which Bryan makes, empty, and
       releases from (*Decisions*), with Bryan and adomani as its maintainers. **Done**
       (2026-12-06): Bryan made it, private for now, and its first commit, `368289f` on `main`,
@@ -395,7 +400,8 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
       without mathlib-ci's paths. The README's section on one's own branch clones the
       repository. It builds in 9 s at v4.37.0-rc2 and passes `lake test`, 72 renderings, on the
       laptop and in its CI (run 47685742406, 59 s in all).
-   2. **Its end-to-end tests, and its first tag, for local runs** (*Decisions*, 2026-12-03).
+   2. **Its end-to-end tests, and its first tag, for local runs** (*Decisions*, 2026-12-03
+      and 2026-12-06). **Started** (2026-12-06), on apidiff's branch `end-to-end-tests`.
       apidiff's first PR: a test driver in Lean, as `render-test` is, and no Python, with the
       cases for what the tool does now. They are `leanEngineCheck.py small`'s two projects,
       which reach every class names has, with the deltas the tool writes, the Python core's
@@ -458,7 +464,7 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 ## Open questions
 
 For Bryan:
-* **The move** (step 8), for Bryan and adomani: its proposals, 2 to 9. They settle the trust
+* **The move** (step 8), for Bryan and adomani: its proposals, 3 to 9. They settle the trust
   split (6 and 7), which two commits a PR compares (6), a default profile (5), the delta's
   schema (7) and probe 4's bridge (3).
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
