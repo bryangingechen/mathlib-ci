@@ -328,10 +328,12 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
      module, and compare only the roots' declarations. That would also catch the names a PR
      moves to a dependency (*Backlog*, names). A toolchain bump is step 6's.
    * **Toolchains:** the action builds the tool at the project's toolchain, cached by the
-     tool's version and the toolchain. Its main branch would follow Mathlib's toolchain, with a
-     release frozen for each older one, as Batteries does, rather than more workarounds in
-     `ApiDiff/Compat.lean`. Where it does not build, the action says so and exits 0. Nothing
-     below v4.22.0 can be served (FINDINGS.md, *What a repository of its own rests on*).
+     tool's version and the toolchain. Its main branch follows Mathlib's toolchain, and keeps
+     building at older ones where a bridge in `ApiDiff/Compat.lean` is cheap: down to v4.28.0
+     that is one bridge (probe 4), checked by a build at each in the tool's CI. Below where
+     bridges stop being cheap, a release is frozen for each older toolchain. Where it does not
+     build, the action says so and exits 0. Nothing below v4.22.0 can be served (FINDINGS.md,
+     *What a repository of its own rests on*).
    * **The probes:**
      1. **A project outside the module system on a dependency in it**, as a project
         downstream of Mathlib is, and one that mixes both. **Done** (2026-12-05; FINDINGS.md,
@@ -343,7 +345,11 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
      3. **A public project downstream of Mathlib on hosted runners:** time and memory, from a
         `ci-dev/…` branch. Not started.
      4. **The tool built at older toolchains**, v4.28.0 to v4.34.1: what breaks, and what it
-        would take to bridge. Not started.
+        would take to bridge. **Done** (2026-12-05; FINDINGS.md, *What a repository of its
+        own rests on*). It builds unchanged at v4.33.0-rc2 and later. At v4.28.0 and v4.29.0
+        it takes two rewrites that build everywhere and one bridge, for `ImportArtifacts`,
+        which became two arrays in v4.33.0 (`repoProbe/bridges.py`). Below v4.28.0 not
+        tried.
 
 ## Open questions
 
@@ -361,7 +367,10 @@ For Bryan:
     and a private one's default runner is smaller (its size not checked);
   * a default profile, from the root package's libraries, for a project that has none;
   * the delta's schema, which becomes a contract between the tool's versions once other
-    projects use it.
+    projects use it;
+  * whether the tool takes probe 4's two rewrites and its bridge now, on
+    `api-fingerprint/tool`, with builds at v4.28.0 and v4.33.0 beside master's toolchain in
+    `test_apidiff.yml`.
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
 * **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
   would take them in; and whether it lands before the hasher's choices are gone over, since it

@@ -1713,6 +1713,29 @@ system, as Mathlib's are. The head rewords the docstrings of `Small.A` and `Smal
 * The head's first reads took 3–10 s for its 3 declarations, with probe 4's builds running
   beside them. They were cold files: run again, 0.04 s.
 
+**Probe 4, the tool at older toolchains.** `repoProbe/toolchains.sh` built the tool at
+`319518b` at each toolchain installed on the laptop below v4.35.0-rc3, and ran `lake test`. Each
+binary that built then ran on probe 1's projects, built at its own toolchain, and gave the same
+selection and delta as at v4.37.0-rc1.
+
+| toolchain | builds | what had to change |
+|---|---|---|
+| v4.35.0-rc3, v4.34.1, v4.33.0-rc2 | yes, and `lake test` passes | nothing |
+| v4.34.0-rc2 | not run | its `lake` stops with SIGTRAP on this laptop, even after printing `lake --version` |
+| v4.29.0, v4.28.0 | with `repoProbe/bridges.py`, and `lake test` passes | three things, below |
+
+* **`Char.isHexDigit`** is not there; it is in v4.30.0. Written out, it needs no bridge.
+* **Literals left to inference are typed `Nat`:** a `match` whose arms give a `UInt8`, and
+  `return 1` in the `try … catch` of a `main` that returns `UInt32`. With their types written,
+  they need no bridge.
+* **`ImportArtifacts` is one array**, `#[olean, ir, olean.server, olean.private]`. From
+  v4.33.0 it is two, `#[#[olean, olean.server?, olean.private?], #[ir.sig, ir?]]`; v4.32.0 has
+  the one. This needs a bridge in `ApiDiff/Compat.lean`, as `setUnlogged%` is one. The `.ir`
+  slot must hold the `.ir`: at v4.29.0 there is no `.ir.sig`, so the first try put the
+  `.olean.server` there, and the import failed with "missing data file for module Down.A".
+* **Not built:** v4.30.0 to v4.32.0, which are not installed and have the one array, and
+  anything below v4.28.0.
+
 ## Measurements
 
 ### Cost at library scale
