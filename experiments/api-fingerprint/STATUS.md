@@ -10,7 +10,7 @@ log.
 * **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built. Its PR to mathlib-ci
   for local runs is open as a draft, #107 (2026-12-03; `PLAN.md`, step 2). Step 8's four
   probes are done, and Bryan decided that the tool moves to a repository of its own
-  (2026-12-06); the move's steps are proposed (`PLAN.md`, step 8).
+  (2026-12-06). The move starts with step 8, 1, which is ready, once the repository exists.
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01),
   #46853 (2026-12-02), #46082 (2026-12-03) and #46981 (2026-12-05), all open PRs from forks;
   #46981 with the olean checker too (`data/case-studies/`).
@@ -18,9 +18,9 @@ log.
 ## Waiting on Bryan
 
 Besides the open questions in `PLAN.md`:
-* **The tool's repository**, `leanprover-community/apidiff`: Bryan makes it (`PLAN.md`, step
-  8, 1). `319518b`, the shape line "no change found", unpushed, goes there with the tool's
-  history.
+* **The tool's repository**, `leanprover-community/apidiff`: Bryan makes it, empty, so that the
+  extracted history is its first push (`PLAN.md`, step 8, 1, ready). `319518b`, the shape line
+  "no change found", unpushed, goes there with that history.
 * **A push:** `7266d60` to `api-fingerprint/core` on the fork.
 * **Posting #46828's and #46853's reports** on their PRs. On each a reviewer asked for one
   (the prototype's on #46828, the new diff on #46853); neither is posted.
@@ -35,9 +35,9 @@ Besides the open questions in `PLAN.md`:
 * **#46981's scratchpad** (`/private/tmp/claude-501/s/690330082179/scratchpad/`, 1.5 GB):
   whether it can go, now that the checker's steps on #46981 are done (*Environment*).
   `apidiff run --base-commit` makes its base view again; `arch-master`'s build stays.
-* **Closing mathlib-ci #99, #101 and #107** (`PLAN.md`, *Decisions*, 2026-12-06): the note on
-  each waits on Bryan's yes. Closing #99 bears on kim-em's #83, which `mt` on #99 would have
-  replaced.
+* **Closing mathlib-ci #99, #101 and #107** (`PLAN.md`, *Decisions*, 2026-12-06): Bryan closes
+  them. Closing #99 bears on kim-em's #83, which `mt` on #99 would have replaced: whether to say
+  so on #83.
 * **Branches that can go**, each on Bryan's yes: `ci-dev/api-arch-probe`, to be deleted once
   Bryan agrees; `ci-dev/api-render-timing`, which no decision keeps; the local
   `api-fingerprint/dumper-full` and `ci-dev/api-comparator-timing`; mathlib4's four dry-run

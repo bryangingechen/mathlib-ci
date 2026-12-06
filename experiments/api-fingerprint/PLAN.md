@@ -130,6 +130,13 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   step 8.
 * **Bryan makes the repository and releases from it** (2026-12-06: "I'll create the repo and
   I'll take care of releasing (possibly with some scripts that can be triggered by CI)").
+* **`update_dependencies.yml` moves the apidiff release that mathlib4 runs** (2026-12-06:
+  "Yes, update_dependencies.yml is fine"). mathlib4's workflows name each outside action by a
+  commit (`uses: OWNER/REPO/PATH@SHA`), so a release reaches mathlib4 only when that commit
+  moves. The daily job, which today moves only mathlib-ci's commit, moves it to the latest tag
+  too. It matters most on a toolchain bump: the action builds the pinned release at mathlib4's
+  new toolchain, and where it does not build, the comment is left out until the commit moves.
+  Which release a project runs is separate from the toolchain it is built at (step 8, 3).
 * **Runner resources are for outside users to judge** (2026-12-06: "We can leave worrying about
   runner resources to any outside users themselves").
 * **The tool's repository holds only the tool in Lean**, with the actions that run it
@@ -365,21 +372,25 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
    once 6 and 7 are done. Each is **Proposed** (2026-12-06) until Bryan or adomani agrees,
    except where it cites *Decisions*. None is started.
-   1. **The repository**, `leanprover-community/apidiff`, which Bryan makes and releases from
-      (*Decisions*), with Bryan and adomani as its maintainers and mathlib-ci's licence, Apache
-      2.0. Its history is `api-fingerprint/tool`'s commits that touch the package,
-      `319518b` among them, with the package moved to the root (`git filter-repo
-      --subdirectory-filter`).
-   2. **Its CI, and its first tag, for local runs** (*Decisions*, 2026-12-03).
-      `test_apidiff.yml` comes along: it builds the tool at mathlib4 master's toolchain every
-      week and on each change, and runs `lake test`. The small checks' projects become the
-      repository's own end-to-end tests, with a test driver in Lean, as `render-test` is, and no
-      Python: `leanEngineCheck.py small`'s two, which reach every class names has, with the
-      deltas the tool writes, the Python core's bytes today, committed as the expected output;
-      and `leanSidesCheck.py small`'s three, with their selections and refusals. The checks
-      themselves stay here (9). The README's section on running the tool on one's own
-      branch says where to clone it. The first tag, `v0.1.0`, holds #107's content; #107
-      closes (*Decisions*).
+   1. **The repository**, `leanprover-community/apidiff`, which Bryan makes, empty, and
+      releases from (*Decisions*), with Bryan and adomani as its maintainers. **Ready**
+      (2026-12-06): on a clone of `api-fingerprint/tool`, `git filter-repo
+      --subdirectory-filter scripts/pr_summary/apidiff` leaves the package at the root with
+      its 10 commits, `319518b` the last; it builds there in 9 s at v4.37.0-rc2 and passes
+      `lake test`, 72 renderings. One commit then makes it stand alone: mathlib-ci's licence,
+      Apache 2.0; the README and a comment in `lakefile.toml` without mathlib-ci's paths
+      (`../dumpReasonableDecls.lean`, `scripts/pr_summary/apidiff`, `test_apidiff.yml`); and
+      `test_apidiff.yml`, which lay outside the package, as the repository's workflow, with the
+      package at the root. The local clone is `../apidiff`, beside mathlib-ci.
+   2. **Its end-to-end tests, and its first tag, for local runs** (*Decisions*, 2026-12-03). The
+      small checks' projects become the repository's own end-to-end tests, with a test driver
+      in Lean, as `render-test` is, and no Python: `leanEngineCheck.py small`'s two, which
+      reach every class names has, with the deltas the tool writes, the Python core's bytes
+      today, committed as the expected output; and `leanSidesCheck.py small`'s three, with
+      their selections and refusals. The scripts write the projects from templates, and a run
+      with `--work DIR` keeps them. The checks themselves stay here (9). The README's section
+      on running the tool on one's own branch says where to clone it. The first tag, `v0.1.0`,
+      holds #107's content; #107 closes (*Decisions*).
    3. **Older toolchains:** probe 4's two rewrites and its bridge. The CI builds the tool at
       v4.28.0 and v4.33.0 beside master's toolchain, and runs the end-to-end tests at each. The
       main branch follows Mathlib's toolchain, and keeps a bridge in `ApiDiff/Compat.lean`
@@ -422,7 +433,7 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
       renderer of the day could not read takes a new major version of the tool.
    8. **mathlib4 on it** is step 3: `run` with `cache` in `post_steps`, and `render` with
       mathlib-ci's `updateDeclsDiffSection.py` in the posting workflow, both pinned by commit to
-      the same tag.
+      the same tag, which `update_dependencies.yml` moves (*Decisions*).
    9. **This branch follows.** `leanRenderCheck.py`, `leanSidesCheck.py`, `leanEngineCheck.py`
       and `repoProbe/` find the tool in a clone of the new repository, and `ARCHITECTURE.md`
       cites its paths. The prototype, the evidence and these docs stay here. Once 2 is done,
@@ -433,15 +444,7 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 For Bryan:
 * **The move** (step 8), for Bryan and adomani: its proposals, 1 to 9. They settle the trust
   split (6 and 7), which two commits a PR compares (6), a default profile (5), the delta's
-  schema (7) and probe 4's bridge (3). Still open: **which release of apidiff mathlib4 runs,
-  and what moves it.** mathlib4's workflows name each outside action by a commit (`uses:
-  OWNER/REPO/PATH@SHA`), so a new release reaches mathlib4 only when that commit is moved: by
-  hand; by Dependabot's monthly update of mathlib4's actions, if the repository tags its
-  releases (not checked); or by `update_dependencies.yml`, which runs daily and moves only
-  mathlib-ci's commit today. It matters most on a toolchain bump. The action builds the pinned
-  release at mathlib4's new toolchain, and where it does not build, the comment is left out
-  until the commit moves. Which release a project runs is separate from the toolchain it is
-  built at (3).
+  schema (7) and probe 4's bridge (3).
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
 * **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
   would take them in; and whether it lands before the hasher's choices are gone over, since it
