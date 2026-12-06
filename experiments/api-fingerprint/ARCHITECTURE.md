@@ -69,8 +69,8 @@ it is versioned.
 * **The index** (`ApiDiff/Index.lean`): a header with the toolchain and each dependency's
   revision, then a line per module with its archive's name and the Lake hashes of its
   `.olean`, `.olean.server` and `.olean.private`. `apidiff index` writes it from a built
-  checkout and `cache lookup`'s output; for Mathlib that is 8,726 modules and 949 KB. Master's
-  is `PLAN.md`'s step 1. It must list the roots' own modules, `Mathlib` from `Mathlib.lean`:
+  checkout and `cache lookup`'s output; for Mathlib that is 8,726 modules and 949 KB. One for
+  each master commit is an idea (`IDEAS.md`, *Master's index*). It must list the roots' own modules, `Mathlib` from `Mathlib.lean`:
   without them the base view imports the head's `Mathlib.olean`, and with it the head's list of
   modules (FINDINGS.md, *The base without an index (step 2, its PR)*).
 * **Selection.** A base module is selected when any of its three files has another hash at the

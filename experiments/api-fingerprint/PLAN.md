@@ -23,14 +23,15 @@ What Bryan asked of it:
 ## The shape
 
 * **In mathlib4's `post_steps`**, which runs PR code and already has the head's oleans, the
-  tool reads the merge base's index, selects the modules whose olean files differ, and fetches
-  the base's archives of those. It imports the head's environment and the **base view**, the
-  base's environment made from the head's build and those archives, in one process. It
-  explains and compares, and writes the delta: untrusted data, as the dump is today.
+  tool computes the merge base's archive names from its source, as Cache does, fetches those
+  that differ from the head's, and keeps the modules whose olean files differ. It imports the
+  head's environment and the **base view**, the base's environment made from the head's build
+  and those archives, in one process. It explains and compares, and writes the delta:
+  untrusted data, as the dump is today.
 * **In the posting workflow**, which is trusted and edits the comment, `apidiff-render`, a
   binary that mathlib-ci builds, renders the delta as Markdown.
-* **Locally**, the same command in a project checkout reads Cache's index and archives, or a
-  base's build directory, and prints text.
+* **Locally**, the same command in a project checkout gets the base from Cache's archives in
+  the same way, or reads a base's build directory, and prints text.
 
 ## Decisions
 
@@ -61,11 +62,11 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   (a) facts in Lean with the rest in Python, (b) everything after the dump in Lean in the
   posting workflow, and (c) the analysis in Lean in `post_steps` beside a dump of the base.
   What decided it: with (d) a local run needs only what Cache serves, by the same steps as in
-  CI, so one tool serves both. Master publishes an index, not a dump.
+  CI, so one tool serves both. Master publishes no dump.
 * **Rendering in Lean, as a binary the posting workflow runs**, once its cost was measured
   (2026-11-28). Measured: step 0.
 * **PR 0 is held** (2026-11-28). Maintainers are not asked to review Python that (d) replaces.
-  Its branch is kept, and it opens only if (d) stalls, for example on Cache's index. PRs 1a to
+  Its branch is kept, and it opens only if (d) stalls. PRs 1a to
   1c are not opened; their content is ported into the tool.
 * **No cap on the modules checked** (2026-11-27). A wide PR is checked in full; how the comment
   shows a huge diff is for the rendering to solve.
@@ -106,6 +107,8 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   asking where the line was: "since we're aiming to get a minimal working version of the tool
   done quickly, we should put things in IDEAS.md if they can be worked around reasonably").
   This plan keeps what the tool needs from outside it.
+* **Master's index goes in `IDEAS.md`** (2026-12-05: "Yes, let's move the cache index to
+  IDEAS.md as well"). The wiring gets the base without an index, as a local run does (step 1).
 * **Binders that share a name are checked outside the tool** (2026-12-05, after the scan of
   `Mathlib` for them: "As this is something which will live outside the tool, let's put it in a
   separate doc"): as a Mathlib linter, in `IDEAS.md`. On #46981 a check against the base would
@@ -146,25 +149,17 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
    asset, built by its own workflow from a tagged commit. The posting workflow downloads it and
    checks its sha256, recorded beside the mathlib-ci commit that `get-mathlib-ci` pins. If the
    download fails, it builds from the pinned source, in 17–23 s.
-1. **Master's index. Open.** A PR can use it only once its merge base has it, so it comes
-   before the wiring. It has a line per module: its archive's name, and the Lake hashes of its
-   `.olean`, `.olean.server` and `.olean.private` (`apidiff index` writes it). It is 377–454 KB
-   a commit compressed; at master's 25 commits a day, at most about 4 GB a year.
-   **Proposed:** Cache publishes it for each master commit, beside the archives, written by the
-   job that uploads them, at a public URL, so that `post_steps` needs no `actions: read`. That
-   is a change to mathlib4, for Cache's maintainers. Until then, one of two stand-ins:
-   * master's `post_steps` writes the index as an artifact, and a PR's `post_steps` fetches the
-     merge base's with `actions: read`;
-   * no index: the base's archive names are computed from the base's source as Cache computes
-     them, and every archive whose name differs from the head's is fetched and its hashes
-     compared. On a PR that rebuilds everything that is up to 426 MB, which took 34–48 s to
-     fetch and unpack on hosted runners (P4). Built in the tool for local runs (step 2), and
-     measured on the laptop only (FINDINGS.md, *The base without an index (step 2, its PR)*).
+1. **The base without an index. Built** for local runs in step 2's PR, as `apidiff run
+   --base-commit`; the wiring uses it too (*Decisions*, 2026-12-05). The base's archive names
+   are computed from the base's source as Cache computes them, and every archive whose name
+   differs from the head's is fetched and its hashes compared. On a PR that rebuilds everything
+   that is up to 426 MB, which took 34–48 s to fetch and unpack on hosted runners (P4). The
+   tool has done it on the laptop only (FINDINGS.md, *The base without an index (step 2, its
+   PR)*); its time on hosted runners comes with step 3. An index for each master commit would
+   spare fetching the archives whose files turn out the same, and is in `IDEAS.md`.
 
-   Two things to know. Lake's own artifact cache already uploads such mappings for each
-   revision (mathlib4's `lake_cache_shadow.yml`), but keyed by each module's input hash, which
-   needs the base's source. And CI builds only the last commit of a bors batch, so a merge base
-   inside a batch has no archives and no index, as it has no dump today (#45354).
+   CI builds only the last commit of a bors batch, so a merge base inside a batch has no
+   archives, as it has no dump today (#45354).
 2. **The tool with names only. Built** (2026-11-28) on `api-fingerprint/tool`, in three
    commits: the renderer (`f006b93`), reading both sides (`73ed210`), and the engine with names
    (`af04b6e`). Its deltas are the Python core's bytes on two small projects that reach every
@@ -179,11 +174,11 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
    **open as a draft, mathlib-ci #107** (2026-12-03), from `api-fingerprint/tool`. It carries
    the tool with:
    * **the base without an index:** `apidiff run --base-commit REV` gets the base itself, by
-     step 1's stand-in, from the base's source in git, without switching the checkout. On
+     step 1's route, from the base's source in git, without switching the checkout. On
      #46853 the index it makes, its selection and its delta are those of the base's own build;
      on #46277, a module split, it reads both sides where an index from `cache lookup
      'Mathlib.+'` could not import the base (FINDINGS.md, *The base without an index (step 2,
-     its PR)*). The wiring can use the same code until master has an index;
+     its PR)*). The wiring uses the same code (step 1);
    * **a scheduled build** in mathlib-ci's own CI, `test_apidiff.yml`: weekly and on each
      change to the package, `lean-action` builds it at mathlib4 master's toolchain and runs
      `lake test`. It needs no change to mathlib4. It passes on #107 at v4.37.0-rc2, in 38 s
@@ -200,19 +195,19 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
    has run only on macOS; the scheduled build builds it on Linux without running it.
 3. **The wiring**, the first visible step. Not started. mathlib4's `post_steps` runs the tool
    after the head's `cache get`, and the posting workflow renders the new comment when the
-   label is set, and always exits 0. It needs the index or a stand-in (step 1) and the
+   label is set, and always exits 0. It gets the base as step 1 says, and needs the
    renderer's release (step 0). It times the tool on hosted runners, and adds a weekly build of
    the package on mathlib4's master, since the package is built with the checkout's toolchain.
 
    **Proposed** (2026-12-03, from Bryan's question whether the tool could replace the
    Lean-aware diff's backend with nothing visible changed): a first wiring PR that changes
-   nothing in the comment. `post_steps` runs the tool beside the dumper, with the stand-in
-   without an index. The posting workflow renders today's `+NAME`/`-NAME` list from the tool's
-   names, through `declsDiff.py`'s own `render_override`, so that the bytes are the same by
-   construction and step 0's release can wait. It falls back to the dumps where the tool stops
-   (step 6) or fails to build, and writes any difference between the two to the step summary.
-   It would bring the timings on hosted runners from live PRs, and would retire nothing while
-   bumps fall back.
+   nothing in the comment. `post_steps` runs the tool beside the dumper, with the base
+   without an index (step 1). The posting workflow renders today's `+NAME`/`-NAME` list from
+   the tool's names, through `declsDiff.py`'s own `render_override`, so that the bytes are the
+   same by construction and step 0's release can wait. It falls back to the dumps where the
+   tool stops (step 6) or fails to build, and writes any difference between the two to the step
+   summary. It would bring the timings on hosted runners from live PRs, and would retire
+   nothing while bumps fall back.
 4. **One PR per feature:** deprecations; attributes; docs; modifiers with generated;
    translations; statements. Each ports the prototype's behaviour (`DESIGN.md`) and is checked
    against it, against #101's branch for the classes it has, and against the Python core where
@@ -312,8 +307,6 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
 For Bryan:
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
-* **Whether Cache's index for master goes in `IDEAS.md`** (step 1), now that the plan keeps
-  only what the tool cannot reasonably work around (*Decisions*, 2026-12-05).
 * **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
   would take them in; and whether it lands before the hasher's choices are gone over, since it
   makes none of them.

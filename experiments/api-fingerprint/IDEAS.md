@@ -77,3 +77,27 @@ repository's, so that no pin move breaks the command in between.
 neither, and its known bug is not being fixed.
 
 **Without it:** nothing to work around: the tool does not use it.
+
+## Master's index
+
+**What:** for each master commit, a file with a line per module: its archive's name and the
+Lake hashes of its `.olean`, `.olean.server` and `.olean.private`, as `apidiff index` writes it
+(`ARCHITECTURE.md`, *Reading both sides*). It is 377–454 KB a commit compressed; at master's 25
+commits a day, at most about 4 GB a year. Cache would publish it beside the archives, written by
+the job that uploads them, at a public URL, so that `post_steps` needs no `actions: read`. That
+is a change to mathlib4, for Cache's maintainers; no approach to them is recorded. Short of
+that, master's `post_steps` could write it as an artifact, and a PR's `post_steps` fetch the
+merge base's with `actions: read`.
+
+**Why:** with the base's index, the tool fetches only the archives of the modules whose files
+differ. Without it, it fetches every archive whose name differs from the head's to learn which
+those are: on #46981, 2,894 archives, 137.0 MB, for the 639 modules it kept
+(`data/case-studies/46981/README.md`, *Cost, on the laptop*), and up to 426 MB on a PR that
+rebuilds everything.
+
+**Without it:** the base without an index (`PLAN.md`, step 1), built in mathlib-ci #107.
+
+**To know:** a PR can use it only once its merge base has one. Lake's own artifact cache
+already uploads such mappings for each revision (mathlib4's `lake_cache_shadow.yml`), but keyed
+by each module's input hash, which needs the base's source. It would not help a merge base
+inside a bors batch, which has no archives either (`PLAN.md`, step 1).

@@ -52,8 +52,6 @@ Nothing yet.
 
 ## Waiting on others
 
-* **Cache's maintainers**, for master's index (`PLAN.md`, step 1). These docs record no
-  approach to them yet.
 * **The end of `decls.txt`** (`PLAN.md`, step 5): no open PR's merge base may predate mathlib4
   #45710 (2026-11-11), around 2027-02-09.
 
