@@ -64,8 +64,21 @@ grown to ten files that restated one another's plans and status.
 * **Evidence goes in `FINDINGS.md`**, or a case study's write-up, once and dated: the numbers,
   the tables, how they were measured. Cite it from `PLAN.md`; do not copy its tables. A dated
   section is a record: correct a mistake in it, but do not bring it up to date.
-* **How the tool works goes in `ARCHITECTURE.md`; how to run it, in its own `README.md`** on
-  its branch. Do not restate the tool's commands or options in this branch's docs.
+* **How the tool works goes in `ARCHITECTURE.md`; how to run it, in apidiff's `README.md`.** Do
+  not restate the tool's commands or options in this branch's docs.
 * **Keep data that a later check needs** somewhere that lasts, such as
   `~/.cache/mathlib-api-fingerprint/`, not only in a session's scratchpad, and say where in
   your own subsection of `STATUS.md`, *Environment*.
+
+## Work in apidiff
+
+The tool is in its own repository, `leanprover-community/apidiff`, cloned at `../apidiff`. Its
+plan and the rest of its docs stay in `experiments/api-fingerprint/` here, which guides the work
+there (`PLAN.md`, *Decisions*, 2026-12-06). Bryan agreed these rules (2026-12-06):
+
+* **A branch per PR, and never a commit on `main`.** Every change reaches `main` through a PR.
+  *Commit as you go* holds there too, with `main` for `master`.
+* **Run `lake test` in `../apidiff` before each commit**, built with a toolchain in its ignored
+  `lean-toolchain` (its `README.md`). Say in the message if it was not run.
+* **apidiff's only docs are its `README.md` and the code's comments.** Plans, decisions,
+  evidence and status go in this repository's docs, by the rules above.
