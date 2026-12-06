@@ -1751,6 +1751,23 @@ archives as it needs them.
   differs, or every module in a fresh worktree, and with restoring, it fills a second build
   directory.
 
+**Probe 3, a project downstream of Mathlib: the route, on a small one** (2026-12-06). Without a
+cache of its own, a project's PR's CI can build the base in a worktree of the head's clone, whose
+`.lake/packages` is a link to the head's and whose `.lake/build` starts as a copy of the head's
+(`repoProbe/downstream.py`). `downstream.py small` runs that on probe 1's downstream case with
+`dep` a git dependency, as Mathlib is to a project, at v4.37.0-rc1 with the tool at `319518b`.
+* **The base's build rebuilt only the modules whose inputs differ:** `Small`, `Small.A`,
+  `Small.B`, `Small.C` and `Small.E`. It replayed `Dep.X` through the link.
+* **A git dependency passes the tool's check:** both manifests give `dep`'s revision. The
+  selection and the delta are the same bytes as from a base built in a clone of its own.
+* **The copy keeps the head's new modules.** `Small/D.olean` stays in the base's build
+  directory, so the base's index lists 6 modules where the base has 5. The base view does not
+  import `Small.D`, so the tool finds it on one side only after the imports and reads both sides
+  again (`Main.lean`, `late`). The delta is right, at the cost of a second read. Not tried:
+  removing from the copy the modules whose source the base lacks.
+* **Not measured:** anything at Mathlib's scale. That is the workflow's, on Carleson
+  (`repoProbe/p3/`).
+
 **Probe 4, the tool at older toolchains.** `repoProbe/toolchains.sh` built the tool at
 `319518b` at each toolchain installed on the laptop below v4.35.0-rc3, and ran `lake test`. Each
 binary that built then ran on probe 1's projects, built at its own toolchain, and gave the same

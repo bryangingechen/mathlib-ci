@@ -5,11 +5,12 @@ person's environment. The plan and the state of each of its steps are in `PLAN.m
 This file holds the present only: when something changes, edit its line. The commits are the
 log.
 
-## Now (2026-12-05)
+## Now (2026-12-06)
 
 * **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built. Its PR to mathlib-ci
   for local runs is open as a draft, #107 (2026-12-03; `PLAN.md`, step 2). Step 8, a
-  repository of its own, starts with its probes (2026-12-05).
+  repository of its own, starts with its probes: 1, 2 and 4 are done, and 3 is ready to run on
+  hosted runners (2026-12-06).
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01),
   #46853 (2026-12-02), #46082 (2026-12-03) and #46981 (2026-12-05), all open PRs from forks;
   #46981 with the olean checker too (`data/case-studies/`).
@@ -17,6 +18,9 @@ log.
 ## Waiting on Bryan
 
 Besides the open questions in `PLAN.md`:
+* **Pushing `ci-dev/api-downstream-timing`** to mathlib-ci, for step 8's probe 3 (`PLAN.md`):
+  one commit, `9aada5a`, on `319518b`, which it takes with it. The push runs its workflow on
+  four hosted runners, up to 90 minutes each.
 * **mathlib-ci #107**, the tool's PR (`PLAN.md`, step 2): when to mark it ready for review,
   which step 8's question bears on (`PLAN.md`, *Open questions*).
   Its description does not mention #99 or #101. And whether to push `319518b`, the shape line
@@ -77,6 +81,7 @@ In this repository. *Where* and *local* are Bryan's checkout, with worktrees und
 | `ci-dev/api-render-timing` | `.worktrees/render-timing-ci` | step 0's timing workflow | pushed |
 | `ci-dev/api-arch-probe` | `.worktrees/arch-probe-ci` | the architecture probe's timing | pushed |
 | `ci-dev/api-comparator-timing` | none | #101's timing workflow, the model for timing a comparison | local |
+| `ci-dev/api-downstream-timing` | `.worktrees/downstream-timing-ci` | step 8's probe 3, the tool on Carleson | local, from `api-fingerprint/tool` |
 
 *Pushed* is to mathlib-ci. *On the fork* is to Bryan's public fork, `bryangingechen/mathlib-ci`
 (remote `fork` in Bryan's checkout), made 2026-12-03 to share the branches with adomani; it

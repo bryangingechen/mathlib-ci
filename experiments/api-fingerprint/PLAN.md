@@ -351,7 +351,13 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
         could take its index from them and its files from Lake's cache; not built. Neither
         Mathlib nor Reservoir serves such a cache today. Not measured at scale.
      3. **A public project downstream of Mathlib on hosted runners:** time and memory, from a
-        `ci-dev/…` branch. Not started.
+        `ci-dev/…` branch. **Ready, not run** (2026-12-06). `repoProbe/downstream.py` builds
+        the base in a worktree of the head's clone, sharing its packages and starting from a
+        copy of its build, and runs the tool with `--base-dir`. On a small project downstream
+        of a git dependency, it gives the delta of a base built on its own (FINDINGS.md, *What
+        a repository of its own rests on*). Its workflow, `repoProbe/p3/`, runs it on Carleson,
+        on Mathlib `d888143` at v4.36.0-rc1: #700, whose 2 changed modules have 31 of 128 at
+        or downstream of them, and #695, with 84 of 128. Its push waits on Bryan (STATUS.md).
      4. **The tool built at older toolchains**, v4.28.0 to v4.34.1: what breaks, and what it
         would take to bridge. **Done** (2026-12-05; FINDINGS.md, *What a repository of its
         own rests on*). It builds unchanged at v4.33.0-rc2 and later. At v4.28.0 and v4.29.0
