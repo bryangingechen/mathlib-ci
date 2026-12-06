@@ -8,11 +8,14 @@ small projects built from source.
 `FINDINGS.md`, *Reading both sides (step 2, commit 2)*: `apidiff index` and `apidiff run`'s selection,
 fetching, checking and the two imports, in `.worktrees/api-tool`'s `scripts/pr_summary/apidiff/`.
 
-* **`small`** builds two small Lake projects from source with the current toolchain, a base and a
+* **`small`** builds small Lake projects from source with the current toolchain, a base and a
   head that changes a docstring, drops a module and adds one, and runs `apidiff run --base-dir`
-  in the head. The selection must be the three modules whose files differ or which the head
-  lacks, and the base view must have the base's modules. Then the refusals: a stale `.hash`
-  file, another toolchain, and another dependency.
+  in the head. Three times: plain, in the module system, and downstream, as a project downstream
+  of Mathlib is: outside the module system, on a dependency in it, with one file of its own in
+  it too, whose docstring the head also changes (`PLAN.md`, step 8, probe 1). The selection
+  must be the modules whose files differ or which the head lacks, and the base view must have
+  the base's modules. Then the refusals: a stale `.hash` file, another toolchain, and another
+  dependency.
 * **`recordings`** runs the six probed recordings (`FINDINGS.md`, *The base view (P5)*) in the
   mathlib4 worktree WT. SNAP holds each one's `sides.sh` snapshots (SNAP/LABEL/base.json,
   head.json, head.lookup); `oleanProbe/results/LABEL/p5.ltars.txt` is what `baseview.sh`
@@ -111,16 +114,24 @@ def whys(log: str) -> dict[str, int]:
 # --- small projects --------------------------------------------------------------------------
 
 LAKEFILE = 'name = "small"\ndefaultTargets = ["Small"]\n\n[[lean_lib]]\nname = "Small"\n'
+# Downstream, the project requires `dep`, built beside it, whose files are in the module system.
+REQUIRE = '\n[[require]]\nname = "dep"\npath = "../dep"\n'
+DEP_LAKEFILE = 'name = "dep"\ndefaultTargets = ["Dep"]\n\n[[lean_lib]]\nname = "Dep"\n'
+DEP = {"Dep.lean": "module\n\npublic import Dep.X\n",
+       "Dep/X.lean": "module\n\n@[expose] public section\n\ndef Dep.x : Nat := 1\n"}
+MODES = {"plain": "plain", "module": "in the module system",
+         "downstream": "downstream, on a dependency in the module system"}
 PROFILE = ('# The small projects\' profile.\nroots = ["Small"]\nfeatures = ["names"]\n\n'
            '[cache]\nurl = "file:///nonexistent"\n')
 
 
-def sources(module: bool) -> tuple[dict[str, str], dict[str, str]]:
+def sources(mode: str) -> tuple[dict[str, str], dict[str, str]]:
     """The base's and the head's sources: the head changes `Small.B`'s docstring, drops `Small.C`
-    (two constants) and adds `Small.D` (one). With `module`, every file is in the module system,
+    (two constants) and adds `Small.D` (one). In `module`, every file is in the module system,
     as Mathlib's are, and Lean writes `.olean.server` and `.olean.private` beside the `.olean`;
-    without it, the `.olean` alone."""
-    def f(imports: list[str], body: str) -> str:
+    in `plain`, the `.olean` alone. In `downstream`, the files are plain but `Small.A`, which is
+    in the module system and imports `Dep.X`, and whose docstring the head changes too."""
+    def f(imports: list[str], body: str, module: bool = mode == "module") -> str:
         if not module:
             return "".join(f"import {i}\n" for i in imports) + ("\n" + body if body else "")
         head = "module\n\n" + "".join(f"public import {i}\n" for i in imports)
@@ -128,7 +139,9 @@ def sources(module: bool) -> tuple[dict[str, str], dict[str, str]]:
 
     base = {
         "Small.lean": f(["Small.A", "Small.B", "Small.C", "Small.E"], ""),
-        "Small/A.lean": f([], "def Small.a : Nat := 1\n"),
+        "Small/A.lean": (f(["Dep.X"], "/-- The base's docstring. -/\ndef Small.a : Nat := Dep.x\n",
+                           module=True) if mode == "downstream"
+                         else f([], "def Small.a : Nat := 1\n")),
         "Small/B.lean": f(["Small.A"],
                           "/-- The base's docstring. -/\ntheorem Small.b : Small.a = 1 := rfl\n"),
         "Small/C.lean": f([], "def Small.c : Nat := 2\n\ndef Small.c' : Nat := 3\n"),
@@ -139,15 +152,18 @@ def sources(module: bool) -> tuple[dict[str, str], dict[str, str]]:
     head["Small.lean"] = f(["Small.A", "Small.B", "Small.D", "Small.E"], "")
     head["Small/B.lean"] = base["Small/B.lean"].replace("The base's", "The head's")
     head["Small/D.lean"] = f([], "def Small.d : Nat := 4\n")
+    if mode == "downstream":
+        head["Small/A.lean"] = base["Small/A.lean"].replace("The base's", "The head's")
     return base, head
 
 
-def make_project(root: Path, files: dict[str, str], toolchain: str) -> None:
+def make_project(root: Path, files: dict[str, str], toolchain: str,
+                 lakefile: str = LAKEFILE) -> None:
     if root.exists():
         shutil.rmtree(root)
     root.mkdir(parents=True)
     (root / "lean-toolchain").write_text(toolchain + "\n")
-    (root / "lakefile.toml").write_text(LAKEFILE)
+    (root / "lakefile.toml").write_text(lakefile)
     for f, src in files.items():
         (root / f).parent.mkdir(parents=True, exist_ok=True)
         (root / f).write_text(src)
@@ -156,17 +172,21 @@ def make_project(root: Path, files: dict[str, str], toolchain: str) -> None:
 
 def small(work: Path) -> None:
     toolchain = (TOOL / "lean-toolchain").read_text().strip()
-    for module in (False, True):
-        small_case(work / ("module" if module else "plain"), toolchain, module)
+    for mode in MODES:
+        small_case(work / mode, toolchain, mode)
 
 
-def small_case(work: Path, toolchain: str, module: bool) -> None:
-    label = "small, " + ("in the module system" if module else "plain")
+def small_case(work: Path, toolchain: str, mode: str) -> None:
+    label = "small, " + MODES[mode]
     print(f"=== {label}, {toolchain}")
-    base_src, head_src = sources(module)
+    base_src, head_src = sources(mode)
     base, head = work / "base", work / "head"
-    make_project(base, base_src, toolchain)
-    make_project(head, head_src, toolchain)
+    lakefile = LAKEFILE
+    if mode == "downstream":
+        make_project(work / "dep", DEP, toolchain, DEP_LAKEFILE)
+        lakefile += REQUIRE
+    make_project(base, base_src, toolchain, lakefile)
+    make_project(head, head_src, toolchain, lakefile)
     (work / "small.toml").write_text(PROFILE)
     sh(["lake", "--dir", str(TOOL), "build", "apidiff"], cwd=head)
     env = lake_env(head)
@@ -179,11 +199,14 @@ def small_case(work: Path, toolchain: str, module: bool) -> None:
         return
     sel = (work / "run" / "selection.tsv").read_text().splitlines()
     got = {l.split("\t")[0]: l.split("\t")[2] for l in sel}
-    want_mods = ["Small", "Small.B", "Small.C"]
+    want_mods = ["Small", "Small.A", "Small.B", "Small.C"] if mode == "downstream" \
+        else ["Small", "Small.B", "Small.C"]
     if sorted(got) != want_mods:
         fail(f"{label}: selected {sorted(got)}, not {want_mods}")
     # A docstring is in `.olean.server` in the module system, and in the `.olean` otherwise.
-    want_b = ".olean.server" if module else ".olean"
+    if mode == "downstream" and got.get("Small.A") != ".olean.server":
+        fail(f"{label}: Small.A selected for {got.get('Small.A')!r}, not .olean.server alone")
+    want_b = ".olean.server" if mode == "module" else ".olean"
     if got.get("Small.B") != want_b:
         fail(f"{label}: Small.B selected for {got.get('Small.B')!r}, not {want_b} alone")
     if got.get("Small.C") != "the head lacks it":

@@ -74,8 +74,9 @@ Its `README.md` says how to build and run it. The checks compare it with the Pyt
   `edges`; `--large FILE` adds a delta of all of `Mathlib` (`renderProbe/p0/synth.py` writes
   one), and `--write-tests DIR` writes `lake test`'s cases again.
 * **After changing how the tool reads both sides** (`apidiff index`, selection, fetching, the
-  imports), run `leanSidesCheck.py small`, which builds two small projects from source at the
-  package's `lean-toolchain` and needs no network. On the recordings, `leanSidesCheck.py
+  imports), run `leanSidesCheck.py small`, which builds small projects from source at the
+  package's `lean-toolchain`, plain, in the module system and downstream of a dependency in it,
+  and needs no network. On the recordings, `leanSidesCheck.py
   recordings` moves a mathlib4 worktree through each head and needs the olean probe's snapshots,
   which are gone and must be made again (`STATUS.md`, *Environment*; `FINDINGS.md`, *Reading both sides (step 2, commit 2)*, has the command).
 * **After changing the base from a commit** (`ApiDiff/Commit.lean`), run `apidiff run

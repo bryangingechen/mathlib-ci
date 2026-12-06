@@ -1696,6 +1696,23 @@ installed on the laptop, and at the release tags of those not installed, through
   small checks' plain project does (*Reading both sides (step 2, commit 2)*). The index writes
   `-` for a file a module lacks.
 
+**Probe 1, a project outside the module system on a dependency in it.** `leanSidesCheck.py
+small` has a third case, `downstream`, run at v4.37.0-rc1 with the tool at `319518b`. It is a
+plain project like Mathlib's downstream projects, but `Small.A` is in the module system, so the
+project mixes both. It requires `dep`, a path dependency whose two files are in the module
+system, as Mathlib's are. The head rewords the docstrings of `Small.A` and `Small.B`, drops
+`Small.C` and adds `Small.D`.
+* With `--base-dir`, the run selects exactly `Small` and `Small.B` for their `.olean`, `Small.A`
+  for its `.olean.server` alone, and `Small.C`, which the head lacks.
+* The base view has the base's modules and one constant more than the head, and the three
+  refusals hold.
+* `dep`'s modules are read from the head's search path on both sides. They count as the same
+  because both manifests give `dep` the same directory.
+* Not covered: a git dependency, whose revision the manifests give, and Mathlib as the
+  dependency, which is probe 3's.
+* The head's first reads took 3–10 s for its 3 declarations, with probe 4's builds running
+  beside them. They were cold files: run again, 0.04 s.
+
 ## Measurements
 
 ### Cost at library scale

@@ -334,9 +334,9 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
      below v4.22.0 can be served (FINDINGS.md, *What a repository of its own rests on*).
    * **The probes:**
      1. **A project outside the module system on a dependency in it**, as a project
-        downstream of Mathlib is, and one that mixes both. Not started. A plain project alone
-        is done: the small checks read both sides of one (FINDINGS.md, *Reading both sides
-        (step 2, commit 2)*).
+        downstream of Mathlib is, and one that mixes both. **Done** (2026-12-05; FINDINGS.md,
+        *What a repository of its own rests on*): `leanSidesCheck.py small`'s `downstream`
+        case reads both sides of one, with `--base-dir`. Mathlib as the dependency is probe 3's.
      2. **The base from Lake's cache**, and whether `lake cache get --mappings-only` in a
         checkout of the base gives its hashes with nothing fetched where they match the
         head's. Not started.
