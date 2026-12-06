@@ -1826,6 +1826,32 @@ selection and delta as at v4.37.0-rc1.
 * **Not built:** v4.30.0 to v4.32.0, which are not installed and have the one array, and
   anything below v4.28.0.
 
+### apidiff's end-to-end tests (step 8, 2)
+
+2026-12-06, on apidiff's branch `end-to-end-tests`, `46e7062`, local. `lake test` runs
+`apidiff-test`, which renders `test/render/` as `render-test` did, and runs `apidiff` on five
+cases in `test/run/`: the projects of `leanEngineCheck.py small` (`names-plain`,
+`names-module`) and `leanSidesCheck.py small` (`base-plain`, `base-module`, `base-downstream`),
+committed as files. How a case runs is in apidiff's `README.md` and `ApiDiffTest/Run.lean`.
+
+* **The expected outputs are the Python checks' own.** Both `small` checks passed at
+  v4.37.0-rc1, `.worktrees/api-tool`'s toolchain. `apidiff-test run --write` at v4.37.0-rc2
+  then wrote, for the names cases, a `delta.json` byte for byte the Python core's
+  `python.json`, and the selections and six explanations the engine check read; for the base
+  cases, the selections the sides check read. The three refusals' messages are the sides
+  check's.
+* **`lake test` at v4.37.0-rc2**, mathlib4 master's toolchain: the 72 renderings and the 79
+  checks of the 5 cases pass, in 19 s with the package built, and in 34 s in a fresh clone,
+  its build included. Six planted breakages (two deltas, an explanation, a log line, a
+  refusal's message) gave 6 failures and exit 1. A deleted `apidiff` binary was rebuilt by
+  `lake test`, through the test executable's `needs`.
+* **Other toolchains.** At v4.36.0 everything passes. At v4.33.0-rc2 the two names cases'
+  deltas differ, and nothing else does: Lean makes `Small.I.toCtorIdx` there, a deprecated
+  alias for an enumeration type (`Lean/Meta/Constructions/CtorIdx.lean`), and the delta lists
+  it as one more removal folded under `Small.I`: 48 base declarations and 30 removed, where
+  the expected delta has 47 and 29. v4.36.0 makes no such alias. So an expected delta holds
+  only over the toolchains that generate the same names for its projects.
+
 ## Measurements
 
 ### Cost at library scale

@@ -389,7 +389,7 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
    **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
    once 6 and 7 are done. Each is **Proposed** (2026-12-06) until Bryan or adomani agrees,
-   except where it cites *Decisions*. 1 is done; 2 is agreed (*Decisions*) and started; the
+   except where it cites *Decisions*. 1 is done; 2 is built, and its PR waits on Bryan; the
    others are not started.
    1. **The repository**, `leanprover-community/apidiff`, which Bryan makes, empty, and
       releases from (*Decisions*), with Bryan and adomani as its maintainers. **Done**
@@ -401,16 +401,20 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
       repository. It builds in 9 s at v4.37.0-rc2 and passes `lake test`, 72 renderings, on the
       laptop and in its CI (run 47685742406, 59 s in all).
    2. **Its end-to-end tests, and its first tag, for local runs** (*Decisions*, 2026-12-03
-      and 2026-12-06). **Started** (2026-12-06), on apidiff's branch `end-to-end-tests`.
-      apidiff's first PR: a test driver in Lean, as `render-test` is, and no Python, with the
-      cases for what the tool does now. They are `leanEngineCheck.py small`'s two projects,
-      which reach every class names has, with the deltas the tool writes, the Python core's
-      bytes today, as the expected output; and `leanSidesCheck.py small`'s three, with their
-      selections and refusals. The projects are committed as files, where the scripts write
-      them from templates. Each feature's PR then adds its own cases (*Decisions*). The checks
-      themselves stay here (9). The first tag, `v0.1.0`, holds #107's content.
+      and 2026-12-06). **Built** (2026-12-06) on apidiff's branch `end-to-end-tests`, one
+      commit, `46e7062`, not pushed (FINDINGS.md, *apidiff's end-to-end tests (step 8, 2)*).
+      apidiff's first PR: `lake test` runs `apidiff-test`, in Lean, which renders `test/render/`
+      as `render-test` did and runs `apidiff` on five cases in `test/run/`. They are
+      `leanEngineCheck.py small`'s two projects, which reach every class names has, with the
+      Python core's delta, byte for byte, as the expected output, and the selections and
+      explanations; and `leanSidesCheck.py small`'s three, with their selections and refusals.
+      The projects are committed as files, where the scripts write them from templates. Each
+      feature's PR then adds its own cases (*Decisions*). The checks themselves stay here (9).
+      Once it merges, the first tag, `v0.1.0`, holds #107's content and the tests.
    3. **Older toolchains:** probe 4's two rewrites and its bridge. The CI builds the tool at
-      v4.28.0 and v4.33.0 beside master's toolchain, and runs the end-to-end tests at each. The
+      v4.28.0 and v4.33.0 beside master's toolchain, and runs the end-to-end tests at each,
+      where the names cases need expected deltas of their own: v4.33.0-rc2 makes one more name
+      for them than v4.36.0 does (FINDINGS.md, *apidiff's end-to-end tests (step 8, 2)*). The
       main branch follows Mathlib's toolchain, and keeps a bridge in `ApiDiff/Compat.lean`
       wherever one is cheap; below that, a frozen release for an older toolchain, if a project
       asks for one. Each release lists the toolchains its CI built it at. At a newer one it may

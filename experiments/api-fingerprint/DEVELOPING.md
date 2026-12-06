@@ -69,7 +69,10 @@ pytest.
 Python core of `.worktrees/api-core`, byte for byte. They still build and run the copy in
 `.worktrees/api-tool`, `scripts/pr_summary/apidiff/` (`api-fingerprint/tool` at `319518b`, the
 same code as apidiff's first commit), and see no change made in `../apidiff` until `PLAN.md`,
-step 8, 9 points them there:
+step 8, 9 points them there. apidiff's own `lake test`, run before each commit there, holds
+`leanEngineCheck.py small`'s and `leanSidesCheck.py small`'s projects as cases, with the
+outputs they had when the tool wrote the core's bytes (`PLAN.md`, step 8, 2). Where a change
+rewrites a case's expected delta, the `small` checks say whether the core writes it too:
 
 * **After changing the tool's renderer**, run `lake test` in the tool's directory and
   `leanRenderCheck.py` here, which builds nothing: build `apidiff-render` first. It must write
