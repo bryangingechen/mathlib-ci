@@ -1713,6 +1713,44 @@ system, as Mathlib's are. The head rewords the docstrings of `Small.A` and `Smal
 * The head's first reads took 3–10 s for its 3 declarations, with probe 4's builds running
   beside them. They were cold files: run again, 0.04 s.
 
+**Probe 2, the base from Lake's cache** (2026-12-06). `repoProbe/lakeCache.py` plays both CIs
+on probe 1's three small projects, at v4.37.0-rc1 with the tool at `319518b`, against an
+S3-style service that the script serves on localhost. Master's CI builds the base with `lake
+build -o` and uploads it with `lake cache put`: a mappings file with a line per module, its
+input hash and its archive (`.ltar`), and the five archives. The PR's CI builds the head with a
+Lake cache of its own. In a worktree of the head's clone at the base, `lake cache get
+--mappings-only --package small` fetches the mappings alone, and `lake build` then fetches
+archives as it needs them.
+* **The mappings alone give no hashes.** A module's input hash mixes the hashes of its imports'
+  outputs (`Module.recFetchPreSetup`, `Lake/Build/Module.lean`), so the base's input hashes,
+  and with them which line of the mappings is whose, are known only by building the base, which
+  resolves each import's outputs before the module.
+* **The build fetches only the archives the head's cache lacks.** An archive is packed without
+  the input hash (`leantar -s`), so it is the same bytes wherever the module's outputs are. With
+  the head built by `lake build -o`, which packs an archive for each module, the base's build
+  fetched 3 of its 5 archives in the plain and module projects and 4 downstream, and unpacked
+  the rest from the head's. `Small.E` is what Cache's route would fetch: in the plain and
+  downstream projects its input hash differs from the head's, and its archive does not. With
+  the head built by a plain `lake build`, which packs none, the base's build fetched all 5.
+* **The tool reads the result as it reads a base built from source:** `apidiff run --base-dir`
+  on the worktree selects the same modules and writes the same delta as on master's clone, in
+  all six runs.
+* **The worktree's build directory has the `.olean`s only with `LAKE_RESTORE_ARTIFACTS=true`.**
+  Without it, a second build of the base left each module's `.ilean` and `.trace` there, and
+  the rest in Lake's cache. Each `.trace` names the module's outputs by their Lake hashes, the
+  hashes an index holds: `Small.B`'s three are those of master's `.hash` files. So the base's
+  index could be read from the traces, and the selected files from Lake's cache, without
+  restoring a build directory. Not built.
+* **Who has such a cache.** A bare `lake cache get` serves Reservoir only; any other service
+  needs `--package` or `--scope` (`lake cache get`, `Lake/CLI/Main.lean`), and Reservoir takes
+  no uploads. Reservoir answered 404 for Batteries' outputs on Linux at `v4.37.0-rc2`, the
+  revision mathlib4 master pins. Mathlib uploaded to Lake's cache only from its shadow
+  workflow, once a day, which #46719 removed on 2026-11-29. So a project takes this route only
+  if its master's CI uploads to a service of its own, with a key.
+* **Not measured:** anything at scale. A base's build unpacks each module whose input hash
+  differs, or every module in a fresh worktree, and with restoring, it fills a second build
+  directory.
+
 **Probe 4, the tool at older toolchains.** `repoProbe/toolchains.sh` built the tool at
 `319518b` at each toolchain installed on the laptop below v4.35.0-rc3, and ran `lake test`. Each
 binary that built then ran on probe 1's projects, built at its own toolchain, and gave the same

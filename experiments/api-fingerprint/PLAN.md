@@ -143,7 +143,7 @@ port. Where a choice there is still for Bryan to confirm, it is under *Open ques
 
 ## The steps
 
-As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
+As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
 0. **The renderer's cost in the posting workflow. Done** (2026-11-28; FINDINGS.md, *The
    renderer's cost on hosted runners (step 0)*). The Lean renderer writes the Python's bytes. On
@@ -322,7 +322,9 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
      that differ: Cache's archives, as now; Lake's own cache, by the base's revision; or a
      build of the base (`--base-dir`), in a second worktree that shares the dependencies and
      starts from the head's build. A project downstream of Mathlib takes Mathlib's modules
-     from Cache, the same on both sides, and its own from Lake's cache or a build.
+     from Cache, the same on both sides, and its own from Lake's cache or a build. Lake's
+     cache serves only a project whose master's CI uploads each commit to a service of its
+     own, with a key (probe 2); the PR's CI then builds the base in a worktree from it.
    * **Dependency bumps** are routine downstream. On one toolchain, the index could list the
      dependencies' modules too, with the base's from their caches, since `arts` takes any
      module, and compare only the roots' declarations. That would also catch the names a PR
@@ -339,9 +341,15 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
         downstream of Mathlib is, and one that mixes both. **Done** (2026-12-05; FINDINGS.md,
         *What a repository of its own rests on*): `leanSidesCheck.py small`'s `downstream`
         case reads both sides of one, with `--base-dir`. Mathlib as the dependency is probe 3's.
-     2. **The base from Lake's cache**, and whether `lake cache get --mappings-only` in a
-        checkout of the base gives its hashes with nothing fetched where they match the
-        head's. Not started.
+     2. **The base from Lake's cache. Done** (2026-12-06; FINDINGS.md, *What a repository of
+        its own rests on*), on probe 1's projects with a service on localhost
+        (`repoProbe/lakeCache.py`). The mappings alone give no hashes, since a module's input
+        hash mixes its imports' outputs: the base must be built from them, in a worktree.
+        That build fetches only the archives whose bytes the head's Lake cache lacks, where
+        the head was built with `lake build -o`, and the tool reads the worktree as it reads a
+        base built from source. Its `.trace` files name the hashes an index holds, so the tool
+        could take its index from them and its files from Lake's cache; not built. Neither
+        Mathlib nor Reservoir serves such a cache today. Not measured at scale.
      3. **A public project downstream of Mathlib on hosted runners:** time and memory, from a
         `ci-dev/…` branch. Not started.
      4. **The tool built at older toolchains**, v4.28.0 to v4.34.1: what breaks, and what it
