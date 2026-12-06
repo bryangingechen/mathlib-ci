@@ -77,9 +77,9 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
 * **The bump path is planned, and not built now** (2026-11-27): step 6.
 * **2b's hasher branch is kept**, for the bump path and related tooling (2026-11-27).
 * **mathlib-ci #99, #101 and #107 close** (2026-12-06: "We can close #107 and the other
-  mathlib-ci PRs I think. We'll open new PRs for the integration if necessary"). The tool
-  replaces #99's dump and #101's comparator, and #107's content goes to the tool's repository
-  (step 8, 2).
+  mathlib-ci PRs I think. We'll open new PRs for the integration if necessary"); Bryan closed
+  them that day. The tool replaces #99's dump and #101's comparator, and #107's content went to
+  the tool's repository (step 8, 1).
 * **Unsafe constants are kept** by the checker, though the dumper skipped them (2026-11-27).
 * **Statements' PR waits** until the hasher's choices have been gone over with Bryan
   (2026-12-02, after #46828: "let's make sure we have an item to go over this (and other
@@ -90,8 +90,8 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
 * **The tool serves local runs before the wiring** (2026-12-03, after asking whether users
   could run the tool on their own PRs once it is in mathlib-ci: "Let's add this to the plan").
   A local run had to build the base first, so the tool first learned to get the base without
-  an index: step 2, whose PR to mathlib-ci is #107. What becomes of #107 with the move is
-  under step 8.
+  an index: step 2, whose PR to mathlib-ci was #107, and whose content is now apidiff's
+  (step 8).
 * **Renames, and a comment phrased by them, are planned in the tool, not the prototype**
   (2026-12-03, after feedback on #46082's posted comment that *older deprecations re-pointed*
   was unclear: "detect obvious renames (new name with the same body as an older name +
@@ -212,9 +212,9 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    declarations, since deprecations are not ported yet (step 4).
 
    **Its PR to mathlib-ci, for local runs**, before any wiring (*Decisions*, 2026-12-03):
-   **open as a draft, mathlib-ci #107** (2026-12-03), from `api-fingerprint/tool`. With the
-   move, its content becomes the tool's repository's first tag (step 8, 2). It carries the tool
-   with:
+   **mathlib-ci #107**, opened as a draft on 2026-12-03 from `api-fingerprint/tool`, and closed
+   on 2026-12-06 with the move. Its content is apidiff's first commit (step 8, 1), and will be
+   its first tag (step 8, 2). It carries the tool with:
    * **the base without an index:** `apidiff run --base-commit REV` gets the base itself, by
      step 1's route, from the base's source in git, without switching the checkout. On
      #46853 the index it makes, its selection and its delta are those of the base's own build;
@@ -347,7 +347,7 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
      statement, with instance synthesis under a heartbeat limit; the P1 checker graded #45526's
      388 statements in 7.9–13.6 s on hosted runners.
 8. **A repository of its own, with GitHub actions. Decided** (2026-12-06, *Decisions*);
-   **started:** its first commit is made, not pushed (1). The package leaves mathlib-ci with its
+   **started:** its first commit is pushed (1). The package leaves mathlib-ci with its
    tests and its scheduled build, and the renderer's release (step 0) goes with it. Its history
    stays on Bryan's fork. Two actions serve any Lean project on GitHub. **`run`**, in the
    project's CI job after its build, builds the tool at the project's toolchain, writes the
@@ -385,15 +385,16 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
    **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
    once 6 and 7 are done. Each is **Proposed** (2026-12-06) until Bryan or adomani agrees,
-   except where it cites *Decisions*. 1 is done but for the push; the others are not started.
+   except where it cites *Decisions*. 1 is done; the others are not started.
    1. **The repository**, `leanprover-community/apidiff`, which Bryan makes, empty, and
-      releases from (*Decisions*), with Bryan and adomani as its maintainers. **Its first
-      commit is made** (2026-12-06), `368289f` on `main` in `../apidiff`, and waits for the
-      repository: the package as at `319518b`, at the root (*Decisions*, one commit);
+      releases from (*Decisions*), with Bryan and adomani as its maintainers. **Done**
+      (2026-12-06): Bryan made it, private for now, and its first commit, `368289f` on `main`,
+      is pushed: the package as at `319518b`, at the root (*Decisions*, one commit);
       mathlib-ci's licence, Apache 2.0; `test_apidiff.yml` as `.github/workflows/ci.yml`,
       without its paths filter; and the README, the test renderings' README and five comments
       without mathlib-ci's paths. The README's section on one's own branch clones the
-      repository. It builds in 9 s at v4.37.0-rc2 and passes `lake test`, 72 renderings.
+      repository. It builds in 9 s at v4.37.0-rc2 and passes `lake test`, 72 renderings, on the
+      laptop and in its CI (run 47685742406, 59 s in all).
    2. **Its end-to-end tests, and its first tag, for local runs** (*Decisions*, 2026-12-03).
       apidiff's first PR: a test driver in Lean, as `render-test` is, and no Python, with the
       cases for what the tool does now. They are `leanEngineCheck.py small`'s two projects,
@@ -401,8 +402,7 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
       bytes today, as the expected output; and `leanSidesCheck.py small`'s three, with their
       selections and refusals. The projects are committed as files, where the scripts write
       them from templates. Each feature's PR then adds its own cases (*Decisions*). The checks
-      themselves stay here (9). The first tag, `v0.1.0`, holds #107's content; #107 closes
-      (*Decisions*).
+      themselves stay here (9). The first tag, `v0.1.0`, holds #107's content.
    3. **Older toolchains:** probe 4's two rewrites and its bridge. The CI builds the tool at
       v4.28.0 and v4.33.0 beside master's toolchain, and runs the end-to-end tests at each. The
       main branch follows Mathlib's toolchain, and keeps a bridge in `ApiDiff/Compat.lean`
