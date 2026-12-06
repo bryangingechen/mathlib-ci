@@ -64,14 +64,16 @@ Which to run after which change. Python tests run from the repository root with 
 `.venv/bin/python`, or `../../.venv/bin/python` from a worktree: Homebrew's `python3` has no
 pytest.
 
-**The tool**, on `api-fingerprint/tool` in `.worktrees/api-tool`, `scripts/pr_summary/apidiff/`.
-Its `README.md` says how to build and run it. The checks compare it with the Python core of
-`.worktrees/api-core`, byte for byte:
+**The tool** is in apidiff, cloned at `../apidiff`, where it is changed (`.claude/CLAUDE.md`,
+*Work in apidiff*); its `README.md` says how to build and run it. The checks compare it with the
+Python core of `.worktrees/api-core`, byte for byte. They still build and run the copy in
+`.worktrees/api-tool`, `scripts/pr_summary/apidiff/` (`api-fingerprint/tool` at `319518b`, the
+same code as apidiff's first commit), and see no change made in `../apidiff` until `PLAN.md`,
+step 8, 9 points them there:
 
-* **After changing the tool's renderer** (`.worktrees/api-tool`, `scripts/pr_summary/apidiff/`),
-  run `lake test` there and `leanRenderCheck.py` here, which builds nothing: build
-  `apidiff-render` first. It must write the core's Python's bytes on every recording and on
-  `edges`; `--large FILE` adds a delta of all of `Mathlib` (`renderProbe/p0/synth.py` writes
+* **After changing the tool's renderer**, run `lake test` in the tool's directory and
+  `leanRenderCheck.py` here, which builds nothing: build `apidiff-render` first. It must write
+  the core's Python's bytes on every recording and on `edges`; `--large FILE` adds a delta of all of `Mathlib` (`renderProbe/p0/synth.py` writes
   one), and `--write-tests DIR` writes `lake test`'s cases again.
 * **After changing how the tool reads both sides** (`apidiff index`, selection, fetching, the
   imports), run `leanSidesCheck.py small`, which builds small projects from source at the
@@ -133,8 +135,9 @@ it again*, says, then `oleanProbe/recall.py`.
 
 The rules for commits are in `.claude/CLAUDE.md` at the repository root, committed on this
 branch: commit each finished piece as soon as it is done and checked, on the current branch,
-staged by path, with the tests that cover it run first, and never push unasked. The prototype and the docs are on `prototype/api-fingerprint`; the tool is on
-`api-fingerprint/tool`. What that means here:
+staged by path, with the tests that cover it run first, and never push unasked. The prototype
+and the docs are on `prototype/api-fingerprint`; the tool is in apidiff, on a branch per PR
+(*Work in apidiff* there). What that means here:
 
 * **Done means everything that quotes it is current.** For a comparator change: the code,
   its tests, `regenFixtures.sh` run, the write-ups' quoted lines, `FINDINGS.md`'s rows,

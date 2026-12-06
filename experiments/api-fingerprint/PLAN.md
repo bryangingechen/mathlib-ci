@@ -448,7 +448,10 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
       the same tag, which `update_dependencies.yml` moves (*Decisions*).
    9. **This branch follows.** `leanRenderCheck.py`, `leanSidesCheck.py`, `leanEngineCheck.py`
       and `repoProbe/` find the tool in a clone of apidiff, and `ARCHITECTURE.md` cites its
-      paths. The prototype, the evidence, the plan and these docs stay here (*Decisions*).
+      paths. Until then they read `.worktrees/api-tool`, the same code as apidiff's first
+      commit, and see no change made in apidiff, so this comes before the first PR that changes
+      what the tool does. The prototype, the evidence, the plan and these docs stay here
+      (*Decisions*).
       `api-fingerprint/tool` stays on Bryan's fork, with the tool's history (*Decisions*); once
       2 is done, its worktree can go, on Bryan's yes.
 

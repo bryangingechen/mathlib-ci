@@ -10,7 +10,10 @@ log.
 * **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built. Step 8's four probes
   are done, and the tool is now in a repository of its own, `leanprover-community/apidiff`,
   private for now: its first commit is pushed and passes its CI (`PLAN.md`, step 8, 1).
-  mathlib-ci #99, #101 and #107 are closed (2026-12-06).
+  mathlib-ci #99, #101 and #107 are closed (2026-12-06). Next is step 8, 2, apidiff's first PR.
+* **The checks still read `.worktrees/api-tool`,** the same code as apidiff's first commit, and
+  see no change made in `../apidiff` until step 8, 9 points them there (`DEVELOPING.md`,
+  *Checks*).
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01),
   #46853 (2026-12-02), #46082 (2026-12-03) and #46981 (2026-12-05), all open PRs from forks;
   #46981 with the olean checker too (`data/case-studies/`).
@@ -33,14 +36,9 @@ Besides the open questions in `PLAN.md`:
   `apidiff run --base-commit` makes its base view again; `arch-master`'s build stays.
 * **kim-em's #83**, which `mt` on #99 would have replaced: whether to say on it that #99 is
   closed (2026-12-06).
-* **The branch cleanup**, each on Bryan's yes. Proposed now: delete `ci-dev/api-arch-probe` and
-  `ci-dev/api-render-timing` from mathlib-ci, with their worktrees, and the local
-  `api-fingerprint/dumper-full` and `ci-dev/api-comparator-timing`; push
-  `api-fingerprint/comparator`, `api-fingerprint/dumper` and `api-fingerprint/hasher` to the
-  fork, then delete the last two from mathlib-ci; push `7266d60` to `api-fingerprint/core`
-  there. Later: `.worktrees/api-tool`, once the checks use `../apidiff` (`PLAN.md`, step 8, 9);
-  the timing branches kept on mathlib-ci, which run only there; mathlib4's four dry-run
-  branches, which #45710's description links.
+* **Branches that can go later**, each on Bryan's yes: `.worktrees/api-tool`, once the checks
+  use `../apidiff` (`PLAN.md`, step 8, 9), the branch staying on the fork; mathlib4's four
+  dry-run branches, which #45710's description links.
 * **`fix-add-deprecations`** (mathlib4, local, `7dee693956d`, rebased 2026-11-18): fixes to
   `add_deprecations.sh` from #45735. A read of the diff, then the push and the PR, whose title
   and body are in `../mathlib4/HANDOFF-add-deprecations.md`. A reviewer asked on #45788
@@ -66,24 +64,20 @@ In this repository. *Where* and *local* are Bryan's checkout, with worktrees und
 |---|---|---|---|
 | `prototype/api-fingerprint` | the main checkout | the prototype, the probes, the recordings, these docs | on the fork |
 | `api-fingerprint/tool` | `.worktrees/api-tool` | the tool (`PLAN.md`, step 2), from master `b712eb8`, and its history | on the fork, where it stays (2026-12-06); mathlib-ci #107 closed, and the branch deleted there. Its `scripts/pr_summary/apidiff/` has an untracked, ignored `lean-toolchain` (v4.37.0-rc1) for building there |
-| `api-fingerprint/core` | `.worktrees/api-core` | PR 1, the Python core: the reference for the tool's ports | on the fork but for `7266d60`; not to be opened |
+| `api-fingerprint/core` | `.worktrees/api-core` | PR 1, the Python core: the reference for the tool's ports | on the fork; not to be opened |
 | `api-fingerprint/refactor` | `.worktrees/api-refactor` | PR 0 | on the fork; held (`PLAN.md`, *Decisions*) |
-| `api-fingerprint/dumper` | `.worktrees/api-dumper` | step 2a's dumper | pushed; mathlib-ci #99, closed |
-| `api-fingerprint/comparator` | `.worktrees/api-comparator` | step 2a's comparator | local; mathlib-ci #101 closed, and the branch deleted there |
-| `api-fingerprint/hasher` | `.worktrees/api-hasher` | step 2b's compiled hasher | pushed, no PR; kept for the bump path |
-| `api-fingerprint/dumper-full` | none | the dumper before the 2a/2b split | local; kept for now (2026-11-12) |
+| `api-fingerprint/dumper` | `.worktrees/api-dumper` | step 2a's dumper | on the fork; mathlib-ci #99, closed |
+| `api-fingerprint/comparator` | `.worktrees/api-comparator` | step 2a's comparator | on the fork; mathlib-ci #101, closed |
+| `api-fingerprint/hasher` | `.worktrees/api-hasher` | step 2b's compiled hasher | on the fork, no PR; kept for the bump path |
 | `ci-dev/api-olean-timing` | `.worktrees/olean-timing-ci` | P4's timing workflow | pushed; kept (2026-11-27) |
 | `ci-dev/api-refactor-timing` | `.worktrees/refactor-timing-ci` | PR 0's timing workflow | pushed; kept (2026-11-27) |
-| `ci-dev/api-render-timing` | `.worktrees/render-timing-ci` | step 0's timing workflow | pushed |
-| `ci-dev/api-arch-probe` | `.worktrees/arch-probe-ci` | the architecture probe's timing | pushed |
-| `ci-dev/api-comparator-timing` | none | #101's timing workflow, the model for timing a comparison | local |
 | `ci-dev/api-downstream-timing` | `.worktrees/downstream-timing-ci` | step 8's probe 3, the tool on Carleson | pushed, from `api-fingerprint/tool`; run 47662572884 |
 
 *Pushed* is to mathlib-ci. *On the fork* is to Bryan's public fork, `bryangingechen/mathlib-ci`
 (remote `fork` in Bryan's checkout), made 2026-12-03 to share the branches with adomani; it
-holds those four and `master`. `.worktrees/fix-related-prs-empty-graphql` is not this work's.
-Bryan's local `master` is behind, at `b4e1aba`; `origin/master` was last fetched at `d843feb`
-(2026-12-03).
+holds those seven and `master`, and mathlib-ci only the three timing branches.
+`.worktrees/fix-related-prs-empty-graphql` is not this work's. Bryan's local `master` is behind,
+at `b4e1aba`; `origin/master` was last fetched at `d843feb` (2026-12-03).
 
 In apidiff (`leanprover-community/apidiff`, private for now; Bryan's clone is `../apidiff`):
 `main`, its one commit `368289f`, pushed 2026-12-06. Git's identity is set in the clone's
