@@ -120,8 +120,10 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   only a linter sees declarations new in a PR.
 * **The tool moves to a repository of its own** (2026-12-06, after step 8's probes: "let's
   make a plan for putting the new tool in a new repo"), with GitHub actions for mathlib4,
-  projects downstream of it and Lean projects in general. Bryan and adomani had leaned that
-  way after talking it over, and asked for the probes first (2026-12-05). The plan is step 8.
+  projects downstream of it and Lean projects in general. It is in leanprover-community ("the
+  tool will definitely be under leanprover-community"); its name is open. Bryan and adomani
+  had leaned that way after talking it over, and asked for the probes first (2026-12-05). The
+  plan is step 8.
 * **The tool's repository holds only the tool in Lean**, with the actions that run it
   (2026-12-06: "I'd like the new repo just to contain work on the new tooling written in
   Lean"). The Python stays in mathlib-ci: the prototype, the Python core of PR 1, #101's
@@ -355,11 +357,14 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
    once 6 and 7 are done. Every step is **Proposed** (2026-12-06), until Bryan or adomani
    agrees, and none is started.
-   1. **The repository:** `leanprover-community/apidiff`, made by whoever can in the
+   1. **The repository**, in leanprover-community (*Decisions*), made by whoever can in the
       organisation, with Bryan and adomani as its maintainers and mathlib-ci's licence, Apache
       2.0. Its history is `api-fingerprint/tool`'s commits that touch the package, `319518b`
       among them, with the package moved to the root (`git filter-repo
-      --subdirectory-filter`).
+      --subdirectory-filter`). The tool takes the repository's name in the same commit, before
+      anything depends on it: its libraries `ApiDiff` and `ApiDiffRender`, its two binaries,
+      the index's header `apidiff-index`, and the work directory `.lake/apidiff`. The delta
+      names no tool.
    2. **Its CI, and its first tag, for local runs** (*Decisions*, 2026-12-03).
       `test_apidiff.yml` comes along: it builds the tool at mathlib4 master's toolchain every
       week and on each change, and runs `lake test`. The small checks' projects become the
@@ -415,7 +420,9 @@ For Bryan:
 * **The move** (step 8), for Bryan and adomani: its proposals, 1 to 9. They settle the trust
   split (6 and 7), which two commits a PR compares (6), a default profile (5), the delta's
   schema (7) and probe 4's bridge (3). Still open:
-  * the organisation and the name, and who makes the repository and releases from it;
+  * the name: Bryan finds `apidiff` "a bit generic", and asked for one that refers to Lean or
+    Mathlib subtly (2026-12-06). Suggested: Limn, Oleander, Tidemark, Seiche, Dilemma, Deriv;
+    all free in leanprover-community. And who makes the repository and releases from it;
   * #107: whether it closes once the new repository's first tag is out, as proposed, or is
     merged into mathlib-ci first;
   * how mathlib4's pin on the actions moves: by Dependabot's monthly update of mathlib4's
