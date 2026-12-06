@@ -389,8 +389,8 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
    **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
    once 6 and 7 are done. Each is **Proposed** (2026-12-06) until Bryan or adomani agrees,
-   except where it cites *Decisions*. 1 is done; 2 is built, and its PR waits on Bryan; the
-   others are not started.
+   except where it cites *Decisions*. 1 is done; 2 is built, in apidiff #1; the others are
+   not started.
    1. **The repository**, `leanprover-community/apidiff`, which Bryan makes, empty, and
       releases from (*Decisions*), with Bryan and adomani as its maintainers. **Done**
       (2026-12-06): Bryan made it, private for now, and its first commit, `368289f` on `main`,
@@ -402,7 +402,8 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
       laptop and in its CI (run 47685742406, 59 s in all).
    2. **Its end-to-end tests, and its first tag, for local runs** (*Decisions*, 2026-12-03
       and 2026-12-06). **Built** (2026-12-06) on apidiff's branch `end-to-end-tests`, one
-      commit, `46e7062`, not pushed (FINDINGS.md, *apidiff's end-to-end tests (step 8, 2)*).
+      commit, `46e7062`: **apidiff #1**, opened 2026-12-06, whose CI passes (FINDINGS.md,
+      *apidiff's end-to-end tests (step 8, 2)*).
       apidiff's first PR: `lake test` runs `apidiff-test`, in Lean, which renders `test/render/`
       as `render-test` did and runs `apidiff` on five cases in `test/run/`. They are
       `leanEngineCheck.py small`'s two projects, which reach every class names has, with the

@@ -11,7 +11,7 @@ log.
   are done, and the tool is now in a repository of its own, `leanprover-community/apidiff`,
   private for now: its first commit is pushed and passes its CI (`PLAN.md`, step 8, 1).
   mathlib-ci #99, #101 and #107 are closed (2026-12-06). Step 8, 2, apidiff's first PR, its
-  end-to-end tests, is built on its branch `end-to-end-tests` and waits on Bryan.
+  end-to-end tests, is apidiff #1, opened 2026-12-06; its CI passes.
 * **The checks still read `.worktrees/api-tool`,** the same code as apidiff's first commit, and
   see no change made in `../apidiff` until step 8, 9 points them there (`DEVELOPING.md`,
   *Checks*).
@@ -22,8 +22,8 @@ log.
 ## Waiting on Bryan
 
 Besides the open questions in `PLAN.md`:
-* **apidiff's `end-to-end-tests`** (`PLAN.md`, step 8, 2): a read, the push and the PR, then
-  the tag `v0.1.0` once it merges.
+* **apidiff #1**, the end-to-end tests (`PLAN.md`, step 8, 2): a review and the merge, then
+  the tag `v0.1.0`.
 * **Posting #46828's and #46853's reports** on their PRs. On each a reviewer asked for one
   (the prototype's on #46828, the new diff on #46853); neither is posted.
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
@@ -83,8 +83,8 @@ holds those seven and `master`, and mathlib-ci only the three timing branches.
 at `b4e1aba`; `origin/master` was last fetched at `d843feb` (2026-12-03).
 
 In apidiff (`leanprover-community/apidiff`, private for now; Bryan's clone is `../apidiff`):
-`main`, its one commit `368289f`, pushed 2026-12-06; `end-to-end-tests`, local, one commit
-from it, `46e7062`, for step 8, 2. Git's identity is set in the clone's
+`main`, its one commit `368289f`, pushed 2026-12-06; `end-to-end-tests`, one commit from it,
+`46e7062`, pushed 2026-12-06: apidiff #1, for step 8, 2. Git's identity is set in the clone's
 `.git/config`, as here. An untracked, ignored `lean-toolchain` (v4.37.0-rc2) is for building
 there.
 

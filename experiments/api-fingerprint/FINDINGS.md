@@ -1828,7 +1828,7 @@ selection and delta as at v4.37.0-rc1.
 
 ### apidiff's end-to-end tests (step 8, 2)
 
-2026-12-06, on apidiff's branch `end-to-end-tests`, `46e7062`, local. `lake test` runs
+2026-12-06, on apidiff's branch `end-to-end-tests`, `46e7062`, apidiff #1. `lake test` runs
 `apidiff-test`, which renders `test/render/` as `render-test` did, and runs `apidiff` on five
 cases in `test/run/`: the projects of `leanEngineCheck.py small` (`names-plain`,
 `names-module`) and `leanSidesCheck.py small` (`base-plain`, `base-module`, `base-downstream`),
@@ -1844,7 +1844,9 @@ committed as files. How a case runs is in apidiff's `README.md` and `ApiDiffTest
   checks of the 5 cases pass, in 19 s with the package built, and in 34 s in a fresh clone,
   its build included. Six planted breakages (two deltas, an explanation, a log line, a
   refusal's message) gave 6 failures and exit 1. A deleted `apidiff` binary was rebuilt by
-  `lake test`, through the test executable's `needs`.
+  `lake test`, through the test executable's `needs`. On #1's CI, on Linux at the same
+  toolchain, all pass too, in 84 s for the whole run (run 47691259078), where the first
+  commit's took 59 s.
 * **Other toolchains.** At v4.36.0 everything passes. At v4.33.0-rc2 the two names cases'
   deltas differ, and nothing else does: Lean makes `Small.I.toCtorIdx` there, a deprecated
   alias for an enumeration type (`Lean/Meta/Constructions/CtorIdx.lean`), and the delta lists
