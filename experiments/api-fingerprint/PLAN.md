@@ -307,12 +307,13 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    * **Cost:** not measured. The same kind of work as the `isDefEq` grading, once per changed
      statement, with instance synthesis under a heartbeat limit; the P1 checker graded #45526's
      388 statements in 7.9–13.6 s on hosted runners.
-8. **A repository of its own, with GitHub actions.** Not decided (*Open questions*); its probes
-   come first (*Decisions*, 2026-12-05). The package would leave mathlib-ci with its tests and
-   the renderer's release (step 0). One action would build the tool at the project's toolchain
-   and write the delta in the project's CI job; another would render it, with a prebuilt binary
-   at a toolchain of its own, for a trusted workflow to post. mathlib4's glue would stay in
-   mathlib-ci: `updateDeclsDiffSection.py`, and the fallback to the dumps.
+8. **A repository of its own, with GitHub actions.** Not decided (*Open questions*). Its four
+   probes, which were to come first (*Decisions*, 2026-12-05), are done (2026-12-06). The
+   package would leave mathlib-ci with its tests and the renderer's release (step 0). One action
+   would build the tool at the project's toolchain and write the delta in the project's CI job;
+   another would render it, with a prebuilt binary at a toolchain of its own, for a trusted
+   workflow to post. mathlib4's glue would stay in mathlib-ci: `updateDeclsDiffSection.py`, and
+   the fallback to the dumps.
    * **What is Mathlib's alone:** the base from Cache's archives (`ApiDiff/Commit.lean`, with
      Cache's generation and its 22 package roots, and the profile's URL); translations, and
      Batteries' aliases for `al`, which need those projects' types (step 4), and which a
@@ -350,14 +351,13 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
         base built from source. Its `.trace` files name the hashes an index holds, so the tool
         could take its index from them and its files from Lake's cache; not built. Neither
         Mathlib nor Reservoir serves such a cache today. Not measured at scale.
-     3. **A public project downstream of Mathlib on hosted runners:** time and memory, from a
-        `ci-dev/…` branch. **Ready, not run** (2026-12-06). `repoProbe/downstream.py` builds
-        the base in a worktree of the head's clone, sharing its packages and starting from a
-        copy of its build, and runs the tool with `--base-dir`. On a small project downstream
-        of a git dependency, it gives the delta of a base built on its own (FINDINGS.md, *What
-        a repository of its own rests on*). Its workflow, `repoProbe/p3/`, runs it on Carleson,
-        on Mathlib `d888143` at v4.36.0-rc1: #700, whose 2 changed modules have 31 of 128 at
-        or downstream of them, and #695, with 84 of 128. Its push waits on Bryan (STATUS.md).
+     3. **A public project downstream of Mathlib on hosted runners:** time and memory. **Done**
+        (2026-12-06; FINDINGS.md, *What a repository of its own rests on*), on Carleson's #700
+        and #695, with the base built in a worktree of the head's clone that shares its
+        packages and starts from a copy of its build (`repoProbe/downstream.py`). The tool
+        took 11–13 s to build and 6–7 s to run, at a peak of 7.6 GB. The base's build is the
+        cost: 112 s for 30 of 125 modules, and 237–276 s for 80 of 121, 70–90% of the head's
+        whole build. Mathlib as a git dependency passes the tool's check.
      4. **The tool built at older toolchains**, v4.28.0 to v4.34.1: what breaks, and what it
         would take to bridge. **Done** (2026-12-05; FINDINGS.md, *What a repository of its
         own rests on*). It builds unchanged at v4.33.0-rc2 and later. At v4.28.0 and v4.29.0
@@ -377,8 +377,9 @@ For Bryan:
     summary needs no permission;
   * which two commits a PR compares: under `pull_request`, `actions/checkout` takes the merge
     commit at depth 1, where mathlib4 takes the head and its merge base, which needs history;
-  * memory: two imports of `Mathlib` take about 6 GB. A public repository's runner has 16 GB,
-    and a private one's default runner is smaller (its size not checked);
+  * memory: two imports of `Mathlib` take about 6 GB, and Carleson's two imports peaked at 7.6 GB
+    on hosted runners (probe 3). A public repository's runner has 16 GB, and a private one's
+    default runner is smaller (its size not checked);
   * a default profile, from the root package's libraries, for a project that has none;
   * the delta's schema, which becomes a contract between the tool's versions once other
     projects use it;

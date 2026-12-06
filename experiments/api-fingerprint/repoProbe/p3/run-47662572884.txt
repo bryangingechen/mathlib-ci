@@ -1,0 +1,279 @@
+# Step 8's probe 3: mathlib-ci run 47662572884, branch ci-dev/api-downstream-timing at 9aada5a
+# (the tool at 319518b), 2026-12-06 14:43-14:57 UTC, ubuntu-26.04 (image 20261129.15.1), on
+# Carleson at Mathlib d888143, v4.36.0-rc1. What each runner printed in 'The machine', 'The head'
+# and 'The base and the tool'; then run 1's rendered deltas and selections, from its artifacts.
+
+## narrow, run 1
+4
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Thread(s) per core:                      2
+Mem:           15983        1378       10850          46        4143       14604
+Swap:           3071           0        3071
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   42G  103G  30% /
+cache get: 71.41 s
+Decompressed 9063 file(s)
+Already decompressed 9063 file(s)
+head build: 268.77 s
+✔ [6788/6790] Built Carleson (1.2s)
+Build completed successfully (6790 jobs).
+319	.lake/build
+7404	.lake/packages
+/dev/root       145G   50G   95G  35% /
+== head cda88b755539, base 67e67bf1f7b5, leanprover/lean4:v4.36.0-rc1
+base: worktree 0.03 s, build copied (318 MB) in 0.24 s, built in 112.79 s: {'Built': 30, 'Ran': 3400, 'Replayed': 3357}
+tool: built in 10.86 s
+run: exit 0, 6.09 s, peak RSS 7.61 GB
+  apidiff: the base: /home/runner/work/mathlib-ci/mathlib-ci/out/base, 125 modules, leanprover/lean4:v4.36.0-rc1
+  apidiff: selected 28 of the base's modules, whose olean files differ from the head's or which the head lacks, in 0.01 s:
+  apidiff: the base's files checked against the index in 0.01 s
+  apidiff: the head: 5110 modules, 459651 constants, imported in 0.89 s; 712 of its 3385 declarations read in 0.36 s
+  apidiff: the base view: 5108 modules, 459599 constants, imported in 4.09 s; 711 of its 3384 declarations read in 0.31 s
+  apidiff: modules under the roots only on the base: none; only at the head: none
+  apidiff: compared 711 of the base's 3384 declarations and 712 of the head's 3385: those of the 28 modules selected and the 0 more on one side only
+  apidiff: 1 items in 1 classes, analysed in 0.00 s
+  apidiff: the delta: /home/runner/work/mathlib-ci/mathlib-ci/out/run.delta.json, 0.0 MB
+all: exit 0, 7.14 s, peak RSS 7.62 GB
+  apidiff: the base: /home/runner/work/mathlib-ci/mathlib-ci/out/base, 125 modules, leanprover/lean4:v4.36.0-rc1
+  apidiff: selected 28 of the base's modules, whose olean files differ from the head's or which the head lacks, in 0.01 s:
+  apidiff: the base's files checked against the index in 0.01 s
+  apidiff: the head: 5110 modules, 459651 constants, imported in 0.86 s; 3385 of its 3385 declarations read in 0.37 s
+  apidiff: the base view: 5108 modules, 459599 constants, imported in 5.14 s; 3384 of its 3384 declarations read in 0.32 s
+  apidiff: modules under the roots only on the base: none; only at the head: none
+  apidiff: compared 3384 of the base's 3384 declarations and 3385 of the head's 3385: every module's
+  apidiff: 1 items in 1 classes, analysed in 0.00 s
+  apidiff: the delta: /home/runner/work/mathlib-ci/mathlib-ci/out/all.delta.json, 0.0 MB
+ok
+/dev/root       145G   51G   94G  35% /
+
+## narrow, run 2
+4
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Thread(s) per core:                      2
+Mem:           15983        1462       10768          46        4141       14520
+Swap:           3071           0        3071
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   42G  103G  30% /
+cache get: 76.24 s
+Decompressed 9063 file(s)
+Already decompressed 9063 file(s)
+head build: 256.78 s
+✔ [6788/6790] Built Carleson (1.2s)
+Build completed successfully (6790 jobs).
+319	.lake/build
+7404	.lake/packages
+/dev/root       145G   50G   95G  35% /
+== head cda88b755539, base 67e67bf1f7b5, leanprover/lean4:v4.36.0-rc1
+base: worktree 0.07 s, build copied (318 MB) in 0.28 s, built in 111.15 s: {'Built': 30, 'Ran': 3400, 'Replayed': 3357}
+tool: built in 10.86 s
+run: exit 0, 5.86 s, peak RSS 7.62 GB
+  apidiff: the base: /home/runner/work/mathlib-ci/mathlib-ci/out/base, 125 modules, leanprover/lean4:v4.36.0-rc1
+  apidiff: selected 28 of the base's modules, whose olean files differ from the head's or which the head lacks, in 0.01 s:
+  apidiff: the base's files checked against the index in 0.01 s
+  apidiff: the head: 5110 modules, 459651 constants, imported in 0.88 s; 712 of its 3385 declarations read in 0.35 s
+  apidiff: the base view: 5108 modules, 459599 constants, imported in 3.85 s; 711 of its 3384 declarations read in 0.34 s
+  apidiff: modules under the roots only on the base: none; only at the head: none
+  apidiff: compared 711 of the base's 3384 declarations and 712 of the head's 3385: those of the 28 modules selected and the 0 more on one side only
+  apidiff: 1 items in 1 classes, analysed in 0.00 s
+  apidiff: the delta: /home/runner/work/mathlib-ci/mathlib-ci/out/run.delta.json, 0.0 MB
+all: exit 0, 8.35 s, peak RSS 7.62 GB
+  apidiff: the base: /home/runner/work/mathlib-ci/mathlib-ci/out/base, 125 modules, leanprover/lean4:v4.36.0-rc1
+  apidiff: selected 28 of the base's modules, whose olean files differ from the head's or which the head lacks, in 0.01 s:
+  apidiff: the base's files checked against the index in 0.01 s
+  apidiff: the head: 5110 modules, 459651 constants, imported in 0.86 s; 3385 of its 3385 declarations read in 0.36 s
+  apidiff: the base view: 5108 modules, 459599 constants, imported in 6.33 s; 3384 of its 3384 declarations read in 0.33 s
+  apidiff: modules under the roots only on the base: none; only at the head: none
+  apidiff: compared 3384 of the base's 3384 declarations and 3385 of the head's 3385: every module's
+  apidiff: 1 items in 1 classes, analysed in 0.01 s
+  apidiff: the delta: /home/runner/work/mathlib-ci/mathlib-ci/out/all.delta.json, 0.0 MB
+ok
+/dev/root       145G   51G   94G  35% /
+
+## wide, run 1
+4
+CPU(s):                                  4
+Model name:                              AMD EPYC 7763 64-Core Processor
+Thread(s) per core:                      2
+Mem:           15983        1307       10919          45        4144       14675
+Swap:           3071           0        3071
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   42G  103G  30% /
+cache get: 59.67 s
+Decompressed 9063 file(s)
+Already decompressed 9063 file(s)
+head build: 308.15 s
+✔ [6778/6780] Built Carleson (1.1s)
+Build completed successfully (6780 jobs).
+314	.lake/build
+7404	.lake/packages
+/dev/root       145G   50G   95G  35% /
+== head 09d6cde1ae34, base 8388b77e2609, leanprover/lean4:v4.36.0-rc1
+base: worktree 0.03 s, build copied (313 MB) in 0.33 s, built in 276.32 s: {'Built': 80, 'Ran': 3396, 'Replayed': 3303}
+tool: built in 13.37 s
+run: exit 0, 6.59 s, peak RSS 7.61 GB
+  apidiff: the base: /home/runner/work/mathlib-ci/mathlib-ci/out/base, 122 modules, leanprover/lean4:v4.36.0-rc1
+  apidiff: selected 7 of the base's modules, whose olean files differ from the head's or which the head lacks, in 0.01 s:
+  apidiff: the base's files checked against the index in 0.01 s
+  apidiff: the head: 5105 modules, 459609 constants, imported in 0.85 s; 475 of its 3384 declarations read in 0.27 s
+  apidiff: the base view: 5104 modules, 459613 constants, imported in 4.14 s; 476 of its 3383 declarations read in 0.28 s
+  apidiff: modules under the roots only on the base: none; only at the head: Carleson.ToMathlib.MeasureTheory.Constructions.BorelSpace.Metric
+  apidiff: 1 modules on one side only were not selected, such as Carleson.ToMathlib.MeasureTheory.Constructions.BorelSpace.Metric: reading both sides again
+  apidiff: compared 476 of the base's 3383 declarations and 477 of the head's 3384: those of the 7 modules selected and the 1 more on one side only
+  apidiff: 5 items in 4 classes, analysed in 0.00 s
+  apidiff: the delta: /home/runner/work/mathlib-ci/mathlib-ci/out/run.delta.json, 0.0 MB
+all: exit 0, 6.21 s, peak RSS 7.62 GB
+  apidiff: the base: /home/runner/work/mathlib-ci/mathlib-ci/out/base, 122 modules, leanprover/lean4:v4.36.0-rc1
+  apidiff: selected 7 of the base's modules, whose olean files differ from the head's or which the head lacks, in 0.01 s:
+  apidiff: the base's files checked against the index in 0.01 s
+  apidiff: the head: 5105 modules, 459609 constants, imported in 0.81 s; 3384 of its 3384 declarations read in 0.27 s
+  apidiff: the base view: 5104 modules, 459613 constants, imported in 4.40 s; 3383 of its 3383 declarations read in 0.25 s
+  apidiff: modules under the roots only on the base: none; only at the head: Carleson.ToMathlib.MeasureTheory.Constructions.BorelSpace.Metric
+  apidiff: compared 3383 of the base's 3383 declarations and 3384 of the head's 3384: every module's
+  apidiff: 5 items in 4 classes, analysed in 0.00 s
+  apidiff: the delta: /home/runner/work/mathlib-ci/mathlib-ci/out/all.delta.json, 0.0 MB
+ok
+/dev/root       145G   51G   94G  35% /
+
+## wide, run 2
+4
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Thread(s) per core:                      2
+Mem:           15983        1096       11128          46        4146       14886
+Swap:           3071           0        3071
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   42G  103G  30% /
+cache get: 81.97 s
+Decompressed 9063 file(s)
+Already decompressed 9063 file(s)
+head build: 339.91 s
+✔ [6778/6780] Built Carleson (1.2s)
+Build completed successfully (6780 jobs).
+314	.lake/build
+7404	.lake/packages
+/dev/root       145G   50G   95G  35% /
+== head 09d6cde1ae34, base 8388b77e2609, leanprover/lean4:v4.36.0-rc1
+base: worktree 0.03 s, build copied (313 MB) in 0.24 s, built in 237.43 s: {'Built': 80, 'Ran': 3396, 'Replayed': 3303}
+tool: built in 10.96 s
+run: exit 0, 6.74 s, peak RSS 7.61 GB
+  apidiff: the base: /home/runner/work/mathlib-ci/mathlib-ci/out/base, 122 modules, leanprover/lean4:v4.36.0-rc1
+  apidiff: selected 7 of the base's modules, whose olean files differ from the head's or which the head lacks, in 0.01 s:
+  apidiff: the base's files checked against the index in 0.00 s
+  apidiff: the head: 5105 modules, 459609 constants, imported in 0.91 s; 475 of its 3384 declarations read in 0.35 s
+  apidiff: the base view: 5104 modules, 459613 constants, imported in 4.01 s; 476 of its 3383 declarations read in 0.34 s
+  apidiff: modules under the roots only on the base: none; only at the head: Carleson.ToMathlib.MeasureTheory.Constructions.BorelSpace.Metric
+  apidiff: 1 modules on one side only were not selected, such as Carleson.ToMathlib.MeasureTheory.Constructions.BorelSpace.Metric: reading both sides again
+  apidiff: compared 476 of the base's 3383 declarations and 477 of the head's 3384: those of the 7 modules selected and the 1 more on one side only
+  apidiff: 5 items in 4 classes, analysed in 0.00 s
+  apidiff: the delta: /home/runner/work/mathlib-ci/mathlib-ci/out/run.delta.json, 0.0 MB
+all: exit 0, 6.33 s, peak RSS 7.62 GB
+  apidiff: the base: /home/runner/work/mathlib-ci/mathlib-ci/out/base, 122 modules, leanprover/lean4:v4.36.0-rc1
+  apidiff: selected 7 of the base's modules, whose olean files differ from the head's or which the head lacks, in 0.01 s:
+  apidiff: the base's files checked against the index in 0.00 s
+  apidiff: the head: 5105 modules, 459609 constants, imported in 0.88 s; 3384 of its 3384 declarations read in 0.37 s
+  apidiff: the base view: 5104 modules, 459613 constants, imported in 4.33 s; 3383 of its 3383 declarations read in 0.33 s
+  apidiff: modules under the roots only on the base: none; only at the head: Carleson.ToMathlib.MeasureTheory.Constructions.BorelSpace.Metric
+  apidiff: compared 3383 of the base's 3383 declarations and 3384 of the head's 3384: every module's
+  apidiff: 5 items in 4 classes, analysed in 0.00 s
+  apidiff: the delta: /home/runner/work/mathlib-ci/mathlib-ci/out/all.delta.json, 0.0 MB
+ok
+/dev/root       145G   51G   94G  35% /
+
+## narrow, run 1: out/delta.md
+
+#### Declarations diff (Lean)
+
+> ✅ **Lean-aware diff** — post-build, computed from the Lean environment.
+
+**Shape: additions.** 1 new declaration; nothing existing changed.
+
+* **+1** new declarations
+* **−0** removed declarations
+
+<details><summary>new declarations (1)</summary>
+
+* `MeasureTheory.eLpNorm_prod_le_ennreal`
+
+</details>
+
+## narrow, run 1: out/run/selection.tsv
+
+Carleson.Antichain.AntichainOperator	-	.olean.private
+Carleson.Antichain.AntichainTileCount	-	.olean.private
+Carleson.Antichain.Basic	-	.olean.private
+Carleson.Classical.CarlesonHunt	-	.olean.private
+Carleson.Classical.CarlesonOnTheRealLineBasic	-	.olean.private
+Carleson.Classical.CarlesonOnTheRealLineContinuous	-	.olean.private
+Carleson.Classical.ClassicalCarleson	-	.olean.private
+Carleson.Classical.ControlApproximationEffect	-	.olean.private
+Carleson.Classical.ControlApproximationEffectBasic	-	.olean.private
+Carleson.Classical.ControlApproximationEffectContinuous	-	.olean.private
+Carleson.Classical.HilbertStrongType	-	.olean.private
+Carleson.Discrete.ForestComplement	-	.olean.private
+Carleson.Discrete.ForestUnion	-	.olean.private
+Carleson.Discrete.MainTheorem	-	.olean.private
+Carleson.FinitaryCarleson	-	.olean.private
+Carleson.ForestOperator.AlmostOrthogonality	-	.olean.private
+Carleson.ForestOperator.Forests	-	.olean.private
+Carleson.ForestOperator.L2Estimate	-	.olean.private
+Carleson.ForestOperator.LargeSeparation	-	.olean.private
+Carleson.ForestOperator.QuantativeEstimate	-	.olean.private
+Carleson.ForestOperator.RemainingTiles	-	.olean.private
+Carleson.MetricCarleson.Linearized	-	.olean.private
+Carleson.MetricCarleson.Main	-	.olean.private
+Carleson.MetricCarleson.Truncation	-	.olean.private
+Carleson.ToMathlib.MeasureTheory.Function.LpSeminorm.CompareExp	-	.olean, .olean.server, .olean.private
+Carleson.ToMathlib.MeasureTheory.Integral.MeanInequalities	-	.olean, .olean.server, .olean.private
+Carleson.TwoSidedCarleson.MainTheorem	-	.olean.private
+Carleson.TwoSidedCarleson.RestrictedWeakType	-	.olean.private
+
+## wide, run 1: out/delta.md
+
+#### Declarations diff (Lean)
+
+> ✅ **Lean-aware diff** — post-build, computed from the Lean environment.
+
+**Shape: mixed (removals + additions + moves).** 1 removal or rename; 2 new declarations; 1 new module; 1 move.
+
+* **+2** new declarations
+* **−1** removed declarations
+
+<details><summary>removed or renamed (1)</summary>
+
+* `lowerSemiContinuousOn_integral_ball`
+
+</details>
+
+<details><summary>new declarations (2)</summary>
+
+* `Carleson.ToMathlib.IntegralBallContinuity` (1)
+  * `lowerSemicontinuous_integral_ball`
+* `Carleson.ToMathlib.MeasureTheory.Constructions.BorelSpace.Metric` (1)
+  * `MeasureTheory.lowerSemicontinuous_measure_ball`
+
+</details>
+
+<details><summary>new modules (1)</summary>
+
+* `Carleson.ToMathlib.MeasureTheory.Constructions.BorelSpace.Metric`
+
+</details>
+
+<details><summary>moved to another module (1)</summary>
+
+* `Carleson.ToMathlib.Misc` → `Carleson.ToMathlib.MeasureTheory.Constructions.BorelSpace.Metric`: 1 declaration
+  `MeasureTheory.measurable_measure_ball`
+
+</details>
+
+## wide, run 1: out/run/selection.tsv
+
+Carleson	-	.olean, .olean.server, .olean.private
+Carleson.DoublingMeasure	-	.olean, .olean.server, .olean.private
+Carleson.TileExistence	-	.olean.server
+Carleson.ToMathlib.IntegralBallContinuity	-	.olean, .olean.server, .olean.private
+Carleson.ToMathlib.Misc	-	.olean, .olean.server, .olean.private
+Carleson.TwoSidedCarleson.NontangentialOperator	-	.olean.private
+Carleson.TwoSidedCarleson.WeakCalderonZygmund	-	.olean.private

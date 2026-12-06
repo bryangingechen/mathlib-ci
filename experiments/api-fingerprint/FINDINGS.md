@@ -1751,11 +1751,13 @@ archives as it needs them.
   differs, or every module in a fresh worktree, and with restoring, it fills a second build
   directory.
 
-**Probe 3, a project downstream of Mathlib: the route, on a small one** (2026-12-06). Without a
-cache of its own, a project's PR's CI can build the base in a worktree of the head's clone, whose
-`.lake/packages` is a link to the head's and whose `.lake/build` starts as a copy of the head's
-(`repoProbe/downstream.py`). `downstream.py small` runs that on probe 1's downstream case with
-`dep` a git dependency, as Mathlib is to a project, at v4.37.0-rc1 with the tool at `319518b`.
+**Probe 3, a project downstream of Mathlib** (2026-12-06). Without a cache of its own, a
+project's PR's CI can build the base in a worktree of the head's clone, whose `.lake/packages` is
+a link to the head's and whose `.lake/build` starts as a copy of the head's
+(`repoProbe/downstream.py`).
+
+*On a small project:* `downstream.py small`, probe 1's downstream case with `dep` a git
+dependency, as Mathlib is to a project, at v4.37.0-rc1 with the tool at `319518b`.
 * **The base's build rebuilt only the modules whose inputs differ:** `Small`, `Small.A`,
   `Small.B`, `Small.C` and `Small.E`. It replayed `Dep.X` through the link.
 * **A git dependency passes the tool's check:** both manifests give `dep`'s revision. The
@@ -1763,10 +1765,43 @@ cache of its own, a project's PR's CI can build the base in a worktree of the he
 * **The copy keeps the head's new modules.** `Small/D.olean` stays in the base's build
   directory, so the base's index lists 6 modules where the base has 5. The base view does not
   import `Small.D`, so the tool finds it on one side only after the imports and reads both sides
-  again (`Main.lean`, `late`). The delta is right, at the cost of a second read. Not tried:
-  removing from the copy the modules whose source the base lacks.
-* **Not measured:** anything at Mathlib's scale. That is the workflow's, on Carleson
-  (`repoProbe/p3/`).
+  again (`Main.lean`, `late`). The delta is right, at the cost of a second read.
+
+*On Carleson, on hosted runners:* `repoProbe/p3/`'s workflow, mathlib-ci run 47662572884 on
+`ci-dev/api-downstream-timing` at `9aada5a` (its output in `repoProbe/p3/run-47662572884.txt`).
+The tool at `319518b`; Carleson at Mathlib `d888143` and v4.36.0-rc1, in the module system, with
+the root `Carleson`; four runners of 4 CPUs and 16 GB, two for each case. Each built the head as
+Carleson's CI does: `lake exe cache get`, in 60–82 s, then `lake build Carleson`, 125 modules for
+#700's head and 122 for #695's, in 257–340 s.
+
+| | narrow: #700, `cda88b7` | wide: #695, `09d6cde` |
+|---|---|---|
+| the PR's diff | 2 modules | 5 modules, one of them new |
+| the head's build, copied | 318 MB, in 0.2–0.3 s | 313 MB, in 0.2–0.3 s |
+| the base's build | 30 of its 125 modules, 111–113 s | 80 of its 121, 237–276 s |
+| the tool's build | 11 s | 11–13 s |
+| selected | 28: 2 for all three files, 26 for `.olean.private` alone | 7 |
+| `apidiff run` | 5.9–6.1 s, peak RSS 7.61–7.62 GB | 6.6–6.7 s, 7.61 GB |
+| with `--all-modules` | 7.1–8.4 s, 7.62 GB | 6.2–6.3 s, 7.62 GB |
+| the delta | 1 new declaration | 1 removal, 2 new declarations, 1 new module, 1 move |
+
+* **The tool's own cost is small:** 11–13 s to build and 6–7 s to run, with a peak of 7.6 GB, for
+  two imports of 5,105–5,110 modules and about 460,000 constants, nearly all of them Mathlib's.
+  That is under half of a public runner's 16 GB. The base view's import took 3.9–4.1 s, the
+  head's 0.9 s.
+* **The base's build is the route's cost**, in proportion to the modules it rebuilds: 112 s for
+  30, and 237–276 s for 80, which is 70–90% of the head's whole build on the same runner. It
+  includes replaying some 3,300 jobs of the dependencies' modules, not timed alone.
+* **Mathlib as a git dependency passes the check,** and its modules are read from the head's
+  packages on both sides: every module selected is Carleson's.
+* **26 of #700's 28 modules were selected for `.olean.private` alone:** modules downstream of
+  the two it changes, whose source did not change. Why their private data differs is not looked
+  into.
+* **The copy's stale module, at scale:** #695's new module kept its `.olean` in the base's
+  build directory, and the tool read both sides again, as on the small project. Each side's read
+  took 0.3 s.
+* **`--all-modules` wrote the same delta** in all four runs. On #695 it was 0.4 s faster, with
+  no second read.
 
 **Probe 4, the tool at older toolchains.** `repoProbe/toolchains.sh` built the tool at
 `319518b` at each toolchain installed on the laptop below v4.35.0-rc3, and ran `lake test`. Each
