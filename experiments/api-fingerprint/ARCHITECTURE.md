@@ -1,10 +1,10 @@
 # The Lean tool: how it works
 
 How `apidiff` works, as built through step 2 of `PLAN.md`, and how the features of step 4 are
-to extend it. The code is on `api-fingerprint/tool`, in `scripts/pr_summary/apidiff/`, and its
-`README.md` there has the commands, the build and the modules: this file does not repeat them.
-The evidence for each choice is in `FINDINGS.md`, *Phase 3*. How the prototype works, which the
-features port, is in `DESIGN.md`.
+to extend it. The code is in its own repository, `leanprover-community/apidiff` (`../apidiff`),
+and its `README.md` there has the commands, the build and the modules: this file does not repeat
+them. The evidence for each choice is in `FINDINGS.md`, *Phase 3*. How the prototype works,
+which the features port, is in `DESIGN.md`.
 
 ## In short
 

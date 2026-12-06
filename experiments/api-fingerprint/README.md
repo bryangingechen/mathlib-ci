@@ -7,7 +7,8 @@ look at, such as a declaration removed without a deprecation.
 
 It is built as **one Lean tool, `apidiff`**, which reads both sides of a PR from the oleans:
 the head's build, and the merge base's environment made from the head's build and Cache's
-archives of the modules that differ. The tool is on `api-fingerprint/tool`. This directory holds
+archives of the modules that differ. The tool is in its own repository,
+`leanprover-community/apidiff`, cloned at `../apidiff` beside this checkout. This directory holds
 the **prototype** whose behaviour the tool's features port, the probes behind the plan, the
 recorded PRs, and the docs. **Nothing here is production code.**
 
@@ -23,7 +24,7 @@ Each kind of information has one home. Start with `PLAN.md`, then `STATUS.md`.
 |---|---|
 | `PLAN.md` | **the plan**, the only one: the goal, the decisions and who made them, the steps with their state, open questions, the backlog |
 | `STATUS.md` | **the working state**: what waits on whom, the branches and PRs, each person's environment |
-| `ARCHITECTURE.md` | **how the tool works**: where it runs, how it reads both sides, the analysis the features fill in, the delta, the rendering. Its commands and build are in its own `README.md`, on `api-fingerprint/tool` |
+| `ARCHITECTURE.md` | **how the tool works**: where it runs, how it reads both sides, the analysis the features fill in, the delta, the rendering. Its commands and build are in apidiff's own `README.md` |
 | `DESIGN.md` | **how the prototype works**: every dump field, the hashes, the statement tiers, the change classes, the rendering. The reference for each feature's port |
 | `FINDINGS.md` | **the evidence**, dated: phase 1, phase 2 and its measurements, and phase 3, the olean probe and the tool's steps |
 | `DEVELOPING.md` | **how to work on it**: the tool's checks, the prototype's tests, recording a fixture, running a case study, gotchas |

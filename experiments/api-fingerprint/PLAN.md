@@ -34,7 +34,8 @@ What Bryan asked of it:
   the same way, or reads a base's build directory, and prints text.
 * **In other projects' CI**, the same two stages run from the tool's GitHub actions, with the
   base built in a worktree from the head's build.
-* **Where it lives:** a repository of its own (step 8). mathlib4's glue stays in mathlib-ci.
+* **Where it lives:** a repository of its own, `leanprover-community/apidiff` (step 8).
+  mathlib4's glue stays in mathlib-ci, and so do this work's plans and docs.
 
 ## Decisions
 
@@ -139,10 +140,20 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   Which release a project runs is separate from the toolchain it is built at (step 8, 3).
 * **Runner resources are for outside users to judge** (2026-12-06: "We can leave worrying about
   runner resources to any outside users themselves").
-* **The tool's repository holds only the tool in Lean**, with the actions that run it
-  (2026-12-06: "I'd like the new repo just to contain work on the new tooling written in
-  Lean"). The Python stays in mathlib-ci: the prototype, the Python core of PR 1, #101's
-  comparator, and the checks that compare the tool with them (step 8, 9).
+* **The tool's repository holds only the tool in Lean**, with the actions that run it, and none
+  of this work's plans (2026-12-06: "I'd like the new repo just to contain work on the new
+  tooling written in Lean"; and "I'm a bit hesitant to put too many "raw" plans in a community
+  repo without some more thinking. Maybe let's keep them out of apidiff until we've figured out a
+  more mature contribution process"). The Python stays in mathlib-ci: the prototype, the Python
+  core of PR 1, #101's comparator, and the checks that compare the tool with them (step 8, 9).
+  So do these docs, which may guide work in apidiff from here.
+* **apidiff starts from one commit, a copy of the package**, not its extracted history, which
+  stays on `api-fingerprint/tool` on Bryan's fork (2026-12-06: "I'd like a fresh start in
+  apidiff without too many logs / references to the history"; "let's keep those branches on my
+  fork"). Its branch is `main` (2026-12-06).
+* **Features go to apidiff as PRs, each with its own test cases** (2026-12-06: "I like the idea
+  of adding features to the tool as PRs. Perhaps we can add the relevant test cases as we go
+  too?"). The first commit carries only the renderings `lake test` checks today.
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -218,9 +229,10 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
      where the package builds and passes `lake test` on the laptop;
    * **a section of its `README.md`** on running it on one's own branch;
    * **the shape line "no change found"** where the tool compares less than the whole API
-     (*Decisions*, 2026-12-05), in place of "no API change": `319518b`, committed and not yet
-     pushed. The Python core took the same edit (`7266d60` on `api-fingerprint/core`), and
-     `leanRenderCheck.py` still finds the two byte for byte the same, 327 of 327.
+     (*Decisions*, 2026-12-05), in place of "no API change": `319518b`, on Bryan's fork since
+     2026-12-06, and in apidiff's first commit. The Python core took the same edit (`7266d60`
+     on `api-fingerprint/core`), and `leanRenderCheck.py` still finds the two byte for byte the
+     same, 327 of 327.
 
    Left as they are: a toolchain or dependency bump stops a run (step 6). `apidiff run` has
    run on macOS, and on Linux on hosted runners in step 8's probe 3.
@@ -228,7 +240,7 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    through its `run` action (step 8, 6) after the head's `cache get`, and the posting workflow
    renders the new comment through its `render` action (step 8, 7) when the label is set, and
    always exits 0. It gets the base as step 1 says. It times the tool on hosted runners. The
-   weekly build at mathlib4 master's toolchain is the tool's repository's (step 8, 2).
+   weekly build at mathlib4 master's toolchain is the tool's repository's (step 8, 1).
 
    **Proposed** (2026-12-03, from Bryan's question whether the tool could replace the
    Lean-aware diff's backend with nothing visible changed): a first wiring PR that changes
@@ -239,10 +251,11 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    tool stops (step 6) or fails to build, and writes any difference between the two to the step
    summary. It would bring the timings on hosted runners from live PRs, and would retire
    nothing while bumps fall back.
-4. **One PR per feature**, to the tool's repository once it exists (step 8): deprecations;
-   attributes; docs; modifiers with generated; translations; statements. Each ports the
-   prototype's behaviour (`DESIGN.md`) and is checked against it, against #101's branch for
-   the classes it has, and against the Python core where that has them (names only).
+4. **One PR per feature**, to apidiff (step 8), each with its own test cases (*Decisions*,
+   2026-12-06): deprecations; attributes; docs; modifiers with generated; translations;
+   statements. Each ports the prototype's behaviour (`DESIGN.md`) and is checked against it,
+   against #101's branch for the classes it has, and against the Python core where that has
+   them (names only).
    `ARCHITECTURE.md`, *Where the earlier code goes*, maps each function to its feature.
    * **Deprecations, then renames** (*Decisions*, 2026-12-03). The port first, checked against
      the prototype as the others are. Then, in a PR of its own, since it changes the output, a
@@ -333,14 +346,15 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    * **Cost:** not measured. The same kind of work as the `isDefEq` grading, once per changed
      statement, with instance synthesis under a heartbeat limit; the P1 checker graded #45526's
      388 statements in 7.9–13.6 s on hosted runners.
-8. **A repository of its own, with GitHub actions. Decided** (2026-12-06, *Decisions*); **not
-   started.** The package leaves mathlib-ci with its history, its tests and its scheduled build,
-   and the renderer's release (step 0) goes with it. Two actions serve any Lean project on
-   GitHub. **`run`**, in the project's CI job after its build, builds the tool at the project's
-   toolchain, writes the delta, and puts the text in the job's summary. **`render`**, in a
-   trusted workflow, renders the delta as Markdown for the caller to post. mathlib4's glue stays
-   in mathlib-ci: `updateDeclsDiffSection.py`, `declsDiff.py`'s `render_override`, and the
-   fallback to the dumps (step 3). The features' PRs (step 4) go to the new repository.
+8. **A repository of its own, with GitHub actions. Decided** (2026-12-06, *Decisions*);
+   **started:** its first commit is made, not pushed (1). The package leaves mathlib-ci with its
+   tests and its scheduled build, and the renderer's release (step 0) goes with it. Its history
+   stays on Bryan's fork. Two actions serve any Lean project on GitHub. **`run`**, in the
+   project's CI job after its build, builds the tool at the project's toolchain, writes the
+   delta, and puts the text in the job's summary. **`render`**, in a trusted workflow, renders
+   the delta as Markdown for the caller to post. mathlib4's glue stays in mathlib-ci:
+   `updateDeclsDiffSection.py`, `declsDiff.py`'s `render_override`, and the fallback to the dumps
+   (step 3). The features' PRs (step 4) go to the new repository.
 
    What the four probes found (2026-12-05 and 06; FINDINGS.md, *What a repository of its own
    rests on*):
@@ -371,26 +385,24 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
    **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
    once 6 and 7 are done. Each is **Proposed** (2026-12-06) until Bryan or adomani agrees,
-   except where it cites *Decisions*. None is started.
+   except where it cites *Decisions*. 1 is done but for the push; the others are not started.
    1. **The repository**, `leanprover-community/apidiff`, which Bryan makes, empty, and
-      releases from (*Decisions*), with Bryan and adomani as its maintainers. **Ready**
-      (2026-12-06): on a clone of `api-fingerprint/tool`, `git filter-repo
-      --subdirectory-filter scripts/pr_summary/apidiff` leaves the package at the root with
-      its 10 commits, `319518b` the last; it builds there in 9 s at v4.37.0-rc2 and passes
-      `lake test`, 72 renderings. One commit then makes it stand alone: mathlib-ci's licence,
-      Apache 2.0; the README and a comment in `lakefile.toml` without mathlib-ci's paths
-      (`../dumpReasonableDecls.lean`, `scripts/pr_summary/apidiff`, `test_apidiff.yml`); and
-      `test_apidiff.yml`, which lay outside the package, as the repository's workflow, with the
-      package at the root. The local clone is `../apidiff`, beside mathlib-ci.
-   2. **Its end-to-end tests, and its first tag, for local runs** (*Decisions*, 2026-12-03). The
-      small checks' projects become the repository's own end-to-end tests, with a test driver
-      in Lean, as `render-test` is, and no Python: `leanEngineCheck.py small`'s two, which
-      reach every class names has, with the deltas the tool writes, the Python core's bytes
-      today, committed as the expected output; and `leanSidesCheck.py small`'s three, with
-      their selections and refusals. The scripts write the projects from templates, and a run
-      with `--work DIR` keeps them. The checks themselves stay here (9). The README's section
-      on running the tool on one's own branch says where to clone it. The first tag, `v0.1.0`,
-      holds #107's content; #107 closes (*Decisions*).
+      releases from (*Decisions*), with Bryan and adomani as its maintainers. **Its first
+      commit is made** (2026-12-06), `368289f` on `main` in `../apidiff`, and waits for the
+      repository: the package as at `319518b`, at the root (*Decisions*, one commit);
+      mathlib-ci's licence, Apache 2.0; `test_apidiff.yml` as `.github/workflows/ci.yml`,
+      without its paths filter; and the README, the test renderings' README and five comments
+      without mathlib-ci's paths. The README's section on one's own branch clones the
+      repository. It builds in 9 s at v4.37.0-rc2 and passes `lake test`, 72 renderings.
+   2. **Its end-to-end tests, and its first tag, for local runs** (*Decisions*, 2026-12-03).
+      apidiff's first PR: a test driver in Lean, as `render-test` is, and no Python, with the
+      cases for what the tool does now. They are `leanEngineCheck.py small`'s two projects,
+      which reach every class names has, with the deltas the tool writes, the Python core's
+      bytes today, as the expected output; and `leanSidesCheck.py small`'s three, with their
+      selections and refusals. The projects are committed as files, where the scripts write
+      them from templates. Each feature's PR then adds its own cases (*Decisions*). The checks
+      themselves stay here (9). The first tag, `v0.1.0`, holds #107's content; #107 closes
+      (*Decisions*).
    3. **Older toolchains:** probe 4's two rewrites and its bridge. The CI builds the tool at
       v4.28.0 and v4.33.0 beside master's toolchain, and runs the end-to-end tests at each. The
       main branch follows Mathlib's toolchain, and keeps a bridge in `ApiDiff/Compat.lean`
@@ -435,14 +447,15 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
       mathlib-ci's `updateDeclsDiffSection.py` in the posting workflow, both pinned by commit to
       the same tag, which `update_dependencies.yml` moves (*Decisions*).
    9. **This branch follows.** `leanRenderCheck.py`, `leanSidesCheck.py`, `leanEngineCheck.py`
-      and `repoProbe/` find the tool in a clone of the new repository, and `ARCHITECTURE.md`
-      cites its paths. The prototype, the evidence and these docs stay here. Once 2 is done,
-      `api-fingerprint/tool` and its worktree can go, on Bryan's yes.
+      and `repoProbe/` find the tool in a clone of apidiff, and `ARCHITECTURE.md` cites its
+      paths. The prototype, the evidence, the plan and these docs stay here (*Decisions*).
+      `api-fingerprint/tool` stays on Bryan's fork, with the tool's history (*Decisions*); once
+      2 is done, its worktree can go, on Bryan's yes.
 
 ## Open questions
 
 For Bryan:
-* **The move** (step 8), for Bryan and adomani: its proposals, 1 to 9. They settle the trust
+* **The move** (step 8), for Bryan and adomani: its proposals, 2 to 9. They settle the trust
   split (6 and 7), which two commits a PR compares (6), a default profile (5), the delta's
   schema (7) and probe 4's bridge (3).
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
