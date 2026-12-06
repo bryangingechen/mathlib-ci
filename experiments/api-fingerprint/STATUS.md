@@ -107,7 +107,7 @@ One subsection per person, and each edits only their own.
   | worktree | at | `.lake/build` |
   |---|---|---|
   | `api-probe` | `b1a7aaf280d`, #46064's head, v4.36.0-rc2 | removed; `lake exe cache get` restores it |
-  | `arch-master` | `89bfe4d0767`, #46981's head, v4.37.0-rc2 | all of `Mathlib`, 6.9 GB |
+  | `arch-master` | `49a3b6f6bf8`, #46981's head, v4.37.0-rc2 | all of `Mathlib`, 6.9 GB |
   | `arch-probe` | `724f52a7e07`, the test dump's commit | removed |
   | `refactor-testdump` | `079459b1486`, v4.36.0-rc2 | removed |
 

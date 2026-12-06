@@ -1,3 +1,5 @@
+Counterexamples/SeparableNotSecondCountable.lean
+Counterexamples/SorgenfreyLine.lean
 Mathlib/AlgebraicGeometry/Morphisms/Flat.lean
 Mathlib/Analysis/Asymptotics/AsymptoticEquivalent.lean
 Mathlib/Analysis/Asymptotics/Lemmas.lean

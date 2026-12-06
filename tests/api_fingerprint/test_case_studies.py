@@ -2593,11 +2593,12 @@ REORDERED_46981 = {"ContinuousAt.isTheta": {"α": "X"}, "HasCompactSupport.norm"
 
 
 class Test46981:
-    """`chore(*): use X, Y, Z for topological spaces`, at `89bfe4d0767b`, open, from a fork:
+    """`chore(*): use X, Y, Z for topological spaces`, at `49a3b6f6bf8c`, open, from a fork:
     binders renamed in 306 modules and nothing else, but for 3 statements whose binders also
     moved and two theorems that now bind `Y` twice. The hashes erase binder names, so the
-    prototype reports 3 statements and the docstrings; the Lean tool, names only, "no API
-    change"; the olean checker grades 9,599 statements `binder-names` (`46981/README.md`)."""
+    prototype reports 3 statements and the docstrings; the Lean tool, names only, "no change
+    found"; the olean checker grades 9,599 statements `binder-names` and the 3 `reorder`
+    (`46981/README.md`)."""
 
     @pytest.fixture(scope="class")
     def d(self) -> Delta:
@@ -2651,14 +2652,20 @@ class Test46981:
 
     def test_the_checker_grades_binder_names(self, d: Delta, check: list[dict]) -> None:
         """The checker grades every name the dump prints otherwise, the 3 reorders as
-        `not-defeq`, 5 types whose binder names do not print, 2 `congr_simp` lemmas the dump
-        does not hold, and 27 rows in modules the PR does not touch."""
+        `reorder` with their renamings, 5 types whose binder names do not print, 2
+        `congr_simp` lemmas the dump does not hold, and 27 rows in modules the PR does not
+        touch. The two `Y`s show as two binders renamed to one name."""
         assert collections.Counter(r["t"]["g"] for r in check) == {
-            "binder-names": 9599, "universe-names": 61, "not-defeq": 3}
+            "binder-names": 9599, "universe-names": 61, "reorder": 3}
         assert collections.Counter(r["v"]["g"] for r in check if "v" in r) == {
             "binder-names": 1274, "same": 64}
         grade = {r["n"]: r["t"]["g"] for r in check}
-        assert {n for n, g in grade.items() if g == "not-defeq"} == set(REORDERED_46981)
+        assert {n for n, g in grade.items() if g == "reorder"} == set(REORDERED_46981)
+        renamed = {r["n"]: [(b, h) for _, b, h in r["t"].get("ba", [])] for r in check}
+        for n, renames in REORDERED_46981.items():
+            assert dict(renamed[n]) == renames, n
+        for n in ("HasOpenLowerSections.comp", "HasOpenLowerSectionsOn.comp"):
+            assert [h for _, h in renamed[n]] == ["X", "Y", "Y"], n
         for n in d.base.keys() & d.head.keys():
             if d.base[n]["t"] == d.head[n]["t"] and d.base[n].get("s") != d.head[n].get("s"):
                 assert grade[n] in ("binder-names", "universe-names"), n
@@ -2683,7 +2690,7 @@ class Test46981:
         assert tool["items"] == []
         assert tool["counts"] == {"base": 368352, "head": 368352, "removed": 0, "added": 0}
         assert (CASES / "46981" / "tool.txt").read_text().splitlines()[1] == (
-            "Shape: no API change. No declaration changed (only names, modules and kinds are "
+            "Shape: no change found. No declaration changed (only names, modules and kinds are "
             "compared).")
         sel = [ln.split("\t") for ln in
                (CASES / "46981" / "tool.selection.tsv").read_text().splitlines()]
