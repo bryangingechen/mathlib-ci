@@ -1625,6 +1625,54 @@ heads' `.olean`s would have to be fetched again. Their 7 reorders cannot change,
 structural steps find their pairings equal, and another of their rows could become a reorder
 only by being one.
 
+### Binders that share a name (#46981's two `Y`s)
+
+2026-12-05, after Bryan asked whether the tool could point out #46981's two theorems that bind
+`Y` twice. The probes are `oleanProbe/dupbinders/`, and their rows are in
+`oleanProbe/results/46981/dupbinders/`. A declaration *shares a name* when two binders of its
+type's leading `∀` telescope have one name. Names with macro scopes, such as `inst✝`, are left
+out, since no named argument can address them.
+
+**What it breaks.** A named argument fills the first binder of its name. Given twice, it fails
+with "Argument `Y` was already set", so the second binder can be passed only by position or
+with `@`. Tried at v4.37.0-rc2 on a file with `variable {Y : Type} (f : Nat → Y)`, then a
+section with `variable {Y : Type} (g : Y → Nat)`, as in `Topology/Semicontinuity/Defs.lean`.
+
+**In `Mathlib`**, at #46981's head (`49a3b6f6bf8`), `scan.lean` over the import of `Mathlib`:
+12,716 constants of `Mathlib`'s modules share a name. 122 s, with a 1.45 GB peak RSS, on the
+laptop while it paged.
+* **10,622 are Lean's or Batteries' own** by Batteries' `isAutoDecl`: `mk.inj`, `noConfusion`,
+  `casesOn`, `_proof_n` and the like.
+* **1,794 are made by an attribute**, by the prototype's test of declaration ranges
+  (`DESIGN.md`, *Provenance*). Most are `@[reassoc]`'s `_assoc` lemmas, which add `{Z : C} (h :
+  Y ⟶ Z)` beside a source's own `Z` or `h`. 56 more have no range: recursors.
+* **244 are written by that test.** In 137 the source line of the selection range does not
+  declare the name: 96 are `@[simps]` lemmas, which the test is known to miss (`PLAN.md`,
+  *Backlog*, generated), and the rest aliases, structures' constructors and the like.
+* **107 declare their own name on that line**: 96 theorems and 11 definitions, in 57 modules.
+  The names they share most are `F` (14), `a` (10), `t` and `J` (8 each) and `hp` (7). The five
+  read are slips, as the two `Y`s are: `Nat.ModEq.of_div` and `Int.ModEq.of_div` bind `(ha : c
+  ∣ a) (ha : c ∣ b) (ha : c ∣ m)`; `VectorMeasure.continuousWithinAt_of_dominated` binds `{F :
+  Y → X → E}` beside the file's `F : Type*`; `PiLp.norm_toLp_one` binds `(hp : p ≠ ∞)` beside
+  the file's `[hp : Fact (1 ≤ p)]`; and `IsTopologicalBasis.sum` binds `{t : Set (Set Y)}`
+  beside the file's `[t : TopologicalSpace X]`, which the file itself passes as `(t := …)`.
+
+**On #46981**, `files.lean` read the public `.olean` of the 639 modules whose files differ, on
+each side: the base view that the tool's run made, and the head's build. 722 constants share a
+name at the base and 724 at the head. The two more are `HasOpenLowerSections.comp` and
+`HasOpenLowerSectionsOn.comp`; no other constant's shared names changed. This is with no filter
+for what Lean or an attribute makes, which makes the same at both sides.
+
+So a check that flags a name shared at the head and not at the base finds the two `Y`s on
+#46981, and nothing else. None of the 107 already in `Mathlib` would be flagged until a PR
+touches it. It sees the clash with a binder whose name did not change, which the checker's `ba`
+does not (*Each statement's whole renaming*).
+
+* **Not covered:** a declaration new in a PR has no base, so a check of it needs the filters
+  above, and the `@[simps]` lemmas would be noise. Binders inside the statement, and a
+  module's `.olean.private`: reading it after the public `.olean` crashed at v4.37.0-rc2 (exit
+  139), so `files.lean` reads only what other modules can name. Only #46981 was run.
+
 ## Measurements
 
 ### Cost at library scale

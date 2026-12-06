@@ -266,6 +266,16 @@ As of 2026-12-05. Each step's evidence is in FINDINGS.md, *Phase 3*.
         case it misses: a name that moves to another binder of the same type.
      3. **Statements' PR lists the renamings**, one line each, from 1, and reads reorders as in
         2. It waits with that PR on the rest of the hasher's choices.
+     4. **Proposed** (2026-12-05, after Bryan asked whether the tool could point out #46981's
+        two `Y`s): flag, as needing attention, a declaration whose leading binders share a name
+        at the head and did not at the base: "`HasOpenLowerSections.comp` now binds `Y` twice,
+        so `(Y := …)` reaches only the first". On #46981 that flags the two and nothing else,
+        and none of the 107 declarations written in `Mathlib` that already share a name
+        (FINDINGS.md, *Binders that share a name*). It reads the two sides' types by name and
+        grades nothing, so it need not wait on the hasher's choices. A declaration new in the
+        PR has no base: checking those too needs the filters for what Lean and attributes make,
+        which let `@[simps]` lemmas through. A Mathlib linter would stop them at build time,
+        but that is a change to mathlib4, and it would meet the 107 first.
 5. **The cleanup**, once the new comment replaces the old. What goes: master's dumper
    (`dumpReasonableDecls.lean`), `declsDiff.py`'s name-only section, master's dump artifact,
    and the label. Reading `decls.txt` goes once no open PR's merge base predates mathlib4
@@ -311,6 +321,8 @@ For Bryan:
 * **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
   would take them in; and whether it lands before the hasher's choices are gone over, since it
   makes none of them.
+* **Binders that share a name** (step 4, *Binder names and reorders*, 4): whether the tool
+  flags them, in which PR, and whether declarations new in a PR are checked too.
 * **The hasher's choices, before statements' PR** (the decision above). For each point,
   whether the tool erases it, grades it or reports it, and how the item reads:
   * **Source positions in a body** (#46828). `panic!` elaborates to `panicWithPosWithDecl`, or
@@ -435,9 +447,6 @@ planned.
   * `≥` and `>` folded onto `≤` and `<`: 4 of 104 statement changes in phase 1's sweep;
   * `_auto_n` and `_proof_n` constants compared up to their numbering (#45526's 4 `unknown`, #45277's 3);
   * hypotheses removed (#45526) and instances weakened (#46853), which step 7 covers;
-  * two binders of a hand-written declaration that share a name, so that only the first can be
-    passed by name: #46981's two `Y`s. A check of the head alone; Lean's own constructions
-    (`mk.inj`, `noConfusion`) have them everywhere.
 * **Rendering:** "receives 1 moved declarations", the prototype's and #101's slip, kept by the
   port so that its output could be checked byte for byte; the phrasebook can fix it in one
   line.

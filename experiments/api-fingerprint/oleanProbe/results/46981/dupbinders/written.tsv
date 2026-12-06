@@ -1,0 +1,244 @@
+other	theorem	IsAddTorsionFree.pow_left_injective	Mathlib.Algebra.Group.Monoid:532	hn@[4, 8]	alias IsAddTorsionFree.pow_left_injective := eq_of_nsmul_eq_nsmul_of_addCommute
+other	theorem	IsMulTorsionFree.pow_left_injective	Mathlib.Algebra.Group.Monoid:559	hn@[4, 8]	alias IsMulTorsionFree.pow_left_injective := eq_of_pow_eq_pow_of_commute
+decl	def	_private.Mathlib.Lean.Meta.RefinedDiscrTree.Lookup.0.Lean.Meta.RefinedDiscrTree.TreeM	Mathlib.Lean.Meta.RefinedDiscrTree.Lookup:39	α@[0, 1]	private abbrev TreeM α := StateRefT (Array (Trie α)) MetaM
+other	theorem	AddConstEquiv.refl_apply	Mathlib.Algebra.AddConstMap.Equiv:100	a@[2, 3]	@[simps! toEquiv apply]
+decl	theorem	AddConstEquiv.symm_apply_eq	Mathlib.Algebra.AddConstMap.Equiv:83	a@[4, 7], b@[5, 8]	theorem symm_apply_eq (e : G ≃+c[a, b] H) {a b} :
+decl	theorem	AddConstEquiv.apply_symm_apply	Mathlib.Algebra.AddConstMap.Equiv:91	a@[4, 7]	@[simp] theorem apply_symm_apply (e : G ≃+c[a, b] H) (a) :
+decl	theorem	AddConstEquiv.eq_symm_apply	Mathlib.Algebra.AddConstMap.Equiv:87	a@[4, 7], b@[5, 8]	theorem eq_symm_apply (e : G ≃+c[a, b] H) {a b} :
+decl	theorem	AddConstEquiv.symm_apply_apply	Mathlib.Algebra.AddConstMap.Equiv:95	a@[4, 7]	@[simp] theorem symm_apply_apply (e : G ≃+c[a, b] H) (a) :
+decl	theorem	Finset.forall_of_forall_cons	Mathlib.Data.Finset.Insert:272	h@[4, 7]	theorem forall_of_forall_cons {p : α → Prop} {h : a ∉ s} (H : ∀ x, x ∈ cons a s h → p x) (x)
+decl	theorem	Multiset.Pi.forall_rel_cons_ext	Mathlib.Data.Multiset.Pi:83	a@[4, 12]	theorem forall_rel_cons_ext {r : ∀ ⦃a⦄, δ a → δ a → Prop} {b₁ b₂ : δ a} {f₁ f₂ : ∀ a' ∈ m, δ a'}
+decl	theorem	Nat.ModEq.of_div	Mathlib.Data.Nat.ModEq:262	ha@[5, 6, 7]	theorem of_div (h : a / c ≡ b / c [MOD m / c]) (ha : c ∣ a) (ha : c ∣ b) (ha : c ∣ m) :
+decl	theorem	Matrix.single_mul_single_of_ne	Mathlib.Data.Matrix.Basis:347	l@[0, 13]	theorem single_mul_single_of_ne (i : l) (j k : m) {l : n} (h : j ≠ k) (d : α) :
+decl	theorem	LinearPMap.domRestrict_domain	Mathlib.LinearAlgebra.LinearPMap:770	S@[1, 12]	theorem domRestrict_domain (f : E →ₛₗ.[σ] F) {S : Submodule R E} :
+decl	theorem	LinearPMap.exists_of_le	Mathlib.LinearAlgebra.LinearPMap:248	S@[1, 12]	theorem exists_of_le {T S : E →ₛₗ.[σ] F} (h : T ≤ S) (x : T.domain) :
+decl	def	LinearPMap.domRestrict	Mathlib.LinearAlgebra.LinearPMap:766	S@[1, 12]	def domRestrict (f : E →ₛₗ.[σ] F) (S : Submodule R E) : E →ₛₗ.[σ] F :=
+decl	theorem	LinearPMap.apply_comp_inclusion	Mathlib.LinearAlgebra.LinearPMap:244	S@[1, 12]	theorem apply_comp_inclusion {T S : E →ₛₗ.[σ] F} (h : T ≤ S) (x : T.domain) :
+decl	theorem	LinearPMap.domRestrict_apply	Mathlib.LinearAlgebra.LinearPMap:774	S@[1, 12]	theorem domRestrict_apply {f : E →ₛₗ.[σ] F} {S : Submodule R E} ⦃x : ↥(S ⊓ f.domain)⦄ ⦃y : f.domain⦄
+decl	theorem	LinearPMap.domRestrict_le	Mathlib.LinearAlgebra.LinearPMap:782	S@[1, 12]	theorem domRestrict_le {f : E →ₛₗ.[σ] F} {S : Submodule R E} : f.domRestrict S ≤ f :=
+decl	theorem	Int.ModEq.of_div	Mathlib.Data.Int.ModEq:216	ha@[5, 6, 7]	theorem of_div (h : a / c ≡ b / c [ZMOD m / c]) (ha : c ∣ a) (ha : c ∣ b) (ha : c ∣ m) :
+decl	theorem	Mathlib.Tactic.ComputeDegree.coeff_mul_add_of_le_natDegree_of_eq_ite	Mathlib.Tactic.ComputeDegree:113	h_mul_left@[9, 11], h_mul_right@[10, 12]	theorem coeff_mul_add_of_le_natDegree_of_eq_ite {d df dg : ℕ} {a b : R} {f g : R[X]}
+other	theorem	CategoryTheory.uliftCoyonedaIsoCoyoneda_hom_app_app	Mathlib.CategoryTheory.Yoneda:121	X@[2, 3]	@[simps! inv_app_app hom_app_app]
+other	theorem	CategoryTheory.uliftYonedaIsoYoneda_inv_app_app	Mathlib.CategoryTheory.Yoneda:81	X@[2, 3]	@[simps! inv_app_app hom_app_app]
+other	theorem	CategoryTheory.Coyoneda.objOpOp_hom_app	Mathlib.CategoryTheory.Yoneda:249	X@[2, 3]	@[simps! inv_app hom_app]
+other	theorem	CategoryTheory.Functor.FullyFaithful.homNatIso_inv_app	Mathlib.CategoryTheory.Yoneda:1288	X@[6, 7]	@[simps! hom_app inv_app]
+other	theorem	CategoryTheory.Functor.FullyFaithful.homNatIso_hom_app	Mathlib.CategoryTheory.Yoneda:1288	X@[6, 7]	@[simps! hom_app inv_app]
+other	theorem	CategoryTheory.uliftYoneda_obj_obj	Mathlib.CategoryTheory.Yoneda:63	X@[2, 3]	@[implicit_reducible, pp_with_univ, simps! obj_obj obj_map map_app]
+other	theorem	CategoryTheory.Functor.FullyFaithful.homNatIso'_inv_app	Mathlib.CategoryTheory.Yoneda:1304	X@[6, 7]	@[simps! hom_app inv_app]
+other	theorem	CategoryTheory.Coyoneda.objOpOp_inv_app	Mathlib.CategoryTheory.Yoneda:249	X@[2, 3]	@[simps! inv_app hom_app]
+other	theorem	CategoryTheory.uliftCoyonedaIsoCoyoneda_inv_app_app	Mathlib.CategoryTheory.Yoneda:121	X@[2, 3]	@[simps! inv_app_app hom_app_app]
+other	theorem	CategoryTheory.uliftYonedaIsoYoneda_hom_app_app	Mathlib.CategoryTheory.Yoneda:81	X@[2, 3]	@[simps! inv_app_app hom_app_app]
+other	theorem	CategoryTheory.Functor.FullyFaithful.homNatIso'_hom_app	Mathlib.CategoryTheory.Yoneda:1304	X@[6, 7]	@[simps! hom_app inv_app]
+other	theorem	OrderHom.equivalenceFunctor_counitIso_hom_app_app	Mathlib.CategoryTheory.Category.Preorder:217	X@[0, 4, 5]	counitIso_hom_app_app]
+other	theorem	OrderHom.equivalenceFunctor_unitIso_hom_app	Mathlib.CategoryTheory.Category.Preorder:216	X@[0, 4]	@[simps! functor_obj_obj inverse_obj unitIso_hom_app unitIso_inv_app counitIso_inv_app_app
+other	theorem	OrderHom.equivalenceFunctor_unitIso_inv_app	Mathlib.CategoryTheory.Category.Preorder:216	X@[0, 4]	@[simps! functor_obj_obj inverse_obj unitIso_hom_app unitIso_inv_app counitIso_inv_app_app
+other	theorem	OrderHom.equivalenceFunctor_counitIso_inv_app_app	Mathlib.CategoryTheory.Category.Preorder:216	X@[0, 4, 5]	@[simps! functor_obj_obj inverse_obj unitIso_hom_app unitIso_inv_app counitIso_inv_app_app
+other	theorem	CategoryTheory.Over.iteratedSliceEquivOverMapIso_hom_app_left_left	Mathlib.CategoryTheory.Comma.Over.Basic:472	X@[2, 6]	@[simps! hom_app_left_left inv_app_left_left]
+other	theorem	CategoryTheory.Over.iteratedSliceEquivOverMapIso_inv_app_left_left	Mathlib.CategoryTheory.Comma.Over.Basic:472	X@[2, 6]	@[simps! hom_app_left_left inv_app_left_left]
+other	theorem	CategoryTheory.Over.iteratedSliceForwardIsoPost_inv_app	Mathlib.CategoryTheory.Comma.Over.Basic:588	X@[2, 4]	@[simps! hom_app inv_app]
+other	theorem	CategoryTheory.Over.iteratedSliceForwardNaturalityIso_hom_app	Mathlib.CategoryTheory.Comma.Over.Basic:460	X@[2, 6]	@[simps! hom_app inv_app]
+other	theorem	CategoryTheory.CostructuredArrow.toOver_obj_hom	Mathlib.CategoryTheory.Comma.Over.Basic:665	X@[5, 6]	@[to_dual (attr := simps! obj_hom, implicit_reducible) (reorder := F X)
+other	theorem	CategoryTheory.StructuredArrow.toUnder_obj_right	Mathlib.CategoryTheory.Comma.Over.Basic:672	X@[4, 6]	attribute [simps! obj_right map_right] StructuredArrow.toUnder
+other	theorem	CategoryTheory.Over.iteratedSliceForwardNaturalityIso_inv_app	Mathlib.CategoryTheory.Comma.Over.Basic:460	X@[2, 6]	@[simps! hom_app inv_app]
+other	theorem	CategoryTheory.StructuredArrow.toUnder_obj_hom	Mathlib.CategoryTheory.Comma.Over.Basic:665	X@[4, 6]	@[to_dual (attr := simps! obj_hom, implicit_reducible) (reorder := F X)
+other	theorem	CategoryTheory.CostructuredArrow.toOver_obj_left	Mathlib.CategoryTheory.Comma.Over.Basic:668	X@[5, 6]	-/, simps! obj_left map_left]
+other	theorem	CategoryTheory.Over.iteratedSliceForwardIsoPost_hom_app	Mathlib.CategoryTheory.Comma.Over.Basic:588	X@[2, 4]	@[simps! hom_app inv_app]
+other	theorem	CategoryTheory.Limits.Fork.π_comp_hom	Mathlib.CategoryTheory.Limits.Shapes.Equalizers:638	f@[4, 8]	@[deprecated (since := "2026-09-25")] alias Fork.π_comp_hom := Cofork.π_comp_hom
+other	theorem	CategoryTheory.Limits.coneOfIsSplitMono_π_app	Mathlib.CategoryTheory.Limits.Shapes.Equalizers:981	X@[1, 6]	@[to_dual (attr := simps (rhsMd := default))
+decl	theorem	CategoryTheory.Limits.Fork.hom_comp_ι	Mathlib.CategoryTheory.Limits.Shapes.Equalizers:544	f@[4, 8]	theorem Fork.hom_comp_ι {s t : Fork f g} (f : s ⟶ t) : f.hom ≫ t.ι = s.ι := by
+other	theorem	CategoryTheory.Limits.coconeOfIsSplitEpi_ι_app	Mathlib.CategoryTheory.Limits.Shapes.Equalizers:981	X@[1, 6]	@[to_dual (attr := simps (rhsMd := default))
+other	theorem	CategoryTheory.Limits.Fork.π_comp_hom_assoc	Mathlib.CategoryTheory.Limits.Shapes.Equalizers:639	f@[4, 8]	@[deprecated (since := "2026-09-25")] alias Fork.π_comp_hom_assoc := Cofork.π_comp_hom_assoc
+other	theorem	CategoryTheory.Under.costar_obj_left	Mathlib.CategoryTheory.Comma.Over.Pullback:283	X@[2, 4]	@[simps! obj_left obj_hom]
+other	theorem	CategoryTheory.Over.mapPullbackAdj_unit_app	Mathlib.CategoryTheory.Comma.Over.Pullback:68	X@[2, 6]	@[simps! unit_app counit_app]
+other	theorem	CategoryTheory.Under.mapPushoutAdj_unit_app	Mathlib.CategoryTheory.Comma.Over.Pullback:205	X@[2, 6]	@[simps! unit_app counit_app]
+other	theorem	CategoryTheory.Over.star_obj_hom	Mathlib.CategoryTheory.Comma.Over.Pullback:148	X@[2, 4]	@[simps! obj_left obj_hom map_left]
+other	theorem	CategoryTheory.Over.star_obj_left	Mathlib.CategoryTheory.Comma.Over.Pullback:148	X@[2, 4]	@[simps! obj_left obj_hom map_left]
+other	theorem	CategoryTheory.Under.mapPushoutAdj_counit_app	Mathlib.CategoryTheory.Comma.Over.Pullback:205	Y@[3, 6]	@[simps! unit_app counit_app]
+other	theorem	CategoryTheory.Over.mapPullbackAdj_counit_app	Mathlib.CategoryTheory.Comma.Over.Pullback:68	Y@[3, 6]	@[simps! unit_app counit_app]
+other	theorem	CategoryTheory.Under.costar_obj_hom	Mathlib.CategoryTheory.Comma.Over.Pullback:283	X@[2, 4]	@[simps! obj_left obj_hom]
+other	theorem	CategoryTheory.WithInitial.coconeEquiv_unitIso_hom_app_hom_right	Mathlib.CategoryTheory.WithTerminal.Cone:227	X@[4, 6]	inverse_obj_pt_hom inverse_obj_ι_app_right inverse_map_hom_right unitIso_hom_app_hom_right
+other	theorem	CategoryTheory.WithTerminal.coneEquiv_unitIso_hom_app_hom_left	Mathlib.CategoryTheory.WithTerminal.Cone:110	X@[4, 6]	inverse_obj_pt_hom inverse_obj_π_app_left inverse_map_hom_left unitIso_hom_app_hom_left
+other	theorem	CategoryTheory.WithTerminal.coneEquiv_counitIso_hom_app_hom	Mathlib.CategoryTheory.WithTerminal.Cone:111	X@[4, 6]	unitIso_inv_app_hom_left counitIso_hom_app_hom counitIso_inv_app_hom]
+other	theorem	CategoryTheory.WithInitial.coconeEquiv_counitIso_hom_app_hom	Mathlib.CategoryTheory.WithTerminal.Cone:228	X@[4, 6]	unitIso_inv_app_hom_right counitIso_hom_app_hom counitIso_inv_app_hom]
+other	theorem	CategoryTheory.WithInitial.coconeEquiv_unitIso_inv_app_hom_right	Mathlib.CategoryTheory.WithTerminal.Cone:228	X@[4, 6]	unitIso_inv_app_hom_right counitIso_hom_app_hom counitIso_inv_app_hom]
+other	theorem	CategoryTheory.WithInitial.coconeEquiv_counitIso_inv_app_hom	Mathlib.CategoryTheory.WithTerminal.Cone:228	X@[4, 6]	unitIso_inv_app_hom_right counitIso_hom_app_hom counitIso_inv_app_hom]
+other	theorem	CategoryTheory.WithTerminal.coneEquiv_unitIso_inv_app_hom_left	Mathlib.CategoryTheory.WithTerminal.Cone:111	X@[4, 6]	unitIso_inv_app_hom_left counitIso_hom_app_hom counitIso_inv_app_hom]
+other	theorem	CategoryTheory.WithTerminal.coneEquiv_counitIso_inv_app_hom	Mathlib.CategoryTheory.WithTerminal.Cone:111	X@[4, 6]	unitIso_inv_app_hom_left counitIso_hom_app_hom counitIso_inv_app_hom]
+decl	theorem	CategoryTheory.ShortComplex.isIso_cyclesMap'_of_isIso_of_mono	Mathlib.Algebra.Homology.ShortComplex.LeftHomology:1071	h₂@[6, 9]	lemma isIso_cyclesMap'_of_isIso_of_mono (φ : S₁ ⟶ S₂) (h₂ : IsIso φ.τ₂) (h₃ : Mono φ.τ₃)
+decl	theorem	CategoryTheory.ShortComplex.isIso_opcyclesMap'_of_isIso_of_epi	Mathlib.Algebra.Homology.ShortComplex.RightHomology:1364	h₂@[6, 9], h₁@[7, 8]	lemma isIso_opcyclesMap'_of_isIso_of_epi (φ : S₁ ⟶ S₂) (h₂ : IsIso φ.τ₂) (h₁ : Epi φ.τ₁)
+other	theorem	CategoryTheory.Presheaf.restrictedYoneda_obj_obj	Mathlib.CategoryTheory.RestrictedYoneda:44	X@[5, 6]	@[implicit_reducible, simps! obj_obj obj_map map_app]
+other	theorem	CategoryTheory.Presheaf.restrictedShrinkYoneda_obj_obj	Mathlib.CategoryTheory.RestrictedYoneda:36	X@[6, 7]	@[implicit_reducible, simps! obj_obj obj_map map_app]
+other	theorem	CategoryTheory.Presheaf.restrictedULiftYoneda_obj_obj	Mathlib.CategoryTheory.RestrictedYoneda:52	X@[5, 6]	@[implicit_reducible, simps! obj_obj obj_map map_app]
+decl	theorem	CategoryTheory.StructuredArrow.locallySmall	Mathlib.CategoryTheory.Comma.LocallySmall:38	T@[1, 5]	instance StructuredArrow.locallySmall (S : T) (T : B ⥤ T)
+decl	theorem	Filter.HasBasis.mem_lift_iff	Mathlib.Order.Filter.Lift:45	s@[4, 13]	theorem HasBasis.mem_lift_iff {ι} {p : ι → Prop} {s : ι → Set α} {f : Filter α}
+decl	theorem	TopologicalSpace.IsTopologicalBasis.subset_of_forall_subset	Mathlib.Topology.Bases:217	t@[1, 4]	lemma IsTopologicalBasis.subset_of_forall_subset {t : Set X} (hB : IsTopologicalBasis B)
+decl	theorem	TopologicalSpace.IsTopologicalBasis.exists_countable	Mathlib.Topology.Bases:1004	t@[1, 3]	lemma IsTopologicalBasis.exists_countable
+decl	theorem	TopologicalSpace.IsTopologicalBasis.eq_of_forall_subset_iff	Mathlib.Topology.Bases:221	t@[1, 4]	lemma IsTopologicalBasis.eq_of_forall_subset_iff {t : Set X} (hB : IsTopologicalBasis B)
+decl	theorem	TopologicalSpace.IsTopologicalBasis.exists_countable_biUnion_of_isOpen	Mathlib.Topology.Bases:980	t@[1, 3]	lemma IsTopologicalBasis.exists_countable_biUnion_of_isOpen [SecondCountableTopology X]
+decl	theorem	TopologicalSpace.isSeparable_union	Mathlib.Topology.Bases:524	t@[1, 3]	theorem isSeparable_union {s t : Set X} : IsSeparable (s ∪ t) ↔ IsSeparable s ∧ IsSeparable t := by
+decl	theorem	TopologicalSpace.IsSeparable.prod	Mathlib.Topology.Bases:570	t@[1, 5]	lemma IsSeparable.prod {Y : Type*} [TopologicalSpace Y]
+decl	theorem	TopologicalSpace.IsTopologicalBasis.sum	Mathlib.Topology.Bases:1094	t@[1, 6]	theorem IsTopologicalBasis.sum {s : Set (Set X)} (hs : IsTopologicalBasis s) {t : Set (Set Y)}
+decl	theorem	IsDiscrete.union	Mathlib.Topology.DiscreteSubset:562	ht@[5, 7]	theorem IsDiscrete.union {s t : Set X} (hs : IsDiscrete s) (ht : IsDiscrete t)
+decl	theorem	Polynomial.Splits.of_splits_map_of_injective	Mathlib.Algebra.Polynomial.Splits:345	hi@[7, 9]	theorem Splits.of_splits_map_of_injective {S : Type*} [CommRing S] [IsDomain S] {i : R →+* S}
+other	theorem	PresheafOfModules.pushforward_obj_obj	Mathlib.Algebra.Category.ModuleCat.Presheaf.Pushforward:87	X@[8, 9]	@[simps! obj_obj]
+decl	theorem	CategoryTheory.Iso.map_hom_inv_id_eval_app	Mathlib.CategoryTheory.GradedObject:138	Y@[8, 12]	lemma map_hom_inv_id_eval_app (e : X ≅ Y) (F : C ⥤ D ⥤ E) (j : J) (Y : D) :
+decl	theorem	CategoryTheory.Iso.map_inv_hom_id_eval_app	Mathlib.CategoryTheory.GradedObject:143	Y@[8, 12]	lemma map_inv_hom_id_eval_app (e : X ≅ Y) (F : C ⥤ D ⥤ E) (j : J) (Y : D) :
+decl	theorem	CategoryTheory.Adhesive.isPushout_isPullback_isPullback_hom_ext	Mathlib.CategoryTheory.Adhesive.Basic:317	W@[2, 21]	lemma Adhesive.isPushout_isPullback_isPullback_hom_ext [Adhesive C] [Mono f] (H : IsPushout f g h i)
+decl	theorem	CategoryTheory.IsPushout.isVanKampen_isPullback_isPullback_hom_ext	Mathlib.CategoryTheory.Adhesive.Basic:172	W@[2, 21]	lemma IsPushout.isVanKampen_isPullback_isPullback_hom_ext
+other	theorem	CategoryTheory.Sieve.uliftFunctorInclusion_app	Mathlib.CategoryTheory.Sites.Sieves.Presheaf:119	X@[2, 4]	@[simps! app]
+other	theorem	CategoryTheory.Sieve.shrinkFunctorIsoFunctor_inv_app	Mathlib.CategoryTheory.Sites.Sieves.Shrink:85	X@[2, 4]	@[simps! hom_app inv_app]
+other	theorem	CategoryTheory.Sieve.shrinkFunctorIsoFunctor_hom_app	Mathlib.CategoryTheory.Sites.Sieves.Shrink:85	X@[2, 4]	@[simps! hom_app inv_app]
+decl	theorem	SheafOfModules.sectionMap_freeMap_freeSection	Mathlib.Algebra.Category.ModuleCat.Sheaf.Free:110	J@[2, 7]	lemma sectionMap_freeMap_freeSection (i : I) :
+decl	theorem	SheafOfModules.freeHomEquiv_freeMap	Mathlib.Algebra.Category.ModuleCat.Sheaf.Free:105	J@[2, 7]	lemma freeHomEquiv_freeMap :
+decl	def	SheafOfModules.freeSumIso	Mathlib.Algebra.Category.ModuleCat.Sheaf.Free:154	J@[2, 7]	noncomputable def freeSumIso : free I ⨿ free J ≅ free (R := R) (I ⊕ J) :=
+decl	def	SheafOfModules.freeMap	Mathlib.Algebra.Category.ModuleCat.Sheaf.Free:101	J@[2, 7]	noncomputable def freeMap : free (R := R) I ⟶ free J :=
+decl	theorem	SheafOfModules.inr_freeSumIso_hom	Mathlib.Algebra.Category.ModuleCat.Sheaf.Free:168	J@[2, 7]	lemma inr_freeSumIso_hom :
+decl	theorem	SheafOfModules.ιFree_freeMap	Mathlib.Algebra.Category.ModuleCat.Sheaf.Free:121	J@[2, 7]	lemma ιFree_freeMap (i : I) :
+decl	theorem	SheafOfModules.inl_freeSumIso_hom	Mathlib.Algebra.Category.ModuleCat.Sheaf.Free:161	J@[2, 7]	lemma inl_freeSumIso_hom :
+other	theorem	CategoryTheory.Adjunction.whiskerRight_counit_app_app	Mathlib.CategoryTheory.Adjunction.Whiskering:31	X@[9, 10]	@[simps! unit_app_app counit_app_app]
+other	theorem	CategoryTheory.Adjunction.whiskerLeft_unit_app_app	Mathlib.CategoryTheory.Adjunction.Whiskering:45	X@[9, 10]	@[simps! unit_app_app counit_app_app]
+other	theorem	CategoryTheory.Adjunction.whiskerRight_unit_app_app	Mathlib.CategoryTheory.Adjunction.Whiskering:31	X@[9, 10]	@[simps! unit_app_app counit_app_app]
+other	theorem	CategoryTheory.Adjunction.whiskerLeft_counit_app_app	Mathlib.CategoryTheory.Adjunction.Whiskering:45	X@[9, 10]	@[simps! unit_app_app counit_app_app]
+other	theorem	CategoryTheory.Functor.IsCoverDense.homOver_app	Mathlib.CategoryTheory.Sites.DenseSubsite.Basic:143	X@[11, 12]	@[simps! app]
+decl	theorem	SheafOfModules.pullbackObjFreeIso_hom_naturality	Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree:134	J@[4, 18]	lemma pullbackObjFreeIso_hom_naturality {I J : Type u} (f : I → J) :
+decl	theorem	TopologicalSpace.OpenNhds.comp_apply	Mathlib.Topology.Category.TopCat.OpenNhds:83	x@[1, 7]	@[simp] lemma comp_apply (f : U ⟶ V) (g : V ⟶ W) (x : U.val) : (f ≫ g) x = g (f x) := rfl
+other	theorem	CategoryTheory.MorphismProperty.Over.map_obj_hom	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:40	X@[5, 10]	@[simps! obj_left obj_hom map_left]
+other	theorem	CategoryTheory.MorphismProperty.Under.pushoutComp_inv_app_right	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:294	X@[5, 18]	@[simps! hom_app_right inv_app_right]
+other	theorem	CategoryTheory.MorphismProperty.Over.map_map_left	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:40	X@[5, 10], Y@[6, 11], f@[8, 12]	@[simps! obj_left obj_hom map_left]
+other	theorem	CategoryTheory.MorphismProperty.Over.mapComp_inv_app_left	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:74	X@[5, 16]	@[simps! hom_app_left inv_app_left]
+other	theorem	CategoryTheory.MorphismProperty.Over.pullbackComp_hom_app_left	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:112	X@[5, 18]	@[simps! hom_app_left inv_app_left]
+other	theorem	CategoryTheory.MorphismProperty.Under.map_obj_right	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:223	X@[5, 10]	@[simps! obj_right obj_hom map_right]
+other	theorem	CategoryTheory.MorphismProperty.Over.mapComp_hom_app_left	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:74	X@[5, 16]	@[simps! hom_app_left inv_app_left]
+other	theorem	CategoryTheory.MorphismProperty.Under.map_obj_hom	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:223	X@[5, 10]	@[simps! obj_right obj_hom map_right]
+other	theorem	CategoryTheory.MorphismProperty.Over.map_obj_left	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:40	X@[5, 10]	@[simps! obj_left obj_hom map_left]
+other	theorem	CategoryTheory.MorphismProperty.Under.pushoutComp_hom_app_right	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:294	X@[5, 18]	@[simps! hom_app_right inv_app_right]
+other	theorem	CategoryTheory.MorphismProperty.Under.map_map_right	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:223	X@[5, 10], Y@[6, 11], f@[8, 12]	@[simps! obj_right obj_hom map_right]
+other	theorem	CategoryTheory.MorphismProperty.Over.pullbackComp_inv_app_left	Mathlib.CategoryTheory.MorphismProperty.OverAdjunction:112	X@[5, 18]	@[simps! hom_app_left inv_app_left]
+other	theorem	SSet.Subcomplex.topIso_inv_app_hom_apply	Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex:122	X@[0, 1]	@[simps! inv_app_hom_apply]
+other	theorem	CochainComplex.mapBifunctorHomologicalComplexShift₂Iso_inv_f_f	Mathlib.Algebra.Homology.BifunctorShift:130	i@[15, 16]	@[simps! hom_f_f inv_f_f]
+other	theorem	CochainComplex.mapBifunctorHomologicalComplexShift₂Iso_hom_f_f	Mathlib.Algebra.Homology.BifunctorShift:130	i@[15, 16]	@[simps! hom_f_f inv_f_f]
+other	theorem	CategoryTheory.Functor.ofOpSequence_obj	Mathlib.CategoryTheory.Functor.OfSequence:155	X@[2, 4]	@[simps! obj]
+other	theorem	CategoryTheory.Adjunction.rightExtensionPostCompose₂LeftAdjoint_obj_left_obj	Mathlib.CategoryTheory.Functor.KanExtension.AdjunctionPreserves:74	X@[13, 14]	@[simps! +dsimpLhs obj_left_obj obj_left_map obj_hom_app map_left_app]
+other	theorem	CategoryTheory.Adjunction.rightExtensionPostCompose₂LeftAdjoint_map_left_app	Mathlib.CategoryTheory.Functor.KanExtension.AdjunctionPreserves:74	X@[13, 16]	@[simps! +dsimpLhs obj_left_obj obj_left_map obj_hom_app map_left_app]
+other	theorem	CategoryTheory.Adjunction.leftExtensionPostCompose₂RightAdjoint_map_right_app	Mathlib.CategoryTheory.Functor.KanExtension.AdjunctionPreserves:40	X@[13, 16]	@[simps! +dsimpLhs obj_right_obj obj_right_map obj_hom_app map_right_app]
+other	theorem	CategoryTheory.Adjunction.leftExtensionPostCompose₂RightAdjoint_obj_hom_app	Mathlib.CategoryTheory.Functor.KanExtension.AdjunctionPreserves:40	X@[13, 14]	@[simps! +dsimpLhs obj_right_obj obj_right_map obj_hom_app map_right_app]
+other	theorem	CategoryTheory.Adjunction.rightExtensionPostCompose₂LeftAdjoint_obj_hom_app	Mathlib.CategoryTheory.Functor.KanExtension.AdjunctionPreserves:74	X@[13, 14]	@[simps! +dsimpLhs obj_left_obj obj_left_map obj_hom_app map_left_app]
+other	theorem	CategoryTheory.Adjunction.leftExtensionPostCompose₂RightAdjoint_obj_right_obj	Mathlib.CategoryTheory.Functor.KanExtension.AdjunctionPreserves:40	X@[13, 14]	@[simps! +dsimpLhs obj_right_obj obj_right_map obj_hom_app map_right_app]
+other	theorem	LieAlgebra.IsKilling.cartanEquivDual_apply_apply	Mathlib.Algebra.Lie.Weights.Killing:232	x@[9, 10]	@[simps! apply_apply]
+decl	def	Mathlib.Tactic.Determinant.CertM	Mathlib.Tactic.Determinant.Bird.Cert:162	α@[1, 3]	abbrev CertM {u : Level} {α : Q(Type u)} (rα : Q(CommRing $α)) :=
+decl	theorem	FractionalIdeal.mul_inf	Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas:288	K@[1, 9]	lemma FractionalIdeal.mul_inf (I J K : FractionalIdeal A⁰ K) : I * (J ⊓ K) = I * J ⊓ I * K :=
+decl	theorem	FractionalIdeal.inf_mul	Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas:291	K@[1, 9]	lemma FractionalIdeal.inf_mul (I J K : FractionalIdeal A⁰ K) : (I ⊓ J) * K = I * K ⊓ J * K :=
+decl	theorem	Measurable.subset	Mathlib.MeasureTheory.MeasurableSpace.Constructions:1060	hs@[6, 7]	protected lemma Measurable.subset {s t : β → Set α} (hs : Measurable s) (hs : Measurable t) :
+decl	theorem	MeasurableSpace.comap_process_pi	Mathlib.MeasureTheory.MeasurableSpace.Constructions:631	X@[2, 4]	lemma MeasurableSpace.comap_process_pi (X : (a : δ) → β → X a) :
+decl	theorem	HasOpenLowerSectionsOn.comp	Mathlib.Topology.Semicontinuity.Defs:915	Y@[1, 5]	theorem HasOpenLowerSectionsOn.comp
+decl	theorem	HasOpenLowerSections.comp	Mathlib.Topology.Semicontinuity.Defs:920	Y@[1, 4]	theorem HasOpenLowerSections.comp
+decl	theorem	ContinuousMultilinearMap.hasBasis_nhds_zero_of_basis	Mathlib.Topology.Algebra.Module.Multilinear.Topology:207	ι@[1, 12]	theorem hasBasis_nhds_zero_of_basis {ι : Type*} {p : ι → Prop} {b : ι → Set F}
+decl	theorem	MeasureTheory.hasSum_setToFun_of_dominated_convergence	Mathlib.MeasureTheory.Integral.SetToL1.DominatedConvergence:175	F@[2, 14]	theorem hasSum_setToFun_of_dominated_convergence (hT : DominatedFinMeasAdditive μ T C)
+decl	theorem	MeasureTheory.tendsto_setToFun_filter_of_norm_le_const	Mathlib.MeasureTheory.Integral.SetToL1.DominatedConvergence:237	F@[2, 15]	theorem tendsto_setToFun_filter_of_norm_le_const (hT : DominatedFinMeasAdditive μ T C)
+other	theorem	WithLp.prod_nndist_eq_add	Mathlib.Analysis.Normed.Lp.ProdLp:615	hp@[3, 6]	@[deprecated (since := "2026-11-07")] alias prod_nndist_eq_add := prod_nnDist_eq_add
+decl	theorem	WithLp.prod_nnNorm_eq_add	Mathlib.Analysis.Normed.Lp.ProdLp:765	hp@[3, 6]	theorem prod_nnNorm_eq_add (hp : p ≠ ∞) (f : WithLp p (α × β)) :
+other	theorem	WithLp.prod_nnnorm_eq_add	Mathlib.Analysis.Normed.Lp.ProdLp:770	hp@[3, 6]	@[deprecated (since := "2026-10-31")] alias prod_nnnorm_eq_add := prod_nnNorm_eq_add
+decl	theorem	WithLp.prod_nnDist_eq_add	Mathlib.Analysis.Normed.Lp.ProdLp:608	hp@[3, 6]	theorem prod_nnDist_eq_add [PseudoMetricSpace α] [PseudoMetricSpace β]
+other	theorem	PiLp.nnnorm_toLp_one	Mathlib.Analysis.Normed.Lp.PiLp:1172	hp@[2, 6]	@[deprecated (since := "2026-10-31")] alias nnnorm_toLp_one := nnNorm_toLp_one
+other	theorem	PiLp.nnnorm_toLp_const	Mathlib.Analysis.Normed.Lp.PiLp:1136	hp@[2, 6]	@[deprecated (since := "2026-10-31")] alias nnnorm_toLp_const := nnNorm_toLp_const
+decl	theorem	PiLp.norm_toLp_one	Mathlib.Analysis.Normed.Lp.PiLp:1174	hp@[2, 6]	lemma norm_toLp_one {β} [SeminormedAddCommGroup β] (hp : p ≠ ∞) [One β] :
+decl	theorem	PiLp.nnNorm_toLp_const	Mathlib.Analysis.Normed.Lp.PiLp:1126	hp@[2, 6]	lemma nnNorm_toLp_const {β} [SeminormedAddCommGroup β] (hp : p ≠ ∞) (b : β) :
+decl	theorem	PiLp.nnNorm_toLp_one	Mathlib.Analysis.Normed.Lp.PiLp:1168	hp@[2, 6]	lemma nnNorm_toLp_one {β} [SeminormedAddCommGroup β] (hp : p ≠ ∞) [One β] :
+decl	theorem	PiLp.norm_toLp_const	Mathlib.Analysis.Normed.Lp.PiLp:1155	hp@[2, 6]	lemma norm_toLp_const {β} [SeminormedAddCommGroup β] (hp : p ≠ ∞) (b : β) :
+decl	theorem	LinearOrderedCommGroup.Subgroup.genLTOne_unique	Mathlib.Algebra.Order.Group.Cyclic:67	hH@[6, 9]	lemma genLTOne_unique {g : G} (hg : g < 1) (hH : Subgroup.zpowers g = H) : g = H.genLTOne := by
+decl	theorem	HahnEmbedding.Partial.truncLT_mem_range_sSupFun	Mathlib.Algebra.Order.Module.HahnEmbedding:904	c@[16, 20]	theorem truncLT_mem_range_sSupFun {c : Set (Partial seed)}
+other	theorem	QuadraticAlgebra.changeGeneratorEquiv_symm_apply	Mathlib.Algebra.QuadraticAlgebra.Basic:489	a@[2, 10]	@[simps! apply symm_apply]
+other	theorem	AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.isoRestrict_hom_c_app	Mathlib.Geometry.RingedSpace.OpenImmersion:114	X@[2, 6]	@[simps! hom_c_app]
+other	theorem	AlgebraicGeometry.SheafedSpace.IsOpenImmersion.isoRestrict_hom_hom_c_app	Mathlib.Geometry.RingedSpace.OpenImmersion:783	X@[2, 6]	@[simps! hom_hom_c_app]
+other	theorem	AlgebraicGeometry.Scheme.restrict_presheaf_obj	Mathlib.AlgebraicGeometry.OpenImmersion:423	X@[1, 4]	@[simps! -isSimp carrier, simps! presheaf_obj]
+decl	theorem	AlgebraicGeometry.Scheme.ofRestrict_appIso	Mathlib.AlgebraicGeometry.OpenImmersion:453	U@[0, 4]	lemma Scheme.ofRestrict_appIso (U) :
+decl	theorem	AlgebraicGeometry.IsOpenImmersion.comp_lift	Mathlib.AlgebraicGeometry.OpenImmersion:700	H@[5, 8]	lemma comp_lift {Y' : Scheme} (g' : Y' ⟶ Y) (H : Set.range g ⊆ Set.range f) :
+decl	theorem	CategoryTheory.Over.μ_pullback_left_snd	Mathlib.CategoryTheory.Monoidal.Cartesian.Over:225	R@[4, 6]	lemma μ_pullback_left_snd (R S : Over X) :
+decl	theorem	CategoryTheory.Over.μ_pullback_left_fst_snd	Mathlib.CategoryTheory.Monoidal.Cartesian.Over:217	R@[4, 6]	lemma μ_pullback_left_fst_snd (R S : Over X) :
+decl	theorem	CategoryTheory.Over.μ_pullback_left_fst_fst	Mathlib.CategoryTheory.Monoidal.Cartesian.Over:209	R@[4, 6]	lemma μ_pullback_left_fst_fst (R S : Over X) :
+decl	theorem	RingHom.QuasiFinite.of_isIntegral_of_finiteType	Mathlib.RingTheory.RingHom.QuasiFinite:123	hg@[9, 10]	lemma QuasiFinite.of_isIntegral_of_finiteType
+other	theorem	AlgebraicGeometry.Scheme.AffineZariskiSite.restrictIsoSpec_inv_app	Mathlib.AlgebraicGeometry.Sites.SmallAffineZariski:88	X@[0, 1]	@[simps! hom_app inv_app]
+other	theorem	AlgebraicGeometry.Scheme.AffineZariskiSite.restrictIsoSpec_hom_app	Mathlib.AlgebraicGeometry.Sites.SmallAffineZariski:88	X@[0, 1]	@[simps! hom_app inv_app]
+other	theorem	CategoryTheory.GrothendieckTopology.yonedaOpCompCoyoneda_inv_app_app	Mathlib.CategoryTheory.Sites.Subcanonical:118	X@[4, 5]	@[simps! +dsimpLhs hom_app_app_hom_apply_down inv_app_app]
+other	theorem	CategoryTheory.GrothendieckTopology.yonedaOpCompCoyoneda_hom_app_app_hom_apply_down	Mathlib.CategoryTheory.Sites.Subcanonical:118	X@[4, 5]	@[simps! +dsimpLhs hom_app_app_hom_apply_down inv_app_app]
+other	theorem	CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.instIsIsoMapF	Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition:429	f@[9, 13]	instance {i j : J} (f : i ⟶ j) : IsIso (h.F.map f) := h.mem_map f
+decl	theorem	CategoryTheory.Functor.relativelyRepresentable.hom_ext	Mathlib.CategoryTheory.MorphismProperty.Representable:189	a@[9, 13]	lemma hom_ext [Faithful F] {c : C} {a b : c ⟶ hf.pullback g}
+decl	theorem	CategoryTheory.Functor.relativelyRepresentable.hom_ext'	Mathlib.CategoryTheory.MorphismProperty.Representable:200	b@[6, 15], a@[9, 14]	lemma hom_ext' [Full F] [Faithful F] {c : C} {a b : c ⟶ hf'.pullback g}
+other	theorem	SSet.Truncated.rightExtensionInclusion_hom_app	Mathlib.AlgebraicTopology.SimplicialSet.Coskeletal:43	X@[0, 2]	@[simps! left right_as hom_app]
+other	theorem	SSet.OneTruncation₂.ofNerve₂.natIso_inv_app_map	Mathlib.AlgebraicTopology.SimplicialSet.HomotopyCat:140	X@[0, 1]	@[simps! hom_app_obj hom_app_map inv_app_obj_obj inv_app_obj_map inv_app_map]
+other	theorem	CategoryTheory.Functor.curry₃_map_app_app_app	Mathlib.CategoryTheory.Functor.CurryingThree:42	Y@[12, 13]	@[simps! obj_map_app_app obj_obj_map_app obj_obj_obj_map map_app_app_app]
+other	theorem	CategoryTheory.Functor.curry₃_obj_obj_obj_map	Mathlib.CategoryTheory.Functor.CurryingThree:42	X@[8, 9]	@[simps! obj_map_app_app obj_obj_map_app obj_obj_obj_map map_app_app_app]
+other	theorem	CategoryTheory.Functor.curry₃_obj_obj_map_app	Mathlib.CategoryTheory.Functor.CurryingThree:42	X@[8, 9]	@[simps! obj_map_app_app obj_obj_map_app obj_obj_obj_map map_app_app_app]
+other	theorem	CategoryTheory.Functor.curry₃_obj_map_app_app	Mathlib.CategoryTheory.Functor.CurryingThree:42	Y@[12, 13]	@[simps! obj_map_app_app obj_obj_map_app obj_obj_obj_map map_app_app_app]
+decl	theorem	CategoryTheory.Limits.ColimitPresentation.isCardinalPresentable	Mathlib.CategoryTheory.Presentable.CardinalFilteredPresentation:47	h@[8, 12]	lemma isCardinalPresentable {X : C} {J : Type w} [SmallCategory J]
+decl	theorem	SSet.prodStdSimplex₁.intersectionNondeg_le_intersectionNondeg	Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplexOne:222	hij@[4, 5]	lemma intersectionNondeg_le_intersectionNondeg (i j k : Fin (p + 1))
+decl	theorem	SSet.prodStdSimplex₁.intersectionNondeg_le_intersectionNondeg'	Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplexOne:236	hij@[4, 5]	lemma intersectionNondeg_le_intersectionNondeg' (i j k : Fin (p + 1))
+other	theorem	SSet.functorN_obj	Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesColimit:35	X@[0, 1]	@[expose, simps! obj map]
+decl	theorem	eVariationOn.sum	Mathlib.Topology.EMetricSpace.BoundedVariation:413	E@[2, 7]	theorem sum (f : α → E) {s : Set α} {E : ℕ → α} (hE : Monotone E) {n : ℕ}
+other	theorem	cfcL_apply	Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital:287	a@[13, 15]	@[simps apply]
+other	theorem	cfcₙL_apply	Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital:192	a@[16, 18]	@[simps apply]
+other	theorem	ContinuousLinearMap.holderₗ_apply_apply	Mathlib.MeasureTheory.Function.Holder:129	m@[5, 19]	@[simps! apply_apply]
+decl	theorem	SmoothPartitionOfUnity.sum_finsupport'	Mathlib.Geometry.Manifold.PartitionOfUnity:235	I@[6, 14]	theorem sum_finsupport' (hx₀ : x₀ ∈ s) {I : Finset ι} (hI : ρ.finsupport x₀ ⊆ I) :
+other	ctor	CategoryTheory.IsFiltered.filteredClosure.coeq	Mathlib.CategoryTheory.Filtered.Small:35	f@[4, 9]	inductive filteredClosure : ObjectProperty C
+other	ctor	CategoryTheory.IsCofiltered.cofilteredClosure.eq	Mathlib.CategoryTheory.Filtered.Small:201	f@[4, 9]	inductive cofilteredClosure : ObjectProperty C
+other	ctor	Action.mk	Mathlib.CategoryTheory.Action.Basic:47	V@[0, 4]	structure Action (G : Type*) [Monoid G] where
+other	theorem	ContAction.res_map	Mathlib.CategoryTheory.Action.Continuous:103	f@[13, 16]	@[simps! obj_obj map]
+other	theorem	CategoryTheory.Functor.curry₄_obj_map_app_app_app	Mathlib.CategoryTheory.Functor.CurryingFour:46	Y@[14, 15, 16]	@[simps! obj_map_app_app_app obj_obj_map_app_app obj_obj_obj_map_app obj_obj_obj_obj_map
+other	theorem	CategoryTheory.Functor.curry₄_obj_obj_obj_map_app	Mathlib.CategoryTheory.Functor.CurryingFour:46	X@[10, 11], Y@[12, 16]	@[simps! obj_map_app_app_app obj_obj_map_app_app obj_obj_obj_map_app obj_obj_obj_obj_map
+other	theorem	CategoryTheory.Functor.curry₄_obj_obj_obj_obj_map	Mathlib.CategoryTheory.Functor.CurryingFour:46	X@[10, 11], Y@[12, 13]	@[simps! obj_map_app_app_app obj_obj_map_app_app obj_obj_obj_map_app obj_obj_obj_obj_map
+other	theorem	CategoryTheory.Functor.curry₄_map_app_app_app_app	Mathlib.CategoryTheory.Functor.CurryingFour:47	Y@[14, 15, 16]	map_app_app_app_app]
+other	theorem	CategoryTheory.Functor.curry₄_obj_obj_map_app_app	Mathlib.CategoryTheory.Functor.CurryingFour:46	X@[10, 11], Y@[15, 16]	@[simps! obj_map_app_app_app obj_obj_map_app_app obj_obj_obj_map_app obj_obj_obj_obj_map
+decl	theorem	CategoryTheory.Functor.isIso_natTransOfIsRightDerivedFunctorComp_app	Mathlib.CategoryTheory.Functor.Derived.RightDerivedComposition:78	h₁₂@[29, 30]	lemma isIso_natTransOfIsRightDerivedFunctorComp_app (X : C₁)
+decl	theorem	CategoryTheory.PreGaloisCategory.PointedGaloisObject.comp_val	Mathlib.CategoryTheory.Galois.Prorepresentability:120	C@[0, 6]	lemma comp_val {A B C : PointedGaloisObject F} (f : A ⟶ B) (g : B ⟶ C) :
+other	theorem	CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.id_fst_app	Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic:237	X@[8, 11]	@[simps! id_fst_app id_snd_app comp_fst_app comp_snd_app]
+other	theorem	CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.id_snd_app	Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic:237	X@[8, 11]	@[simps! id_fst_app id_snd_app comp_fst_app comp_snd_app]
+other	theorem	CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.comp_snd_app	Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic:237	X@[8, 15]	@[simps! id_fst_app id_snd_app comp_fst_app comp_snd_app]
+other	theorem	CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.comp_fst_app	Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic:237	X@[8, 15]	@[simps! id_fst_app id_snd_app comp_fst_app comp_snd_app]
+other	theorem	CategoryTheory.MonoidalCategory.MonoidalRightAction.rightActionOfOppositeRightAction_actionHom	Mathlib.CategoryTheory.Monoidal.Action.Opposites:375	d@[8, 9]	@[instance_reducible, simps -isSimp]
+other	theorem	CategoryTheory.MonoidalCategory.MonoidalLeftAction.leftActionOfOppositeLeftAction_actionHom	Mathlib.CategoryTheory.Monoidal.Action.Opposites:163	d@[8, 9]	@[instance_reducible, simps -isSimp]
+other	theorem	CategoryTheory.MonoidalCategory.MonoidalLeftAction.monoidalOppositeLeftAction_actionHom	Mathlib.CategoryTheory.Monoidal.Action.Opposites:69	d@[8, 9]	@[instance_reducible, simps -isSimp]
+other	theorem	CategoryTheory.MonoidalCategory.MonoidalLeftAction.leftActionOfMonoidalOppositeRightAction_actionHom	Mathlib.CategoryTheory.Monoidal.Action.Opposites:44	d@[8, 9]	@[simps -isSimp, instance_reducible]
+other	theorem	CategoryTheory.Profunctor.whiskerLeft₂_obj_obj	Mathlib.CategoryTheory.Profunctor.Basic:123	X@[11, 12]	@[simps! obj_obj obj_map map_app]
+other	theorem	CategoryTheory.Functor.toProfunctor_obj_obj	Mathlib.CategoryTheory.Profunctor.Basic:141	X@[5, 6]	@[simps! obj_obj obj_map map_app]
+other	theorem	CategoryTheory.Profunctor.ulift_obj_obj	Mathlib.CategoryTheory.Profunctor.Basic:129	X@[5, 6]	@[pp_with_univ, simps! obj_obj obj_map map_app]
+other	theorem	CategoryTheory.Functor.toProfunctorRev_obj_obj	Mathlib.CategoryTheory.Profunctor.Basic:146	X@[5, 6]	@[simps! obj_obj obj_map map_app]
+other	theorem	CategoryTheory.Profunctor.rightUnitor_inv_app_app	Mathlib.CategoryTheory.Profunctor.Comp:228	X@[5, 6]	@[simps! inv_app_app]
+other	theorem	CategoryTheory.Profunctor.leftUnitor_inv_app_app	Mathlib.CategoryTheory.Profunctor.Comp:186	X@[5, 6]	@[simps! inv_app_app]
+other	theorem	CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.coalgebraEquivalence_unitIso_hom_app_hom	Mathlib.CategoryTheory.Sites.Descent.DescentDataAsCoalgebra:146	X@[5, 8]	simps! -isSimp unitIso_hom_app_hom unitIso_inv_app_hom]
+other	theorem	CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.coalgebraEquivalence_counitIso_inv_app_f	Mathlib.CategoryTheory.Sites.Descent.DescentDataAsCoalgebra:145	X@[5, 8]	inverse_map_hom counitIso_hom_app_f counitIso_inv_app_f,
+other	theorem	CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.coalgebraEquivalence_counitIso_hom_app_f	Mathlib.CategoryTheory.Sites.Descent.DescentDataAsCoalgebra:145	X@[5, 8]	inverse_map_hom counitIso_hom_app_f counitIso_inv_app_f,
+other	theorem	CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.coalgebraEquivalence_unitIso_inv_app_hom	Mathlib.CategoryTheory.Sites.Descent.DescentDataAsCoalgebra:146	X@[5, 8]	simps! -isSimp unitIso_hom_app_hom unitIso_inv_app_hom]
+decl	theorem	CategoryTheory.Pseudofunctor.DescentData'.hom_ext	Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime:225	f@[6, 11]	lemma hom_ext {D₁ D₂ : F.DescentData' sq sq₃} {f g : D₁ ⟶ D₂}
+other	theorem	CategoryTheory.Pseudofunctor.DescentData'.comp_hom	Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime:217	f@[6, 12]	@[simps id_hom comp_hom]
+other	theorem	TopCat.toSheafCompHausLike_obj_obj	Mathlib.Condensed.TopComparison:109	X@[1, 5]	@[simps! obj_obj obj_map]
+other	theorem	_private.Mathlib.Condensed.Light.Sequence.0.InternalProjectivityProof.cocone_ι_app	Mathlib.Condensed.Light.Sequence:204	X@[2, 11]	@[simps! pt ι_app]
+decl	def	TypeVec.typevecCasesNil₂	Mathlib.Data.TypeVec:306	f@[1, 2]	def typevecCasesNil₂ {β : Fin2.elim0 ⟹ Fin2.elim0 → Sort*} (f : β nilFun) : ∀ f, β f := by
+decl	theorem	Field.Emb.Cardinal.eq_bot_of_not_nonempty	Mathlib.FieldTheory.CardinalEmb:268	hi@[8, 9]	lemma eq_bot_of_not_nonempty (hi : ¬ Nonempty (Iio i)) : filtration i = ⊥ := by
+decl	theorem	ContMDiffMap.coe_pow	Mathlib.Geometry.Manifold.Algebra.SmoothFunctions:67	n@[17, 24]	theorem coe_pow {G : Type*} [Monoid G] [TopologicalSpace G] [ChartedSpace H' G]
+decl	theorem	MeasureTheory.condExpL1_congr_ae	Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1:463	hm@[7, 11]	theorem condExpL1_congr_ae (hm : m ≤ m0) (h : f =ᵐ[μ] g) :
+decl	def	Preorder.restrictLe	Mathlib.Order.Restriction:43	a@[3, 5]	def restrictLe (a : α) := (Iic a).domRestrict (π := π)
+decl	def	Preorder.restrictLe₂	Mathlib.Order.Restriction:50	a@[3, 7]	def restrictLe₂ {a b : α} (hab : a ≤ b) := Set.domRestrict₂ (π := π) (Iic_subset_Iic.2 hab)
+decl	theorem	ProbabilityTheory.measurable_memPartitionSet_subtype	Mathlib.Probability.Process.PartitionFiltration:69	m@[1, 5]	lemma measurable_memPartitionSet_subtype (ht : ∀ n, MeasurableSet (t n)) (n : ℕ)
+decl	theorem	RootPairing.GeckConstruction.mem_ωConjLieSubmodule_iff	Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic:424	N@[3, 17]	@[simp] lemma mem_ωConjLieSubmodule_iff {x : b.support ⊕ ι → R} :
+decl	theorem	RootPairing.GeckConstruction.ωConjLieSubmodule_eq_top_iff	Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic:428	N@[3, 17]	@[simp] lemma ωConjLieSubmodule_eq_top_iff : ωConjLieSubmodule N = ⊤ ↔ N = ⊤ := by
+decl	def	RootPairing.GeckConstruction.ωConjLieSubmodule	Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic:416	N@[3, 17]	def ωConjLieSubmodule :
+decl	theorem	MeasureTheory.VectorMeasure.continuous_of_dominated	Mathlib.MeasureTheory.VectorMeasure.Integral:771	F@[2, 16]	theorem continuous_of_dominated {F : Y → X → E} {bound : X → ℝ}
+decl	theorem	MeasureTheory.VectorMeasure.continuousOn_of_dominated	Mathlib.MeasureTheory.VectorMeasure.Integral:763	F@[2, 16]	theorem continuousOn_of_dominated {F : Y → X → E} {bound : X → ℝ} {s : Set Y}
+decl	theorem	MeasureTheory.VectorMeasure.tendsto_integral_filter_of_norm_le_const	Mathlib.MeasureTheory.VectorMeasure.Integral:927	F@[3, 16]	theorem tendsto_integral_filter_of_norm_le_const {l : Filter ι} [l.IsCountablyGenerated]
+decl	theorem	MeasureTheory.VectorMeasure.continuousWithinAt_of_dominated	Mathlib.MeasureTheory.VectorMeasure.Integral:747	F@[2, 16]	theorem continuousWithinAt_of_dominated {F : Y → X → E} {x₀ : Y} {bound : X → ℝ} {s : Set Y}
+decl	theorem	MeasureTheory.VectorMeasure.tendsto_integral_filter_of_dominated_convergence	Mathlib.MeasureTheory.VectorMeasure.Integral:897	F@[3, 16]	theorem tendsto_integral_filter_of_dominated_convergence {l : Filter ι} [l.IsCountablyGenerated]
+decl	theorem	MeasureTheory.VectorMeasure.continuousAt_of_dominated	Mathlib.MeasureTheory.VectorMeasure.Integral:755	F@[2, 16]	theorem continuousAt_of_dominated {F : Y → X → E} {x₀ : Y} {bound : X → ℝ}
+decl	theorem	MeasureTheory.VectorMeasure.hasSum_integral_of_dominated_convergence	Mathlib.MeasureTheory.VectorMeasure.Integral:907	F@[3, 15]	theorem hasSum_integral_of_dominated_convergence [Countable ι] {F : ι → X → E} {f : X → E}
+decl	theorem	MeasureTheory.VectorMeasure.tendsto_integral_of_L1'	Mathlib.MeasureTheory.VectorMeasure.Integral:734	F@[2, 16]	lemma tendsto_integral_of_L1' {ι} (f : X → E)
+decl	theorem	MeasureTheory.VectorMeasure.tendsto_integral_of_dominated_convergence	Mathlib.MeasureTheory.VectorMeasure.Integral:888	F@[2, 13]	theorem tendsto_integral_of_dominated_convergence {F : ℕ → X → E} {f : X → E} (bound : X → ℝ)
+decl	theorem	MeasureTheory.VectorMeasure.tendsto_integral_of_L1	Mathlib.MeasureTheory.VectorMeasure.Integral:726	F@[2, 16]	theorem tendsto_integral_of_L1 {ι} (f : X → E)
+decl	theorem	MeasureTheory.VectorMeasure.tendsto_setIntegral_of_L1	Mathlib.MeasureTheory.VectorMeasure.SetIntegral:576	F@[2, 16]	lemma tendsto_setIntegral_of_L1 {ι} (f : X → E)
+decl	theorem	MeasureTheory.VectorMeasure.tendsto_setIntegral_of_L1'	Mathlib.MeasureTheory.VectorMeasure.SetIntegral:593	F@[2, 16]	lemma tendsto_setIntegral_of_L1' {ι} (f : X → E)
+decl	def	HurwitzZeta.cosZeta	Mathlib.NumberTheory.LSeries.HurwitzZetaEven:700	a@[0, 1]	noncomputable def cosZeta (a : UnitAddCircle) :=
+decl	def	HurwitzZeta.hurwitzZetaEven	Mathlib.NumberTheory.LSeries.HurwitzZetaEven:586	a@[0, 1]	noncomputable def hurwitzZetaEven (a : UnitAddCircle) :=
+decl	theorem	Algebra.IsLocalIso.of_span_eq_top	Mathlib.RingTheory.LocalIso:100	h@[6, 7]	lemma of_span_eq_top {s : Set S} (h : Ideal.span s = ⊤)
+decl	theorem	WittVector.eq_of_apply_teichmuller_eq	Mathlib.RingTheory.WittVector.TeichmullerSeries:119	hp@[1, 10]	theorem eq_of_apply_teichmuller_eq
+decl	theorem	Topology.RelCWComplex.openCell_congr	Mathlib.Topology.CWComplex.Classical.Basic:304	t@[1, 7]	lemma RelCWComplex.openCell_congr [RelCWComplex C D] (n : ℕ) {s t : cell C n}
+other	theorem	ContinuousGeneratedByCat.toGeneratedByTopCat_obj	Mathlib.Topology.Convenient.Category:234	X@[1, 3]	@[simps! obj]
+decl	theorem	TopCat.Presheaf.SheafConditionEqualizerProducts.piInters.hom_ext	Mathlib.Topology.Sheaves.SheafCondition.EqualizerProducts:82	X@[3, 7]	@[ext] theorem piInters.hom_ext
+decl	theorem	TopCat.Presheaf.SheafConditionEqualizerProducts.piOpens.hom_ext	Mathlib.Topology.Sheaves.SheafCondition.EqualizerProducts:77	X@[3, 7]	@[ext] theorem piOpens.hom_ext

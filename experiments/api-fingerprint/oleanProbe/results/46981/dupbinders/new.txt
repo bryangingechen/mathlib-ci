@@ -1,0 +1,2 @@
+HasOpenLowerSections.comp	base: 	head: Y@[1, 4]
+HasOpenLowerSectionsOn.comp	base: 	head: Y@[1, 5]
