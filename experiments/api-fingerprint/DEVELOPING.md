@@ -83,7 +83,7 @@ rewrites a case's expected delta, the `small` checks say whether the core writes
   package's `lean-toolchain`, plain, in the module system and downstream of a dependency in it,
   and needs no network. On the recordings, `leanSidesCheck.py
   recordings` moves a mathlib4 worktree through each head and needs the olean probe's snapshots,
-  which are gone and must be made again (`STATUS.md`, *Environment*; `FINDINGS.md`, *Reading both sides (step 2, commit 2)*, has the command).
+  which are gone and must be made again (`FINDINGS.md`, *Reading both sides (step 2, commit 2)*, has the command).
 * **After changing the base from a commit** (`ApiDiff/Commit.lean`), run `apidiff run
   --base-commit 22acaf0314ab --work DIR --out DELTA` in `.worktrees/arch-master` at #46853's
   head, `769b99907da`. `DIR/base.idx` must be `46853.base.idx` in
@@ -440,4 +440,4 @@ what moved.
 * **A session's scratchpad does not last.** The first olean session's snapshots and archives,
   which `leanSidesCheck.py recordings` and `leanEngineCheck.py recordings` read, were gone a
   few days later. Keep what a later check needs under `~/.cache/mathlib-api-fingerprint/`, and
-  say where in `STATUS.md`, *Environment*.
+  say where in your own `CLAUDE.local.md`.

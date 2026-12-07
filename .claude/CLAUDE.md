@@ -55,12 +55,12 @@ grown to ten files that restated one another's plans and status.
 * **Decisions** go in `PLAN.md`, *Decisions*, dated, with who made them and their words where
   they matter. **Proposed** means shown to Bryan or adomani and not yet agreed; an answer not
   objected to is not a decision. A question for one of them goes in `PLAN.md`, *Open
-  questions*, or, for housekeeping (branches, posting reports, reading write-ups), in
-  `STATUS.md`, *Waiting on Bryan* or *Waiting on adomani*: one of the two docs, never both.
-* **`STATUS.md` is the present only**: what waits on whom, the branches and PRs, and each
-  person's environment, in their own subsection of *Environment*: edit only your own. No log
-  (the commits are the log), no earlier disk figures, no session's story. Keep it under about
-  150 lines; past that, something in it belongs elsewhere.
+  questions*; for housekeeping (branches, posting reports, reading write-ups), in `STATUS.md`,
+  *Waiting on Bryan* or *Waiting on adomani*; about their own machine (its scratchpads, builds
+  and caches), in their `CLAUDE.local.md`. One place, never two.
+* **`STATUS.md` is the present only**: what waits on whom, and the branches and PRs. No log
+  (the commits are the log), no session's story. Keep it under about 150 lines; past that,
+  something in it belongs elsewhere.
 * **Evidence goes in `FINDINGS.md`**, or a case study's write-up, once and dated: the numbers,
   the tables, how they were measured. Cite it from `PLAN.md`; do not copy its tables. A dated
   section is a record: correct a mistake in it, but do not bring it up to date.
@@ -68,7 +68,24 @@ grown to ten files that restated one another's plans and status.
   not restate the tool's commands or options in this branch's docs.
 * **Keep data that a later check needs** somewhere that lasts, such as
   `~/.cache/mathlib-api-fingerprint/`, not only in a session's scratchpad, and say where in
-  your own subsection of `STATUS.md`, *Environment*.
+  your own `CLAUDE.local.md`.
+
+## Keep each machine's details out of git
+
+Bryan asked for this (2026-12-07), since the branches are on Bryan's public fork. It holds in
+adomani's sessions too, unless adomani says otherwise.
+
+* **Each person's environment is in their own `CLAUDE.local.md`**, at the repository root,
+  which Claude Code reads beside this file and git does not track: list it in
+  `.git/info/exclude`, and never commit it. It holds, and no tracked file does, the machine's
+  memory, swap and free disk, its hardware, the toolchains installed, its SSH and git setup,
+  the paths, contents and sizes of its builds, caches and scratchpads, the state of its
+  worktrees and clones, and questions about any of these.
+* **A measurement made locally says where it ran in a word** ("on the laptop") and, where it
+  explains the numbers, that the machine was paging; not its memory, swap or hardware. A
+  process's own time and peak RSS are evidence and stay, as do hosted runners' published
+  sizes.
+* **Check the staged diff for these before each commit.**
 
 ## Work in apidiff
 

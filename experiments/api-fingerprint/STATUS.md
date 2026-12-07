@@ -1,9 +1,9 @@
 # Status
 
-The working state, as of the date below: what waits on whom, the branches and PRs, and each
-person's environment. The plan and the state of each of its steps are in `PLAN.md`, not here.
-This file holds the present only: when something changes, edit its line. The commits are the
-log.
+The working state, as of the date below: what waits on whom, and the branches and PRs. Each
+person's own machine is in their untracked `CLAUDE.local.md` (`.claude/CLAUDE.md`). The plan
+and the state of each of its steps are in `PLAN.md`, not here. This file holds the present
+only: when something changes, edit its line. The commits are the log.
 
 ## Now (2026-12-06)
 
@@ -35,9 +35,6 @@ Besides the open questions in `PLAN.md`:
   `2a4ecc29ddb` (2026-12-07).
 * **The linter for binders that share a name** (`IDEAS.md`): whether to draft it on a local
   mathlib4 branch, with the 107 declarations it would flag fixed.
-* **#46981's scratchpad** (`/private/tmp/claude-501/s/690330082179/scratchpad/`, 1.5 GB):
-  whether it can go, now that the checker's steps on #46981 are done (*Environment*).
-  `apidiff run --base-commit` makes its base view again; `arch-master`'s build stays.
 * **kim-em's #83**, which `mt` on #99 would have replaced: whether to say on it that #99 is
   closed (2026-12-06).
 * **Branches that can go later**, each on Bryan's yes: `.worktrees/api-tool`, once the checks
@@ -67,7 +64,7 @@ In this repository. *Where* and *local* are Bryan's checkout, with worktrees und
 | branch | where | what | state |
 |---|---|---|---|
 | `prototype/api-fingerprint` | the main checkout | the prototype, the probes, the recordings, these docs | on the fork |
-| `api-fingerprint/tool` | `.worktrees/api-tool` | the tool (`PLAN.md`, step 2), from master `b712eb8`, and its history | on the fork, where it stays (2026-12-06); mathlib-ci #107 closed, and the branch deleted there. Its `scripts/pr_summary/apidiff/` has an untracked, ignored `lean-toolchain` (v4.37.0-rc1) for building there |
+| `api-fingerprint/tool` | `.worktrees/api-tool` | the tool (`PLAN.md`, step 2), from master `b712eb8`, and its history | on the fork, where it stays (2026-12-06); mathlib-ci #107 closed, and the branch deleted there |
 | `api-fingerprint/core` | `.worktrees/api-core` | PR 1, the Python core: the reference for the tool's ports | on the fork; not to be opened |
 | `api-fingerprint/refactor` | `.worktrees/api-refactor` | PR 0 | on the fork; held (`PLAN.md`, *Decisions*) |
 | `api-fingerprint/dumper` | `.worktrees/api-dumper` | step 2a's dumper | on the fork; mathlib-ci #99, closed |
@@ -80,14 +77,11 @@ In this repository. *Where* and *local* are Bryan's checkout, with worktrees und
 *Pushed* is to mathlib-ci. *On the fork* is to Bryan's public fork, `bryangingechen/mathlib-ci`
 (remote `fork` in Bryan's checkout), made 2026-12-03 to share the branches with adomani; it
 holds those seven and `master`, and mathlib-ci only the three timing branches.
-`.worktrees/fix-related-prs-empty-graphql` is not this work's. Bryan's local `master` is behind,
-at `b4e1aba`; `origin/master` was last fetched at `d843feb` (2026-12-03).
+`.worktrees/fix-related-prs-empty-graphql` is not this work's.
 
 In apidiff (`leanprover-community/apidiff`, private for now; Bryan's clone is `../apidiff`):
 `main`, its one commit `368289f`, pushed 2026-12-06; `end-to-end-tests`, one commit from it,
-`46e7062`, pushed 2026-12-06: apidiff #1, for step 8, 2. Git's identity is set in the clone's
-`.git/config`, as here. An untracked, ignored `lean-toolchain` (v4.37.0-rc2) is for building
-there.
+`46e7062`, pushed 2026-12-06: apidiff #1, for step 8, 2.
 
 In mathlib4 (Bryan's `../mathlib4`): `fix-add-deprecations` (above), in
 `../mathlib4/.worktrees/fix-add-deprecations`; the dry-run branches `ci-api-dump-2a-dry-run`,
@@ -96,56 +90,3 @@ In mathlib4 (Bryan's `../mathlib4`): `fix-add-deprecations` (above), in
 `condExpL1_congr_ae-hm-once`, in this repository's `.worktrees/condexp-hm`, on Bryan's fork
 `bryangingechen/mathlib4`: mathlib4 #47078, a draft (2026-12-07), which binds
 `condExpL1_congr_ae`'s `hm` once (`FINDINGS.md`, *What the binders that share a name are*).
-
-## Environment
-
-One subsection per person, and each edits only their own.
-
-### Bryan's laptop
-
-* **Git over SSH fails from Claude Code's process** (2026-12-03): the key file that
-  `~/.ssh/config` names for github.com cannot be read from it, even outside the sandbox. Fetch
-  and push over HTTPS with `gh`'s token: `git -c credential.helper= -c
-  credential.helper='!gh auth git-credential' push
-  https://github.com/leanprover-community/mathlib-ci.git BRANCH`.
-* **Toolchains** in `~/.elan`: v4.21.0-rc3, v4.28.0, v4.29.0, v4.33.0-rc2, v4.34.0-rc2,
-  v4.34.1, v4.35.0-rc3, v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2, v4.36.0, v4.37.0-rc1,
-  v4.37.0-rc2.
-* **mathlib4 worktrees** under this repository's `.worktrees/`. Check `git log -1` in one before
-  using it, and remove one with `git -C ../mathlib4 worktree remove --force PATH`.
-
-  | worktree | at | `.lake/build` |
-  |---|---|---|
-  | `api-probe` | `b1a7aaf280d`, #46064's head, v4.36.0-rc2 | removed; `lake exe cache get` restores it |
-  | `arch-master` | `49a3b6f6bf8`, #46981's head, v4.37.0-rc2 | all of `Mathlib`, 6.9 GB |
-  | `condexp-hm` | `733363db2dc`, mathlib4 #47078, v4.37.0-rc2 | Cache's, for the imports of `ConditionalExpectation.Basic`; 2.8 GB |
-  | `arch-probe` | `724f52a7e07`, the test dump's commit | removed |
-  | `refactor-testdump` | `079459b1486`, v4.36.0-rc2 | removed |
-
-  `../mathlib4/ci-tools` is a detached worktree of this repository at `b286c7e`, for editing the
-  Lean files (`DEVELOPING.md`).
-* **Data kept for the checks.** `~/.cache/mathlib-api-fingerprint/` (1.0 GB) holds `semhash`
-  builds for v4.35.0-rc4, v4.36.0-rc1, v4.36.0-rc2, v4.36.0, v4.37.0-rc1 and v4.37.0-rc2, the
-  2b dry runs' dumps of all of `Mathlib` (`full-dumps/`), and `base-commit/`, the references
-  for the base from a commit (`DEVELOPING.md`, *Checks*), and `reorder/`, the bases' `.olean`s
-  of the modules with #45083's, #46853's and #46064's reorders (`FINDINGS.md`, *Reorders, renamed
-  or not*). One session's scratchpad remains,
-  `/private/tmp/claude-501/s/690330082179/scratchpad/` (#46981: archives in `mcache`, the base
-  view and index in `work89`, the prototype's full dumps in `out89`, scripts; 1.5 GB). The
-  checker's runs on #46981 read `work89` with `arch-master` (`PLAN.md`, step 4, *Binder names
-  and reorders*, 1 and 2, both done); whether it can go waits on Bryan. The archives can be
-  downloaded again.
-* **Gone**, with their scratchpads: the first olean session's snapshots and `mcache` (the six
-  probed recordings' archives), P5's `mcache44270` and `pair44270`, and step 2's full core
-  dumps; and #46828's, #46853's and #46082's archives, with the copy of the tool and the core
-  dumper built for #46082. So `leanSidesCheck.py recordings` and `leanEngineCheck.py
-  recordings` and `pair44270` need their snapshots made again (`oleanProbe/sides.sh`,
-  `oleanProbe/p5pair.sh`) before they can run; the `small` checks need nothing. The tool is
-  built in `.worktrees/api-tool` at `319518b`, and in `../apidiff` at `368289f`.
-* **Memory and disk:** the laptop has 16 GB of memory, and the tool's two imports of
-  `Mathlib` reach about 6 GB, so it pages when other programs hold swap; check free memory and
-  disk before a batch of runs. `~/.cache/mathlib` (0.7 GB) is shared with other mathlib work.
-
-### adomani's machine
-
-Not recorded yet.

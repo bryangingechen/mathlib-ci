@@ -672,8 +672,7 @@ with its own code. The guard compares entry types, not modules (*The guard*). It
 
 * **Disk:** 22 GB free on 2026-11-27, and a full `Mathlib` `.lake/build` is about 7 GB. Work
   one PR at a time in one mathlib4 worktree: `.worktrees/api-probe`, or a fresh one. Check
-  `git log -1` there, and `STATUS.md`, *Environment*. Set `MATHLIB_CACHE_DIR` to the session's
-  scratchpad.
+  `git log -1` there. Set `MATHLIB_CACHE_DIR` to the session's scratchpad.
 * **Both sides without two builds:**
   1. Check out the base and run `cache get`. Record its hashes and `cache lookup`'s output,
      which stand in for master's list.
@@ -1306,7 +1305,7 @@ with no `lean-toolchain`, whose library `ApiDiffRender` imports only `Init` and 
     --wt ../../.worktrees/api-probe --snap SNAP --work DIR --download 46196
   ```
 
-  SNAP was the first olean session's scratchpad, gone by 2026-12-02 (`STATUS.md`, *Environment*).
+  SNAP was the first olean session's scratchpad, gone by 2026-12-02.
 
 On an Apple M4, the second run, with 7.9 GB of swap in use:
 
@@ -1398,8 +1397,7 @@ MATHLIB_CACHE_DIR=P5/mcache44270 python3 leanEngineCheck.py pair44270 \
   --wt ../../.worktrees/api-probe --pair P5/pair44270 --work DIR
 ```
 
-SNAP was the first olean session's scratchpad and P5 the third's, both gone by 2026-12-02
-(`STATUS.md`, *Environment*).
+SNAP was the first olean session's scratchpad and P5 the third's, both gone by 2026-12-02.
 
 **Each side is read straight after its own import.** At first `run` imported both and then read
 both. The side read second, the head, took 37 s for the pass over its 809,000 constants, against
@@ -1528,7 +1526,7 @@ value. No caller names them. Together they replace `bn`, the first pair that dif
   two binders renamed to one name. No other statement has that. A clash with a binder whose
   name did not change is not in `ba`; the check of the head alone (`IDEAS.md`, *A linter for
   binders that share a name*) would see both kinds.
-* **Not tried on other recordings.** Their base views are gone (`STATUS.md`, *Environment*).
+* **Not tried on other recordings.** Their base views are gone.
   A term graded past the structural steps records neither field, since its binders need not
   line up by position: #46981's 3 reorders have none.
 

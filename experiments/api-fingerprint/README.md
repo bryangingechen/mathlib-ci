@@ -23,12 +23,13 @@ Each kind of information has one home. Start with `PLAN.md`, then `STATUS.md`.
 | doc | holds |
 |---|---|
 | `PLAN.md` | **the plan**, the only one: the goal, the decisions and who made them, the steps with their state, open questions, the backlog |
-| `STATUS.md` | **the working state**: what waits on whom, the branches and PRs, each person's environment |
+| `STATUS.md` | **the working state**: what waits on whom, the branches and PRs |
 | `ARCHITECTURE.md` | **how the tool works**: where it runs, how it reads both sides, the analysis the features fill in, the delta, the rendering. Its commands and build are in apidiff's own `README.md` |
 | `DESIGN.md` | **how the prototype works**: every dump field, the hashes, the statement tiers, the change classes, the rendering. The reference for each feature's port |
 | `FINDINGS.md` | **the evidence**, dated: phase 1, phase 2 and its measurements, and phase 3, the olean probe and the tool's steps |
 | `DEVELOPING.md` | **how to work on it**: the tool's checks, the prototype's tests, recording a fixture, running a case study, gotchas |
 | `.claude/CLAUDE.md`, at the repository root | **the rules** for working here: who works on it, commits, and what goes in which of these docs |
+| `CLAUDE.local.md`, at the repository root, untracked | **each person's own machine**: its memory and disk, toolchains, worktrees, builds, caches and scratchpads, and questions about them. Each person keeps their own, and never commits it (`.claude/CLAUDE.md`) |
 | `HISTORY.md` | **the plans before this one**: the rollout, #99, #101, the Python architecture and PR 0, and why they gave way |
 | `IDEAS.md` | **improvements outside the tool** that this work turned up, for Mathlib, Lean or their tooling, which the tool can do without or work around: what each is, why, how the tool does without it, and where it would go. Not a plan: none of it is scheduled |
 | `data/case-studies/PR/README.md` | each case study's write-up |
