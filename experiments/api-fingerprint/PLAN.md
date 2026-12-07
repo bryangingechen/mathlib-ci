@@ -533,7 +533,11 @@ For Bryan:
   * which way a universe change goes (#40964; Bryan asked, and has not decided);
   * renames that make one substitution in the name listed as one line, so that the cap does
     not hide the rest: on #46082, 100 of 114 put `supportFinset` for `support`, and the cap
-    hid the title's own rename, as it hid #46853's title's module.
+    hid the title's own rename, as it hid #46853's title's module;
+  * where no selected module's public `.olean` differs, the comment says so, since then every
+    statement, exposed definition's value and public extension entry is the base's, byte for
+    byte (#47077: "no change found (only names, modules and kinds are compared)", where no
+    public `.olean` of the 8,756 differed).
 
 For the maintainers: the label's name, and whether to show the demo to contributors first.
 

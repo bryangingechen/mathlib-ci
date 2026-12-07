@@ -2714,6 +2714,73 @@ class Test46981:
         assert s.warnings() == []
 
 
+class Test47077:
+    """`chore: omit redundant `omit`'s`, at `6cff1e41764b`, open, from a fork: 64 `omit`
+    commands removed or trimmed in 40 modules. Nothing changes: the prototype says "no API
+    change", with proofs compared; the Lean tool "no change found", and no module's public
+    `.olean` differs; in the 24 modules whose files differ, no constant differs in any part,
+    and what differs is declaration ranges, module docstrings' lines, the compiler's ids and a
+    hash set's order (`47077/README.md`)."""
+
+    @pytest.fixture(scope="class")
+    def d(self) -> Delta:
+        return delta("47077")
+
+    def test_no_api_change_with_proofs_compared(self, d: Delta) -> None:
+        """Pruned to its module rows alone, the pair lost its `semhash` rows and read
+        "(theorem proofs are not compared)"; `pruneDumps.py` keeps one declaration for it."""
+        assert d.shape() == "no API change"
+        assert not any(d.items.values())
+        assert d.proofs_compared
+        assert headline(d) == ("No declaration, statement, attribute or docstring changed, and "
+                               "no proof term either.")
+        assert names_diff(d) == (0, 0)
+        assert len(d.bmods) == len(d.hmods) == 40
+
+    def test_the_lean_tool_selects_no_public_olean(self) -> None:
+        """24 of the 40 modified modules, none in its public `.olean`: the 21 that lose lines
+        in `.olean.server`, and 3 that keep them in `.olean.private` alone."""
+        tool = json.loads((CASES / "47077" / "tool.delta.json").read_text())
+        assert tool["items"] == []
+        assert tool["counts"] == {"base": 368736, "head": 368736, "removed": 0, "added": 0}
+        assert (CASES / "47077" / "tool.txt").read_text().splitlines()[1] == (
+            "Shape: no change found. No declaration changed (only names, modules and kinds are "
+            "compared).")
+        sel = [ln.split("\t") for ln in
+               (CASES / "47077" / "tool.selection.tsv").read_text().splitlines()]
+        modified = {f[:-len(".lean")].replace("/", ".") for f in
+                    (CASES / "47077" / "tool.changed.txt").read_text().split()}
+        assert len(modified) == 40 and {m for m, _, _ in sel} <= modified
+        assert collections.Counter(files for _, _, files in sel) == {
+            ".olean.server": 15, ".olean.server, .olean.private": 6, ".olean.private": 3}
+
+    def test_the_parts_differ_only_where_things_are(self) -> None:
+        """`partsDiff.lean`: no constant differs; 958 declaration ranges moved by whole lines,
+        6 modules' docstrings moved, 80 declarations' code differs only in its ids, and one
+        set of extra module uses is in another order."""
+        text = (CASES / "47077" / "parts.txt").read_text()
+        modules = re.split(r"(?m)^(?=Mathlib\.)", text)[1:]
+        assert len(modules) == 24
+        assert all("  .olean: the same\n" in m for m in modules)
+        assert not re.search(r"type |value |only at |otherwise|differ;|different sets", text)
+        parts = [p for m in modules for p in re.split(r"(?m)^(?=  \.olean)", m)[1:]]
+        assert len(parts) == 72
+        server = [int(n) for p in parts if p.startswith("  .olean.server:")
+                  for n in re.findall(r"(\d+) declarations' ranges moved by whole lines", p)]
+        assert len(server) == 21 and sum(server) == 958
+        code = re.findall(r"(\d+) declarations' code differs: (\d+) print the same, (\d+) of "
+                          r"them with ids that differ only", text)
+        assert len(code) == 8 and all(a == b == c for a, b, c in code)
+        assert sum(int(a) for a, _, _ in code) == 80
+        assert text.count("texts the same") == 12
+        assert text.count("the same set, in another order") == 1
+
+    @pytest.mark.parametrize("step", ["2a", "2b"])
+    def test_steps_2a_and_2b(self, step: str) -> None:
+        s = step_run(CASES / "47077" / "47077", "2026-12-07", step)
+        assert not any(s.items.values()) and s.warnings() == []
+
+
 BODIES_45667 = {
     "Mathlib.Tactic.applyFunTarget", "Mathlib.Tactic.Basify.elimEntryFor?",
     "Mathlib.Tactic.Basify.opsFor", "Mathlib.Tactic.Basify.isAtom", "Lean.MVarId.casesType",

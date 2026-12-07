@@ -1,0 +1,11 @@
+{
+ "sha": "6cff1e41764b3b37880e80d4f4c25d5f861bd977",
+ "shape": "no API change",
+ "shape_key": "none",
+ "headline": "No declaration, statement, attribute or docstring changed, and no proof term either.",
+ "declarations": {
+  "base": 1,
+  "head": 1
+ },
+ "classes": {}
+}

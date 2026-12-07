@@ -16,16 +16,17 @@ only: when something changes, edit its line. The commits are the log.
   see no change made in `../apidiff` until step 8, 9 points them there (`DEVELOPING.md`,
   *Checks*).
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01),
-  #46853 (2026-12-02), #46082 (2026-12-03) and #46981 (2026-12-05), all open PRs from forks;
-  #46981 with the olean checker too (`data/case-studies/`).
+  #46853 (2026-12-02), #46082 (2026-12-03), #46981 (2026-12-05) and #47077 (2026-12-07), all
+  open PRs from forks; #46981 with the olean checker too, and #47077 with each part of its
+  oleans compared (`data/case-studies/`).
 
 ## Waiting on Bryan
 
 Besides the open questions in `PLAN.md`:
 * **apidiff #1**, the end-to-end tests (`PLAN.md`, step 8, 2): a review and the merge, then
   the tag `v0.1.0`.
-* **Posting #46828's and #46853's reports** on their PRs. On each a reviewer asked for one
-  (the prototype's on #46828, the new diff on #46853); neither is posted.
+* **Posting #46828's, #46853's and #47077's reports** on their PRs. On each a reviewer asked
+  for one (the prototype's on #46828, the new diff on #46853 and #47077); none is posted.
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
   (`data/case-studies/PR/README.md`). Their proposals are in `PLAN.md`.
 * **A note to #46981's author**, on the three statements that reorder their binders (its

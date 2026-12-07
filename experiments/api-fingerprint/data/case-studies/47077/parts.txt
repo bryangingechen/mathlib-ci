@@ -1,0 +1,222 @@
+Mathlib.Algebra.Category.Ring.FilteredColimits
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 38 and 38 entries, which differ
+      1 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 38 and 38 entries, which differ
+      1 declarations' ranges moved by whole lines
+Mathlib.Algebra.DirectSum.Decomposition
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 44 and 44 entries, which differ
+      34 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 44 and 44 entries, which differ
+      34 declarations' ranges moved by whole lines
+Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 66 and 66 entries, which differ
+      35 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 66 and 66 entries, which differ
+      35 declarations' ranges moved by whole lines
+Mathlib.Analysis.Calculus.FDeriv.Add
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 222 and 222 entries, which differ
+      196 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 7 and 7 entries, which differ
+      texts the same; lines moved: [181→180, 392→391, 460→459, 561→560, 807→806]
+  .olean.private:
+    extension Lean.declRangeExt: 222 and 222 entries, which differ
+      196 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 7 and 7 entries, which differ
+      texts the same; lines moved: [181→180, 392→391, 460→459, 561→560, 807→806]
+Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 70 and 70 entries, which differ
+      52 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 3 and 3 entries, which differ
+      texts the same; lines moved: [447→446, 484→483]
+  .olean.private:
+    extension Lean.declRangeExt: 70 and 70 entries, which differ
+      52 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 3 and 3 entries, which differ
+      texts the same; lines moved: [447→446, 484→483]
+    extension _private.Lean.ExtraModUses.0.Lean.extraModUses: 240 and 240 entries, which differ
+      the same set, in another order
+Mathlib.Analysis.Convex.Topology
+  .olean: the same
+  .olean.server: the same
+  .olean.private:
+    extension Lean.Compiler.LCNF.monoExt: 4 and 4 entries, which differ
+      2 declarations' code differs: 2 print the same, 2 of them with ids that differ only in the name generator's prefix
+Mathlib.Analysis.Convex.Visible
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 13 and 13 entries, which differ
+      13 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 13 and 13 entries, which differ
+      13 declarations' ranges moved by whole lines
+Mathlib.Analysis.Normed.Operator.Fredholm.Basic
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 77 and 77 entries, which differ
+      46 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 4 and 4 entries, which differ
+      texts the same; lines moved: [382→381, 600→599]
+  .olean.private:
+    extension Lean.declRangeExt: 77 and 77 entries, which differ
+      46 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 4 and 4 entries, which differ
+      texts the same; lines moved: [382→381, 600→599]
+Mathlib.Analysis.Normed.Unbundled.GelfandRadiusNorm
+  .olean: the same
+  .olean.server: the same
+  .olean.private:
+    extension Lean.Compiler.LCNF.monoExt: 47 and 47 entries, which differ
+      32 declarations' code differs: 32 print the same, 32 of them with ids that differ only in the name generator's prefix
+Mathlib.CategoryTheory.Limits.FormalCoproducts.Basic
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 118 and 118 entries, which differ
+      24 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 118 and 118 entries, which differ
+      24 declarations' ranges moved by whole lines
+Mathlib.CategoryTheory.LocallyCartesianClosed.Over
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 79 and 79 entries, which differ
+      3 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 79 and 79 entries, which differ
+      3 declarations' ranges moved by whole lines
+Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 242 and 242 entries, which differ
+      212 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 242 and 242 entries, which differ
+      212 declarations' ranges moved by whole lines
+    extension Lean.Compiler.LCNF.monoExt: 88 and 88 entries, which differ
+      1 declarations' code differs: 1 print the same, 1 of them with ids that differ only in the name generator's prefix
+Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 67 and 67 entries, which differ
+      44 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 67 and 67 entries, which differ
+      44 declarations' ranges moved by whole lines
+    extension Lean.Compiler.LCNF.monoExt: 63 and 63 entries, which differ
+      24 declarations' code differs: 24 print the same, 24 of them with ids that differ only in the name generator's prefix
+Mathlib.CategoryTheory.Triangulated.Basic
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 197 and 197 entries, which differ
+      89 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 197 and 197 entries, which differ
+      89 declarations' ranges moved by whole lines
+    extension Lean.Compiler.LCNF.monoExt: 123 and 123 entries, which differ
+      15 declarations' code differs: 15 print the same, 15 of them with ids that differ only in the name generator's prefix
+Mathlib.CategoryTheory.Triangulated.TStructure.AbelianSubcategory
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 26 and 26 entries, which differ
+      23 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 26 and 26 entries, which differ
+      23 declarations' ranges moved by whole lines
+Mathlib.Combinatorics.SimpleGraph.Regularity.Uniform
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 51 and 51 entries, which differ
+      48 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 5 and 5 entries, which differ
+      texts the same; lines moved: [190→189, 277→276, 389→388]
+  .olean.private:
+    extension Lean.declRangeExt: 51 and 51 entries, which differ
+      48 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 5 and 5 entries, which differ
+      texts the same; lines moved: [190→189, 277→276, 389→388]
+Mathlib.Geometry.Manifold.VectorBundle.Tangent
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 60 and 60 entries, which differ
+      22 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 3 and 3 entries, which differ
+      texts the same; lines moved: [349→346]
+  .olean.private:
+    extension Lean.declRangeExt: 60 and 60 entries, which differ
+      22 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 3 and 3 entries, which differ
+      texts the same; lines moved: [349→346]
+    extension Lean.Compiler.LCNF.monoExt: 75 and 75 entries, which differ
+      1 declarations' code differs: 1 print the same, 1 of them with ids that differ only in the name generator's prefix
+Mathlib.LinearAlgebra.BilinearMap
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 91 and 91 entries, which differ
+      43 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 91 and 91 entries, which differ
+      43 declarations' ranges moved by whole lines
+Mathlib.NumberTheory.Cyclotomic.Basic
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 90 and 90 entries, which differ
+      29 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 90 and 90 entries, which differ
+      29 declarations' ranges moved by whole lines
+Mathlib.NumberTheory.RamificationInertia.HilbertTheory
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 57 and 57 entries, which differ
+      5 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 57 and 57 entries, which differ
+      5 declarations' ranges moved by whole lines
+Mathlib.NumberTheory.SelbergSieve
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 48 and 48 entries, which differ
+      15 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 4 and 4 entries, which differ
+      texts the same; lines moved: [286→285]
+  .olean.private:
+    extension Lean.declRangeExt: 48 and 48 entries, which differ
+      15 declarations' ranges moved by whole lines
+    extension _private.Lean.DocString.Extension.0.Lean.moduleDocExt: 4 and 4 entries, which differ
+      texts the same; lines moved: [286→285]
+Mathlib.RingTheory.Invariant.Profinite
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 7 and 7 entries, which differ
+      5 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 7 and 7 entries, which differ
+      5 declarations' ranges moved by whole lines
+    extension Lean.Compiler.LCNF.monoExt: 4 and 4 entries, which differ
+      1 declarations' code differs: 1 print the same, 1 of them with ids that differ only in the name generator's prefix
+Mathlib.RingTheory.QuasiFinite.Basic
+  .olean: the same
+  .olean.server:
+    extension Lean.declRangeExt: 48 and 48 entries, which differ
+      19 declarations' ranges moved by whole lines
+  .olean.private:
+    extension Lean.declRangeExt: 48 and 48 entries, which differ
+      19 declarations' ranges moved by whole lines
+Mathlib.RingTheory.TensorProduct.Maps
+  .olean: the same
+  .olean.server: the same
+  .olean.private:
+    extension Lean.Compiler.LCNF.monoExt: 81 and 81 entries, which differ
+      4 declarations' code differs: 4 print the same, 4 of them with ids that differ only in the name generator's prefix
