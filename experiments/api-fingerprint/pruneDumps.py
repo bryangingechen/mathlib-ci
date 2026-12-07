@@ -16,7 +16,10 @@ comparison reads about a tenth. A row is kept when
   apart from where it is (`compareApi.LOCATION_FIELDS`): an edit above a declaration moves
   its line, and that alone is not a reason to keep it;
 * a kept row names it as its deprecation target, its alias target or its translation (`x`);
-* it is a translation of a kept row (`compareApi.translation_partners`).
+* it is a translation of a kept row (`compareApi.translation_partners`);
+* the pair has `semhash` rows, none of the rows above has one, and it is the first declaration
+  by name with one on both sides: without any, the pruned pair would read as compared without
+  proofs (`compareApi.compare`, `proofs_compared`), as #47077's, where no row differs, did.
 
 Every module row is kept. A kept row is written exactly as read.
 
@@ -83,7 +86,11 @@ def keep_set(files: dict[str, list[tuple[str, str, dict]]]) -> set[str]:
             r = side.get(k) or {}
             refs |= {(r.get("dep") or {}).get("to"), (r.get("al") or {}).get("of"), r.get("x")}
         refs |= {k for k, r in side.items() if r.get("x") in keep}
-    return keep | (refs - {None})
+    keep |= refs - {None}
+    if (bsem or hsem) and not any(k in bsem or k in hsem for k in keep):
+        both = sorted(base.keys() & head.keys() & bsem.keys() & hsem.keys())
+        keep |= set(both[:1])
+    return keep
 
 
 def prune(src: str | Path) -> dict[str, list[str]]:

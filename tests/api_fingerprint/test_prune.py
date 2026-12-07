@@ -89,3 +89,18 @@ def test_a_moved_line_alone_does_not_keep_a_row(tmp_path: Path) -> None:
     pruned = pruneDumps.prune(tmp_path / "x")
     assert [json.loads(ln)["n"] for ln in pruned["head"]] == ["foo"]
     assert pruneDumps.main([str(tmp_path / "x"), str(tmp_path / "out")]) == 0
+
+
+def test_a_pair_that_differs_nowhere_keeps_one_semhash_row(tmp_path: Path) -> None:
+    """With `semhash`, a pair whose rows all match must still read as compared with proofs.
+    Pruned to its module rows alone, it read "(theorem proofs are not compared)" (#47077)."""
+    rows = [rec("foo", l=3), rec("bar", t=2, l=8)]
+    write_pair(tmp_path / "x", rows, [dict(r, l=r["l"] - 1) for r in rows])
+    for side in ("base", "head"):
+        Path(f"{tmp_path / 'x'}.{side}.sem.jsonl").write_text(
+            "".join(json.dumps({"n": r["n"], "h": f"h{r['n']}", "pf": f"p{r['n']}"}) + "\n"
+                    for r in rows))
+    pruned = pruneDumps.prune(tmp_path / "x")
+    assert [json.loads(ln)["n"] for ln in pruned["head"]] == ["bar"]
+    assert [json.loads(ln)["n"] for ln in pruned["head.sem"]] == ["bar"]
+    assert pruneDumps.main([str(tmp_path / "x"), str(tmp_path / "out")]) == 0
