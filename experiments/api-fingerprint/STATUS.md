@@ -28,10 +28,11 @@ Besides the open questions in `PLAN.md`:
   (the prototype's on #46828, the new diff on #46853); neither is posted.
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
   (`data/case-studies/PR/README.md`). Their proposals are in `PLAN.md`.
-* **A note to #46981's author**, on the two theorems that now bind `Y` twice and the three
-  statements that reorder their binders (its write-up, *What the PR does*): whether to post the
-  draft shown to Bryan on 2026-12-05. The PR's third commit, `49a3b6f6bf8c` ("fix"), fixes the
-  two named arguments in `Counterexamples` and neither of those.
+* **A note to #46981's author**, on the three statements that reorder their binders (its
+  write-up, *What the PR does*): whether to post the draft shown to Bryan on 2026-12-05, less
+  its part on the two theorems that bound `Y` twice. The PR's fourth commit, `71aaf321371`
+  ("fix", 2026-12-06), stopped those binding `Y` twice. The reorders are still at its head,
+  `2a4ecc29ddb` (2026-12-07).
 * **The linter for binders that share a name** (`IDEAS.md`): whether to draft it on a local
   mathlib4 branch, with the 107 declarations it would flag fixed.
 * **#46981's scratchpad** (`/private/tmp/claude-501/s/690330082179/scratchpad/`, 1.5 GB):
