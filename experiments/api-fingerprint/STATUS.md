@@ -39,7 +39,8 @@ Besides the open questions in `PLAN.md`:
   closed (2026-12-06).
 * **Branches that can go later**, each on Bryan's yes: `.worktrees/api-tool`, once the checks
   use `../apidiff` (`PLAN.md`, step 8, 9), the branch staying on the fork; mathlib4's four
-  dry-run branches, which #45710's description links.
+  dry-run branches, which #45710's description links; `condExpL1_congr_ae-hm-once` and
+  `.worktrees/condexp-hm`, now that #47078 is merged.
 * **`fix-add-deprecations`** (mathlib4, local, `7dee693956d`, rebased 2026-11-18): fixes to
   `add_deprecations.sh` from #45735. A read of the diff, then the push and the PR, whose title
   and body are in `../mathlib4/HANDOFF-add-deprecations.md`. A reviewer asked on #45788
@@ -88,5 +89,6 @@ In mathlib4 (Bryan's `../mathlib4`): `fix-add-deprecations` (above), in
 `ci-api-dump-2b-nov-dry-run`, `ci-api-dump-2b-dry-run` and `ci-api-jsonl-dry-run`, pushed, which
 #99's and #45710's descriptions link.
 `condExpL1_congr_ae-hm-once`, in this repository's `.worktrees/condexp-hm`, on Bryan's fork
-`bryangingechen/mathlib4`: mathlib4 #47078, a draft (2026-12-07), which binds
-`condExpL1_congr_ae`'s `hm` once (`FINDINGS.md`, *What the binders that share a name are*).
+`bryangingechen/mathlib4`: mathlib4 #47078, which binds `condExpL1_congr_ae`'s `hm` once
+(`FINDINGS.md`, *What the binders that share a name are*), merged by bors as `59f11b8`
+(2026-12-07).
