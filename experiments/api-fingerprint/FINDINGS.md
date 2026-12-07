@@ -670,7 +670,7 @@ with its own code. The guard compares entry types, not modules (*The guard*). It
 
 ### Setting up
 
-* **Disk:** 22 GB free on 2026-11-27, and a full `Mathlib` `.lake/build` is about 7 GB. Work
+* **Disk:** a full `Mathlib` `.lake/build` is about 7 GB, so work
   one PR at a time in one mathlib4 worktree: `.worktrees/api-probe`, or a fresh one. Check
   `git log -1` there. Set `MATHLIB_CACHE_DIR` to the session's scratchpad.
 * **Both sides without two builds:**
@@ -1111,7 +1111,7 @@ workflow is asked to run one. `renderProbe/` is a Lake package with its own `lea
   which imports `Lean.Data.Json.Parser` to time it, is 116 MB, since an executable links the
   whole import closure. The analysis needs `Lean`; the renderer is a target of its own.
 * **Built from nothing,** with the toolchain installed: 5.2 s.
-* **Time and memory,** on an Apple M4, five runs each, against `python3 -m apidiff render
+* **Time and memory,** on the laptop, five runs each, against `python3 -m apidiff render
   --format markdown` on Python 3.15.2. *synth* is the synthetic delta below.
 
   | delta | bytes | items | Lean | Python | `Lean.Json.parse` alone |
@@ -1233,7 +1233,7 @@ with no `lean-toolchain`, whose library `ApiDiffRender` imports only `Init` and 
 
   13 hostile deltas rendered or were refused as meant: HTML in titles, shape and count words;
   control characters in names and notes; twelve malformed ones, each with its message.
-* **Time and memory** on an Apple M4, three runs each, Markdown linked into a PR: 1.14–1.26 s
+* **Time and memory** on the laptop, three runs each, Markdown linked into a PR: 1.14–1.26 s
   and 566–648 MB on the three large deltas; the probe took 1.05–1.57 s and 664–674 MB on the
   synthetic one. Its stricter reader, with an index of each object's keys, made it no slower.
 * **Toolchains.** It builds, and `lake test` passes, at v4.35.0-rc3, v4.35.0-rc4,
@@ -1307,7 +1307,7 @@ with no `lean-toolchain`, whose library `ApiDiffRender` imports only `Init` and 
 
   SNAP was the first olean session's scratchpad, gone by 2026-12-02.
 
-On an Apple M4, the second run, with 7.9 GB of swap in use:
+On the laptop, the second run, with about half as much of its memory in swap as in the first:
 
 | PR | toolchain | selected | archives | select | unpack | check | head import | base view import | peak RSS |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1320,8 +1320,8 @@ On an Apple M4, the second run, with 7.9 GB of swap in use:
 | #46196, downloaded | | 873 | 68.0 MB in 2.18 s | 0.42 s | 1.19 s | 0.28 s | 22.9 s | 13.1 s | 6.35 GB |
 
 * **The imports are the cost,** and the laptop's are slow: hosted runners imported `Mathlib` in
-  0.9–1.7 s in P4. In the first run, with 15.9–17.7 GB of 16 GB's swap in use by other
-  programs, the head took 70–147 s and the base view 28–82 s, at 2.6–3.9 GB peak RSS and
+  0.9–1.7 s in P4. In the first run, with the laptop's swap full of other programs'
+  memory, the head took 70–147 s and the base view 28–82 s, at 2.6–3.9 GB peak RSS and
   8.7 GB of memory footprint. Hosted runners come with step 3.
 * **The base view is the faster import** here, as in P5 (*Both environments in one process*),
   though it is imported second.
@@ -1407,8 +1407,7 @@ base's index lacks, which only the head can have. If a module on one side only f
 those (a module the head's build holds that its roots no longer import), both sides are read
 again with it; no pair here did.
 
-On an Apple M4, the second run, after that change, with 8.3 GB of 9.2 GB of swap in use by
-everything on the laptop:
+On the laptop, the second run, after that change, with much of its memory in swap:
 
 | pair | toolchain | selected | declarations compared | head import, read | base view import, read | analysis | peak RSS |
 |---|---|---|---|---|---|---|---|
@@ -1438,8 +1437,8 @@ change. Time and memory on hosted runners come with step 3.
 
 2026-12-03, on `api-fingerprint/tool`: `apidiff run --base-commit REV` with neither an index nor
 a build of the base (`ARCHITECTURE.md`, *Reading both sides*), in `.worktrees/arch-master`. On
-the Apple M4, with 17–18 GB of a 19 GB swap file in use, so the imports paged as before (22–69 s
-each); the steps before them are what is new.
+the laptop, with much of its memory in swap, the imports paged as before (22–69 s each); the
+steps before them are what is new.
 
 * **`cache lookup` cannot name a base's archives.** It runs `leantar -k` on each archive in
   Cache's directory to print its comment, and fails on one that is not there (`lookup`,
@@ -1496,8 +1495,8 @@ The indexes made for both bases, and #46277's selection and delta, are kept in
 
 2026-12-05: `oleanProbe/`'s checker, changed to record every renamed binder, on #46981
 (`data/case-studies/46981/`). The head is `.worktrees/arch-master` at `89bfe4d0767`, and the base
-view is the one the tool's run made, with the same 306 modules. On the Apple M4, with 9.7 of
-11 GB of swap in use, it took 22 s, 18 s of that the import, with a 1.59 GB peak RSS. The rows,
+view is the one the tool's run made, with the same 306 modules. On the laptop, with much of its
+memory in swap, it took 22 s, 18 s of that the import, with a 1.59 GB peak RSS. The rows,
 the summary by module, `recall.py`'s output and `binders.py`'s are in
 `oleanProbe/results/46981/`.
 
@@ -1582,7 +1581,7 @@ in `oleanProbe/results/`: `46981/reorder/`, `45083/reorder/`, `46853/` and `4606
   "9,601 declarations rename their binders, so named arguments to them change: `α` → `X` in
   8,592, …". `bi` stays off on all 3, since only implicit binders moved.
 * **Its cost** is nothing measurable. On #46981 the grading after the first pass took 0.7 s
-  before, and 0.7 s and 0.4 s in two runs after, on the laptop with 10 to 12 GB of swap in use.
+  before, and 0.7 s and 0.4 s in two runs after, on the laptop, with much of its memory in swap.
   Three `isDefEq` calls, one of them 17 ms, gave way to structural comparisons.
 * **Not run:** #46064's other 47 modules, and #45083's 2 others, whose rows at P1 were all
   `same` (`oleanProbe/results/45083/check.txt`).
@@ -1618,7 +1617,7 @@ v4.37.0-rc1 and v4.37.0-rc2.
 
 **#46981**, run again as in *Reorders, renamed or not*: all 9,663 rows the same as
 `oleanProbe/results/46981/reorder/check.jsonl`, but for the times. 41 s, with a 1.03 GB peak RSS,
-on the laptop with 10 GB of swap in use. #45083, #46853 and #46064 were not run again: their
+on the laptop, with much of its memory in swap. #45083, #46853 and #46064 were not run again: their
 heads' `.olean`s would have to be fetched again. Their 7 reorders cannot change, since the
 structural steps find their pairings equal, and another of their rows could become a reorder
 only by being one.
@@ -1988,8 +1987,8 @@ every field). On the laptop, at mathlib4 `079459b1486`, in two interleaved round
 
 The first run, step 1's, seems to have paid for reading the oleans in. These times are half
 of the 2026-11-11 session's or less (188 s and 409 s for step 1's and every field's), and
-the peak RSS two to three times as high, for dumps with the same contents. The machine has 16 GB, of which
-66% was free this time, so the mapped oleans stayed resident. The 11-11 session was most
+the peak RSS two to three times as high, for dumps with the same contents. Most of the
+machine's memory was free this time, so the mapped oleans stayed resident. The 11-11 session was most
 likely under memory pressure. So laptop times compare only within one session, and the
 runner's are the ones that count.
 

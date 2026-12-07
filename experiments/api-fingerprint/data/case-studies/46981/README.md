@@ -187,8 +187,7 @@ the same 306.
 
 ### Cost, on the laptop
 
-On the Apple M4 with 16 GB, with about 12.5 GB of a 13 GB swap file in use during the runs:
-paging, so these are not CI's times.
+The laptop was paging during the runs, so these are not CI's times.
 
 | step | time | what |
 |---|---|---|

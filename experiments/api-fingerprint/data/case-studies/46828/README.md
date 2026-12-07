@@ -97,8 +97,7 @@ that no line of the PR touches. Their declarations are the same on both sides at
 
 ### Cost, on the laptop
 
-On an Apple M4 with 16 GB, with 3.9 GB of a 5 GB swap file in use before the run and 6.7 GB of
-8 GB after it. The laptop was paging, so these are not CI's times.
+The laptop was paging, so these are not CI's times.
 
 | step | time | what |
 |---|---|---|

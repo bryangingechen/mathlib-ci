@@ -154,8 +154,7 @@ downstream differed in their proofs alone.
 
 ### Cost, on the laptop
 
-On the Apple M4 with 16 GB, with 9.5 GB of a 10 GB swap file in use before the runs, and
-13.5 GB of 14 GB during `--all-modules`: paging, so these are not CI's times.
+The laptop was paging, before the runs and during `--all-modules`, so these are not CI's times.
 
 | step | time | what |
 |---|---|---|

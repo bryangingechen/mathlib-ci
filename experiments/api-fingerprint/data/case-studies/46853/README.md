@@ -132,8 +132,7 @@ The core's Python was not run on this pair, since there is no item to check.
 
 ### Cost, on the laptop
 
-On the Apple M4 with 16 GB, with 16.0 GB of a 17 GB swap file in use before the runs: paging
-again, so these are not CI's times.
+The laptop was paging again, so these are not CI's times.
 
 | step | time | what |
 |---|---|---|
