@@ -1673,6 +1673,39 @@ does not (*Each statement's whole renaming*).
   module's `.olean.private`: reading it after the public `.olean` crashed at v4.37.0-rc2 (exit
   139), so `files.lean` reads only what other modules can name. Only #46981 was run.
 
+### What the binders that share a name are
+
+2026-12-07, after Bryan asked whether many of the 107 are duplicate hypotheses, with the same
+type, of which only the first is used. The probe is `oleanProbe/dupbinders/pairs.lean`, run
+with `import Mathlib` at #46981's head (`49a3b6f6bf8`, `arch-master`) over the rows of
+`written.tsv`. Its rows are in `oleanProbe/results/46981/dupbinders/pairs.tsv`. It instantiates
+each leading telescope, compares the types of the binders that share a name, and asks whether
+each binder occurs in a later binder's type or the conclusion, or in the value. 110 s, with a
+1.86 GB peak RSS.
+
+**Few are duplicates.** The 107 declarations share 112 names. In 106 of them the binders' types
+differ, and in 6 they are equal. No other pair of types was definitionally equal. **Every
+binder is used**, in the statement or in the value. A tactic proof such as `Nat.ModEq.of_div`'s
+`rwa` finds a shadowed hypothesis by its type, so all three `ha`s are in its proof.
+
+| what the binders are | names |
+|---|---|
+| a term, and a type of the same name (`K`, `F`, `l`) | 38 |
+| two terms | 33 |
+| two hypotheses | 16 |
+| a hypothesis, and an instance (`hp`, `hH`) | 9 |
+| a term, and an instance (`t`, `m`) | 9 |
+| two types | 4 |
+| a term, and a hypothesis | 3 |
+
+**The one duplicate hypothesis** is `MeasureTheory.condExpL1_congr_ae`'s `hm : m ≤ m0`. Its
+section's `variable {hm : m ≤ m0} [SigmaFinite (μ.trim hm)]` brings in the first, through the
+instance, and the lemma binds `(hm : m ≤ m0)` again. The first is used only in the statement.
+The other five of equal type are names with two roles: `AddConstEquiv.symm_apply_apply`'s `a`,
+the map's constant and a point; `Multiset.Pi.forall_rel_cons_ext`'s `a`, the section's and the
+conclusion's `∀ a`; the two `Adhesive` lemmas' `W`, the square's corner and a test object; and
+the private `RefinedDiscrTree.TreeM`'s `α`, its own and the file's `variable`.
+
 ### What a repository of its own rests on (step 8)
 
 2026-12-05, after Bryan asked whether the tool could move to a repository of its own, with
