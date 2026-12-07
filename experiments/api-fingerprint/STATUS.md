@@ -93,6 +93,9 @@ In mathlib4 (Bryan's `../mathlib4`): `fix-add-deprecations` (above), in
 `../mathlib4/.worktrees/fix-add-deprecations`; the dry-run branches `ci-api-dump-2a-dry-run`,
 `ci-api-dump-2b-nov-dry-run`, `ci-api-dump-2b-dry-run` and `ci-api-jsonl-dry-run`, pushed, which
 #99's and #45710's descriptions link.
+`condExpL1_congr_ae-hm-once`, in this repository's `.worktrees/condexp-hm`, on Bryan's fork
+`bryangingechen/mathlib4`: mathlib4 #47078, a draft (2026-12-07), which binds
+`condExpL1_congr_ae`'s `hm` once (`FINDINGS.md`, *What the binders that share a name are*).
 
 ## Environment
 
@@ -115,6 +118,7 @@ One subsection per person, and each edits only their own.
   |---|---|---|
   | `api-probe` | `b1a7aaf280d`, #46064's head, v4.36.0-rc2 | removed; `lake exe cache get` restores it |
   | `arch-master` | `49a3b6f6bf8`, #46981's head, v4.37.0-rc2 | all of `Mathlib`, 6.9 GB |
+  | `condexp-hm` | `733363db2dc`, mathlib4 #47078, v4.37.0-rc2 | Cache's, for the imports of `ConditionalExpectation.Basic`; 2.8 GB |
   | `arch-probe` | `724f52a7e07`, the test dump's commit | removed |
   | `refactor-testdump` | `079459b1486`, v4.36.0-rc2 | removed |
 
@@ -138,10 +142,9 @@ One subsection per person, and each edits only their own.
   recordings` and `pair44270` need their snapshots made again (`oleanProbe/sides.sh`,
   `oleanProbe/p5pair.sh`) before they can run; the `small` checks need nothing. The tool is
   built in `.worktrees/api-tool` at `319518b`, and in `../apidiff` at `368289f`.
-* **Disk:** 16 GB free on 2026-12-05. The laptop has 16 GB of
-  memory, and the tool's two imports of `Mathlib` reach about 6 GB, so it pages when other
-  programs hold swap; check both before a batch of runs. `~/.cache/mathlib` (0.7 GB) is shared
-  with other mathlib work.
+* **Memory and disk:** the laptop has 16 GB of memory, and the tool's two imports of
+  `Mathlib` reach about 6 GB, so it pages when other programs hold swap; check free memory and
+  disk before a batch of runs. `~/.cache/mathlib` (0.7 GB) is shared with other mathlib work.
 
 ### adomani's machine
 
