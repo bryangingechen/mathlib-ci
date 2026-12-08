@@ -103,3 +103,31 @@ it, but nobody uploads to one for Mathlib since mathlib4 #46719 removed its dail
 up the base's import graph gives (FINDINGS.md, *What a repository of its own rests on (step 8)*,
 probe 2; a probe of that walk is in `PLAN.md`, step 8). It would not help a merge base inside a
 bors batch, which has no archives either (`PLAN.md`, step 1).
+
+## Module names in Lake's uploaded mappings
+
+**What:** `lake build -o` writes a line for each module: its input hash and its archive
+(`trackOutputsIfEnabled`, `Lake/Build/Module.lean`, v4.37.0-rc2). `lake cache put` uploads that
+file as the revision's mappings. With the module's name on each line too, the mappings would
+list the revision's build by module: each module's archive, by name.
+
+**Why:** a PR's run could then read the base's archive for each module by name, compare it with
+the head's, and fetch only those that differ, as *Master's index* would let it for Mathlib.
+Without names, a line is found only by computing the base's input hashes. That means a walk up
+the base's import graph, which `lake build` does by fetching each import's outputs first
+(FINDINGS.md, *What a repository of its own rests on (step 8)*, probe 2), and which the tool
+could do only by copying Lake's computation or by replacing one of its facets (`PLAN.md`, step
+8, the future probe). An archive holds the module's other outputs too, so one can differ where
+the olean files do not, and that module is fetched for nothing.
+
+**Without it:** for Mathlib, the base from Cache's archives (*Master's index*); elsewhere, from a
+build of the base (`PLAN.md`, step 8, 4).
+
+**Where:** Lake, in the file `lake build -o` writes: a change for Lean's maintainers; no
+approach to them is recorded. A line is a JSON array, and Lake reads only its first two elements
+(`parseCacheEntry`, `Lake/Config/Cache.lean`), so a third, the name, would not break older
+Lakes.
+
+**To know:** it serves only a project whose master's CI uploads to a Lake cache service of its
+own. Nobody does for Mathlib (*Master's index*), and Reservoir takes no uploads (probe 2, as
+above).
