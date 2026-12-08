@@ -376,6 +376,19 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
      and still needs the base built in a worktree; nobody serves one today (probe 2). Not
      probed: the GitHub cache that `lean-action` saves on each push, under a key that ends with
      the commit (its `action.yml`, v1.6.1), which a PR's run could restore for its base.
+
+     **A future probe: the base's hashes from Lake's mappings, with no build** (Bryan,
+     2026-12-08). A module's line in the mappings is keyed by its input hash, which mixes its
+     source, the lakefile's options and Lean's own hash with its imports' output hashes, which
+     the mappings hold. So the base's index could be read from its source and the mappings alone,
+     working up its import graph, and only the selected modules' outputs fetched. Lake's own
+     walk, `Module.recFetchPreSetup` (`Lake/Build/Module.lean`, v4.37.0-rc2), is not exported
+     from its module; the public `depHash` facet gives the same hash, but fetches each import's
+     outputs first, as probe 2's build did. So the probe either copies the walk into the tool,
+     as `ApiDiff/Commit.lean` copies Cache's hash but with much more to copy, or loads the base's
+     workspace with Lake and replaces its `elabArts` facet (`Workspace.addFacetConfig`) with one
+     that gives the mappings' hashes without fetching, which keeps Lake's own computation at the
+     toolchain both sides share.
    * **The cost downstream is the base's build.** On Carleson the tool built in 11–13 s and ran
      in 6–7 s, at a peak of 7.6 GB; the base's build took 112 s for 30 modules, and 70–90% of
      the head's whole build for 80 (probe 3).
