@@ -97,9 +97,9 @@ rebuilds everything.
 
 **Without it:** the base without an index (`PLAN.md`, step 1), built in mathlib-ci #107.
 
-**To know:** a PR can use it only once its merge base has one. Lake's own cache holds the same
-hashes in its mappings, but nobody uploads them for Mathlib since mathlib4 #46719 removed its
-daily shadow upload (2026-11-29), and each line is keyed by an input hash that only a walk up
-the base's import graph gives (FINDINGS.md, *What a repository of its own rests on (step 8)*,
+**To know:** a PR can use it only once its merge base has one. Lake's own cache could stand in for
+it, but nobody uploads to one for Mathlib since mathlib4 #46719 removed its daily shadow upload
+(2026-11-29), and its mappings give each module's archive under an input hash that only a walk
+up the base's import graph gives (FINDINGS.md, *What a repository of its own rests on (step 8)*,
 probe 2; a probe of that walk is in `PLAN.md`, step 8). It would not help a merge base inside a
 bors batch, which has no archives either (`PLAN.md`, step 1).

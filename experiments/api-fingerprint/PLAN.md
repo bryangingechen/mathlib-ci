@@ -378,17 +378,20 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
      the commit (its `action.yml`, v1.6.1), which a PR's run could restore for its base.
 
      **A future probe: the base's hashes from Lake's mappings, with no build** (Bryan,
-     2026-12-08). A module's line in the mappings is keyed by its input hash, which mixes its
-     source, the lakefile's options and Lean's own hash with its imports' output hashes, which
-     the mappings hold. So the base's index could be read from its source and the mappings alone,
-     working up its import graph, and only the selected modules' outputs fetched. Lake's own
-     walk, `Module.recFetchPreSetup` (`Lake/Build/Module.lean`, v4.37.0-rc2), is not exported
-     from its module; the public `depHash` facet gives the same hash, but fetches each import's
+     2026-12-08). The mappings that `lake cache put` uploads, as `lake build -o` writes them,
+     give each module's archive, not its olean files' hashes, under its input hash
+     (`trackOutputsIfEnabled`, `Lake/Build/Module.lean`, v4.37.0-rc2). The input hash mixes the
+     module's source, the lakefile's options and Lean's own hash with the hashes of its imports'
+     olean files, at the level each is imported. So the base's lines can be found by working up
+     its import graph from its source: where a module's archive is the head's, which `leantar
+     -s` makes the same bytes for the same outputs (probe 2), the head's hashes stand in; where
+     it is not, the archive is fetched and its hashes read. Only the archives that differ from
+     the head's are fetched. Lake's own walk, `Module.recFetchPreSetup`, is not exported from
+     its module; the public `depHash` facet gives the same hash, but fetches each import's
      outputs first, as probe 2's build did. So the probe either copies the walk into the tool,
      as `ApiDiff/Commit.lean` copies Cache's hash but with much more to copy, or loads the base's
      workspace with Lake and replaces its `elabArts` facet (`Workspace.addFacetConfig`) with one
-     that gives the mappings' hashes without fetching, which keeps Lake's own computation at the
-     toolchain both sides share.
+     that does the above, which keeps Lake's own computation at the toolchain both sides share.
    * **The cost downstream is the base's build.** On Carleson the tool built in 11–13 s and ran
      in 6–7 s, at a peak of 7.6 GB; the base's build took 112 s for 30 modules, and 70–90% of
      the head's whole build for 80 (probe 3).
