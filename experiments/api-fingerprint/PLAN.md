@@ -261,6 +261,23 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
    against #101's branch for the classes it has, and against the Python core where that has
    them (names only).
    `ARCHITECTURE.md`, *Where the earlier code goes*, maps each function to its feature.
+   * **First, two PRs to the core. Proposed** (2026-12-08), from a read of `ApiDiff/`:
+     1. **The gate's fix**, a PR of its own once apidiff #1 is merged. When an extension reads
+        as empty on one side only, the fields it feeds are compared on neither, but `analyse`
+        (`ApiDiff/Engine.lean`) leaves them in the other side's facts: of the fields one side
+        read as empty, it strips from the other only those in `fields`, which by then lacks them
+        all. The Python core drops a field it does not compare from both dumps' rows
+        (`reduce_rows`, `core/reader.py`). With names alone no item changes, but `Run.same`
+        counts every reserved name as changed, and `explain` gives the base's `rs`. The fix
+        strips those the features declare. Its test hands `analyse` two `Side`s made by hand:
+        no real environment reads the matchers as empty, since `Init` has matchers of its own.
+     2. **Fields that features register**, before deprecations' port or as its first commit.
+        `ARCHITECTURE.md`, *What a feature registers*, has each feature register its fields,
+        with their empty values and the extensions they read, for the gate. The core built for
+        names hard-codes them: names' facts in `Decl` and `declFacts`, the gate's extensions in
+        `fedBy` (`ApiDiff/Sides.lean`), and names' three fields in `Run.same`. Deprecations,
+        the first feature with facts of its own (`dep`), needs them registered, and how a
+        feature's facts keep Lean's types is settled there.
    * **Deprecations, then renames** (*Decisions*, 2026-12-03). The port first, checked against
      the prototype as the others are. Then, in a PR of its own, since it changes the output, a
      deprecation that is a plain rename reads as one: *renamed*, "`old` → `new`", in place of
@@ -444,6 +461,13 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
       Cache's scheme, whose generation (5) and package roots `ApiDiff/Commit.lean` copies, and
       which only mathlib4's own PRs use, against a recent base; and the entries of translations
       (step 4), whose types change between versions (#44270).
+
+      **Cache's scheme checked weekly. Proposed** (2026-12-08). The CI's weekly run also
+      fetches mathlib4 master's `Cache/IO.lean` and `Cache/Hashing.lean`, and fails if Cache's
+      generation, its package roots or the root files it hashes (`lakefile.lean`,
+      `lean-toolchain`, `lake-manifest.json`) differ from `ApiDiff/Commit.lean`'s. Without it, a
+      change to Cache shows only as every PR's run saying it could not get the base (6). Done
+      before mathlib4 is on the tool (8).
    4. **The base from a build, in the tool:** `apidiff run --base-build REV` does what
       `repoProbe/downstream.py` does, so that a local run on any project has it too. It makes a
       worktree of the head's clone at REV, links its packages to the head's, copies the head's
