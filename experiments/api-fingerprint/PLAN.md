@@ -170,6 +170,11 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   there's much value to keeping those references; let's drop them"). They mentioned it 28
   times, in 13 files, and apidiff #3 removed them all. A comment can still name Python's
   standard library where it defines what a function does, as for `pySpace` (step 8, 10).
+* **Next in apidiff: fields that features register, in a PR of their own, then deprecations'
+  port** (2026-12-10). Bryan chose this of four next steps shown. The others were the fields
+  as the first commit of deprecations' PR, the `run` and `render` actions (step 8, 6 and 7),
+  and an end-to-end case for `--base-commit` (step 8, 2). The fields' PR changes no output
+  (step 4).
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -290,8 +295,8 @@ As of 2026-12-10. Each step's evidence is in FINDINGS.md, *Phase 3*.
         * **The tests.** apidiff's first unit tests, `ApiDiffTest/Unit.lean`, build both
           `Side`s by hand. The end-to-end cases cannot reach the bug, because `Init` has
           matchers of its own.
-     2. **Fields that features register. Proposed** (2026-12-08), before deprecations' port or
-        as its first commit.
+     2. **Fields that features register**, apidiff's next PR (*Decisions*, 2026-12-10), before
+        deprecations' port. Not started.
         `ARCHITECTURE.md`, *What a feature registers*, has each feature register its fields,
         with their empty values and the extensions they read, for the gate. The core built for
         names hard-codes them: names' facts in `Decl` and `declFacts`, the gate's extensions in
