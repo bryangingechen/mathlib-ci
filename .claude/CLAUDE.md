@@ -37,8 +37,10 @@ says otherwise.
 ## Write plainly
 
 Bryan asked for this (2026-12-10), after finding the comments and the description of apidiff #2
-hard to read. Bryan named the first two patterns below. The other four came from Claude's read
-of the same text, and Bryan agreed to them the same day ("Yes, these rules seem better").
+hard to read. Bryan named the first two patterns below. The next four came from Claude's read
+of the same text, and Bryan agreed to them the same day ("Yes, these rules seem better"). The
+last came from the review of apidiff #3, and Bryan agreed to it that day too ("Yes, let's
+include that rule too").
 
 These rules cover everything written in either repository: comments, docs, commit messages and
 PR descriptions. Most of the existing text breaks them, including the rest of this file, so do
@@ -71,6 +73,15 @@ not copy its style. When you edit a passage, rewrite it to follow them.
   as `foo.eq_1`" and "the extension has no entries".
 * **Put the point first.** A PR description opens with what was wrong and what a user saw. A
   docstring opens with what the function does. How it works comes after.
+* **Check a rewritten comment against the code.** Read the code that the comment describes,
+  and not only the old comment. A plain sentence commits to more than a vague one did, and the
+  extra can be wrong. After a large rewrite, have a second reader, who did not see it being
+  made, compare each new comment with the code. apidiff #3 rewrote 287 comments and introduced
+  six errors, which a second reader found.
+  * Old: "`changed`: null when that is not known."
+  * Wrong: "`changed` is null if `analyse` was not given the diff's files."
+  * Right: "For a module in both, `changed` is null if `analyse` was not given the diff's
+    files. A module that is in only one of the two always counts as changed."
 
 ## Keep the API-fingerprint docs tidy
 
