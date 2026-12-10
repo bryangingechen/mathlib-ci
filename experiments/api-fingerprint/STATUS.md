@@ -14,8 +14,8 @@ only: when something changes, edit its line. The commits are the log.
   closed (2026-12-06).
 * **The checks read the clone of apidiff,** `../apidiff`, since 2026-12-09 (`PLAN.md`, step 8,
   9). The gate's fix, apidiff #2, is merged (2026-12-10; step 4), and so is the rewrite of
-  apidiff's comments, apidiff #3 (2026-12-10; step 8, 10). The fields that features register,
-  apidiff's next PR, are built on a branch and not pushed (step 4, 2).
+  apidiff's comments, apidiff #3 (2026-12-10; step 8, 10). The fields that features register
+  are open as apidiff #4 (2026-12-10; step 4, 2).
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01),
   #46853 (2026-12-02), #46082 (2026-12-03), #46981 (2026-12-05) and #47077 (2026-12-07), all
   open PRs from forks; #46981 with the olean checker too, and #47077 with each part of its
@@ -24,7 +24,8 @@ only: when something changes, edit its line. The commits are the log.
 ## Waiting on Bryan
 
 Besides the open questions in `PLAN.md`:
-* **Pushing apidiff's `registered-fields`** and opening its PR (`PLAN.md`, step 4, 2).
+* **A review of apidiff #4**, the fields that features register (`PLAN.md`, step 4, 2), and
+  its merge.
 * **Posting #46828's, #46853's and #47077's reports** on their PRs. On each a reviewer asked
   for one (the prototype's on #46828, the new diff on #46853 and #47077); none is posted.
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
@@ -88,7 +89,7 @@ In apidiff (`leanprover-community/apidiff`, private for now; Bryan's clone is `.
 * `end-to-end-tests` (`46e7062`), `gate-fix` (`215c9a2`) and `plain-comments` (`91f4c0c`) are
   the branches of #1, #2 and #3. All three are merged, and none is deleted.
 * `registered-fields`, from `main`, holds the fields that features register (`PLAN.md`, step 4,
-  2), at `066b5ff`. It is not pushed.
+  2), at `066b5ff`. It is pushed, and open as apidiff #4 (2026-12-10).
 
 In mathlib4 (Bryan's `../mathlib4`): `fix-add-deprecations` (above), in
 `../mathlib4/.worktrees/fix-add-deprecations`; the dry-run branches `ci-api-dump-2a-dry-run`,

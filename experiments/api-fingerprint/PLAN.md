@@ -296,8 +296,8 @@ As of 2026-12-10. Each step's evidence is in FINDINGS.md, *Phase 3*.
           `Side`s by hand. The end-to-end cases cannot reach the bug, because `Init` has
           matchers of its own.
      2. **Fields that features register**, apidiff's next PR (*Decisions*, 2026-12-10), before
-        deprecations' port. **Built** on apidiff's branch `registered-fields`, as `066b5ff`
-        (2026-12-10). Not pushed.
+        deprecations' port. **Open** as apidiff #4 (2026-12-10), from its branch
+        `registered-fields`, at `066b5ff`.
         * **The problem.** The core named the names feature's fields itself, in `fedBy`,
           `Run.same`, `Decl.without`, `explain`, and the warning for an extension with no
           entries. A feature with facts of its own, such as deprecations' `dep`, could take
