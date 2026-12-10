@@ -158,6 +158,10 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   "OK, please proceed", to step 8, 2 as shown: a test driver in Lean, the five small projects of
   `leanEngineCheck.py small` and `leanSidesCheck.py small` committed as cases with their
   outputs expected, and the tag holding #107's content).
+* **Next in apidiff: step 8, 9, then the gate's fix** (2026-12-09: Bryan chose "8.9, then gate
+  fix" of four next steps shown; the others were the gate's fix alone, fields that features
+  register, and step 8, 3 to 7). The checks here read the clone of apidiff first, so that they
+  see the fix, which is then apidiff's second PR (step 4).
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -263,8 +267,8 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
    against #101's branch for the classes it has, and against the Python core where that has
    them (names only).
    `ARCHITECTURE.md`, *Where the earlier code goes*, maps each function to its feature.
-   * **First, two PRs to the core. Proposed** (2026-12-08), from a read of `ApiDiff/`:
-     1. **The gate's fix**, a PR of its own once apidiff #1 is merged. When an extension reads
+   * **First, two PRs to the core**, from a read of `ApiDiff/` (2026-12-08):
+     1. **The gate's fix**, apidiff's second PR (*Decisions*, 2026-12-09). When an extension reads
         as empty on one side only, the fields it feeds are compared on neither, but `analyse`
         (`ApiDiff/Engine.lean`) leaves them in the other side's facts: of the fields one side
         read as empty, it strips from the other only those in `fields`, which by then lacks them
@@ -274,7 +278,8 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
         strips those the features declare. Its test hands `analyse` two `Side`s made by hand:
         no real environment reads the matchers as empty, since `Init` has matchers of its own.
         It is apidiff's first unit test, which `lake test` has no place for yet (step 8, 2).
-     2. **Fields that features register**, before deprecations' port or as its first commit.
+     2. **Fields that features register. Proposed** (2026-12-08), before deprecations' port or
+        as its first commit.
         `ARCHITECTURE.md`, *What a feature registers*, has each feature register its fields,
         with their empty values and the extensions they read, for the gate. The core built for
         names hard-codes them: names' facts in `Decl` and `declFacts`, the gate's extensions in
@@ -427,7 +432,7 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
    **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
    once 6 and 7 are done. Each is **Proposed** (2026-12-06) until Bryan or adomani agrees,
-   except where it cites *Decisions*. 1 and 2 are done; the others are not started.
+   except where it cites *Decisions*. 1, 2 and 9 are done; the others are not started.
    1. **The repository**, `leanprover-community/apidiff`, which Bryan makes, empty, and
       releases from (*Decisions*), with Bryan and adomani as its maintainers. **Done**
       (2026-12-06): Bryan made it, private for now, and its first commit, `368289f` on `main`,
@@ -540,19 +545,22 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
    8. **mathlib4 on it** is step 3: `run` with `cache` in `post_steps`, and `render` with
       mathlib-ci's `updateDeclsDiffSection.py` in the posting workflow, both pinned by commit to
       the same tag, which `update_dependencies.yml` moves (*Decisions*).
-   9. **This branch follows.** `leanRenderCheck.py`, `leanSidesCheck.py`, `leanEngineCheck.py`
-      and `repoProbe/` find the tool in a clone of apidiff, and `ARCHITECTURE.md` cites its
-      paths. Until then they read `.worktrees/api-tool`, the same code as apidiff's first
-      commit, and see no change made in apidiff, so this comes before the first PR that changes
-      what the tool does. The prototype, the evidence, the plan and these docs stay here
-      (*Decisions*).
-      `api-fingerprint/tool` stays on Bryan's fork, with the tool's history (*Decisions*); once
-      2 is done, its worktree can go, on Bryan's yes.
+   9. **This branch follows. Done** (2026-12-09; *Decisions*). `leanRenderCheck.py`,
+      `leanSidesCheck.py`, `leanEngineCheck.py` and `repoProbe/` find the tool in the clone of
+      apidiff beside this checkout, or in the package that `APIDIFF` names, as apidiff's
+      `README.md` does; `ARCHITECTURE.md` already cited its paths. On `f11f260` all three checks
+      pass: 334 of 334 renderings and 13 of 13 hostile deltas; the `small` sides with their
+      refusals; and the `small` engine's deltas, selected and every module. `toolchains.sh`
+      builds apidiff's first commit, `368289f`, by default, the package that probe 4 built.
+      `repoProbe/p3/`'s workflow is left as it ran. The prototype, the evidence, the plan and
+      these docs stay here (*Decisions*). `api-fingerprint/tool` stays on Bryan's fork, with
+      the tool's history (*Decisions*); its worktree, `.worktrees/api-tool`, can go, on Bryan's
+      yes.
 
 ## Open questions
 
 For Bryan:
-* **The move** (step 8), for Bryan and adomani: its proposals, 3 to 9, and what the end-to-end
+* **The move** (step 8), for Bryan and adomani: its proposals, 3 to 8, and what the end-to-end
   tests are to reach, and when (2). They settle the trust split (6 and 7), which two commits a
   PR compares (6), a default profile (5), the delta's schema (7) and probe 4's bridge (3).
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).

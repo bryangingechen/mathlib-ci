@@ -6,7 +6,7 @@ small projects built from source.
     leanSidesCheck.py recordings --wt WT --snap SNAP --work DIR [--download LABEL] [LABEL …]
 
 `FINDINGS.md`, *Reading both sides (step 2, commit 2)*: `apidiff index` and `apidiff run`'s selection,
-fetching, checking and the two imports, in `.worktrees/api-tool`'s `scripts/pr_summary/apidiff/`.
+fetching, checking and the two imports, in the clone of apidiff (`TOOL`).
 
 * **`small`** builds small Lake projects from source with the current toolchain, a base and a
   head that changes a docstring, drops a module and adds one, and runs `apidiff run --base-dir`
@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -41,7 +42,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TOOL = HERE.parents[1] / ".worktrees" / "api-tool" / "scripts" / "pr_summary" / "apidiff"
+# The tool: the clone of apidiff beside this checkout, `../apidiff`, or the package that APIDIFF
+# names, as in apidiff's `README.md`.
+TOOL = Path(os.environ.get("APIDIFF") or HERE.parents[2] / "apidiff").resolve()
 BIN = TOOL / ".lake" / "build" / "bin" / "apidiff"
 LABELS = ["45083", "46072", "44011", "45277", "45526", "46196"]
 

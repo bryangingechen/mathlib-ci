@@ -14,7 +14,7 @@ step is timed; the results go to DIR/summary.json and are printed.
    only the modules whose inputs differ; what Lake did is counted. A module that only the head
    has keeps its `.olean` in the copy, so the base's index lists it: the tool finds it on one side
    only after the imports, and reads both sides again (`Main.lean`, `late`).
-2. **The tool**: the apidiff package TOOL (`.worktrees/api-tool`'s by default), built from HEAD,
+2. **The tool**: the apidiff package TOOL (by default the clone `leanSidesCheck.py` finds), built from HEAD,
    so at its toolchain. Built in place: at another toolchain than TOOL's last build, pass a copy.
 3. **`apidiff run --base-dir DIR/base`** in HEAD, with the diff's paths from `git diff`, and its
    peak RSS from `wait4`. Then again with `--all-modules`, every declaration compared, whose delta
@@ -40,9 +40,9 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# The tool's worktree, as `leanSidesCheck.py` finds it. `run` needs nothing else from this
+# The tool's clone, as `leanSidesCheck.py` finds it. `run` needs nothing else from this
 # repository, so that it runs from a copy of this file alone, as on hosted runners.
-TOOL = HERE.parents[2] / ".worktrees" / "api-tool" / "scripts" / "pr_summary" / "apidiff"
+TOOL = Path(os.environ.get("APIDIFF") or HERE.parents[3] / "apidiff").resolve()
 
 failures: list[str] = []
 

@@ -6,9 +6,10 @@ source, the probed recordings, and #44270 on all of `Mathlib`.
     leanEngineCheck.py recordings --wt WT --snap SNAP --work DIR [--reuse] [LABEL …]
     leanEngineCheck.py pair44270 --wt WT --pair DIR --work DIR
 
-`FINDINGS.md`, *The engine, names and the delta (step 2, commit 3)*: `apidiff run`, in `.worktrees/api-tool`'s
-`scripts/pr_summary/apidiff/`, must write the delta that the Python of `.worktrees/api-core`
-(`python3 -m apidiff compare`) writes from dumps of the same two commits, given the diff's files.
+`FINDINGS.md`, *The engine, names and the delta (step 2, commit 3)*: `apidiff run`, in the clone
+of apidiff (`leanSidesCheck.py`'s `TOOL`), must write the delta that the Python of
+`.worktrees/api-core` (`python3 -m apidiff compare`) writes from dumps of the same two commits,
+given the diff's files.
 Each pair is run twice: comparing only the selected modules' declarations, as `run` does, and
 every module's (`--all-modules`). Both deltas must equal the Python's as JSON with keys in order,
 and as bytes.

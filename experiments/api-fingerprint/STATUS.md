@@ -12,9 +12,8 @@ only: when something changes, edit its line. The commits are the log.
   private for now. Its first PR, apidiff #1, the end-to-end tests, is merged, and its first
   tag, `v0.1.0`, is out (2026-12-09; `PLAN.md`, step 8, 2). mathlib-ci #99, #101 and #107 are
   closed (2026-12-06).
-* **The checks still read `.worktrees/api-tool`,** the same code as apidiff's first commit, and
-  see no change made in `../apidiff` until step 8, 9 points them there (`DEVELOPING.md`,
-  *Checks*).
+* **The checks read the clone of apidiff,** `../apidiff`, since 2026-12-09 (`PLAN.md`, step 8,
+  9), and the next work there is the gate's fix, apidiff's second PR (step 4).
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01),
   #46853 (2026-12-02), #46082 (2026-12-03), #46981 (2026-12-05) and #47077 (2026-12-07), all
   open PRs from forks; #46981 with the olean checker too, and #47077 with each part of its
@@ -36,8 +35,8 @@ Besides the open questions in `PLAN.md`:
   mathlib4 branch, with the 107 declarations it would flag fixed.
 * **kim-em's #83**, which `mt` on #99 would have replaced: whether to say on it that #99 is
   closed (2026-12-06).
-* **Branches that can go later**, each on Bryan's yes: `.worktrees/api-tool`, once the checks
-  use `../apidiff` (`PLAN.md`, step 8, 9), the branch staying on the fork; mathlib4's four
+* **Branches that can go later**, each on Bryan's yes: `.worktrees/api-tool`, now that the
+  checks use `../apidiff` (`PLAN.md`, step 8, 9), the branch staying on the fork; mathlib4's four
   dry-run branches, which #45710's description links; `condExpL1_congr_ae-hm-once` on Bryan's
   fork of mathlib4, now that #47078 is merged; apidiff's `end-to-end-tests`, now that #1 is
   merged.

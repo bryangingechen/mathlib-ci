@@ -5,14 +5,17 @@
 #
 #   toolchains.sh WORK [--patch] [--rev REV] TOOLCHAIN…     e.g. toolchains.sh /tmp/p4 v4.29.0
 #
-# REV is a commit of `api-fingerprint/tool`, 319518b by default, read from `.worktrees/api-tool`.
+# REV is a commit of apidiff, read from the clone beside this checkout or the one APIDIFF names:
+# 368289f by default, its first commit, the package as at `api-fingerprint/tool`'s 319518b, which
+# probe 4 built.
 # Each toolchain's logs go to WORK/TOOLCHAIN.build.log and .test.log, and a line to
 # WORK/summary.txt. The binaries stay in WORK/TOOLCHAIN/.lake/build/bin/.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../../.." && pwd)
+APIDIFF=${APIDIFF:-$REPO/../apidiff}
 W=$1; shift
-PATCH=0; REV=319518b
+PATCH=0; REV=368289f
 while [ $# -gt 0 ]; do
   case $1 in
     --patch) PATCH=1; shift ;;
@@ -21,9 +24,9 @@ while [ $# -gt 0 ]; do
   esac
 done
 mkdir -p "$W/src"
-git -C "$REPO/.worktrees/api-tool" archive "$REV" scripts/pr_summary/apidiff | tar -x -C "$W/src"
+git -C "$APIDIFF" archive "$REV" | tar -x -C "$W/src"
 for t in "$@"; do
-  d=$W/$t; rm -rf "$d"; cp -R "$W/src/scripts/pr_summary/apidiff" "$d"
+  d=$W/$t; rm -rf "$d"; cp -R "$W/src" "$d"
   echo "leanprover/lean4:$t" > "$d/lean-toolchain"
   [ $PATCH = 1 ] && python3 "$HERE/bridges.py" "$d"
   start=$(date +%s)

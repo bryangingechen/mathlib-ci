@@ -3,9 +3,9 @@
 
     leanRenderCheck.py [--bin BIN] [--large FILE …] [--write-tests DIR] [--diff] [LABEL …]
 
-`FINDINGS.md`, *The renderer, in the package (step 2, commit 1)*: `apidiff-render`, in `.worktrees/api-tool`'s
-`scripts/pr_summary/apidiff/`, must write the bytes that the Python of `.worktrees/api-core`
-writes from the same delta.
+`FINDINGS.md`, *The renderer, in the package (step 2, commit 1)*: `apidiff-render`, in the clone
+of apidiff (`TOOL`), must write the bytes that the Python of `.worktrees/api-core` writes from the
+same delta.
 
 * **The recordings' deltas** are the Python engine's, at names' fields, written as `apidiff
   compare` prints them (`renderPortCheck.py`'s `rework`, short of rendering).
@@ -24,9 +24,9 @@ linked, and with three items a class. The recordings link into their own PR or c
 purpose, for a delta that the PR's CI job wrote: titles and the shape escaped, control characters
 inert in text, malformed JSON and deltas refused with a message.
 
-`--write-tests DIR` writes the small cases with the Python's renderings, in `render-test`'s
-variants, for `lake test` (`test/render/` in the package), and the hostile ones with the Lean
-renderer's. Exits 1 if anything differs.
+`--write-tests DIR` writes the small cases with the Python's renderings, in the variants of
+apidiff's `ApiDiffTest/Render.lean`, for `lake test` (`test/render/` there), and the hostile ones
+with the Lean renderer's. Exits 1 if anything differs.
 """
 from __future__ import annotations
 
@@ -34,6 +34,7 @@ import copy
 import dataclasses
 import difflib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -53,18 +54,20 @@ from apidiff.render.styles import Layout  # noqa: E402
 from apidiff.render.text import render_text  # noqa: E402
 from apidiff.render.view import View  # noqa: E402
 
-TOOL = HERE.parents[1] / ".worktrees" / "api-tool" / "scripts" / "pr_summary" / "apidiff"
+# The tool: the clone of apidiff beside this checkout, `../apidiff`, or the package that APIDIFF
+# names, as in apidiff's `README.md`.
+TOOL = Path(os.environ.get("APIDIFF") or HERE.parents[2] / "apidiff").resolve()
 BIN = TOOL / ".lake" / "build" / "bin" / "apidiff-render"
 REPO = RP.REPO
 LAYOUT = Layout.from_profile(RP.PROFILE.render)
-# `render-test`'s commits and PR (`RenderTest.lean`).
+# The test cases' commits and PR (`ApiDiffTest/Render.lean`).
 HEAD = "0123456789abcdef0123456789abcdef01234567"
 BASE = "fedcba9876543210fedcba9876543210fedcba98"
 
 
 def variants(sha: str, pr: int | None, base: str | None, commit: bool):
     """(name, the Lean renderer's options, the Python's rendering). With `commit` false there is
-    no commit variant, as for `render-test`, whose cases are not commits."""
+    no commit variant, as for the recordings that are PRs."""
     pr = pr or 1
     base = base or BASE
     links = ["--sha", sha, "--pr", str(pr), "--base-sha", base]
@@ -374,7 +377,7 @@ def check_hostile(tmp: Path) -> int:
 
 
 def write_tests(dest: Path, cases: list[tuple[str, str]]) -> None:
-    """The small cases with the Python's renderings as `render-test` names them, and the
+    """The small cases with the Python's renderings as `ApiDiffTest/Render.lean` names them, and the
     hostile ones with the Lean renderer's."""
     dest.mkdir(parents=True, exist_ok=True)
     for name, text in cases:
