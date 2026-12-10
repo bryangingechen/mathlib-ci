@@ -162,6 +162,10 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   fix" of four next steps shown; the others were the gate's fix alone, fields that features
   register, and step 8, 3 to 7). The checks here read the clone of apidiff first, so that they
   see the fix, which is then apidiff's second PR (step 4).
+* **apidiff's comments and `README.md` are rewritten to follow *Write plainly*, in a PR of
+  their own** (2026-12-10, after Bryan merged apidiff #2 with its comments rewritten: "I've
+  merged #2, let's start that PR"). The rules are in `.claude/CLAUDE.md`. The PR changes no
+  code (step 8, 10).
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -186,7 +190,7 @@ port. Where a choice there is still for Bryan to confirm, it is under *Open ques
 
 ## The steps
 
-As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
+As of 2026-12-10. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
 0. **The renderer's cost in the posting workflow. Done** (2026-11-28; FINDINGS.md, *The
    renderer's cost on hosted runners (step 0)*). The Lean renderer writes the Python's bytes. On
@@ -268,9 +272,9 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
    them (names only).
    `ARCHITECTURE.md`, *Where the earlier code goes*, maps each function to its feature.
    * **First, two PRs to the core**, from a read of `ApiDiff/` (2026-12-08):
-     1. **The gate's fix**, apidiff's second PR (*Decisions*, 2026-12-09). **Open** as
-        apidiff #2 (2026-12-10), from its branch `gate-fix`, at `215c9a2`. The evidence is in
-        FINDINGS.md, *The gate's fix (step 4, the core's first PR)*.
+     1. **The gate's fix**, apidiff's second PR (*Decisions*, 2026-12-09). **Merged** as
+        apidiff #2, `57b17a6` (2026-12-10). The evidence is in FINDINGS.md, *The gate's fix
+        (step 4, the core's first PR)*.
         * **The bug.** `analyse` (`ApiDiff/Engine.lean`) stops comparing a field when the
           extension behind it has no entries on the base or on the head. It cleared that field
           only on the side where the extension was empty. The Python core clears it on both
@@ -557,6 +561,10 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
       these docs stay here (*Decisions*). `api-fingerprint/tool` stays on Bryan's fork, with
       the tool's history (*Decisions*); its worktree, `.worktrees/api-tool`, can go, on Bryan's
       yes.
+   10. **Its comments in plain sentences** (*Decisions*, 2026-12-10). **Started** on apidiff's
+       branch `plain-comments`, from `main` at `57b17a6`. The PR rewrites the comments of every
+       Lean file, `README.md` and the tests' notes to follow *Write plainly*
+       (`.claude/CLAUDE.md`). It changes no code and no output.
 
 ## Open questions
 

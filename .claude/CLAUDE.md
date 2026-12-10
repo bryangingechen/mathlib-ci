@@ -37,8 +37,8 @@ says otherwise.
 ## Write plainly
 
 Bryan asked for this (2026-12-10), after finding the comments and the description of apidiff #2
-hard to read. Bryan named the first two patterns below. The other four are **proposed**: they
-are Claude's diagnosis of the same text, and Bryan has not agreed to them yet.
+hard to read. Bryan named the first two patterns below. The other four came from Claude's read
+of the same text, and Bryan agreed to them the same day ("Yes, these rules seem better").
 
 These rules cover everything written in either repository: comments, docs, commit messages and
 PR descriptions. Most of the existing text breaks them, including the rest of this file, so do
