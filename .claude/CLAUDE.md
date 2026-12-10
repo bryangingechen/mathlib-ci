@@ -34,6 +34,44 @@ says otherwise.
   prefix and then what is now true. The body gives the evidence: commits, PRs and numbers. It
   ends with the Co-Authored-By trailer.
 
+## Write plainly
+
+Bryan asked for this (2026-12-10), after finding the comments and the description of apidiff #2
+hard to read. Bryan named the first two patterns below. The other four are **proposed**: they
+are Claude's diagnosis of the same text, and Bryan has not agreed to them yet.
+
+These rules cover everything written in either repository: comments, docs, commit messages and
+PR descriptions. Most of the existing text breaks them, including the rest of this file, so do
+not copy its style. When you edit a passage, rewrite it to follow them.
+
+* **Say who does what.** Make the subject a person, the tool or a function, and give it an
+  active verb: "`gate` clears the field", "run `lake test`". Data does not act. A field, a
+  side, a file or a test case does not "read", "reach", "feed", "say" or "lack" anything.
+  * Before: "A field one side reads as empty is left out of both sides' facts."
+  * After: "If an extension has no entries on one side, `gate` clears its fields on both
+    sides."
+* **Make one claim in each sentence.** State the rule first. Give the reason, the exception and
+  the comparison their own sentences. Split a sentence that has two relative clauses or a
+  semicolon. Put parallel cases in a list.
+  * Before: "A field that a feature declares and that is not compared is left out on both
+    sides, so that no step sees it on one side only; a location field, which no feature
+    declares, on the side that read it as empty."
+  * After: "`gate` clears a field that is not compared on both sides, so that no step finds a
+    value on one side only. The line number is never compared. `gate` clears it only on a side
+    whose declaration ranges are empty."
+* **Write out every clause.** Do not drop a verb or a noun and leave the reader to carry it
+  over from the clause before. Three examples of what not to write: "a location field, on its
+  own side"; "where the head's did"; "lists so the three lemmas".
+* **Name the thing.** Do not put a "what …" clause where a noun belongs.
+  * Before: "for what no project built from source reaches"
+  * After: "for inputs that the end-to-end cases cannot produce"
+* **Use plain words, and explain a project term where you use it.** "Side", "facts", "the
+  gate", "noise", "realised on demand" and "reads as empty" mean something only to a reader of
+  `ARCHITECTURE.md`. Say "the base or the head", "a name that Lean generates on demand, such
+  as `foo.eq_1`" and "the extension has no entries".
+* **Put the point first.** A PR description opens with what was wrong and what a user saw. A
+  docstring opens with what the function does. How it works comes after.
+
 ## Keep the API-fingerprint docs tidy
 
 Bryan asked for these rules (2026-12-02), after the docs in `experiments/api-fingerprint/` had
