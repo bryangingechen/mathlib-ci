@@ -14,7 +14,7 @@ only: when something changes, edit its line. The commits are the log.
   closed (2026-12-06).
 * **The checks read the clone of apidiff,** `../apidiff`, since 2026-12-09 (`PLAN.md`, step 8,
   9). The gate's fix, apidiff #2, is merged (2026-12-10; step 4). The rewrite of apidiff's
-  comments is started (step 8, 10).
+  comments is open as apidiff #3 (2026-12-10; step 8, 10).
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01),
   #46853 (2026-12-02), #46082 (2026-12-03), #46981 (2026-12-05) and #47077 (2026-12-07), all
   open PRs from forks; #46981 with the olean checker too, and #47077 with each part of its
@@ -23,6 +23,8 @@ only: when something changes, edit its line. The commits are the log.
 ## Waiting on Bryan
 
 Besides the open questions in `PLAN.md`:
+* **A review of apidiff #3**, the rewrite of the comments (`PLAN.md`, step 8, 10), and its
+  merge.
 * **Posting #46828's, #46853's and #47077's reports** on their PRs. On each a reviewer asked
   for one (the prototype's on #46828, the new diff on #46853 and #47077); none is posted.
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
@@ -86,7 +88,7 @@ In apidiff (`leanprover-community/apidiff`, private for now; Bryan's clone is `.
 * `end-to-end-tests` (`46e7062`) and `gate-fix` (`215c9a2`) are the branches of #1 and #2. Both
   are merged, and neither is deleted.
 * `plain-comments`, from `main`, holds the rewrite of the comments (`PLAN.md`, step 8, 10). It
-  is local, with no PR yet.
+  is pushed, and open as apidiff #3 (2026-12-10).
 
 In mathlib4 (Bryan's `../mathlib4`): `fix-add-deprecations` (above), in
 `../mathlib4/.worktrees/fix-add-deprecations`; the dry-run branches `ci-api-dump-2a-dry-run`,
