@@ -109,8 +109,8 @@ it is versioned.
   files of the selected modules passed to `importModules` as `arts`. Both at the private level,
   which gives each constant's kind as declared (the public `.olean` exports a theorem as an
   axiom), and with `loadExts := false`, so that no extension's import hook runs over the base's
-  entries with the head's code. A feature loads only the extensions it reads, as names loads
-  the matchers for `rs`. Each side is read straight after its own import: read after the base
+  entries with the head's code. A feature loads only the extensions it reads, through the
+  `load` that it registers for each (`Ext`), as names loads the matchers for `rs`. Each side is read straight after its own import: read after the base
   view's import, the head's pages had been paged out, and its read took 37 s against under 1 s.
 * **Which declarations count** is the dumper's rule: reasonable (`isReasonable`) and under the
   profile's roots. Names are strings, as `Name.toString` writes them, and are sorted as
@@ -138,12 +138,21 @@ the other features fill in.
 
 ### What it works on
 
-* **Each side's facts**, read from the environment: kind from the `ConstantInfo`, module from
-  the module index, line from `findDeclarationRanges?`, and the rest as each feature needs.
-  The values keep Lean's types, as statements will need for its terms.
-* **Fields** name those facts (`k`, `m`, `l`, `rs`, …), as the dump's keys did. The delta lists
-  the fields compared, the coverage reads them, and a gate leaves a field out when an extension
-  it reads is empty on either side, as the dumper did after a toolchain bump.
+* **Each side's facts**, which `Side.read` reads from the environment: the kind from the
+  `ConstantInfo`, the module from the module index, the line from `findDeclarationRanges?`,
+  and whether the name is reserved, from `isReservedName`. It keeps them in a `Decl` for each
+  compared declaration. The other features' facts are to keep their own Lean types, as
+  statements will need for its terms. Where a feature keeps them is decided with deprecations'
+  port (`PLAN.md`, step 4).
+* **Fields.** A feature registers each fact as a `Field` (`ApiDiff/Sides.lean`): its key, such
+  as `k`, `m`, `rs` or `l`, as the dump's keys were; the extensions it depends on; whether it is
+  a location; and how to compare it, clear it and print it. `Field` takes the type of the record
+  that the fact is kept in. The core keeps facts only in `Decl` so far, so every field is a
+  `Field Decl`. One feature registers each extension as an `Ext`, with how to load it and count
+  its entries, and a field of any feature can depend on it. `gate` compares a field only if
+  each extension it depends on has entries on both sides. Otherwise `gate` clears the field on
+  both sides, as the dumper left a field out after a toolchain bump. The delta lists the fields
+  compared, and `analyse` works out the coverage from them.
 * **The pool.** The removed and added declarations, and the removed and added modules, that no
   step has explained yet. A step that explains a name claims it: the name leaves the pool, and
   the step is recorded.
@@ -206,7 +215,8 @@ the other features fill in.
 
 | kind | what it is |
 |---|---|
-| field | its key, its empty value, and the extensions it reads, for the gate |
+| field | its key; the extensions it depends on, for the gate; whether it is a location; how to compare it, clear it to its empty value, and print it for `explain` (**built**) |
+| extension | its name, and how to load it and count its entries (**built**) |
 | class | its key; its headings, including the one used when a field it needs is not compared; count words; shape component; fold key; section style |
 | claimer | claims names in a slot, and makes links and items |
 | hook | an extension point the feature owns, which others plug into |

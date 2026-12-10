@@ -296,13 +296,38 @@ As of 2026-12-10. Each step's evidence is in FINDINGS.md, *Phase 3*.
           `Side`s by hand. The end-to-end cases cannot reach the bug, because `Init` has
           matchers of its own.
      2. **Fields that features register**, apidiff's next PR (*Decisions*, 2026-12-10), before
-        deprecations' port. Not started.
-        `ARCHITECTURE.md`, *What a feature registers*, has each feature register its fields,
-        with their empty values and the extensions they read, for the gate. The core built for
-        names hard-codes them: names' facts in `Decl` and `declFacts`, the gate's extensions in
-        `fedBy` (`ApiDiff/Sides.lean`), and names' three fields in `Run.same`. Deprecations,
-        the first feature with facts of its own (`dep`), needs them registered, and how a
-        feature's facts keep Lean's types is settled there.
+        deprecations' port. **Built** on apidiff's branch `registered-fields`, as `066b5ff`
+        (2026-12-10). Not pushed.
+        * **The problem.** The core named the names feature's fields itself, in `fedBy`,
+          `Run.same`, `Decl.without`, `explain`, and the warning for an extension with no
+          entries. A feature with facts of its own, such as deprecations' `dep`, could take
+          part in none of them.
+        * **The change.** Each feature registers its facts as `Field`s and its extensions as
+          `Ext`s (`ARCHITECTURE.md`, *What a feature registers*). The places above use the
+          registrations. `checkFeatures` also fails if two features declare one extension, or
+          if a field depends on an extension that no feature declares. `Run.same` compares
+          only the fields that `gate` compares.
+        * **The checks.** The output does not change. `lake test` passes, and so do
+          `leanEngineCheck.py small` and `leanSidesCheck.py small`. Eleven new unit checks use
+          four small features of their own. Eight edits that broke the engine each made at
+          least one of them fail. A second reader compared the new comments with the code; its
+          findings are fixed in the commit.
+        * **Where a feature keeps facts of its own type. Proposed** (2026-12-10), for
+          deprecations' port. `Field` takes the type of the record that the fact is kept in.
+          The `Side` keeps facts only in `Decl`, one for each compared declaration, so every
+          field is a `Field Decl` so far.
+          Deprecations' record would be like `{dep : Option DeprecationEntry}`. There are two
+          ways to keep it:
+          1. **Recommended:** the `Side` keeps it beside the `Decl`, as Lean's `Dynamic`, a
+             value tagged with its type. The feature turns each of its fields into a field over
+             `Decl`. Then `gate`, `Run.same`, `Side.lookup` and `explain` cover the new facts
+             with no change, and the unit tests still build both sides by hand. The cost: the
+             record derives `TypeName`, and each read is a cast that Lean checks at run time.
+             Both work at v4.37.0-rc2 and at v4.28.0 (tried on a record holding a
+             `DeprecationEntry`).
+          2. The feature keeps two tables of its own type, for the base and the head, and reads
+             them after `gate`. No cast is needed. But the engine needs a new interface, through
+             which `Run.same` and `explain` reach the tables, and a phase that reads them.
    * **Deprecations, then renames** (*Decisions*, 2026-12-03). The port first, checked against
      the prototype as the others are. Then, in a PR of its own, since it changes the output, a
      deprecation that is a plain rename reads as one: *renamed*, "`old` → `new`", in place of
@@ -583,6 +608,8 @@ As of 2026-12-10. Each step's evidence is in FINDINGS.md, *Phase 3*.
 ## Open questions
 
 For Bryan:
+* **Where a feature keeps facts of its own type** (step 4, 2's proposal), before deprecations'
+  port.
 * **The move** (step 8), for Bryan and adomani: its proposals, 3 to 8, and what the end-to-end
   tests are to reach, and when (2). They settle the trust split (6 and 7), which two commits a
   PR compares (6), a default profile (5), the delta's schema (7) and probe 4's bridge (3).
