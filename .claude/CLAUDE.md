@@ -137,3 +137,8 @@ there (`PLAN.md`, *Decisions*, 2026-12-06). Bryan agreed these rules (2026-12-06
   `lean-toolchain` (its `README.md`). Say in the message if it was not run.
 * **apidiff's only docs are its `README.md` and the code's comments.** Plans, decisions,
   evidence and status go in this repository's docs, by the rules above.
+* **apidiff's comments describe the code as it is.** Do not refer to the Python prototype or
+  to the port, and do not say who decided something or when. Bryan asked for the references
+  to the prototype to go (2026-12-10: "I don't think there's much value to keeping those
+  references; let's drop them"). A comment can still name Python's standard library where it
+  defines what a function does, as for `pySpace`.

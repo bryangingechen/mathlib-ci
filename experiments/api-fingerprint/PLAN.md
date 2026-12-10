@@ -166,6 +166,10 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   their own** (2026-12-10, after Bryan merged apidiff #2 with its comments rewritten: "I've
   merged #2, let's start that PR"). The rules are in `.claude/CLAUDE.md`. The PR changes no
   code (step 8, 10).
+* **apidiff's comments do not refer to the Python prototype** (2026-12-10: "I don't think
+  there's much value to keeping those references; let's drop them"). They mentioned it 28
+  times, in 13 files, and apidiff #3 removes them all. A comment can still name Python's
+  standard library where it defines what a function does, as for `pySpace` (step 8, 10).
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
 * **The comment ships behind a label and always exits 0.** Which findings are trustworthy
@@ -565,7 +569,8 @@ As of 2026-12-10. Each step's evidence is in FINDINGS.md, *Phase 3*.
        (2026-12-10), from its branch `plain-comments`. The PR rewrites 287 of the 352 comments
        in the Lean files, `README.md`, the notes under `test/`, and the comments of the TOML and
        YAML files, to follow *Write plainly* (`.claude/CLAUDE.md`). `README.md` now starts with
-       what apidiff does and how to try it. The PR changes no code and no output: each Lean
+       what apidiff does and how to try it. The PR also removes the comments' references to the
+       Python prototype (*Decisions*, 2026-12-10). It changes no code and no output: each Lean
        file is the same on `main` and on the branch once its comments are removed, and
        `lake test` passes.
 
@@ -576,11 +581,6 @@ For Bryan:
   tests are to reach, and when (2). They settle the trust split (6 and 7), which two commits a
   PR compares (6), a default profile (5), the delta's schema (7) and probe 4's bridge (3).
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
-* **Whether apidiff's comments keep their references to the Python prototype** (step 8, 10).
-  They mention it 28 times, in 13 files, as in "a port of `core/delta.py` from the Python
-  prototype". The prototype is not in apidiff, and Bryan wanted apidiff to start "without too
-  many logs / references to the history" (*Decisions*, 2026-12-06). apidiff #3 keeps the
-  references and makes them consistent. It can take them out.
 * **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
   would take them in; and whether it lands before the hasher's choices are gone over, since it
   makes none of them.
