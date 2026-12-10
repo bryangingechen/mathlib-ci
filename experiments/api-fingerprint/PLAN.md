@@ -182,7 +182,7 @@ port. Where a choice there is still for Bryan to confirm, it is under *Open ques
 
 ## The steps
 
-As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
+As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
 0. **The renderer's cost in the posting workflow. Done** (2026-11-28; FINDINGS.md, *The
    renderer's cost on hosted runners (step 0)*). The Lean renderer writes the Python's bytes. On
@@ -217,8 +217,8 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
    **Its PR to mathlib-ci, for local runs**, before any wiring (*Decisions*, 2026-12-03):
    **mathlib-ci #107**, opened as a draft on 2026-12-03 from `api-fingerprint/tool`, and closed
-   on 2026-12-06 with the move. Its content is apidiff's first commit (step 8, 1), and will be
-   its first tag (step 8, 2). It carries the tool with:
+   on 2026-12-06 with the move. Its content is apidiff's first commit (step 8, 1), and is in
+   its first tag, `v0.1.0` (step 8, 2). It carries the tool with:
    * **the base without an index:** `apidiff run --base-commit REV` gets the base itself, by
      step 1's route, from the base's source in git, without switching the checkout. On
      #46853 the index it makes, its selection and its delta are those of the base's own build;
@@ -368,7 +368,7 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
      statement, with instance synthesis under a heartbeat limit; the P1 checker graded #45526's
      388 statements in 7.9–13.6 s on hosted runners.
 8. **A repository of its own, with GitHub actions. Decided** (2026-12-06, *Decisions*);
-   **started:** its first commit is pushed (1). The package leaves mathlib-ci with its
+   **started:** its first tag, `v0.1.0`, is out (2). The package leaves mathlib-ci with its
    tests and its scheduled build, and the renderer's release (step 0) goes with it. Its history
    stays on Bryan's fork. Two actions serve any Lean project on GitHub. **`run`**, in the
    project's CI job after its build, builds the tool at the project's toolchain, writes the
@@ -422,8 +422,7 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
    **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
    once 6 and 7 are done. Each is **Proposed** (2026-12-06) until Bryan or adomani agrees,
-   except where it cites *Decisions*. 1 is done; 2 is built, in apidiff #1; the others are
-   not started.
+   except where it cites *Decisions*. 1 and 2 are done; the others are not started.
    1. **The repository**, `leanprover-community/apidiff`, which Bryan makes, empty, and
       releases from (*Decisions*), with Bryan and adomani as its maintainers. **Done**
       (2026-12-06): Bryan made it, private for now, and its first commit, `368289f` on `main`,
@@ -434,17 +433,17 @@ As of 2026-12-06. Each step's evidence is in FINDINGS.md, *Phase 3*.
       repository. It builds in 9 s at v4.37.0-rc2 and passes `lake test`, 72 renderings, on the
       laptop and in its CI (run 47685742406, 59 s in all).
    2. **Its end-to-end tests, and its first tag, for local runs** (*Decisions*, 2026-12-03
-      and 2026-12-06). **Built** (2026-12-06) on apidiff's branch `end-to-end-tests`, one
-      commit, `46e7062`: **apidiff #1**, opened 2026-12-06, whose CI passes (FINDINGS.md,
-      *apidiff's end-to-end tests (step 8, 2)*).
-      apidiff's first PR: `lake test` runs `apidiff-test`, in Lean, which renders `test/render/`
-      as `render-test` did and runs `apidiff` on five cases in `test/run/`. They are
-      `leanEngineCheck.py small`'s two projects, which reach every class names has, with the
-      Python core's delta, byte for byte, as the expected output, and the selections and
-      explanations; and `leanSidesCheck.py small`'s three, with their selections and refusals.
-      The projects are committed as files, where the scripts write them from templates. Each
-      feature's PR then adds its own cases (*Decisions*). The checks themselves stay here (9).
-      Once it merges, the first tag, `v0.1.0`, holds #107's content and the tests.
+      and 2026-12-06). **Done** (2026-12-09): **apidiff #1**, built on the branch
+      `end-to-end-tests` as `46e7062` (FINDINGS.md, *apidiff's end-to-end tests (step 8, 2)*),
+      squash-merged on Bryan's yes as `f11f260`, the same tree, whose CI on `main` passes (run
+      48474114773). `v0.1.0`, the first tag, is at `f11f260`: #107's content and the tests.
+      `lake test` runs `apidiff-test`, in Lean, which renders `test/render/` as `render-test`
+      did and runs `apidiff` on five cases in `test/run/`. They are `leanEngineCheck.py small`'s
+      two projects, which reach every class names has, with the Python core's delta, byte for
+      byte, as the expected output, and the selections and explanations; and `leanSidesCheck.py
+      small`'s three, with their selections and refusals. The projects are committed as files,
+      where the scripts write them from templates. Each feature's PR then adds its own cases
+      (*Decisions*). The checks themselves stay here (9).
    3. **Older toolchains:** probe 4's two rewrites and its bridge. The CI builds the tool at
       v4.28.0 and v4.33.0 beside master's toolchain, and runs the end-to-end tests at each,
       where the names cases need expected deltas of their own: v4.33.0-rc2 makes one more name

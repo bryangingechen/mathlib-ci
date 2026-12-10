@@ -5,13 +5,13 @@ person's own machine is in their untracked `CLAUDE.local.md` (`.claude/CLAUDE.md
 and the state of each of its steps are in `PLAN.md`, not here. This file holds the present
 only: when something changes, edit its line. The commits are the log.
 
-## Now (2026-12-06)
+## Now (2026-12-09)
 
 * **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built. Step 8's four probes
   are done, and the tool is now in a repository of its own, `leanprover-community/apidiff`,
-  private for now: its first commit is pushed and passes its CI (`PLAN.md`, step 8, 1).
-  mathlib-ci #99, #101 and #107 are closed (2026-12-06). Step 8, 2, apidiff's first PR, its
-  end-to-end tests, is apidiff #1, opened 2026-12-06; its CI passes.
+  private for now. Its first PR, apidiff #1, the end-to-end tests, is merged, and its first
+  tag, `v0.1.0`, is out (2026-12-09; `PLAN.md`, step 8, 2). mathlib-ci #99, #101 and #107 are
+  closed (2026-12-06).
 * **The checks still read `.worktrees/api-tool`,** the same code as apidiff's first commit, and
   see no change made in `../apidiff` until step 8, 9 points them there (`DEVELOPING.md`,
   *Checks*).
@@ -23,8 +23,6 @@ only: when something changes, edit its line. The commits are the log.
 ## Waiting on Bryan
 
 Besides the open questions in `PLAN.md`:
-* **apidiff #1**, the end-to-end tests (`PLAN.md`, step 8, 2): a review and the merge, then
-  the tag `v0.1.0`.
 * **Posting #46828's, #46853's and #47077's reports** on their PRs. On each a reviewer asked
   for one (the prototype's on #46828, the new diff on #46853 and #47077); none is posted.
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
@@ -41,7 +39,8 @@ Besides the open questions in `PLAN.md`:
 * **Branches that can go later**, each on Bryan's yes: `.worktrees/api-tool`, once the checks
   use `../apidiff` (`PLAN.md`, step 8, 9), the branch staying on the fork; mathlib4's four
   dry-run branches, which #45710's description links; `condExpL1_congr_ae-hm-once` on Bryan's
-  fork of mathlib4, now that #47078 is merged.
+  fork of mathlib4, now that #47078 is merged; apidiff's `end-to-end-tests`, now that #1 is
+  merged.
 * **`fix-add-deprecations`** (mathlib4, local, `7dee693956d`, rebased 2026-11-18): fixes to
   `add_deprecations.sh` from #45735. A read of the diff, then the push and the PR, whose title
   and body are in `../mathlib4/HANDOFF-add-deprecations.md`. A reviewer asked on #45788
@@ -82,8 +81,8 @@ holds those seven and `master`, and mathlib-ci only the three timing branches.
 `.worktrees/fix-related-prs-empty-graphql` is not this work's.
 
 In apidiff (`leanprover-community/apidiff`, private for now; Bryan's clone is `../apidiff`):
-`main`, its one commit `368289f`, pushed 2026-12-06; `end-to-end-tests`, one commit from it,
-`46e7062`, pushed 2026-12-06: apidiff #1, for step 8, 2.
+`main`, at `f11f260`, apidiff #1 squash-merged on its first commit `368289f` (2026-12-09), and
+tagged `v0.1.0`; `end-to-end-tests`, `46e7062`, #1's branch, merged and not deleted.
 
 In mathlib4 (Bryan's `../mathlib4`): `fix-add-deprecations` (above), in
 `../mathlib4/.worktrees/fix-add-deprecations`; the dry-run branches `ci-api-dump-2a-dry-run`,
