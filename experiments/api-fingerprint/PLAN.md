@@ -200,8 +200,9 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
    differs from the head's is fetched and its hashes compared. On a PR that rebuilds everything
    that is up to 426 MB, which took 34–48 s to fetch and unpack on hosted runners (P4). The
    tool has done it on the laptop only (FINDINGS.md, *The base without an index (step 2, its
-   PR)*); its time on hosted runners comes with step 3. An index for each master commit would
-   spare fetching the archives whose files turn out the same, and is in `IDEAS.md`.
+   PR)*), and no end-to-end test runs it yet (step 8, 2); its time on hosted runners comes with
+   step 3. An index for each master commit would spare fetching the archives whose files turn
+   out the same, and is in `IDEAS.md`.
 
    CI builds only the last commit of a bors batch, so a merge base inside a batch has no
    archives, as it has no dump today (#45354).
@@ -243,8 +244,9 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
 3. **The wiring**, the first visible step. Not started. mathlib4's `post_steps` runs the tool
    through its `run` action (step 8, 6) after the head's `cache get`, and the posting workflow
    renders the new comment through its `render` action (step 8, 7) when the label is set, and
-   always exits 0. It gets the base as step 1 says. It times the tool on hosted runners. The
-   weekly build at mathlib4 master's toolchain is the tool's repository's (step 8, 1).
+   always exits 0. It gets the base as step 1 says, which the end-to-end tests are to reach
+   first (step 8, 2). It times the tool on hosted runners. The weekly build at mathlib4
+   master's toolchain is the tool's repository's (step 8, 1).
 
    **Proposed** (2026-12-03, from Bryan's question whether the tool could replace the
    Lean-aware diff's backend with nothing visible changed): a first wiring PR that changes
@@ -271,6 +273,7 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
         counts every reserved name as changed, and `explain` gives the base's `rs`. The fix
         strips those the features declare. Its test hands `analyse` two `Side`s made by hand:
         no real environment reads the matchers as empty, since `Init` has matchers of its own.
+        It is apidiff's first unit test, which `lake test` has no place for yet (step 8, 2).
      2. **Fields that features register**, before deprecations' port or as its first commit.
         `ARCHITECTURE.md`, *What a feature registers*, has each feature register its fields,
         with their empty values and the extensions they read, for the gate. The core built for
@@ -308,8 +311,9 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
        prototype's hashes, which erase binder names, put all of #46082's 114 at T1 or T1s.
    * **Translations** read Mathlib's and Batteries' own extensions (`x`, and `al` for
      deprecations), which need their types. How that code joins the tool's process is designed
-     with this PR. The guard by type (FINDINGS.md, *The guard (P5)*) decides whether the base's
-     entries are decoded or compared as bytes.
+     with this PR, and so is how its cases get those extensions (step 8, 2). The guard by type
+     (FINDINGS.md, *The guard (P5)*) decides whether the base's entries are decoded or compared
+     as bytes.
    * **Statements** is where the P1 checker's code lands (`oleanProbe/OleanCheck.lean`),
      reporting its facts about each part. **Its PR waits** on going over the hasher's choices
      (*Open questions*). A statement or body that mentions a constant the PR renamed names, on
@@ -345,7 +349,8 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
    differs, in an encoding both versions read; the head grades those as for any PR. A case to
    try it on: #46167, on mathlib4's `bump/v4.37.0`, whose 31 touched modules had one body
    moved by the new Lean and 53 auxiliary declarations realised; what a bump changes across all
-   of `Mathlib` is not measured. Until then a bump PR gets today's names diff.
+   of `Mathlib` is not measured. Until then a bump PR gets today's names diff. Its end-to-end
+   case needs a base built at another toolchain, which the tests cannot build yet (step 8, 2).
    A dependency bump (Batteries, Aesop, …) stops a run too, since the index lists only the
    project's own modules (`ARCHITECTURE.md`, *Reading both sides*). No step covers it yet.
 7. **Later: statements graded by implication.** Not planned; after the statements feature.
@@ -444,9 +449,48 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
       small`'s three, with their selections and refusals. The projects are committed as files,
       where the scripts write them from templates. Each feature's PR then adds its own cases
       (*Decisions*). The checks themselves stay here (9).
+
+      **What the tests do not reach yet. Proposed** (2026-12-09), from a read of #1 before its
+      merge, which Bryan asked to have in the plan ("let's update PLAN.md with the ideas there
+      as well"). A case's layout takes each of these: a base and a head project, the projects
+      they require beside them, and `case.toml`, which refuses a key it does not know. So each
+      is a new key and a change to `ApiDiffTest/Run.lean`, made with the step that needs it:
+      * **The base from a commit or an index, before step 3.** Every case runs with `--base-dir
+        ../base`, which `run` takes over `--base-commit`. So neither the README's run on one's
+        own branch nor the wiring's route (step 1) is tested, and `--base-index` is never run;
+        `--base-commit` is checked only by hand, on #46853 and #46277 against their bases' own
+        builds (DEVELOPING.md, *Checks*). A small project cannot reach it as it stands:
+        `ApiDiff/Commit.lean` needs a `lakefile.lean` and git history, and hashes imports only
+        under Cache's 22 package roots, so a project rooted at `Small` would get archive names
+        that ignore its own imports. The driver would commit `base/` and then `head/` to one
+        repository, pack the base's modules with `leantar` under the names the tool computes,
+        and serve them from a `file://` URL, which `curl` reads; the profile's `[cache]` would
+        name the package roots. Whether those names are Cache's still rests on the weekly check
+        of Cache's scheme (3) and the check by hand. The same cases serve `--base-build` (4),
+        the `run` action's default base (6), and the changed files from `git diff`.
+      * **Expected outputs per toolchain, with 3.** A case has one `delta.json`, and at
+        v4.33.0-rc2 the names cases list one more name. A case would hold files for a
+        toolchain beside the default ones, read in their place where they exist, and say which
+        toolchains it runs at: whether the module-system cases build at v4.28.0 is not checked.
+      * **Unit tests, with the gate's fix (step 4).** Its test makes two `Side`s by hand, and
+        `ApiDiffTest` imports nothing of `ApiDiff`. A module of `#guard`s that imports it would
+        fail `lake test` through the build.
+      * **Cases that need Batteries or Mathlib, with translations (step 4).** `x` reads
+        Mathlib's extension, and `al` Batteries'. Required from git, Batteries would be fetched
+        and built on every run, since the driver starts each case afresh, at a revision that
+        breaks with the next toolchain the CI follows; Mathlib cannot be built at all. Either a
+        stub dependency declares an extension of the same name and entry type, or those
+        features are checked only here, on the recordings.
+      * **A base at another toolchain, with step 6.** The driver writes its own toolchain into
+        every project and builds with its own `lake`, so the refusal of another toolchain only
+        edits `lean-toolchain`. The bump path's case needs its base built at another toolchain,
+        through elan.
+      * **Smaller:** the text that `run` prints without `--out`, which a local run shows, is
+        compared nowhere (the renderings are, from fixed deltas); and the cases are built one
+        after another, each from nothing, which is slow once a case has a dependency to build.
    3. **Older toolchains:** probe 4's two rewrites and its bridge. The CI builds the tool at
       v4.28.0 and v4.33.0 beside master's toolchain, and runs the end-to-end tests at each,
-      where the names cases need expected deltas of their own: v4.33.0-rc2 makes one more name
+      where the names cases need expected deltas of their own (2): v4.33.0-rc2 makes one more name
       for them than v4.36.0 does (FINDINGS.md, *apidiff's end-to-end tests (step 8, 2)*). The
       main branch follows Mathlib's toolchain, and keeps a bridge in `ApiDiff/Compat.lean`
       wherever one is cheap; below that, a frozen release for an older toolchain, if a project
@@ -471,8 +515,8 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
       `repoProbe/downstream.py` does, so that a local run on any project has it too. It makes a
       worktree of the head's clone at REV, links its packages to the head's, copies the head's
       build without the modules REV lacks, which made probe 3 read both sides twice, builds the
-      roots, and reads the worktree as `--base-dir` does. Checked on the small projects, and on
-      Carleson's #700 and #695 against probe 3's deltas.
+      roots, and reads the worktree as `--base-dir` does. Checked on the small projects, as
+      cases with git history (2), and on Carleson's #700 and #695 against probe 3's deltas.
    5. **A profile for every project:** `--profile FILE`, else `apidiff.toml` at the project's
       root, else a default with the root package's libraries as its roots, no `[cache]`, and
       Mathlib's `[coverage]`. Mathlib's profile moves to mathlib4 with step 3.
@@ -508,9 +552,9 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
 ## Open questions
 
 For Bryan:
-* **The move** (step 8), for Bryan and adomani: its proposals, 3 to 9. They settle the trust
-  split (6 and 7), which two commits a PR compares (6), a default profile (5), the delta's
-  schema (7) and probe 4's bridge (3).
+* **The move** (step 8), for Bryan and adomani: its proposals, 3 to 9, and what the end-to-end
+  tests are to reach, and when (2). They settle the trust split (6 and 7), which two commits a
+  PR compares (6), a default profile (5), the delta's schema (7) and probe 4's bridge (3).
 * **Whether the wiring's first PR changes nothing visible** (step 3's proposal).
 * **Renames** (step 4's proposal): whether the test leaves proofs out, where "the same body"
   would take them in; and whether it lands before the hasher's choices are gone over, since it
