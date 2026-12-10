@@ -268,9 +268,9 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
    them (names only).
    `ARCHITECTURE.md`, *Where the earlier code goes*, maps each function to its feature.
    * **First, two PRs to the core**, from a read of `ApiDiff/` (2026-12-08):
-     1. **The gate's fix**, apidiff's second PR (*Decisions*, 2026-12-09). **Built**
-        (2026-12-10) on apidiff's branch `gate-fix`, `2ce1dd0` (FINDINGS.md, *The gate's fix
-        (step 4, the core's first PR)*). When an extension read as empty on one side only, the
+     1. **The gate's fix**, apidiff's second PR (*Decisions*, 2026-12-09). **Open** as
+        apidiff #2 (2026-12-10), from its branch `gate-fix`, `2ce1dd0` (FINDINGS.md, *The gate's
+        fix (step 4, the core's first PR)*). When an extension read as empty on one side only, the
         fields it feeds were compared on neither, but `analyse` (`ApiDiff/Engine.lean`) left
         them in the other side's facts, where the Python core drops a field it does not compare
         from both dumps' rows (`reduce_rows`, `core/reader.py`). So where the base's matchers

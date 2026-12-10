@@ -13,7 +13,7 @@ only: when something changes, edit its line. The commits are the log.
   tag, `v0.1.0`, is out (2026-12-09; `PLAN.md`, step 8, 2). mathlib-ci #99, #101 and #107 are
   closed (2026-12-06).
 * **The checks read the clone of apidiff,** `../apidiff`, since 2026-12-09 (`PLAN.md`, step 8,
-  9). The gate's fix, to be apidiff's second PR, is built on its branch `gate-fix` (step 4).
+  9). The gate's fix is apidiff #2, open from `gate-fix` (2026-12-10; step 4).
 * **The latest case studies**, run with the tool and the prototype: #46828 (2026-12-01),
   #46853 (2026-12-02), #46082 (2026-12-03), #46981 (2026-12-05) and #47077 (2026-12-07), all
   open PRs from forks; #46981 with the olean checker too, and #47077 with each part of its
@@ -22,8 +22,7 @@ only: when something changes, edit its line. The commits are the log.
 ## Waiting on Bryan
 
 Besides the open questions in `PLAN.md`:
-* **Pushing apidiff's `gate-fix`**, `2ce1dd0`, the gate's fix (`PLAN.md`, step 4), and opening
-  it as apidiff #2.
+* **A review of apidiff #2**, the gate's fix (`PLAN.md`, step 4), and its merge.
 * **Posting #46828's, #46853's and #47077's reports** on their PRs. On each a reviewer asked
   for one (the prototype's on #46828, the new diff on #46853 and #47077); none is posted.
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
@@ -84,7 +83,7 @@ holds those seven and `master`, and mathlib-ci only the three timing branches.
 In apidiff (`leanprover-community/apidiff`, private for now; Bryan's clone is `../apidiff`):
 `main`, at `f11f260`, apidiff #1 squash-merged on its first commit `368289f` (2026-12-09), and
 tagged `v0.1.0`; `end-to-end-tests`, `46e7062`, #1's branch, merged and not deleted; `gate-fix`,
-`2ce1dd0`, the gate's fix, from `main`, local only.
+`2ce1dd0`, the gate's fix, from `main`, pushed and open as apidiff #2 (2026-12-10).
 
 In mathlib4 (Bryan's `../mathlib4`): `fix-add-deprecations` (above), in
 `../mathlib4/.worktrees/fix-add-deprecations`; the dry-run branches `ci-api-dump-2a-dry-run`,
