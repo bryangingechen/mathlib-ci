@@ -168,7 +168,7 @@ Since the olean probe (FINDINGS.md, *Phase 3*):
   code (step 8, 10).
 * **apidiff's comments do not refer to the Python prototype** (2026-12-10: "I don't think
   there's much value to keeping those references; let's drop them"). They mentioned it 28
-  times, in 13 files, and apidiff #3 removes them all. A comment can still name Python's
+  times, in 13 files, and apidiff #3 removed them all. A comment can still name Python's
   standard library where it defines what a function does, as for `pySpace` (step 8, 10).
 
 Carried over from the earlier plans (`HISTORY.md`), and still in force:
@@ -444,7 +444,7 @@ As of 2026-12-10. Each step's evidence is in FINDINGS.md, *Phase 3*.
 
    **The move**, in this order: 1 and 2 first, then 3 to 7 in any order, and mathlib4's wiring
    once 6 and 7 are done. Each is **Proposed** (2026-12-06) until Bryan or adomani agrees,
-   except where it cites *Decisions*. 1, 2 and 9 are done; the others are not started.
+   except where it cites *Decisions*. 1, 2, 9 and 10 are done; the others are not started.
    1. **The repository**, `leanprover-community/apidiff`, which Bryan makes, empty, and
       releases from (*Decisions*), with Bryan and adomani as its maintainers. **Done**
       (2026-12-06): Bryan made it, private for now, and its first commit, `368289f` on `main`,
@@ -565,14 +565,15 @@ As of 2026-12-10. Each step's evidence is in FINDINGS.md, *Phase 3*.
       these docs stay here (*Decisions*). `api-fingerprint/tool` stays on Bryan's fork, with
       the tool's history (*Decisions*); its worktree, `.worktrees/api-tool`, can go, on Bryan's
       yes.
-   10. **Its comments in plain sentences** (*Decisions*, 2026-12-10). **Open** as apidiff #3
-       (2026-12-10), from its branch `plain-comments`. The PR rewrites 287 of the 352 comments
-       in the Lean files, `README.md`, the notes under `test/`, and the comments of the TOML and
-       YAML files, to follow *Write plainly* (`.claude/CLAUDE.md`). `README.md` now starts with
-       what apidiff does and how to try it. The PR also removes the comments' references to the
-       Python prototype (*Decisions*, 2026-12-10). It changes no code and no output: each Lean
-       file is the same on `main` and on the branch once its comments are removed, and
-       `lake test` passes.
+   10. **Its comments in plain sentences** (*Decisions*, 2026-12-10). **Merged** as apidiff #3,
+       `1818d78` (2026-12-10). Bryan squash-merged it from the branch `plain-comments`, and the
+       merge has the branch's tree. The PR rewrote 287 of the 352 comments in the Lean files,
+       `README.md`, the notes under `test/`, and the comments of the TOML and YAML files, to
+       follow *Write plainly* (`.claude/CLAUDE.md`). `README.md` now starts with what apidiff
+       does and how to try it. The PR also removed the comments' references to the Python
+       prototype (*Decisions*, 2026-12-10). It changed no code and no output: each Lean file is
+       the same before and after once its comments are removed. `lake test` passes, and so
+       does apidiff's CI on `main` (run 48499705184).
 
 ## Open questions
 
