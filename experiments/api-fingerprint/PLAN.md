@@ -269,16 +269,19 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
    `ARCHITECTURE.md`, *Where the earlier code goes*, maps each function to its feature.
    * **First, two PRs to the core**, from a read of `ApiDiff/` (2026-12-08):
      1. **The gate's fix**, apidiff's second PR (*Decisions*, 2026-12-09). **Open** as
-        apidiff #2 (2026-12-10), from its branch `gate-fix`, `2ce1dd0` (FINDINGS.md, *The gate's
-        fix (step 4, the core's first PR)*). When an extension read as empty on one side only, the
-        fields it feeds were compared on neither, but `analyse` (`ApiDiff/Engine.lean`) left
-        them in the other side's facts, where the Python core drops a field it does not compare
-        from both dumps' rows (`reduce_rows`, `core/reader.py`). So where the base's matchers
-        read as empty, a new name realised on demand was listed as noise, not as new. `gate`,
-        factored out of `analyse`, now leaves a field the features declare and do not compare
-        out of both sides, and a location field out of its own. Its test is apidiff's first
-        unit tests, `ApiDiffTest/Unit.lean`, on `Side`s made by hand: no real environment reads
-        the matchers as empty, since `Init` has matchers of its own.
+        apidiff #2 (2026-12-10), from its branch `gate-fix`, at `215c9a2`. The evidence is in
+        FINDINGS.md, *The gate's fix (step 4, the core's first PR)*.
+        * **The bug.** `analyse` (`ApiDiff/Engine.lean`) stops comparing a field when the
+          extension behind it has no entries on the base or on the head. It cleared that field
+          only on the side where the extension was empty. The Python core clears it on both
+          sides (`reduce_rows`, `core/reader.py`).
+        * **What a user saw.** With no matchers on the base, apidiff listed a new reserved
+          name, such as `foo.eq_1`, as noise and not as new.
+        * **The fix.** A new function, `gate`, clears every field that is not compared, on both
+          sides. It clears the line number only on a side that has no declaration ranges.
+        * **The tests.** apidiff's first unit tests, `ApiDiffTest/Unit.lean`, build both
+          `Side`s by hand. The end-to-end cases cannot reach the bug, because `Init` has
+          matchers of its own.
      2. **Fields that features register. Proposed** (2026-12-08), before deprecations' port or
         as its first commit.
         `ARCHITECTURE.md`, *What a feature registers*, has each feature register its fields,

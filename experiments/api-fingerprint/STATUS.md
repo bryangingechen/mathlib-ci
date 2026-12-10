@@ -5,7 +5,7 @@ person's own machine is in their untracked `CLAUDE.local.md` (`.claude/CLAUDE.md
 and the state of each of its steps are in `PLAN.md`, not here. This file holds the present
 only: when something changes, edit its line. The commits are the log.
 
-## Now (2026-12-09)
+## Now (2026-12-10)
 
 * **The plan:** step 0 of `PLAN.md` is done, and step 2's tool is built. Step 8's four probes
   are done, and the tool is now in a repository of its own, `leanprover-community/apidiff`,
@@ -23,6 +23,9 @@ only: when something changes, edit its line. The commits are the log.
 
 Besides the open questions in `PLAN.md`:
 * **A review of apidiff #2**, the gate's fix (`PLAN.md`, step 4), and its merge.
+* **A read of *Write plainly*** in `.claude/CLAUDE.md`: whether Bryan agrees to its four
+  proposed rules, and whether to rewrite the rest of apidiff's comments and `README.md` to
+  follow them, in a PR of its own.
 * **Posting #46828's, #46853's and #47077's reports** on their PRs. On each a reviewer asked
   for one (the prototype's on #46828, the new diff on #46853 and #47077); none is posted.
 * **Reads of five write-ups**, not yet confirmed: #45667, #45788, #46167, #46196 and #46082
@@ -83,7 +86,7 @@ holds those seven and `master`, and mathlib-ci only the three timing branches.
 In apidiff (`leanprover-community/apidiff`, private for now; Bryan's clone is `../apidiff`):
 `main`, at `f11f260`, apidiff #1 squash-merged on its first commit `368289f` (2026-12-09), and
 tagged `v0.1.0`; `end-to-end-tests`, `46e7062`, #1's branch, merged and not deleted; `gate-fix`,
-`2ce1dd0`, the gate's fix, from `main`, pushed and open as apidiff #2 (2026-12-10).
+`215c9a2`, the gate's fix, from `main`, pushed and open as apidiff #2 (2026-12-10).
 
 In mathlib4 (Bryan's `../mathlib4`): `fix-add-deprecations` (above), in
 `../mathlib4/.worktrees/fix-add-deprecations`; the dry-run branches `ci-api-dump-2a-dry-run`,
