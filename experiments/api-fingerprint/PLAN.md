@@ -268,16 +268,17 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
    them (names only).
    `ARCHITECTURE.md`, *Where the earlier code goes*, maps each function to its feature.
    * **First, two PRs to the core**, from a read of `ApiDiff/` (2026-12-08):
-     1. **The gate's fix**, apidiff's second PR (*Decisions*, 2026-12-09). When an extension reads
-        as empty on one side only, the fields it feeds are compared on neither, but `analyse`
-        (`ApiDiff/Engine.lean`) leaves them in the other side's facts: of the fields one side
-        read as empty, it strips from the other only those in `fields`, which by then lacks them
-        all. The Python core drops a field it does not compare from both dumps' rows
-        (`reduce_rows`, `core/reader.py`). With names alone no item changes, but `Run.same`
-        counts every reserved name as changed, and `explain` gives the base's `rs`. The fix
-        strips those the features declare. Its test hands `analyse` two `Side`s made by hand:
-        no real environment reads the matchers as empty, since `Init` has matchers of its own.
-        It is apidiff's first unit test, which `lake test` has no place for yet (step 8, 2).
+     1. **The gate's fix**, apidiff's second PR (*Decisions*, 2026-12-09). **Built**
+        (2026-12-10) on apidiff's branch `gate-fix`, `2ce1dd0` (FINDINGS.md, *The gate's fix
+        (step 4, the core's first PR)*). When an extension read as empty on one side only, the
+        fields it feeds were compared on neither, but `analyse` (`ApiDiff/Engine.lean`) left
+        them in the other side's facts, where the Python core drops a field it does not compare
+        from both dumps' rows (`reduce_rows`, `core/reader.py`). So where the base's matchers
+        read as empty, a new name realised on demand was listed as noise, not as new. `gate`,
+        factored out of `analyse`, now leaves a field the features declare and do not compare
+        out of both sides, and a location field out of its own. Its test is apidiff's first
+        unit tests, `ApiDiffTest/Unit.lean`, on `Side`s made by hand: no real environment reads
+        the matchers as empty, since `Init` has matchers of its own.
      2. **Fields that features register. Proposed** (2026-12-08), before deprecations' port or
         as its first commit.
         `ARCHITECTURE.md`, *What a feature registers*, has each feature register its fields,
@@ -477,9 +478,6 @@ As of 2026-12-09. Each step's evidence is in FINDINGS.md, *Phase 3*.
         v4.33.0-rc2 the names cases list one more name. A case would hold files for a
         toolchain beside the default ones, read in their place where they exist, and say which
         toolchains it runs at: whether the module-system cases build at v4.28.0 is not checked.
-      * **Unit tests, with the gate's fix (step 4).** Its test makes two `Side`s by hand, and
-        `ApiDiffTest` imports nothing of `ApiDiff`. A module of `#guard`s that imports it would
-        fail `lake test` through the build.
       * **Cases that need Batteries or Mathlib, with translations (step 4).** `x` reads
         Mathlib's extension, and `al` Batteries'. Required from git, Batteries would be fetched
         and built on every run, since the driver starts each case afresh, at a revision that

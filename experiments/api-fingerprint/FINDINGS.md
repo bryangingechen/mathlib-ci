@@ -1884,6 +1884,28 @@ committed as files. How a case runs is in apidiff's `README.md` and `ApiDiffTest
   the expected delta has 47 and 29. v4.36.0 makes no such alias. So an expected delta holds
   only over the toolchains that generate the same names for its projects.
 
+### The gate's fix (step 4, the core's first PR)
+
+2026-12-10, on apidiff's branch `gate-fix`, `2ce1dd0`, from `main` at `f11f260`, at
+v4.37.0-rc2. The fix and the unit tests are described in its commit and in `PLAN.md`, step 4.
+
+* **What the bug changed.** Where the base's matchers read as empty, a new name realised on
+  demand was listed as `aux`, while a gone or a moved one was listed as any other name; where the
+  head's did, no item changed, and `Run.same` counted each such name on both sides as changed.
+  `explain` prints each side's facts as read, before the gate, so the bug never reached it.
+* **The unit tests catch it.** `apidiff-test unit` makes both sides by hand, on an empty
+  environment: 12 checks, which pass on the fix. With `gate`'s body put back as `analyse` had
+  it, 3 fail: `rs` left in the facts of the other side, whichever side's matchers read as empty,
+  and the base's case listing `Small.f.eq_1`, new, as `aux` where the fix lists it as `added`.
+* **The Python core lists the same.** On `leanEngineCheck.py small`'s plain dumps with `rs` taken
+  out of either dump's header and rows, the core compares `k` and `m` and lists the three
+  `congr_simp` lemmas as removed, added and moved, where with `rs` in both it lists all three as
+  `aux`. The unit tests' three names give the same classes.
+* **Nothing else changes.** `lake test`: 12 unit checks, 72 renderings and 79 checks of 5 cases
+  pass, in 22 s with the package built. `leanEngineCheck.py small`, reading the branch: both
+  projects' deltas are the core's bytes, selected and every module, and the explanations as
+  meant.
+
 ## Measurements
 
 ### Cost at library scale
