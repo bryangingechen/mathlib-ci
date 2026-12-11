@@ -593,8 +593,7 @@ As of 2026-12-10. Each step's evidence is in FINDINGS.md, *Phase 3*.
       builds apidiff's first commit, `368289f`, by default, the package that probe 4 built.
       `repoProbe/p3/`'s workflow is left as it ran. The prototype, the evidence, the plan and
       these docs stay here (*Decisions*). `api-fingerprint/tool` stays on Bryan's fork, with
-      the tool's history (*Decisions*); its worktree, `.worktrees/api-tool`, can go, on Bryan's
-      yes.
+      the tool's history (*Decisions*).
    10. **Its comments in plain sentences** (*Decisions*, 2026-12-10). **Merged** as apidiff #3,
        `1818d78` (2026-12-10). Bryan squash-merged it from the branch `plain-comments`, and the
        merge has the branch's tree. The PR rewrote 287 of the 352 comments in the Lean files,

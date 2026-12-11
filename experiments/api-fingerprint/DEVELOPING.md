@@ -64,6 +64,15 @@ Which to run after which change. Python tests run from the repository root with 
 `.venv/bin/python`, or `../../.venv/bin/python` from a worktree: Homebrew's `python3` has no
 pytest.
 
+Six checks read Python from three of this repository's branches, each at a fixed worktree path.
+Make a missing one from the repository root with `git worktree add .worktrees/NAME BRANCH`:
+
+* `.worktrees/api-core`, from `api-fingerprint/core`: `enginePortCheck.py`,
+  `leanEngineCheck.py`, `leanRenderCheck.py` and `renderPortCheck.py` read it.
+* `.worktrees/api-comparator`, from `api-fingerprint/comparator`: `shippedCheck.py` and
+  `enginePortCheck.py` read it.
+* `.worktrees/api-refactor`, from `api-fingerprint/refactor`: `refactorCheck.py` reads it.
+
 **The tool** is in apidiff, cloned at `../apidiff`, where it is changed (`.claude/CLAUDE.md`,
 *Work in apidiff*); its `README.md` says how to build and run it. The checks build and run that
 clone, or the package that `APIDIFF` names, and compare it with the Python core of
@@ -84,7 +93,7 @@ change rewrites a case's expected delta, the `small` checks say whether the core
   recordings` moves a mathlib4 worktree through each head and needs the olean probe's snapshots,
   which are gone and must be made again (`FINDINGS.md`, *Reading both sides (step 2, commit 2)*, has the command).
 * **After changing the base from a commit** (`ApiDiff/Commit.lean`), run `apidiff run
-  --base-commit 22acaf0314ab --work DIR --out DELTA` in `.worktrees/arch-master` at #46853's
+  --base-commit 22acaf0314ab --work DIR --out DELTA` in a mathlib4 worktree at #46853's
   head, `769b99907da`. `DIR/base.idx` must be `46853.base.idx` in
   `~/.cache/mathlib-api-fingerprint/base-commit/`, and `DIR/selection.tsv` and DELTA the case
   study's `tool.selection.tsv` and `tool.delta.json`. #46277's head, `5bed28c0aca`, against the
