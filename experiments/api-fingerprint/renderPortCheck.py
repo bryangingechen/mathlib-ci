@@ -60,6 +60,10 @@ DECIDED = [
     (" (statements, definition bodies and theorem proofs are not compared)",
      " (only names, modules and kinds are compared)"),
     ("No declaration, attribute or docstring changed", "No declaration changed"),
+    # Where nothing changed, the core's `shape_label` writes "no API change" only if it compared
+    # every part of the API in the coverage (`View.whole_api`). Otherwise it writes "no change
+    # found" (`PLAN.md`, *Decisions*, 2026-12-05). At names' fields it never compares all of it.
+    ("**Shape: no API change.**", "**Shape: no change found.**"),
     # "Without deprecation" needs `dep` and `rs`, and "without `deprecated_module`" needs `dm`
     # (#101's titles, which `enginePortCheck.py` already holds the engine to).
     ("removed or renamed without deprecation", "removed or renamed"),
